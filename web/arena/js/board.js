@@ -177,5 +177,6 @@ export function buildBoard() {
       else if (re) sp.visible = !(ax > 0.5 * az && re !== Math.sign(cam.x));
     }
   }
-  return { group, setOverlays, nearCoords };
+  function hideCoords() { for (const sp of coords.children) sp.visible = false; }
+  return { group, setOverlays, nearCoords, hideCoords };
 }

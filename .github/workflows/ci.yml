@@ -23,7 +23,7 @@ jobs:
       - name: Web scene syntax check
         run: |
           cd web && npm ci
-          for f in arena/js/*.js; do node --check "$f"; done
+          for f in arena/js/*.js broadcast/js/*.js; do node --check "$f"; done
           node --check ../renderer/capture.mjs
       - name: Master Matrix builds
         run: python -m automation.master_matrix

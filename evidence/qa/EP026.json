@@ -1,0 +1,172 @@
+{
+ "video": "out/EP026.mp4",
+ "kind": "long",
+ "id": "EP026",
+ "container": {
+  "codec": "h264",
+  "profile": "High",
+  "pix_fmt": "yuv420p",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "color_primaries": "bt709",
+  "color_transfer": "bt709",
+  "color_space": "bt709",
+  "audio_codec": "aac",
+  "audio_rate": 48000,
+  "audio_channels": 2,
+  "duration_s": 567.33,
+  "size_mb": 378.2,
+  "faststart": true,
+  "problems": [],
+  "pass": true
+ },
+ "loudness": {
+  "integrated_lufs": -14.2,
+  "lra_lu": 2.6,
+  "true_peak_dbtp": -3.5,
+  "pass": true
+ },
+ "black_freeze": {
+  "black_segments": [],
+  "freeze_segments_s": [],
+  "pass": true
+ },
+ "board": {
+  "frames": 17020,
+  "board_visible_pct": 93.2,
+  "board_readable_pct": 92.1,
+  "per_shot": {
+   "establishing": [
+    180,
+    0
+   ],
+   "broadcast_white": [
+    7270,
+    7270
+   ],
+   "side_h": [
+    1150,
+    1150
+   ],
+   "orbit": [
+    1787,
+    1787
+   ],
+   "side_a": [
+    2114,
+    2114
+   ],
+   "capture_close": [
+    899,
+    92
+   ],
+   "follow": [
+    475,
+    441
+   ],
+   "top_down": [
+    2709,
+    2709
+   ],
+   "dolly_in": [
+    166,
+    119
+   ],
+   "king_close": [
+    216,
+    0
+   ],
+   "crowd_sweep": [
+    54,
+    0
+   ]
+  },
+  "target_pct": 85.0,
+  "pass": true
+ },
+ "moves": {
+  "plies": 103,
+  "illegal": [],
+  "record_sha256": "d7541177aea787ab680c641e2c250d44bbf2e3385c5fbe9f9cf4ec6687dce9aa",
+  "episode_record_sha256": "d7541177aea787ab680c641e2c250d44bbf2e3385c5fbe9f9cf4ec6687dce9aa",
+  "matches_record": true,
+  "pass": true
+ },
+ "commentary": {
+  "lines": 65,
+  "validation_errors": [],
+  "pass": true,
+  "words": 1399
+ },
+ "vision": {
+  "frames": [
+   {
+    "index": 0,
+    "score": 7,
+    "board_readable": true,
+    "issues": [
+     "Góc camera nghiêng từ cạnh bàn, quân cờ hàng sau che khuất nhau, khó đọc vị trí",
+     "Quân Đen tối trên ô tối, khó phân biệt",
+     "Hai vật thể (đuốc/cột) bị cắt mép phải và trái khung hình"
+    ]
+   },
+   {
+    "index": 1,
+    "score": 8,
+    "board_readable": true,
+    "issues": [
+     "Quân Đen thép tối hòa vào nền ô tối ở hàng 7-8",
+     "Một vài quân Đen cao che ô phía sau"
+    ]
+   },
+   {
+    "index": 2,
+    "score": 7,
+    "board_readable": true,
+    "issues": [
+     "Bàn cờ xoay ngang, quân ở cột h/g phía xa chồng lấn và khó đọc",
+     "Quân Đen tối, độ tương phản thấp với ô xanh đậm",
+     "Ánh sáng tổng thể hơi tối"
+    ]
+   },
+   {
+    "index": 3,
+    "score": 8,
+    "board_readable": true,
+    "issues": [
+     "Quân Đen ở hàng 7-8 tối, khó nhận dạng loại quân",
+     "Không có phụ đề (có thể chủ ý)"
+    ]
+   },
+   {
+    "index": 4,
+    "score": 8,
+    "board_readable": true,
+    "issues": [
+     "Quân Đen hàng sau tối, khó phân biệt loại quân",
+     "Một quân Trắng ở f7 bị quân Đen gần đó che một phần"
+    ]
+   },
+   {
+    "index": 5,
+    "score": 9,
+    "board_readable": true,
+    "issues": [
+     "Quân Đen ở h8 và a4 khá tối",
+     "Thanh đánh giá hiển thị M4 nhỏ, khó đọc"
+    ]
+   }
+  ],
+  "overall": 7.8,
+  "summary": "Bàn cờ 8x8 nhìn chung rõ, nhãn tọa độ và chữ trên màn hình đọc được, không đè nhau. Quân Trắng vàng/đỏ nổi bật, nhưng quân Đen thép tối thường hòa vào ô tối và hàng sau. Các khung góc nghiêng (0, 2) gây che khuất quân. Ánh sáng hơi tối nhưng không cháy; không thấy lỗi hình nghiêm trọng hay nội dung bạo lực.",
+  "cost_usd": 0.035617,
+  "model": "claude-opus-5-5",
+  "pass": false
+ },
+ "failed": [
+  "vision"
+ ],
+ "unchecked": [],
+ "verdict": "FAIL"
+}

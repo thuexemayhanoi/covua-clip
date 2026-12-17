@@ -1,0 +1,123 @@
+"""V3 broadcast render: layers rendered separately, then composited and muxed with ffmpeg.
+
+    python -m cinematic_engine.v3_render --ep V3S01 [--workers 3] [--seg 240]
+
+Layers (work/episodes/<EP>/v3/):
+  battle.json  -> 3D battle panel, 528x902 portrait (arena page, Chromium + SwiftShader WebGL)
+  ui.json      -> 2D board + match info + subtitle bar, 1920x1080 (broadcast page, canvas 2D)
+  audio        -> work/audio/<EP>.wav (same mixer as V1/V2: narration, impact SFX, ambience, music, -14 LUFS)
+Composite: one ffmpeg pass overlays the 3D layer into the left frame's hole, then muxes audio and Vietnamese
+subtitles. Segments are resumable (a finished part is never rendered again).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import subprocess
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from cinematic_engine.v3_compose import CAPTURE, ROOT, _node_env
+
+WORK = ROOT / "work"
+
+
+def _segment(plan: Path, page: str, seg_dir: Path, i: int, a: int, b: int, crf: int, preset: str) -> dict:
+    out = seg_dir / f"seg_{i:05d}.mp4"
+    done = seg_dir / f"seg_{i:05d}.done"
+    if out.exists() and done.exists():
+        return dict(json.loads(done.read_text()), skipped=True)
+    t0 = time.time()
+    cmd = ["node", str(CAPTURE), "frames", "--episode", str(plan), "--start", str(a), "--end", str(b), "--out", str(out),
+           "--stats", str(seg_dir / f"seg_{i:05d}.jsonl"), "--crf", str(crf), "--preset", preset, "--page", page]
+    r = subprocess.run(cmd, capture_output=True, text=True, env=_node_env(), cwd=ROOT)
+    if r.returncode != 0:
+        raise RuntimeError(f"{page} segment {i} failed: {r.stderr[-1500:]}")
+    info = json.loads(r.stdout.strip().splitlines()[-1])
+    info.update(seg=i, wall_s=round(time.time() - t0, 2))
+    done.write_text(json.dumps(info))
+    return info
+
+
+def render_layer(plan: Path, page: str, seg_dir: Path, workers: int, seg: int, crf: int, preset: str = "faster") -> dict:
+    ep = json.loads(plan.read_text())
+    fps = ep.get("fps", 30)
+    total = int(math.ceil(ep["duration"] * fps))
+    seg_dir.mkdir(parents=True, exist_ok=True)
+    jobs = [(i, a, min(a + seg - 1, total - 1)) for i, a in enumerate(range(0, total, seg))]
+    t0 = time.time()
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        results = list(ex.map(lambda j: _segment(plan, page, seg_dir, j[0], j[1], j[2], crf, preset), jobs))
+    wall = time.time() - t0
+    lst = seg_dir / "concat.txt"
+    lst.write_text("".join(f"file '{seg_dir / f'seg_{i:05d}.mp4'}'\n" for i, _, _ in jobs))
+    video = seg_dir / "layer.mp4"
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
+                    "-c", "copy", str(video)], check=True)
+    fresh = [r for r in results if not r.get("skipped")]
+    spf = [r["s_per_frame"] for r in results if r.get("s_per_frame")]
+    return {"layer": page, "video": str(video), "frames": total, "size": [ep["width"], ep["height"]], "segments": len(jobs),
+            "workers": workers, "wall_s": round(wall, 1) if fresh else None,
+            "s_per_frame_single": round(sum(spf) / len(spf), 4) if spf else None,
+            "frames_per_s_wall": round(total / wall, 2) if fresh and wall else None}
+
+
+def composite(ui: Path, battle: Path, hole: list[int], audio: Path | None, srt: Path | None, out: Path, duration: float,
+              crf: int = 17, preset: str = "medium") -> dict:
+    x, y, w, h = hole
+    t0 = time.time()
+    cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(ui), "-i", str(battle)]
+    if audio:
+        cmd += ["-i", str(audio)]
+    if srt:
+        cmd += ["-i", str(srt)]
+    cmd += ["-filter_complex", f"[1:v]scale={w}:{h}:flags=lanczos,setsar=1[b];[0:v][b]overlay={x}:{y}:eof_action=repeat,format=yuv420p[v]",
+            "-map", "[v]"]
+    if audio:
+        cmd += ["-map", "2:a:0", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2"]
+    if srt:
+        cmd += ["-map", f"{3 if audio else 2}:0", "-c:s", "mov_text", "-metadata:s:s:0", "language=vie"]
+    cmd += ["-c:v", "libx264", "-preset", preset, "-crf", str(crf), "-profile:v", "high", "-pix_fmt", "yuv420p",
+            "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-r", "30",
+            "-t", f"{duration:.3f}", "-movflags", "+faststart", str(out)]
+    out.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(cmd, check=True)
+    return {"out": str(out), "wall_s": round(time.time() - t0, 1), "bytes": out.stat().st_size}
+
+
+def run(ep_id: str, workers: int = 3, seg: int = 240, out: Path | None = None) -> dict:
+    ep_dir = WORK / "episodes" / ep_id
+    v3 = ep_dir / "v3"
+    ui_plan, battle_plan = v3 / "ui.json", v3 / "battle.json"
+    ui = json.loads(ui_plan.read_text())
+    audio = WORK / "audio" / f"{ep_id}.wav"
+    if not audio.exists():
+        from audio import mixer
+        ep = json.loads((ep_dir / "episode.json").read_text())
+        narr = json.loads((ep_dir / "narration.json").read_text())
+        mixer.build(ep, narr, audio)
+    report = {"ep": ep_id, "layers": {}}
+    report["layers"]["battle"] = render_layer(battle_plan, "arena", WORK / "render" / f"{ep_id}_v3_battle", workers, seg, crf=16)
+    report["layers"]["ui"] = render_layer(ui_plan, "broadcast", WORK / "render" / f"{ep_id}_v3_ui", workers, seg, crf=14)
+    out = out or (ROOT / "out" / f"{ep_id}.mp4")
+    srt = ep_dir / "subtitles.srt"
+    report["composite"] = composite(Path(report["layers"]["ui"]["video"]), Path(report["layers"]["battle"]["video"]),
+                                    ui["layout"]["hole"], audio, srt if srt.exists() else None, out, ui["duration"])
+    (v3 / "render_report.json").write_text(json.dumps(report, indent=1))
+    return report
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ep", required=True)
+    ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--seg", type=int, default=240)
+    ap.add_argument("--out")
+    a = ap.parse_args()
+    print(json.dumps(run(a.ep, a.workers, a.seg, Path(a.out) if a.out else None), indent=1))
+
+
+if __name__ == "__main__":
+    main()

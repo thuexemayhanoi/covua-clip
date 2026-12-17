@@ -1,0 +1,510 @@
+{
+ "id": "V3S01",
+ "video": "out/V3S01.mp4",
+ "threshold": 8.5,
+ "technical": {
+  "container": {
+   "codec": "h264",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "color_primaries": "bt709",
+   "color_transfer": "bt709",
+   "color_space": "bt709",
+   "audio_codec": "aac",
+   "audio_rate": 48000,
+   "audio_channels": 2,
+   "duration_s": 58.2,
+   "size_mb": 31.9,
+   "faststart": true,
+   "problems": [],
+   "pass": true
+  },
+  "black_freeze": {
+   "black_segments": [],
+   "freeze_segments_s": [],
+   "pass": true
+  }
+ },
+ "gates": {
+  "moves": {
+   "plies": 15,
+   "illegal_or_mismatch": [],
+   "chain_breaks": [],
+   "pass": true
+  },
+  "sync": {
+   "captures": [
+    {
+     "ply": 19,
+     "san": "Nxb5",
+     "timeline_impact": 6.946,
+     "measured_3d_impact": 6.9461,
+     "delta_ms": 0.1
+    },
+    {
+     "ply": 20,
+     "san": "cxb5",
+     "timeline_impact": 13.839,
+     "measured_3d_impact": 13.8395,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 21,
+     "san": "Bxb5+",
+     "timeline_impact": 16.04,
+     "measured_3d_impact": 16.0395,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 25,
+     "san": "Rxd7",
+     "timeline_impact": 27.014,
+     "measured_3d_impact": 27.01404,
+     "delta_ms": 0.0
+    },
+    {
+     "ply": 26,
+     "san": "Rxd7",
+     "timeline_impact": 32.358,
+     "measured_3d_impact": 32.35828,
+     "delta_ms": 0.3
+    },
+    {
+     "ply": 29,
+     "san": "Bxd7+",
+     "timeline_impact": 37.697,
+     "measured_3d_impact": 37.6965,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 30,
+     "san": "Nxd7",
+     "timeline_impact": 39.926,
+     "measured_3d_impact": 39.92595,
+     "delta_ms": 0.1
+    },
+    {
+     "ply": 32,
+     "san": "Nxb8",
+     "timeline_impact": 46.081,
+     "measured_3d_impact": 46.08095,
+     "delta_ms": 0.1
+    }
+   ],
+   "worst_3d_ms": 0.5,
+   "worst_2d_ms": 0.0,
+   "tolerance_ms": 33.3,
+   "pass": true
+  },
+  "subtitles": {
+   "frames_with_caption": 768,
+   "font_px": [
+    46
+   ],
+   "max_lines": 1,
+   "captions": 12,
+   "max_chars_per_s": 18.5,
+   "limits": "2 lines, 42-54 px, <= 21 chars/s",
+   "pass": true
+  },
+  "commentary": {
+   "lines": 7,
+   "words": 91,
+   "validation_issues": [],
+   "decimals_or_percent": [],
+   "line_outside_its_move": [],
+   "source": {
+    "model": "claude-opus-5-5",
+    "cost_usd": 0.037755,
+    "cached": false
+   },
+   "edits": [
+    {
+     "id": "L001",
+     "before": "Nắng chiều phủ Colosseum kín người: năm 1858 tại nhà hát Opera Paris, Paul Morphy cầm Trắng đối đầu Công tước Karl và Bá tước Isouard.",
+     "after": "Paris năm 1858, Paul Morphy cầm quân Trắng.",
+     "why": "sample cut to 60 s: keep year, place and the white player; the names of both sides stay on screen"
+    },
+    {
+     "id": "L009",
+     "before": "Trắng thắng bằng chiếu hết sau 17 nước. Hãy theo dõi kênh để xem thêm những trận đấu huyền thoại.",
+     "after": "Trắng thắng bằng chiếu hết sau 17 nước.",
+     "why": "sample cut to 60 s: drop the channel call-to-action"
+    }
+   ],
+   "pass": true
+  },
+  "layout": {
+   "columns_pct": [
+    30.0,
+    45.0,
+    25.0
+   ],
+   "subtitle_bar_pct": 12.0,
+   "battle_panel": [
+    24,
+    24,
+    528,
+    902
+   ],
+   "board_px": 784,
+   "square_px": 98.0,
+   "square_px_at": {
+    "1080p": 98.0,
+    "720p": 65.3,
+    "480p": 43.6
+   },
+   "white_at_bottom": true,
+   "pass": true
+  },
+  "contrast": {
+   "theme": "emerald",
+   "worst_piece_vs_square": {
+    "white": 5.41,
+    "black": 4.14
+   },
+   "min_required": 3.0,
+   "pass": true
+  },
+  "spoilers": {
+   "result_cards_before_final_move": [],
+   "pv_label": "BIẾN PHÂN TÍCH (chưa xảy ra)",
+   "eval_graph": "only plies already played (axis grows with the game)",
+   "pass": true
+  },
+  "camera": {
+   "shots": 42,
+   "kinds": [
+    "bt_duel",
+    "bt_hero",
+    "bt_idle",
+    "bt_king",
+    "bt_track",
+    "establishing"
+   ],
+   "longest_s": 4.0,
+   "longest_idle_s": 2.11,
+   "mean_s": 1.29,
+   "pass": true
+  },
+  "engine": {
+   "engine": "Stockfish 19",
+   "settings": {
+    "nodes": 20000000,
+    "multipv": 3,
+    "critical_nodes": 100000000,
+    "syzygy": true,
+    "thresholds": {
+     "inaccuracy": 5.0,
+     "mistake": 10.0,
+     "blunder": 15.0,
+     "only_move_gap": 15.0,
+     "brilliant_max_loss": 2.0
+    }
+   },
+   "min_nodes": 1470,
+   "depth_range": [
+    12,
+    245
+   ],
+   "labels_from_engine": [
+    "best",
+    "brilliant",
+    "good",
+    "great",
+    "inaccuracy",
+    "mate"
+   ],
+   "panel_matches_analysis": true,
+   "pass": true
+  },
+  "history": {
+   "level": "two_sources_identical",
+   "facts_verified": "4/4",
+   "record": "historical_archive/verification/HIST_OPERA.json",
+   "pass": true
+  },
+  "audio": {
+   "loudness": {
+    "integrated_lufs": -14.1,
+    "lra_lu": 2.9,
+    "true_peak_dbtp": -3.7,
+    "pass": true
+   },
+   "tts_words_per_s": null,
+   "voice": "VieNeu-TTS v3 Turbo (Apache-2.0), preset 'Thiện Minh'",
+   "pass": true
+  }
+ },
+ "judge": {
+  "summary": "Video có bố cục ba cột rõ ràng và bàn cờ 2D dễ đọc với highlight nước đi và ô Vua bị chiếu tốt, nhưng cảnh 3D còn thô: nhân vật thiếu chi tiết mặt và vật liệu, va chạm và phản ứng nạn nhân khó theo dõi, máy quay nhiều khung bị che khuất. Trên 480p, bảng thông tin và nhãn engine nhỏ, ảnh hưởng đến khả năng đọc trên điện thoại. Lời bình đúng cờ nhưng có khẳng định chưa được chứng minh (90% thắng) và bỏ qua nước đi bị đánh giá thiếu chính xác. Dựng cắt nhịp giật và có khoảng lặng chưa đồng bộ, cần chỉnh để đạt chuẩn phát hành.",
+  "cost_usd": 0.00280574,
+  "model": "claude-haiku-5-5",
+  "frames": [
+   {
+    "kind": "impact",
+    "t": 7.1,
+    "file": "work/qa/V3S01_v3/imp_0.jpg"
+   },
+   {
+    "kind": "impact",
+    "t": 13.99,
+    "file": "work/qa/V3S01_v3/imp_1.jpg"
+   },
+   {
+    "kind": "impact",
+    "t": 16.19,
+    "file": "work/qa/V3S01_v3/imp_2.jpg"
+   },
+   {
+    "kind": "impact",
+    "t": 27.16,
+    "file": "work/qa/V3S01_v3/imp_3.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 7.28,
+    "file": "work/qa/V3S01_v3/even_0.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 21.83,
+    "file": "work/qa/V3S01_v3/even_1.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 36.38,
+    "file": "work/qa/V3S01_v3/even_2.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 50.93,
+    "file": "work/qa/V3S01_v3/even_3.jpg"
+   },
+   {
+    "kind": "480p",
+    "t": 21.83,
+    "file": "work/qa/V3S01_v3/m480_0.jpg"
+   },
+   {
+    "kind": "480p",
+    "t": 36.38,
+    "file": "work/qa/V3S01_v3/m480_1.jpg"
+   }
+  ]
+ },
+ "categories": {
+  "board_2d": {
+   "name": "2D Board Readability",
+   "score": 8.5,
+   "score_source": "claude_vision",
+   "gates": {
+    "moves": true,
+    "contrast": true,
+    "layout": true
+   },
+   "pass": true,
+   "issues": [
+    "Ở 480p, nhãn tọa độ và ký hiệu quân nhỏ, khó đọc",
+    "Chỉ báo engine (biểu tượng nhỏ trên ô) không có chú thích giải thích"
+   ]
+  },
+  "characters_3d": {
+   "name": "3D Character Quality",
+   "score": 6.5,
+   "score_source": "claude_vision",
+   "gates": {},
+   "pass": false,
+   "issues": [
+    "Mặt nhân vật gần như trống, không có chi tiết biểu cảm",
+    "Vật liệu nhựa đơn giản, thiếu độ phân lớp giáp và trang phục",
+    "Một số quân nhìn như khối hình học, nhận diện vai trò chỉ dựa vào đầu quân cờ"
+   ]
+  },
+  "combat": {
+   "name": "Combat Animation",
+   "score": 6.5,
+   "score_source": "claude_vision",
+   "gates": {
+    "sync": true
+   },
+   "pass": false,
+   "issues": [
+    "Khung impact (Khung 1, 2) có va chạm chồng lấp, khó thấy rõ tư thế đòn đánh",
+    "Phản ứng nạn nhân không rõ ở các khung sau va chạm",
+    "Vũ khí và thân nhân vật đan xen gây rối mắt"
+   ]
+  },
+  "camera": {
+   "name": "Cinematic Camera",
+   "score": 6,
+   "score_source": "claude_vision",
+   "gates": {
+    "camera": true
+   },
+   "pass": false,
+   "issues": [
+    "Nhân vật chính bị che khuất bởi nhân vật khác ở Khung 0 và Khung 3",
+    "Cỡ cảnh không ổn định, một số khung nhân vật bị cắt khỏi biên",
+    "Khung 6 cận cảnh quân Xe làm mất bối cảnh, không nằm trong khoảng 55-80% chiều cao"
+   ]
+  },
+  "lighting": {
+   "name": "Lighting / Materials",
+   "score": 7,
+   "score_source": "claude_vision",
+   "gates": {},
+   "pass": false,
+   "issues": [
+    "Ánh sáng phẳng, thiếu khối và bóng đổ rõ trên nhân vật",
+    "Vật liệu vàng và trắng chưa có phản xạ tinh tế"
+   ]
+  },
+  "match_info": {
+   "name": "Match Info UI",
+   "score": 8.5,
+   "score_source": "claude_vision",
+   "gates": {
+    "spoilers": true
+   },
+   "pass": true,
+   "issues": [
+    "Chữ nhỏ ở 480p, thông tin phụ (trích đoạn, lịch sử nước) khó đọc",
+    "Dòng đánh giá engine và nhãn chiến thuật đặt cạnh nhau nhưng thiếu khoảng cách rõ"
+   ]
+  },
+  "composition": {
+   "name": "Visual Composition",
+   "score": 7.5,
+   "score_source": "claude_vision",
+   "gates": {
+    "layout": true
+   },
+   "pass": false,
+   "issues": [
+    "Tỉ lệ 3 cột chưa đúng 30/45/25, cột 3D hẹp hơn mong đợi",
+    "Khoảng trống lớn bên dưới bảng thông tin làm nặng cột phải",
+    "Phân cấp thị giác hướng về bàn cờ tốt nhưng cột 3D cạnh tranh sự chú ý"
+   ]
+  },
+  "mobile": {
+   "name": "Mobile Readability",
+   "score": 6.5,
+   "score_source": "claude_vision",
+   "gates": {
+    "layout": true
+   },
+   "pass": false,
+   "issues": [
+    "Ở 480p, bảng thông tin và nhãn engine quá nhỏ để đọc trên điện thoại",
+    "Cảnh 3D chiếm diện tích nhưng chi tiết nhân vật không đọc được",
+    "Phụ đề đọc được nhưng bàn cờ bị thu nhỏ đáng kể"
+   ]
+  },
+  "commentary": {
+   "name": "Chess Commentary",
+   "score": 7.5,
+   "score_source": "claude_vision",
+   "gates": {
+    "commentary": true
+   },
+   "pass": false,
+   "issues": [
+    "Câu 'cơ hội thắng 90 phần trăm' không khớp với thanh đánh giá +5.8 trên khung",
+    "Không đề cập nước Qb4+ được engine đề xuất ở Khung 1 (nhãn 'THIẾU CHÍNH XÁC')",
+    "Ký hiệu nước đi vẫn xuất hiện nguyên dạng trong một số câu, chưa đủ tự nhiên khi TTS"
+   ]
+  },
+  "sound": {
+   "name": "Sound Design",
+   "score": null,
+   "score_source": null,
+   "gates": {
+    "audio": true
+   },
+   "pass": null,
+   "issues": []
+  },
+  "voice": {
+   "name": "Vietnamese Voice",
+   "score": null,
+   "score_source": null,
+   "gates": {
+    "audio": true
+   },
+   "pass": null,
+   "issues": []
+  },
+  "subtitles": {
+   "name": "Subtitle Quality",
+   "score": 8,
+   "score_source": "claude_vision",
+   "gates": {
+    "subtitles": true
+   },
+   "pass": false,
+   "issues": [
+    "Phụ đề chỉ một dòng, không có ở các khung 2D không lời bình, gây khoảng lặng",
+    "Cỡ chữ ở 480p hơi nhỏ so với khung 960x540"
+   ]
+  },
+  "history": {
+   "name": "Historical Accuracy",
+   "score": 10.0,
+   "score_source": "rubric",
+   "gates": {
+    "history": true
+   },
+   "pass": true,
+   "issues": []
+  },
+  "engine": {
+   "name": "Engine Analysis",
+   "score": 8,
+   "score_source": "claude_vision",
+   "gates": {
+    "engine": true
+   },
+   "pass": false,
+   "issues": [
+    "Khung 2 và 3 không hiện nước đề xuất của engine, người xem không so sánh được",
+    "Độ sâu và số đánh giá hiển thị đúng nhưng thanh đánh giá gần như bão hòa, ít phân biệt"
+   ]
+  },
+  "editing": {
+   "name": "Video Editing",
+   "score": 7,
+   "score_source": "claude_vision",
+   "gates": {
+    "sync": true,
+    "camera": true
+   },
+   "pass": false,
+   "issues": [
+    "Danh sách cảnh có nhiều đoạn bt_track ngắn tạo nhịp cắt giật",
+    "Khoảng trống 17.3-18.9s và các đoạn idle có độ dài 0 (35.4s) làm đồng bộ 3D với 2D thiếu nhất quán",
+    "Sự kiện impact t=7.10s rơi vào bt_duel nhưng bt_hero ngay sau làm mất đỉnh điểm"
+   ]
+  }
+ },
+ "failed": [
+  "characters_3d",
+  "combat",
+  "camera",
+  "lighting",
+  "composition",
+  "mobile",
+  "commentary",
+  "subtitles",
+  "engine",
+  "editing"
+ ],
+ "unchecked": [
+  "sound",
+  "voice"
+ ],
+ "verdict": "FAIL"
+}

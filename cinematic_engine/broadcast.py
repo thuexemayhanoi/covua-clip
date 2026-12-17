@@ -1,0 +1,383 @@
+"""V3 broadcast: one master timeline drives the 2D board, the 3D battle panel, the info panel and the captions.
+
+Input: an episode planned by cinematic_engine.produce (timing, narration, captions) + the engine analysis.
+Output (work/episodes/<EP>/v3/):
+  timeline.json  MoveEvents (single source of truth: every layer reads its times from here)
+  ui.json        plan for web/broadcast (2D board, match info, subtitles)
+  battle.json    plan for web/arena in portrait battle-camera mode (the left panel only)
+
+Impact times mirror web/arena/js/choreo.js (capture window and clip impact fractions); `capture.mjs probe`
+reads the times the 3D choreographer actually uses, and QA fails the video if any differs by more than a frame.
+"""
+from __future__ import annotations
+
+import copy
+import json
+import math
+from pathlib import Path
+
+import chess
+
+from cinematic_engine import episode as E
+from commentary import writer
+
+ROOT = Path(__file__).resolve().parents[1]
+
+# mirrors web/arena/js/clips.js (attack clip impact) and choreo.js (ATTACK_WIN)
+ATTACK_IMPACT = {"p": 0.5, "r": 0.52, "b": 0.5, "q": 0.5, "k": 0.52, "n": 0.55}
+ATTACK_WIN = (0.35, 0.66)
+PIECE_HEIGHT = {"p": 0.86, "n": 1.18, "b": 1.12, "r": 1.08, "q": 1.22, "k": 1.32}   # characters.js
+NAME_VI = {"k": "Vua", "q": "Hậu", "r": "Xe", "b": "Tượng", "n": "Mã", "p": "Tốt"}
+
+LAYOUT = {   # 1920x1080: left 30 %, centre 45 %, right 25 %, subtitle bar 12 % of the height
+    "left_w": 576, "center_w": 864, "right_w": 480, "sub_h": 130, "board_px": 784,
+    "hole": [24, 24, 528, 902],   # 3D panel inside the left frame (even sizes for yuv420)
+}
+
+
+def impact_time(p: dict) -> float:
+    t0, t1 = p["t0"], p["t1"]
+    D = t1 - t0
+    if p.get("capture"):
+        cw = 0.72 if p.get("promotion") else 1.0
+        a1 = t0 + D * cw
+        return round(t0 + (a1 - t0) * (ATTACK_WIN[0] + (ATTACK_WIN[1] - ATTACK_WIN[0]) * ATTACK_IMPACT[p["piece"]]), 3)
+    if p.get("promotion"):
+        return round(t0 + D * 0.6, 3)
+    return round(t1, 3)
+
+
+def anim_2d(p: dict) -> float:
+    """Length of the 2D move animation (0.3-0.7 s), ending exactly at the impact/landing time."""
+    if p.get("capture"):
+        return 0.55
+    if p["kind"] == "castle":
+        return 0.6
+    m = p["moves"][0]
+    return round(min(0.7, max(0.3, 0.25 + 0.06 * E.sq_dist(m["from"], m["to"]))), 3)
+
+
+def vi_move(p: dict) -> str:
+    m = p["moves"][0]
+    pc = NAME_VI[p["piece"]]
+    if p["kind"] == "castle":
+        s = "Nhập thành cánh Hậu" if p["san"].startswith("O-O-O") else "Nhập thành cánh Vua"
+    elif p.get("capture"):
+        ep = " (bắt tốt qua đường)" if p["capture"]["square"] != m["to"] else ""
+        s = f"{pc} {m['from']} ăn {NAME_VI[p['capture']['type']]} {p['capture']['square']}{ep}"
+    else:
+        s = f"{pc} {m['from']} lên {m['to']}"
+    if p.get("promotion"):
+        s += f", phong cấp thành {NAME_VI[p['promotion']]}"
+    if p.get("mate"):
+        s += " — chiếu hết!"
+    elif p.get("check"):
+        s += ", chiếu Vua"
+    return s
+
+
+def _eval(pa: dict | None) -> dict | None:
+    if not pa:
+        return None
+    return E.eval_after(pa.get("white_cp_after"), pa.get("white_mate_after"), pa["side"] == "white")
+
+
+def move_events(ep: dict, an: dict, game_id: str, commentary_by_ply: dict | None = None) -> list[dict]:
+    an_by = {p["ply"]: p for p in an["plies"]}
+    live = [p for p in ep["plies"] if p["t0"] >= 0]
+    out = []
+    prev_eval = None
+    first = live[0]["ply"] if live else 1
+    if first - 1 in an_by:
+        prev_eval = _eval(an_by[first - 1])
+    for i, p in enumerate(live):
+        m = p["moves"][0]
+        pa = an_by.get(p["ply"])
+        nxt = an_by.get(p["ply"] + 1)
+        imp = impact_time(p)
+        board = chess.Board(p["fen_after"])
+        check_sq = chess.square_name(board.king(board.turn)) if board.is_check() else None
+        anims = []
+        for mv in p["moves"]:
+            ch = next(x for x in ep["pieces"] if x["id"] == mv["id"])
+            anims.append({"from": mv["from"], "to": mv["to"], "piece": ch["type"], "color": ch["color"]})
+        ev_after = _eval(pa)
+        motifs = [writer.MOTIF_VI.get(x["type"], x["type"]).split(" (")[0] for x in (pa or {}).get("motifs", [])
+                  if x["type"] not in ("castling", "checkmate")]
+        end = live[i + 1]["t0"] if i + 1 < len(live) else ep["duration"]
+        out.append({
+            "game_id": game_id, "move_id": f"{game_id}:{p['ply']}", "ply": p["ply"], "san": p["san"], "uci": p["uci"],
+            "color": p["color"], "fen_before": p["fen_before"], "fen_after": p["fen_after"],
+            "from_square": m["from"], "to_square": m["to"],
+            "captured_square": p["capture"]["square"] if p.get("capture") else None,
+            "piece_id": m["id"], "captured_piece_id": p["capture"]["id"] if p.get("capture") else None,
+            "piece": p["piece"], "move_type": ("castle" if p["kind"] == "castle" else "promotion" if p.get("promotion")
+                                               else "en_passant" if p.get("capture") and p["capture"]["square"] != m["to"]
+                                               else "capture" if p.get("capture") else "move"),
+            "check": bool(p.get("check")), "mate": bool(p.get("mate")), "check_square": check_sq,
+            "evaluation_before": prev_eval, "evaluation_after": ev_after,
+            "eval_before": prev_eval, "eval_after": ev_after,
+            "depth_after": (nxt or pa or {}).get("depth"), "best_san": (pa or {}).get("best_san"),
+            "label": (pa or {}).get("label"), "motifs_vi": motifs,
+            "commentary": (commentary_by_ply or {}).get(p["ply"], []),
+            "animation_id": ("attack_" + p["piece"] if p.get("capture") else "castle" if p["kind"] == "castle"
+                             else "leap" if p["piece"] == "n" else "walk"),
+            "start_time": p["t0"], "impact_time": imp, "end_time": round(end, 3),
+            # 2D sync: a quiet move starts on the 2D board when the 3D warrior starts walking (0.3-0.7 s glide);
+            # a capture lands on the 2D board exactly at the 3D impact (the victim vanishes in both at once) and its
+            # squares are marked from the moment the 3D attacker sets off (highlight_t0)
+            "anim_t0": round(imp - anim_2d(p), 3) if p.get("capture") else round(p["t0"], 3),
+            "anim_t1": round(imp, 3) if p.get("capture") else round(min(imp, p["t0"] + anim_2d(p)), 3),
+            "highlight_t0": round(p["t0"], 3), "anims": anims, "vi": vi_move(p),
+        })
+        prev_eval = ev_after
+    return out
+
+
+
+# ---- occlusion-aware angle choice (mirrors camera.js `around`; deterministic, computed from the board state)
+# strike distance, mirrors choreo.js REACH + BODY (attacker reach plus the victim's body radius)
+_REACH = {"p": 0.92, "n": 1.45, "b": 1.3, "r": 0.96, "q": 1.1, "k": 0.96}
+_BODY = {"p": 0.0, "n": 0.2, "b": 0.03, "r": 0.06, "q": 0.03, "k": 0.05}
+
+
+def _xz(sq: str) -> tuple[float, float]:
+    return ("abcdefgh".index(sq[0]) - 3.5, 3.5 - (int(sq[1]) - 1))
+
+
+def _around(c, fw, a, r):
+    px, pz = -fw[1], fw[0]
+    return (c[0] + (fw[0] * math.cos(a) + px * math.sin(a)) * r, c[1] + (fw[1] * math.cos(a) + pz * math.sin(a)) * r)
+
+
+def _unit(dx, dz, fallback):
+    n = math.hypot(dx, dz)
+    return (dx / n, dz / n) if n > 1e-6 else fallback
+
+
+def _blockers(cam, tgt, others) -> float:
+    """Penalty for other pieces inside the portrait frame and nearer than the subject (they would cover it or crowd
+    the foreground). Horizontal half-angle of the 528x902 panel at fov 44-46 is about 14 degrees."""
+    tx, tz = tgt[0] - cam[0], tgt[1] - cam[1]
+    dt = math.hypot(tx, tz) or 1e-9
+    half = math.radians(14.5)
+    pen = 0.0
+    for ox, oz in others:
+        dx, dz = ox - cam[0], oz - cam[1]
+        d = math.hypot(dx, dz)
+        if d < 0.45:
+            pen += 4.0                                   # camera inside a warrior
+            continue
+        if d > dt + 0.95:
+            continue                                     # well behind the subjects: background, fine
+        ang = math.acos(max(-1.0, min(1.0, (dx * tx + dz * tz) / (d * dt))))
+        lim = half + math.atan(0.34 / d)
+        if ang < lim:                                    # in front covers the subject; just behind merges with it
+            pen += (1.0 + max(0.0, dt - d)) * (1.0 - ang / lim) * (1.0 if d < dt else 0.6)
+    if abs(cam[0]) > 9 or abs(cam[1]) > 9:
+        pen += 5
+    return pen
+
+
+def _pick_angle(center_pts, fw, r, cands, others, pref):
+    best = None
+    for a in cands:
+        pen = sum(_blockers(_around(c, fw, a, r), c, others) for c in center_pts)
+        key = (round(pen, 3), abs(abs(a) - abs(pref)), 0 if (a >= 0) == (pref >= 0) else 1)
+        if best is None or key < best[0]:
+            best = (key, a)
+    return best[1]
+
+
+# ------------------------------------------------------------------ 3D battle panel director
+def battle_shots(ep: dict, events: list[dict]) -> list[dict]:
+    """Portrait cinematic camera for the left panel. The 2D board carries the chess information, so this camera
+    stays on the warriors: track the mover, over-the-shoulder / reverse angle on captures, low hero after impact,
+    king close-up on check and mate, slow arcs on quiet holds (cut every <= 4 s)."""
+    shots = []
+    pieces = {p["id"]: p for p in ep["pieces"]}
+    intro = ep["plies"][0]["t0"] if False else (events[0]["start_time"] if events else ep["duration"])
+    shots.append({"t0": 0, "t1": min(2.4, intro), "shot": "establishing", "params": {"side": "w"}})
+    if intro > 2.4:
+        k = [x for x in ep["pieces"] if x["type"] == "k" and x["color"] == "w"][0]
+        shots.append({"t0": 2.4, "t1": intro - 0.2, "shot": "bt_idle", "params": {"piece": k["id"], "focus": k["square"], "h": PIECE_HEIGHT["k"], "a0": 0.6, "side": "w"}})
+    alt = 0
+    for i, e in enumerate(events):
+        t0, imp, end = e["start_time"], e["impact_time"], e["end_time"]
+        ply = next(p for p in ep["plies"] if p["ply"] == e["ply"])
+        t1 = ply["t1"]
+        h = PIECE_HEIGHT[e["piece"]]
+        fr, to = e["from_square"], e["to_square"]
+        sgn = 1 if e["color"] == "w" else -1
+        before, after = _squares_after(ep, e["ply"] - 1), _squares_after(ep, e["ply"])
+        mover, victim = e["piece_id"], e["captured_piece_id"]
+        others_b = [_xz(q) for pid, q in before.items() if pid not in (mover, victim)]
+        others_a = [_xz(q) for pid, q in after.items() if pid != mover]
+        A, B = _xz(fr), _xz(to)
+        fw = _unit(B[0] - A[0], B[1] - A[1], (0.0, -sgn))
+        front = (0.0, -float(sgn))
+        base = {"piece": mover, "from": fr, "to": to, "h": h, "side": e["color"]}
+        pre = max(0.0, t0 - 0.25)
+        pref = 0.62 if (alt if victim else i) % 2 == 0 else -0.62
+        if victim:
+            V = _xz(e["captured_square"])
+            path = [A, (A[0] + (V[0] - A[0]) * 0.4, A[1] + (V[1] - A[1]) * 0.4)]
+        else:
+            path = [A, ((A[0] + B[0]) / 2, (A[1] + B[1]) / 2), B]
+        a_trk = _pick_angle(path, fw, 1.5 + 0.75 * h, [0.62, -0.62, 0.35, -0.35, 0.9, -0.9, 1.2, -1.2], others_b, pref)
+        if victim:
+            vic = pieces[victim]["type"]
+            hd = max(h, PIECE_HEIGHT[vic])
+            fwv = _unit(V[0] - A[0], V[1] - A[1], fw)
+            reach = _REACH[e["piece"]] + _BODY[vic]
+            dv = math.hypot(V[0] - A[0], V[1] - A[1])
+            Apos = (V[0] - fwv[0] * reach, V[1] - fwv[1] * reach) if dv > reach else A
+            M = (Apos[0] + (V[0] - Apos[0]) * 0.42, Apos[1] + (V[1] - Apos[1]) * 0.42)
+            # portrait two-shot: keep the line of action near the lens axis (0 = over the victim's shoulder onto the
+            # attacker's face, pi = over the attacker's shoulder); a side-on angle pushes both warriors to the edges
+            pd = 0.5 if alt % 2 == 0 else -0.5
+            a_duel = _pick_angle([M], fwv, 2.05 + 0.55 * hd, [0.5, -0.5, 0.72, -0.72, 2.65, -2.65, 0.3, -0.3, 0.95, -0.95], others_b, pd)
+            mid = t0 + (imp - t0) * 0.45
+            shots.append({"t0": pre, "t1": mid, "shot": "bt_track", "params": dict(base, a0=a_trk)})
+            shots.append({"t0": mid, "t1": imp + 0.35, "shot": "bt_duel",
+                          "params": dict(base, victim=victim, vsq=e["captured_square"], hv=PIECE_HEIGHT[vic], a0=a_duel, shake=1)})
+            alt += 1
+            hero_end = min(end, max(t1, imp + 0.35) + 1.6)
+            ph = 0.5 if alt % 2 else -0.5
+            a_hero = _pick_angle([Apos, B], front, 1.35 + 0.6 * h, [ph, -ph, 0.2, -0.2, 0.85, -0.85, 1.15, -1.15], others_a, ph)
+            shots.append({"t0": imp + 0.35, "t1": hero_end, "shot": "bt_hero", "params": dict(base, focus=to, a0=a_hero)})
+            tcur = hero_end
+        else:
+            shots.append({"t0": pre, "t1": t1 + 0.25, "shot": "bt_track", "params": dict(base, a0=a_trk)})
+            tcur = t1 + 0.25
+        if e["check"] or e["mate"]:
+            ks = e["check_square"]
+            kid = next((pid for pid, sq in after.items() if sq == ks), None)
+            dur = 3.2 if e["mate"] else 1.8
+            kc = "b" if e["color"] == "w" else "w"
+            K = _xz(ks)
+            others_k = [_xz(q) for pid, q in after.items() if pid != kid]
+            a_k = _pick_angle([K], (0.0, 1.0 if kc == "b" else -1.0), 1.55 + 0.6 * PIECE_HEIGHT["k"],
+                              [0.45, -0.45, 0.2, -0.2, 0.8, -0.8, 1.1, -1.1], others_k, 0.45 if i % 2 else -0.45)
+            shots.append({"t0": tcur, "t1": min(end, tcur + dur), "shot": "bt_king",
+                          "params": {"piece": kid, "focus": ks, "side": kc, "h": PIECE_HEIGHT["k"], "a0": a_k}})
+            tcur = min(end, tcur + dur)
+            if e["mate"] and end > tcur + 0.5:
+                # the portrait panel has no room for a crowd pan (it shows sky): hold on the mating warrior instead
+                shots.append({"t0": tcur, "t1": min(end, tcur + 4.0), "shot": "bt_hero",
+                              "params": dict(base, focus=to, a0=_pick_angle([B], front, 1.35 + 0.6 * h, [0.5, -0.5, 0.2, -0.2, 0.85, -0.85], others_a, 0.5))})
+                tcur = min(end, tcur + 4.0)
+        # quiet hold: slow arcs in front of the piece that just moved, a new angle every <= 4 s
+        k = 0
+        while tcur < end - 0.05:
+            seg_end = min(end, tcur + 4.0)
+            pi = 0.7 * (k + 1) * (1 if i % 2 else -1)
+            pi = max(-1.3, min(1.3, pi))
+            a_idle = _pick_angle([B], front, 1.9 + 0.65 * h, [pi, -pi, 0.3, -0.3, 0.75, -0.75, 1.1, -1.1], others_a, pi)
+            shots.append({"t0": tcur, "t1": seg_end, "shot": "bt_idle",
+                          "params": {"piece": mover, "focus": to, "h": h, "side": e["color"], "a0": a_idle}})
+            tcur = seg_end
+            k += 1
+    shots.sort(key=lambda s: s["t0"])
+    out = []
+    for s in shots:
+        if out and s["t0"] < out[-1]["t1"]:
+            out[-1]["t1"] = s["t0"]
+        if out and out[-1]["t1"] - out[-1]["t0"] < 0.05:
+            out.pop()
+        out.append(dict(s, t0=round(s["t0"], 3), t1=round(s["t1"], 3)))
+    if out and out[-1]["t1"] < ep["duration"]:
+        out[-1]["t1"] = ep["duration"] + 1
+    return out
+
+
+def _squares_after(ep: dict, ply: int) -> dict:
+    sq = {p["id"]: p["square"] for p in ep["pieces"]}
+    for p in ep["plies"]:
+        if p["ply"] > ply:
+            break
+        if p.get("capture"):
+            sq.pop(p["capture"]["id"], None)
+        for m in p["moves"]:
+            sq[m["id"]] = m["to"]
+    return sq
+
+
+def battle_plan(ep: dict, events: list[dict]) -> dict:
+    b = copy.deepcopy(ep)
+    w, h = LAYOUT["hole"][2], LAYOUT["hole"][3]
+    b.update(width=w, height=h, aspect="battle", noHud=True, coords="none", shots=battle_shots(ep, events))
+    b["overlays"] = []          # no board decals in the cinematic panel; the 2D board shows the chess
+    b["hud"] = {"plates": False, "brand": False, "evalbar": False, "captions": [], "titles": [], "panels": [], "moves": []}
+    return b
+
+
+# ------------------------------------------------------------------ UI plan
+def ui_plan(ep: dict, events: list[dict], an: dict, meta: dict, theme: str, *, prior: list[dict] | None = None,
+            pv_blocks: list | None = None, arrows: list | None = None) -> dict:
+    first = events[0] if events else None
+    return {
+        "width": 1920, "height": 1080, "fps": ep.get("fps", 30), "duration": ep["duration"], "theme": theme,
+        "layout": LAYOUT, "meta": meta, "start_fen": first["fen_before"] if first else ep["start_fen"],
+        "eval_start": first["eval_before"] if first else None, "events": events, "prior": prior or [],
+        "captions": ep["hud"].get("captions", []), "arrows": arrows or [], "pv_blocks": pv_blocks or [],
+        "cards": [{"t0": t["t0"], "t1": t["t1"], "title": t["title"], "sub": t.get("sub", "")}
+                  for t in ep["hud"].get("titles", []) if t["t0"] > (events[-1]["impact_time"] if events else 0)],
+    }
+
+
+def analysis_overlays(ep: dict, events: list[dict], an: dict, key_plies: list[int]) -> tuple[list, list]:
+    """Arrows and PV blocks for key moments. Played moves never get an arrow (the board animates them);
+    engine alternatives are green, variations blue dashed and labelled as not yet played."""
+    an_by = {p["ply"]: p for p in an["plies"]}
+    arrows, blocks = [], []
+    for e in events:
+        if e["ply"] not in key_plies:
+            continue
+        pa = an_by.get(e["ply"])
+        if not pa:
+            continue
+        hs, he = e["impact_time"] + 0.6, e["end_time"] - 0.3
+        if he - hs < 1.2:
+            continue
+        if pa.get("best_uci") and pa["best_uci"] != pa["uci"] and pa.get("label") in ("mistake", "blunder", "inaccuracy"):
+            arrows.append({"t0": hs, "t1": he, "from": pa["best_uci"][:2], "to": pa["best_uci"][2:4], "kind": "best"})
+            continue
+        b = chess.Board(e["fen_after"])
+        sans = []
+        for u in (pa.get("played_pv") or [])[1:5]:
+            mv = chess.Move.from_uci(u)
+            if mv not in b.legal_moves:
+                break
+            sans.append(b.san(mv)); b.push(mv)
+        if sans:
+            pv = (pa.get("played_pv") or [])[1]
+            arrows.append({"t0": hs, "t1": he, "from": pv[:2], "to": pv[2:4], "kind": "line"})
+            n0 = (e["ply"] + 1 + 1) // 2
+            blocks.append({"t0": hs, "t1": he, "text": " ".join(sans)})
+    return arrows, blocks
+
+
+def build(ep_dir: Path, game_id: str, meta: dict, theme: str = "imperial_gold") -> dict:
+    ep = json.loads((ep_dir / "episode.json").read_text())
+    an = json.loads((ROOT / "evidence" / "analysis" / f"{game_id}.json").read_text())
+    script = json.loads((ep_dir / "script.json").read_text()) if (ep_dir / "script.json").exists() else {"lines": []}
+    by_ply = {}
+    for l in script.get("lines", []):
+        if l.get("anchor") == "ply":
+            by_ply.setdefault(l["ply"], []).append(l.get("id"))
+    events = move_events(ep, an, game_id, by_ply)
+    info = json.loads((ep_dir / "plan_info.json").read_text()) if (ep_dir / "plan_info.json").exists() else {}
+    keys = [k["ply"] for k in info.get("key_moments", [])]
+    arrows, blocks = analysis_overlays(ep, events, an, keys)
+    lo = events[0]["ply"] if events else 1
+    prior = [{"ply": p["ply"], "san": p["san"]} for p in an["plies"] if p["ply"] < lo][-6:]
+    out = ep_dir / "v3"
+    out.mkdir(exist_ok=True)
+    (out / "timeline.json").write_text(json.dumps({"game_id": game_id, "fps": ep.get("fps", 30), "events": events},
+                                                  ensure_ascii=False, indent=1))
+    ui = ui_plan(ep, events, an, meta, theme, prior=prior, pv_blocks=blocks, arrows=arrows)
+    (out / "ui.json").write_text(json.dumps(ui, ensure_ascii=False))
+    bp = battle_plan(ep, events)
+    (out / "battle.json").write_text(json.dumps(bp, ensure_ascii=False))
+    return {"events": len(events), "duration": ep["duration"], "battle_shots": len(bp["shots"]), "arrows": len(arrows)}

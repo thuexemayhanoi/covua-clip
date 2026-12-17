@@ -38,7 +38,7 @@ function serve() {
   });
 }
 
-async function openPage(width, height) {
+async function openPage(width, height, pageName = 'arena') {
   const srv = await serve();
   const port = srv.address().port;
   const browser = await chromium.launch({
@@ -48,7 +48,7 @@ async function openPage(width, height) {
   const page = await browser.newPage({ viewport: { width: Math.min(width, 1920), height: Math.min(height, 1920) } });
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.error('[page]', m.type(), m.text().slice(0, 300)); });
   page.on('pageerror', (e) => console.error('[pageerror]', e.message));
-  await page.goto(`http://127.0.0.1:${port}/arena/index.html`);
+  await page.goto(`http://127.0.0.1:${port}/${pageName}/index.html`);
   await page.waitForFunction('window.pageReady === true', null, { timeout: 120000 });
   return { srv, browser, page };
 }
@@ -59,7 +59,7 @@ async function main() {
   const t0 = Date.now();
   if (cmd === 'frames' || cmd === 'still') {
     const ep = JSON.parse(fs.readFileSync(opt.episode, 'utf8'));
-    const { srv, browser, page } = await openPage(ep.width, ep.height);
+    const { srv, browser, page } = await openPage(ep.width, ep.height, opt.page || 'arena');
     const info = await page.evaluate((e) => window.setup(e), ep);
     const tSetup = (Date.now() - t0) / 1000;
     if (cmd === 'still') {
@@ -101,6 +101,15 @@ async function main() {
       const n = end - start + 1;
       console.log(JSON.stringify({ out: opt.out, frames: n, setup_s: tSetup, render_s: tRender / 1000, s_per_frame: tRender / 1000 / n, ...info }));
     }
+    await browser.close(); srv.close();
+  } else if (cmd === 'probe') {
+    // V3 sync probe: impact times used by the 3D choreographer for this plan
+    const ep = JSON.parse(fs.readFileSync(opt.episode, 'utf8'));
+    const { srv, browser, page } = await openPage(Math.min(ep.width, 640), Math.min(ep.height, 640), 'arena');
+    await page.evaluate((e) => window.setup(Object.assign(e, { width: 64, height: 64, shadows: false })), ep);
+    const res = await page.evaluate(() => window.impactProbe());
+    fs.writeFileSync(opt.out, JSON.stringify(res, null, 1));
+    console.log(JSON.stringify({ probe: opt.out, impacts: res.length }));
     await browser.close(); srv.close();
   } else if (cmd === 'gallery') {
     const W = parseInt(opt.width || '1920', 10), H = parseInt(opt.height || '1080', 10);

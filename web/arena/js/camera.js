@@ -18,9 +18,24 @@ export const SHOT_TYPES = {
   dolly_in: { vi: 'Đẩy máy vào ô then chốt', board: true },
   king_close: { vi: 'Cận cảnh Vua (chiếu / chiếu hết)', board: false },
   crowd_sweep: { vi: 'Lia khán đài', board: false },
+  bt_track: { vi: 'V3: bám theo chiến binh (3/4 phía trước)', board: false },
+  bt_duel: { vi: 'V3: hai người qua vai trong đòn đánh', board: false },
+  bt_hero: { vi: 'V3: góc thấp tôn vinh người thắng', board: false },
+  bt_king: { vi: 'V3: cận Vua bị chiếu / chiếu hết', board: false },
+  bt_idle: { vi: 'V3: vòng cung chậm khi chờ nước', board: false },
 };
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
+// unit travel direction (xz) of a move; falls back to the player's forward direction
+function dirXZ(from, to, side) {
+  if (from && to && from !== to) { const a = sqToVec(from), b = sqToVec(to); const d = V(b.x - a.x, 0, b.z - a.z); if (d.length() > 1e-6) return d.normalize(); }
+  return V(0, 0, -side);
+}
+// point at angle a (radians, 0 = straight ahead) and distance r around c, relative to facing fw, at height y
+function around(c, fw, a, r, y) {
+  const perp = V(-fw.z, 0, fw.x);
+  return V(c.x + (fw.x * Math.cos(a) + perp.x * Math.sin(a)) * r, y, c.z + (fw.z * Math.cos(a) + perp.z * Math.sin(a)) * r);
+}
 
 export class CameraDirector {
   constructor(camera, aspect) {
@@ -124,6 +139,54 @@ export class CameraDirector {
         pos = V(Math.sin(a) * 6, 2.2, Math.cos(a) * 6);
         tgt = V(Math.sin(a + 0.9) * 30, 9, Math.cos(a + 0.9) * 30);
         fov = P ? 70 : 50;
+        break;
+      }
+      // ---- V3 battle panel (portrait, left third of the broadcast frame): cinematic shots on the warriors ----
+      case 'bt_track': {   // 3/4 front of the moving piece, travelling with it (we see the warrior's face as it advances)
+        const fp = ctx.piecePos(p.piece) || sqToVec(p.to || 'e4');
+        const fw = dirXZ(p.from, p.to, side);
+        const h = p.h ?? 1.0, r = 1.5 + 0.75 * h, a = (p.a0 ?? 0.62) + 0.08 * u;
+        pos = around(fp, fw, a, r, 0.62 * h + 0.3);
+        tgt = fp.clone().add(V(0, 0.55 * h, 0));
+        fov = 44;
+        break;
+      }
+      case 'bt_duel': {    // two-shot on the strike: from the attacker's front quarter, the victim beside and beyond it
+        const A = ctx.piecePos(p.piece) || sqToVec(p.from);
+        const Vp = ctx.piecePos(p.victim) || sqToVec(p.vsq);
+        let fw = V(Vp.x - A.x, 0, Vp.z - A.z);
+        if (fw.length() < 0.3) fw = dirXZ(p.from, p.to, side); else fw.normalize();
+        const h = Math.max(p.h ?? 1, p.hv ?? 1);
+        const a0 = p.a0 ?? (p.reverse ? -1.05 : 1.05);
+        const a = a0 + Math.sign(a0) * 0.1 * u, r = 2.05 + 0.55 * h - 0.25 * u;   // slow push during the strike
+        const M = A.clone().lerp(Vp, 0.42);
+        pos = around(M, fw, a, r, 0.78 * h + 0.42);
+        tgt = M.clone().add(V(0, 0.46 * h, 0));
+        fov = 46;
+        break;
+      }
+      case 'bt_hero': {    // low angle from the winner's front after the impact
+        const fp = ctx.piecePos(p.piece) || f;
+        const h = p.h ?? 1.0;
+        pos = around(fp, V(0, 0, -side), (p.a0 ?? 0.4) - u * 0.3, 1.35 + 0.6 * h, 0.28);
+        tgt = V(fp.x, 0.64 * h, fp.z);
+        fov = 50;
+        break;
+      }
+      case 'bt_king': {    // check / mate: the threatened king from its front quarter, slow push in
+        const fp = ctx.piecePos(p.piece) || f;
+        const h = p.h ?? 1.32;
+        pos = around(fp, V(0, 0, -side), (p.a0 ?? 0.45) + 0.2 * u, 1.55 + 0.6 * h - 0.25 * u, 0.62 * h + 0.3);
+        tgt = V(fp.x, 0.6 * h, fp.z);
+        fov = 42;
+        break;
+      }
+      case 'bt_idle': {    // slow arc in front of a piece between moves
+        const fp = ctx.piecePos(p.piece) || f;
+        const h = p.h ?? 1.0;
+        pos = around(fp, V(0, 0, -side), (p.a0 ?? 0.6) + u * 0.32, 1.9 + 0.65 * h, 0.75 + 0.32 * h);
+        tgt = V(fp.x, 0.52 * h, fp.z);
+        fov = 44;
         break;
       }
       default:

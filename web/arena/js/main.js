@@ -91,11 +91,22 @@ window.renderAt = function (t, quality = 0.9) {
   const ctx = { piecePos: (id) => (id && S.chars[id] && S.chars[id].object.visible) ? S.chars[id].object.position.clone() : null };
   director.apply(s.shot, u, s.t1 - s.t0, s.params || {}, ctx);
   if (S.ep.coords === 'near') board.nearCoords(camera.position);
+  else if (S.ep.coords === 'none') board.hideCoords();
   renderer.render(scene, camera);
-  const out = hud.compose(renderer.domElement, t);
+  // V3 battle panel: the 3D layer is composited into the broadcast frame, so it carries no HUD of its own
+  const out = S.ep.noHud ? renderer.domElement : hud.compose(renderer.domElement, t);
   const cov = director.boardCoverage();
-  window.lastStats = { t, shot: s.shot, boardInside: cov.inside, boardArea: cov.area, triangles: renderer.info.render.triangles, calls: renderer.info.render.calls };
+  window.lastStats = { t, shot: s.shot, boardInside: cov.inside, boardArea: cov.area, triangles: renderer.info.render.triangles, calls: renderer.info.render.calls,
+    cam: camera.position.toArray().map(v => +v.toFixed(2)),
+    subj: [s.params?.piece, s.params?.victim].filter(Boolean).map(id => S.chars[id]?.object.position.toArray().map(v => +v.toFixed(2))) };
   return out.toDataURL('image/jpeg', quality);
+};
+
+// V3 sync probe: impact times the choreographer actually uses (compared with timeline.json by QA)
+window.impactProbe = function () {
+  const out = [];
+  for (const [id, acts] of Object.entries(S.choreo.actions)) for (const a of acts) if (a.kind === 'victim') out.push({ victim: id, t0: a.t0, tImpact: a.tImpact });
+  return out.sort((a, b) => a.t0 - b.t0);
 };
 
 // ---------- character library tools (gallery stills + GLB export) ----------

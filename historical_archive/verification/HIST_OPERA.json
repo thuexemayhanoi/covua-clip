@@ -1,0 +1,61 @@
+{
+ "id": "HIST_OPERA",
+ "primary_source": {
+  "kind": "repo_pgn",
+  "path": "chess_database/data/historical_games.pgn",
+  "index": 1,
+  "sha256": "f09c57531960aa98ea8f81a660cb0dcbb29053cd2a1614ef7b37d911e5eeea7b"
+ },
+ "cross_checks": [
+  {
+   "kind": "wikipedia",
+   "page": "Opera Game",
+   "revid": 1380604660,
+   "revision_timestamp": "2026-10-16T19:43:42Z",
+   "wikitext_sha256": "73429677ae2606143dce7ff69304f948591281907a48b048c20e1547344058e7",
+   "method": "SAN moves read from the bold move text of the 'The game' section",
+   "plies": 33,
+   "status": "identical"
+  }
+ ],
+ "verification_level": "two_sources_identical",
+ "moves_sha256": "82d5d7bae06425a7bdd2c4a2217fd29df71fba1225e47ed1c6e790182924b725",
+ "facts": [
+  {
+   "claim": "Ván đấu diễn ra ở Paris năm 1858 (tháng 10 hoặc 11)",
+   "used_in": [
+    "ui.line2",
+    "narration L001"
+   ],
+   "evidence": "was a [[chess]] game played in October or November 1858 at the [[Salle Ventadour]] in Paris",
+   "verified": true
+  },
+  {
+   "claim": "Địa điểm: Salle Ventadour (nhà hát opera), Paris",
+   "used_in": [
+    "ui.event",
+    "ui.line2"
+   ],
+   "evidence": "played in October or November 1858 at the [[Salle Ventadour]] in Paris",
+   "verified": true
+  },
+  {
+   "claim": "Trắng: Paul Morphy; Đen: Công tước Karl (Brunswick) và Bá tước Isouard cùng cầm quân",
+   "used_in": [
+    "ui.players",
+    "narration L001"
+   ],
+   "evidence": "Duke Karl and Count Isouard jointly deciding each move for the black pieces, while Morphy controlled the white pieces by himself",
+   "verified": true
+  },
+  {
+   "claim": "Kết quả 1-0, Trắng chiếu hết ở nước 17 (Rd8#)",
+   "used_in": [
+    "ui.result_card",
+    "narration outro"
+   ],
+   "evidence": "17. Rd8{{chessAN|#}} {{chessAN|1–0}}",
+   "verified": true
+  }
+ ]
+}
