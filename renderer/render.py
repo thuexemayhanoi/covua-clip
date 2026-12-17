@@ -18,6 +18,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from copyright_guard import preflight, finalize_mux
+
 ROOT = Path(__file__).resolve().parents[1]
 CAPTURE = ROOT / "renderer" / "capture.mjs"
 
@@ -41,6 +43,7 @@ def render_segment(ep_path: Path, seg_dir: Path, i: int, a: int, b: int, crf: in
 
 def render(ep_path: Path, out: Path, audio: Path | None, workers: int = 2, seg: int = 240, frames: tuple[int, int] | None = None,
            crf: int = 18, preset: str = "faster", srt: Path | None = None) -> dict:
+    preflight(out)  # Fail before using CPU or replacing any older video.
     ep = json.loads(ep_path.read_text())
     fps = ep.get("fps", 30)
     total = int(math.ceil(ep["duration"] * fps))
@@ -79,8 +82,10 @@ def render(ep_path: Path, out: Path, audio: Path | None, workers: int = 2, seg: 
     if srt:
         cmd += ["-map", f"{2 if audio else 1}:0", "-c:s", "mov_text", "-metadata:s:s:0", "language=vie"]
     # explicit length = the rendered frames; never -shortest (a subtitle stream ends at the last caption and would cut the video)
-    cmd += ["-c:v", "copy", "-t", f"{(b0 - a0 + 1) / fps:.3f}", "-movflags", "+faststart", str(out)]
-    subprocess.run(cmd, check=True)
+    cmd += ["-c:v", "copy", "-t", f"{(b0 - a0 + 1) / fps:.3f}", "-movflags", "+faststart"]
+    protected_start = time.monotonic()
+    copyright_id = finalize_mux(cmd, out, episode=ep.get("id") or out.stem)
+    copyright_s = time.monotonic() - protected_start
     # aggregate stats
     sp = []
     cov = []
@@ -97,7 +102,8 @@ def render(ep_path: Path, out: Path, audio: Path | None, workers: int = 2, seg: 
               "s_per_frame_single": round(sum(sp) / len(sp), 3) if sp else None,
               "board_visible_pct": round(100 * sum(1 for c in cov if c[1] >= 0.5) / len(cov), 1) if cov else None,
               "board_readable_pct": round(100 * sum(1 for c in cov if c[1] >= 0.5 and c[2] >= 0.08) / len(cov), 1) if cov else None,
-              "resumed_segments": sum(1 for r in results if r.get("skipped"))}
+              "resumed_segments": sum(1 for r in results if r.get("skipped")),
+              "copyright_video_id": copyright_id, "copyright_mux_s": round(copyright_s, 1)}
     (seg_dir / "render_report.json").write_text(json.dumps(report, indent=1))
     return report
 

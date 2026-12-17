@@ -21,6 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from cinematic_engine.v3_compose import CAPTURE, ROOT, _node_env
+from copyright_guard import preflight, finalize_mux
 
 WORK = ROOT / "work"
 
@@ -80,6 +81,7 @@ def render_layer(plan: Path, page: str, seg_dir: Path, workers: int, seg: int, c
 
 def composite(ui: Path, battle: Path, hole: list[int], audio: Path | None, srt: Path | None, out: Path, duration: float,
               crf: int = 17, preset: str = "medium") -> dict:
+    preflight(out)
     x, y, w, h = hole
     t0 = time.time()
     cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(ui), "-i", str(battle)]
@@ -95,10 +97,11 @@ def composite(ui: Path, battle: Path, hole: list[int], audio: Path | None, srt: 
         cmd += ["-map", f"{3 if audio else 2}:0", "-c:s", "mov_text", "-metadata:s:s:0", "language=vie"]
     cmd += ["-c:v", "libx264", "-preset", preset, "-crf", str(crf), "-profile:v", "high", "-pix_fmt", "yuv420p",
             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-r", "30",
-            "-t", f"{duration:.3f}", "-movflags", "+faststart", str(out)]
+            "-t", f"{duration:.3f}", "-movflags", "+faststart"]
     out.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(cmd, check=True)
-    return {"out": str(out), "wall_s": round(time.time() - t0, 1), "bytes": out.stat().st_size}
+    copyright_id = finalize_mux(cmd, out)
+    return {"out": str(out), "wall_s": round(time.time() - t0, 1), "bytes": out.stat().st_size,
+            "copyright_video_id": copyright_id}
 
 
 def impact_times(tl_p: Path) -> dict[int, float]:
@@ -109,6 +112,8 @@ def impact_times(tl_p: Path) -> dict[int, float]:
 
 
 def run(ep_id: str, workers: int = 3, seg: int = 240, out: Path | None = None) -> dict:
+    out = out or (ROOT / "out" / f"{ep_id}.mp4")
+    preflight(out)
     ep_dir = WORK / "episodes" / ep_id
     v3 = ep_dir / "v3"
     ui_plan, battle_plan = v3 / "ui.json", v3 / "battle.json"
@@ -127,7 +132,6 @@ def run(ep_id: str, workers: int = 3, seg: int = 240, out: Path | None = None) -
     report = {"ep": ep_id, "layers": {}}
     report["layers"]["battle"] = render_layer(battle_plan, "arena", WORK / "render" / f"{ep_id}_v3_battle", workers, seg, crf=16)
     report["layers"]["ui"] = render_layer(ui_plan, "broadcast", WORK / "render" / f"{ep_id}_v3_ui", workers, seg, crf=14)
-    out = out or (ROOT / "out" / f"{ep_id}.mp4")
     srt = ep_dir / "subtitles.srt"
     report["composite"] = composite(Path(report["layers"]["ui"]["video"]), Path(report["layers"]["battle"]["video"]),
                                     ui["layout"]["hole"], audio, srt if srt.exists() else None, out, ui["duration"])

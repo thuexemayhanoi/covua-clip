@@ -161,6 +161,12 @@ def run_pipeline(job: dict) -> dict:
     ep, game = job["ep"], job["game"]
     ep_dir = WORK / "episodes" / ep
     kind = job.get("kind", "long")
+    from copyright_guard import preflight, verified_id
+    target = OUT / f"{ep}.mp4"
+    if target.exists():
+        verified_id(target)  # Cached older/unsealed outputs cannot progress toward release.
+    else:
+        preflight(target)  # No engine/API expense before private configuration is ready.
     ensure_analysis(game, job)
     # 1) commentary + TTS + episode timeline
     if not (ep_dir / "episode.json").exists():
@@ -191,6 +197,7 @@ def run_pipeline(job: dict) -> dict:
         log_stage(job, "render", "done", wall_s=rep["wall_s"], s_per_frame=rep["s_per_frame_single"], board=rep["board_readable_pct"])
     else:
         log_stage(job, "render", "cached")
+    log_stage(job, "copyright", "VERIFIED", video_id=verified_id(mp4))
     # 4) QA
     from quality_control.qa import run_qa
     q = run_qa(mp4, ep_dir / "episode.json", kind=kind, record=source_record(game),
