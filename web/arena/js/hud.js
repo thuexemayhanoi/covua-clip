@@ -26,6 +26,20 @@ function wrap(g, text, maxW) {
   return lines;
 }
 
+// two lines of similar width instead of a long line and an orphan word (captions)
+function wrapBalanced(g, text, maxW) {
+  const lines = wrap(g, text, maxW);
+  if (lines.length !== 2) return lines;
+  const words = text.split(/\s+/);
+  let best = lines, bestW = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
+    const wa = g.measureText(a).width, wb = g.measureText(b).width;
+    if (wa <= maxW && wb <= maxW && Math.max(wa, wb) < bestW) { bestW = Math.max(wa, wb); best = [a, b]; }
+  }
+  return best;
+}
+
 function lastBefore(arr, t, key = 't') {
   let r = null;
   for (const e of arr || []) { if (e[key] <= t) r = e; else break; }
@@ -142,7 +156,7 @@ export class HUD {
     const k = smooth(seg(t, e.t, e.t + 0.6));
     const p = winProb(prev.cp, prev.mate, prev.mated) * (1 - k) + winProb(e.cp, e.mate, e.mated) * k;
     // mate counts are moves left for the mating side after this ply; '#' once mate is on the board
-    const label = e.mated ? '#' : e.mate !== null && e.mate !== undefined ? `M${Math.abs(e.mate)}` : (Math.abs(e.cp) / 100).toFixed(1);
+    const label = e.mated ? (e.mated === 'w' ? '1-0' : '0-1') : e.mate !== null && e.mate !== undefined ? `M${Math.abs(e.mate)}` : (Math.abs(e.cp) / 100).toFixed(1);
     if (this.portrait) {             // horizontal bar under the black plate: White fills from the left
       const bx = 150 * s, by = 158 * s, bw = this.W - 300 * s, bh = 16 * s;
       roundRect(g, bx - 3 * s, by - 3 * s, bw + 6 * s, bh + 6 * s, 6 * s); g.fillStyle = 'rgba(0,0,0,0.55)'; g.fill();
@@ -178,7 +192,7 @@ export class HUD {
     const m = lastBefore(this.hud.moves, t);
     if (!m || t - m.t > (m.hold || 4.5)) return;
     const g = this.g, s = this.s, W = this.W, H = this.H;
-    const a = clamp((t - m.t) / 0.25) * clamp(((m.hold || 4.5) - (t - m.t)) / 0.4);
+    const a = clamp((t - m.t) / 0.2) * clamp(((m.hold || 4.5) - (t - m.t)) / 0.2);
     g.save(); g.globalAlpha = a;
     g.font = `bold ${Math.round(34 * s)}px "DejaVu Serif"`;
     const text = m.text;
@@ -205,9 +219,9 @@ export class HUD {
     g.save(); g.globalAlpha = a;
     const w = (this.portrait ? 900 : 440) * s;
     const lines = (p.lines || []).filter((ln) => String(ln.text ?? ln).trim() && !/:\s*$/.test(String(ln.text ?? ln)));
-    const h = (70 + lines.length * 40) * s;
+    const h = (66 + lines.length * 38) * s;
     // landscape: tucked against the right edge below the black plate, clear of the board's h-file
-    const x = this.portrait ? (W - w) / 2 : W - w - 18 * s, y = this.portrait ? H * 0.835 : 158 * s;
+    const x = this.portrait ? (W - w) / 2 : W - w - 18 * s, y = this.portrait ? H * 0.855 : 158 * s;
     roundRect(g, x, y, w, h, 12 * s); g.fillStyle = 'rgba(12,10,16,0.82)'; g.fill();
     g.strokeStyle = GOLD; g.lineWidth = 2 * s; g.stroke();
     g.textAlign = 'left'; g.textBaseline = 'top';
@@ -264,10 +278,11 @@ export class HUD {
 
   caption(text, t, cap) {
     const g = this.g, s = this.s, W = this.W, H = this.H;
-    const size = (this.portrait ? 50 : 40) * s;
+    const size = (this.portrait ? 56 : 40) * s;
     g.font = `bold ${Math.round(size)}px "DejaVu Sans"`;
-    const lines = wrap(g, text, W * (this.portrait ? 0.86 : 0.72)).slice(0, 3);
-    const yBase = this.portrait ? H * 0.745 : H - 60 * s - (lines.length - 1) * size * 1.2;
+    const lines = wrapBalanced(g, text, W * (this.portrait ? 0.88 : 0.72)).slice(0, 3);
+    // 9:16: captions sit in the lower third, below the white plate (the space QA vision called empty)
+    const yBase = this.portrait ? H * 0.79 : H - 60 * s - (lines.length - 1) * size * 1.2;
     g.textAlign = 'center'; g.textBaseline = 'middle';
     lines.forEach((ln, i) => {
       const y = yBase + i * size * 1.2;

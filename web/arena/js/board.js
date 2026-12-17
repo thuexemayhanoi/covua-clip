@@ -67,9 +67,10 @@ function labelSprite(ch) {
   g.strokeText(ch, 64, 70); g.fillStyle = '#f2cf6a'; g.fillText(ch, 64, 70);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+  // drawn over the pieces: from the 9:16 camera the rank-8 figures otherwise hide the far file letters (QA vision)
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false, fog: false, toneMapped: false }));
   sp.scale.set(0.36, 0.36, 1);
-  sp.renderOrder = 4;
+  sp.renderOrder = 20;
   return sp;
 }
 

@@ -132,6 +132,7 @@ def move_label(ev: dict) -> str:
 
 # environment key -> short kind (must match web/arena/js/environment.js)
 MIN_SHOT_S = 0.8   # shortest cut the director may produce
+STATIC_SHOTS = {"broadcast_white", "broadcast_black"}   # framing does not depend on params
 
 ENV_KEYS = {"colosseum": "colosseum", "sunset_temple": "temple", "mountain_fortress": "fortress",
             "desert_ruins": "ruins", "night_hall": "night"}
@@ -299,6 +300,9 @@ def auto_shots(ep: dict, plan: dict) -> list:
     # short-form rules (Shorts and the trailer): the board must stay readable >= 85% of a short video,
     # so close-ups are brief and there is no crowd shot
     portrait = ep["aspect"] == "9:16" or ep["duration"] < 75
+    # true vertical video: one fixed camera with White at the bottom. QA vision on the first Shorts flagged side views
+    # (board turned 90 degrees, rank/file labels swapped) and dolly-ins (board pushed under the move card) as unreadable.
+    vertical = ep["aspect"] == "9:16"
     if intro > 0:
         # the crane-down establishing shot hides the board; cap it and show the board for the rest of the intro
         est = min(intro, 2.5 if portrait else 6.0)   # Shorts must show the board almost at once
@@ -306,6 +310,8 @@ def auto_shots(ep: dict, plan: dict) -> list:
         if intro > est:
             shots.append({"t0": est, "t1": intro, "shot": "broadcast_white", "params": {}})
     calm = ["broadcast_white", "broadcast_white", "side_h", "broadcast_white", "orbit", "side_a", "broadcast_white", "top_down"]
+    if vertical:
+        calm = ["broadcast_white"]
     k = 0
     live = [p for p in ep["plies"] if p["t0"] >= 0]
     import chess as _chess
@@ -324,7 +330,8 @@ def auto_shots(ep: dict, plan: dict) -> list:
         m = p["moves"][0]
         side = "w"
         if p.get("mate"):
-            shots.append({"t0": p["t0"], "t1": p["t1"], "shot": "dolly_in", "params": {"focus": m["to"], "side": side}})
+            shots.append({"t0": p["t0"], "t1": p["t1"], "shot": "broadcast_white" if vertical else "dolly_in",
+                          "params": {} if vertical else {"focus": m["to"], "side": side}})
             if portrait:   # Shorts: short king close-up, then straight back to the whole board (no crowd shot)
                 shots.append({"t0": p["t1"], "t1": p["t1"] + 1.8, "shot": "king_close", "params": kc(p, p["color"])})
                 # stable full-board view for the result card (an orbit tilts the board out of a 9:16 frame)
@@ -336,8 +343,9 @@ def auto_shots(ep: dict, plan: dict) -> list:
                 shots.append({"t0": p["t1"] + 5.0, "t1": nxt, "shot": "orbit", "params": {"a0": 0.3, "speed": 0.06}})
             continue
         if p["capture"] and p["decisive"] and portrait:
-            # Shorts: push in on the capture but keep the board in frame (dolly_in stays mostly readable)
-            shots.append({"t0": p["t0"], "t1": p["t1"] + 0.3, "shot": "dolly_in", "params": {"focus": p["capture"]["square"], "side": side}})
+            # short form: push in on the capture but keep the board in frame; 9:16 keeps the fixed camera
+            shots.append({"t0": p["t0"], "t1": p["t1"] + 0.3, "shot": "broadcast_white" if vertical else "dolly_in",
+                          "params": {} if vertical else {"focus": p["capture"]["square"], "side": side}})
             shots.append({"t0": p["t1"] + 0.3, "t1": nxt, "shot": "broadcast_white", "params": {}})
             continue
         if p["capture"] and p["decisive"]:
@@ -387,6 +395,10 @@ def auto_shots(ep: dict, plan: dict) -> list:
     # no flash cuts: a shot shorter than MIN_SHOT_S is absorbed by the shot before it (or after it, at the start)
     merged = []
     for s in out:
+        prev = merged[-1] if merged else None
+        if prev and s["shot"] == prev["shot"] and (s["shot"] in STATIC_SHOTS or s.get("params") == prev.get("params")):
+            prev["t1"] = s["t1"]            # same framing: one continuous shot, not a jump cut
+            continue
         if merged and s["t1"] - s["t0"] < MIN_SHOT_S:
             merged[-1]["t1"] = s["t1"]
             continue

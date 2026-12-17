@@ -44,3 +44,14 @@ def test_no_flash_cuts_in_shot_list():
         durs = [s["t1"] - s["t0"] for s in ep["shots"]]
         assert min(durs) >= E.MIN_SHOT_S - 1e-6, (aspect, min(durs))
         assert all(abs(a["t1"] - b["t0"]) < 1e-6 for a, b in zip(ep["shots"], ep["shots"][1:]))
+
+
+def test_no_back_to_back_identical_static_shots():
+    import chess
+    b = chess.Board()
+    moves = [b.push_san(x).uci() for x in ["e4", "e5", "Nf3", "Nc6", "Bb5", "a6", "Ba4", "Nf6"]]
+    rec = {"start_fen": chess.STARTING_FEN, "moves": moves, "result": "*",
+           "white": {"name": "W", "sub": ""}, "black": {"name": "B", "sub": ""}}
+    ep = E.build(rec, {"aspect": "9:16", "env": "colosseum"})
+    names = [s["shot"] for s in ep["shots"]]
+    assert all(not (a == b and a in E.STATIC_SHOTS) for a, b in zip(names, names[1:])), names

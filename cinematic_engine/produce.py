@@ -44,6 +44,10 @@ def caption_chunks(text: str, t0: float, dur: float, max_words: int = 11) -> lis
         w = s.split()
         while w:
             n = len(w) if len(w) <= max_words else min(max_words, math.ceil(len(w) / math.ceil(len(w) / max_words)))
+            if n < len(w):   # prefer ending a chunk on a clause boundary near the balanced cut
+                cuts = [i + 1 for i in range(max(1, n - 3), min(len(w) - 1, max_words)) if w[i][-1] in ",;:"]
+                if cuts:
+                    n = min(cuts, key=lambda c: abs(c - n))
             chunks.append(" ".join(w[:n]))
             w = w[n:]
     total = sum(len(c.split()) for c in chunks) or 1
@@ -109,7 +113,7 @@ def plan_episode(record: dict, an: dict, script_lines: list[dict], durations: di
     if title:
         # 9:16: the board fills the upper half, so the title card sits in the empty lower third
         titles.append({"t0": 0.3, "t1": intro_s - 0.3, "title": title, "sub": subtitle, "full": False,
-                       "y": 0.84 if aspect == "9:16" else 0.4})
+                       "y": 0.885 if aspect == "9:16" else 0.4})
     if hook:
         titles.append({"t0": 0.2, "t1": min(intro_s, 3.2) - 0.1, "title": hook, "full": False, "y": 0.3, "size": 80})
     plan = {"aspect": aspect, "env": env, "intro_s": intro_s, "outro_s": outro_s, "holds": holds, "decisive": sorted(decisive),
@@ -120,14 +124,14 @@ def plan_episode(record: dict, an: dict, script_lines: list[dict], durations: di
     t = 0.8
     for l in intro:
         placements.append({"t": round(t, 3), "wav": l["wav"], "id": l["id"]})
-        captions += caption_chunks(l["text"], t, durations[l["id"]])
+        captions += caption_chunks(l["text"], t, durations[l["id"]], max_words=7 if ep["aspect"] == "9:16" else 11)
         t += durations[l["id"]] + gap
     for n, lines in sorted(per_ply.items()):
         p = ply_t[n]
         t = p["t0"] + (p["t1"] - p["t0"]) * 0.45
         for l in lines:
             placements.append({"t": round(t, 3), "wav": l["wav"], "id": l["id"]})
-            captions += caption_chunks(l["text"], t, durations[l["id"]])
+            captions += caption_chunks(l["text"], t, durations[l["id"]], max_words=7 if ep["aspect"] == "9:16" else 11)
             t += durations[l["id"]] + gap
         if n in am:
             m = am[n]
@@ -157,7 +161,7 @@ def plan_episode(record: dict, an: dict, script_lines: list[dict], durations: di
     t = ep["duration"] - outro_s + 0.6
     for l in outro:
         placements.append({"t": round(t, 3), "wav": l["wav"], "id": l["id"]})
-        captions += caption_chunks(l["text"], t, durations[l["id"]])
+        captions += caption_chunks(l["text"], t, durations[l["id"]], max_words=7 if ep["aspect"] == "9:16" else 11)
         t += durations[l["id"]] + gap
     ep["overlays"] += overlays
     ep["hud"]["captions"] = captions
@@ -166,7 +170,7 @@ def plan_episode(record: dict, an: dict, script_lines: list[dict], durations: di
     ep["hud"]["titles"].append({"t0": ep["duration"] - outro_s + 0.3, "t1": ep["duration"] - 0.6,
                                 "title": {"1-0": "TRẮNG THẮNG", "0-1": "ĐEN THẮNG", "1/2-1/2": "HÒA"}.get(result, "KẾT THÚC"),
                                 "sub": f"{record['white']['name']} {result} {record['black']['name']}",
-                                "y": 0.84 if ep["aspect"] == "9:16" else 0.3})
+                                "y": 0.885 if ep["aspect"] == "9:16" else 0.3})
     # the result card replaces the last analysis panel instead of drawing over it
     t_res = ep["hud"]["titles"][-1]["t0"]
     ep["hud"]["panels"] = [dict(pn, t1=min(pn["t1"], t_res - 0.2)) for pn in ep["hud"]["panels"] if pn["t0"] < t_res - 0.8]
