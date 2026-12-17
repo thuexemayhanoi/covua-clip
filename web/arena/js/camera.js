@@ -53,7 +53,8 @@ export class CameraDirector {
         // portrait: closer so the board fills ~90% of the frame width (measured with boardCoverage)
         // portrait framing solved numerically: board (with frame) spans y 200..1140 px of 1920, near edge ~97% width,
         // leaving the top for the black plate and the bottom for move banner, white plate and captions
-        pos = P ? V(drift * 0.4, 13.0, 5.5 * s) : V(drift, 10.6, 10.4 * s);
+        // portrait keeps x fixed: a sideways drift yaws the tightly framed board out of the 9:16 frame (QA vision)
+        pos = P ? V(0, 13.0 + drift * 0.12, 5.5 * s) : V(drift, 10.6, 10.4 * s);
         tgt = V(0, -0.4, P ? 2.85 * s : 0.5 * s);
         break;
       }

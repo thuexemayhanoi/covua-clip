@@ -5,7 +5,8 @@ import { clamp, smooth, seg } from './util.js';
 const GOLD = '#e8c25e', IVORY = '#f4ecd8', PURPLE = '#b46cff';
 const GLYPH = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
 
-function winProb(cp, mate) {
+function winProb(cp, mate, mated) {
+  if (mated) return mated === 'w' ? 1 : 0;        // checkmate on the board
   if (mate !== null && mate !== undefined) return mate > 0 ? 1 : 0;
   return 1 / (1 + Math.exp(-0.00368208 * cp));  // logistic map of centipawns (display only)
 }
@@ -139,17 +140,23 @@ export class HUD {
     if (!e) return;
     const prev = (this.hud.evals || []).filter(x => x.t <= t).slice(-2)[0] || e;
     const k = smooth(seg(t, e.t, e.t + 0.6));
-    const p = winProb(prev.cp, prev.mate) * (1 - k) + winProb(e.cp, e.mate) * k;
-    const label = e.mate !== null && e.mate !== undefined ? `M${Math.abs(e.mate)}` : (Math.abs(e.cp) / 100).toFixed(1);
+    const p = winProb(prev.cp, prev.mate, prev.mated) * (1 - k) + winProb(e.cp, e.mate, e.mated) * k;
+    // mate counts are moves left for the mating side after this ply; '#' once mate is on the board
+    const label = e.mated ? '#' : e.mate !== null && e.mate !== undefined ? `M${Math.abs(e.mate)}` : (Math.abs(e.cp) / 100).toFixed(1);
     if (this.portrait) {             // horizontal bar under the black plate: White fills from the left
-      const bx = 140 * s, by = 176 * s, bw = this.W - 280 * s, bh = 16 * s;
+      const bx = 150 * s, by = 158 * s, bw = this.W - 300 * s, bh = 16 * s;
       roundRect(g, bx - 3 * s, by - 3 * s, bw + 6 * s, bh + 6 * s, 6 * s); g.fillStyle = 'rgba(0,0,0,0.55)'; g.fill();
       g.fillStyle = '#2a2230'; g.fillRect(bx, by, bw, bh);
       g.fillStyle = '#f1e6c8'; g.fillRect(bx, by, bw * p, bh);
       g.fillStyle = GOLD; g.fillRect(bx + bw / 2 - 1 * s, by, 2 * s, bh);
-      g.font = `bold ${Math.round(24 * s)}px "DejaVu Sans"`; g.textBaseline = 'middle';
-      g.textAlign = p >= 0.5 ? 'right' : 'left'; g.fillStyle = '#ffffff';
-      g.fillText(label, p >= 0.5 ? bx - 10 * s : bx + bw + 10 * s, by + bh / 2);
+      g.font = `bold ${Math.round(24 * s)}px "DejaVu Sans"`; g.textBaseline = 'middle'; g.textAlign = 'center';
+      const cw = Math.max(64 * s, g.measureText(label).width + 18 * s), ch = 34 * s;
+      const cx = p >= 0.5 ? bx - 12 * s - cw / 2 : bx + bw + 12 * s + cw / 2;
+      roundRect(g, cx - cw / 2, by + bh / 2 - ch / 2, cw, ch, 8 * s);
+      g.fillStyle = p >= 0.5 ? '#f1e6c8' : '#2a1640'; g.fill();
+      g.strokeStyle = p >= 0.5 ? GOLD : PURPLE; g.lineWidth = 2 * s; g.stroke();
+      g.fillStyle = p >= 0.5 ? '#2a1a06' : '#f4e8ff';
+      g.fillText(label, cx, by + bh / 2 + 1 * s);
       return;
     }
     const x = 22 * this.s, y = 140 * s, w = 26 * s, h = 640 * s;
@@ -225,7 +232,18 @@ export class HUD {
     const size = (e.size || (this.portrait ? 76 : 88)) * s;
     g.font = `bold ${Math.round(size)}px "DejaVu Serif"`;
     const lines = wrap(g, e.title, W * 0.86);
+    const SUB_K = 0.42;   // subtitle size relative to the title
     const y0 = (e.y ?? 0.42) * H - (lines.length - 1) * size * 0.6;
+    if (!e.full) {                     // dark band behind the title so it reads over any background
+      g.font = `${Math.round(size * SUB_K)}px "DejaVu Sans"`;
+      const subN = e.sub ? wrap(g, e.sub, W * 0.8).length : 0;
+      g.font = `bold ${Math.round(size)}px "DejaVu Serif"`;
+      const top = y0 - size * 0.75, bot = y0 + (lines.length - 1) * size * 1.15 + size * 0.7 + (subN ? 14 * s + subN * size * 0.55 : 0);
+      const band = g.createLinearGradient(0, top, 0, bot);
+      band.addColorStop(0, 'rgba(8,6,4,0)'); band.addColorStop(0.15, 'rgba(8,6,4,0.8)');
+      band.addColorStop(0.85, 'rgba(8,6,4,0.8)'); band.addColorStop(1, 'rgba(8,6,4,0)');
+      g.fillStyle = band; g.fillRect(0, top, W, bot - top);
+    }
     lines.forEach((ln, i) => {
       g.lineWidth = 8 * s; g.strokeStyle = 'rgba(20,10,0,0.85)'; g.strokeText(ln, W / 2, y0 + i * size * 1.15);
       const gr = g.createLinearGradient(0, y0 + i * size * 1.15 - size / 2, 0, y0 + i * size * 1.15 + size / 2);
@@ -233,10 +251,10 @@ export class HUD {
       g.fillStyle = gr; g.fillText(ln, W / 2, y0 + i * size * 1.15);
     });
     if (e.sub) {
-      g.font = `${Math.round(size * 0.36)}px "DejaVu Sans"`;
+      g.font = `${Math.round(size * SUB_K)}px "DejaVu Sans"`;
       const sl = wrap(g, e.sub, W * 0.8);
       sl.forEach((ln, i) => {
-        const yy = y0 + lines.length * size * 1.1 + 10 * s + i * size * 0.5;
+        const yy = y0 + lines.length * size * 1.1 + 10 * s + i * size * 0.55;
         g.lineWidth = 5 * s; g.strokeStyle = 'rgba(0,0,0,0.8)'; g.strokeText(ln, W / 2, yy);
         g.fillStyle = IVORY; g.fillText(ln, W / 2, yy);
       });

@@ -40,6 +40,25 @@ def win_pct(cp: int | None, mate: int | None) -> float:
     return 50 + 50 * (2 / (1 + math.exp(-0.00368208 * cp)) - 1)
 
 
+def mate_after(white_mate: int | None, mover_white: bool) -> tuple[int | None, str | None]:
+    """Mate count for the position AFTER a move, from a score searched BEFORE it.
+
+    Engine scores (analysis `white_mate_after`, game-record `mate_white`) come from the position before the move, so
+    "mate N" for the side that just moved still counts that move. Returns (white-POV moves left for the mating side,
+    None) or (None, "w"/"b") when the move itself delivered mate."""
+    if white_mate is None:
+        return None, None
+    if mover_white and white_mate > 0:
+        left = white_mate - 1
+    elif not mover_white and white_mate < 0:
+        left = white_mate + 1
+    else:
+        return white_mate, None          # the mover is the one being mated: the count is already the opponent's
+    if left == 0:
+        return None, "w" if mover_white else "b"
+    return left, None
+
+
 def _score(info: dict, pov: chess.Color) -> tuple[int | None, int | None]:
     sc = info.get("score")
     if sc is None:
@@ -167,6 +186,21 @@ def summary(an: dict) -> dict:
             "motif_counts": motifs}
 
 
+def players_meta(rec: dict) -> dict:
+    """Facts about an engine game's players for the commentary fact sheet (no strength claims)."""
+    w, b = rec.get("white") or {}, rec.get("black") or {}
+    out = {"event": rec.get("event", ""), "round": rec.get("round", "")}
+    if rec.get("opening"):
+        out["opening"] = f'{rec["opening"].get("name", "")} ({rec["opening"].get("eco", "")})'
+    def spoken(n: int) -> str:            # TTS-safe: no digit grouping separators
+        return f"{n // 1_000_000} triệu" if n % 1_000_000 == 0 else f"{n // 1000} nghìn" if n % 1000 == 0 else str(n)
+    if w.get("nodes") and b.get("nodes"):
+        out["players_note"] = (f"Hai đấu sĩ hư cấu, cùng engine Stockfish 19. Trắng ({w.get('name')}) được {spoken(w['nodes'])} nút mỗi nước, "
+                               f"Đen ({b.get('name')}) được {spoken(b['nodes'])} nút mỗi nước. Khác biệt duy nhất là ngân sách tính "
+                               "và bộ khai cuộc; không có Elo nào được đo.")
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--game")
@@ -184,6 +218,7 @@ def main() -> None:
         book = sum(1 for m in played if m.get("book"))
         meta = {"white": rec["white"]["name"], "black": rec["black"]["name"], "result": rec.get("result"), "termination": rec.get("termination"),
                 "record_sha256": rec.get("record_sha256")}
+        meta.update(players_meta(rec))
     else:
         with open(a.pgn) as f:
             for _ in range(a.index + 1):

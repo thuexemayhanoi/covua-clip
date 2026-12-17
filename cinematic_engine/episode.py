@@ -14,6 +14,8 @@ from pathlib import Path
 import chess
 import chess.pgn
 
+from chess_analysis.analyze import mate_after
+
 ROOT = Path(__file__).resolve().parents[1]
 
 PIECE_VI = {"p": "Tốt", "n": "Mã", "b": "Tượng", "r": "Xe", "q": "Hậu", "k": "Vua"}
@@ -131,6 +133,14 @@ def move_label(ev: dict) -> str:
 # environment key -> short kind (must match web/arena/js/environment.js)
 ENV_KEYS = {"colosseum": "colosseum", "sunset_temple": "temple", "mountain_fortress": "fortress",
             "desert_ruins": "ruins", "night_hall": "night"}
+# what the commentary writer is told about each arena (must match web/arena/js/environment.js)
+ENV_SETTING_VI = {
+    "colosseum": "Đấu Trường La Mã (Colosseum), ban ngày, nắng chiều, khán đài kín người",
+    "sunset_temple": "Đền Hoàng Hôn: sân đá giữa các cột đền, lúc mặt trời lặn",
+    "mountain_fortress": "Pháo Đài Núi Tuyết: sân thành trên núi, có tuyết, ban ngày",
+    "desert_ruins": "Tàn Tích Sa Mạc: phế tích đá giữa cát, nắng gắt giữa trưa",
+    "night_hall": "Đại Sảnh Đêm Đuốc: đại sảnh đá ban đêm, chỉ có ánh đuốc, không có nắng",
+}
 
 
 def sq_dist(a: str, b: str) -> float:
@@ -212,7 +222,7 @@ def build(record: dict, plan: dict | None = None) -> dict:
                          "b": "".join(GLYPH_W[x] for x in sorted(taken["b"], key=order.index))})
         if record.get("evals") and n - 1 < len(record["evals"]) and record["evals"][n - 1]:
             e = record["evals"][n - 1]
-            evals.append({"t": round(t + D, 3), "cp": e.get("cp", 0) or 0, "mate": e.get("mate")})
+            evals.append({"t": round(t + D, 3), "cp": e.get("cp", 0) or 0, "mate": e.get("mate"), "mated": e.get("mated")})
         t = tend
     duration = round(t + float(plan.get("outro_s", 4.0)), 3)
     ep = {
@@ -284,10 +294,12 @@ def auto_shots(ep: dict, plan: dict) -> list:
     """Rule-based director. Keeps the board readable most of the time (QA measures it)."""
     shots = []
     intro = float(plan.get("intro_s", 5.0))
-    portrait = ep["aspect"] == "9:16"
+    # short-form rules (Shorts and the trailer): the board must stay readable >= 85% of a short video,
+    # so close-ups are brief and there is no crowd shot
+    portrait = ep["aspect"] == "9:16" or ep["duration"] < 75
     if intro > 0:
         # the crane-down establishing shot hides the board; cap it and show the board for the rest of the intro
-        est = min(intro, 6.0)
+        est = min(intro, 2.5 if portrait else 6.0)   # Shorts must show the board almost at once
         shots.append({"t0": 0, "t1": est, "shot": "establishing", "params": {"side": "w"}})
         if intro > est:
             shots.append({"t0": est, "t1": intro, "shot": "broadcast_white", "params": {}})
@@ -311,17 +323,27 @@ def auto_shots(ep: dict, plan: dict) -> list:
         side = "w"
         if p.get("mate"):
             shots.append({"t0": p["t0"], "t1": p["t1"], "shot": "dolly_in", "params": {"focus": m["to"], "side": side}})
+            if portrait:   # Shorts: short king close-up, then straight back to the whole board (no crowd shot)
+                shots.append({"t0": p["t1"], "t1": p["t1"] + 1.8, "shot": "king_close", "params": kc(p, p["color"])})
+                # stable full-board view for the result card (an orbit tilts the board out of a 9:16 frame)
+                shots.append({"t0": p["t1"] + 1.8, "t1": nxt, "shot": "broadcast_white", "params": {}})
+                continue
             shots.append({"t0": p["t1"], "t1": p["t1"] + 3.2, "shot": "king_close", "params": kc(p, p["color"])})
             shots.append({"t0": p["t1"] + 3.2, "t1": min(nxt, p["t1"] + 5.0), "shot": "crowd_sweep", "params": {}})
             if nxt > p["t1"] + 5.0:
                 shots.append({"t0": p["t1"] + 5.0, "t1": nxt, "shot": "orbit", "params": {"a0": 0.3, "speed": 0.06}})
+            continue
+        if p["capture"] and p["decisive"] and portrait:
+            # Shorts: push in on the capture but keep the board in frame (dolly_in stays mostly readable)
+            shots.append({"t0": p["t0"], "t1": p["t1"] + 0.3, "shot": "dolly_in", "params": {"focus": p["capture"]["square"], "side": side}})
+            shots.append({"t0": p["t1"] + 0.3, "t1": nxt, "shot": "broadcast_white", "params": {}})
             continue
         if p["capture"] and p["decisive"]:
             shots.append({"t0": p["t0"] - 0.0, "t1": p["t0"] + (p["t1"] - p["t0"]) * 0.3, "shot": "dolly_in", "params": {"focus": p["capture"]["square"], "side": side}})
             shots.append({"t0": p["t0"] + (p["t1"] - p["t0"]) * 0.3, "t1": p["t1"] + 0.3, "shot": "capture_close", "params": {"focus": p["capture"]["square"], "side": side, "angle": 0.5 if p["color"] == "w" else -0.6, "shake": 1}})
             shots.append({"t0": p["t1"] + 0.3, "t1": nxt, "shot": "broadcast_white", "params": {}})
             continue
-        if p["capture"] and (p["t1"] - p["t0"]) >= 1.5 and idx % 2 == 0:
+        if p["capture"] and (p["t1"] - p["t0"]) >= 1.5 and idx % 2 == 0 and not portrait:
             shots.append({"t0": p["t0"], "t1": p["t1"] + 0.2, "shot": "capture_close", "params": {"focus": p["capture"]["square"], "side": side, "angle": 0.6 if idx % 4 == 0 else -0.6}})
             shots.append({"t0": p["t1"] + 0.2, "t1": nxt, "shot": calm[k % len(calm)], "params": {"a0": 0.2 * k}})
             k += 1
@@ -330,6 +352,9 @@ def auto_shots(ep: dict, plan: dict) -> list:
             shots.append({"t0": p["t0"] - 0.2, "t1": p["t1"] + 0.4, "shot": "follow", "params": {"piece": m["id"], "side": side}})
             shots.append({"t0": p["t1"] + 0.4, "t1": nxt, "shot": calm[k % len(calm)], "params": {"a0": 0.2 * k}})
             k += 1
+            continue
+        if p.get("check") and portrait:
+            shots.append({"t0": p["t0"] - 0.2 if idx else p["t0"], "t1": nxt, "shot": "broadcast_white", "params": {}})
             continue
         if p.get("check"):
             shots.append({"t0": p["t0"], "t1": p["t1"] + 0.6, "shot": "broadcast_white", "params": {}})
@@ -344,7 +369,8 @@ def auto_shots(ep: dict, plan: dict) -> list:
     if live:
         end = max(s["t1"] for s in shots)
         if end < ep["duration"]:
-            shots.append({"t0": end, "t1": ep["duration"] + 1, "shot": "orbit", "params": {"a0": 0.5, "speed": 0.05}})
+            shots.append({"t0": end, "t1": ep["duration"] + 1, "shot": "broadcast_white" if portrait else "orbit",
+                          "params": {} if portrait else {"a0": 0.5, "speed": 0.05}})
     # normalise: sorted, contiguous, no overlaps
     shots.sort(key=lambda s: s["t0"])
     out = []
@@ -373,6 +399,14 @@ def record_from_pgn(path: Path, index: int = 0) -> dict:
             "headers": dict(g.headers)}
 
 
+def eval_after(cp, white_mate, mover_white: bool) -> dict:
+    """HUD eval entry for the position after a move (see analyze.mate_after for the mate convention)."""
+    m, mated = mate_after(white_mate, mover_white)
+    if mated:
+        return {"cp": 100000 if mated == "w" else -100000, "mate": None, "mated": mated}
+    return {"cp": cp, "mate": m}
+
+
 def record_from_game_json(path: Path) -> dict:
     rec = json.loads(Path(path).read_text())
     played = [m for m in rec["moves"] if not m.get("not_played_flag_fell")]
@@ -381,7 +415,7 @@ def record_from_game_json(path: Path) -> dict:
         if m.get("book"):
             evals.append(None)
         else:
-            evals.append({"cp": m.get("score_white_cp"), "mate": m.get("mate_white")})
+            evals.append(eval_after(m.get("score_white_cp"), m.get("mate_white"), m["side"] == "white"))
     return {"start_fen": rec["start_fen"], "moves": [m["uci"] for m in played], "result": rec.get("result"),
             "white": {"name": rec["white"]["name"], "sub": rec["white"].get("sub", "")},
             "black": {"name": rec["black"]["name"], "sub": rec["black"].get("sub", "")},

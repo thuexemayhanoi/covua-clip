@@ -63,3 +63,20 @@ def test_self_pin_interposition():
     b = chess.Board("rn2kb1r/p3qppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R b KQkq - 0 12")
     m = tactics.detect(b, chess.Move.from_uci("b8d7"))
     assert any(x["type"] == "pin" and x["evidence"]["pinned"] == "d7" and x["evidence"].get("self") for x in m)
+
+
+def test_mate_after_counts_moves_left():
+    from chess_analysis.analyze import mate_after
+    # scores are searched before the move: the mover's "mate N" still includes the move just played
+    assert mate_after(2, True) == (1, None)        # 22.Qf6+ (mate in 2 incl. this move) -> White mates in 1 more
+    assert mate_after(1, True) == (None, "w")      # 23.Be7# delivers mate
+    assert mate_after(1, False) == (1, None)       # Black moved into a mate-in-1 for White
+    assert mate_after(-1, False) == (None, "b")    # Black's mating move
+    assert mate_after(-3, True) == (-3, None)      # White moved, Black mates in 3
+    assert mate_after(None, True) == (None, None)
+
+
+def test_hud_eval_after_mate_is_hash():
+    from cinematic_engine.episode import eval_after
+    assert eval_after(99999, 1, True) == {"cp": 100000, "mate": None, "mated": "w"}
+    assert eval_after(99998, 2, True) == {"cp": 99998, "mate": 1}

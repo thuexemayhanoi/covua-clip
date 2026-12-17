@@ -22,9 +22,11 @@ const yawTo = (dx, dz) => Math.atan2(dx, dz);
 // Capture choreography: 8 steps as fractions of the action window (see docs/ANIMATION_LIBRARY.md)
 export const CAPTURE_STEPS = [
   ['anticipation', 0.0, 0.1], ['approach', 0.1, 0.35], ['windup', 0.35, 0.47], ['strike', 0.47, 0.55],
-  ['impact', 0.55, 0.6], ['reaction', 0.6, 0.68], ['defeat', 0.66, 0.84], ['occupy', 0.84, 1.0],
+  ['impact', 0.55, 0.6], ['reaction', 0.6, 0.68], ['defeat', 0.66, 0.86], ['occupy', 0.86, 1.0],
 ];
 const ATTACK_WIN = [0.35, 0.66];
+const OCCUPY = 0.86;        // attacker starts walking onto the victim's square
+const VICTIM_GONE = 0.85;   // victim opacity reaches 0 (fraction of the capture window)
 
 export class Choreographer {
   constructor(episode, chars, fx, palettes) {
@@ -212,9 +214,9 @@ export class Choreographer {
         const v = seg(u, ATTACK_WIN[0], ATTACK_WIN[1]);
         return samplePose(atk, v * atk.duration);
       }
-      if (u < 0.84) { st.pos = P; st.yaw = faceV; return blendPose(samplePose(atk, atk.duration), idlePose, seg(u, ATTACK_WIN[1], 0.8)); }
-      // 8 occupy the square
-      const v = seg(u, 0.84, 1);
+      if (u < OCCUPY) { st.pos = P; st.yaw = faceV; return blendPose(samplePose(atk, atk.duration), idlePose, seg(u, ATTACK_WIN[1], 0.8)); }
+      // 8 occupy the square (the victim has fully faded by now, so the two bodies never overlap)
+      const v = seg(u, OCCUPY, 1);
       st.pos = P.clone().lerp(Tt, smooth(seg(v, 0, 0.75)));
       const yMove = P.distanceTo(Tt) > 1e-3 ? yawTo(Tt.x - P.x, Tt.z - P.z) : faceV;
       st.yaw = v < 0.75 ? yMove : lerpAngle(yMove, base, smooth((v - 0.75) / 0.25));
@@ -233,8 +235,9 @@ export class Choreographer {
       const away = V.clone().sub(A).setY(0); if (away.lengthSq() > 1e-6) away.normalize();
       const kb = a.pair.knock * easeOut(seg(t, tI, rEnd + D * 0.08));
       if (t < rEnd) { st.pos = V.clone().addScaledVector(away, kb); return blendPose(idlePose, samplePose(react, seg(t, tI, rEnd) * react.duration * 0.6), a.pair.react); }
-      const dv = seg(t, rEnd, a.t1);
-      st.opacity = 1 - smooth(seg(dv, 0.25, 0.85));
+      const tGone = a.t0 + D * VICTIM_GONE;   // fully faded before the attacker steps onto the square
+      const dv = seg(t, rEnd, Math.max(tGone, rEnd + 1e-3));
+      st.opacity = 1 - smooth(seg(dv, 0.3, 1));
       st.glow = Math.sin(Math.PI * clamp(dv * 1.2));
       st.pos = V.clone().addScaledVector(away, kb); st.pos.y = -0.12 * smooth(seg(dv, 0.5, 1));
       return samplePose(defeat, dv * defeat.duration);

@@ -20,6 +20,7 @@ from pathlib import Path
 from cinematic_engine import episode as E
 from chess_analysis import selection
 from commentary import writer
+from chess_analysis.analyze import mate_after
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "work" / "episodes"
@@ -106,7 +107,9 @@ def plan_episode(record: dict, an: dict, script_lines: list[dict], durations: di
     rec = dict(record)
     titles = []
     if title:
-        titles.append({"t0": 0.3, "t1": intro_s - 0.3, "title": title, "sub": subtitle, "full": False, "y": 0.4})
+        # 9:16: the board fills the upper half, so the title card sits in the empty lower third
+        titles.append({"t0": 0.3, "t1": intro_s - 0.3, "title": title, "sub": subtitle, "full": False,
+                       "y": 0.84 if aspect == "9:16" else 0.4})
     if hook:
         titles.append({"t0": 0.2, "t1": min(intro_s, 3.2) - 0.1, "title": hook, "full": False, "y": 0.3, "size": 80})
     plan = {"aspect": aspect, "env": env, "intro_s": intro_s, "outro_s": outro_s, "holds": holds, "decisive": sorted(decisive),
@@ -136,8 +139,15 @@ def plan_episode(record: dict, an: dict, script_lines: list[dict], durations: di
             label = writer.LABEL_VI.get(m["label"], m["label"])
             lines_p = [{"text": f"Nước {p['san']}: {label}"}]
             pa = next(x for x in an["plies"] if x["ply"] == n)
-            ev = pa.get("white_cp_after"); mt = pa.get("white_mate_after")
-            lines_p.append({"text": ("Đánh giá: chiếu hết sau " + str(abs(mt)) + " nước") if mt else f"Đánh giá engine: {ev / 100:+.2f} (Trắng)" if ev is not None else "Đánh giá: ?"})
+            ev = pa.get("white_cp_after")
+            mt, mated = mate_after(pa.get("white_mate_after"), pa["side"] == "white")
+            if mated:
+                ev_text = "Đánh giá: chiếu hết"
+            elif mt:
+                ev_text = f"Đánh giá: {'Trắng' if mt > 0 else 'Đen'} chiếu hết sau {abs(mt)} nước"
+            else:
+                ev_text = f"Đánh giá engine: {ev / 100:+.2f} (Trắng)" if ev is not None else "Đánh giá: ?"
+            lines_p.append({"text": ev_text})
             nxt_pv = pv_san(an, n)[:5] if pa.get("played_pv") else []
             if nxt_pv:
                 lines_p.append({"text": "Biến tiếp theo: " + " ".join(nxt_pv), "color": "#9ee8ff"})
@@ -155,7 +165,11 @@ def plan_episode(record: dict, an: dict, script_lines: list[dict], durations: di
     result = record.get("result") or ""
     ep["hud"]["titles"].append({"t0": ep["duration"] - outro_s + 0.3, "t1": ep["duration"] - 0.6,
                                 "title": {"1-0": "TRẮNG THẮNG", "0-1": "ĐEN THẮNG", "1/2-1/2": "HÒA"}.get(result, "KẾT THÚC"),
-                                "sub": f"{record['white']['name']} {result} {record['black']['name']}", "y": 0.3})
+                                "sub": f"{record['white']['name']} {result} {record['black']['name']}",
+                                "y": 0.84 if ep["aspect"] == "9:16" else 0.3})
+    # the result card replaces the last analysis panel instead of drawing over it
+    t_res = ep["hud"]["titles"][-1]["t0"]
+    ep["hud"]["panels"] = [dict(pn, t1=min(pn["t1"], t_res - 0.2)) for pn in ep["hud"]["panels"] if pn["t0"] < t_res - 0.8]
     return ep, placements
 
 
@@ -236,7 +250,7 @@ def produce(game_id: str, *, ep_id: str, aspect: str = "16:9", plies=None, targe
                   "white": {"name": an["meta"].get("white"), "sub": an["meta"].get("event", "")},
                   "black": {"name": an["meta"].get("black"), "sub": ""}}
         # evals for the bar come from the analysis (white POV after each ply)
-        record["evals"] = [{"cp": p.get("white_cp_after"), "mate": p.get("white_mate_after")} for p in an["plies"]]
+        record["evals"] = [E.eval_after(p.get("white_cp_after"), p.get("white_mate_after"), p["side"] == "white") for p in an["plies"]]
     for side in ("white", "black"):
         if isinstance(record[side], dict) and not record[side].get("sub") and an["meta"].get(f"{side}_sub"):
             record[side]["sub"] = an["meta"][f"{side}_sub"]
@@ -247,7 +261,9 @@ def produce(game_id: str, *, ep_id: str, aspect: str = "16:9", plies=None, targe
     if script_p.exists():
         script = json.loads(script_p.read_text())
     else:
-        script = writer.write(sub_an, an["meta"], [m["ply"] for m in moments], target_words=target_words, style_note=style_note,
+        full = {v: k for k, v in E.ENV_KEYS.items()}.get(env, env)
+        meta = dict(an["meta"], setting=E.ENV_SETTING_VI.get(full))
+        script = writer.write(sub_an, meta, [m["ply"] for m in moments], target_words=target_words, style_note=style_note,
                               label=ep_id, effort=effort)
         script_p.write_text(json.dumps(script, ensure_ascii=False, indent=1))
     lines = []

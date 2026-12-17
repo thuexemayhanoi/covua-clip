@@ -47,8 +47,8 @@ Xuất ra `THREE.AnimationClip` gồm QuaternionKeyframeTrack lấy mẫu 30 fps
 4. Strike (0.47–0.55).
 5. Impact (0.55–0.60): tia lửa, nạn nhân bị đẩy lùi.
 6. Reaction (0.60–0.68).
-7. Defeat (0.66–0.84): nạn nhân quỳ, tan biến, bụi màu phe.
-8. Occupy (0.84–1.00): kẻ tấn công bước vào đúng ô kết thúc theo biên bản.
+7. Defeat (0.66–0.86): nạn nhân quỳ, tan biến hẳn ở 0.85, bụi màu phe.
+8. Occupy (0.86–1.00): kẻ tấn công bước vào đúng ô kết thúc theo biên bản. Nạn nhân đã biến mất trước bước này nên hai thân không xuyên nhau. Bản cũ (0.84, nạn nhân còn khoảng 40% độ đục) bị QA Vision của SH001 bắt lỗi.
 
 Thời lượng nước bắt quân: 1.9 s, đạt yêu cầu 1–2 s. Khoảnh khắc quyết định kéo dài 4.2 s, đạt yêu cầu 3–6 s. Khoảnh khắc quyết định gồm: hy sinh, đòn đôi, xiên, chiếu hết, và nước được nhãn brilliant/great/blunder.
 

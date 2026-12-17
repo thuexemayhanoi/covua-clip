@@ -13,6 +13,7 @@ from pathlib import Path
 
 import chess
 
+from chess_analysis.analyze import mate_after
 from commentary import claude_client as cc
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,7 +41,8 @@ KEYWORDS = [
 SQUARE_RE = re.compile(r"\b([a-h][1-8])\b")
 
 SYSTEM = """Bạn là biên kịch kiêm bình luận viên của kênh YouTube "Đấu Trường Cờ Vua 3D": các quân cờ là chiến binh La Mã
-trong đấu trường Colosseum. Giọng đọc là nam trưởng thành, trầm, điềm tĩnh và hào hùng.
+trong một đấu trường. Nơi chốn, thời điểm và ánh sáng lấy đúng theo trường "bối cảnh" của bảng dữ kiện (vd ban đêm thì không
+nói nắng, không ở Colosseum thì không gọi là Colosseum). Giọng đọc là nam trưởng thành, trầm, điềm tĩnh và hào hùng.
 
 QUY TẮC BẮT BUỘC
 1. Chỉ dựa vào BẢNG DỮ KIỆN. Không tự nghĩ ra nước đi, biến, đánh giá hay chiến thuật. Chỉ gọi tên một chiến thuật
@@ -61,7 +63,9 @@ QUY TẮC BẮT BUỘC
    "Xe chiếu ở e8". Ô cờ viết liền như e4, f7. Số viết bằng chữ số. Mỗi câu ngắn, rõ, tối đa khoảng 40 chữ.
 5. Tỉ lệ nội dung: khoảng 60% phân tích chiến thuật (beat "tactical"), 25% kể chuyện La Mã (beat "story": đấu trường, khán
    giả, quân đoàn, hoàng đế, vinh quang), 15% cao trào hùng tráng (beat "epic"). Không bạo lực máu me.
-6. Tiếng Việt chuẩn, tự nhiên, không lặp từ sáo rỗng. Không chào hỏi lặp lại."""
+6. Tiếng Việt chuẩn, tự nhiên, không lặp từ sáo rỗng. Không chào hỏi lặp lại.
+8. Nói thẳng với người xem, không nhắc tới "bảng dữ kiện", "dữ kiện", "nhãn" hay cách hệ thống chấm điểm. Viết "Engine chấm
+   đây là nước tốt nhất", "Đây là một đòn thí quân", không viết "Dữ kiện ghi..." hay "theo nhãn của ván"."""
 
 SCHEMA = {
     "type": "object",
@@ -95,8 +99,13 @@ def fact_sheet(an: dict, meta: dict, focus_plies: set[int], max_plain: int = 400
     for p in an["plies"]:
         side = "Trắng" if p["side"] == "white" else "Đen"
         wcp = p.get("white_cp_after")
-        wm = p.get("white_mate_after")
-        ev = f"chiếu hết sau {abs(wm)} nước cho {'Trắng' if wm > 0 else 'Đen'}" if wm else (f"{pawns(wcp):+} tốt (dương = Trắng hơn)" if wcp is not None else "?")
+        wm, mated = mate_after(p.get("white_mate_after"), p["side"] == "white")
+        if mated:
+            ev = f"chiếu hết, {'Trắng' if mated == 'w' else 'Đen'} thắng"
+        elif wm:
+            ev = f"{'Trắng' if wm > 0 else 'Đen'} chiếu hết sau {abs(wm)} nước nữa"
+        else:
+            ev = f"{pawns(wcp):+} tốt (dương = Trắng hơn)" if wcp is not None else "?"
         line = {"ply": p["ply"], "nước": f"{(p['ply'] + 1) // 2}{'.' if p['side'] == 'white' else '...'} {p['san']}", "bên": side,
                 "mô tả": describe(p), "nhãn": LABEL_VI.get(p["label"], p["label"]), "đánh giá sau nước": ev,
                 "cơ hội thắng của bên đi (phần trăm)": round(p["wp_played"]),
@@ -112,7 +121,9 @@ def fact_sheet(an: dict, meta: dict, focus_plies: set[int], max_plain: int = 400
     hist = str(meta.get("source", "")).startswith("PGN lịch sử")
     head = {"nguồn ván": "lịch sử" if hist else "engine", "Trắng": meta.get("white"), "Đen": meta.get("black"),
             "kết quả": meta.get("result"), "kết thúc": meta.get("termination"), "sự kiện": meta.get("event"),
-            "nơi": meta.get("site"), "năm": meta.get("year"), "engine phân tích": an.get("engine"), "phân tích": an.get("settings", {}),
+            "nơi": meta.get("site"), "năm": meta.get("year"), "vòng": meta.get("round"), "khai cuộc": meta.get("opening"),
+            "bối cảnh": meta.get("setting"),
+            "engine phân tích": an.get("engine"), "phân tích": an.get("settings", {}),
             "ghi chú": ("Ván do người thật chơi; engine chỉ phân tích." if hist else
                         meta.get("players_note") or "Hai đấu sĩ hư cấu, cùng engine Stockfish 19, khác repertoire và ngân sách nút.")}
     return "BẢNG DỮ KIỆN (JSON)\n" + json.dumps({"ván": head, "các nước": rows}, ensure_ascii=False)
