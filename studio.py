@@ -125,6 +125,23 @@ def cmd_analyze(a) -> int:
 
 
 # ---------------------------------------------------------------- production pipeline
+HIST_PGN = "chess_database/data/historical_games.pgn"
+HIST_INDEX = {"HIST_IMMORTAL": 0, "HIST_OPERA": 1, "HIST_EVERGREEN": 2, "HIST_CENTURY": 3, "HIST_RETI_TARTAKOWER": 4,
+              "HIST_LASKER_THOMAS": 5, "HIST_LEGALL": 6}
+
+
+def source_record(game: str) -> dict | None:
+    """The move record QA checks the episode against: the tournament game record, or for a historical game
+    the mainline of its PGN in the library (independent of the analysis and the plan built from it)."""
+    rec = ROOT / "evidence" / "games" / f"{game}.json"
+    if rec.exists():
+        return json.loads(rec.read_text())
+    if game in HIST_INDEX:
+        from quality_control.qa import pgn_record
+        return pgn_record(ROOT / HIST_PGN, HIST_INDEX[game])
+    return None
+
+
 def analysis_path(game: str) -> Path:
     return ROOT / "evidence" / "analysis" / f"{game}.json"
 
@@ -134,9 +151,7 @@ def ensure_analysis(game: str, job: dict) -> None:
         log_stage(job, "analyze", "cached")
         return
     if game.startswith("HIST_"):
-        idx = {"HIST_IMMORTAL": 0, "HIST_OPERA": 1, "HIST_EVERGREEN": 2, "HIST_CENTURY": 3, "HIST_RETI_TARTAKOWER": 4,
-               "HIST_LASKER_THOMAS": 5, "HIST_LEGALL": 6}[game]
-        sh([sys.executable, "-m", "chess_analysis.analyze", "--pgn", "chess_database/data/historical_games.pgn", "--index", idx, "--id", game])
+        sh([sys.executable, "-m", "chess_analysis.analyze", "--pgn", HIST_PGN, "--index", HIST_INDEX[game], "--id", game])
     else:
         sh([sys.executable, "-m", "chess_analysis.analyze", "--game", game])
     log_stage(job, "analyze", "done")
@@ -178,8 +193,7 @@ def run_pipeline(job: dict) -> dict:
         log_stage(job, "render", "cached")
     # 4) QA
     from quality_control.qa import run_qa
-    rec = ROOT / "evidence" / "games" / f"{game}.json"
-    q = run_qa(mp4, ep_dir / "episode.json", kind=kind, record_path=rec if rec.exists() else None,
+    q = run_qa(mp4, ep_dir / "episode.json", kind=kind, record=source_record(game),
                analysis_path=analysis_path(game), narration_path=ep_dir / "script.json", vision=job.get("vision", 0))
     log_stage(job, "qa", q["verdict"], failed=q["failed"], unchecked=q["unchecked"])
     # 5) YouTube metadata (never uploaded)
@@ -241,9 +255,8 @@ def cmd_qa(a) -> int:
     ep_dir = WORK / "episodes" / a.ep
     info = json.loads((ep_dir / "plan_info.json").read_text()) if (ep_dir / "plan_info.json").exists() else {}
     game = info.get("game_id", "")
-    rec = ROOT / "evidence" / "games" / f"{game}.json"
     kind = "short" if info.get("aspect") == "9:16" else ("trailer" if a.ep.upper().startswith("TRAILER") else "long")
-    q = run_qa(OUT / f"{a.ep}.mp4", ep_dir / "episode.json", kind=kind, record_path=rec if rec.exists() else None,
+    q = run_qa(OUT / f"{a.ep}.mp4", ep_dir / "episode.json", kind=kind, record=source_record(game),
                analysis_path=analysis_path(game) if game else None, narration_path=ep_dir / "script.json", vision=a.vision)
     print(json.dumps({"verdict": q["verdict"], "failed": q["failed"], "unchecked": q["unchecked"]}))
     return 0 if q["verdict"] == "PASS" else 2

@@ -213,8 +213,20 @@ def check_vision(video: Path, n: int, label: str) -> dict:
     return data
 
 
+def pgn_record(pgn: Path, index: int) -> dict:
+    """Mainline of game `index` (0-based) in a PGN file, in the record shape check_moves reads."""
+    import chess.pgn
+    with open(pgn, encoding="utf-8") as fh:
+        for _ in range(index):
+            chess.pgn.skip_game(fh)
+        g = chess.pgn.read_game(fh)
+    return {"start_fen": g.board().fen(), "moves": [{"uci": m.uci()} for m in g.mainline_moves()],
+            "source": f"{pgn.name}#{index}"}
+
+
 def run_qa(video: Path, episode_path: Path | None, kind: str = "long", record_path: Path | None = None,
-           analysis_path: Path | None = None, narration_path: Path | None = None, vision: int = 0) -> dict:
+           analysis_path: Path | None = None, narration_path: Path | None = None, vision: int = 0,
+           record: dict | None = None) -> dict:
     ep = json.loads(episode_path.read_text()) if episode_path else None
     label = (ep or {}).get("id") or video.stem
     rep = {"video": str(video.relative_to(ROOT) if video.is_absolute() and ROOT in video.parents else video), "kind": kind, "id": label}
@@ -225,7 +237,7 @@ def run_qa(video: Path, episode_path: Path | None, kind: str = "long", record_pa
     stats = sorted(seg_dir.glob("seg_*.jsonl")) if seg_dir.exists() else []
     rep["board"] = check_board(stats) if stats else {"pass": None, "note": "no render stats"}
     if ep:
-        rec = json.loads(record_path.read_text()) if record_path and record_path.exists() else None
+        rec = record or (json.loads(record_path.read_text()) if record_path and record_path.exists() else None)
         rep["moves"] = check_moves(ep, rec)
     an = json.loads(analysis_path.read_text()) if analysis_path and analysis_path.exists() else None
     rep["commentary"] = check_commentary(narration_path, an)
