@@ -128,6 +128,11 @@ def move_label(ev: dict) -> str:
     return s
 
 
+# environment key -> short kind (must match web/arena/js/environment.js)
+ENV_KEYS = {"colosseum": "colosseum", "sunset_temple": "temple", "mountain_fortress": "fortress",
+            "desert_ruins": "ruins", "night_hall": "night"}
+
+
 def sq_dist(a: str, b: str) -> float:
     return ((ord(a[0]) - ord(b[0])) ** 2 + (int(a[1]) - int(b[1])) ** 2) ** 0.5
 
@@ -154,6 +159,9 @@ def build(record: dict, plan: dict | None = None) -> dict:
     plan: {aspect, env, fps, intro_s, outro_s, holds:{ply:sec}, decisive:[ply], captions:[...], title, sub, plies:[a,b]}"""
     plan = plan or {}
     portrait = plan.get("aspect") == "9:16"
+    env = plan.get("env", "colosseum")
+    if env not in ENV_KEYS and env not in ENV_KEYS.values():
+        raise ValueError(f"unknown environment {env!r}; use one of {sorted(ENV_KEYS)}")
     W, H = (1080, 1920) if portrait else (1920, 1080)
     fps = plan.get("fps", 30)
     pieces, events, final_fen = replay(record["start_fen"], record["moves"])
@@ -278,7 +286,11 @@ def auto_shots(ep: dict, plan: dict) -> list:
     intro = float(plan.get("intro_s", 5.0))
     portrait = ep["aspect"] == "9:16"
     if intro > 0:
-        shots.append({"t0": 0, "t1": intro, "shot": "establishing", "params": {"side": "w"}})
+        # the crane-down establishing shot hides the board; cap it and show the board for the rest of the intro
+        est = min(intro, 6.0)
+        shots.append({"t0": 0, "t1": est, "shot": "establishing", "params": {"side": "w"}})
+        if intro > est:
+            shots.append({"t0": est, "t1": intro, "shot": "broadcast_white", "params": {}})
     calm = ["broadcast_white", "broadcast_white", "side_h", "broadcast_white", "orbit", "side_a", "broadcast_white", "top_down"]
     k = 0
     live = [p for p in ep["plies"] if p["t0"] >= 0]

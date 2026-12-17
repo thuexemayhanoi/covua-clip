@@ -66,6 +66,7 @@ def check_container(video: Path, kind: str, expected_s: float | None) -> dict:
     if not res["faststart"]: problems.append("faststart")
     if expected_s and abs(dur - expected_s) > 1.0: problems.append("duration")
     if kind == "short" and not (40 <= dur <= 60.5): problems.append("short_length")
+    if kind == "trailer" and not (45 <= dur <= 60.5): problems.append("trailer_length")
     res["problems"] = problems
     res["pass"] = not problems
     return res

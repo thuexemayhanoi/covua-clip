@@ -61,8 +61,10 @@ export class HUD {
     if (cap) this.caption(cap.text, t, cap);
     if (hud.brand !== false) {
       // bottom-right corner: never collides with the player plates (top) or the move banner (bottom-left)
-      g.font = `bold ${Math.round(15 * s)}px "DejaVu Serif"`; g.textAlign = 'right'; g.textBaseline = 'bottom';
-      g.fillStyle = 'rgba(232,194,94,0.6)';
+      g.font = `bold ${Math.round(20 * s)}px "DejaVu Serif"`; g.textAlign = 'right'; g.textBaseline = 'bottom';
+      g.lineJoin = 'round'; g.lineWidth = 4 * s; g.strokeStyle = 'rgba(0,0,0,0.6)';
+      g.strokeText('ĐẤU TRƯỜNG CỜ VUA 3D', W - 22 * s, H - (this.portrait ? 30 : 14) * s);
+      g.fillStyle = 'rgba(240,204,104,0.9)';
       g.fillText('ĐẤU TRƯỜNG CỜ VUA 3D', W - 22 * s, H - (this.portrait ? 30 : 14) * s);
     }
     for (const f of fade) {           // fades to/from black
@@ -101,8 +103,18 @@ export class HUD {
       g.fillText(info.sub || '', tx, y + 55 * s);
       const tray = side === 'white' ? caps.w : caps.b;
       if (tray) {
-        g.font = `${Math.round(22 * s)}px "DejaVu Sans"`; g.fillStyle = 'rgba(244,236,216,0.9)';
-        g.fillText(tray, side === 'white' ? x + w - 12 * s : x + 12 * s, y + h + 18 * s);
+        // landscape: chip under the plate; portrait: chip to the right of the plate (above/below are taken
+        // by the eval bar, the move banner and the captions)
+        let fs = 30 * s;
+        g.font = `${Math.round(fs)}px "DejaVu Sans"`; g.textBaseline = 'middle';
+        const room = P ? W - (x + w) - 20 * s : w;
+        while (g.measureText(tray).width + 20 * s > room && fs > 14 * s) { fs -= 2 * s; g.font = `${Math.round(fs)}px "DejaVu Sans"`; }
+        const tw = g.measureText(tray).width + 20 * s, th = fs + 10 * s;
+        const tx2 = P ? x + w + 10 * s : (side === 'white' ? x + w - tw : x);
+        const ty2 = P ? y + (h - th) / 2 : y + h + 4 * s;
+        roundRect(g, tx2, ty2, tw, th, 8 * s); g.fillStyle = 'rgba(10,8,14,0.7)'; g.fill();
+        g.fillStyle = '#f4ecd8'; g.textAlign = 'left';
+        g.fillText(tray, tx2 + 10 * s, ty2 + th / 2 + 1 * s);
       }
     };
     if (P) { draw((W - w) / 2, 'black'); } else { draw(24 * s, 'white'); draw(W - w - 24 * s, 'black'); }
@@ -113,9 +125,11 @@ export class HUD {
       g.save(); g.translate(0, this.H * 0.677 - save); draw((W - w) / 2, 'white'); g.restore();
     }
     if (hud.event) {
-      g.font = `${Math.round(18 * s)}px "DejaVu Serif"`; g.textAlign = 'center'; g.textBaseline = 'top';
-      g.fillStyle = 'rgba(244,236,216,0.85)';
-      g.fillText(hud.event, W / 2, (P ? 30 : 30) * s);
+      g.font = `bold ${Math.round(24 * s)}px "DejaVu Serif"`; g.textAlign = 'center'; g.textBaseline = 'top';
+      g.lineJoin = 'round'; g.lineWidth = 5 * s; g.strokeStyle = 'rgba(0,0,0,0.7)';
+      g.strokeText(hud.event, W / 2, (P ? 26 : 28) * s);
+      g.fillStyle = '#f4ecd8';
+      g.fillText(hud.event, W / 2, (P ? 26 : 28) * s);
     }
   }
 
@@ -133,8 +147,8 @@ export class HUD {
       g.fillStyle = '#2a2230'; g.fillRect(bx, by, bw, bh);
       g.fillStyle = '#f1e6c8'; g.fillRect(bx, by, bw * p, bh);
       g.fillStyle = GOLD; g.fillRect(bx + bw / 2 - 1 * s, by, 2 * s, bh);
-      g.font = `bold ${Math.round(18 * s)}px "DejaVu Sans"`; g.textBaseline = 'middle';
-      g.textAlign = p >= 0.5 ? 'right' : 'left'; g.fillStyle = 'rgba(244,236,216,0.95)';
+      g.font = `bold ${Math.round(24 * s)}px "DejaVu Sans"`; g.textBaseline = 'middle';
+      g.textAlign = p >= 0.5 ? 'right' : 'left'; g.fillStyle = '#ffffff';
       g.fillText(label, p >= 0.5 ? bx - 10 * s : bx + bw + 10 * s, by + bh / 2);
       return;
     }
@@ -143,10 +157,14 @@ export class HUD {
     g.fillStyle = '#2a2230'; g.fillRect(x, y, w, h);
     g.fillStyle = '#f1e6c8'; g.fillRect(x, y + h * (1 - p), w, h * p);
     g.fillStyle = GOLD; g.fillRect(x, y + h / 2 - 1 * s, w, 2 * s);
-    g.font = `bold ${Math.round(15 * s)}px "DejaVu Sans"`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = `bold ${Math.round(22 * s)}px "DejaVu Sans"`; g.textAlign = 'center'; g.textBaseline = 'middle';
     const white = p >= 0.5;
-    g.fillStyle = white ? '#3a2408' : '#f0e0ff';
-    g.fillText(label, x + w / 2, white ? y + h - 14 * s : y + 14 * s);
+    const cw = Math.max(52 * s, g.measureText(label).width + 16 * s);
+    roundRect(g, x + w / 2 - cw / 2, y + h + 12 * s, cw, 34 * s, 8 * s);
+    g.fillStyle = white ? '#f1e6c8' : '#2a1640'; g.fill();
+    g.strokeStyle = white ? GOLD : PURPLE; g.lineWidth = 2 * s; g.stroke();
+    g.fillStyle = white ? '#2a1a06' : '#f4e8ff';
+    g.fillText(label, x + w / 2, y + h + 29 * s);
   }
 
   moveBanner(t) {
@@ -160,17 +178,17 @@ export class HUD {
     const sub = m.sub || '';
     g.font = `bold ${Math.round(34 * s)}px "DejaVu Serif"`;
     const w1 = g.measureText(text).width;
-    g.font = `${Math.round(20 * s)}px "DejaVu Sans"`;
+    g.font = `${Math.round(23 * s)}px "DejaVu Sans"`;
     const w2 = g.measureText(sub).width;
     const w = Math.max(w1, w2) + 60 * s, h = (sub ? 92 : 62) * s;
     const x = this.portrait ? (W - w) / 2 : 70 * s, y = this.portrait ? H * 0.612 : H - h - 170 * s;
     roundRect(g, x, y, w, h, 10 * s);
-    g.fillStyle = m.color === 'b' ? 'rgba(40,14,60,0.85)' : 'rgba(54,36,10,0.85)'; g.fill();
+    g.fillStyle = m.color === 'b' ? 'rgba(30,10,46,0.93)' : 'rgba(44,28,8,0.93)'; g.fill();
     g.strokeStyle = m.color === 'b' ? PURPLE : GOLD; g.lineWidth = 2 * s; g.stroke();
     g.textAlign = 'left'; g.textBaseline = 'top';
     g.fillStyle = IVORY; g.font = `bold ${Math.round(34 * s)}px "DejaVu Serif"`;
     g.fillText(text, x + 30 * s, y + 12 * s);
-    if (sub) { g.fillStyle = m.color === 'b' ? '#d8b4ff' : '#f2d58a'; g.font = `${Math.round(20 * s)}px "DejaVu Sans"`; g.fillText(sub, x + 30 * s, y + 56 * s); }
+    if (sub) { g.fillStyle = m.color === 'b' ? '#efe0ff' : '#fbe9b8'; g.font = `${Math.round(23 * s)}px "DejaVu Sans"`; g.fillText(sub, x + 30 * s, y + 55 * s); }
     g.restore();
   }
 
@@ -178,17 +196,23 @@ export class HUD {
     const g = this.g, s = this.s, W = this.W, H = this.H;
     const a = clamp((t - p.t0) / 0.3) * clamp((p.t1 - t) / 0.3);
     g.save(); g.globalAlpha = a;
-    const w = (this.portrait ? 900 : 560) * s;
-    const lines = p.lines || [];
+    const w = (this.portrait ? 900 : 440) * s;
+    const lines = (p.lines || []).filter((ln) => String(ln.text ?? ln).trim() && !/:\s*$/.test(String(ln.text ?? ln)));
     const h = (70 + lines.length * 40) * s;
-    const x = this.portrait ? (W - w) / 2 : W - w - 40 * s, y = this.portrait ? H * 0.835 : 150 * s;
+    // landscape: tucked against the right edge below the black plate, clear of the board's h-file
+    const x = this.portrait ? (W - w) / 2 : W - w - 18 * s, y = this.portrait ? H * 0.835 : 158 * s;
     roundRect(g, x, y, w, h, 12 * s); g.fillStyle = 'rgba(12,10,16,0.82)'; g.fill();
     g.strokeStyle = GOLD; g.lineWidth = 2 * s; g.stroke();
     g.textAlign = 'left'; g.textBaseline = 'top';
     g.fillStyle = GOLD; g.font = `bold ${Math.round(24 * s)}px "DejaVu Serif"`;
     g.fillText(p.title || '', x + 24 * s, y + 18 * s);
     g.font = `${Math.round(21 * s)}px "DejaVu Sans"`;
-    lines.forEach((ln, i) => { g.fillStyle = ln.color || IVORY; g.fillText(ln.text ?? ln, x + 24 * s, y + (62 + i * 40) * s); });
+    lines.forEach((ln, i) => {
+      g.fillStyle = ln.color === '#9ee8ff' ? '#c4f2ff' : (ln.color || IVORY);
+      let txt = String(ln.text ?? ln);
+      while (g.measureText(txt).width > w - 44 * s && txt.includes(' ')) txt = txt.slice(0, txt.lastIndexOf(' '));
+      g.fillText(txt, x + 22 * s, y + (62 + i * 40) * s);
+    });
     g.restore();
   }
 

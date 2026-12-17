@@ -51,21 +51,40 @@ function frameTexture(size = 2304) {
   g.strokeRect(u * 0.12, u * 0.12, size - u * 0.24, size - u * 0.24);
   g.lineWidth = u * 0.03;
   g.strokeRect(u * 0.46, u * 0.46, size - u * 0.92, size - u * 0.92);
-  g.fillStyle = '#e8c25e';
-  g.font = `bold ${Math.round(u * 0.3)}px "DejaVu Serif", serif`;
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  for (let i = 0; i < 8; i++) {
-    const x = u * (1 + i), y = u * (1 + i);
-    // files: near edge (rank 1 side = bottom of texture = +z) and far edge
-    g.fillText(FILES[i], x, size - u * 0.27);
-    g.save(); g.translate(x, u * 0.27); g.rotate(Math.PI); g.fillText(FILES[i], 0, 0); g.restore();
-    // ranks: canvas row i from top is rank 8-i
-    g.fillText(String(8 - i), u * 0.27, y);
-    g.save(); g.translate(size - u * 0.27, y); g.rotate(Math.PI); g.fillText(String(8 - i), 0, 0); g.restore();
-  }
+  // coordinates are not painted on the frame (they would read upside down or sideways from most
+  // camera angles); coordLabels() adds upright camera-facing sprites instead
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   return t;
+}
+
+function labelSprite(ch) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.font = 'bold 96px "DejaVu Serif", serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = 'rgba(20,12,4,0.9)';
+  g.strokeText(ch, 64, 70); g.fillStyle = '#f2cf6a'; g.fillText(ch, 64, 70);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+  sp.scale.set(0.36, 0.36, 1);
+  sp.renderOrder = 4;
+  return sp;
+}
+
+// a-h along both file edges, 1-8 along both rank edges; sprites always face the camera and stay upright
+function coordLabels() {
+  const grp = new THREE.Group();
+  grp.name = 'coords';
+  const y = 0.2, e = 4.26;
+  for (let i = 0; i < 8; i++) {
+    const x = -3.5 + i;                       // file a..h  (sqToXZ: a-file at x=-3.5)
+    for (const z of [e, -e]) { const s = labelSprite(FILES[i]); s.position.set(x, y, z); grp.add(s); }
+    const z = 3.5 - i;                        // rank 1..8 (rank 1 at z=+3.5, nearest the white camera)
+    for (const xx of [-e, e]) { const s = labelSprite(String(i + 1)); s.position.set(xx, y, z); grp.add(s); }
+  }
+  return grp;
 }
 
 export function buildBoard() {
@@ -87,6 +106,7 @@ export function buildBoard() {
   squares.position.y = 0.002;
   squares.receiveShadow = true;
   group.add(squares);
+  group.add(coordLabels());
 
   // highlight tiles (pool) and arrows (created on demand, cached by key)
   const hlGeom = new THREE.PlaneGeometry(0.96, 0.96);

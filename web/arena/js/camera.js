@@ -58,8 +58,9 @@ export class CameraDirector {
         break;
       }
       case 'top_down': {
-        pos = P ? V(0.001, 14.6, 2.95 * side) : V(0.001, 15.5, 0.35 * side); tgt = P ? V(0, 0, 2.6 * side) : V(0, 0, 0);
-        fov = P ? 62 : 36;
+        // high angle (~70 degrees), not straight down: pieces keep their silhouettes (QA vision feedback)
+        pos = P ? V(0.001, 14.6, 6.4 * side) : V(0.001, 13.6, 6.4 * side); tgt = P ? V(0, 0, 2.2 * side) : V(0, 0, 0.5 * side);
+        fov = P ? 62 : 38;
         break;
       }
       case 'side_a': case 'side_h': {

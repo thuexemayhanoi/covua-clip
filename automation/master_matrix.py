@@ -19,9 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "MASTER_MATRIX.xlsx"
 OVERRIDES = ROOT / "automation" / "matrix_overrides.json"
 
-HIST = [  # library order in chess_database/data/historical_games.pgn (public domain, pre-1930 or uncopyrightable game scores)
-    ("HIST_IMMORTAL", "Ván cờ Bất Tử (Anderssen–Kieseritzky, 1851)"),
+HIST = [  # production order (EP001/SH001 = Opera); games live in chess_database/data/historical_games.pgn (public domain, pre-1930 or uncopyrightable game scores)
     ("HIST_OPERA", "Ván cờ Nhà Hát (Morphy–Công tước & Bá tước, 1858)"),
+    ("HIST_IMMORTAL", "Ván cờ Bất Tử (Anderssen–Kieseritzky, 1851)"),
     ("HIST_EVERGREEN", "Ván cờ Thường Xanh (Anderssen–Dufresne, 1852)"),
     ("HIST_CENTURY", "Ván cờ Thế Kỷ (D. Byrne–Fischer, 1956)"),
     ("HIST_RETI_TARTAKOWER", "Réti–Tartakower, Vienna 1910"),
@@ -55,7 +55,7 @@ def plan_rows() -> list[dict]:
         add(series="Kinh điển lịch sử", source=gid, source_type="PGN lịch sử (phạm vi công cộng)", theme=title, mode="historical")
     for r in range(1, 8):
         for board in range(1, 9):
-            add(series="Mùa 1 – Swiss", source=f"S1-R{r}-B{board}", source_type="Engine record (tự tạo)",
+            add(series="Mùa 1 – Swiss", source=f"S1R{r:02d}G{board:02d}", source_type="Engine record (tự tạo)",
                 theme=f"Vòng {r}, bàn {board}", mode="fast", selection="chọn bởi Game Selection Engine nếu điểm ≥ ngưỡng")
     for stage, k in (("Tứ kết", 4), ("Bán kết", 2), ("Tranh hạng ba", 1), ("Chung kết", 1)):
         for i in range(1, k + 1):
@@ -113,10 +113,13 @@ def evidence(row: dict) -> dict:
         status = "OWNER_REVIEW"
     elif ev["qa"] == "FAIL":
         status = "BLOCKED"
-    elif any(ev[k] for k in ("analysis", "script", "tts", "render")) or ev["record"] == "yes":
+    elif any(ev[k] for k in ("script", "tts", "render")):
         status = "IN_PROGRESS"
     else:
+        # a game record or analysis is source material, not video work: the row stays TODO
         status = "TODO"
+        if ev["analysis"] or ev["record"] == "yes":
+            ev["notes"] = (ev["notes"] + "; " if ev["notes"] else "") + "nguồn sẵn sàng"
     ev["status"] = status
     return ev
 

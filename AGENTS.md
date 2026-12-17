@@ -1,0 +1,35 @@
+# AGENTS.md — quy tắc cho agent làm việc trong repo này
+
+Đọc file này trước khi sửa bất cứ thứ gì. Trạng thái hiện tại nằm ở `CHECKPOINT.md`.
+
+## Không bao giờ được làm
+
+1. **Để LLM quyết định nước đi.** Trong ván chính thức, chỉ Stockfish được chọn nước qua UCI (`chess_engine/match.py`). Claude chỉ được viết lời bình, kiểm tra sự thật, viết SEO và chấm hình. Ván lịch sử phát lại đúng biên bản; engine chỉ phân tích.
+2. **Ghi khóa API ra bất cứ đâu.** Khóa chỉ đọc từ `ANTHROPIC_API_KEY`. Không in ra log, không đưa vào artifact, ảnh chụp hay commit.
+3. **Vượt `API_BUDGET_USD`.** `commentary/claude_client.py` ước tính chi phí trước mỗi lần gọi và từ chối nếu vượt ngân sách. Không gỡ chốt này, không đặt ngân sách vô hạn.
+4. **Dùng API tạo video trả phí** hoặc tự đăng YouTube. `youtube_seo/seo.py` chỉ ghi `youtube.json`.
+5. **Ghi PASS khi chưa đo.** QA trả `pass: null` cho phần chưa kiểm tra. Báo cáo được sinh từ evidence bằng `python studio.py report`, không sửa tay.
+6. **Khẳng định Elo** hoặc quảng bá 16 kỳ thủ là 16 trí tuệ khác nhau. Chúng là cùng một engine, chỉ khác ngân sách nút và bộ khai cuộc. Xem `ENGINE_REPORT.md`.
+7. **Commit file nặng.** Không commit MP4/WAV, `.cache/`, `work/`, `out/`, NNUE, tablebase hay log UCI thô. CI sẽ chặn.
+8. **Sửa hai repo tham khảo** (`cotuong-clip`, `ai-film-production-studio`). Chỉ được đọc.
+9. **Sao chép tài sản có bản quyền.** Gồm nhân vật game, nhạc, sách, lời bình hay cơ sở dữ liệu thương mại. Mọi tài sản đều được tạo bằng mã trong repo (xem `LICENSE_REGISTER.md`). Không dùng giọng mang tên người thật.
+
+## Thứ tự ưu tiên khi có xung đột
+
+Độ chính xác engine → độ chính xác bàn cờ → nhân vật → chuyển động chiến đấu → lời bình → máy quay/âm thanh → hiệu năng → tự động hóa.
+
+## Cách làm việc
+
+- Chạy `python studio.py doctor` trước, rồi `pytest -q` (khoảng 5 giây).
+- Mọi bước pipeline đều ghi ra đĩa và chạy tiếp được. Khi có sự cố, chạy `python studio.py resume` thay vì làm lại từ đầu.
+- Dựng mẫu nhỏ trước khi render cả tập: `node renderer/capture.mjs still --episode <episode.json> --t 12.5 --out x.jpg`.
+- Trang dựng hình là tất định: `setup(ep)` / `renderAt(t)`. Không dùng `requestAnimationFrame` hay `Math.random` không có seed.
+- Sau khi đổi `web/arena/js/*.js`, chạy `node --check` rồi chụp vài khung, cả 16:9 lẫn 9:16, và nhìn bằng mắt.
+- Lời bình phải qua `commentary/writer.validate()`: ô cờ, quân, mô-típ chỉ được nhắc khi có trong fact sheet của engine. Số không dùng phần thập phân hay ký hiệu "%" (vì TTS đọc sai).
+- Commit nhỏ, thông điệp rõ ràng. Cập nhật `CHECKPOINT.md` khi xong một checkpoint.
+
+## Tài nguyên máy đã đo (4 vCPU, không GPU)
+
+- Render 1080p: 0,69 s/khung với 1 tiến trình; 0,28 s/khung hiệu dụng với 4 tiến trình. 1 phút video tốn khoảng 8–10 phút CPU.
+- Stockfish 4 luồng: khoảng 3,6–3,8 triệu nps. Số liệu chi tiết ở `BENCHMARK.md`.
+- Không chạy song song giải đấu, phân tích sâu và render nếu cần render nhanh, vì chúng tranh nhau CPU.

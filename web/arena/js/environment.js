@@ -297,7 +297,9 @@ function nightHall(group, rnd, flames) {
 }
 
 export function buildEnvironment(scene, renderer, name = 'colosseum', tune = {}) {
-  const E = ENVIRONMENTS[name] || ENVIRONMENTS.colosseum;
+  // accept the full key (sunset_temple) or the short kind (temple); unknown names are an error, not a silent fallback
+  const E = ENVIRONMENTS[name] || Object.values(ENVIRONMENTS).find((e) => e.kind === name);
+  if (!E) throw new Error(`unknown environment '${name}'; use one of ${Object.keys(ENVIRONMENTS).join(', ')}`);
   const group = new THREE.Group(); group.name = 'env:' + name;
   const rnd = mulberry32(1234);
   const flames = [];

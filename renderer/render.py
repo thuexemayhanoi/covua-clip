@@ -78,7 +78,8 @@ def render(ep_path: Path, out: Path, audio: Path | None, workers: int = 2, seg: 
         cmd += ["-map", "1:a:0", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2"]
     if srt:
         cmd += ["-map", f"{2 if audio else 1}:0", "-c:s", "mov_text", "-metadata:s:s:0", "language=vie"]
-    cmd += ["-c:v", "copy", "-shortest", "-movflags", "+faststart", str(out)]
+    # explicit length = the rendered frames; never -shortest (a subtitle stream ends at the last caption and would cut the video)
+    cmd += ["-c:v", "copy", "-t", f"{(b0 - a0 + 1) / fps:.3f}", "-movflags", "+faststart", str(out)]
     subprocess.run(cmd, check=True)
     # aggregate stats
     sp = []

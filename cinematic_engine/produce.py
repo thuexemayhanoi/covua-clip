@@ -64,8 +64,13 @@ def srt(captions: list[dict]) -> str:
 def plan_episode(record: dict, an: dict, script_lines: list[dict], durations: dict[str, float], *, aspect: str = "16:9",
                  env: str = "colosseum", plies: tuple[int, int] | None = None, ep_id: str = "EP", event: str = "",
                  title: str = "", subtitle: str = "", analysis_moments: list[dict] | None = None, default_hold: float = 0.5,
-                 evalbar: bool = True, hook: str | None = None) -> tuple[dict, list[dict]]:
-    """Compute holds from narration length, build the episode, then place lines/captions."""
+                 evalbar: bool = True, hook: str | None = None, tight: bool = False) -> tuple[dict, list[dict]]:
+    """Compute holds from narration length, build the episode, then place lines/captions.
+
+    tight=True (used only when a Short or trailer would run over its cap) shortens pauses: narration
+    overlaps the move animation more, key-moment and mate holds are shorter. Moves are never skipped."""
+    if tight:
+        default_hold = min(default_hold, 0.3)
     pre_ev = E.replay(record["start_fen"], record["moves"])[1]
     by_ply = {ev["ply"]: ev for ev in pre_ev}
     lo, hi = plies or (1, len(pre_ev))
@@ -83,19 +88,21 @@ def plan_episode(record: dict, an: dict, script_lines: list[dict], durations: di
     for l in script_lines:
         if l["anchor"] == "ply" and lo <= l["ply"] <= hi:
             per_ply.setdefault(l["ply"], []).append(l)
-    gap = 0.25
-    intro_s = max(4.0, sum(durations[l["id"]] + gap for l in intro) + 1.6) if intro else 4.0
-    outro_s = max(5.0, sum(durations[l["id"]] + gap for l in outro) + 2.5) if outro else 5.0
+    gap = 0.18 if tight else 0.25
+    pad_in, pad_out, min_out = (0.9, 1.4, 3.5) if tight else (1.6, 2.5, 5.0)
+    intro_s = max(3.0 if tight else 4.0, sum(durations[l["id"]] + gap for l in intro) + pad_in) if intro else 4.0
+    outro_s = max(min_out, sum(durations[l["id"]] + gap for l in outro) + pad_out) if outro else min_out
     am = {m["ply"]: m for m in (analysis_moments or [])}
     holds = {}
     for n in range(lo, hi + 1):
         ev = by_ply[n]
         D = E.action_duration(ev, n in decisive)
         talk = sum(durations[l["id"]] + gap for l in per_ply.get(n, []))
-        extra = 1.2 if n in am else 0.0
-        holds[n] = round(max(default_hold, talk - D * 0.55 + 0.35) + extra, 3)
+        extra = (0.5 if tight else 1.2) if n in am else 0.0
+        overlap, lead = (0.75, 0.15) if tight else (0.55, 0.35)
+        holds[n] = round(max(default_hold, talk - D * overlap + lead) + extra, 3)
         if ev.get("mate"):
-            holds[n] = max(holds[n], 5.5)
+            holds[n] = max(holds[n], 4.0 if tight else 5.5)
     rec = dict(record)
     titles = []
     if title:
@@ -131,8 +138,9 @@ def plan_episode(record: dict, an: dict, script_lines: list[dict], durations: di
             pa = next(x for x in an["plies"] if x["ply"] == n)
             ev = pa.get("white_cp_after"); mt = pa.get("white_mate_after")
             lines_p.append({"text": ("Đánh giá: chiếu hết sau " + str(abs(mt)) + " nước") if mt else f"Đánh giá engine: {ev / 100:+.2f} (Trắng)" if ev is not None else "Đánh giá: ?"})
-            if pa.get("played_pv"):
-                lines_p.append({"text": "Biến tiếp theo: " + " ".join(pv_san(an, n)[:5]), "color": "#9ee8ff"})
+            nxt_pv = pv_san(an, n)[:5] if pa.get("played_pv") else []
+            if nxt_pv:
+                lines_p.append({"text": "Biến tiếp theo: " + " ".join(nxt_pv), "color": "#9ee8ff"})
             for mo in m.get("motifs", [])[:2]:
                 lines_p.append({"text": "Chiến thuật: " + writer.MOTIF_VI.get(mo["type"], mo["type"]), "color": "#ffd27a"})
             panels.append({"t0": round(hs, 3), "t1": round(he, 3), "title": "PHÂN TÍCH ENGINE", "lines": lines_p})
@@ -180,9 +188,43 @@ def analysis_pv_arrows(an: dict, ply: int) -> list[tuple[str, str]]:
     return arrows
 
 
+SHORTS_MAX_S = 58.0   # YouTube Shorts here must be 40-60 s; keep 2 s of margin
+
+
+def fit_duration(lines: list[dict], durations: dict, max_s: float, duration_of) -> tuple[list[dict], list[dict]]:
+    """Drop narration lines until the planned episode fits in max_s seconds.
+
+    Never dropped: the first intro line (the hook), the first line anchored to each ply, the last outro line.
+    Among the rest, story lines go first, then epic, then tactical; longer lines first within a class.
+    Returns (kept, dropped). Lines are dropped whole; nothing is rewritten, so the fact check still holds."""
+    kept = list(lines)
+    dropped: list[dict] = []
+    rank = {"story": 0, "epic": 1, "tactical": 2}
+    while duration_of(kept) > max_s:
+        protected = set()
+        seen = set()
+        intro = [l for l in kept if l.get("anchor") == "intro"]
+        outro = [l for l in kept if l.get("anchor") == "outro"]
+        if intro:
+            protected.add(id(intro[0]))
+        if outro:
+            protected.add(id(outro[-1]))
+        for l in kept:
+            if l.get("anchor") == "ply" and l.get("ply") not in seen:
+                seen.add(l.get("ply"))
+                protected.add(id(l))
+        cands = [l for l in kept if id(l) not in protected]
+        if not cands:
+            break
+        victim = min(cands, key=lambda l: (rank.get(l.get("beat"), 3), -durations.get(l.get("id"), 0)))
+        kept.remove(victim)
+        dropped.append(victim)
+    return kept, dropped
+
+
 def produce(game_id: str, *, ep_id: str, aspect: str = "16:9", plies=None, target_words: int = 2600, voice: str = "Thiện Minh",
             env: str = "colosseum", event: str = "", title: str = "", subtitle: str = "", style_note: str = "", hook: str | None = None,
-            k_moments: int = 8, effort: str = "medium") -> dict:
+            k_moments: int = 8, effort: str = "medium", max_duration: float | None = None) -> dict:
     out = WORK / ep_id
     out.mkdir(parents=True, exist_ok=True)
     an = json.loads((ROOT / "evidence" / "analysis" / f"{game_id}.json").read_text())
@@ -210,19 +252,37 @@ def produce(game_id: str, *, ep_id: str, aspect: str = "16:9", plies=None, targe
         script_p.write_text(json.dumps(script, ensure_ascii=False, indent=1))
     lines = []
     for i, l in enumerate(script["lines"]):
-        l["id"] = f"L{i + 1:03d}"
+        l["id"] = l.get("id") or f"L{i + 1:03d}"   # stable ids once saved (trimmed Shorts keep their audio)
         lines.append({"id": l["id"], "text": l["text"]})
     man = run_tts(lines, out / "tts", voice)
     durations = {k: v["seconds"] for k, v in man.items()}
     for l in script["lines"]:
         l["wav"] = str(out / "tts" / f"{l['id']}.wav")
-    ep, placements = plan_episode(record, an, script["lines"], durations, aspect=aspect, env=env, plies=(lo, hi), ep_id=ep_id,
-                                  event=event, title=title, subtitle=subtitle, analysis_moments=moments, hook=hook)
+    tight = False
+
+    def _plan(ls):
+        return plan_episode(record, an, ls, durations, aspect=aspect, env=env, plies=(lo, hi), ep_id=ep_id,
+                            event=event, title=title, subtitle=subtitle, analysis_moments=moments, hook=hook, tight=tight)
+
+    ep, placements = _plan(script["lines"])
+    if max_duration is None and aspect == "9:16":
+        max_duration = SHORTS_MAX_S
+    if max_duration and ep["duration"] > max_duration:
+        tight = True   # first shorten pauses, then (if still too long) drop secondary lines
+        ep, placements = _plan(script["lines"])
+    if max_duration and ep["duration"] > max_duration:
+        kept, dropped = fit_duration(script["lines"], durations, max_duration, lambda ls: _plan(ls)[0]["duration"])
+        if dropped:
+            script["lines"] = kept
+            script["dropped_for_length"] = dropped
+            script["words"] = sum(len(l["text"].split()) for l in kept)
+            script_p.write_text(json.dumps(script, ensure_ascii=False, indent=1))
+            ep, placements = _plan(kept)
     ep["voice"] = {"engine": "VieNeu-TTS v3 Turbo (Apache-2.0)", "voice": voice}
     (out / "episode.json").write_text(json.dumps(ep, ensure_ascii=False))
     (out / "narration.json").write_text(json.dumps(placements, ensure_ascii=False))
     (out / "subtitles.srt").write_text(srt(ep["hud"]["captions"]))
-    info = {"episode": str(out / "episode.json"), "duration_s": ep["duration"], "lines": len(lines), "words": script["words"],
+    info = {"episode": str(out / "episode.json"), "duration_s": ep["duration"], "lines": len(script["lines"]), "words": script["words"],
             "beat_mix_pct": script["beat_mix_pct"], "issues_final": len(script["issues_final"]), "source": script["source"],
             "game_id": game_id, "title": title, "subtitle": subtitle, "event": event, "aspect": aspect, "plies": [lo, hi],
             "result": record.get("result"), "voice": voice, "env": env,

@@ -13,6 +13,7 @@
     python studio.py resume                 # resume unfinished games and autopilot jobs
     python studio.py matrix                 # rebuild MASTER_MATRIX.xlsx
     python studio.py cost                   # API spend so far vs API_BUDGET_USD
+    python studio.py report                 # rebuild ENGINE_REPORT.md, API_COST.md, QA_REPORT.md from evidence
 
 Every stage writes its output to disk and is skipped when that output already exists, so an
 interrupted autopilot continues where it stopped. Nothing is uploaded to YouTube.
@@ -152,7 +153,8 @@ def run_pipeline(job: dict) -> dict:
         info = produce(game, ep_id=ep, aspect=job.get("aspect", "16:9"), plies=tuple(job["plies"]) if job.get("plies") else None,
                        target_words=job.get("words", 2600), voice=job.get("voice", "Thiện Minh"), env=job.get("env", "colosseum"),
                        event=job.get("event", ""), title=job.get("title", ""), subtitle=job.get("subtitle", ""),
-                       style_note=job.get("style", ""), hook=job.get("hook"), k_moments=job.get("moments", 8))
+                       style_note=job.get("style", ""), hook=job.get("hook"), k_moments=job.get("moments", 8),
+                       max_duration={"short": 58.0, "trailer": 59.0}.get(kind))
         log_stage(job, "produce", "done", **{k: info[k] for k in ("duration_s", "lines", "words", "source")})
     else:
         log_stage(job, "produce", "cached")
@@ -239,7 +241,7 @@ def cmd_qa(a) -> int:
     info = json.loads((ep_dir / "plan_info.json").read_text()) if (ep_dir / "plan_info.json").exists() else {}
     game = info.get("game_id", "")
     rec = ROOT / "evidence" / "games" / f"{game}.json"
-    kind = "short" if info.get("aspect") == "9:16" else "long"
+    kind = "short" if info.get("aspect") == "9:16" else ("trailer" if a.ep.upper().startswith("TRAILER") else "long")
     q = run_qa(OUT / f"{a.ep}.mp4", ep_dir / "episode.json", kind=kind, record_path=rec if rec.exists() else None,
                analysis_path=analysis_path(game) if game else None, narration_path=ep_dir / "script.json", vision=a.vision)
     print(json.dumps({"verdict": q["verdict"], "failed": q["failed"], "unchecked": q["unchecked"]}))
@@ -262,6 +264,12 @@ def cmd_resume(a) -> int:
 def cmd_matrix(a) -> int:
     from automation.master_matrix import build
     print(json.dumps(build(), ensure_ascii=False))
+    return 0
+
+
+def cmd_report(a) -> int:
+    from automation.reports import build
+    print(json.dumps(build(), indent=1))
     return 0
 
 
@@ -300,6 +308,7 @@ def main() -> int:
     sp.add_parser("resume").set_defaults(fn=cmd_resume)
     sp.add_parser("matrix").set_defaults(fn=cmd_matrix)
     sp.add_parser("cost").set_defaults(fn=cmd_cost)
+    sp.add_parser("report").set_defaults(fn=cmd_report)
     a = ap.parse_args()
     return a.fn(a)
 
