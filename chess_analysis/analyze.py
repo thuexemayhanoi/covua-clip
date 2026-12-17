@@ -71,7 +71,9 @@ def classify(loss: float, best: bool, only_move: bool, motifs: list[dict], wp_be
 def analyze_moves(start_fen: str, ucis: list[str], *, nodes: int, multipv: int, critical_nodes: int, book_plies: int = 0,
                   game_id: str = "", verbose: bool = True) -> dict:
     mode = modes.get("deep_analysis")
-    opts = mode.uci_options()
+    from chess_engine.match import syzygy_path
+    opts = mode.uci_options(syzygy_path())
+    opts.pop("MultiPV", None)  # set per search
     opts["Threads"] = max(1, opts.get("Threads", 1))
     log = ROOT / "evidence" / "uci_logs" / f"analysis_{game_id}.log"
     eng = Engine("analysis", opts, log)
@@ -187,7 +189,11 @@ def main() -> None:
             for _ in range(a.index + 1):
                 g = chess.pgn.read_game(f)
         start, ucis, gid, book = g.board().fen(), [m.uci() for m in g.mainline_moves()], a.id or f"PGN{a.index}", 0
-        meta = {"white": g.headers.get("White"), "black": g.headers.get("Black"), "result": g.headers.get("Result"), "event": g.headers.get("Event")}
+        site = g.headers.get("Site", "").replace("?", "").strip()
+        year = g.headers.get("Date", "")[:4].replace("?", "")
+        meta = {"white": g.headers.get("White"), "black": g.headers.get("Black"), "result": g.headers.get("Result"), "event": g.headers.get("Event"),
+                "site": site, "year": year, "white_sub": g.headers.get("Event", ""), "black_sub": ", ".join(x for x in (site, year) if x),
+                "source": "PGN lịch sử (biên bản nước đi, phạm vi công cộng)"}
     an = analyze_moves(start, ucis, nodes=a.nodes, multipv=a.multipv, critical_nodes=a.critical_nodes, book_plies=book, game_id=gid)
     an.update({"game_id": gid, "meta": meta, "start_fen": start, "moves": ucis, "date": dt.datetime.now().isoformat(timespec="seconds")})
     an["summary"] = summary(an)

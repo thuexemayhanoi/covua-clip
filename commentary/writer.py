@@ -27,7 +27,7 @@ MOTIF_VI = {"fork": "đòn đôi (chĩa đôi)", "pin": "đòn ghim", "skewer": 
 # words in narration -> motif that must be present near the anchor ply
 KEYWORDS = [
     (r"chĩa đôi|đòn đôi|tấn công kép|bắt đôi", {"fork", "double_check"}),
-    (r"\bghim\b|bị ghim|đòn ghim", {"pin"}),
+    (r"\bghim\b|bị ghim|đòn ghim|\bghìm\b|bị ghìm", {"pin"}),
     (r"\bxiên\b|đòn xiên", {"skewer"}),
     (r"chiếu mở", {"discovered_check"}),
     (r"chiếu kép", {"double_check"}),
@@ -47,9 +47,16 @@ QUY TẮC BẮT BUỘC
    (đòn đôi, ghim, xiên, thí quân, chiếu mở, chiếu kép, chiếu hết, phong cấp...) khi nó có trong cột "motifs" của đúng nước đó
    hoặc của nước liền kề. Không dùng chữ "thí" hay "hy sinh" theo nghĩa bóng.
 2. Chỉ nhắc tới ô cờ (vd e4, f7) có trong nước đi hoặc biến được cung cấp quanh thời điểm đó.
-3. Đánh giá chỉ được diễn đạt bằng con số trong bảng (lợi thế tính bằng "tốt", hoặc "cơ hội thắng" %). Không nói Elo, không
-   nói đấu sĩ nào thông minh hơn: mọi đấu sĩ đều là nhân vật hư cấu do cùng một engine Stockfish điều khiển, chỉ khác sở thích
-   khai cuộc và ngân sách tính toán (hạng S/A/B/C).
+3. Đánh giá chỉ được diễn đạt bằng con số trong bảng (lợi thế tính bằng "tốt", hoặc "cơ hội thắng"). Không nói Elo.
+   NGUỒN VÁN (trường "nguồn ván" trong bảng) quyết định cách giới thiệu người chơi:
+   - "engine": hai đấu sĩ là nhân vật hư cấu do cùng một engine Stockfish điều khiển, chỉ khác sở thích khai cuộc và ngân sách
+     tính toán (hạng S/A/B/C). Không nói đấu sĩ nào thông minh hơn.
+   - "lịch sử": đây là ván do chính những kỳ thủ có thật chơi (năm, nơi chốn có trong bảng). Engine Stockfish CHỈ dùng để phân
+     tích sau ván. TUYỆT ĐỐI không nói engine điều khiển hay chơi các nước này. Không bịa giai thoại ngoài dữ kiện.
+   Có thể tưởng tượng họ như đấu sĩ trong đấu trường, nhưng không đổi sự thật ai đã chơi ván cờ.
+7. Số đọc thành lời cho TTS: KHÔNG viết số thập phân và KHÔNG dùng ký hiệu %. Làm tròn lợi thế tới nửa tốt rồi nói bằng lời
+   ("hơn ba tốt", "khoảng một tốt rưỡi", "gần như cân bằng"); cơ hội thắng làm tròn số nguyên và viết "phần trăm"
+   (vd "86 phần trăm").
 4. Viết cho máy đọc (TTS): không dùng ký hiệu như Nf3, +, #, !!, ?!. Gọi nước đi bằng lời: "Mã nhảy f3", "Tượng ăn Mã ở f6",
    "Xe chiếu ở e8". Ô cờ viết liền như e4, f7. Số viết bằng chữ số. Mỗi câu ngắn, rõ, tối đa khoảng 40 chữ.
 5. Tỉ lệ nội dung: khoảng 60% phân tích chiến thuật (beat "tactical"), 25% kể chuyện La Mã (beat "story": đấu trường, khán
@@ -80,7 +87,7 @@ SCHEMA = {
 
 
 def pawns(cp):
-    return None if cp is None else round(cp / 100, 2)
+    return None if cp is None else round(cp / 100, 1)
 
 
 def fact_sheet(an: dict, meta: dict, focus_plies: set[int], max_plain: int = 400) -> str:
@@ -92,18 +99,22 @@ def fact_sheet(an: dict, meta: dict, focus_plies: set[int], max_plain: int = 400
         ev = f"chiếu hết sau {abs(wm)} nước cho {'Trắng' if wm > 0 else 'Đen'}" if wm else (f"{pawns(wcp):+} tốt (dương = Trắng hơn)" if wcp is not None else "?")
         line = {"ply": p["ply"], "nước": f"{(p['ply'] + 1) // 2}{'.' if p['side'] == 'white' else '...'} {p['san']}", "bên": side,
                 "mô tả": describe(p), "nhãn": LABEL_VI.get(p["label"], p["label"]), "đánh giá sau nước": ev,
-                "cơ hội thắng của bên đi (%)": p["wp_played"],
+                "cơ hội thắng của bên đi (phần trăm)": round(p["wp_played"]),
                 "motifs": [MOTIF_VI.get(m["type"], m["type"]) + " " + json.dumps(m["evidence"], ensure_ascii=False) for m in p["motifs"]]}
         if p["ply"] in focus_plies:
             line["nước tốt nhất theo engine"] = p["best_san"]
             line["biến tốt nhất"] = " ".join(p["best_pv_san"][:6])
-            line["mất cơ hội thắng (%)"] = p["wp_loss"]
+            line["mất cơ hội thắng (phần trăm)"] = round(p["wp_loss"])
             if p.get("hanging_after"):
                 line["quân bị bỏ ngỏ sau nước này"] = p["hanging_after"]
             line["TRỌNG ĐIỂM"] = True
         rows.append(line)
-    head = {"Trắng": meta.get("white"), "Đen": meta.get("black"), "kết quả": meta.get("result"), "kết thúc": meta.get("termination"),
-            "engine": an.get("engine"), "phân tích": an.get("settings", {}), "ghi chú đấu sĩ": meta.get("players_note", "")}
+    hist = str(meta.get("source", "")).startswith("PGN lịch sử")
+    head = {"nguồn ván": "lịch sử" if hist else "engine", "Trắng": meta.get("white"), "Đen": meta.get("black"),
+            "kết quả": meta.get("result"), "kết thúc": meta.get("termination"), "sự kiện": meta.get("event"),
+            "nơi": meta.get("site"), "năm": meta.get("year"), "engine phân tích": an.get("engine"), "phân tích": an.get("settings", {}),
+            "ghi chú": ("Ván do người thật chơi; engine chỉ phân tích." if hist else
+                        meta.get("players_note") or "Hai đấu sĩ hư cấu, cùng engine Stockfish 19, khác repertoire và ngân sách nút.")}
     return "BẢNG DỮ KIỆN (JSON)\n" + json.dumps({"ván": head, "các nước": rows}, ensure_ascii=False)
 
 
@@ -140,8 +151,10 @@ def _allowed(an: dict, ply: int, window: int = 2) -> tuple[set[str], set[str]]:
             for u in [p["uci"]] + ([p["best_uci"]] if p.get("best_uci") else []):
                 if u:
                     squares |= {u[:2], u[2:4]}
-            for s in p["best_pv_san"][:6] + p["played_pv"][:6]:
-                squares |= set(SQUARE_RE.findall(s))
+            for s in p["best_pv_san"][:8] + [l for ln in p.get("lines", []) for l in ln.get("pv_san", [])[:6]]:
+                squares |= set(re.findall(r"[a-h][1-8]", s))   # squares inside SAN tokens such as Qa6, Nxb7
+                if s.startswith("O-O"):
+                    motifs.add("castling")                      # castling inside an engine line may be named
             for m in p["motifs"]:
                 squares |= set(SQUARE_RE.findall(json.dumps(m["evidence"])))
             for h in p.get("hanging_after") or []:
@@ -172,6 +185,10 @@ def validate(lines: list[dict], an: dict) -> list[dict]:
                 issues.append({"i": i, "kind": "unsupported_square", "square": s, "text": text})
         if re.search(r"[A-Z][a-h]?x?[a-h][1-8][+#]?|!!|\?!|\bElo\b", text):
             issues.append({"i": i, "kind": "notation_or_elo", "text": text})
+        if re.search(r"\d[.,]\d|%", text):
+            issues.append({"i": i, "kind": "number_format", "text": text})
+        if an.get("meta", {}).get("source", "").startswith("PGN lịch sử") and re.search(r"(engine|Stockfish)[^.]*(điều khiển|chơi|cầm quân)", text, re.I):
+            issues.append({"i": i, "kind": "false_engine_claim", "text": text})
         if ln["anchor"] == "ply" and not (1 <= ln["ply"] <= last):
             issues.append({"i": i, "kind": "bad_anchor", "text": text})
     return issues
@@ -215,7 +232,8 @@ def write(an: dict, meta: dict, key_plies: list[int], *, target_words: int, styl
         bad = sorted({x["i"] for x in issues})
         req = {"lines_to_fix": [{"i": i, **lines[i]} for i in bad], "violations": issues}
         rsys = ("Bạn sửa lời bình cờ vua cho khớp dữ kiện. Giữ nguyên anchor/ply/beat, sửa 'text' để bỏ mọi chiến thuật hoặc ô cờ "
-                "không có trong dữ kiện; không thêm ký hiệu cờ. Trả về đúng các dòng đã sửa.")
+                "không có trong dữ kiện; không thêm ký hiệu cờ; không viết số thập phân hay ký hiệu % (đọc thành lời, làm tròn); "
+                "với ván lịch sử không nói engine chơi hay điều khiển. Trả về đúng các dòng đã sửa.")
         rs = {"type": "object", "properties": {"fixed": {"type": "array", "items": {"type": "object", "properties": {"i": {"type": "integer"}, "text": {"type": "string"}},
               "required": ["i", "text"], "additionalProperties": False}}}, "required": ["fixed"], "additionalProperties": False}
         try:
@@ -232,7 +250,9 @@ def write(an: dict, meta: dict, key_plies: list[int], *, target_words: int, styl
         new = []
         for i, ln in enumerate(lines):
             if i in drop:
-                if ln["anchor"] == "ply" and ln["ply"] in by_ply:
+                # a still-invalid line is dropped; a template line is used only if that ply would lose all narration
+                others = [j for j, o in enumerate(lines) if j != i and j not in drop and o["anchor"] == "ply" and o["ply"] == ln["ply"]]
+                if ln["anchor"] == "ply" and ln["ply"] in by_ply and not others:
                     new.append(template_line(by_ply[ln["ply"]]))
             else:
                 new.append(ln)

@@ -50,20 +50,23 @@ export class CameraDirector {
       case 'broadcast_white': case 'broadcast_black': {
         const s = name === 'broadcast_white' ? 1 : -1;
         const drift = Math.sin(tAbs * 0.12) * 0.9;
-        pos = P ? V(drift * 0.6, 15.5, 9.8 * s) : V(drift, 10.6, 10.4 * s);
-        tgt = V(0, -0.4, P ? 0.6 * s : 0.5 * s);
+        // portrait: closer so the board fills ~90% of the frame width (measured with boardCoverage)
+        // portrait framing solved numerically: board (with frame) spans y 200..1140 px of 1920, near edge ~97% width,
+        // leaving the top for the black plate and the bottom for move banner, white plate and captions
+        pos = P ? V(drift * 0.4, 13.0, 5.5 * s) : V(drift, 10.6, 10.4 * s);
+        tgt = V(0, -0.4, P ? 2.85 * s : 0.5 * s);
         break;
       }
       case 'top_down': {
-        pos = V(0.001, P ? 19.5 : 15.5, 0.35 * side); tgt = V(0, 0, 0);
+        pos = P ? V(0.001, 14.6, 2.95 * side) : V(0.001, 15.5, 0.35 * side); tgt = P ? V(0, 0, 2.6 * side) : V(0, 0, 0);
         fov = P ? 62 : 36;
         break;
       }
       case 'side_a': case 'side_h': {
         const s = name === 'side_a' ? -1 : 1;
         const drift = Math.sin(tAbs * 0.1) * 0.6;
-        pos = P ? V(10 * s, 15, drift) : V(11.2 * s, 9.2, drift + 0.4 * side);
-        tgt = V(0.4 * s, -0.5, 0);
+        pos = P ? V(5.5 * s, 13.0, drift) : V(11.2 * s, 9.2, drift + 0.4 * side);
+        tgt = P ? V(2.85 * s, -0.4, 0) : V(0.4 * s, -0.5, 0);
         break;
       }
       case 'follow': {
@@ -93,14 +96,14 @@ export class CameraDirector {
       case 'orbit': {
         const a0 = p.a0 ?? 0.2;
         const a = a0 + (p.speed ?? 0.08) * tAbs;
-        const r = P ? 13 : 12.5, h = P ? 13.5 : 9.0;
+        const r = P ? 5.8 : 12.5, h = P ? 13.2 : 9.0;
         pos = V(Math.sin(a) * r, h, Math.cos(a) * r);
-        tgt = V(0, -0.4, 0);
+        tgt = P ? V(Math.sin(a) * 2.6, -0.4, Math.cos(a) * 2.6) : V(0, -0.4, 0);
         break;
       }
       case 'dolly_in': {
         const k = smooth(u);
-        const start = P ? V(0, 15.5, 9.8 * side) : V(0, 10.6, 10.4 * side);
+        const start = P ? V(0, 13.0, 5.5 * side) : V(0, 10.6, 10.4 * side);
         const end = V(f.x * 0.7, P ? 6.4 : 4.4, f.z + (P ? 5.8 : 4.6) * side);
         pos = start.lerp(end, k);
         tgt = V(lerp(0, f.x, k), lerp(-0.4, 0.2, k), lerp(0.5 * side, f.z, k));
@@ -151,10 +154,20 @@ export class CameraDirector {
       n++;
       if (v.z < 1 && Math.abs(v.x) <= 1 && Math.abs(v.y) <= 1) inside++;
     }
-    // projected area of the board (NDC units, full frame = 4)
-    const c = [[-4, -4], [4, -4], [4, 4], [-4, 4]].map(([x, z]) => new THREE.Vector3(x, 0, z).project(this.cam));
+    // fraction of the frame covered by the board: sum of projected 16x16 cells whose 4 corners are in front of
+    // the camera and whose centre is on screen (robust for close-ups where board corners are behind the lens)
+    const N = 16, pts = [];
+    for (let i = 0; i <= N; i++) { pts.push([]); for (let j = 0; j <= N; j++) pts[i].push(new THREE.Vector3(-4 + 8 * i / N, 0, -4 + 8 * j / N).project(this.cam)); }
     let area = 0;
-    for (let i = 0; i < 4; i++) { const a = c[i], b = c[(i + 1) % 4]; area += a.x * b.y - b.x * a.y; }
-    return { inside: inside / n, area: Math.abs(area) / 2 / 4 };
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      const q = [pts[i][j], pts[i + 1][j], pts[i + 1][j + 1], pts[i][j + 1]];
+      if (q.some(v => v.z >= 1 || v.z <= -1)) continue;
+      const cx = (q[0].x + q[2].x) / 2, cy = (q[0].y + q[2].y) / 2;
+      if (Math.abs(cx) > 1 || Math.abs(cy) > 1) continue;
+      let a = 0;
+      for (let k = 0; k < 4; k++) { const u = q[k], w = q[(k + 1) % 4]; a += u.x * w.y - w.x * u.y; }
+      area += Math.abs(a) / 2;
+    }
+    return { inside: inside / n, area: Math.min(1, area / 4) };
   }
 }

@@ -48,3 +48,28 @@ def test_swiss_avoids_rematch():
 
 def test_bracket_order():
     assert manager._bracket_order(8) == [0, 7, 3, 4, 1, 6, 2, 5]
+
+
+def test_swiss_no_rematch_seven_rounds():
+    import random
+    from tournament import manager as M, players as P
+    for seed in range(30):
+        random.seed(seed)
+        ids = [p["id"] for p in P.all_players()]
+        st, hist, col = M.new_standings(ids), set(), {}
+        for _ in range(7):
+            pr = M.swiss_pairings(st, hist, col)
+            assert len({x for p in pr for x in p}) == 16
+            for w, b in pr:
+                assert frozenset((w, b)) not in hist
+                M.apply_result(st, w, b, random.choice(["1-0", "0-1", "1/2-1/2"]), "g")
+                hist.add(frozenset((w, b)))
+                col[w] = col.get(w, 0) + 1
+                col[b] = col.get(b, 0) - 1
+
+
+def test_swiss_round1_top_half_vs_bottom_half():
+    from tournament import manager as M, players as P
+    ids = [p["id"] for p in P.all_players()]
+    pr = M.swiss_pairings(M.new_standings(ids), set(), {})
+    assert {frozenset(p) for p in pr} == {frozenset((ids[i], ids[i + 8])) for i in range(8)}

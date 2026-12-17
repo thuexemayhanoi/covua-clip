@@ -1,0 +1,11 @@
+{
+  "api_budget_usd_default": 5.0,
+  "models": {"commentary": "claude-opus-5-5", "vision_qa": "claude-opus-5-5", "fact_check": "claude-haiku-5-5", "seo": "claude-haiku-5-5"},
+  "voice": "Thiện Minh",
+  "render": {"width": 1920, "height": 1080, "fps": 30, "crf": 18, "preset": "faster", "segment_frames": 240},
+  "short": {"width": 1080, "height": 1920, "min_s": 40, "max_s": 60},
+  "audio": {"integrated_lufs": -14.0, "true_peak_dbtp": -1.5, "sample_rate": 48000, "codec": "aac", "bitrate": "192k"},
+  "qa": {"board_readable_pct_min": 85, "vision_score_min": 8, "lufs_tolerance": 1.0, "true_peak_max_dbtp": -1.0},
+  "analysis": {"nodes": 1500000, "critical_nodes": 8000000, "multipv": 3},
+  "tournament": {"players": 16, "swiss_rounds": 7, "mode": "fast", "tiers_nodes": {"S": 2000000, "A": 800000, "B": 300000, "C": 100000}}
+}

@@ -1,0 +1,33 @@
+name: ci
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Rules, tactics, tournament tests (Stockfish-dependent perft is skipped when the engine is not built)
+        run: python -m pytest -q tests
+      - name: Python compiles
+        run: python -m compileall -q chess_engine chess_database chess_analysis tournament commentary cinematic_engine audio renderer quality_control youtube_seo automation benchmarks studio.py
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Web scene syntax check
+        run: |
+          cd web && npm ci
+          for f in arena/js/*.js; do node --check "$f"; done
+          node --check ../renderer/capture.mjs
+      - name: Master Matrix builds
+        run: python -m automation.master_matrix
+      - name: No secrets or heavy media tracked
+        run: |
+          ! git ls-files | grep -Ei '\.(mp4|wav|onnx|nnue|rtbw|rtbz)$'
+          ! git grep -nE 'sk-ant-[A-Za-z0-9_-]{20,}' -- . ':!*.md'

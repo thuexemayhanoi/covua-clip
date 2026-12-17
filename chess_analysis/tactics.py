@@ -133,6 +133,33 @@ def detect(board_before: chess.Board, move: chess.Move) -> list[dict]:
             if to in mask:
                 p = after.piece_at(s)
                 motifs.append({"type": "pin", "evidence": {"pinned": sq(s), "pinned_piece": NAME_VI[p.piece_type], "by": sq(to), "to_king": sq(after.king(them))}})
+    # relative pin created by the moved slider: lesser enemy piece in front of an enemy queen/rook on the same line
+    if moved.piece_type in (chess.BISHOP, chess.ROOK, chess.QUEEN):
+        steps = []
+        if moved.piece_type in (chess.ROOK, chess.QUEEN):
+            steps += [(1, 0), (-1, 0), (0, 1), (0, -1)]
+        if moved.piece_type in (chess.BISHOP, chess.QUEEN):
+            steps += [(1, 1), (1, -1), (-1, 1), (-1, -1)]
+        for df, dr in steps:
+            f, r = chess.square_file(to) + df, chess.square_rank(to) + dr
+            seen = []
+            while 0 <= f < 8 and 0 <= r < 8 and len(seen) < 2:
+                t = chess.square(f, r)
+                if after.piece_at(t):
+                    seen.append(t)
+                f, r = f + df, r + dr
+            if len(seen) == 2:
+                a_, b_ = after.piece_at(seen[0]), after.piece_at(seen[1])
+                if (a_.color == them and b_.color == them and a_.piece_type != chess.KING and b_.piece_type in (chess.QUEEN, chess.ROOK)
+                        and VALUE[b_.piece_type] > VALUE[a_.piece_type] and not any(m["type"] == "pin" and m["evidence"]["pinned"] == sq(seen[0]) for m in motifs)):
+                    motifs.append({"type": "pin", "evidence": {"pinned": sq(seen[0]), "pinned_piece": NAME_VI[a_.piece_type], "by": sq(to),
+                                                               "behind": sq(seen[1]), "behind_piece": NAME_VI[b_.piece_type], "relative": True}})
+    # the mover walked into a pin (e.g. a knight interposing against a check): own piece now absolutely pinned
+    for s in chess.SquareSet(after.occupied_co[me]):
+        if after.piece_at(s).piece_type != chess.KING and after.is_pinned(me, s) and (s == to or not board_before.is_pinned(me, s)):  # python-chess reports empty squares on a pin ray as pinned
+            pinner = next((t for t in chess.SquareSet(after.pin(me, s)) if after.piece_at(t) and after.piece_at(t).color == them), None)
+            motifs.append({"type": "pin", "evidence": {"pinned": sq(s), "pinned_piece": NAME_VI[after.piece_at(s).piece_type],
+                                                       "by": sq(pinner) if pinner is not None else None, "to_king": sq(after.king(me)), "self": True}})
 
     # skewer: slider hits a valuable piece with a lesser enemy piece behind it on the same ray
     if moved.piece_type in (chess.BISHOP, chess.ROOK, chess.QUEEN):
@@ -162,6 +189,9 @@ def detect(board_before: chess.Board, move: chess.Move) -> list[dict]:
         motifs.append({"type": "en_passant", "evidence": {"square": sq(to)}})
     if board_before.is_castling(move):
         motifs.append({"type": "castling", "evidence": {"side": "king" if board_before.is_kingside_castling(move) else "queen"}})
+    if any(m["type"] == "checkmate" for m in motifs):
+        # on a mating move, geometric forks/pins/skewers are irrelevant: the game is over
+        motifs = [m for m in motifs if m["type"] not in ("fork", "pin", "skewer", "discovered_attack")]
     return motifs
 
 
@@ -176,3 +206,26 @@ def hanging_after(board_after: chess.Board, color: chess.Color) -> list[dict]:
         if g >= 2:
             out.append({"square": sq(s), "piece": NAME_VI[p.piece_type], "loss": g})
     return out
+
+
+def refresh(analysis_path: str) -> dict:
+    """Recompute motifs of an existing analysis file (no engine search needed)."""
+    import json
+    from pathlib import Path
+    pth = Path(analysis_path)
+    an = json.loads(pth.read_text())
+    counts: dict[str, int] = {}
+    for p in an["plies"]:
+        b = chess.Board(p["fen_before"])
+        p["motifs"] = detect(b, chess.Move.from_uci(p["uci"]))
+        for m in p["motifs"]:
+            counts[m["type"]] = counts.get(m["type"], 0) + 1
+    an.setdefault("summary", {})["motif_counts"] = counts
+    pth.write_text(json.dumps(an, ensure_ascii=False, indent=1))
+    return counts
+
+
+if __name__ == "__main__":
+    import sys
+    for f in sys.argv[1:]:
+        print(f, refresh(f))

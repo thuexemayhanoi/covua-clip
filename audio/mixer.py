@@ -149,15 +149,24 @@ def duck(bed: np.ndarray, voice: np.ndarray, depth_db: float = 12.0, attack: flo
     return bed * gain
 
 
-def loudnorm(in_wav: Path, out_wav: Path, I: float = -14.0, TP: float = -1.5, LRA: float = 11.0) -> dict:
-    """Two-pass ffmpeg loudnorm (linear) followed by a true-peak limiter."""
-    p1 = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(in_wav), "-af",
-                         f"loudnorm=I={I}:TP={TP}:LRA={LRA}:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
-    m = json.loads(re.findall(r"\{[^{}]*\"input_i\"[^{}]*\}", p1.stderr, re.S)[-1])
-    af = (f"loudnorm=I={I}:TP={TP}:LRA={LRA}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
-          f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,alimiter=limit={10 ** ((TP - 0.8) / 20):.4f}:level=false")
-    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(in_wav), "-af", af, "-ar", str(SR), "-c:a", "pcm_s16le", str(out_wav)], check=True)
-    return measure(out_wav) | {"pass1": m}
+def loudnorm(in_wav: Path, out_wav: Path, I: float = -14.0, TP: float = -1.5, LRA: float = 11.0, tol: float = 0.3) -> dict:
+    """Loudness master: gain to the integrated target, then a 4x-oversampled peak limiter (true-peak safe),
+    measured with ebur128 and corrected (limiting costs loudness) until |I - target| <= tol (max 4 passes)."""
+    m0 = measure(in_wav)
+    gain = I - m0["integrated_lufs"]
+    lim = 10 ** ((TP - 0.3) / 20)
+    passes = []
+    for _ in range(4):
+        af = (f"volume={gain:.2f}dB,aresample=192000,alimiter=limit={lim:.4f}:attack=2:release=60:level=false:asc=1,"
+              f"aresample=48000")
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(in_wav), "-af", af, "-ar", str(SR),
+                        "-c:a", "pcm_s16le", str(out_wav)], check=True)
+        m = measure(out_wav)
+        passes.append({"gain_db": round(gain, 2), **m})
+        if abs(m["integrated_lufs"] - I) <= tol and m["true_peak_dbtp"] <= TP + 0.4:
+            break
+        gain += I - m["integrated_lufs"]
+    return m | {"input": m0, "passes": passes}
 
 
 def measure(wav: Path) -> dict:

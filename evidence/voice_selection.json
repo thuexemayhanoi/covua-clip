@@ -1,0 +1,44 @@
+{
+ "method": "YIN-style F0 on the same test sentence, 12 kHz, voiced frames only",
+ "sentence": "Quân Xe lao xuống hàng cuối, và Vua Đen không còn đường thoát. Một kết thúc đẹp như huyền thoại.",
+ "engine": "VieNeu-TTS v3 Turbo (Apache-2.0) ONNX int8, temperature 0.65",
+ "candidates": {
+  "Hải_Đăng": {
+   "median_f0_hz": 157.9,
+   "p10": 128.6,
+   "p90": 200.0,
+   "voiced_frames": 268,
+   "seconds": 4.96
+  },
+  "Phạm_Tuyên": {
+   "median_f0_hz": 97.6,
+   "p10": 78.4,
+   "p90": 160.0,
+   "voiced_frames": 235,
+   "seconds": 4.96
+  },
+  "Thanh_Bình": {
+   "median_f0_hz": 162.2,
+   "p10": 121.2,
+   "p90": 200.0,
+   "voiced_frames": 231,
+   "seconds": 5.12
+  },
+  "Thiền_Tâm_Đức": {
+   "median_f0_hz": 118.8,
+   "p10": 81.3,
+   "p90": 171.4,
+   "voiced_frames": 315,
+   "seconds": 6.64
+  },
+  "Thiện_Minh": {
+   "median_f0_hz": 108.1,
+   "p10": 84.9,
+   "p90": 160.0,
+   "voiced_frames": 199,
+   "seconds": 4.88
+  }
+ },
+ "chosen": "Thiện Minh",
+ "reason": "Lowest median F0 among preset voices whose name is not that of a known real person. 'Phạm Tuyên' measured deepest (97.6 Hz) but shares the name of a well-known living public figure; excluded to avoid any real-person voice imitation risk."
+}

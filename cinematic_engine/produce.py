@@ -223,7 +223,11 @@ def produce(game_id: str, *, ep_id: str, aspect: str = "16:9", plies=None, targe
     (out / "narration.json").write_text(json.dumps(placements, ensure_ascii=False))
     (out / "subtitles.srt").write_text(srt(ep["hud"]["captions"]))
     info = {"episode": str(out / "episode.json"), "duration_s": ep["duration"], "lines": len(lines), "words": script["words"],
-            "beat_mix_pct": script["beat_mix_pct"], "issues_final": len(script["issues_final"]), "source": script["source"]}
+            "beat_mix_pct": script["beat_mix_pct"], "issues_final": len(script["issues_final"]), "source": script["source"],
+            "game_id": game_id, "title": title, "subtitle": subtitle, "event": event, "aspect": aspect, "plies": [lo, hi],
+            "result": record.get("result"), "voice": voice, "env": env,
+            "key_moments": [{"ply": m["ply"], "san": next((p["san"] for p in an["plies"] if p["ply"] == m["ply"]), ""),
+                             "label": next((p.get("label") for p in an["plies"] if p["ply"] == m["ply"]), None)} for m in moments]}
     (out / "plan_info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1))
     return info
 

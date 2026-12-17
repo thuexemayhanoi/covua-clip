@@ -49,17 +49,45 @@ def round_robin_pairings(ids: list[str], double: bool = False) -> list[list[tupl
 
 
 def swiss_pairings(standings: dict, history: set, colors: dict) -> list[tuple[str, str]]:
-    """Score-group pairing (Dutch-style simplified): sort by score then seed, pair top half vs
-    bottom half inside groups, avoid rematches, balance colours."""
+    """Score-group pairing (Dutch-style, simplified) with a no-rematch guarantee.
+
+    Players are ranked by (points, seed). Inside a score group of size g the preferred opponent of the
+    i-th player is the player g/2 places below (round 1: 1-9, 2-10, ...). Every candidate pairing gets a
+    cost = 100 * score difference + distance from that preferred slot; a depth-first search takes the
+    cheapest candidates first and backtracks whenever a later player could only be paired as a rematch.
+    Colours: the player with fewer White games gets White."""
     order = sorted(standings, key=lambda p: (-standings[p]["points"], standings[p]["seed"]))
-    unpaired = order[:]
+    rank = {p: i for i, p in enumerate(order)}
+    pts = {p: standings[p]["points"] for p in order}
+    group = {}
+    for p in order:
+        members = [q for q in order if pts[q] == pts[p]]
+        group[p] = (rank[members[0]], len(members))
+
+    def cost(a: str, b: str) -> float:
+        g0, gn = group[a]
+        target = rank[a] + max(1, gn // 2) if rank[a] - g0 < gn // 2 else rank[a] - max(1, gn // 2)
+        return 100 * abs(pts[a] - pts[b]) + abs(rank[b] - target)
+
+    def solve(unpaired: list[str]) -> list[tuple[str, str]] | None:
+        if len(unpaired) < 2:
+            return []
+        a = unpaired[0]
+        for b in sorted(unpaired[1:], key=lambda b: (cost(a, b), rank[b])):
+            if frozenset((a, b)) in history:
+                continue
+            rest = solve([x for x in unpaired if x not in (a, b)])
+            if rest is not None:
+                return [(a, b)] + rest
+        return None
+
+    raw = solve(order)
+    if raw is None:  # impossible only when everyone has met everyone; fall back to allowing rematches
+        raw = [(order[i], order[i + 1]) for i in range(0, len(order) - 1, 2)]
     pairs = []
-    while len(unpaired) >= 2:
-        a = unpaired.pop(0)
-        opp = next((b for b in unpaired if frozenset((a, b)) not in history), unpaired[0])
-        unpaired.remove(opp)
-        ca, cb = colors.get(a, 0), colors.get(opp, 0)  # +1 per white game, -1 per black
-        pairs.append((a, opp) if ca <= cb else (opp, a))
+    for a, b in raw:
+        ca, cb = colors.get(a, 0), colors.get(b, 0)  # +1 per white game, -1 per black
+        pairs.append((a, b) if ca <= cb else (b, a))
     return pairs
 
 

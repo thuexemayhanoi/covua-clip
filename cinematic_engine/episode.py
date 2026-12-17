@@ -235,6 +235,43 @@ def auto_crowd(ep: dict) -> list:
     return sorted(tr)
 
 
+
+PIECE_H = {"p": 0.86, "n": 1.18, "b": 1.12, "r": 1.08, "q": 1.22, "k": 1.32}
+
+
+def sq_xz(sq: str) -> tuple[float, float]:
+    return "abcdefgh".index(sq[0]) - 3.5, 3.5 - (int(sq[1]) - 1)
+
+
+def clear_angle(board, king_sq: str, side: int, prefer: float = -0.5, sweep: float = 0.3, r: float = 2.6, h: float = 1.35) -> float:
+    """Camera azimuth for a close shot on `king_sq` whose line of sight (over the whole sweep) misses every other
+    piece standing on `board` (python-chess). Returns the clear angle nearest to `prefer`, or the least occluded."""
+    import math
+    kx, kz = sq_xz(king_sq)
+    others = [(sq_xz(chess_sq), PIECE_H[pc.symbol().lower()]) for chess_sq, pc in
+              ((__import__("chess").square_name(s), p) for s, p in board.piece_map().items()) if chess_sq != king_sq]
+
+    def hits(a: float) -> int:
+        cx, cz = kx + math.sin(a) * r, kz + math.cos(a) * r * side
+        n = 0
+        for (px, pz), ph in others:
+            for i in range(1, 24):
+                t = i / 24 * 0.9
+                x, y, z = cx + (kx - cx) * t, h + (0.55 - h) * t, cz + (kz - cz) * t
+                if y <= ph + 0.05 and (x - px) ** 2 + (z - pz) ** 2 < 0.36 ** 2:
+                    n += 1
+                    break
+        return n
+
+    best = None
+    for i in range(-16, 17):
+        a = prefer + i * 0.1
+        cost = hits(a) + hits(a + sweep)
+        key = (cost, abs(a - prefer))
+        if best is None or key < best[0]:
+            best = (key, a)
+    return round(best[1], 2)
+
 def auto_shots(ep: dict, plan: dict) -> list:
     """Rule-based director. Keeps the board readable most of the time (QA measures it)."""
     shots = []
@@ -245,13 +282,24 @@ def auto_shots(ep: dict, plan: dict) -> list:
     calm = ["broadcast_white", "broadcast_white", "side_h", "broadcast_white", "orbit", "side_a", "broadcast_white", "top_down"]
     k = 0
     live = [p for p in ep["plies"] if p["t0"] >= 0]
+    import chess as _chess
+    _b = _chess.Board(ep["start_fen"])
+    boards = {}
+    for q in ep["plies"]:
+        _b.push_uci(q["uci"])
+        boards[q["ply"]] = _b.copy(stack=False)
+
+    def kc(p, dur_side):
+        side_i = -1 if dur_side == "b" else 1
+        return {"piece": p["kingId"], "focus": p["kingSq"], "side": dur_side,
+                "angle": clear_angle(boards[p["ply"]], p["kingSq"], side_i)}
     for idx, p in enumerate(live):
         nxt = live[idx + 1]["t0"] if idx + 1 < len(live) else ep["duration"]
         m = p["moves"][0]
         side = "w"
         if p.get("mate"):
             shots.append({"t0": p["t0"], "t1": p["t1"], "shot": "dolly_in", "params": {"focus": m["to"], "side": side}})
-            shots.append({"t0": p["t1"], "t1": p["t1"] + 3.2, "shot": "king_close", "params": {"piece": p["kingId"], "focus": p["kingSq"], "side": "b" if p["color"] == "w" else "w"}})
+            shots.append({"t0": p["t1"], "t1": p["t1"] + 3.2, "shot": "king_close", "params": kc(p, p["color"])})
             shots.append({"t0": p["t1"] + 3.2, "t1": min(nxt, p["t1"] + 5.0), "shot": "crowd_sweep", "params": {}})
             if nxt > p["t1"] + 5.0:
                 shots.append({"t0": p["t1"] + 5.0, "t1": nxt, "shot": "orbit", "params": {"a0": 0.3, "speed": 0.06}})
@@ -273,7 +321,7 @@ def auto_shots(ep: dict, plan: dict) -> list:
             continue
         if p.get("check"):
             shots.append({"t0": p["t0"], "t1": p["t1"] + 0.6, "shot": "broadcast_white", "params": {}})
-            shots.append({"t0": p["t1"] + 0.6, "t1": min(nxt, p["t1"] + 2.6), "shot": "king_close", "params": {"piece": p["kingId"], "focus": p["kingSq"], "side": "b" if p["color"] == "w" else "w"}})
+            shots.append({"t0": p["t1"] + 0.6, "t1": min(nxt, p["t1"] + 2.6), "shot": "king_close", "params": kc(p, p["color"])})
             if nxt > p["t1"] + 2.6:
                 shots.append({"t0": p["t1"] + 2.6, "t1": nxt, "shot": "broadcast_white", "params": {}})
             continue
@@ -307,7 +355,9 @@ def record_from_pgn(path: Path, index: int = 0) -> dict:
     moves = [m.uci() for m in g.mainline_moves()]
     return {"start_fen": board.fen(), "moves": moves, "result": g.headers.get("Result"),
             "white": {"name": g.headers.get("White", "?"), "sub": g.headers.get("Event", "")},
-            "black": {"name": g.headers.get("Black", "?"), "sub": g.headers.get("Date", "")},
+            "black": {"name": g.headers.get("Black", "?"),
+                      "sub": ", ".join(x for x in (g.headers.get("Site", "").replace("?", "").strip(),
+                                                   g.headers.get("Date", "")[:4].replace("?", "")) if x)},
             "headers": dict(g.headers)}
 
 

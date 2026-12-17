@@ -1,0 +1,148 @@
+# Manual production run: analysis -> Claude commentary -> VieNeu TTS -> audio master -> sharded CPU render -> mux -> QA.
+# Never uploads to YouTube. Spend is capped by the repository variable API_BUDGET_USD (default 5.00).
+name: render-episode
+on:
+  workflow_dispatch:
+    inputs:
+      ep: { description: "Episode id (e.g. EP002, SH001)", required: true }
+      game: { description: "Game id (HIST_OPERA or evidence/games/<id>)", required: true }
+      kind: { description: "long | short | trailer", default: "long" }
+      plies: { description: "Ply range a:b (optional)", default: "" }
+      words: { description: "Narration target words", default: "2600" }
+      shards: { description: "Parallel render jobs", default: "8" }
+permissions:
+  contents: read
+env:
+  API_BUDGET_USD: ${{ vars.API_BUDGET_USD || '5.00' }}
+  PYTHONUNBUFFERED: "1"
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      shards: ${{ steps.sh.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: .cache/bin
+          key: stockfish-sf_19-${{ runner.os }}
+      - uses: actions/cache@v4
+        with: { path: .cache/syzygy, key: syzygy-345-v1 }
+      - uses: actions/cache@v4
+        with: { path: .cache/tts, key: vieneu-v3-turbo-b5daee79 }
+      - run: python -m chess_engine.install
+      - run: bash chess_engine/syzygy.sh
+      - run: bash tts/setup_voice.sh
+      - name: Analyse + write commentary + TTS + timeline + audio master
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os, studio
+          from pathlib import Path
+          job = {"ep": "${{ inputs.ep }}", "game": "${{ inputs.game }}", "kind": "${{ inputs.kind }}",
+                 "aspect": "9:16" if "${{ inputs.kind }}" == "short" else "16:9", "words": int("${{ inputs.words }}")}
+          if "${{ inputs.plies }}": job["plies"] = [int(x) for x in "${{ inputs.plies }}".split(":")]
+          studio.ensure_analysis(job["game"], job)
+          from cinematic_engine.produce import produce
+          produce(job["game"], ep_id=job["ep"], aspect=job["aspect"], plies=tuple(job["plies"]) if job.get("plies") else None, target_words=job["words"])
+          from audio import mixer
+          d = Path("work/episodes") / job["ep"]
+          print(mixer.build(json.loads((d / "episode.json").read_text()), json.loads((d / "narration.json").read_text()), d / "mix.wav"))
+          PY
+      - id: sh
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, math
+          ep = json.load(open("work/episodes/${{ inputs.ep }}/episode.json"))
+          n = math.ceil(ep["duration"] * ep.get("fps", 30)); k = int("${{ inputs.shards }}")
+          seg = 240; segs = math.ceil(n / seg); per = math.ceil(segs / k)
+          shards = [f"{i*per*seg}:{min(n, (i+1)*per*seg) - 1}" for i in range(k) if i * per * seg < n]
+          print("list=" + json.dumps(shards))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan
+          path: "work/episodes/${{ inputs.ep }}"
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with: { name: evidence-plan, path: "evidence/analysis\nevidence/api_cost_ledger.jsonl", retention-days: 30 }
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        frames: ${{ fromJson(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: cd web && npm ci && npm i --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
+          path: "work/episodes/${{ inputs.ep }}"
+      - name: Render frames ${{ matrix.frames }}
+        env:
+          NODE_PATH: "${{ github.workspace }}/web/node_modules"
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import renderer.render as R
+          a, b = (int(x) for x in "${{ matrix.frames }}".split(":"))
+          ep = Path("work/episodes/${{ inputs.ep }}/episode.json")
+          # render segments only; the assemble job concatenates
+          import json, math
+          e = json.loads(ep.read_text()); seg_dir = Path("work/render") / e["id"]; seg_dir.mkdir(parents=True, exist_ok=True)
+          from concurrent.futures import ThreadPoolExecutor
+          jobs = [(i // 240, i, min(i + 239, b)) for i in range(a, b + 1, 240)]
+          with ThreadPoolExecutor(2) as ex:
+              list(ex.map(lambda j: R.render_segment(ep, seg_dir, j[0], j[1], j[2], 18, "faster"), jobs))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: "segs-${{ strategy.job-index }}"
+          path: "work/render"
+          retention-days: 3
+  assemble:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt && sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
+          path: "work/episodes/${{ inputs.ep }}"
+      - uses: actions/download-artifact@v4
+        with: { pattern: "segs-*", path: work/render, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: evidence-plan, path: evidence }
+      - name: Concat + mux + QA (all segments already rendered, nothing re-rendered)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python studio.py render --ep "${{ inputs.ep }}"
+          python studio.py qa --ep "${{ inputs.ep }}" --vision 6 || true
+          python -m youtube_seo.seo --episode "work/episodes/${{ inputs.ep }}" --kind "${{ inputs.kind }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: "video-${{ inputs.ep }}"
+          path: |
+            out/${{ inputs.ep }}.mp4
+            work/episodes/${{ inputs.ep }}/youtube.json
+            work/episodes/${{ inputs.ep }}/subtitles.srt
+            evidence/qa/
+          retention-days: 30

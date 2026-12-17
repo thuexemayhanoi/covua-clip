@@ -7,6 +7,14 @@ import { clipFor, samplePose, blendPose, applyPose } from './clips.js';
 
 const FORWARD = { w: Math.PI, b: 0 };
 const REACH = { p: 0.62, n: 0.85, b: 0.7, r: 0.66, q: 0.8, k: 0.66 };
+// 36 attack pairings (attacker x victim): strike distance adds the victim's body radius; knockback and
+// reaction strength = attacker weapon weight x victim mass. Every pair resolves to its own parameter set.
+const BODY = { p: 0.0, n: 0.2, b: 0.03, r: 0.06, q: 0.03, k: 0.05 };
+const WEIGHT = { p: 0.7, n: 1.25, b: 0.85, r: 1.2, q: 0.95, k: 1.05 };   // thrust, charge, blast, smash, lunge, cleave
+const MASS = { p: 1.0, n: 0.55, b: 0.95, r: 0.75, q: 0.9, k: 0.8 };
+export function pairParams(att, vic) {
+  return { reach: REACH[att] + BODY[vic], knock: 0.22 * WEIGHT[att] * MASS[vic], react: clamp(0.45 + 0.45 * WEIGHT[att] * MASS[vic], 0.4, 1) };
+}
 const STRIDE = 1.4; // model meters per walk cycle
 
 const yawTo = (dx, dz) => Math.atan2(dx, dz);
@@ -51,10 +59,10 @@ export class Choreographer {
         const type = this.chars[mv.id].type;
         if (P.capture && mv.id === P.moves[0].id) {
           const victim = this.chars[P.capture.id];
-          const a = { kind: 'attack', t0: P.t0, t1: P.t0 + D * capWindow, from: mv.from, to: mv.to, victimSq: P.capture.square, type, decisive: !!P.decisive };
+          const a = { kind: 'attack', t0: P.t0, t1: P.t0 + D * capWindow, from: mv.from, to: mv.to, victimSq: P.capture.square, type, decisive: !!P.decisive, pair: pairParams(type, victim.type) };
           this._push(mv.id, a);
           const tImpact = a.t0 + (a.t1 - a.t0) * (ATTACK_WIN[0] + (ATTACK_WIN[1] - ATTACK_WIN[0]) * clipFor(type, 'attack').impact);
-          this._push(P.capture.id, { kind: 'victim', t0: P.t0, t1: a.t1, tImpact, attackerFrom: mv.from, sq: P.capture.square, decisive: !!P.decisive });
+          this._push(P.capture.id, { kind: 'victim', t0: P.t0, t1: a.t1, tImpact, attackerFrom: mv.from, sq: P.capture.square, decisive: !!P.decisive, pair: a.pair });
           this.lifetimes[P.capture.id].gone = a.t0 + (a.t1 - a.t0) * 0.9;
           const col = this.palettes[victim.color].glow;
           const vpos = sqToVec(P.capture.square);
@@ -178,7 +186,7 @@ export class Choreographer {
     if (a.kind === 'attack') {
       const A = sqToVec(a.from), V = sqToVec(a.victimSq), Tt = sqToVec(a.to);
       const dir = V.clone().sub(A); const dist = dir.length(); dir.normalize();
-      const reach = REACH[ch.type];
+      const reach = a.pair.reach;
       const P = dist > reach ? V.clone().addScaledVector(dir, -reach) : A.clone();
       const faceV = yawTo(V.x - A.x, V.z - A.z);
       const atk = clipFor(ch.type, 'attack');
@@ -222,11 +230,13 @@ export class Choreographer {
       if (t < tI) return blendPose(idlePose, samplePose(clipFor(ch.type, 'alert'), (t - a.t0)), smooth(u / 0.15));
       const react = clipFor(ch.type, 'react'), defeat = clipFor(ch.type, 'defeat');
       const rEnd = tI + D * 0.1;
-      if (t < rEnd) return samplePose(react, seg(t, tI, rEnd) * react.duration * 0.6);
+      const away = V.clone().sub(A).setY(0); if (away.lengthSq() > 1e-6) away.normalize();
+      const kb = a.pair.knock * easeOut(seg(t, tI, rEnd + D * 0.08));
+      if (t < rEnd) { st.pos = V.clone().addScaledVector(away, kb); return blendPose(idlePose, samplePose(react, seg(t, tI, rEnd) * react.duration * 0.6), a.pair.react); }
       const dv = seg(t, rEnd, a.t1);
       st.opacity = 1 - smooth(seg(dv, 0.25, 0.85));
       st.glow = Math.sin(Math.PI * clamp(dv * 1.2));
-      st.pos = V.clone(); st.pos.y = -0.12 * smooth(seg(dv, 0.5, 1));
+      st.pos = V.clone().addScaledVector(away, kb); st.pos.y = -0.12 * smooth(seg(dv, 0.5, 1));
       return samplePose(defeat, dv * defeat.duration);
     }
     if (a.kind === 'promo_out') {

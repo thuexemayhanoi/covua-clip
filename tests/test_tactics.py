@@ -49,3 +49,17 @@ def test_no_false_fork_when_piece_hangs():
 def test_see_basic():
     b = chess.Board("4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1")
     assert tactics.see(b, chess.D5, chess.WHITE) == 1
+
+
+def test_relative_pin_bishop_g4():
+    # Opera game 3...Bg4: knight f3 pinned against queen d1 (relative pin)
+    b = chess.Board("rnbqkbnr/ppp2ppp/3p4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3")
+    m = tactics.detect(b, chess.Move.from_uci("c8g4"))
+    assert any(x["type"] == "pin" and x["evidence"]["pinned"] == "f3" and x["evidence"].get("relative") for x in m)
+
+
+def test_self_pin_interposition():
+    # Opera game 12...Nbd7: the interposing knight is pinned to its own king by Bb5
+    b = chess.Board("rn2kb1r/p3qppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R b KQkq - 0 12")
+    m = tactics.detect(b, chess.Move.from_uci("b8d7"))
+    assert any(x["type"] == "pin" and x["evidence"]["pinned"] == "d7" and x["evidence"].get("self") for x in m)

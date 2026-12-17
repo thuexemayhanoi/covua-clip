@@ -60,9 +60,10 @@ export class HUD {
     const cap = (hud.captions || []).find(e => t >= e.t0 && t <= e.t1);
     if (cap) this.caption(cap.text, t, cap);
     if (hud.brand !== false) {
-      g.font = `bold ${Math.round(18 * s)}px "DejaVu Serif"`; g.textAlign = 'right'; g.textBaseline = 'top';
-      g.fillStyle = 'rgba(232,194,94,0.75)';
-      g.fillText('ĐẤU TRƯỜNG CỜ VUA 3D', W - 24 * s, (this.portrait ? 24 : 18) * s);
+      // bottom-right corner: never collides with the player plates (top) or the move banner (bottom-left)
+      g.font = `bold ${Math.round(15 * s)}px "DejaVu Serif"`; g.textAlign = 'right'; g.textBaseline = 'bottom';
+      g.fillStyle = 'rgba(232,194,94,0.6)';
+      g.fillText('ĐẤU TRƯỜNG CỜ VUA 3D', W - 22 * s, H - (this.portrait ? 30 : 14) * s);
     }
     for (const f of fade) {           // fades to/from black
       if (t >= f.t0 && t <= f.t1) {
@@ -109,7 +110,7 @@ export class HUD {
       // portrait: white plate sits low (white is nearest the camera)
       const yy = y; // reuse
       const save = y;
-      g.save(); g.translate(0, this.H - 2 * save - h - 330 * s); draw((W - w) / 2, 'white'); g.restore();
+      g.save(); g.translate(0, this.H * 0.677 - save); draw((W - w) / 2, 'white'); g.restore();
     }
     if (hud.event) {
       g.font = `${Math.round(18 * s)}px "DejaVu Serif"`; g.textAlign = 'center'; g.textBaseline = 'top';
@@ -125,12 +126,23 @@ export class HUD {
     const prev = (this.hud.evals || []).filter(x => x.t <= t).slice(-2)[0] || e;
     const k = smooth(seg(t, e.t, e.t + 0.6));
     const p = winProb(prev.cp, prev.mate) * (1 - k) + winProb(e.cp, e.mate) * k;
-    const x = 22 * this.s, y = (this.portrait ? 300 : 140) * s, w = 26 * s, h = (this.portrait ? 900 : 640) * s;
+    const label = e.mate !== null && e.mate !== undefined ? `M${Math.abs(e.mate)}` : (Math.abs(e.cp) / 100).toFixed(1);
+    if (this.portrait) {             // horizontal bar under the black plate: White fills from the left
+      const bx = 140 * s, by = 176 * s, bw = this.W - 280 * s, bh = 16 * s;
+      roundRect(g, bx - 3 * s, by - 3 * s, bw + 6 * s, bh + 6 * s, 6 * s); g.fillStyle = 'rgba(0,0,0,0.55)'; g.fill();
+      g.fillStyle = '#2a2230'; g.fillRect(bx, by, bw, bh);
+      g.fillStyle = '#f1e6c8'; g.fillRect(bx, by, bw * p, bh);
+      g.fillStyle = GOLD; g.fillRect(bx + bw / 2 - 1 * s, by, 2 * s, bh);
+      g.font = `bold ${Math.round(18 * s)}px "DejaVu Sans"`; g.textBaseline = 'middle';
+      g.textAlign = p >= 0.5 ? 'right' : 'left'; g.fillStyle = 'rgba(244,236,216,0.95)';
+      g.fillText(label, p >= 0.5 ? bx - 10 * s : bx + bw + 10 * s, by + bh / 2);
+      return;
+    }
+    const x = 22 * this.s, y = 140 * s, w = 26 * s, h = 640 * s;
     roundRect(g, x - 3 * s, y - 3 * s, w + 6 * s, h + 6 * s, 6 * s); g.fillStyle = 'rgba(0,0,0,0.55)'; g.fill();
     g.fillStyle = '#2a2230'; g.fillRect(x, y, w, h);
     g.fillStyle = '#f1e6c8'; g.fillRect(x, y + h * (1 - p), w, h * p);
     g.fillStyle = GOLD; g.fillRect(x, y + h / 2 - 1 * s, w, 2 * s);
-    const label = e.mate !== null && e.mate !== undefined ? `M${Math.abs(e.mate)}` : (Math.abs(e.cp) / 100).toFixed(1);
     g.font = `bold ${Math.round(15 * s)}px "DejaVu Sans"`; g.textAlign = 'center'; g.textBaseline = 'middle';
     const white = p >= 0.5;
     g.fillStyle = white ? '#3a2408' : '#f0e0ff';
@@ -151,7 +163,7 @@ export class HUD {
     g.font = `${Math.round(20 * s)}px "DejaVu Sans"`;
     const w2 = g.measureText(sub).width;
     const w = Math.max(w1, w2) + 60 * s, h = (sub ? 92 : 62) * s;
-    const x = this.portrait ? (W - w) / 2 : 70 * s, y = this.portrait ? H * 0.60 : H - h - 170 * s;
+    const x = this.portrait ? (W - w) / 2 : 70 * s, y = this.portrait ? H * 0.612 : H - h - 170 * s;
     roundRect(g, x, y, w, h, 10 * s);
     g.fillStyle = m.color === 'b' ? 'rgba(40,14,60,0.85)' : 'rgba(54,36,10,0.85)'; g.fill();
     g.strokeStyle = m.color === 'b' ? PURPLE : GOLD; g.lineWidth = 2 * s; g.stroke();
@@ -169,7 +181,7 @@ export class HUD {
     const w = (this.portrait ? 900 : 560) * s;
     const lines = p.lines || [];
     const h = (70 + lines.length * 40) * s;
-    const x = this.portrait ? (W - w) / 2 : W - w - 40 * s, y = this.portrait ? 360 * s : 150 * s;
+    const x = this.portrait ? (W - w) / 2 : W - w - 40 * s, y = this.portrait ? H * 0.835 : 150 * s;
     roundRect(g, x, y, w, h, 12 * s); g.fillStyle = 'rgba(12,10,16,0.82)'; g.fill();
     g.strokeStyle = GOLD; g.lineWidth = 2 * s; g.stroke();
     g.textAlign = 'left'; g.textBaseline = 'top';
@@ -213,7 +225,7 @@ export class HUD {
     const size = (this.portrait ? 50 : 40) * s;
     g.font = `bold ${Math.round(size)}px "DejaVu Sans"`;
     const lines = wrap(g, text, W * (this.portrait ? 0.86 : 0.72)).slice(0, 3);
-    const yBase = this.portrait ? H * 0.70 : H - 60 * s - (lines.length - 1) * size * 1.2;
+    const yBase = this.portrait ? H * 0.745 : H - 60 * s - (lines.length - 1) * size * 1.2;
     g.textAlign = 'center'; g.textBaseline = 'middle';
     lines.forEach((ln, i) => {
       const y = yBase + i * size * 1.2;
