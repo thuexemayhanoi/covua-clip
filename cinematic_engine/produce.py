@@ -126,7 +126,11 @@ def plan_episode(record: dict, an: dict, script_lines: list[dict], durations: di
         placements.append({"t": round(t, 3), "wav": l["wav"], "id": l["id"]})
         captions += caption_chunks(l["text"], t, durations[l["id"]], max_words=7 if ep["aspect"] == "9:16" else 11)
         t += durations[l["id"]] + gap
-    for n, lines in sorted(per_ply.items()):
+    vertical = ep["aspect"] == "9:16"
+    an_by_ply = {x["ply"]: x for x in an["plies"]}
+    plies_with_panel = sorted(set(per_ply) | ({n for n in ply_t} if vertical else set()))
+    for n in plies_with_panel:
+        lines = per_ply.get(n, [])
         p = ply_t[n]
         t = p["t0"] + (p["t1"] - p["t0"]) * 0.45
         for l in lines:
@@ -140,24 +144,16 @@ def plan_episode(record: dict, an: dict, script_lines: list[dict], durations: di
             pv = analysis_pv_arrows(an, n)
             for k, (fr, to) in enumerate(pv[:3]):
                 overlays.append({"t0": round(hs + 0.4 * k, 3), "t1": round(he, 3), "type": "arrow", "from": fr, "to": to, "color": CYAN if k % 2 == 0 else "#ff9a3c"})
-            label = writer.LABEL_VI.get(m["label"], m["label"])
-            lines_p = [{"text": f"Nước {p['san']}: {label}"}]
             pa = next(x for x in an["plies"] if x["ply"] == n)
-            ev = pa.get("white_cp_after")
-            mt, mated = mate_after(pa.get("white_mate_after"), pa["side"] == "white")
-            if mated:
-                ev_text = "Đánh giá: chiếu hết"
-            elif mt:
-                ev_text = f"Đánh giá: {'Trắng' if mt > 0 else 'Đen'} chiếu hết sau {abs(mt)} nước"
-            else:
-                ev_text = f"Đánh giá engine: {ev / 100:+.2f} (Trắng)" if ev is not None else "Đánh giá: ?"
-            lines_p.append({"text": ev_text})
-            nxt_pv = pv_san(an, n)[:5] if pa.get("played_pv") else []
-            if nxt_pv:
-                lines_p.append({"text": "Biến tiếp theo: " + " ".join(nxt_pv), "color": "#9ee8ff"})
-            for mo in m.get("motifs", [])[:2]:
-                lines_p.append({"text": "Chiến thuật: " + writer.MOTIF_VI.get(mo["type"], mo["type"]), "color": "#ffd27a"})
-            panels.append({"t0": round(hs, 3), "t1": round(he, 3), "title": "PHÂN TÍCH ENGINE", "lines": lines_p})
+            lines_p = panel_lines(an, pa, m.get("label", pa["label"]), m.get("motifs", []), rich=True)
+            t_in = p["t0"] + 0.2 if vertical else hs     # 9:16 has a panel on every move, so no gap before this one
+            panels.append({"t0": round(t_in, 3), "t1": round(he, 3), "title": "PHÂN TÍCH ENGINE", "lines": lines_p})
+        elif vertical and n in an_by_ply:
+            # 9:16: every move gets a short engine readout, filling the lower third with real data (QA vision: empty)
+            pa = an_by_ply[n]
+            nxt = min([q["t0"] for q in ep["plies"] if q["t0"] > p["t0"]] or [ep["duration"] - 2])
+            panels.append({"t0": round(p["t0"] + 0.2, 3), "t1": round(nxt + 0.15, 3), "title": "PHÂN TÍCH ENGINE",
+                           "lines": panel_lines(an, pa, pa["label"], pa.get("motifs", []), rich=False)})
     t = ep["duration"] - outro_s + 0.6
     for l in outro:
         placements.append({"t": round(t, 3), "wav": l["wav"], "id": l["id"]})
@@ -173,8 +169,39 @@ def plan_episode(record: dict, an: dict, script_lines: list[dict], durations: di
                                 "y": 0.885 if ep["aspect"] == "9:16" else 0.3})
     # the result card replaces the last analysis panel instead of drawing over it
     t_res = ep["hud"]["titles"][-1]["t0"]
-    ep["hud"]["panels"] = [dict(pn, t1=min(pn["t1"], t_res - 0.2)) for pn in ep["hud"]["panels"] if pn["t0"] < t_res - 0.8]
+    pans = sorted((dict(pn, t1=min(pn["t1"], t_res - 0.2)) for pn in ep["hud"]["panels"] if pn["t0"] < t_res - 0.8),
+                  key=lambda pn: pn["t0"])
+    for a, b in zip(pans, pans[1:]):            # contiguous panels swap content without fading out and in
+        if b["t0"] <= a["t1"] + 0.06:
+            a["t1"] = b["t0"]
+            a["fadeOut"] = False
+            b["fadeIn"] = False
+    ep["hud"]["panels"] = pans
     return ep, placements
+
+
+def panel_lines(an: dict, pa: dict, label_key: str, motifs: list, rich: bool) -> list[dict]:
+    """Engine readout for one ply: move + label, evaluation, then (rich) the line that follows or (short) the engine's
+    choice when it differs, and the tactic names that carry evidence."""
+    label = writer.LABEL_VI.get(label_key, label_key)
+    out = [{"text": f"Nước {pa['san']}: {label}"}]
+    ev = pa.get("white_cp_after")
+    mt, mated = mate_after(pa.get("white_mate_after"), pa["side"] == "white")
+    if mated:
+        out.append({"text": "Đánh giá: chiếu hết"})
+    elif mt:
+        out.append({"text": f"Đánh giá: {'Trắng' if mt > 0 else 'Đen'} chiếu hết sau {abs(mt)} nước"})
+    else:
+        out.append({"text": f"Đánh giá engine: {ev / 100:+.2f} (Trắng)" if ev is not None else "Đánh giá: ?"})
+    if rich:
+        nxt_pv = pv_san(an, pa["ply"])[:5] if pa.get("played_pv") else []
+        if nxt_pv:
+            out.append({"text": "Biến tiếp theo: " + " ".join(nxt_pv), "color": "#9ee8ff"})
+    elif pa.get("best_san") and pa["best_san"] != pa["san"] and label_key != "book":
+        out.append({"text": f"Engine chọn: {pa['best_san']}", "color": "#9ee8ff"})
+    for mo in motifs[: 2 if rich else 1]:
+        out.append({"text": "Chiến thuật: " + writer.MOTIF_VI.get(mo["type"], mo["type"]), "color": "#ffd27a"})
+    return out
 
 
 def pv_san(an: dict, ply: int) -> list[str]:

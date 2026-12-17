@@ -215,7 +215,8 @@ export class HUD {
 
   panel(p, t) {
     const g = this.g, s = this.s, W = this.W, H = this.H;
-    const a = clamp((t - p.t0) / 0.3) * clamp((p.t1 - t) / 0.3);
+    // contiguous panels (one per move in 9:16) swap content in place instead of fading out and back in
+    const a = (p.fadeIn === false ? 1 : clamp((t - p.t0) / 0.3)) * (p.fadeOut === false ? 1 : clamp((p.t1 - t) / 0.3));
     g.save(); g.globalAlpha = a;
     const w = (this.portrait ? 900 : 440) * s;
     const lines = (p.lines || []).filter((ln) => String(ln.text ?? ln).trim() && !/:\s*$/.test(String(ln.text ?? ln)));
