@@ -91,7 +91,7 @@ def generate(ep_dir: Path, kind: str = "long") -> dict:
         from commentary import claude_client as cc
         data, r = cc.ask_json("seo", SYSTEM, "FACTS:\n" + json.dumps(f, ensure_ascii=False, indent=1) +
                               f"\n\nLoại video: {'YouTube Shorts dọc 9:16, dưới 60 giây' if kind == 'short' else 'video dài 16:9'}.",
-                              SCHEMA, max_tokens=2500, label=f"seo:{ep_dir.name}")
+                              SCHEMA, max_tokens=8000, effort="low", label=f"seo:{ep_dir.name}")
         data["source"] = r.model
         data["cost_usd"] = r.cost_usd
     except Exception as e:  # API unavailable / budget -> deterministic template

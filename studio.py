@@ -183,7 +183,8 @@ def run_pipeline(job: dict) -> dict:
                analysis_path=analysis_path(game), narration_path=ep_dir / "script.json", vision=job.get("vision", 0))
     log_stage(job, "qa", q["verdict"], failed=q["failed"], unchecked=q["unchecked"])
     # 5) YouTube metadata (never uploaded)
-    if not (ep_dir / "youtube.json").exists():
+    y_p = ep_dir / "youtube.json"
+    if not y_p.exists() or json.loads(y_p.read_text()).get("fallback_reason"):   # retry a template fallback
         from youtube_seo.seo import generate
         y = generate(ep_dir, kind)
         log_stage(job, "seo", "done", title=y["title"], source=y.get("source"))

@@ -210,8 +210,15 @@ def ask(
     return Result(text, served, usage, cost, False, stop)
 
 
+class Truncated(RuntimeError):
+    """The reply hit max_tokens, so its JSON is cut off. On Haiku 5.5 and Opus 5.5 thinking is on by default and
+    counts toward max_tokens: raise max_tokens or lower effort instead of parsing a partial object."""
+
+
 def ask_json(task: str, system: str, content, schema: dict, **kw) -> tuple[dict, Result]:
     r = ask(task, system, content, json_schema=schema, **kw)
+    if r.stop_reason == "max_tokens":
+        raise Truncated(f"{task}: reply stopped at max_tokens ({r.usage.get('output_tokens')} output tokens)")
     return json.loads(r.text), r
 
 
