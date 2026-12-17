@@ -1,0 +1,1422 @@
+{
+ "id": "V3S01",
+ "game_id": "HIST_OPERA",
+ "video": "out/V3S01.mp4",
+ "profile": {
+  "name": "basic",
+  "label": "V3 BASIC PRODUCTION (chủ repo duyệt 2026-12-17)",
+  "mean_min": 7.5,
+  "default_min": 7.0,
+  "min": {
+   "characters_3d": 6.0,
+   "combat": 6.0,
+   "camera": 6.0,
+   "lighting": 6.5,
+   "board_2d": 8.0,
+   "subtitles": 8.0
+  }
+ },
+ "technical": {
+  "container": {
+   "codec": "h264",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "color_primaries": "bt709",
+   "color_transfer": "bt709",
+   "color_space": "bt709",
+   "audio_codec": "aac",
+   "audio_rate": 48000,
+   "audio_channels": 2,
+   "duration_s": 59.83,
+   "size_mb": 35.1,
+   "faststart": true,
+   "problems": [],
+   "pass": true
+  },
+  "black_freeze": {
+   "black_segments": [],
+   "freeze_segments_s": [],
+   "pass": true
+  }
+ },
+ "gates": {
+  "moves": {
+   "plies": 15,
+   "illegal_or_mismatch": [],
+   "chain_breaks": [],
+   "pass": true
+  },
+  "record": {
+   "source": {
+    "plies": 33,
+    "final_fen": "1n1Rkb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2K5 b k - 1 17",
+    "result": "1-0",
+    "kind": "historical",
+    "record": "historical_archive/verification/HIST_OPERA.json",
+    "level": "two_sources_identical",
+    "sha_matches": true,
+    "legal": true,
+    "pass": true
+   },
+   "episode_plies": [
+    19,
+    33
+   ],
+   "full_game": false,
+   "contiguous": true,
+   "moves_differing_from_record": [],
+   "pass": true
+  },
+  "sync": {
+   "captures": [
+    {
+     "ply": 19,
+     "san": "Nxb5",
+     "timeline_impact": 9.346,
+     "measured_3d_impact": 9.3461,
+     "delta_ms": 0.1
+    },
+    {
+     "ply": 20,
+     "san": "cxb5",
+     "timeline_impact": 13.12,
+     "measured_3d_impact": 13.1195,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 21,
+     "san": "Bxb5+",
+     "timeline_impact": 16.564,
+     "measured_3d_impact": 16.5645,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 25,
+     "san": "Rxd7",
+     "timeline_impact": 27.879,
+     "measured_3d_impact": 27.87904,
+     "delta_ms": 0.0
+    },
+    {
+     "ply": 26,
+     "san": "Rxd7",
+     "timeline_impact": 31.703,
+     "measured_3d_impact": 31.70328,
+     "delta_ms": 0.3
+    },
+    {
+     "ply": 29,
+     "san": "Bxd7+",
+     "timeline_impact": 38.995,
+     "measured_3d_impact": 38.9945,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 30,
+     "san": "Nxd7",
+     "timeline_impact": 41.349,
+     "measured_3d_impact": 41.34895,
+     "delta_ms": 0.0
+    },
+    {
+     "ply": 32,
+     "san": "Nxb8",
+     "timeline_impact": 46.929,
+     "measured_3d_impact": 46.92895,
+     "delta_ms": 0.1
+    }
+   ],
+   "worst_3d_ms": 0.5,
+   "worst_2d_ms": 0.0,
+   "tolerance_ms": 33.3,
+   "pass": true
+  },
+  "subtitles": {
+   "frames_with_caption": 1433,
+   "font_px": [
+    50
+   ],
+   "max_lines": 1,
+   "captions": 17,
+   "max_chars_per_s": 16.2,
+   "limits": "2 lines, 42-54 px, <= 21 chars/s",
+   "pass": true
+  },
+  "commentary": {
+   "lines": 16,
+   "words": 123,
+   "validation_issues": [],
+   "decimals_or_percent": [],
+   "line_outside_its_move": [],
+   "source": {
+    "model": "claude-opus-5-5",
+    "cost_usd": 0.074339,
+    "cached": false
+   },
+   "edits": [
+    {
+     "id": "L017",
+     "field": "ply",
+     "before": 31,
+     "after": 32,
+     "why": "the knight leaves d7 on 16...Nxb8 (ply 32): the line describes that move"
+    },
+    {
+     "id": "L021",
+     "before": "Trắng thắng bằng chiếu hết. Hãy theo dõi kênh để xem thêm những trận huyền thoại.",
+     "after": "Trắng thắng bằng chiếu hết sau 17 nước.",
+     "why": "60 s sample: keep the result, drop the channel call"
+    },
+    {
+     "id": "L001",
+     "before": "Paris năm 1858, trong một lô nhà hát Salle Ventadour, vở opera đang diễn.",
+     "after": "Paris 1858, trong một lô nhà hát opera: Morphy cầm Trắng, đấu Công tước Karl và Bá tước Isouard.",
+     "why": "60 s sample: shorter wording, same facts"
+    },
+    {
+     "id": "L002",
+     "before": "Paul Morphy cầm Trắng một mình, đối đầu Công tước Karl và Bá tước Isouard cùng cầm Đen.",
+     "after": null,
+     "why": "60 s sample: merged into L001 (same facts: Morphy alone as White, Duke Karl and Count Isouard as Black)"
+    },
+    {
+     "id": "L003",
+     "before": "Mã c3 ăn Tốt ở b5! Một đòn thí quân táo bạo.",
+     "after": "Mã ăn Tốt b5, một đòn thí quân táo bạo!",
+     "why": "60 s sample: shorter wording, same facts"
+    },
+    {
+     "id": "L005",
+     "before": "Tốt c6 ăn Mã, nhưng nước này thiếu chính xác.",
+     "after": "Tốt ăn Mã, một nước thiếu chính xác.",
+     "why": "60 s sample: shorter wording, same facts"
+    },
+    {
+     "id": "L006",
+     "before": "Tượng ăn Tốt ở b5, chiếu. Nước duy nhất giữ thế.",
+     "after": "Tượng ăn Tốt, chiếu Vua. Nước duy nhất giữ thế.",
+     "why": "60 s sample: shorter wording, same facts"
+    },
+    {
+     "id": "L013",
+     "before": "Xe thứ hai vào cột d. Trắng áp đảo.",
+     "after": "Xe thứ hai vào cột d.",
+     "why": "60 s sample: shorter wording, same facts"
+    },
+    {
+     "id": "L019",
+     "before": "Xe xuống d8, chiếu hết! Vua Đen gục ở e8.",
+     "after": "Xe xuống d8, chiếu hết!",
+     "why": "60 s sample: shorter wording, same facts"
+    },
+    {
+     "id": "L001",
+     "before": "Paris 1858, trong một lô nhà hát opera: Morphy cầm Trắng, đấu Công tước Karl và Bá tước Isouard.",
+     "after": "Paris 1858, trong lô nhà hát opera, Morphy đấu Công tước Karl và Bá tước Isouard.",
+     "why": "60 s sample: colours are on screen"
+    },
+    {
+     "id": "L019",
+     "before": "Xe xuống d8, chiếu hết!",
+     "after": "Xe xuống d8, chiếu hết! Morphy chiến thắng.",
+     "why": "60 s sample: carries the result (outro dropped)"
+    },
+    {
+     "id": "L021",
+     "before": "Trắng thắng bằng chiếu hết sau 17 nước.",
+     "after": null,
+     "why": "60 s sample: the result moves into L019; the result card shows 1-0"
+    },
+    {
+     "id": "L008",
+     "before": "Trắng nhập thành cánh Hậu, Xe lập tức chiếm cột d.",
+     "after": "Trắng nhập thành, Xe chiếm ngay cột d.",
+     "why": "60 s sample: shorter wording, same facts"
+    },
+    {
+     "id": "L009",
+     "before": "Xe ăn Mã ở d7! Thêm một đòn thí quân.",
+     "after": "Xe ăn Mã d7, lại thí quân!",
+     "why": "60 s sample: shorter wording, same facts"
+    },
+    {
+     "id": "L017",
+     "before": "Mã d7 bị kéo khỏi vị trí, đường cho Xe đã thông.",
+     "after": "Mã bị kéo khỏi d7, cột d mở cho Xe.",
+     "why": "60 s sample: shorter wording, same facts"
+    },
+    {
+     "id": "L006",
+     "before": "Tượng ăn Tốt, chiếu Vua. Nước duy nhất giữ thế.",
+     "after": "Tượng ăn Tốt, chiếu. Nước duy nhất giữ thế!",
+     "why": "60 s sample: shorter wording, same facts"
+    },
+    {
+     "id": "L012",
+     "before": "Xe Đen ăn lại, nhưng vẫn bị ghim vào Vua.",
+     "after": "Xe Đen ăn lại, vẫn bị ghim vào Vua.",
+     "why": "60 s sample: shorter wording, same facts"
+    },
+    {
+     "id": "L013",
+     "before": "Xe thứ hai vào cột d.",
+     "after": null,
+     "why": "60 s sample: 14.Rd1 is named on the board caption bar instead"
+    },
+    {
+     "pass": 6,
+     "before": [
+      {
+       "id": "L001",
+       "ply": 0,
+       "text": "Paris 1858, trong lô nhà hát opera, Morphy đấu Công tước Karl và Bá tước Isouard."
+      },
+      {
+       "id": "L003",
+       "ply": 19,
+       "text": "Mã ăn Tốt b5, một đòn thí quân táo bạo!"
+      },
+      {
+       "id": "L005",
+       "ply": 20,
+       "text": "Tốt ăn Mã, một nước thiếu chính xác."
+      },
+      {
+       "id": "L006",
+       "ply": 21,
+       "text": "Tượng ăn Tốt, chiếu. Nước duy nhất giữ thế!"
+      },
+      {
+       "id": "L007",
+       "ply": 22,
+       "text": "Mã về d7, bị Tượng b5 ghim vào Vua."
+      },
+      {
+       "id": "L008",
+       "ply": 23,
+       "text": "Trắng nhập thành, Xe chiếm ngay cột d."
+      },
+      {
+       "id": "L009",
+       "ply": 25,
+       "text": "Xe ăn Mã d7, lại thí quân!"
+      },
+      {
+       "id": "L012",
+       "ply": 26,
+       "text": "Xe Đen ăn lại, vẫn bị ghim vào Vua."
+      },
+      {
+       "id": "L015",
+       "ply": 29,
+       "text": "Tượng ăn Xe ở d7, chiếu."
+      },
+      {
+       "id": "L016",
+       "ply": 31,
+       "text": "Hậu lao tới b8, chiếu! Thí cả Hậu!"
+      },
+      {
+       "id": "L017",
+       "ply": 32,
+       "text": "Mã bị kéo khỏi d7, cột d mở cho Xe."
+      },
+      {
+       "id": "L019",
+       "ply": 33,
+       "text": "Xe xuống d8, chiếu hết! Morphy chiến thắng."
+      }
+     ],
+     "after": [
+      {
+       "id": "P601",
+       "ply": 0,
+       "text": "Ván cờ Opera, Paris 1858. Morphy ra quân nhanh hơn hẳn."
+      },
+      {
+       "id": "P602",
+       "ply": 19,
+       "text": "Mã lao vào b5, thí quân!"
+      },
+      {
+       "id": "P603",
+       "ply": 20,
+       "text": "Đen ăn Mã, nhưng Hậu b4 chiếu mới hay hơn."
+      },
+      {
+       "id": "P604",
+       "ply": 21,
+       "text": "Tượng ăn lại, chiếu. Nước duy nhất giữ thế!"
+      },
+      {
+       "id": "P605",
+       "ply": 22,
+       "text": "Mã d7 che chiếu, nhưng bị ghim."
+      },
+      {
+       "id": "P606",
+       "ply": 23,
+       "text": "Nhập thành dài, Xe vào cột d."
+      },
+      {
+       "id": "P607",
+       "ply": 24,
+       "text": "Xe Đen về d8 giữ Mã."
+      },
+      {
+       "id": "P608",
+       "ply": 25,
+       "text": "Xe ăn Mã d7, thí tiếp để mở cột!"
+      },
+      {
+       "id": "P609",
+       "ply": 26,
+       "text": "Xe Đen ăn lại, vẫn bị ghim."
+      },
+      {
+       "id": "P610",
+       "ply": 27,
+       "text": "Xe thứ hai vào cột d."
+      },
+      {
+       "id": "P611",
+       "ply": 28,
+       "text": "Hậu lên e6, chưa phải nước tốt nhất."
+      },
+      {
+       "id": "P612",
+       "ply": 29,
+       "text": "Tượng ăn Xe d7, chiếu!"
+      },
+      {
+       "id": "P613",
+       "ply": 30,
+       "text": "Mã ăn lại, Trắng thắng sau hai nước."
+      },
+      {
+       "id": "P614",
+       "ply": 31,
+       "text": "Hậu thí xuống b8, chiếu!"
+      },
+      {
+       "id": "P615",
+       "ply": 32,
+       "text": "Mã phải ăn, rời d7, cột d bỏ trống."
+      },
+      {
+       "id": "P616",
+       "ply": 33,
+       "text": "Xe d8 chiếu hết! Morphy thắng nhờ thí cả Hậu."
+      }
+     ],
+     "why": "QA V3 pass 5 (Opus): commentary skipped 12...Rd8, 14.Rd1, 14...Qe6, 15...Nxd7 so the d-file pin story broke; intro did not name the Opera Game; 10...cxb5 called inaccurate without the engine's better move (10...Qb4+). Rewritten by hand from the engine fact sheet and verified facts 6-7 of historical_archive/verification/HIST_OPERA.json; every line passes commentary.writer.validate()"
+    },
+    {
+     "pass": 7,
+     "before": [
+      {
+       "id": "P601",
+       "ply": 0,
+       "text": "Ván cờ Opera, Paris 1858. Morphy ra quân nhanh hơn hẳn."
+      },
+      {
+       "id": "P602",
+       "ply": 19,
+       "text": "Mã lao vào b5, thí quân!"
+      },
+      {
+       "id": "P603",
+       "ply": 20,
+       "text": "Đen ăn Mã, nhưng Hậu b4 chiếu mới hay hơn."
+      },
+      {
+       "id": "P604",
+       "ply": 21,
+       "text": "Tượng ăn lại, chiếu. Nước duy nhất giữ thế!"
+      },
+      {
+       "id": "P605",
+       "ply": 22,
+       "text": "Mã d7 che chiếu, nhưng bị ghim."
+      },
+      {
+       "id": "P606",
+       "ply": 23,
+       "text": "Nhập thành dài, Xe vào cột d."
+      },
+      {
+       "id": "P607",
+       "ply": 24,
+       "text": "Xe Đen về d8 giữ Mã."
+      },
+      {
+       "id": "P608",
+       "ply": 25,
+       "text": "Xe ăn Mã d7, thí tiếp để mở cột!"
+      },
+      {
+       "id": "P609",
+       "ply": 26,
+       "text": "Xe Đen ăn lại, vẫn bị ghim."
+      },
+      {
+       "id": "P610",
+       "ply": 27,
+       "text": "Xe thứ hai vào cột d."
+      },
+      {
+       "id": "P611",
+       "ply": 28,
+       "text": "Hậu lên e6, chưa phải nước tốt nhất."
+      },
+      {
+       "id": "P612",
+       "ply": 29,
+       "text": "Tượng ăn Xe d7, chiếu!"
+      },
+      {
+       "id": "P613",
+       "ply": 30,
+       "text": "Mã ăn lại, Trắng thắng sau hai nước."
+      },
+      {
+       "id": "P614",
+       "ply": 31,
+       "text": "Hậu thí xuống b8, chiếu!"
+      },
+      {
+       "id": "P615",
+       "ply": 32,
+       "text": "Mã phải ăn, rời d7, cột d bỏ trống."
+      },
+      {
+       "id": "P616",
+       "ply": 33,
+       "text": "Xe d8 chiếu hết! Morphy thắng nhờ thí cả Hậu."
+      }
+     ],
+     "after": [
+      {
+       "id": "P701",
+       "ply": 0,
+       "text": "Paris 1858, trong lô nhà hát khi opera đang diễn. Morphy đấu hai quý tộc cầm Đen."
+      },
+      {
+       "id": "P702",
+       "ply": 19,
+       "text": "Mã lao vào b5, thí quân!"
+      },
+      {
+       "id": "P703",
+       "ply": 20,
+       "text": "Đen ăn Mã, nhưng Hậu b4 chiếu mới hay hơn."
+      },
+      {
+       "id": "P704",
+       "ply": 21,
+       "text": "Tượng ăn lại, chiếu Vua."
+      },
+      {
+       "id": "P705",
+       "ply": 22,
+       "text": "Mã d7 che chiếu, nhưng bị ghim."
+      },
+      {
+       "id": "P706",
+       "ply": 23,
+       "text": "Nhập thành dài, Xe vào cột d."
+      },
+      {
+       "id": "P707",
+       "ply": 24,
+       "text": "Xe Đen về d8 giữ Mã."
+      },
+      {
+       "id": "P708",
+       "ply": 25,
+       "text": "Xe ăn Mã d7, thí đổi để giữ ghim!"
+      },
+      {
+       "id": "P709",
+       "ply": 26,
+       "text": "Xe Đen ăn lại, vẫn bị ghim."
+      },
+      {
+       "id": "P710",
+       "ply": 27,
+       "text": "Xe thứ hai vào cột d."
+      },
+      {
+       "id": "P711",
+       "ply": 28,
+       "text": "Hậu lên e6, chưa tối ưu."
+      },
+      {
+       "id": "P712",
+       "ply": 29,
+       "text": "Tượng ăn Xe d7, chiếu!"
+      },
+      {
+       "id": "P713",
+       "ply": 30,
+       "text": "Mã ăn lại, Trắng thắng sau hai nước."
+      },
+      {
+       "id": "P714",
+       "ply": 31,
+       "text": "Hậu thí xuống b8, chiếu!"
+      },
+      {
+       "id": "P715",
+       "ply": 32,
+       "text": "Mã phải ăn, rời d7, cột d bỏ trống."
+      },
+      {
+       "id": "P716",
+       "ply": 33,
+       "text": "Xe d8 chiếu hết! Morphy thắng nhờ thí cả Hậu."
+      }
+     ],
+     "why": "QA V3 pass 6 (Opus): ply 21 called Bxb5+ the only move that holds (overstated at +8); ply 25 said Rxd7 opens the file (it is an exchange sacrifice that keeps the pin); intro had no opponents or setting. Intro now uses verified facts 3 and 5 (box during an opera performance; two nobles jointly playing Black). Rewritten by hand from the engine fact sheet and verified facts 6-7 of historical_archive/verification/HIST_OPERA.json; every line passes commentary.writer.validate()"
+    }
+   ],
+   "pass": true
+  },
+  "layout": {
+   "columns_pct": [
+    30.0,
+    45.0,
+    25.0
+   ],
+   "subtitle_bar_pct": 12.0,
+   "battle_panel": [
+    24,
+    24,
+    528,
+    902
+   ],
+   "board_px": 784,
+   "square_px": 98.0,
+   "square_px_at": {
+    "1080p": 98.0,
+    "720p": 65.3,
+    "480p": 43.6
+   },
+   "white_at_bottom": true,
+   "pass": true
+  },
+  "contrast": {
+   "theme": "emerald",
+   "worst_piece_vs_square": {
+    "white": 5.41,
+    "black": 4.14
+   },
+   "min_required": 3.0,
+   "pass": true
+  },
+  "spoilers": {
+   "result_cards_before_final_move": [],
+   "pv_label": "BIẾN PHÂN TÍCH (chưa xảy ra)",
+   "eval_graph": "only plies already played (axis grows with the game)",
+   "pass": true
+  },
+  "camera": {
+   "shots": 23,
+   "kinds": [
+    "bt_duel",
+    "bt_hero",
+    "bt_idle",
+    "bt_king",
+    "bt_track",
+    "establishing"
+   ],
+   "longest_s": 3.54,
+   "longest_idle_s": 2.28,
+   "mean_s": 2.6,
+   "pass": true
+  },
+  "engine": {
+   "engine": "Stockfish 19",
+   "settings": {
+    "nodes": 20000000,
+    "multipv": 3,
+    "critical_nodes": 100000000,
+    "syzygy": true,
+    "thresholds": {
+     "inaccuracy": 5.0,
+     "mistake": 10.0,
+     "blunder": 15.0,
+     "only_move_gap": 15.0,
+     "brilliant_max_loss": 2.0
+    }
+   },
+   "min_nodes": 1470,
+   "depth_range": [
+    12,
+    245
+   ],
+   "labels_from_engine": [
+    "best",
+    "brilliant",
+    "good",
+    "great",
+    "inaccuracy",
+    "mate"
+   ],
+   "panel_matches_analysis": true,
+   "pass": true
+  },
+  "history": {
+   "level": "two_sources_identical",
+   "facts_verified": "7/7",
+   "record": "historical_archive/verification/HIST_OPERA.json",
+   "pass": true
+  },
+  "loudness": {
+   "pass": true,
+   "integrated_lufs": -14.1,
+   "lra_lu": 3.3,
+   "true_peak_dbtp": -3.5,
+   "lra": 3.3
+  },
+  "av_sync": {
+   "pass": true,
+   "lead_ms_max": 40,
+   "lag_ms_max": 60,
+   "rule": "EBU R37",
+   "captures": [
+    {
+     "ply": 19,
+     "t": 9.346,
+     "found": true,
+     "rise_db": 24.1,
+     "offset_ms": -1.0,
+     "in_sync": true
+    },
+    {
+     "ply": 20,
+     "t": 13.12,
+     "found": true,
+     "rise_db": 18.0,
+     "offset_ms": 0.0,
+     "in_sync": true
+    },
+    {
+     "ply": 21,
+     "t": 16.564,
+     "found": true,
+     "rise_db": 20.9,
+     "offset_ms": -4.0,
+     "in_sync": true
+    },
+    {
+     "ply": 25,
+     "t": 27.879,
+     "found": true,
+     "rise_db": 23.5,
+     "offset_ms": -4.0,
+     "in_sync": true
+    },
+    {
+     "ply": 26,
+     "t": 31.703,
+     "found": true,
+     "rise_db": 27.3,
+     "offset_ms": -13.0,
+     "in_sync": true
+    },
+    {
+     "ply": 29,
+     "t": 38.995,
+     "found": true,
+     "rise_db": 24.3,
+     "offset_ms": -5.0,
+     "in_sync": true
+    },
+    {
+     "ply": 30,
+     "t": 41.349,
+     "found": true,
+     "rise_db": 15.1,
+     "offset_ms": -4.0,
+     "in_sync": true
+    },
+    {
+     "ply": 32,
+     "t": 46.929,
+     "found": true,
+     "rise_db": 17.4,
+     "offset_ms": -4.0,
+     "in_sync": true
+    }
+   ]
+  },
+  "no_clipping": {
+   "pass": true,
+   "clipped_samples": 0
+  },
+  "voice_lines": {
+   "pass": true,
+   "no_overlap": true,
+   "every_line_heard": true,
+   "overlaps": []
+  }
+ },
+ "audio": {
+  "sound": {
+   "loudness": {
+    "integrated_lufs": -14.1,
+    "lra_lu": 3.3,
+    "true_peak_dbtp": -3.5,
+    "pass": true,
+    "lra": 3.3
+   },
+   "sfx": [
+    {
+     "ply": 19,
+     "t": 9.346,
+     "found": true,
+     "rise_db": 24.1,
+     "offset_ms": -1.0,
+     "in_sync": true
+    },
+    {
+     "ply": 20,
+     "t": 13.12,
+     "found": true,
+     "rise_db": 18.0,
+     "offset_ms": 0.0,
+     "in_sync": true
+    },
+    {
+     "ply": 21,
+     "t": 16.564,
+     "found": true,
+     "rise_db": 20.9,
+     "offset_ms": -4.0,
+     "in_sync": true
+    },
+    {
+     "ply": 25,
+     "t": 27.879,
+     "found": true,
+     "rise_db": 23.5,
+     "offset_ms": -4.0,
+     "in_sync": true
+    },
+    {
+     "ply": 26,
+     "t": 31.703,
+     "found": true,
+     "rise_db": 27.3,
+     "offset_ms": -13.0,
+     "in_sync": true
+    },
+    {
+     "ply": 29,
+     "t": 38.995,
+     "found": true,
+     "rise_db": 24.3,
+     "offset_ms": -5.0,
+     "in_sync": true
+    },
+    {
+     "ply": 30,
+     "t": 41.349,
+     "found": true,
+     "rise_db": 15.1,
+     "offset_ms": -4.0,
+     "in_sync": true
+    },
+    {
+     "ply": 32,
+     "t": 46.929,
+     "found": true,
+     "rise_db": 17.4,
+     "offset_ms": -4.0,
+     "in_sync": true
+    }
+   ],
+   "clipped_samples": 0,
+   "silence_gaps": [],
+   "music_audible_pct": 100.0,
+   "ducking_db": 10.9,
+   "stems": {
+    "voice_frames": 553,
+    "voice_to_bed_db_median": 10.5,
+    "voice_to_bed_db_p10": -4.2,
+    "ducking_db": 10.9,
+    "music_audible_pct": 100.0
+   },
+   "score": 10.0,
+   "penalties": [],
+   "gates": {
+    "loudness": true,
+    "sfx_sync": true,
+    "no_clipping": true
+   }
+  },
+  "voice": {
+   "lines": [
+    {
+     "id": "P701",
+     "t": 0.8,
+     "ref": "Paris 1858, trong lô nhà hát khi opera đang diễn. Morphy đấu hai quý tộc cầm Đen.",
+     "rate": 2.8,
+     "asr": "Paris 1858, trong lô nhà hát khi opera đang diễn, Mò Phì đấu hai quý tộc cầm đen.",
+     "accuracy": 0.882
+    },
+    {
+     "id": "P702",
+     "t": 9.05,
+     "ref": "Mã lao vào b5, thí quân!",
+     "rate": 3.26,
+     "asr": "Mã lao vào B5 khí quân.",
+     "accuracy": 0.857
+    },
+    {
+     "id": "P703",
+     "t": 13.015,
+     "ref": "Đen ăn Mã, nhưng Hậu b4 chiếu mới hay hơn.",
+     "rate": 3.79,
+     "asr": "đèn anh mã nhưng hậu B4 chiếu mới hay hơn.",
+     "accuracy": 0.818
+    },
+    {
+     "id": "P704",
+     "t": 16.46,
+     "ref": "Tượng ăn lại, chiếu Vua.",
+     "rate": 3.68,
+     "asr": "được ảnh lạc chiếu vua.",
+     "accuracy": 0.4
+    },
+    {
+     "id": "P705",
+     "t": 18.413,
+     "ref": "Mã d7 che chiếu, nhưng bị ghim.",
+     "rate": 3.5,
+     "asr": "Má D7 che chiếu nhưng bị ghim.",
+     "accuracy": 0.875
+    },
+    {
+     "id": "P706",
+     "t": 21.372,
+     "ref": "Nhập thành dài, Xe vào cột d.",
+     "rate": 3.5,
+     "asr": "Nhập thành giải, xe vào cột đi.",
+     "accuracy": 0.857
+    },
+    {
+     "id": "P707",
+     "t": 23.914,
+     "ref": "Xe Đen về d8 giữ Mã.",
+     "rate": 3.41,
+     "asr": "Xe đen về D8 giữ mã.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "P708",
+     "t": 27.622,
+     "ref": "Xe ăn Mã d7, thí đổi để giữ ghim!",
+     "rate": 3.88,
+     "asr": "Sẽ ăn má B7 thí đổi để giữ kim",
+     "accuracy": 0.6
+    },
+    {
+     "id": "P709",
+     "t": 31.587,
+     "ref": "Xe Đen ăn lại, vẫn bị ghim.",
+     "rate": 3.8,
+     "asr": "Xe đen ăn lại vẫn bị ghim",
+     "accuracy": 1.0
+    },
+    {
+     "id": "P710",
+     "t": 34.066,
+     "ref": "Xe thứ hai vào cột d.",
+     "rate": 3.75,
+     "asr": "Xe thứ 2 vào cuộc đê",
+     "accuracy": 0.833
+    },
+    {
+     "id": "P711",
+     "t": 36.149,
+     "ref": "Hậu lên e6, chưa tối ưu.",
+     "rate": 3.41,
+     "asr": "Hậu lên E6, chưa tối yêu",
+     "accuracy": 0.857
+    },
+    {
+     "id": "P712",
+     "t": 38.89,
+     "ref": "Tượng ăn Xe d7, chiếu!",
+     "rate": 3.29,
+     "asr": "Chụp ăn xe D7 chiếu",
+     "accuracy": 0.833
+    },
+    {
+     "id": "P713",
+     "t": 41.215,
+     "ref": "Mã ăn lại, Trắng thắng sau hai nước.",
+     "rate": 4.0,
+     "asr": "Mã anh lại trắng thắng sau 2 nước",
+     "accuracy": 0.875
+    },
+    {
+     "id": "P714",
+     "t": 43.93,
+     "ref": "Hậu thí xuống b8, chiếu!",
+     "rate": 3.29,
+     "asr": "Ông thí xuống bên 8 chiếu.",
+     "accuracy": 0.667
+    },
+    {
+     "id": "P715",
+     "t": 46.795,
+     "ref": "Mã phải ăn, rời d7, cột d bỏ trống.",
+     "rate": 3.52,
+     "asr": "Bác phải ăn, rời D7, cột D bỏ trống.",
+     "accuracy": 0.9
+    },
+    {
+     "id": "P716",
+     "t": 50.655,
+     "ref": "Xe d8 chiếu hết! Morphy thắng nhờ thí cả Hậu.",
+     "rate": 3.47,
+     "asr": "Xe đi tám chiếu hết, bỏ phi thắng nhờ phi cả thầu",
+     "accuracy": 0.636
+    }
+   ],
+   "asr_model": "faster-whisper large-v3-turbo",
+   "asr_revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+   "asr_skipped": null,
+   "rate_outside": [],
+   "clipped_lines": [],
+   "overlaps": [],
+   "asr_accuracy_median": 0.857,
+   "asr_accuracy_mean": 0.806,
+   "lines_below_half": [
+    "P704"
+   ],
+   "voice_to_bed_db_median": 10.5,
+   "voice_to_bed_db_p10": -4.2,
+   "score": 9.5,
+   "penalties": [
+    "1 line(s) under 0.5 accuracy: -0.5"
+   ],
+   "gates": {
+    "no_overlap": true,
+    "every_line_heard": true
+   },
+   "tts": "VieNeu-TTS v3 Turbo (Apache-2.0), preset 'Thiện Minh'"
+  }
+ },
+ "judge": {
+  "summary": "Lớp 2D và thông tin trận đầu tư tốt: diễn biến ván Opera chính xác, bàn cờ có highlight và ô chiếu, phụ đề gọn một dòng. Tuy nhiên engine mắc lỗi nghiêm trọng: sau 14...Qe6 hiển thị +12.5 thay vì chiếu hết sau 3 nước, và chỉ gắn nhãn 'chưa tối ưu'. Cảnh 3D là điểm yếu nhất: nhân vật kiểu ma-nơ-canh thô, va chạm không rõ, chủ thể bị cắt mép hoặc bị che ở các khung va chạm. Cột phải quá dày và đọc kém ở 480p. Video chưa đạt mức phát hành 8.5 nếu không sửa engine, máy quay và hành động chiến đấu.",
+  "cost_usd": 0.187126,
+  "model": "claude-opus-5-5",
+  "frames": [
+   {
+    "kind": "impact",
+    "t": 9.5,
+    "file": "work/qa/V3S01_v3/imp_0.jpg"
+   },
+   {
+    "kind": "impact",
+    "t": 13.27,
+    "file": "work/qa/V3S01_v3/imp_1.jpg"
+   },
+   {
+    "kind": "impact",
+    "t": 16.71,
+    "file": "work/qa/V3S01_v3/imp_2.jpg"
+   },
+   {
+    "kind": "impact",
+    "t": 28.03,
+    "file": "work/qa/V3S01_v3/imp_3.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 7.48,
+    "file": "work/qa/V3S01_v3/even_0.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 22.44,
+    "file": "work/qa/V3S01_v3/even_1.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 37.4,
+    "file": "work/qa/V3S01_v3/even_2.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 52.35,
+    "file": "work/qa/V3S01_v3/even_3.jpg"
+   },
+   {
+    "kind": "480p",
+    "t": 22.44,
+    "file": "work/qa/V3S01_v3/m480_0.jpg"
+   },
+   {
+    "kind": "480p",
+    "t": 37.4,
+    "file": "work/qa/V3S01_v3/m480_1.jpg"
+   }
+  ]
+ },
+ "categories": {
+  "board_2d": {
+   "name": "2D Board Readability",
+   "score": 8.5,
+   "score_source": "claude_vision",
+   "gates": {
+    "moves": true,
+    "contrast": true,
+    "layout": true
+   },
+   "issues": [
+    "Ô gốc (khung viền đứt) và ô đích tô vàng giống nhau về màu. Ô gốc chỉ khác bằng viền nét đứt, nên khó phân biệt hướng đi khi không có mũi tên (khung 0, 1, 3, 6).",
+    "Mũi tên chỉ xuất hiện ở khung 2 và 4, không nhất quán. Khung 0 và khung 3 (nước thí quan trọng) không có mũi tên.",
+    "Huy hiệu chất lượng nước đi (!!, ?!, !) dán đè lên góc quân và lấn sang ô kế bên (b5/c6 ở khung 0, 1; d7/e8 ở khung 3), gây rối mắt.",
+    "Tọa độ a–h và 1–8 nhỏ, màu nhạt trên nền xanh đậm. Ở khung 480p gần như không đọc được.",
+    "Ô Vua bị chiếu tô đỏ nhạt, độ tương phản thấp so với ô vàng của nước vừa đi (khung 2, 7).",
+    "Bộ đếm chênh lệch quân (+1, +2, +3, +10) dùng biểu tượng quân rất nhỏ, khó nhìn."
+   ],
+   "min": 8.0,
+   "pass": true
+  },
+  "characters_3d": {
+   "name": "3D Character Quality",
+   "score": 6.5,
+   "score_source": "claude_vision",
+   "gates": {},
+   "issues": [
+    "Nhân vật kiểu ma-nơ-canh gỗ, khớp tay chân dạng bi tròn lộ rõ. Trông giống đồ chơi hơn là chiến binh.",
+    "Mặt chỉ có khối cơ bản: râu và mắt vẽ đơn giản, không có biểu cảm (khung 5, 7).",
+    "Giáp và trang phục thiếu chi tiết: ngực là một khối nâu bóng, váy là một mảng màu phẳng, không có hoa văn hay đường may.",
+    "Phe Trắng (vàng/trắng) và phe Đen (tím/đen) phân biệt được, nhưng Tốt, Tượng và Xe trong cảnh rộng khó nhận ra vai trò (khung 0, 3, 6).",
+    "Ngựa (Mã) là khối trắng trơn với khớp chân lộ, tỷ lệ thô (khung 1)."
+   ],
+   "min": 6.0,
+   "pass": true
+  },
+  "combat": {
+   "name": "Combat Animation",
+   "score": 6,
+   "score_source": "claude_vision",
+   "gates": {
+    "sync": true
+   },
+   "issues": [
+    "Khung 0 (t=9.50s): nạn nhân ngã ngửa nhưng bị cắt ở mép khung. Kẻ tấn công (Mã) nằm ngoài hình, không thấy va chạm.",
+    "Khung 2 (t=16.71s): nạn nhân nghiêng, nửa thân nằm ngoài khung. Tượng tấn công đứng xa ở hậu cảnh, không có tiếp xúc rõ ràng.",
+    "Khung 3 (t=28.03s): hỗn độn, nhân vật tiền cảnh che điểm va chạm. Không xác định được ai đánh ai.",
+    "Hiệu ứng va chạm chỉ là tia lấp lánh vàng chung chung, không có tia lửa định hướng, không có biến dạng hay động tác lùi.",
+    "Khung 1 (t=13.27s): Tốt đâm kiếm vào ngựa ở khoảng cách hợp lý nhưng tư thế cứng. Ngựa không có phản ứng trúng đòn."
+   ],
+   "min": 6.0,
+   "pass": true
+  },
+  "camera": {
+   "name": "Cinematic Camera",
+   "score": 6,
+   "score_source": "claude_vision",
+   "gates": {
+    "camera": true
+   },
+   "issues": [
+    "Khung 0, 2: nhân vật chính bị cắt ở mép phải và mép dưới, không đạt 55–80% chiều cao khung.",
+    "Khung 3: nhân vật tiền cảnh che gần một nửa khung, chủ thể bị che khuất.",
+    "Khung 6: chủ thể chiếm khoảng 70%, nhưng cột giáo và nhân vật phụ chồng lấn phía sau, gây rối hậu cảnh.",
+    "Khung 4: các nhân vật cỡ trung nhỏ (khoảng 35–45% chiều cao), cảnh rộng không rõ trọng tâm.",
+    "Khung 5 và 7 đạt chuẩn (nhân vật khoảng 75–80%), cho thấy chất lượng giữa các cảnh không đồng đều."
+   ],
+   "min": 6.0,
+   "pass": true
+  },
+  "lighting": {
+   "name": "Lighting / Materials",
+   "score": 7,
+   "score_source": "claude_vision",
+   "gates": {},
+   "issues": [
+    "Ánh sáng ấm kiểu nhà hát hợp chủ đề, nhưng chủ yếu là ánh sáng phẳng. Thiếu đèn viền (rim light) để tách nhân vật khỏi nền đỏ và nâu (khung 7: thân đen tan vào nền tối).",
+    "Vật liệu giáp trông như nhựa bóng đồng nhất, không phân biệt kim loại, da và vải.",
+    "Bóng đổ mềm, mờ, không neo nhân vật xuống bàn rõ ràng.",
+    "Khung 3 và 6 bị tối và đục ở vùng hậu cảnh. Hạt lấp lánh làm bẩn hình thay vì nhấn điểm va chạm."
+   ],
+   "min": 6.5,
+   "pass": true
+  },
+  "match_info": {
+   "name": "Match Info UI",
+   "score": 8.5,
+   "score_source": "claude_vision",
+   "gates": {
+    "spoilers": true
+   },
+   "issues": [
+    "Dòng phụ dưới nhãn đánh giá ('Chiến thuật: thí quân, đòn chệch hướng', khung 3) rất nhỏ, khó đọc.",
+    "Bảng không có số nước đã đi hoặc đồng hồ, chỉ có lịch sử 4 nước. Người xem vào giữa chừng thiếu ngữ cảnh.",
+    "Tên đội Đen ngắt hai dòng làm lệch nhịp so với dòng Paul Morphy.",
+    "Nhãn 'ĐANG ĐI ▸' (khung 4) và 'NƯỚC ĐI' (các khung khác) đổi qua lại, không thống nhất."
+   ],
+   "min": 7.0,
+   "pass": true
+  },
+  "composition": {
+   "name": "Visual Composition",
+   "score": 7.5,
+   "score_source": "claude_vision",
+   "gates": {
+    "layout": true
+   },
+   "issues": [
+    "Cột 3D trái hẹp và dọc, khiến cảnh chiến đấu bị bó. Đây là nguyên nhân chính khiến nhân vật bị cắt mép.",
+    "Cột phải quá dày đặc (tiêu đề, kỳ thủ, nước đi, lịch sử, Stockfish, nhãn, biểu đồ), không còn khoảng thở.",
+    "Thanh tên kỳ thủ trên và dưới bàn cờ trùng lặp với cột phải, tốn diện tích.",
+    "Phân cấp thị giác chưa rõ: nước đi lớn ở cột phải cạnh tranh sự chú ý với bàn cờ và phụ đề."
+   ],
+   "min": 7.0,
+   "pass": true
+  },
+  "mobile": {
+   "name": "Mobile Readability",
+   "score": 6.5,
+   "score_source": "claude_vision",
+   "gates": {
+    "layout": true
+   },
+   "issues": [
+    "Khung 8, 9 (480p): lịch sử nước đi, 'độ sâu 24', 'Trắng thắng 96%' chỉ cao khoảng 7–9px, khó đọc.",
+    "Khung 8: '+8.8', 'độ sâu' và 'Trắng thắng' chen sát nhau, gần đè lên thanh đánh giá.",
+    "Biểu đồ diễn biến đánh giá ở 480p là một vệt mảnh, nhãn trục không đọc được.",
+    "Tọa độ bàn cờ, bộ đếm quân và nhãn 'ĐẾN LƯỢT' quá nhỏ.",
+    "Ở 480p chỉ bàn cờ, nước đi lớn và phụ đề còn đọc tốt."
+   ],
+   "min": 7.0,
+   "pass": false
+  },
+  "commentary": {
+   "name": "Chess Commentary",
+   "score": 7.5,
+   "score_source": "claude_vision",
+   "gates": {
+    "commentary": true
+   },
+   "issues": [
+    "Ply 28 'Hậu lên e6, chưa tối ưu' đánh giá quá nhẹ. Nước này cho phép chiếu hết bắt buộc sau 3 nước, cần được gọi là sai lầm quyết định.",
+    "Một số câu khô, gần như đọc lại nước đi: 'Xe thứ hai vào cột d', 'Nhập thành dài, Xe vào cột d', 'Tượng ăn lại, chiếu Vua'.",
+    "'thí đổi để giữ ghim' diễn đạt gượng. Nên nói 'thí Xe để duy trì đòn ghim'.",
+    "Thiếu ngữ cảnh kịch tính về Morphy và ván Opera nổi tiếng ngoài câu mở đầu.",
+    "Nội dung cờ nhìn chung đúng: trình tự 10.Nxb5 đến 17.Rd8# chính xác, gợi ý 10...Qb4+ hợp lý."
+   ],
+   "min": 7.0,
+   "pass": true
+  },
+  "sound": {
+   "name": "Sound Design",
+   "score": 10.0,
+   "score_source": "rubric_measured_audio",
+   "gates": {
+    "loudness": true,
+    "av_sync": true,
+    "no_clipping": true
+   },
+   "issues": [],
+   "min": 7.0,
+   "pass": true
+  },
+  "voice": {
+   "name": "Vietnamese Voice",
+   "score": 9.5,
+   "score_source": "rubric_measured_audio",
+   "gates": {
+    "voice_lines": true
+   },
+   "issues": [
+    "1 line(s) under 0.5 accuracy: -0.5"
+   ],
+   "min": 7.0,
+   "pass": true
+  },
+  "subtitles": {
+   "name": "Subtitle Quality",
+   "score": 8.5,
+   "score_source": "claude_vision",
+   "gates": {
+    "subtitles": true
+   },
+   "issues": [
+    "Khung 4 hiển thị thẻ ký hiệu '10. Nxb5 Mã c3 ăn Tốt b5' thay cho lời bình, khác kiểu với các khung còn lại.",
+    "Cỡ chữ vừa phải, nhưng hộp nền tối gần trùng màu dải đáy, nên viền hộp không rõ.",
+    "Các câu đều 1 dòng, tương phản tốt. Câu dài ở khung 7 chiếm gần hết chiều ngang, sát mép."
+   ],
+   "min": 8.0,
+   "pass": true
+  },
+  "history": {
+   "name": "Historical Accuracy",
+   "score": 10.0,
+   "score_source": "rubric",
+   "gates": {
+    "record": true,
+    "history": true
+   },
+   "issues": [],
+   "min": 7.0,
+   "pass": true
+  },
+  "engine": {
+   "name": "Engine Analysis",
+   "score": 6,
+   "score_source": "claude_vision",
+   "gates": {
+    "engine": true
+   },
+   "issues": [
+    "Sau 14...Qe6 (khung 6, 9), Trắng có chiếu hết bắt buộc sau 3 nước (15.Bxd7+ Nxd7 16.Qb8+ Nxb8 17.Rd8#). Engine lại hiển thị +12.5 ở độ sâu 29 thay vì #3, đây là lỗi nghiêm trọng.",
+    "Nước để bị chiếu hết bắt buộc không được gắn nhãn sai lầm (??). Khung 6 hoàn toàn không có nhãn, trong khi khung 1 có nhãn '?!'.",
+    "Độ sâu nhảy lung tung (19, 15, 21, 28, 24, 29). Đặc biệt độ sâu 15 ở khung 1 thấp, thiếu tin cậy.",
+    "Thanh đánh giá rất mỏng, chỉ là một vạch, mức thay đổi gần như không thấy giữa +5.8 và +12.5.",
+    "Biểu đồ diễn biến chỉ có nhãn '0', thiếu thang đo ở hầu hết khung (trừ khung 4).",
+    "'NƯỚC DUY NHẤT GIỮ THẾ' ở mức +8.6 là khó tin và không có số liệu giải thích."
+   ],
+   "min": 7.0,
+   "pass": false
+  },
+  "editing": {
+   "name": "Video Editing",
+   "score": 7.5,
+   "score_source": "claude_vision",
+   "gates": {
+    "sync": true,
+    "camera": true
+   },
+   "issues": [
+    "Nhịp cắt đều đặn 1.5–3.5s một cảnh, gần như máy móc, không giãn ra ở các nước then chốt (13.Rxd7, 16.Qb8+).",
+    "Ba cảnh bt_track liên tiếp (17.6–25.5s), sau đó lại hai cặp bt_track (33.1–37.8s), tạo cảm giác lặp.",
+    "Hai cảnh bt_hero liên tiếp ở cuối (55.5–59.8s) mà không đổi kiểu cảnh.",
+    "Các điểm va chạm rơi đúng trong cảnh bt_duel và khớp với bàn 2D. Chiếu hết ở t=52.35 khớp với bt_king.",
+    "Không thấy chuyển cảnh nhấn, ví dụ slow-motion hay flash, tại khoảnh khắc thí Hậu và chiếu hết."
+   ],
+   "min": 7.0,
+   "pass": true
+  }
+ },
+ "mean": 7.7,
+ "failed": [
+  "mobile",
+  "engine"
+ ],
+ "unchecked": [],
+ "verdict": "FAIL",
+ "profiles": {
+  "basic": {
+   "profile": "basic",
+   "label": "V3 BASIC PRODUCTION (chủ repo duyệt 2026-12-17)",
+   "mean": 7.7,
+   "mean_min": 7.5,
+   "minimums": {
+    "board_2d": 8.0,
+    "characters_3d": 6.0,
+    "combat": 6.0,
+    "camera": 6.0,
+    "lighting": 6.5,
+    "match_info": 7.0,
+    "composition": 7.0,
+    "mobile": 7.0,
+    "commentary": 7.0,
+    "sound": 7.0,
+    "voice": 7.0,
+    "subtitles": 8.0,
+    "history": 7.0,
+    "engine": 7.0,
+    "editing": 7.0
+   },
+   "category_pass": {
+    "board_2d": true,
+    "characters_3d": true,
+    "combat": true,
+    "camera": true,
+    "lighting": true,
+    "match_info": true,
+    "composition": true,
+    "mobile": false,
+    "commentary": true,
+    "sound": true,
+    "voice": true,
+    "subtitles": true,
+    "history": true,
+    "engine": false,
+    "editing": true
+   },
+   "failed": [
+    "mobile",
+    "engine"
+   ],
+   "unchecked": [],
+   "verdict": "FAIL"
+  },
+  "broadcast": {
+   "profile": "broadcast",
+   "label": "Mục tiêu phát sóng 8,5 (để dành cho V4)",
+   "mean": 7.7,
+   "mean_min": null,
+   "minimums": {
+    "board_2d": 8.5,
+    "characters_3d": 8.5,
+    "combat": 8.5,
+    "camera": 8.5,
+    "lighting": 8.5,
+    "match_info": 8.5,
+    "composition": 8.5,
+    "mobile": 8.5,
+    "commentary": 8.5,
+    "sound": 8.5,
+    "voice": 8.5,
+    "subtitles": 8.5,
+    "history": 8.5,
+    "engine": 8.5,
+    "editing": 8.5
+   },
+   "category_pass": {
+    "board_2d": true,
+    "characters_3d": false,
+    "combat": false,
+    "camera": false,
+    "lighting": false,
+    "match_info": true,
+    "composition": false,
+    "mobile": false,
+    "commentary": false,
+    "sound": true,
+    "voice": true,
+    "subtitles": true,
+    "history": true,
+    "engine": false,
+    "editing": false
+   },
+   "failed": [
+    "characters_3d",
+    "combat",
+    "camera",
+    "lighting",
+    "composition",
+    "mobile",
+    "commentary",
+    "engine",
+    "editing"
+   ],
+   "unchecked": [],
+   "verdict": "FAIL"
+  }
+ }
+}

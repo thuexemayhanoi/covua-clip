@@ -1,6 +1,6 @@
 # ENGINE_REPORT — engine, ván đấu và giải
 
-Sinh tự động bởi `python studio.py report` lúc 2026-12-17 16:20 UTC từ `evidence/`. Không có số liệu nhập tay.
+Sinh tự động bởi `python studio.py report` lúc 2026-12-17 16:59 UTC từ `evidence/`. Không có số liệu nhập tay.
 
 ## 1. Engine
 
@@ -143,6 +143,7 @@ Số đo tốc độ và độ sâu theo ngân sách nút / thời gian: xem `BE
 | S1R07G06 | 167 | great 2 | pin 3, castling 2, discovered_attack 1 |
 | S1R07G07 | 276 | great 5, brilliant 1 | pin 8, discovered_attack 3, castling 2, en_passant 1 |
 | S1R07G08 | 137 | great 11, mate 1 | pin 8, castling 2, sacrifice 2, promotion 2 |
+| WCH1886_G20 | 37 | great 6, inaccuracy 2, blunder 1, mistake 1 | pin 6, discovered_attack 1, sacrifice 1, fork 1 |
 
 Ghi chú: phân tích chạy đa luồng nên nhãn có thể lệch nhẹ giữa hai lần chạy cùng một ván.
 

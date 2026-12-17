@@ -1,11 +1,11 @@
 # API_COST — chi phí Claude API
 
-Sinh tự động bởi `python studio.py report` lúc 2026-12-17 16:20 UTC từ `evidence/api_cost_ledger.jsonl`.
+Sinh tự động bởi `python studio.py report` lúc 2026-12-17 16:59 UTC từ `evidence/api_cost_ledger.jsonl`.
 
 ## Ngân sách
 
 - `API_BUDGET_USD` hiện tại: **$5.00**. Đây là mặc định trong mã vì chủ repository chưa cấp con số; đổi bằng biến môi trường hoặc GitHub Actions variable `API_BUDGET_USD`. Không có chế độ không giới hạn.
-- Đã chi: **$3.0380** (60.8% ngân sách) qua 52 lần gọi (2 lần lấy từ bộ nhớ đệm đĩa, $0).
+- Đã chi: **$3.4081** (68.2% ngân sách) qua 54 lần gọi (2 lần lấy từ bộ nhớ đệm đĩa, $0).
 - Trước mỗi lần gọi, client ước tính chi phí tối đa; nếu vượt phần còn lại thì từ chối gọi.
 - Khóa API chỉ đọc từ `ANTHROPIC_API_KEY` (biến môi trường / GitHub Secret); không ghi vào mã, log hay artifact.
 - Không dùng API tạo video trả phí. Render 100% CPU cục bộ.
@@ -20,7 +20,7 @@ Sinh tự động bởi `python studio.py report` lúc 2026-12-17 16:20 UTC từ
 | simple | `claude-haiku-5-5` | 1 | 0 | 67 | 29 | $0.0000 |
 | vision_qa | `claude-opus-5-5` | 14 | 0 | 155,540 | 14,557 | $0.9225 |
 | vision_qa_v3 | `claude-haiku-5-5` | 2 | 0 | 21,024 | 7,868 | $0.0059 |
-| vision_qa_v3 | `claude-opus-5-5` | 9 | 1 | 93,585 | 51,273 | $1.2773 |
+| vision_qa_v3 | `claude-opus-5-5` | 11 | 1 | 114,411 | 65,415 | $1.6474 |
 
 ## Nhật ký
 
@@ -78,6 +78,8 @@ Sinh tự động bởi `python studio.py report` lúc 2026-12-17 16:20 UTC từ
 | 2026-12-17 16:13 UTC | vision_qa_v3:V3S01 | vision_qa_v3 | `claude-opus-5-5` | không | $0.1405 |
 | 2026-12-17 16:13 UTC | vision_qa_v3:V3S01 | vision_qa_v3 | `claude-opus-5-5` | có | $0.0000 |
 | 2026-12-17 16:19 UTC | vision_qa_v3:V3S01 | vision_qa_v3 | `claude-opus-5-5` | không | $0.1799 |
+| 2026-12-17 16:51 UTC | vision_qa_v3:V3S01 | vision_qa_v3 | `claude-opus-5-5` | không | $0.1871 |
+| 2026-12-17 16:59 UTC | vision_qa_v3:V3S01 | vision_qa_v3 | `claude-opus-5-5` | không | $0.1830 |
 
 ## Ước tính (từ số đo ở trên, không phải cam kết)
 
