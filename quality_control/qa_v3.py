@@ -466,10 +466,10 @@ def gate_history(game_id: str, record: dict | None = None) -> dict:
             "pass": v["verification_level"] == "two_sources_identical" and nv == len(facts)}
 
 
-def gate_audio(video: Path, ep_id: str) -> dict:
+def gate_audio(video: Path, ep_id: str, window: tuple[float, float] | None = None) -> dict:
     """Sound and voice measured on the real audio (quality_control/audio_v3.py)."""
     from quality_control import audio_v3
-    m = audio_v3.measure(ep_id, video)
+    m = audio_v3.measure(ep_id, video, window)
     man = json.loads((WORK / "episodes" / ep_id / "tts" / "manifest.json").read_text())
     voice_name = next(iter(man.values()), {}).get("voice")
     m["voice"]["tts"] = f"VieNeu-TTS v3 Turbo (Apache-2.0), preset '{voice_name}'"
@@ -517,12 +517,16 @@ def _grab(video: Path, t: float, out: Path, size: str) -> Path:
     return out
 
 
-def judge(video: Path, ep_id: str, tl: dict, battle: dict) -> dict:
+def judge(video: Path, ep_id: str, tl: dict, battle: dict, window: tuple[float, float] | None = None) -> dict:
+    """window (t0, t1): the video is a cut of the episode; frames are sampled by the same rules inside it, and only
+    the lines and shots of the window are given."""
     from commentary import claude_client as cc
-    out = WORK / "qa" / f"{ep_id}_v3"
+    w0, w1 = window or (0.0, float("inf"))
+    out = WORK / "qa" / (f"{ep_id}_v3" if not window else f"{ep_id}_v3_w{round(w0)}_{round(w1)}")
     out.mkdir(parents=True, exist_ok=True)
     dur = float(Q.probe(video)["format"]["duration"])
-    impacts = [e["impact_time"] + 0.15 for e in tl["events"] if e["captured_piece_id"]][:4]
+    impacts = [e["impact_time"] + 0.15 - w0 for e in tl["events"]
+               if e["captured_piece_id"] and w0 <= e["impact_time"] <= w1 - 0.5][:4]
     even = [dur * (i + 0.5) / 4 for i in range(4)]
     frames = [("impact", t, _grab(video, t, out / f"imp_{i}.jpg", "960:-2")) for i, t in enumerate(impacts)]
     frames += [("even", t, _grab(video, t, out / f"even_{i}.jpg", "960:-2")) for i, t in enumerate(even)]
@@ -530,13 +534,16 @@ def judge(video: Path, ep_id: str, tl: dict, battle: dict) -> dict:
     # paced episodes: by rule, the middle of the silence in the first and the last think window (no picking)
     ui_p = WORK / "episodes" / ep_id / "v3" / "ui.json"
     think = (json.loads(ui_p.read_text()).get("think") or []) if ui_p.exists() else []
+    think = [w for w in think if w0 <= w["silent_t0"] and w["t1"] <= w1]
     picks = [think[0], think[-1]] if len(think) > 1 else think
     frames += [("think", t, _grab(video, t, out / f"think_{i}.jpg", "960:-2"))
-               for i, t in enumerate((w["silent_t0"] + w["t1"]) / 2 for w in picks)]
+               for i, t in enumerate((w["silent_t0"] + w["t1"]) / 2 - w0 for w in picks)]
     script = json.loads((WORK / "episodes" / ep_id / "script.json").read_text())
-    narr_ids = {n["id"] for n in json.loads((WORK / "episodes" / ep_id / "narration.json").read_text())}
+    narr_ids = {n["id"] for n in json.loads((WORK / "episodes" / ep_id / "narration.json").read_text())
+                if w0 <= n["t"] < w1}
     text = "\n".join(f"- [{l['anchor']} {l.get('ply') or ''}] {l['text']}" for l in script["lines"] if l["id"] in narr_ids)
-    shots = ", ".join(f"{s['t0']:.1f}-{s['t1']:.1f}s {s['shot']}" for s in battle["shots"])
+    shots = ", ".join(f"{s['t0'] - w0:.1f}-{s['t1'] - w0:.1f}s {s['shot']}" for s in battle["shots"]
+                      if s["t1"] > w0 and s["t0"] < w1)
     content: list = [{"type": "text", "text": "Hạng mục cần chấm:\n" + "\n".join(f"- {k}: {v}" for k, v in CAT_HELP.items())}]
     for i, (kind, t, f) in enumerate(frames):
         content.append({"type": "text", "text": f"Khung {i} ({kind}, t={t:.2f}s):"})
@@ -550,9 +557,11 @@ def judge(video: Path, ep_id: str, tl: dict, battle: dict) -> dict:
                                             f"Danh sách cảnh máy quay 3D:\n{shots}\n\n{pacing}Chấm từng hạng mục."})
     try:
         data, r = cc.ask_json("vision_qa_v3", JUDGE_SYSTEM, content, JUDGE_SCHEMA, max_tokens=16000, effort="medium",
-                              label=f"vision_qa_v3:{ep_id}")
+                              label=f"vision_qa_v3:{ep_id}" + (f":w{round(w0)}" if window else ""))
     except (cc.ApiUnavailable, cc.BudgetExceeded, cc.Truncated) as e:
         return {"skipped": str(e)[:200]}
+    if window:
+        data["window_note"] = f"video is the episode from {w0:.2f} s to {w1:.2f} s; frame times are clip times"
     data["cost_usd"] = r.cost_usd
     data["model"] = r.model
     data["frames"] = [{"kind": k, "t": round(t, 2), "file": str(f.relative_to(ROOT))} for k, t, f in frames]
@@ -572,15 +581,24 @@ def copyright_status(video: Path) -> dict:
 
 
 # ------------------------------------------------------------------ report
-def run(ep_id: str, video: Path, game_id: str, vision: bool = True, profile_name: str | None = None) -> dict:
+def run(ep_id: str, video: Path, game_id: str, vision: bool = True, profile_name: str | None = None,
+        tag: str | None = None, window: tuple[float, float] | None = None) -> dict:
+    """tag: QA of another cut of the same episode (e.g. a re-render "r2"); it gets its own report file and row, so an
+    earlier report of the episode is never overwritten.
+    window (t0, t1): the video is a sample cut of the episode from t0 to t1 s (needs a tag). The plan gates still
+    check the whole episode plan the sample was cut from; container, sound, voice and the judge use the sample."""
+    if window and not tag:
+        raise SystemExit("a window QA needs --tag (its own report, never the episode's)")
+    video = Path(video).resolve()
     v3 = WORK / "episodes" / ep_id / "v3"
     tl = json.loads((v3 / "timeline.json").read_text())
     ui = json.loads((v3 / "ui.json").read_text())
     battle = json.loads((v3 / "battle.json").read_text())
     an = json.loads((ROOT / "evidence" / "analysis" / f"{game_id}.json").read_text())
-    tech = {"container": Q.check_container(video, "long", ui["duration"]), "black_freeze": Q.check_black_freeze(video)}
+    expect = (window[1] - window[0]) if window else ui["duration"]
+    tech = {"container": Q.check_container(video, "long", expect), "black_freeze": Q.check_black_freeze(video)}
     rec = gate_record(game_id, an, tl)
-    audio = gate_audio(video, ep_id)
+    audio = gate_audio(video, ep_id, window)
     g = {
         "moves": gate_moves(tl), "record": rec, "sync": gate_sync(ep_id, tl, ui), "subtitles": gate_subtitles(ep_id, ui),
         "commentary": gate_commentary(ep_id, tl, an), "layout": gate_layout(ui), "contrast": gate_contrast(ui["theme"]),
@@ -603,7 +621,7 @@ def run(ep_id: str, video: Path, game_id: str, vision: bool = True, profile_name
     if g["pacing"]["pass"] is not None:     # a paced episode (V3.1): pacing counts for commentary and editing
         gates_for["commentary"] = gates_for["commentary"] + ["pacing"]
         gates_for["editing"] = gates_for["editing"] + ["pacing"]
-    jd = judge(video, ep_id, tl, battle) if vision else {"skipped": "vision disabled"}
+    jd = judge(video, ep_id, tl, battle, window) if vision else {"skipped": "vision disabled"}
     cats = {}
     for key, name in CATEGORIES:
         gl = {k: g[k]["pass"] for k in gates_for[key]}
@@ -629,12 +647,15 @@ def run(ep_id: str, video: Path, game_id: str, vision: bool = True, profile_name
     for k, c in cats.items():
         c["min"] = acc["minimums"][k]
         c["pass"] = acc["category_pass"][k]
-    rep = {"id": ep_id, "game_id": game_id, "video": str(video.relative_to(ROOT)), "profile": prof, "technical": tech,
+    rep = {"id": f"{ep_id}_{tag}" if tag else ep_id, "episode": ep_id, "game_id": game_id, "video": str(video.relative_to(ROOT)), "profile": prof, "technical": tech,
            "gates": g, "audio": audio, "judge": {k: v for k, v in jd.items() if k != "scores"}, "categories": cats,
            "mean": acc["mean"], "failed": acc["failed"], "unchecked": acc["unchecked"], "verdict": acc["verdict"],
            "profiles": verdicts, "copyright": copyright_status(video)}
+    if window:
+        rep["window"] = {"t0": window[0], "t1": window[1], "note": "sample cut: plan gates cover the whole episode plan; "
+                         "container, sound, voice and the judge cover only the sample"}
     Q.QA_DIR.mkdir(parents=True, exist_ok=True)
-    (Q.QA_DIR / f"{ep_id}_v3.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1))
+    (Q.QA_DIR / f"{rep['id']}_v3.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1))
     return rep
 
 
@@ -645,9 +666,12 @@ def main() -> None:
     ap.add_argument("--video")
     ap.add_argument("--vision", type=int, default=1)
     ap.add_argument("--profile")
+    ap.add_argument("--tag", help="name of another cut of the episode (own report file, e.g. r2)")
+    ap.add_argument("--window", type=float, nargs=2, metavar=("T0", "T1"),
+                    help="the video is a sample cut of the episode from T0 to T1 seconds")
     a = ap.parse_args()
     video = Path(a.video) if a.video else ROOT / "out" / f"{a.ep}.mp4"
-    rep = run(a.ep, video, a.game, bool(a.vision), a.profile)
+    rep = run(a.ep, video, a.game, bool(a.vision), a.profile, a.tag, tuple(a.window) if a.window else None)
     print(json.dumps({k: rep[k] for k in ("verdict", "mean", "failed", "unchecked")}, ensure_ascii=False))
     for k, c in rep["categories"].items():
         print(f"{c['name']:<24} score={c['score']} min={c['min']} src={c['score_source']} gates={c['gates']} pass={c['pass']}")

@@ -124,17 +124,25 @@ Bị chặn hoặc chờ duyệt:
 - Ngân sách API $5,00, đã chi $3,04 (`API_COST.md`). QA lần 7 tốn $0,147, lần 8a $0,140, lần 8 $0,180; lần chạy lại 8a sau khi sửa cổng đo lấy từ bộ nhớ đệm, $0. Không tự nâng ngân sách.
 - Ước tính chi phí trước mỗi lần gọi từng tính dữ liệu base64 của ảnh như chữ, nên một lần chấm 10 khung bị ước tính $2,85 trong khi chi thật khoảng $0,16. Đã sửa: mỗi ảnh tính theo trần 4784 token hình ảnh mà API công bố. Chốt ngân sách vẫn giữ nguyên (`commentary/claude_client.py`, `tests/test_claude_client.py`).
 
-## V3.1 — Bàn cờ dễ đọc trên điện thoại + nhịp bình luận thích ứng (2026-12-17)
+## V3.1 — Bàn cờ dễ đọc trên điện thoại + nhịp bình luận thích ứng (cập nhật 2026-12-17 tối)
 
 | Hạng mục | Trạng thái | Bằng chứng |
 |---|---|---|
-| Bàn cờ 840 px, quân to hơn, 3 bảng màu A/B/C, mẫu 15 s | ✅ làm xong · ⏳ chờ chủ repo chọn màu | `docs/v3_1/V31_READABILITY.md`, `evidence/qa/V31_board_readability.json` |
-| Nhịp thích ứng: độ phức tạp từ Stockfish, nghỉ 1–3 s, không tràn lời, 3–5 s suy nghĩ, chống lộ đáp án | ✅ cổng `gate_pacing` PASS trên V31EP001 | `docs/v3_1/V31_PACING.md`, `evidence/qa/V31_pacing_sample.json` |
-| V31EP001 (Opera, 583 s) kịch bản + giọng + kế hoạch + mẫu 60 s | ✅ kế hoạch · ⛔ chưa render đầy đủ | `out/samples/V31EP001_31_v31_sage_7338_9137.mp4` (không commit) |
-| V3EP001–003 (bản V3) | giữ nguyên để rollback | khung V3 giống từng byte sau thay đổi JS (4 khung) |
-| Shorts nhịp riêng (`profile short`, `pacing.short_window`) | ✅ kế hoạch + test · ⛔ chưa dựng | `tests/test_pacing.py` |
+| Bàn cờ 840 px, 3 bảng màu, mẫu 15 s | ✅ chủ repo chọn **B (v31_sage)** | `docs/v3_1/V31_READABILITY.md`, `evidence/qa/V31_board_readability.json` |
+| Nhịp thích ứng + chống lộ đáp án | ✅ `gate_pacing` PASS trên V31EP001 và V31EP002 | `docs/v3_1/V31_PACING.md` |
+| V31EP001 (Opera) bản nháp 1, 583 s | ❌ QA FAIL 7,37 (av_sync, phụ đề 22,4 ký tự/s, 3D, mobile) | `evidence/qa/V31EP001_v3.json` |
+| V31EP001 bản nháp r2 (sửa: lời tiết lộ trước va chạm, giờ đọc phụ đề, góc 3D chờ đa dạng, chữ 480p) | ❌ QA miễn phí FAIL: chỉ cổng av_sync (10.Nxb5 −129 ms, 13.Rxd7 −97 ms). Phụ đề 20,9 ký tự/s PASS, nhịp PASS, giọng 9,5 | `evidence/qa/V31EP001_r2_v3.json` |
+| Nguyên nhân av_sync: limiter master đè tiếng va chạm của nước quyết định (do tiếng boom) | ✅ đã sửa trong mixer (boom trễ 60 ms, chỉ tập nhịp chậm); master dựng lại 12/12 nước ăn quân khớp. ⛔ chưa render lại video r3 | `evidence/qa/V31EP001_avsync_limiter.json`, `audio/mixer.py` |
+| V31EP002 (WCh 1886 ván 20): kịch bản 1.664 chữ ($0,2388), giọng, kế hoạch 615,7 s | ✅ kế hoạch · ⛔ chưa render đầy đủ | `work/episodes/V31EP002/` (không commit) |
+| Clip mẫu 30 s V31EP002 (khoảnh khắc 7...Qh4+) | ✅ dựng xong · ❌ QA BASIC FAIL 7,85: combat 5,0 (đoạn không có nước ăn quân), ánh sáng 6,2 | `evidence/qa/V31EP002_sample_30s.json`, `evidence/qa/V31EP002_s30_v3.json` |
+| V31EP003 (S1R03G03) | ⛔ chưa viết kịch bản | |
+| V3EP001–003 (bản V3) | giữ nguyên để rollback | |
 
-Ngân sách API: đã chi $3,9619/$5,00 (kịch bản V31EP001 $0,2262). Không tự nâng.
+Bản nháp V3.1 chưa đóng dấu CVW1 (chủ repo chọn: QA bản nháp trước, đóng dấu sau). Máy này không có
+`copyright-owner.local.json`; đóng dấu bằng `python -m copyright_guard mark <nháp> <mới.mp4>` trên máy có cấu hình và registry.
+
+Ngân sách API: chủ repo cấp thêm $20 ngày 2026-12-17, nên trần phiên này là `API_BUDGET_USD=25.00`, đặt bằng biến
+môi trường. Mặc định trong mã vẫn là $5,00. Đã chi $4,5475.
 
 ## V2 (trạng thái tóm tắt)
 
@@ -146,8 +154,12 @@ Ngân sách API: đã chi $3,9619/$5,00 (kịch bản V31EP001 $0,2262). Không 
 
 ## Việc tiếp theo theo thứ tự ưu tiên
 
-0. (V3.1) Chờ chủ repo chọn bảng màu A/B/C và duyệt chi phí viết lại kịch bản nhịp chậm cho WCH1886_G20 (~$0,25) và
-   S1R03G03 (~$0,45); sau đó render đầy đủ ba tập V3.1 và chấm QA mỗi tập một lần.
+0. (V3.1, làm tiếp ngày mai) Render lại V31EP001 r3 với mixer đã sửa, chạy QA. Render đầy đủ V31EP002, chạy QA. Viết
+   kịch bản V31EP003 (S1R03G03, ước tính ~$0,45), làm giọng đọc, render, chạy QA. Mỗi tập chấm vision một lần, khoảng $0,2.
+   Gợi ý từ giám khảo cho clip 30 s:
+   - ẩn nhãn "nước duy nhất giữ thế" của nước trước trong lúc chờ;
+   - không treo phụ đề câu hỏi suốt khoảng im lặng;
+   - không ngắt phụ đề giữa câu.
 
 1. Cảnh đòn hai nhịp (người ra đòn rồi nạn nhân), tư thế ra đòn rõ, chi tiết giáp và quân Đen sáng hơn, khớp tay chân liền (V2 #13). Rút gọn cột phải cho 480p. QA một lần (khoảng $0,15–0,18). Còn khoảng $1,96 ngân sách.
 2. EP001 V3, rồi World Chess Legends và AI Gladiators.

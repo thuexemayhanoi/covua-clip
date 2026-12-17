@@ -1,0 +1,824 @@
+{
+ "id": "V31EP002_s30",
+ "episode": "V31EP002",
+ "game_id": "WCH1886_G20",
+ "video": "out/drafts/samples/V31EP002_31_v31_sage_5544_6443.mp4",
+ "profile": {
+  "name": "basic",
+  "label": "V3 BASIC PRODUCTION (chủ repo duyệt 2026-12-17)",
+  "mean_min": 7.5,
+  "default_min": 7.0,
+  "min": {
+   "characters_3d": 6.0,
+   "combat": 6.0,
+   "camera": 6.0,
+   "lighting": 6.5,
+   "board_2d": 8.0,
+   "subtitles": 8.0
+  }
+ },
+ "technical": {
+  "container": {
+   "codec": "h264",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "color_primaries": "bt709",
+   "color_transfer": "bt709",
+   "color_space": "bt709",
+   "audio_codec": "aac",
+   "audio_rate": 48000,
+   "audio_channels": 2,
+   "duration_s": 30.0,
+   "size_mb": 10.0,
+   "faststart": true,
+   "problems": [],
+   "pass": true
+  },
+  "black_freeze": {
+   "black_segments": [],
+   "freeze_segments_s": [],
+   "pass": true
+  }
+ },
+ "gates": {
+  "moves": {
+   "plies": 37,
+   "illegal_or_mismatch": [],
+   "chain_breaks": [],
+   "pass": true
+  },
+  "record": {
+   "source": {
+    "plies": 37,
+    "final_fen": "r6r/pppbbk1p/7p/3P4/6N1/3B1NP1/PPP3K1/R3Q3 b - - 0 19",
+    "result": "1-0",
+    "kind": "historical",
+    "record": "historical_archive/verification/WCH1886_G20.json",
+    "level": "two_sources_identical",
+    "sha_matches": true,
+    "legal": true,
+    "pass": true
+   },
+   "episode_plies": [
+    1,
+    37
+   ],
+   "full_game": true,
+   "contiguous": true,
+   "moves_differing_from_record": [],
+   "pass": true
+  },
+  "sync": {
+   "captures": [
+    {
+     "ply": 6,
+     "san": "exf4",
+     "timeline_impact": 80.156,
+     "measured_3d_impact": 80.1555,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 9,
+     "san": "exd5",
+     "timeline_impact": 105.115,
+     "measured_3d_impact": 105.1145,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 16,
+     "san": "fxg3+",
+     "timeline_impact": 244.846,
+     "measured_3d_impact": 244.8465,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 18,
+     "san": "Nxd4",
+     "timeline_impact": 280.155,
+     "measured_3d_impact": 280.15495,
+     "delta_ms": 0.0
+    },
+    {
+     "ply": 19,
+     "san": "hxg3",
+     "timeline_impact": 294.606,
+     "measured_3d_impact": 294.606,
+     "delta_ms": 0.0
+    },
+    {
+     "ply": 31,
+     "san": "Bxh6",
+     "timeline_impact": 468.555,
+     "measured_3d_impact": 468.5555,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 32,
+     "san": "Nxh6",
+     "timeline_impact": 475.344,
+     "measured_3d_impact": 475.34395,
+     "delta_ms": 0.0
+    },
+    {
+     "ply": 33,
+     "san": "Rxh6",
+     "timeline_impact": 497.804,
+     "measured_3d_impact": 497.80404,
+     "delta_ms": 0.0
+    },
+    {
+     "ply": 34,
+     "san": "gxh6",
+     "timeline_impact": 533.034,
+     "measured_3d_impact": 533.0335,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 35,
+     "san": "Nxf6+",
+     "timeline_impact": 545.033,
+     "measured_3d_impact": 545.0331,
+     "delta_ms": 0.1
+    },
+    {
+     "ply": 37,
+     "san": "Nxg4",
+     "timeline_impact": 584.342,
+     "measured_3d_impact": 584.34195,
+     "delta_ms": 0.0
+    }
+   ],
+   "worst_3d_ms": 0.5,
+   "worst_2d_ms": 0.0,
+   "tolerance_ms": 33.3,
+   "pass": true
+  },
+  "subtitles": {
+   "frames_with_caption": 0,
+   "font_px": [],
+   "max_lines": 0,
+   "captions": 183,
+   "max_chars_per_s": 20.9,
+   "limits": "2 lines, 42-54 px, <= 21 chars/s",
+   "pass": null
+  },
+  "commentary": {
+   "lines": 101,
+   "words": 1664,
+   "validation_issues": [],
+   "decimals_or_percent": [],
+   "line_outside_its_move": [],
+   "source": {
+    "model": "claude-opus-5-5",
+    "cost_usd": 0.237668,
+    "cached": false
+   },
+   "edits": [],
+   "pass": true
+  },
+  "layout": {
+   "columns_pct": [
+    30.0,
+    45.0,
+    25.0
+   ],
+   "subtitle_bar_pct": 12.0,
+   "battle_panel": [
+    24,
+    24,
+    528,
+    902
+   ],
+   "board_px": 840,
+   "square_px": 105.0,
+   "square_px_at": {
+    "1080p": 105.0,
+    "720p": 70.0,
+    "480p": 46.7
+   },
+   "white_at_bottom": true,
+   "pass": true
+  },
+  "contrast": {
+   "theme": "v31_sage",
+   "worst_piece_vs_square": {
+    "white": 5.86,
+    "black": 4.94
+   },
+   "min_required": 3.0,
+   "pass": true
+  },
+  "spoilers": {
+   "result_cards_before_final_move": [],
+   "pv_label": "BIẾN PHÂN TÍCH (chưa xảy ra)",
+   "eval_graph": "only plies already played (axis grows with the game)",
+   "pass": true
+  },
+  "camera": {
+   "shots": 203,
+   "kinds": [
+    "bt_duel",
+    "bt_hero",
+    "bt_idle",
+    "bt_king",
+    "bt_track",
+    "establishing"
+   ],
+   "longest_s": 4.0,
+   "longest_idle_s": 4.0,
+   "mean_s": 3.03,
+   "pass": true
+  },
+  "engine": {
+   "engine": "Stockfish 19",
+   "settings": {
+    "nodes": 1500000,
+    "multipv": 3,
+    "critical_nodes": 8000000,
+    "syzygy": true,
+    "thresholds": {
+     "inaccuracy": 5.0,
+     "mistake": 10.0,
+     "blunder": 15.0,
+     "only_move_gap": 15.0,
+     "brilliant_max_loss": 2.0
+    }
+   },
+   "min_nodes": 1500072,
+   "depth_range": [
+    11,
+    18
+   ],
+   "labels_from_engine": [
+    "best",
+    "blunder",
+    "brilliant",
+    "good",
+    "great",
+    "inaccuracy",
+    "mistake"
+   ],
+   "panel_matches_analysis": true,
+   "pass": true
+  },
+  "history": {
+   "level": "two_sources_identical",
+   "facts_verified": "4/4",
+   "record": "historical_archive/verification/WCH1886_G20.json",
+   "pass": true
+  },
+  "pacing": {
+   "profile": "broadcast",
+   "duration_s": 615.692,
+   "plies": 37,
+   "think_moments": 2,
+   "seconds_per_ply": 15.1,
+   "voice_wps_mean": 3.79,
+   "duration_window_s": [
+    600.0,
+    1500.0
+   ],
+   "duration_in_window": true,
+   "carry_over": [],
+   "before_landing": [],
+   "reveal_off_move": [],
+   "pause_out_of_range": [],
+   "rest_out_of_range": [],
+   "reveal_over_landing": [],
+   "board_not_still": [],
+   "think": [
+    {
+     "ply": 14,
+     "question_s": 5.92,
+     "silence_s": 5.0,
+     "reveal_before_move_s": 1.12,
+     "problems": []
+    },
+    {
+     "ply": 33,
+     "question_s": 4.8,
+     "silence_s": 5.0,
+     "reveal_before_move_s": 0.38,
+     "problems": []
+    }
+   ],
+   "speech_overlaps": [],
+   "speedup": [],
+   "rate_out_of_window": [],
+   "failed_checks": [],
+   "pass": true
+  },
+  "loudness": {
+   "pass": true,
+   "integrated_lufs": -14.5,
+   "lra_lu": 10.0,
+   "true_peak_dbtp": -4.5,
+   "lra": 10.0
+  },
+  "av_sync": {
+   "pass": true,
+   "lead_ms_max": 40,
+   "lag_ms_max": 60,
+   "rule": "EBU R37",
+   "captures": []
+  },
+  "no_clipping": {
+   "pass": true,
+   "clipped_samples": 0
+  },
+  "voice_lines": {
+   "pass": true,
+   "no_overlap": true,
+   "every_line_heard": true,
+   "overlaps": []
+  }
+ },
+ "audio": {
+  "sound": {
+   "loudness": {
+    "integrated_lufs": -14.5,
+    "lra_lu": 10.0,
+    "true_peak_dbtp": -4.5,
+    "pass": true,
+    "lra": 10.0
+   },
+   "sfx": [],
+   "clipped_samples": 0,
+   "silence_gaps": [],
+   "music_audible_pct": 100.0,
+   "ducking_db": 10.9,
+   "stems": {
+    "voice_frames": 6976,
+    "voice_to_bed_db_median": 13.4,
+    "voice_to_bed_db_p10": 0.9,
+    "ducking_db": 10.9,
+    "music_audible_pct": 100.0
+   },
+   "score": 10.0,
+   "penalties": [],
+   "gates": {
+    "loudness": true,
+    "sfx_sync": true,
+    "no_clipping": true
+   }
+  },
+  "voice": {
+   "lines": [
+    {
+     "id": "L030",
+     "t": 1.077,
+     "ref": "Đến lượt Đen. Nếu là các bạn, các bạn sẽ đi gì để không đánh mất thế cờ? Chỉ có một nước giữ được thăng bằng.",
+     "rate": 4.39,
+     "asr": "Đến lượt đen, nếu là các bạn, các bạn sẽ đi gì để không đánh mất thế cờ, chỉ có một nước giữ được thăng bằng.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L031",
+     "t": 12.247,
+     "ref": "Hậu Đen lại vọt trở về h4, chiếu!",
+     "rate": 3.57,
+     "asr": "Hậu đen lại vọt trở về H4 chiếu.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L032",
+     "t": 15.487,
+     "ref": "Engine chấm đây là nước duy nhất giữ thế. Tốt h2 một lần nữa bị ghim vào Xe h1.",
+     "rate": 3.96,
+     "asr": "Engine chống đây là nước duy nhất giữ thế, tốt H2 một lần nữa bị ghim vào xe H1.",
+     "accuracy": 0.952
+    },
+    {
+     "id": "L033",
+     "t": 20.637,
+     "ref": "Hậu quay lại đúng ô cũ. Nếu Trắng chỉ đi Vua qua lại, ván cờ có thể lặp nước.",
+     "rate": 4.4,
+     "asr": "Hậu quay lại đúng ô cũ, nếu trắng chỉ đi vua qua lại, ván cờ có thể lập nước.",
+     "accuracy": 0.947
+    },
+    {
+     "id": "L034",
+     "t": 25.307,
+     "ref": "Biến phân tích: Trắng đẩy Tốt g3, Tốt f4 ăn g3 chiếu, Vua lên g2.",
+     "rate": 3.35,
+     "asr": "Biến phân tích, trắng đẩy tốt G3, tốt F4 ăn G3 chiếu, vua lên G2.",
+     "accuracy": 1.0
+    }
+   ],
+   "asr_model": "faster-whisper large-v3-turbo",
+   "asr_revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+   "asr_skipped": null,
+   "rate_outside": [],
+   "clipped_lines": [],
+   "overlaps": [],
+   "asr_accuracy_median": 1.0,
+   "asr_accuracy_mean": 0.98,
+   "lines_below_half": [],
+   "voice_to_bed_db_median": 13.4,
+   "voice_to_bed_db_p10": 0.9,
+   "score": 10.0,
+   "penalties": [],
+   "gates": {
+    "no_overlap": true,
+    "every_line_heard": true
+   },
+   "tts": "VieNeu-TTS v3 Turbo (Apache-2.0), preset 'Thiện Minh'"
+  }
+ },
+ "judge": {
+  "summary": "Bàn 2D, phụ đề và bảng thông tin đạt gần mức phát hành. Khung think không lộ nước đi, ô Vua bị chiếu và mũi tên rõ ràng. Điểm yếu lớn nằm ở cảnh 3D: nhân vật hình khối thô, mặt không có chi tiết, khó nhận ra vai trò quân; ánh sáng tối, đục; máy quay chủ yếu idle và có cảnh quay lưng ở nước chiếu then chốt Qh4+. Đoạn này không có combat. Lời bình đúng cờ nhưng phần biến phân tích còn đọc ký hiệu khô. Ở 480p, nhiều chữ phụ không đọc được.",
+  "window_note": "video is the episode from 184.80 s to 214.80 s; frame times are clip times",
+  "cost_usd": 0.13363,
+  "model": "claude-opus-5-5",
+  "frames": [
+   {
+    "kind": "even",
+    "t": 3.75,
+    "file": "work/qa/V31EP002_v3_w185_215/even_0.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 11.25,
+    "file": "work/qa/V31EP002_v3_w185_215/even_1.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 18.75,
+    "file": "work/qa/V31EP002_v3_w185_215/even_2.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 26.25,
+    "file": "work/qa/V31EP002_v3_w185_215/even_3.jpg"
+   },
+   {
+    "kind": "480p",
+    "t": 11.25,
+    "file": "work/qa/V31EP002_v3_w185_215/m480_0.jpg"
+   },
+   {
+    "kind": "480p",
+    "t": 18.75,
+    "file": "work/qa/V31EP002_v3_w185_215/m480_1.jpg"
+   },
+   {
+    "kind": "think",
+    "t": 9.5,
+    "file": "work/qa/V31EP002_v3_w185_215/think_0.jpg"
+   }
+  ]
+ },
+ "categories": {
+  "board_2d": {
+   "name": "2D Board Readability",
+   "score": 8.6,
+   "score_source": "claude_vision",
+   "gates": {
+    "moves": true,
+    "contrast": true,
+    "layout": true
+   },
+   "issues": [
+    "Tọa độ a–h và 1–8 nằm sát góc ô, chữ rất nhỏ; trên ô xanh đậm gần như không đọc được.",
+    "Highlight ô đi e2 dạng nét đứt vàng nhạt trên ô sáng có tương phản yếu; ô e7 vàng-olive (khung 2–3) trông hơi bẩn.",
+    "Ô Vua bị chiếu f2 được tô đỏ kèm mũi tên h4→f2, rõ ràng. Tuy nhiên mũi tên đỏ đè lên Tốt g3 và một phần quân Vua."
+   ],
+   "min": 8.0,
+   "pass": true
+  },
+  "characters_3d": {
+   "name": "3D Character Quality",
+   "score": 6.3,
+   "score_source": "claude_vision",
+   "gates": {},
+   "issues": [
+    "Nhân vật được dựng từ khối trụ/hộp đơn giản, thân như ống, tay mảnh như que. Hình khối kém, chưa đạt chuẩn phát sóng.",
+    "Mặt chỉ là khối màu da, không có nét mặt đọc được. Ở khung 2 nhân vật quay lưng nên không thấy mặt.",
+    "Khó nhận ra vai trò quân: khung 0 và 6 là nhân vật đội mũ mang khiên, không rõ là Vua hay Hậu; Hậu Đen ở khung 2 không có đặc điểm Hậu rõ ràng.",
+    "Vật liệu giáp, vải và kim loại gần như giống nhau, bề mặt bóng nhựa đơn sắc."
+   ],
+   "min": 6.0,
+   "pass": true
+  },
+  "combat": {
+   "name": "Combat Animation",
+   "score": 5,
+   "score_source": "claude_vision",
+   "gates": {
+    "sync": true
+   },
+   "issues": [
+    "Đoạn này không có va chạm hay đòn đánh nào được thể hiện. Nước chiếu Qh4+ không có hành động uy hiếp nào trên cảnh 3D.",
+    "Không có khung nào cho thấy phản ứng của Vua Trắng khi bị chiếu; nhân vật chỉ đứng idle."
+   ],
+   "min": 6.0,
+   "pass": false
+  },
+  "camera": {
+   "name": "Cinematic Camera",
+   "score": 6.5,
+   "score_source": "claude_vision",
+   "gates": {
+    "camera": true
+   },
+   "issues": [
+    "Khung 2 (Qh4+) quay lưng nhân vật, chủ thể chìm vào nền tối, không thấy rõ ai đang chiếu ai.",
+    "Khung 3 và 6 có nhân vật khác bị cắt ở mép phải, che một phần khung. Bệ quân ở khung 6 bị cắt ở góc dưới phải.",
+    "Phần lớn thời lượng là bt_idle với cùng một kiểu cỡ cảnh trung, góc máy đơn điệu. Không có cảnh nào cho thấy quan hệ Hậu h4 – Vua f2.",
+    "Chiều cao nhân vật khoảng 60–70% khung, đạt yêu cầu, nhưng phần đầu sát mép trên ở khung 0."
+   ],
+   "min": 6.0,
+   "pass": true
+  },
+  "lighting": {
+   "name": "Lighting / Materials",
+   "score": 6.2,
+   "score_source": "claude_vision",
+   "gates": {},
+   "issues": [
+    "Cảnh tổng thể tối, nền gần như đen, cột và tường mờ đục.",
+    "Mặt và thân nhân vật thiếu đèn viền/đèn chính nên khối hình bị bẹt; khung 2 gần như chỉ còn bóng đen.",
+    "Sàn bàn cờ bị cháy sáng cục bộ (vệt vàng ở khung 3 và 6), mất cân bằng với nhân vật tối.",
+    "Vật liệu không phân biệt được: kim loại không có phản xạ, vải không có kết cấu."
+   ],
+   "min": 6.5,
+   "pass": false
+  },
+  "match_info": {
+   "name": "Match Info UI",
+   "score": 8.4,
+   "score_source": "claude_vision",
+   "gates": {
+    "spoilers": true
+   },
+   "issues": [
+    "Năm 1886 bị lặp ở cả tiêu đề lẫn dòng địa điểm.",
+    "Câu \"Nước tốt thứ hai kém 15 điểm % thắng\" viết vụng và chữ quá nhỏ.",
+    "Nhãn \"NƯỚC DUY NHẤT GIỮ THẾ\" gắn cho 7.Kf2 trong lúc chờ Đen đi dễ khiến người xem tưởng nhãn này nói về nước sắp tới.",
+    "Ở khung 2–3 có khoảng trống lớn giữa nhãn và mục BIẾN PHÂN TÍCH, cột phải lỏng lẻo."
+   ],
+   "min": 7.0,
+   "pass": true
+  },
+  "composition": {
+   "name": "Visual Composition",
+   "score": 7.6,
+   "score_source": "claude_vision",
+   "gates": {
+    "layout": true
+   },
+   "issues": [
+    "Cột 3D trái tối và đục, nặng nề so với bàn 2D sáng; ba cột không cân bằng về độ sáng.",
+    "Cột phải ở khung 2–3 bị trống ở nửa dưới, phần dưới trông lỏng.",
+    "Dải phụ đề đen chiếm nhiều diện tích; watermark góc phải lệch tông và quá nhỏ."
+   ],
+   "min": 7.0,
+   "pass": true
+  },
+  "mobile": {
+   "name": "Mobile Readability",
+   "score": 7.4,
+   "score_source": "claude_vision",
+   "gates": {
+    "layout": true
+   },
+   "issues": [
+    "Ở 480p, tọa độ bàn cờ, dòng \"Nước tốt thứ hai kém…\", \"BIẾN PHÂN TÍCH (chưa xảy ra)\" và watermark không đọc được.",
+    "Chữ \"TRẮNG/ĐEN\" trên thanh đánh giá và \"STOCKFISH 19 · SAU 7… Qh4+\" quá nhỏ.",
+    "Nhân vật 3D ở 480p gần như thành khối tối, không nhận ra được.",
+    "Nước đi chính, điểm số và phụ đề vẫn đọc tốt."
+   ],
+   "min": 7.0,
+   "pass": true
+  },
+  "commentary": {
+   "name": "Chess Commentary",
+   "score": 7.9,
+   "score_source": "claude_vision",
+   "gates": {
+    "commentary": true,
+    "pacing": true
+   },
+   "issues": [
+    "\"Tốt h2 một lần nữa bị ghim vào Xe h1\" đúng về mặt cờ nhưng là chi tiết phụ. Điều quan trọng hơn là Trắng buộc phải đi g3 vì không còn ô Vua an toàn, và câu này chưa nói tới.",
+    "Câu biến phân tích \"Trắng đẩy Tốt g3, Tốt f4 ăn g3 chiếu, Vua lên g2\" đang đọc ký hiệu khá khô, không giải thích ý nghĩa.",
+    "Câu \"các bạn sẽ đi gì\" lặp \"các bạn\", văn nói hơi vụng.",
+    "Ý về khả năng lặp nước là điểm hay, hấp dẫn."
+   ],
+   "min": 7.0,
+   "pass": true
+  },
+  "sound": {
+   "name": "Sound Design",
+   "score": 10.0,
+   "score_source": "rubric_measured_audio",
+   "gates": {
+    "loudness": true,
+    "av_sync": true,
+    "no_clipping": true
+   },
+   "issues": [],
+   "min": 7.0,
+   "pass": true
+  },
+  "voice": {
+   "name": "Vietnamese Voice",
+   "score": 10.0,
+   "score_source": "rubric_measured_audio",
+   "gates": {
+    "voice_lines": true
+   },
+   "issues": [],
+   "min": 7.0,
+   "pass": true
+  },
+  "subtitles": {
+   "name": "Subtitle Quality",
+   "score": 8.5,
+   "score_source": "claude_vision",
+   "gates": {
+    "subtitles": null
+   },
+   "issues": [
+    "Phụ đề có cỡ chữ tốt, tương phản tốt, tối đa 2 dòng.",
+    "Câu bị ngắt giữa chừng ở dấu phẩy (\"Biến phân tích: Trắng đẩy Tốt g3,\"), phần còn lại phải chờ khung sau.",
+    "Phụ đề \"Chỉ có một nước giữ được thăng bằng\" treo suốt đoạn im lặng (khung 1 và 6), có thể gây nhầm là vẫn đang nói."
+   ],
+   "min": 8.0,
+   "pass": null
+  },
+  "history": {
+   "name": "Historical Accuracy",
+   "score": 10.0,
+   "score_source": "rubric",
+   "gates": {
+    "record": true,
+    "history": true
+   },
+   "issues": [],
+   "min": 7.0,
+   "pass": true
+  },
+  "engine": {
+   "name": "Engine Analysis",
+   "score": 8.2,
+   "score_source": "claude_vision",
+   "gates": {
+    "engine": true
+   },
+   "issues": [
+    "Thanh đánh giá mảnh, vạch vàng nhỏ khó thấy; chữ TRẮNG/ĐEN đè trực tiếp lên thanh.",
+    "Độ sâu 15–18 thấp so với chuẩn phát sóng.",
+    "Khung think sạch: không có mũi tên, không lộ biến hay nước đề xuất cho Đen, đạt yêu cầu.",
+    "Không có nước đề xuất hiển thị trước nước đi, chỉ có biến sau khi nước đã ra."
+   ],
+   "min": 7.0,
+   "pass": true
+  },
+  "editing": {
+   "name": "Video Editing",
+   "score": 7.2,
+   "score_source": "claude_vision",
+   "gates": {
+    "sync": true,
+    "camera": true,
+    "pacing": true
+   },
+   "issues": [
+    "Bảy trên mười cảnh là bt_idle 4s liên tiếp, nhịp đơn điệu, không có biến hóa trong lúc chờ.",
+    "Nước Qh4+ chỉ có 1.8s bt_track và 1.8s bt_king, quá ngắn cho khoảnh khắc chiếu then chốt.",
+    "Sau 16.7s, cảnh 3D quay về idle và không còn khớp với nội dung lời bình về ghim hay lặp nước.",
+    "Đoạn im lặng chờ người xem có đồng hồ đếm và không lộ nước đi, đúng yêu cầu."
+   ],
+   "min": 7.0,
+   "pass": true
+  }
+ },
+ "mean": 7.85,
+ "failed": [
+  "combat",
+  "lighting"
+ ],
+ "unchecked": [
+  "subtitles"
+ ],
+ "verdict": "FAIL",
+ "profiles": {
+  "basic": {
+   "profile": "basic",
+   "label": "V3 BASIC PRODUCTION (chủ repo duyệt 2026-12-17)",
+   "mean": 7.85,
+   "mean_min": 7.5,
+   "minimums": {
+    "board_2d": 8.0,
+    "characters_3d": 6.0,
+    "combat": 6.0,
+    "camera": 6.0,
+    "lighting": 6.5,
+    "match_info": 7.0,
+    "composition": 7.0,
+    "mobile": 7.0,
+    "commentary": 7.0,
+    "sound": 7.0,
+    "voice": 7.0,
+    "subtitles": 8.0,
+    "history": 7.0,
+    "engine": 7.0,
+    "editing": 7.0
+   },
+   "category_pass": {
+    "board_2d": true,
+    "characters_3d": true,
+    "combat": false,
+    "camera": true,
+    "lighting": false,
+    "match_info": true,
+    "composition": true,
+    "mobile": true,
+    "commentary": true,
+    "sound": true,
+    "voice": true,
+    "subtitles": null,
+    "history": true,
+    "engine": true,
+    "editing": true
+   },
+   "failed": [
+    "combat",
+    "lighting"
+   ],
+   "unchecked": [
+    "subtitles"
+   ],
+   "verdict": "FAIL"
+  },
+  "broadcast": {
+   "profile": "broadcast",
+   "label": "Mục tiêu phát sóng 8,5 (để dành cho V4)",
+   "mean": 7.85,
+   "mean_min": null,
+   "minimums": {
+    "board_2d": 8.5,
+    "characters_3d": 8.5,
+    "combat": 8.5,
+    "camera": 8.5,
+    "lighting": 8.5,
+    "match_info": 8.5,
+    "composition": 8.5,
+    "mobile": 8.5,
+    "commentary": 8.5,
+    "sound": 8.5,
+    "voice": 8.5,
+    "subtitles": 8.5,
+    "history": 8.5,
+    "engine": 8.5,
+    "editing": 8.5
+   },
+   "category_pass": {
+    "board_2d": true,
+    "characters_3d": false,
+    "combat": false,
+    "camera": false,
+    "lighting": false,
+    "match_info": false,
+    "composition": false,
+    "mobile": false,
+    "commentary": false,
+    "sound": true,
+    "voice": true,
+    "subtitles": null,
+    "history": true,
+    "engine": false,
+    "editing": false
+   },
+   "failed": [
+    "characters_3d",
+    "combat",
+    "camera",
+    "lighting",
+    "match_info",
+    "composition",
+    "mobile",
+    "commentary",
+    "engine",
+    "editing"
+   ],
+   "unchecked": [
+    "subtitles"
+   ],
+   "verdict": "FAIL"
+  }
+ },
+ "copyright": {
+  "marked": false,
+  "note": "no CVW1 sidecar: this file is unmarked; mark a copy to a new MP4 before release"
+ },
+ "window": {
+  "t0": 184.8,
+  "t1": 214.8,
+  "note": "sample cut: plan gates cover the whole episode plan; container, sound, voice and the judge cover only the sample"
+ }
+}

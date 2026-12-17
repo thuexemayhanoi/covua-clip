@@ -229,3 +229,38 @@ def test_qa_records_an_unmarked_file_without_changing_the_verdict(tmp_path):
     mp4.with_suffix(".copyright.json").write_text('{"watermark": "CVW1", "sha256": "x", "video_id": "CV-00000001"}')
     st = Q3.copyright_status(mp4)
     assert st["marked"] is False and st["note"]
+
+
+def test_sample_qa_needs_its_own_report_and_drafts_are_never_overwritten(tmp_path):
+    import pytest
+    from quality_control import qa_v3 as Q3
+    from cinematic_engine import v3_render as R
+    # a window QA without a tag would overwrite the episode's own report: refused before anything is read
+    with pytest.raises(SystemExit):
+        Q3.run("NO_SUCH_EP", tmp_path / "x.mp4", "NO_GAME", vision=False, window=(10.0, 40.0))
+    out = tmp_path / "draft.mp4"
+    out.write_bytes(b"old")
+    with pytest.raises(FileExistsError):
+        R.composite(tmp_path / "ui.mp4", tmp_path / "b.mp4", [0, 0, 2, 2], None, None, out, 1.0, draft=True)
+    assert out.read_bytes() == b"old"
+
+
+def test_paced_decisive_boom_lands_after_the_clash_and_v3_mix_is_unchanged():
+    import numpy as np
+    from audio import mixer as M
+    ply = {"ply": 3, "t0": 1.0, "t1": 3.0, "moves": [{"id": "wB1"}], "capture": True, "decisive": True, "color": "w",
+           "kind": "normal"}
+    base = {"duration": 5.0, "pieces": [{"id": "wB1", "type": "b"}], "plies": [ply], "shots": []}
+    t_imp = 2.0
+    v3 = M.sfx_stem(base, {3: t_imp})
+    paced = M.sfx_stem(dict(base, pacing={"think": [{"ply": 3}]}), {3: t_imp})
+    s = int(t_imp * M.SR)
+    lag = int(M.BOOM_LAG_S * M.SR)
+    # identical up to the clash; in the first BOOM_LAG_S after it only the old placement has the boom (the paced
+    # stem there is the old one minus the boom), and from then on the paced stem carries it
+    assert np.array_equal(v3[:s], paced[:s])
+    assert not np.array_equal(v3[s:s + lag], paced[s:s + lag])
+    boom = M.S.impact_boom(seed=0) * 0.9
+    np.testing.assert_allclose(v3[s:s + lag] - boom[:lag], paced[s:s + lag], atol=1e-5)
+    # an episode without think moments (V1/V2/V3) gets exactly the old placement
+    assert np.array_equal(v3, M.sfx_stem(dict(base, pacing={"think": []}), {3: t_imp}))

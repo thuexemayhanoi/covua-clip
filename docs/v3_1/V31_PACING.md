@@ -74,12 +74,27 @@ Hồ sơ `short` gồm nghỉ 0,6–1,2 s, một lần lặng 3 s, tối đa 58 
 
 Khi vượt 58 s, câu phụ được bỏ bớt nhưng luôn giữ câu hỏi và câu tiết lộ. Đã kiểm thử bằng kế hoạch; chưa dựng Short nào.
 
+## Bản nháp, sửa lỗi và clip mẫu (2026-12-17 tối)
+
+- **Bản nháp 1 V31EP001** bị QA FAIL với điểm 7,37. Đã sửa bốn điểm:
+  - lời tiết lộ được nói trước va chạm (`reveal_clear`);
+  - phụ đề có thêm thời gian đọc, tối đa 20,5 ký tự/s, lấy từ khoảng nghỉ phía sau;
+  - góc 3D lúc chờ luân phiên giữa nhiều quân;
+  - chữ 480p to hơn.
+- **Bản r2:**
+  - các cổng nhịp, phụ đề (20,9 ký tự/s) và camera đều PASS;
+  - còn FAIL ở av_sync. Nguyên nhân là limiter ở khâu master, không phải lời bình: xem `evidence/qa/V31EP001_avsync_limiter.json`;
+  - đã sửa bằng cách cho tiếng boom của nước quyết định trễ 60 ms. Master dựng lại có 12/12 nước khớp. Video r3 chưa render.
+- **V31EP002 (WCh 1886 ván 20):**
+  - dài 615,7 s, 101 dòng lời bình, 2 khoảnh khắc suy nghĩ (7...Qh4+ và nước đơn 33);
+  - `gate_pacing` PASS, mỗi lần im lặng 5,0 s.
+- **Clip mẫu 30 s** (184,8–214,8 s):
+  - gồm câu hỏi, 5 s im lặng, lời tiết lộ, nước đi và 3 câu giải thích;
+  - QA bằng chế độ `--window` mới: cổng kế hoạch kiểm cả tập; vỏ video, âm thanh, giọng và giám khảo chỉ kiểm clip;
+  - kết quả BASIC FAIL 7,85: combat 5,0 vì đoạn không có nước ăn quân, ánh sáng 6,2;
+  - cửa sổ được chọn trước khi QA và không đổi sau đó.
+
 ## Chưa làm / cần chủ repo quyết
 
-- **Bảng màu A/B/C** vẫn chờ chọn. Chưa render đầy đủ tập nào. Mẫu dùng B (đề xuất).
-- Hai ván còn lại dự kiến viết lại kịch bản theo nhịp mới:
-  - WCH1886_G20: ~10,4 phút, 2 khoảnh khắc;
-  - S1R03G03: ~20,7 phút, 4 khoảnh khắc.
-
-  Chi phí ước tính khoảng $0,25 và $0,45. Ngân sách còn khoảng $1,04 trên $5. Chấm vision mỗi tập khoảng $0,17.
-- Render đầy đủ V31EP001 (583 s) tốn khoảng 30–40 phút CPU cho lớp 3D.
+- Render đầy đủ V31EP001 r3 và V31EP002, rồi chạy QA. Viết kịch bản V31EP003. Trần ngân sách hiện là $25 (chủ repo cấp thêm $20).
+- Đóng dấu CVW1 cho bản nháp trên máy có cấu hình riêng.

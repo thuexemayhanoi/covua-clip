@@ -236,7 +236,9 @@ def score_sound(m: dict) -> tuple[float, list[str]]:
 
 
 # ------------------------------------------------------------------ entry
-def measure(ep_id: str, video: Path) -> dict:
+def measure(ep_id: str, video: Path, window: tuple[float, float] | None = None) -> dict:
+    """window (t0, t1): the video is a cut of the episode from t0 to t1 (a sample). Capture sounds and voice lines
+    that lie wholly inside it are measured at their time minus t0; the stem metrics stay those of the episode plan."""
     from quality_control import qa as Q
     ep_dir = WORK / "episodes" / ep_id
     ep = json.loads((ep_dir / "episode.json").read_text())
@@ -245,11 +247,16 @@ def measure(ep_id: str, video: Path) -> dict:
     man = json.loads((ep_dir / "tts" / "manifest.json").read_text())
     script = {l["id"]: l["text"] for l in json.loads((ep_dir / "script.json").read_text())["lines"]}
     impact_at = {e["ply"]: e["impact_time"] for e in tl if e.get("captured_piece_id")}
+    stems = stem_metrics(ep, narr, impact_at)
+    if window:
+        w0, w1 = window
+        impact_at = {p: t - w0 for p, t in impact_at.items() if w0 + 0.3 <= t <= w1 - 0.5}
+        narr = [dict(n, t=round(n["t"] - w0, 3)) for n in narr
+                if n["t"] >= w0 and n["t"] + man[n["id"]]["seconds"] <= w1]
     mix = decode(video)
     loud = Q.check_loudness(video)
     loud["lra"] = _lra(video)
     sfx = sfx_sync(mix, [{"ply": p, "t": t} for p, t in sorted(impact_at.items())])
-    stems = stem_metrics(ep, narr, impact_at)
     clip_mix = int(np.sum(np.abs(mix) >= 0.999))
     # voice
     items = sorted(narr, key=lambda n: n["t"])

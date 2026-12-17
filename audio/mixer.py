@@ -30,8 +30,16 @@ def _place(buf: np.ndarray, x: np.ndarray, t: float, gain: float = 1.0) -> None:
     buf[s:e] += x[: e - s] * gain
 
 
+BOOM_LAG_S = 0.06   # V3.1 paced episodes: the low boom of a decisive capture lands just after the clash
+
+
 def sfx_stem(ep: dict, impact_at: dict[int, float] | None = None) -> np.ndarray:
-    """impact_at: ply -> visual impact time from the V3 master timeline; without it the V1/V2 estimate is used."""
+    """impact_at: ply -> visual impact time from the V3 master timeline; without it the V1/V2 estimate is used.
+    In a paced (V3.1) episode the boom of a decisive capture lands BOOM_LAG_S after the clash: on the same sample the
+    boom drove the master's peak limiter, whose gain reduction flattened the clash attack, so the loudest rise of a
+    decisive hit came from the whoosh 0.1 s before the picture (measured: 10.Nxb5 -129 ms, 13.Rxd7 -97 ms in
+    V31EP001 r2; with the lag -4 ms and -2 ms, the clash as loud). V1/V2/V3 mixes are unchanged."""
+    paced = bool((ep.get("pacing") or {}).get("think"))
     n = int((ep["duration"] + 1) * SR)
     out = np.zeros(n, dtype=np.float32)
     types = {p["id"]: p["type"] for p in ep["pieces"]}
@@ -53,7 +61,7 @@ def sfx_stem(ep: dict, impact_at: dict[int, float] | None = None) -> np.ndarray:
             _place(out, S.whoosh(0.5, seed=k, up=True), t_imp - 0.45, 0.55)
             _place(out, S.metal_clash(seed=k, bright=1.0), t_imp, 0.8)
             if p.get("decisive"):
-                _place(out, S.impact_boom(seed=k), t_imp, 0.9)
+                _place(out, S.impact_boom(seed=k), t_imp + (BOOM_LAG_S if paced else 0.0), 0.9)
             _place(out, S.shimmer(1.4, seed=k, base=660 if p["color"] == "b" else 880), t_imp + D * 0.12, 0.45)
         elif ptype == "n":
             _place(out, S.whoosh(0.6, seed=k, up=True), p["t0"] + D * 0.15, 0.4)

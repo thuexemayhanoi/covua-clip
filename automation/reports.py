@@ -165,8 +165,10 @@ def api_cost() -> str:
         "",
         "## Ngân sách",
         "",
-        f"- `API_BUDGET_USD` hiện tại: **${budget:.2f}**. Đây là mặc định trong mã vì chủ repository chưa cấp con số; "
-        "đổi bằng biến môi trường hoặc GitHub Actions variable `API_BUDGET_USD`. Không có chế độ không giới hạn.",
+        f"- `API_BUDGET_USD` hiện tại: **${budget:.2f}**. "
+        + ("Đặt bằng biến môi trường theo mức chủ repository cấp (xem CHECKPOINT.md); mặc định trong mã vẫn là $5.00. "
+           if "API_BUDGET_USD" in os.environ else "Đây là mặc định trong mã vì chủ repository chưa cấp con số; ")
+        + "Đổi bằng biến môi trường hoặc GitHub Actions variable `API_BUDGET_USD`. Không có chế độ không giới hạn.",
         f"- Đã chi: **${spent:.4f}** ({spent / budget * 100:.1f}% ngân sách) qua {len(rows)} lần gọi "
         f"({sum(1 for r in rows if r.get('cached'))} lần lấy từ bộ nhớ đệm đĩa, $0).",
         "- Trước mỗi lần gọi, client ước tính chi phí tối đa; nếu vượt phần còn lại thì từ chối gọi.",
@@ -249,7 +251,8 @@ def qa_v3_report() -> str:
         j = q.get("judge") or {}
         L += ["", f"## {q.get('id')} — `{q.get('video')}`", "",
               f"Giám khảo: `{j.get('model', '—')}`, {len(j.get('frames') or [])} khung chọn theo quy tắc cố định "
-              "(0,15 s sau tối đa 4 cú va chạm + 4 khung chia đều ở 960 px + 2 khung 854×480), "
+              "(0,15 s sau tối đa 4 cú va chạm + 4 khung chia đều ở 960 px + 2 khung 854×480; tập có nhịp nghĩ thêm 2 khung "
+              "giữa lúc im lặng), "
               f"chi phí ${j.get('cost_usd') or 0:.4f}.", "",
               f"Nhận xét chung: {j.get('summary', '—')}", "",
               "| # | Hạng mục | Điểm | Tối thiểu | Nguồn điểm | Phép đo | Đạt | Vấn đề chính |", "|---|---|---|---|---|---|---|---|"]

@@ -82,7 +82,9 @@ def render_battle_window(ep_id: str, a: int, b: int, wd: Path, workers: int = 4)
 
 
 def run(ep_id: str, version: str, theme: str, start: float, end: float, out: Path | None = None,
-        render_3d: bool = False) -> dict:
+        render_3d: bool = False, draft: bool = False) -> dict:
+    """draft: an unmarked review copy under out/drafts/samples/ for QA, never overwritten (the owner marks a copy
+    later with `python -m copyright_guard mark`)."""
     v3 = WORK / "episodes" / ep_id / "v3"
     ui = json.loads((v3 / "ui.json").read_text())
     fps = ui.get("fps", 30)
@@ -93,8 +95,12 @@ def run(ep_id: str, version: str, theme: str, start: float, end: float, out: Pat
         raise SystemExit(f"{ep_id}: the 3D layer is missing or older than its plan; render the episode first "
                          "(or pass --render-3d 1 to render the window's 3D frames)")
     name = f"{ep_id}_{version.replace('.', '')}_{theme}_{a}_{b}"
-    out = out or (ROOT / "out" / "samples" / f"{name}.mp4")
-    preflight(out)
+    out = out or (ROOT / "out" / ("drafts/samples" if draft else "samples") / f"{name}.mp4")
+    if draft:
+        if out.exists():
+            raise FileExistsError(f"{out} exists: a draft is never overwritten, pass a new --out")
+    else:
+        preflight(out)
     wd = WORK / "samples" / name
     wd.mkdir(parents=True, exist_ok=True)
     plan = B.with_ui_version(ui, version, theme) if version != "3" else dict(ui, theme=theme)
@@ -123,7 +129,7 @@ def run(ep_id: str, version: str, theme: str, start: float, end: float, out: Pat
     mix = ensure_mix(ep_id) if own_3d else WORK / "audio" / f"{ep_id}.wav"
     subprocess.run(ff + ["-ss", f"{t0:.4f}", "-t", f"{dur:.4f}", "-i", str(mix),
                          "-af", f"afade=t=in:d=0.25,afade=t=out:st={dur - 0.6:.3f}:d=0.6", str(wav)], check=True)
-    comp = R.composite(ui_mp4, battle_mp4, plan["layout"]["hole"], wav, None, out, dur)
+    comp = R.composite(ui_mp4, battle_mp4, plan["layout"]["hole"], wav, None, out, dur, draft=draft)
     report = {"ep": ep_id, "ui_version": version, "theme": theme, "frames": [a, b], "start_s": round(t0, 3),
               "duration_s": round(dur, 3), "ui_layer": ui_info, "battle_window": battle_info, "composite": comp,
               "wall_s": round(time.time() - clock, 1)}
@@ -140,8 +146,10 @@ def main() -> None:
     ap.add_argument("--end", type=float, required=True)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--render-3d", type=int, default=0)
+    ap.add_argument("--draft", type=int, default=0, help="1: unmarked review copy under out/drafts/samples/ (mark it later)")
     a = ap.parse_args()
-    print(json.dumps(run(a.ep, a.ui_version, a.theme, a.start, a.end, a.out, bool(a.render_3d)), ensure_ascii=False, indent=1))
+    print(json.dumps(run(a.ep, a.ui_version, a.theme, a.start, a.end, a.out, bool(a.render_3d), bool(a.draft)),
+                     ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

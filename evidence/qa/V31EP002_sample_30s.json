@@ -1,0 +1,77 @@
+{
+ "what": "V3.1 30 s sample of V31EP002 (WCh 1886 game 20): think moment 7...Qh4+ (ask, 5 s silence, reveal, move, three explanation lines)",
+ "command": "python -m cinematic_engine.v3_sample --ep V31EP002 --ui-version 3.1 --theme v31_sage --start 184.8 --end 214.8 --render-3d 1 --draft 1",
+ "file": "out/drafts/samples/V31EP002_31_v31_sage_5544_6443.mp4 (not committed; unmarked draft, owner marks a copy with python -m copyright_guard mark)",
+ "frames": [
+  5544,
+  6443
+ ],
+ "start_s": 184.8,
+ "duration_s": 30.0,
+ "video": "1920x1080, 30 fps, h264 + aac, 10.0 MB",
+ "render": {
+  "wall_s": 176.8,
+  "battle_window_frames": 900,
+  "battle_window_wall_s": 89.0,
+  "composite_wall_s": 11.8
+ },
+ "episode": {
+  "duration_s": 615.692,
+  "lines": 101,
+  "words": 1664,
+  "think": [
+   14,
+   33
+  ],
+  "script_usd": 0.237668,
+  "repair_usd": 0.001107,
+  "issues_final": 0,
+  "gate_pacing": true
+ },
+ "qa_report": "evidence/qa/V31EP002_s30_v3.json",
+ "qa": {
+  "verdict_basic": "FAIL",
+  "mean": 7.85,
+  "failed": [
+   "combat",
+   "lighting"
+  ],
+  "unchecked": [
+   "subtitles"
+  ],
+  "scores": {
+   "board_2d": 8.6,
+   "characters_3d": 6.3,
+   "combat": 5,
+   "camera": 6.5,
+   "lighting": 6.2,
+   "match_info": 8.4,
+   "composition": 7.6,
+   "mobile": 7.4,
+   "commentary": 7.9,
+   "sound": 10.0,
+   "voice": 10.0,
+   "subtitles": 8.5,
+   "history": 10.0,
+   "engine": 8.2,
+   "editing": 7.2
+  },
+  "vision_usd": 0.13363
+ },
+ "qa_notes": [
+  "combat 5.0: the 30 s window holds no capture (7...Qh4+ is a check). The judge scored what it saw; the window was chosen for the think moment before QA and was not changed after it",
+  "lighting 6.2 below 6.5: dark night hall, flat faces, burnt floor highlights (3D work, not in V3.1 scope)",
+  "subtitles gate unchecked (null): the gate reads the rendered UI layer of the full episode, not rendered yet"
+ ],
+ "eye_review": {
+  "pass": true,
+  "notes": [
+   "9.5 s (silence): card 'BẠN SẼ ĐI NƯỚC NÀO?' with countdown, no arrow, no Stockfish line for the coming move",
+   "13.0 s: reveal caption before the queen moves (reveal 1.12 s before the move, by rule)",
+   "15.0 s: Qh4+ landed, red king square, check arrow, tactic 'đòn ghim', eval graph",
+   "480p at 22 s: board, move list, eval and caption readable; small lines (second-best note, analysis label) are hard to read"
+  ]
+ },
+ "copyright": "unmarked draft (CVW1 config not in this container)",
+ "utc": "2026-12-17T21:27Z"
+}
