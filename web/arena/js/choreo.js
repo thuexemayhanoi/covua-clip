@@ -6,7 +6,9 @@ import { sqToVec, sqToXZ, clamp, smooth, seg, lerp, lerpAngle, hashStr, easeOut 
 import { clipFor, samplePose, blendPose, applyPose } from './clips.js';
 
 const FORWARD = { w: Math.PI, b: 0 };
-const REACH = { p: 0.62, n: 0.85, b: 0.7, r: 0.66, q: 0.8, k: 0.66 };
+// strike distance: pedestals are 0.31-0.41 m in radius, so these keep a ~0.25 m gap between the two bases
+// (QA vision flagged bodies overlapping at the old 0.62-0.85); the bishop's blast is ranged and stands further off
+const REACH = { p: 0.92, n: 1.15, b: 1.3, r: 0.96, q: 1.1, k: 0.96 };
 // 36 attack pairings (attacker x victim): strike distance adds the victim's body radius; knockback and
 // reaction strength = attacker weapon weight x victim mass. Every pair resolves to its own parameter set.
 const BODY = { p: 0.0, n: 0.2, b: 0.03, r: 0.06, q: 0.03, k: 0.05 };

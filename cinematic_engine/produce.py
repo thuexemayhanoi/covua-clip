@@ -249,8 +249,11 @@ def produce(game_id: str, *, ep_id: str, aspect: str = "16:9", plies=None, targe
         record = {"start_fen": an["start_fen"], "moves": an["moves"], "result": an["meta"].get("result"),
                   "white": {"name": an["meta"].get("white"), "sub": an["meta"].get("event", "")},
                   "black": {"name": an["meta"].get("black"), "sub": ""}}
-        # evals for the bar come from the analysis (white POV after each ply)
-        record["evals"] = [E.eval_after(p.get("white_cp_after"), p.get("white_mate_after"), p["side"] == "white") for p in an["plies"]]
+    # the eval bar always uses the post-game analysis (white POV after each ply), the same numbers the narration and
+    # panels quote. A tournament record's own evals come from whichever engine budget was to move (100k vs 800k nodes)
+    # and made the bar swing between two opinions.
+    by_ply = {p["ply"]: E.eval_after(p.get("white_cp_after"), p.get("white_mate_after"), p["side"] == "white") for p in an["plies"]}
+    record["evals"] = [by_ply.get(i + 1) for i in range(len(record["moves"]))]
     for side in ("white", "black"):
         if isinstance(record[side], dict) and not record[side].get("sub") and an["meta"].get(f"{side}_sub"):
             record[side]["sub"] = an["meta"][f"{side}_sub"]

@@ -29,3 +29,18 @@ def test_fact_sheet_carries_setting():
     an = {"plies": [], "engine": "sf", "settings": {}}
     sheet = writer.fact_sheet(an, {"setting": E.ENV_SETTING_VI["night_hall"]}, set())
     assert "Đại Sảnh Đêm Đuốc" in sheet and "bối cảnh" in sheet
+
+
+def test_no_flash_cuts_in_shot_list():
+    import chess
+    b = chess.Board()
+    moves = []
+    for san in ["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "b4", "Bxb4", "c3", "Ba5", "d4", "exd4", "O-O"]:
+        moves.append(b.push_san(san).uci())
+    rec = {"start_fen": chess.STARTING_FEN, "moves": moves, "result": "*",
+           "white": {"name": "W", "sub": ""}, "black": {"name": "B", "sub": ""}}
+    for aspect in ("16:9", "9:16"):
+        ep = E.build(rec, {"aspect": aspect, "env": "colosseum", "decisive": [8, 12]})
+        durs = [s["t1"] - s["t0"] for s in ep["shots"]]
+        assert min(durs) >= E.MIN_SHOT_S - 1e-6, (aspect, min(durs))
+        assert all(abs(a["t1"] - b["t0"]) < 1e-6 for a, b in zip(ep["shots"], ep["shots"][1:]))

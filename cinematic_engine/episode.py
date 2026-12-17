@@ -131,6 +131,8 @@ def move_label(ev: dict) -> str:
 
 
 # environment key -> short kind (must match web/arena/js/environment.js)
+MIN_SHOT_S = 0.8   # shortest cut the director may produce
+
 ENV_KEYS = {"colosseum": "colosseum", "sunset_temple": "temple", "mountain_fortress": "fortress",
             "desert_ruins": "ruins", "night_hall": "night"}
 # what the commentary writer is told about each arena (must match web/arena/js/environment.js)
@@ -382,7 +384,16 @@ def auto_shots(ep: dict, plan: dict) -> list:
         out.append(dict(s, t0=round(s["t0"], 3), t1=round(s["t1"], 3)))
     for a, b in zip(out, out[1:]):
         a["t1"] = b["t0"]
-    return out
+    # no flash cuts: a shot shorter than MIN_SHOT_S is absorbed by the shot before it (or after it, at the start)
+    merged = []
+    for s in out:
+        if merged and s["t1"] - s["t0"] < MIN_SHOT_S:
+            merged[-1]["t1"] = s["t1"]
+            continue
+        if merged and merged[-1]["t1"] - merged[-1]["t0"] < MIN_SHOT_S and len(merged) == 1:
+            s = dict(s, t0=merged.pop()["t0"])
+        merged.append(s)
+    return merged
 
 
 def record_from_pgn(path: Path, index: int = 0) -> dict:

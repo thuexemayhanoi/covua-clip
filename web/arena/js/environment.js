@@ -9,7 +9,7 @@ export const ENVIRONMENTS = {
   sunset_temple: { vi: 'Đền Hoàng Hôn', sunElev: 6, sunAzim: 250, turbidity: 9, rayleigh: 2.6, fog: 0xc88a5a, fogD: 0.009, exposure: 0.8, keyColor: 0xffb27a, key: 2.8, hemi: [0x9c8cc8, 0x4a2a1a, 0.8], kind: 'temple' },
   mountain_fortress: { vi: 'Pháo Đài Núi Tuyết', sunElev: 18, sunAzim: 140, turbidity: 3, rayleigh: 1.0, fog: 0xa9b8c8, fogD: 0.012, exposure: 0.8, keyColor: 0xe8f0ff, key: 2.3, hemi: [0xbfd6ff, 0x3a3e46, 1.0], kind: 'fortress' },
   desert_ruins: { vi: 'Tàn Tích Sa Mạc', sunElev: 58, sunAzim: 190, turbidity: 10, rayleigh: 1.2, fog: 0xe3c79a, fogD: 0.006, exposure: 0.75, keyColor: 0xfff0d8, key: 3.0, hemi: [0xd6e4ff, 0x8a6a3e, 0.8], kind: 'ruins' },
-  night_hall: { vi: 'Đại Sảnh Đêm Đuốc', sunElev: -8, sunAzim: 200, turbidity: 2, rayleigh: 0.4, fog: 0x10131c, fogD: 0.018, exposure: 1.0, keyColor: 0x9db8ff, key: 1.2, hemi: [0x3a4a7a, 0x2a1808, 0.55], kind: 'night' },
+  night_hall: { vi: 'Đại Sảnh Đêm Đuốc', sunElev: -8, sunAzim: 200, turbidity: 2, rayleigh: 0.4, fog: 0x10131c, fogD: 0.018, exposure: 1.15, keyColor: 0x9db8ff, key: 1.4, hemi: [0x3a4a7a, 0x2a1808, 0.85], kind: 'night' },
 };
 
 function stoneMat(seed, base = [176, 160, 136], repeat = 4, rough = 0.85) {
@@ -335,6 +335,13 @@ export function buildEnvironment(scene, renderer, name = 'colosseum', tune = {})
   const rim = new THREE.DirectionalLight(E.kind === 'night' ? 0xffa050 : 0xfff0e0, E.kind === 'night' ? 1.4 : 0.9);
   rim.position.set(-keyDir.x * 20, 14, -keyDir.z * 20);
   scene.add(rim);
+  if (E.kind === 'night') {
+    // warm brazier light hanging over the board: the arena stays dark, the pieces read in their team colours
+    // (the first night render showed both armies as near-silhouettes in close shots)
+    const brazier = new THREE.PointLight(0xffc489, tune.brazier ?? 90, 0, 2);
+    brazier.position.set(0, 7.5, 0);
+    scene.add(brazier);
+  }
 
   dais(group);
   const builders = { colosseum, temple, fortress, ruins, night: nightHall };
