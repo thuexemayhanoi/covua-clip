@@ -146,3 +146,19 @@ Số đo tốc độ và độ sâu theo ngân sách nút / thời gian: xem `BE
 
 Ghi chú: phân tích chạy đa luồng nên nhãn có thể lệch nhẹ giữa hai lần chạy cùng một ván.
 
+
+## Hybrid Endgame System (V3)
+
+`chess_analysis/endgame.py`, lệnh `python studio.py endgame --analysis evidence/analysis/<id>.json`.
+
+| Số quân | Nguồn | Nhãn trên màn hình | Độ tin cậy |
+|---|---|---|---|
+| 3–5 | Syzygy offline (`.cache/syzygy/tb`, 290 tệp, 940 MB) | "Syzygy 3-5 quân … (chính xác tuyệt đối)" | Chính xác tuyệt đối |
+| 6–7 | API tablebase lichess (`tablebase.lichess.ovh`, đã kiểm tra truy cập được qua proxy), cache theo FEN trong `.cache/tablebase/` | "Tablebase 6-7 quân (lichess) … (chính xác tuyệt đối)" | Chính xác tuyệt đối (API trả `maybe-win`/`maybe-loss` thì ghi `exact=false`) |
+| Không có tablebase | Stockfish 19 tìm kiếm 100–300 triệu nút (mặc định 150 triệu), chế độ DEEP_ANALYSIS | "Stockfish ước tính (không phải tablebase)" | Kết quả tính toán, không phải chứng minh |
+
+- Luật 50 nước: thắng theo tablebase mà `halfmove + |DTZ| > 100` được ghi `cursed_win` (thực tế là hòa).
+- Thế cờ còn quyền nhập thành không tra tablebase (tablebase không bao quát).
+- Không tải bộ Syzygy 6 quân (~150 GB) vì đĩa còn ~56 GB và phải giữ tối thiểu 15 GB trống.
+- Đo thật: KQRvKR+p (6 quân) 0,98 s lần đầu, đọc cache lần sau; 7 quân 0,53 s; 5 quân offline 0,05 s;
+  Stockfish 100 triệu nút trên thế cờ 8 quân: 58,5 s, độ sâu 82.

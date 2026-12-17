@@ -275,6 +275,12 @@ def cmd_resume(a) -> int:
     return 0
 
 
+def cmd_endgame(a) -> int:
+    from chess_analysis import endgame
+    print(json.dumps(endgame.annotate(a.analysis, deep_nodes=a.nodes, max_deep=a.max_deep, online=not a.offline)))
+    return 0
+
+
 def cmd_matrix(a) -> int:
     from automation.master_matrix import build
     print(json.dumps(build(), ensure_ascii=False))
@@ -320,6 +326,8 @@ def main() -> int:
     p.add_argument("--seg", type=int, default=240); p.set_defaults(fn=cmd_render)
     p = sp.add_parser("qa"); p.add_argument("--ep", required=True); p.add_argument("--vision", type=int, default=0); p.set_defaults(fn=cmd_qa)
     sp.add_parser("resume").set_defaults(fn=cmd_resume)
+    p = sp.add_parser("endgame"); p.add_argument("--analysis", required=True); p.add_argument("--nodes", type=int, default=150_000_000)
+    p.add_argument("--max-deep", type=int, default=4); p.add_argument("--offline", action="store_true"); p.set_defaults(fn=cmd_endgame)
     sp.add_parser("matrix").set_defaults(fn=cmd_matrix)
     sp.add_parser("cost").set_defaults(fn=cmd_cost)
     sp.add_parser("report").set_defaults(fn=cmd_report)
