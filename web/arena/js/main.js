@@ -147,11 +147,11 @@ window.impactProbe = function () {
 };
 
 // ---------- character library tools (gallery stills + GLB export) ----------
-window.setupGallery = async function ({ width = 1920, height = 1080, env = 'colosseum', mode = 'lineup' } = {}) {
+window.setupGallery = async function ({ width = 1920, height = 1080, env = 'colosseum', mode = 'lineup', tune = {} } = {}) {
   const pieces = [];
   const types = ['r', 'n', 'b', 'q', 'k', 'p'];
   types.forEach((t, i) => { pieces.push({ id: 'w' + t, type: t, color: 'w', square: 'abcdefgh'[i + 1] + '3' }); pieces.push({ id: 'b' + t, type: t, color: 'b', square: 'abcdefgh'[i + 1] + '6' }); });
-  const ep = { width, height, env, pieces, plies: [], duration: 10, shots: [{ t0: 0, t1: 100, shot: 'broadcast_white', params: {} }], hud: { plates: false, brand: false } };
+  const ep = { width, height, env, pieces, plies: [], duration: 10, shots: [{ t0: 0, t1: 100, shot: 'broadcast_white', params: {} }], hud: { plates: false, brand: false }, tune };
   return window.setup(ep);
 };
 
@@ -195,3 +195,22 @@ window.libraryManifest = async function () {
 window.SHOT_TYPES = SHOT_TYPES;
 window.ENVIRONMENTS = ENVIRONMENTS;
 window.pageReady = true;
+
+// Character close-up for look development: camera in front of piece `id` (its facing + yaw offset), at `dist`
+// metres, looking at `look` (fraction of the piece height). Deterministic like renderAt.
+window.renderPortrait = function (id, { yaw = 0.5, dist = 2.2, camH = 0.75, look = 0.62, fov = 36, t = 0, quality = 0.92, solo = false } = {}) {
+  const { renderer, scene, camera, env, choreo } = S;
+  env.update(t); choreo.apply(t);
+  const ch = S.chars[id];
+  const p = ch.object.position, h = ch.height ?? 1.1;
+  const a = ch.object.rotation.y + yaw;
+  camera.fov = fov; camera.aspect = S.W / S.H;
+  camera.position.set(p.x + Math.sin(a) * dist, camH * h + 0.05, p.z + Math.cos(a) * dist);
+  camera.lookAt(p.x, look * h, p.z);
+  camera.updateProjectionMatrix();
+  const hid = solo ? Object.values(S.chars).filter(c => c !== ch && c.object.visible) : [];
+  for (const c of hid) c.object.visible = false;
+  renderer.render(scene, camera);
+  for (const c of hid) c.object.visible = true;
+  return renderer.domElement.toDataURL('image/jpeg', quality);
+};

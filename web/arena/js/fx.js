@@ -15,11 +15,15 @@ function spriteTex() {
 const KINDS = {
   // dissolve: soft motes rising from a defeated piece (no gore: light dust in team colour)
   dust: { n: 90, life: 1.6, size: 0.09, spread: 0.35, up: 0.55, grav: -0.05, speed: 0.25 },
-  sparks: { n: 40, life: 0.45, size: 0.05, spread: 0.05, up: 0.6, grav: -3.0, speed: 2.2 },
+  sparks: { n: 80, life: 0.5, size: 0.11, spread: 0.04, up: 0.7, grav: -3.0, speed: 2.8 },
+  // shock ring: a thin circle of light expanding from the point of contact (reads as the force of the blow)
+  ring: { n: 56, life: 0.32, size: 0.15, spread: 0.0, up: 0.0, grav: 0.0, speed: 2.6, ring: true },
+  // beam: a line of light from the augur's staff to the victim, lasting the strike (magic attack reads at a glance)
+  beam: { n: 70, life: 0.38, size: 0.13, spread: 0.03, up: 0.0, grav: 0.0, speed: 0.15, beam: true },
   burst: { n: 120, life: 1.2, size: 0.08, spread: 0.15, up: 1.0, grav: -0.6, speed: 1.2 },
   blast: { n: 60, life: 0.7, size: 0.1, spread: 0.08, up: 0.1, grav: 0.0, speed: 1.6 },
   // impact flash: a few large soft sprites for ~0.3 s at the point of contact
-  flash: { n: 6, life: 0.22, size: 0.32, spread: 0.05, up: 0.12, grav: 0.0, speed: 0.3 },
+  flash: { n: 8, life: 0.2, size: 0.8, spread: 0.04, up: 0.1, grav: 0.0, speed: 0.25 },
   // ground shock: dust thrown out low along the floor
   shock: { n: 70, life: 0.75, size: 0.11, spread: 0.12, up: 0.08, grav: -0.2, speed: 2.1 },
 };
@@ -49,7 +53,7 @@ export class FX {
     this.geom = g;
   }
   setScale(h, fovDeg = 40) { this.points.material.uniforms.uScale.value = h / (2 * Math.tan(fovDeg * Math.PI / 360)); }
-  add(kind, t0, pos, color, seed = 1) { this.events.push({ kind, t0, pos: pos.clone(), color: new THREE.Color(color), seed }); }
+  add(kind, t0, pos, color, seed = 1, end = null) { this.events.push({ kind, t0, pos: pos.clone(), color: new THREE.Color(color), seed, end: end ? end.clone() : null }); }
   update(t) {
     let k = 0;
     for (const e of this.events) {
@@ -58,10 +62,24 @@ export class FX {
       if (age < 0 || age > K.life) continue;
       const rnd = mulberry32(e.seed * 7919 + 17);
       for (let i = 0; i < K.n && k < this.max; i++) {
-        const a = rnd() * Math.PI * 2, r = rnd() * K.spread, h = rnd();
-        const vx = Math.cos(a) * K.speed * (0.3 + rnd()), vz = Math.sin(a) * K.speed * (0.3 + rnd());
-        const vy = K.up * (0.4 + rnd());
-        const delay = rnd() * K.life * 0.35;
+        let a = rnd() * Math.PI * 2, r = rnd() * K.spread, h = rnd();
+        let vx = Math.cos(a) * K.speed * (0.3 + rnd()), vz = Math.sin(a) * K.speed * (0.3 + rnd());
+        let vy = K.up * (0.4 + rnd());
+        let delay = rnd() * K.life * 0.35;
+        if (K.beam && e.end) {   // along the segment pos -> end, flowing towards the end, thinning out as it fades
+          const f0 = (i / K.n + age * 2.2) % 1;
+          const tt = age, fade = Math.max(0, 1 - tt / K.life) * Math.min(1, tt * 12);
+          this.pos[k * 3] = e.pos.x + (e.end.x - e.pos.x) * f0 + (rnd() - 0.5) * K.spread;
+          this.pos[k * 3 + 1] = e.pos.y + (e.end.y - e.pos.y) * f0 + (rnd() - 0.5) * K.spread;
+          this.pos[k * 3 + 2] = e.pos.z + (e.end.z - e.pos.z) * f0 + (rnd() - 0.5) * K.spread;
+          this.col[k * 3] = e.color.r * fade; this.col[k * 3 + 1] = e.color.g * fade; this.col[k * 3 + 2] = e.color.b * fade;
+          this.size[k] = K.size * (0.7 + rnd() * 0.6);
+          k++; continue;
+        }
+        if (K.ring) {   // evenly spaced, same speed, no delay, tilted circle (vertical component) around the contact
+          a = i / K.n * Math.PI * 2; h = 0; delay = 0;
+          vx = Math.cos(a) * K.speed; vz = Math.sin(a) * K.speed * 0.35; vy = Math.sin(a) * K.speed * 0.9;
+        }
         const tt = age - delay;
         if (tt < 0) { rnd(); continue; }
         const life = K.life - delay;

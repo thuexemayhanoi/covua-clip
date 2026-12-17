@@ -229,7 +229,20 @@ def battle_shots(ep: dict, events: list[dict]) -> list[dict]:
             path = [A, (A[0] + (V[0] - A[0]) * 0.4, A[1] + (V[1] - A[1]) * 0.4)]
         else:
             path = [A, ((A[0] + B[0]) / 2, (A[1] + B[1]) / 2), B]
-        a_trk = _pick_angle(path, fw, 1.5 + 0.75 * h, [0.62, -0.62, 0.35, -0.35, 0.9, -0.9, 1.2, -1.2], others_b, pref)
+        # sideways / backward moves: the warrior faces its path while walking and its side's front once it stops, so
+        # the lens is set from the path on the side the final facing points to, at an angle that sees both from the
+        # front quarter (same rule as camera.js bt_track)
+        fw_t = fw
+        dp = fw[0] * front[0] + fw[1] * front[1]
+
+        def _face_side(a: float) -> bool:
+            off = lambda b: (fw_t[0] * math.cos(b) - fw_t[1] * math.sin(b), fw_t[1] * math.cos(b) + fw_t[0] * math.sin(b))
+            o1, o2 = off(a), off(-a)
+            return o1[0] * front[0] + o1[1] * front[1] >= o2[0] * front[0] + o2[1] * front[1] - 1e-9
+        mags = [0.62, 0.35, 0.9] if dp >= 0.5 else ([1.35, 1.2, 1.5] if dp < -0.5 else [0.75, 0.85, 0.95])
+        cands = [c for m in mags for c in (m, -m) if _face_side(c)]
+        pref_t = pref if _face_side(pref) else -pref
+        a_trk = _pick_angle(path, fw_t, 1.45 + 0.7 * h, cands, others_b, pref_t)
         if victim:
             vic = pieces[victim]["type"]
             hd = max(h, PIECE_HEIGHT[vic])
@@ -243,8 +256,19 @@ def battle_shots(ep: dict, events: list[dict]) -> list[dict]:
             # pass 6: 0.8 rad separates attacker and victim on screen (0.55 stacked them behind each other)
             # pass 6: over the attacker's shoulder (pi - 0.75): the victim faces the lens, takes the blow and is
             # thrown back away from it; from the victim's side it filled the foreground and was cut by the frame
-            pd = 2.39 if alt % 2 == 0 else -2.39
-            a_duel = _pick_angle([M], fwv, 1.95 + 0.5 * hd, [2.39, -2.39, 2.2, -2.2, 2.6, -2.6, 2.0, -2.0, 0.8, -0.8], others_b, pd)
+            # pass 7: only over-the-attacker's-shoulder angles; the angle from the victim's side put the victim in the
+            # foreground, cut by the narrow frame (QA: "nạn nhân bị cắt ở mép trái"). Pieces left in the way are
+            # hidden for those frames by the renderer (ghostOccluders), so the blocker score only breaks ties.
+            # pass 7b: a high lens almost on the line of action, behind the attacker (camera.js bt_duel)
+            # behind and above the attacker, a little to one side: the victim takes the blow facing the lens
+            # a knight's horse would fill the foreground from behind: its charge is filmed from the victim's side instead
+            # pass 7c: the bishop too (its staff and beam come at the lens, its face is on screen; from behind, its
+            # robe filled a third of the frame). Others: three-quarter rear (2.2 rad), so the attacker's profile and
+            # the victim's front are both on screen; 2.65-2.95 showed the attacker's back only (QA: "quay lưng")
+            if e["piece"] in ("n", "b"):
+                a_duel = _pick_angle([M], fwv, 1.75 + 0.42 * hd, [0.45, -0.45, 0.6, -0.6, 0.35, -0.35], others_b, 0.45 if alt % 2 == 0 else -0.45)
+            else:
+                a_duel = _pick_angle([M], fwv, 1.75 + 0.42 * hd, [2.2, -2.2, 2.05, -2.05, 2.35, -2.35, 2.5, -2.5], others_b, 2.2 if alt % 2 == 0 else -2.2)
             mid = t0 + (imp - t0) * 0.45
             shots.append({"t0": pre, "t1": mid, "shot": "bt_track", "params": dict(base, a0=a_trk)})
             # the duel holds 1.1 s past the impact so the victim's reaction (knock-back, dissolve) is on screen
@@ -379,13 +403,18 @@ def _squares_after(ep: dict, ply: int) -> dict:
     return sq
 
 
-def battle_plan(ep: dict, events: list[dict]) -> dict:
+# 3D arena of the broadcast panel: the opera house (lamp-lit boxes, velvet curtain, chandelier) is the studio set;
+# meta["env3d"] can name another arena for an episode.
+BATTLE_ENV = "opera_house"
+BATTLE_TUNE = {"envIntensity": 0.9, "keyScale": 1.0, "rimScale": 1.0, "hemiScale": 0.5}
+
+
+def battle_plan(ep: dict, events: list[dict], env: str | None = None) -> dict:
     b = copy.deepcopy(ep)
     w, h = LAYOUT["hole"][2], LAYOUT["hole"][3]
     b.update(width=w, height=h, aspect="battle", noHud=True, coords="none", shots=battle_shots(ep, events),
-             ghostOccluders=True,
-             # close portrait shots: more image-based reflection on the metals, a stronger rim to separate armour
-             tune=dict(ep.get("tune") or {}, envPanels=True, envIntensity=0.7, keyScale=1.3, rimScale=1.9, hemiScale=0.3))
+             ghostOccluders=True, env=env or BATTLE_ENV,
+             tune=dict(ep.get("tune") or {}, **BATTLE_TUNE))
     b["overlays"] = []          # no board decals in the cinematic panel; the 2D board shows the chess
     b["hud"] = {"plates": False, "brand": False, "evalbar": False, "captions": [], "titles": [], "panels": [], "moves": []}
     return b
@@ -487,6 +516,6 @@ def build(ep_dir: Path, game_id: str, meta: dict, theme: str = "imperial_gold") 
                                                   ensure_ascii=False, indent=1))
     ui = ui_plan(ep, events, an, meta, theme, prior=prior, pv_blocks=blocks, arrows=arrows)
     (out / "ui.json").write_text(json.dumps(ui, ensure_ascii=False))
-    bp = battle_plan(ep, events)
+    bp = battle_plan(ep, events, meta.get("env3d"))
     (out / "battle.json").write_text(json.dumps(bp, ensure_ascii=False))
     return {"events": len(events), "duration": ep["duration"], "battle_shots": len(bp["shots"]), "arrows": len(arrows)}

@@ -131,6 +131,21 @@ async function main() {
       }
     }
     await browser.close(); srv.close();
+  } else if (cmd === 'portraits') {
+    // look-development close-ups of single pieces (V3 battle panel size by default)
+    const W = parseInt(opt.width || '528', 10), H = parseInt(opt.height || '902', 10);
+    const { srv, browser, page } = await openPage(W, H);
+    await page.evaluate((o) => window.setupGallery(o), { width: W, height: H, env: opt.env || 'colosseum', tune: JSON.parse(opt.tune || '{}') });
+    fs.mkdirSync(opt.out, { recursive: true });
+    const ids = (opt.ids || 'wp,bp,wn,bn,wb,bb,wr,br,wq,bq,wk,bk').split(',');
+    const yaws = (opt.yaws || '0.5').split(',').map(Number);
+    for (const id of ids) for (const yaw of yaws) {
+      const o = { yaw, dist: parseFloat(opt.dist || '2.2'), camH: parseFloat(opt.camh || '0.75'), look: parseFloat(opt.look || '0.62'), fov: parseFloat(opt.fov || '36'), solo: opt.solo === '1' };
+      const url = await page.evaluate(([i, o]) => window.renderPortrait(i, o), [id, o]);
+      const out = path.join(opt.out, `${id}_${yaw}.jpg`);
+      fs.writeFileSync(out, b64jpeg(url)); console.log(out);
+    }
+    await browser.close(); srv.close();
   } else if (cmd === 'library') {
     const { srv, browser, page } = await openPage(640, 360);
     const items = await page.evaluate(() => window.libraryManifest());

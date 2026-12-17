@@ -1,6 +1,6 @@
 # ENGINE_REPORT — engine, ván đấu và giải
 
-Sinh tự động bởi `python studio.py report` lúc 2026-12-17 15:24 UTC từ `evidence/`. Không có số liệu nhập tay.
+Sinh tự động bởi `python studio.py report` lúc 2026-12-17 16:02 UTC từ `evidence/`. Không có số liệu nhập tay.
 
 ## 1. Engine
 

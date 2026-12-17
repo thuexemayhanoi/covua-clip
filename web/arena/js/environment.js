@@ -9,6 +9,7 @@ export const ENVIRONMENTS = {
   sunset_temple: { vi: 'Đền Hoàng Hôn', sunElev: 6, sunAzim: 250, turbidity: 9, rayleigh: 2.6, fog: 0xc88a5a, fogD: 0.009, exposure: 0.8, keyColor: 0xffb27a, key: 2.8, hemi: [0x9c8cc8, 0x4a2a1a, 0.8], kind: 'temple' },
   mountain_fortress: { vi: 'Pháo Đài Núi Tuyết', sunElev: 18, sunAzim: 140, turbidity: 3, rayleigh: 1.0, fog: 0xa9b8c8, fogD: 0.012, exposure: 0.8, keyColor: 0xe8f0ff, key: 2.3, hemi: [0xbfd6ff, 0x3a3e46, 1.0], kind: 'fortress' },
   desert_ruins: { vi: 'Tàn Tích Sa Mạc', sunElev: 58, sunAzim: 190, turbidity: 10, rayleigh: 1.2, fog: 0xe3c79a, fogD: 0.006, exposure: 0.75, keyColor: 0xfff0d8, key: 3.0, hemi: [0xd6e4ff, 0x8a6a3e, 0.8], kind: 'ruins' },
+  opera_house: { vi: 'Nhà Hát Opera', sunElev: 52, sunAzim: 205, turbidity: 2, rayleigh: 0.4, fog: 0x1a0d08, fogD: 0.011, exposure: 1.05, keyColor: 0xffe2b8, key: 3.0, hemi: [0x9a7458, 0x1a0e08, 0.7], kind: 'opera' },
   night_hall: { vi: 'Đại Sảnh Đêm Đuốc', sunElev: -8, sunAzim: 200, turbidity: 2, rayleigh: 0.4, fog: 0x10131c, fogD: 0.018, exposure: 1.15, keyColor: 0x9db8ff, key: 1.4, hemi: [0x3a4a7a, 0x2a1808, 0.85], kind: 'night' },
 };
 
@@ -90,7 +91,7 @@ function banners(group, radius, y, count) {
   }
 }
 
-function crowd(group, rings, rnd) {
+function crowd(group, rings, rnd, { arc0 = null, arcLen = Math.PI * 2, palette: pal = null, scale = 1 } = {}) {
   // instanced spectators on the tiers; a vertex-shader bob reacts to uCrowd (captures, mates)
   const body = new THREE.BoxGeometry(0.42, 0.75, 0.32); body.translate(0, 0.37, 0);
   const headG = new THREE.BoxGeometry(0.24, 0.26, 0.24); headG.translate(0, 0.9, 0);
@@ -124,16 +125,16 @@ function crowd(group, rings, rnd) {
   let k = 0;
   for (const r of rings) {
     for (let i = 0; i < r.n; i++) {
-      const a = (i + rnd() * 0.4) / r.n * Math.PI * 2;
+      const a = arc0 === null ? (i + rnd() * 0.4) / r.n * Math.PI * 2 : arc0 + Math.PI + (i + rnd() * 0.4) / r.n * arcLen;
       p.set(Math.sin(a) * r.r, r.y, Math.cos(a) * r.r);
       q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), a + Math.PI);
-      const sc = 0.85 + rnd() * 0.3;
+      const sc = (0.85 + rnd() * 0.3) * scale;
       s.set(sc, sc, sc);
       m4.compose(p, q, s);
       inst.setMatrixAt(k, m4);
       // seat the home crowd by side: warm colours near white, cool near black
-      let c = palette[Math.floor(rnd() * palette.length)];
-      if (rnd() < 0.35) c = Math.cos(a) > 0 ? (rnd() < 0.5 ? 0xa3191c : 0xd8a945) : (rnd() < 0.5 ? 0x4a1a68 : 0x2a2c31);
+      let c = (pal || palette)[Math.floor(rnd() * (pal || palette).length)];
+      if (!pal && rnd() < 0.35) c = Math.cos(a) > 0 ? (rnd() < 0.5 ? 0xa3191c : 0xd8a945) : (rnd() < 0.5 ? 0x4a1a68 : 0x2a2c31);
       inst.setColorAt(k, col.setHex(c));
       k++;
     }
@@ -296,6 +297,115 @@ function nightHall(group, rnd, flames) {
   return {};
 }
 
+
+// ---------- opera house (V3 pass 7): the Opera Game was played in a box at the Paris opera in 1858 ----------
+function canvasTex(w, h, paint, repeatX = 1) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'); paint(g, w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(repeatX, 1); t.anisotropy = 4;
+  return t;
+}
+function velvet(g, w, h, rnd, base = [122, 16, 22]) {
+  g.fillStyle = `rgb(${base.join(',')})`; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(0,0,0,${rnd() * 0.12})`; g.fillRect(rnd() * w, 0, 1 + rnd() * 3, h); }
+}
+function gold(g, x, y, w, h) {
+  const gr = g.createLinearGradient(0, y, 0, y + h);
+  gr.addColorStop(0, '#f3d98a'); gr.addColorStop(0.5, '#b98a34'); gr.addColorStop(1, '#6e4c18');
+  g.fillStyle = gr; g.fillRect(x, y, w, h);
+}
+function operaHouse(group, rnd, flames) {
+  // polished parquet stage floor
+  const wood = noiseCanvas(512, 131, (u, v, fbm) => {
+    const plank = Math.floor(v * 4) % 2 ? 0.92 : 1.0;
+    const n = fbm(u * 0.6, v * 12); const k = (0.75 + 0.35 * n) * plank;
+    return [96 * k, 54 * k, 30 * k];
+  });
+  wood.repeat.set(10, 10);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(40, 96), new THREE.MeshStandardMaterial({ map: wood, roughness: 0.32, metalness: 0 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -0.92; floor.receiveShadow = true; group.add(floor);
+  // horseshoe of boxes: four tiers, each a velvet parapet with gold rails and a lamp-lit box behind
+  const parapet = canvasTex(256, 128, (g, w, h) => {
+    velvet(g, w, h, rnd, [118, 18, 24]);
+    gold(g, 0, 0, w, 16); gold(g, 0, h - 12, w, 12); gold(g, 0, 0, 12, h); gold(g, w - 12, 0, 12, h);
+    g.strokeStyle = '#d8b45a'; g.lineWidth = 5; g.beginPath(); g.ellipse(w / 2, h / 2 + 2, 34, 26, 0, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = '#c99a3e'; g.beginPath(); g.arc(w / 2, h / 2 + 2, 10, 0, Math.PI * 2); g.fill();
+  }, 1);
+  const interior = canvasTex(256, 256, (g, w, h) => {
+    const gr = g.createRadialGradient(w / 2, h * 0.35, 4, w / 2, h * 0.4, w * 0.75);
+    gr.addColorStop(0, '#ffd9a0'); gr.addColorStop(0.08, '#c26a34'); gr.addColorStop(0.4, '#4a1a12'); gr.addColorStop(1, '#1a0806');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    gold(g, 0, 0, 14, h); gold(g, w - 14, 0, 14, h); gold(g, 0, 0, w, 12);
+  }, 1);
+  const lampGlow = canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+    const gr = g.createRadialGradient(w / 2, h * 0.35, 2, w / 2, h * 0.35, w * 0.32);
+    gr.addColorStop(0, '#ffcf8a'); gr.addColorStop(0.3, '#7a3a14'); gr.addColorStop(1, '#000');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  }, 1);
+  const tiers = 4, R0 = 17.5, arc0 = 0.62, arcLen = Math.PI * 2 - 2 * arc0;   // open towards the stage at -z
+  for (let k = 0; k < tiers; k++) {
+    const r = R0 + k * 0.9, y = 0.6 + k * 3.1, nBox = 26 + k * 2;
+    const intT = interior.clone(); intT.repeat.set(nBox, 1); intT.needsUpdate = true;
+    const glowT = lampGlow.clone(); glowT.repeat.set(nBox, 1); glowT.needsUpdate = true;
+    const inner = new THREE.Mesh(new THREE.CylinderGeometry(r + 1.2, r + 1.2, 2.6, 160, 1, true, arc0 + Math.PI, arcLen),
+      new THREE.MeshStandardMaterial({ map: intT, emissiveMap: glowT, emissive: 0xffffff, emissiveIntensity: 1.6, roughness: 0.9, side: THREE.BackSide }));
+    inner.position.y = y + 1.9; group.add(inner);
+    const parT = parapet.clone(); parT.repeat.set(nBox, 1); parT.needsUpdate = true;
+    const front = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1.1, 160, 1, true, arc0 + Math.PI, arcLen),
+      new THREE.MeshStandardMaterial({ map: parT, roughness: 0.75, side: THREE.BackSide }));
+    front.position.y = y + 0.05; group.add(front);
+    const floorRing = new THREE.Mesh(new THREE.RingGeometry(r, r + 1.2, 160, 1, arc0 + Math.PI / 2, arcLen),
+      new THREE.MeshStandardMaterial({ color: 0x2a0c0a, roughness: 0.9, side: THREE.DoubleSide }));
+    floorRing.rotation.x = -Math.PI / 2; floorRing.position.y = y + 0.6; group.add(floorRing);
+  }
+  // audience in the boxes (formal dress), reacting to captures like the arena crowd
+  const rings = [];
+  for (let k = 0; k < tiers; k++) rings.push({ r: R0 + k * 0.9 + 0.55, y: 0.6 + k * 3.1 + 0.62, n: 70 + k * 8 });
+  const crowdU = crowd(group, rings, rnd, { arc0: arc0 + 0.06, arcLen: arcLen - 0.12, palette: [0x15151a, 0x1e1a18, 0x7a1a2a, 0x2a3a6a, 0xd8c8a8, 0x14141a, 0x5a2a5a, 0xc9a24a, 0x101014, 0x3a2418], scale: 0.85 });
+  // stage side (-z): gilded proscenium and a deep red velvet curtain with folds
+  const curtainG = new THREE.PlaneGeometry(30, 16, 160, 1);
+  const cp = curtainG.attributes.position;
+  for (let i = 0; i < cp.count; i++) cp.setZ(i, Math.sin(cp.getX(i) * 2.6) * 0.32 + Math.sin(cp.getX(i) * 7.1) * 0.08);
+  curtainG.computeVertexNormals();
+  const curtainM = new THREE.MeshPhysicalMaterial({ color: 0x8a0f16, roughness: 0.85, sheen: 1, sheenRoughness: 0.35, sheenColor: new THREE.Color(0xff8a7a), side: THREE.DoubleSide });
+  const curtain = new THREE.Mesh(curtainG, curtainM); curtain.position.set(0, 7.1, -19.5); group.add(curtain);
+  const goldM = new THREE.MeshStandardMaterial({ color: 0xc9a24a, metalness: 1, roughness: 0.32 });
+  for (const sx of [-1, 1]) {
+    const col = new THREE.Mesh(new THREE.BoxGeometry(1.4, 16, 1.2), goldM); col.position.set(sx * 15.6, 7.1, -19.2); group.add(col);
+  }
+  const lintel = new THREE.Mesh(new THREE.BoxGeometry(33, 1.6, 1.2), goldM); lintel.position.set(0, 15.4, -19.2); group.add(lintel);
+  // dark coffered ceiling with a gold ring, and a crystal chandelier over the board
+  const ceil = new THREE.Mesh(new THREE.CircleGeometry(26, 64), new THREE.MeshStandardMaterial({ color: 0x24140c, roughness: 0.8, side: THREE.DoubleSide }));
+  ceil.rotation.x = Math.PI / 2; ceil.position.y = 14.8; group.add(ceil);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(9, 0.25, 8, 96), goldM); ring.rotation.x = Math.PI / 2; ring.position.y = 14.6; group.add(ring);
+  const crystal = new THREE.MeshStandardMaterial({ color: 0xfff4dc, emissive: 0xffd9a0, emissiveIntensity: 2.2, roughness: 0.2 });
+  const chand = new THREE.Group(); chand.position.set(0, 11.2, 0);
+  for (const [rr, yy, n] of [[1.6, 0, 18], [1.1, 0.6, 12], [0.6, 1.15, 8]]) {
+    const tor = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.05, 6, 48), goldM); tor.rotation.x = Math.PI / 2; tor.position.y = yy; chand.add(tor);
+    for (let i = 0; i < n; i++) {
+      const a = i / n * Math.PI * 2;
+      const c = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), crystal); c.position.set(Math.sin(a) * rr, yy + 0.08, Math.cos(a) * rr); chand.add(c);
+    }
+  }
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 3.6, 8), goldM); stem.position.y = 3.0; chand.add(stem);
+  group.add(chand);
+  // footlight candelabra at the dais corners (warm practical lights in the frame)
+  for (const [x, z] of [[7.2, 7.2], [-7.2, 7.2], [7.2, -7.2], [-7.2, -7.2]]) candelabrum(group, x, z, goldM, crystal);
+  return { crowd: crowdU };
+}
+
+function candelabrum(group, x, z, goldM, crystal) {
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.18, 2.2, 12), goldM); post.position.set(x, -0.92 + 1.1, z); group.add(post);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.42, 0.18, 16), goldM); base.position.set(x, -0.83, z); group.add(base);
+  for (let i = 0; i < 5; i++) {
+    const a = i / 5 * Math.PI * 2, rr = i === 0 ? 0 : 0.32;
+    const px = x + Math.sin(a) * rr * (i ? 1 : 0), pz = z + Math.cos(a) * rr * (i ? 1 : 0);
+    const cup = new THREE.Mesh(new THREE.SphereGeometry(i ? 0.11 : 0.14, 10, 8), crystal);
+    cup.position.set(px, -0.92 + 2.3 + (i ? 0 : 0.15), pz); group.add(cup);
+  }
+}
+
 export function buildEnvironment(scene, renderer, name = 'colosseum', tune = {}) {
   // accept the full key (sunset_temple) or the short kind (temple); unknown names are an error, not a silent fallback
   const E = ENVIRONMENTS[name] || Object.values(ENVIRONMENTS).find((e) => e.kind === name);
@@ -315,7 +425,20 @@ export function buildEnvironment(scene, renderer, name = 'colosseum', tune = {})
   const envScene = new THREE.Scene();
   envScene.add(sky.clone());
   if (E.kind === 'night') envScene.background = new THREE.Color(0x0a0d18);
-  if (tune.envPanels) {
+  if (E.kind === 'opera') {
+    // reflections of a lamp-lit auditorium: dark warm surround with rows of warm box lamps and the chandelier
+    envScene.clear();
+    envScene.background = new THREE.Color(0x1c0f08);
+    for (let k = 0; k < 4; k++) {
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(60, 60, 2.5, 48, 1, true), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffb36a).multiplyScalar(1.4 - k * 0.2), side: THREE.BackSide }));
+      band.position.y = -4 + k * 9; envScene.add(band);
+    }
+    const ch = new THREE.Mesh(new THREE.SphereGeometry(8, 16, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xfff0d0).multiplyScalar(4) }));
+    ch.position.set(0, 55, 0); envScene.add(ch);
+    const red = new THREE.Mesh(new THREE.PlaneGeometry(90, 50), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x8a1016).multiplyScalar(0.8), side: THREE.DoubleSide }));
+    red.position.set(0, 10, -70); envScene.add(red);
+  }
+  if (tune.envPanels && E.kind !== 'opera') {
     // studio-style reflections for the V3 close-ups: a large warm panel on the sun side, a cooler one opposite,
     // two thin strips overhead and a dark floor, so armour and gold show shaped highlights instead of a flat sheen
     const sunDir = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - Math.max(15, E.sunElev)), THREE.MathUtils.degToRad(E.sunAzim));
@@ -333,7 +456,9 @@ export function buildEnvironment(scene, renderer, name = 'colosseum', tune = {})
   const envRT = pmrem.fromScene(envScene, 0.02);
   scene.environment = envRT.texture;
   scene.environmentIntensity = tune.envIntensity ?? (E.kind === 'night' ? 0.08 : 0.14);
-  if (E.kind === 'night') scene.background = new THREE.Color(0x070a12); else scene.add(sky);
+  if (E.kind === 'night') scene.background = new THREE.Color(0x070a12);
+  else if (E.kind === 'opera') scene.background = new THREE.Color(0x0e0705);
+  else scene.add(sky);
   scene.fog = new THREE.FogExp2(E.fog, E.fogD);
 
   const keyDir = E.sunElev > 0 ? sun.clone() : new THREE.Vector3(0.4, 0.8, -0.3).normalize();
@@ -347,10 +472,16 @@ export function buildEnvironment(scene, renderer, name = 'colosseum', tune = {})
   scene.add(key, key.target);
   const hemi = new THREE.HemisphereLight(E.hemi[0], E.hemi[1], E.hemi[2] * (tune.hemiScale ?? 0.5));
   scene.add(hemi);
-  const rim = new THREE.DirectionalLight(E.kind === 'night' ? 0xffa050 : 0xfff0e0, E.kind === 'night' ? 1.4 : 0.9);
+  const rim = new THREE.DirectionalLight(E.kind === 'night' ? 0xffa050 : E.kind === 'opera' ? 0xbcd4ff : 0xfff0e0, E.kind === 'night' ? 1.4 : E.kind === 'opera' ? 1.6 : 0.9);
   rim.position.set(-keyDir.x * 20, 14, -keyDir.z * 20);
   rim.intensity *= tune.rimScale ?? 1;
   scene.add(rim);
+  if (E.kind === 'opera') {
+    // chandelier glow over the board plus a low warm bounce from the parquet; the auditorium itself stays dark
+    const chand = new THREE.PointLight(0xffd29a, tune.chandelier ?? 60, 0, 2);
+    chand.position.set(0, 10.5, 0); scene.add(chand);
+    const bounce = new THREE.DirectionalLight(0xff9a5a, 0.35); bounce.position.set(0, -6, 4); scene.add(bounce);
+  }
   if (E.kind === 'night') {
     // warm brazier light hanging over the board: the arena stays dark, the pieces read in their team colours
     // (the first night render showed both armies as near-silhouettes in close shots)
@@ -360,7 +491,7 @@ export function buildEnvironment(scene, renderer, name = 'colosseum', tune = {})
   }
 
   dais(group);
-  const builders = { colosseum, temple, fortress, ruins, night: nightHall };
+  const builders = { colosseum, temple, fortress, ruins, night: nightHall, opera: operaHouse };
   const extra = builders[E.kind](group, rnd, flames) || {};
   scene.add(group);
   return {

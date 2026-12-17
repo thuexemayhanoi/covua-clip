@@ -144,33 +144,40 @@ export class CameraDirector {
       // ---- V3 battle panel (portrait, left third of the broadcast frame): cinematic shots on the warriors ----
       case 'bt_track': {   // 3/4 front of the moving piece, travelling with it (we see the warrior's face as it advances)
         const fp = ctx.piecePos(p.piece) || sqToVec(p.to || 'e4');
-        const fw = dirXZ(p.from, p.to, side);
-        const h = p.h ?? 1.0, r = 1.5 + 0.75 * h, a = (p.a0 ?? 0.62) + 0.08 * u;
+        const trav = dirXZ(p.from, p.to, side), face = V(0, 0, -side);
+        // the warrior turns to face its path while it walks (choreo.js), then back to its side's front when it stops.
+        // Sideways and backward moves: the lens is set from the path, on the side the final facing points to, wide
+        // enough that both facings are seen from the front quarter (QA V3: rook and king were filmed from behind;
+        // biasing the axis towards the side's front put the lens behind a warrior walking sideways)
+        const fw = trav, dp = trav.dot(face);
+        let a = p.a0 ?? 0.62;
+        if (dp < 0.5) a = Math.sign(a || 1) * (dp < -0.5 ? 1.35 : Math.max(0.75, Math.min(0.95, Math.abs(a))));
+        if (around(V(0, 0, 0), fw, a, 1, 0).dot(face) < around(V(0, 0, 0), fw, -a, 1, 0).dot(face) - 1e-9) a = -a;
+        a += 0.08 * u * Math.sign(a);
+        const h = p.h ?? 1.0, r = 1.45 + 0.7 * h;
         pos = around(fp, fw, a, r, 0.62 * h + 0.3);
         tgt = fp.clone().add(V(0, 0.55 * h, 0));
         fov = 44;
         break;
       }
-      case 'bt_duel': {    // two-shot on the strike: from the attacker's front quarter, the victim beside and beyond it
+      case 'bt_duel': {    // high over-the-shoulder two-shot on the strike: the lens sits a little above and behind the
+        // attacker, nearly on the line of action, so attacker (near, lower frame) and victim (far, upper frame, facing
+        // the lens) are staged in depth and height and both fit the narrow portrait frame at >= half its height
         const A = ctx.piecePos(p.piece) || sqToVec(p.from);
         const Vp = ctx.piecePos(p.victim) || sqToVec(p.vsq);
-        let fw = V(Vp.x - A.x, 0, Vp.z - A.z);
-        if (fw.length() < 0.3) fw = dirXZ(p.from, p.to, side); else fw.normalize();
+        // the line of action is fixed for the whole shot (from-square -> victim's square, as the planner scored it):
+        // measured from the live positions it reversed when the attacker's lunge carried it past the victim, and
+        // the lens jumped behind the attacker at the moment of the blow
+        const fw = dirXZ(p.from, p.vsq || p.to, side);
         const h = Math.max(p.h ?? 1, p.hv ?? 1);
-        const a0 = p.a0 ?? (p.reverse ? -1.05 : 1.05);
-        const a = a0 + Math.sign(a0) * 0.1 * u;
-        fov = 46;
-        // both warriors must fit the narrow portrait frame: the nearer one sits (d/2) sin a to the side at
-        // r - (d/2) cos a from the lens; keep it inside 80 % of the horizontal half-angle (a long knight's reach
-        // otherwise left the victim cut off at the frame edge as a dark disc)
+        const a0 = p.a0 ?? 2.8;
+        const a = a0 + Math.sign(a0) * 0.06 * u;
+        fov = 44;
         const d = Math.hypot(Vp.x - A.x, Vp.z - A.z);
-        const tanH = 0.8 * Math.tan(THREE.MathUtils.degToRad(fov / 2)) * Math.min(1, this.aspect);
-        const rFit = (d / 2) * (Math.abs(Math.sin(a)) / tanH + Math.abs(Math.cos(a))) + 0.35;
-        const r = Math.min(3.8, Math.max(1.95 + 0.5 * h, rFit)) - 0.2 * u;   // slow push during the strike
-        // aim past the middle toward the victim: the blow landing is the subject of the shot
-        const M = A.clone().lerp(Vp, Math.abs(a) > Math.PI / 2 ? 0.6 : 0.5);
-        pos = around(M, fw, a, r, 0.62 * h + 0.42 + 0.08 * Math.max(0, r - 2.4));
-        tgt = M.clone().add(V(0, 0.46 * h, 0));
+        const r = Math.min(3.0, 1.75 + 0.42 * h + 0.35 * Math.min(d, 2.2)) - 0.15 * u;   // slow push during the strike
+        const M = A.clone().lerp(Vp, Math.abs(a) > Math.PI / 2 ? 0.58 : 0.42);
+        pos = around(M, fw, a, r, 0.92 * h + 0.45);
+        tgt = M.clone().add(V(0, 0.42 * h, 0));
         break;
       }
       case 'bt_hero': {    // low angle from the winner's front after the impact

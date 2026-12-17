@@ -136,7 +136,7 @@ STATIC_SHOTS = {"broadcast_white", "broadcast_black"}
 SHORT_PUSH = 0.38   # dolly_in depth for short-form landscape: board stays whole (checked on stills)   # framing does not depend on params
 
 ENV_KEYS = {"colosseum": "colosseum", "sunset_temple": "temple", "mountain_fortress": "fortress",
-            "desert_ruins": "ruins", "night_hall": "night"}
+            "desert_ruins": "ruins", "night_hall": "night", "opera_house": "opera"}
 # what the commentary writer is told about each arena (must match web/arena/js/environment.js)
 ENV_SETTING_VI = {
     "colosseum": "Đấu Trường La Mã (Colosseum), ban ngày, nắng chiều, khán đài kín người",
@@ -144,6 +144,7 @@ ENV_SETTING_VI = {
     "mountain_fortress": "Pháo Đài Núi Tuyết: sân thành trên núi, có tuyết, ban ngày",
     "desert_ruins": "Tàn Tích Sa Mạc: phế tích đá giữa cát, nắng gắt giữa trưa",
     "night_hall": "Đại Sảnh Đêm Đuốc: đại sảnh đá ban đêm, chỉ có ánh đuốc, không có nắng",
+    "opera_house": "Nhà Hát Opera: sàn gỗ trong khán phòng, các tầng lô có khán giả, rèm đỏ, đèn chùm, trong nhà",
 }
 
 

@@ -30,6 +30,16 @@ const ATTACK_WIN = [0.35, 0.66];
 const OCCUPY = 0.86;        // attacker starts walking onto the victim's square
 const VICTIM_GONE = 0.85;   // victim opacity reaches 0 (fraction of the capture window)
 
+// Hit-stop: both warriors freeze for HS seconds at the moment of impact, then catch up over CU seconds, so the
+// blow reads as a heavy contact while every later key (dissolve, occupy, square change) keeps its original time.
+const HS = 0.09, CU = 0.18;
+export function hitStop(t, ti) {
+  if (t < ti) return t;
+  if (t < ti + HS) return ti;
+  if (t < ti + HS + CU) return ti + (t - ti - HS) * (HS + CU) / CU;
+  return t;
+}
+
 export class Choreographer {
   constructor(episode, chars, fx, palettes) {
     this.ep = episode;
@@ -66,14 +76,26 @@ export class Choreographer {
           const a = { kind: 'attack', t0: P.t0, t1: P.t0 + D * capWindow, from: mv.from, to: mv.to, victimSq: P.capture.square, type, decisive: !!P.decisive, pair: pairParams(type, victim.type) };
           this._push(mv.id, a);
           const tImpact = a.t0 + (a.t1 - a.t0) * (ATTACK_WIN[0] + (ATTACK_WIN[1] - ATTACK_WIN[0]) * clipFor(type, 'attack').impact);
+          a.tImpact = tImpact;
           this._push(P.capture.id, { kind: 'victim', t0: P.t0, t1: a.t1, tImpact, attackerFrom: mv.from, sq: P.capture.square, decisive: !!P.decisive, pair: a.pair });
           this.lifetimes[P.capture.id].gone = a.t0 + (a.t1 - a.t0) * 0.9;
           const col = this.palettes[victim.color].glow;
           const vpos = sqToVec(P.capture.square);
-          this.fx.add('sparks', tImpact, vpos.clone().setY(0.45), 0xfff2c0, hashStr(P.capture.id + i));
+          // contact point: between the two warriors, at chest height of the victim
+          const toA = sqToVec(mv.from).sub(vpos).setY(0); if (toA.lengthSq() > 1e-6) toA.normalize();
+          const hit = vpos.clone().addScaledVector(toA, 0.22).setY(0.62 * (victim.height ?? 1));
+          this.fx.add('sparks', tImpact, hit, 0xfff6d0, hashStr(P.capture.id + i));
+          this.fx.add('ring', tImpact, hit, 0xffe8b0, hashStr(P.capture.id) + 3 * i);
           this.fx.add('dust', tImpact + (a.t1 - a.t0) * 0.08, vpos, col, hashStr(P.capture.id) + i);
-          if (type === 'b') this.fx.add('blast', tImpact, vpos.clone().setY(0.5), this.palettes[this.chars[mv.id].color].glow, hashStr(mv.id) + i);
-          this.fx.add('flash', tImpact, vpos.clone().setY(0.75), 0xfff4d6, hashStr(mv.id) + 31 * i);
+          if (type === 'b') {
+            this.fx.add('blast', tImpact, vpos.clone().setY(0.5), this.palettes[this.chars[mv.id].color].glow, hashStr(mv.id) + i);
+            // staff orb (right hand, raised in the strike) to the victim's chest: the augur's blow is a beam of light
+            const A0 = sqToVec(mv.from), dirB = vpos.clone().sub(A0).setY(0); const dB = dirB.length(); dirB.normalize();
+            const Ab = dB > a.pair.reach ? vpos.clone().addScaledVector(dirB, -a.pair.reach) : A0;
+            const orb = Ab.clone().addScaledVector(dirB, 0.15).setY(1.0 * this.chars[mv.id].height);
+            this.fx.add('beam', tImpact - 0.12, orb, 0xfff0b0, hashStr(mv.id) + 5 * i, hit);
+          }
+          this.fx.add('flash', tImpact, hit, 0xfff4d6, hashStr(mv.id) + 31 * i);
           this.fx.add('shock', tImpact, vpos.clone().setY(0.06), 0xd8c7a4, hashStr(P.capture.id) + 7 * i);
         } else {
           const castleRook = P.kind === 'castle' && type === 'r';
@@ -123,7 +145,7 @@ export class Choreographer {
     let act = null;
     for (const a of this.actions[id]) if (t >= a.t0 && t <= a.t1) act = a;
     // lingering hold actions (alert / yield / victory) are active across their window
-    if (act) pose = this._evalAction(ch, act, t, st, pose);
+    if (act) pose = this._evalAction(ch, act, act.tImpact !== undefined ? hitStop(t, act.tImpact) : t, st, pose);
     st.pose = pose;
     return st;
   }
