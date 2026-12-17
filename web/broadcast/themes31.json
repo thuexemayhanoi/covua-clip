@@ -1,0 +1,70 @@
+{
+  "_doc": "V3.1 board palettes (mobile readability). Read by web/broadcast/js/broadcast.js (ui_version 3.1) and by quality_control/qa_v3.py (contrast gate), so the measured colours are the drawn colours. Squares are flat (no wood grain). Pieces and move marks are shared by every palette. A palette may override piece settings under 'pieces' (e.g. a wider rim and lighter seams for black on the very dark jade squares, darker seams on the mid-tone sage and walnut squares).",
+  "palettes": {
+    "v31_jade": {
+      "label": "A · Xanh ngọc đậm + trắng kem",
+      "light": "#efe9d8",
+      "dark": "#1f6b55",
+      "pieces": {
+        "black": {
+          "outline_w": 8.0,
+          "line": "#d9d1bb",
+          "line_w": 2.2,
+          "detail_k": 1.0
+        }
+      }
+    },
+    "v31_sage": {
+      "label": "B · Xanh lá dịu + trắng ngà",
+      "light": "#f1eedc",
+      "dark": "#7c9a68",
+      "pieces": {
+        "black": {
+          "outline_w": 5.0
+        }
+      }
+    },
+    "v31_walnut": {
+      "label": "C · Nâu gỗ trung tính + vàng kem nhạt",
+      "light": "#efdcb2",
+      "dark": "#a47f5d",
+      "pieces": {
+        "black": {
+          "outline_w": 5.0
+        }
+      }
+    }
+  },
+  "pieces": {
+    "white": {
+      "top": "#ffffff",
+      "bottom": "#e6dfd0",
+      "outline": "#141414",
+      "line": "#141414",
+      "outline_w": 7.0,
+      "line_w": 2.6
+    },
+    "black": {
+      "top": "#3a3a3a",
+      "bottom": "#0e0e0e",
+      "outline": "#e9e2cf",
+      "line": "#a8a08c",
+      "outline_w": 6.0,
+      "line_w": 1.8,
+      "detail_k": 0.8
+    }
+  },
+  "marks": {
+    "move": "#f2c230",
+    "move_from_alpha": 0.42,
+    "move_to_alpha": 0.8,
+    "move_edge": "#8f6a00",
+    "check": "#e5342f",
+    "capture_target": "#e5342f"
+  },
+  "board": {
+    "edge": "#0b2a21",
+    "coord_px": 17
+  },
+  "piece_scale": 0.9
+}

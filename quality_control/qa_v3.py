@@ -223,8 +223,22 @@ THEME_COLOURS = {   # mirrors web/broadcast/js/broadcast.js THEMES (squares, pie
 }
 
 
+def theme_colours(theme: str) -> tuple:
+    """(light, dark, (white body, outline), (black body, outline)) as drawn: V3 themes from the table above, V3.1
+    palettes from web/broadcast/js/../themes31.json (the file the page reads), body = middle of the fill gradient."""
+    if theme in THEME_COLOURS:
+        return THEME_COLOURS[theme]
+    t31 = json.loads((ROOT / "web" / "broadcast" / "themes31.json").read_text())
+    pal = t31["palettes"][theme]
+    pc = {s: {**t31["pieces"][s], **pal.get("pieces", {}).get(s, {})} for s in ("white", "black")}
+    hx = lambda h: [int(h[i:i + 2], 16) for i in (1, 3, 5)]
+    mid = lambda p: "#" + "".join(f"{(a + b) // 2:02x}" for a, b in zip(hx(p["top"]), hx(p["bottom"])))
+    return (pal["light"], pal["dark"], (mid(pc["white"]), pc["white"]["outline"]),
+            (mid(pc["black"]), pc["black"]["outline"]))
+
+
 def gate_contrast(theme: str) -> dict:
-    li, dk, Wp, Bp = THEME_COLOURS[theme]
+    li, dk, Wp, Bp = theme_colours(theme)
     worst = {}
     for name, p in (("white", Wp), ("black", Bp)):
         worst[name] = round(min(max(_cr(p[0], sq), _cr(p[1], sq)) for sq in (li, dk)), 2)

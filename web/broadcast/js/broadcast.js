@@ -3,6 +3,7 @@
 // Every value shown comes from the plan built by cinematic_engine/broadcast.py (engine analysis, game record,
 // verified facts). The 3D layer is rendered separately and composited into `layout.hole` by ffmpeg.
 import { pieceImage } from './pieces.js';
+import { pieceImage31 } from './pieces31.js';
 
 const THEMES = {
   imperial_gold: {
@@ -56,6 +57,7 @@ const ease = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
 const FILES = 'abcdefgh';
 
 let S = null;
+const STRIP31 = 44;   // V3.1 player strip height (px at 1080p)
 
 function parseFen(fen) {
   const rows = fen.split(' ')[0].split('/');
@@ -75,18 +77,33 @@ window.setup = async function (bc) {
   const W = bc.width || 1920, H = bc.height || 1080;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   document.body.appendChild(c);
-  const th = THEMES[bc.theme] || THEMES.imperial_gold;
+  const v31 = bc.ui_version === '3.1';
+  let th = THEMES[bc.theme] || THEMES.imperial_gold;
+  if (v31) {
+    // V3.1 (mobile readability): flat squares from themes31.json, shared with the QA contrast gate
+    const T = await (await fetch('themes31.json')).json();
+    const pal = T.palettes[bc.theme] || T.palettes.v31_jade;
+    th = { ...THEMES.emerald, name: bc.theme, label: pal.label, light: pal.light, dark: pal.dark,
+           boardEdge: T.board.edge, coordPx: T.board.coord_px, M: T.marks,
+           P31: { id: bc.theme, scale: T.piece_scale ?? 1, white: { ...T.pieces.white, ...((pal.pieces || {}).white || {}) },
+                  black: { ...T.pieces.black, ...((pal.pieces || {}).black || {}) } } };
+  }
   const L = bc.layout;
   // board geometry inside the centre column
   const cx0 = L.left_w, cw = L.center_w, topH = H - L.sub_h;
   const bs = L.board_px, sq = bs / 8;
-  const bx = cx0 + Math.round((cw - bs) / 2) + 10, by = Math.round((topH - bs) / 2);
+  let bx = cx0 + Math.round((cw - bs) / 2) + 10, by = Math.round((topH - bs) / 2);
+  if (v31) {
+    // the board fills the centre column; the two player strips sit directly above and below it
+    bx = cx0 + Math.round((cw - bs) / 2);
+    by = Math.round((topH - (bs + 2 * (STRIP31 + 4))) / 2) + STRIP31 + 4;
+  }
   for (const e of bc.events) { e._before = parseFen(e.fen_before); e._after = parseFen(e.fen_after); }
   // fonts must be loaded before the first frame (deterministic text metrics)
   await document.fonts.load('bold 30px Inter'); await document.fonts.load('30px Inter');
   await document.fonts.load(`bold 30px ${th.titleFont}`);
-  S = { bc, W, H, c, g: c.getContext('2d'), th, L, bx, by, bs, sq, start: parseFen(bc.start_fen), bg: null };
-  S.bg = drawStatic();
+  S = { bc, W, H, c, g: c.getContext('2d'), th, L, bx, by, bs, sq, start: parseFen(bc.start_fen), bg: null, v31 };
+  S.bg = v31 ? drawStatic31() : drawStatic();
   window.ready = true;
   return { theme: th.label, events: bc.events.length, board: [bx, by, bs] };
 };
@@ -144,6 +161,43 @@ function drawStatic() {
   g.fillStyle = sg; g.fillRect(0, sy, W, L.sub_h);
   g.fillStyle = th.subEdge; g.fillRect(0, sy, W, 3); g.globalAlpha = 0.5; g.fillRect(0, sy + 7, W, 1); g.globalAlpha = 1;
   return c;
+}
+
+// V3.1: no decorative arches, studs or double borders; the board has a thin edge and coordinates inside the squares
+function drawStatic31() {
+  const { W, H, th, L, bx, by, bs } = S;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  const bgr = g.createLinearGradient(0, 0, 0, H);
+  bgr.addColorStop(0, th.bg[0]); bgr.addColorStop(1, th.bg[1]);
+  g.fillStyle = bgr; g.fillRect(0, 0, W, H);
+  const [hx, hy, hw, hh] = L.hole;
+  g.strokeStyle = 'rgba(212,180,92,0.55)'; g.lineWidth = 2; roundRect(g, hx - 6, hy - 6, hw + 12, hh + 12, 8); g.stroke();
+  g.fillStyle = '#000'; g.fillRect(hx, hy, hw, hh);
+  g.fillStyle = th.boardEdge; g.fillRect(bx - 4, by - 4, bs + 8, bs + 8);
+  for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
+    g.fillStyle = (r + f) % 2 === 0 ? th.light : th.dark; g.fillRect(bx + f * S.sq, by + r * S.sq, S.sq, S.sq);
+  }
+  const px = L.left_w + L.center_w + 8;
+  g.fillStyle = th.panel; roundRect(g, px, 8, L.right_w - 16, H - L.sub_h - 16, 10); g.fill();
+  g.strokeStyle = 'rgba(212,180,92,0.35)'; g.lineWidth = 1.5; roundRect(g, px, 8, L.right_w - 16, H - L.sub_h - 16, 10); g.stroke();
+  const sy = H - L.sub_h;
+  g.fillStyle = th.sub[0]; g.fillRect(0, sy, W, L.sub_h);
+  g.fillStyle = th.subEdge; g.globalAlpha = 0.7; g.fillRect(0, sy, W, 2); g.globalAlpha = 1;
+  return c;
+}
+// coordinates in the corners of the edge squares (files bottom-right, ranks top-left), in the other square colour
+function coords31(g) {
+  const { th, bx, by, sq } = S;
+  g.save(); g.font = `bold ${th.coordPx}px Inter`;
+  for (let i = 0; i < 8; i++) {
+    const fileLight = (7 + i) % 2 === 0, rankLight = i % 2 === 0;
+    g.fillStyle = fileLight ? th.dark : th.light; g.textAlign = 'right'; g.textBaseline = 'bottom';
+    g.fillText(FILES[i], bx + (i + 1) * sq - 4, by + 8 * sq - 2);
+    g.fillStyle = rankLight ? th.dark : th.light; g.textAlign = 'left'; g.textBaseline = 'top';
+    g.fillText(String(8 - i), bx + 4, by + i * sq + 3);
+  }
+  g.restore();
 }
 
 function frame(g, x, y, w, h, th, label) {
@@ -244,12 +298,28 @@ function drawBoardState(g, t) {
   if (pending) {
     const [vx, vy] = sqXY(pending.captured_square);
     const pulse = 0.8 + 0.2 * Math.sin((t - pending.highlight_t0) * 9);
-    g.fillStyle = `rgba(230,60,60,${0.25 * pulse})`; g.fillRect(vx, vy, S.sq, S.sq);
+    g.fillStyle = `rgba(230,60,60,${(S.v31 ? 0.42 : 0.25) * pulse})`; g.fillRect(vx, vy, S.sq, S.sq);
     g.strokeStyle = `rgba(240,70,70,${0.95 * pulse})`; g.lineWidth = 4; g.strokeRect(vx + 3, vy + 3, S.sq - 6, S.sq - 6);
     S.pendingArrow = pending;
   }
+  // arrows: V3 draws them over the pieces; V3.1 under them (nothing may cover a piece) and stops them at the
+  // destination square's edge
+  const drawArrows = () => {
+    if (done && !animating && done.check_square && (done.checkers || []).length) {
+      const al = clamp((t - end2d(done)) / 0.25);
+      for (const c of done.checkers) arrow(g, c, done.check_square, ARROW.danger, al);
+    }
+    if (pending && S.pendingArrow === pending) arrow(g, pending.from_square, pending.captured_square, ARROW.danger, clamp((t - pending.highlight_t0) / 0.1));
+    // arrows (max two at once)
+    const arr = (S.bc.arrows || []).filter(a => t >= a.t0 && t <= a.t1).slice(0, 2);
+    for (const a of arr) {
+      const al = clamp((t - a.t0) / 0.25) * clamp((a.t1 - t) / 0.25);
+      arrow(g, a.from, a.to, ARROW[a.kind] || ARROW.line, al);
+    }
+  };
+  if (S.v31) { coords31(g); drawArrows(); }
   const moving = new Set(animating ? cur.anims.map(a => a.from) : []);
-  const pimg = (p) => pieceImage(p.t, p.c, Math.round(S.sq), S.th);
+  const pimg = (p) => (S.v31 ? pieceImage31(p.t, p.c, Math.round(S.sq), S.th.P31) : pieceImage(p.t, p.c, Math.round(S.sq), S.th));
   for (const [sq, p] of Object.entries(pos)) {
     if (moving.has(sq)) continue;
     let alpha = 1;
@@ -275,22 +345,13 @@ function drawBoardState(g, t) {
       badge(g, x + S.sq + 3, y - 3, 18, lb);   // centred just outside the corner: it no longer covers the piece
     }
   }
-  if (done && !animating && done.check_square && (done.checkers || []).length) {
-    const al = clamp((t - end2d(done)) / 0.25);
-    for (const c of done.checkers) arrow(g, c, done.check_square, ARROW.danger, al);
-  }
-  if (pending && S.pendingArrow === pending) arrow(g, pending.from_square, pending.captured_square, ARROW.danger, clamp((t - pending.highlight_t0) / 0.1));
-  // arrows (max two at once)
-  const arr = (S.bc.arrows || []).filter(a => t >= a.t0 && t <= a.t1).slice(0, 2);
-  for (const a of arr) {
-    const al = clamp((t - a.t0) / 0.25) * clamp((a.t1 - t) / 0.25);
-    arrow(g, a.from, a.to, ARROW[a.kind] || ARROW.line, al);
-  }
+  if (!S.v31) drawArrows();
 }
 
 // last move: the same opaque tint on light and dark squares. From-square pale with a dashed edge, to-square strong
 // with a solid edge, so "from" and "to" differ by more than colour.
 function lastMoveMark(g, from, to) {
+  if (S.v31) return lastMoveMark31(g, from, to);
   if (from) {
     const [x, y] = sqXY(from);
     g.fillStyle = '#e2bf45'; g.fillRect(x, y, S.sq, S.sq);
@@ -300,6 +361,21 @@ function lastMoveMark(g, from, to) {
     const [x, y] = sqXY(to);
     g.fillStyle = '#f7d43c'; g.fillRect(x, y, S.sq, S.sq);
     g.strokeStyle = '#a87400'; g.lineWidth = 5; g.strokeRect(x + 2.5, y + 2.5, S.sq - 5, S.sq - 5);
+  }
+}
+
+// V3.1: one yellow at two strengths over the square's own colour (light and dark squares stay recognisable);
+// from = pale with a dashed edge, to = strong with a solid edge, so the two differ by more than colour
+function lastMoveMark31(g, from, to) {
+  const M = S.th.M;
+  const tint = (sq, a) => { const [x, y] = sqXY(sq); g.save(); g.globalAlpha = a; g.fillStyle = M.move; g.fillRect(x, y, S.sq, S.sq); g.restore(); return [x, y]; };
+  if (from) {
+    const [x, y] = tint(from, M.move_from_alpha);
+    g.strokeStyle = M.move_edge; g.lineWidth = 3; g.setLineDash([10, 7]); g.strokeRect(x + 3, y + 3, S.sq - 6, S.sq - 6); g.setLineDash([]);
+  }
+  if (to) {
+    const [x, y] = tint(to, M.move_to_alpha);
+    g.strokeStyle = M.move_edge; g.lineWidth = 4; g.strokeRect(x + 2, y + 2, S.sq - 4, S.sq - 4);
   }
 }
 
@@ -330,12 +406,14 @@ function arrow(g, from, to, st, alpha) {
   const h = S.sq / 2;
   const ax = x0 + h, ay = y0 + h, bx = x1 + h, by = y1 + h;
   const ang = Math.atan2(by - ay, bx - ax);
-  const len = Math.hypot(bx - ax, by - ay) - S.sq * 0.28;
-  const w = S.sq * 0.15 * st.w, head = S.sq * 0.36 * st.w;
-  g.save(); g.globalAlpha = 0.85 * alpha; g.translate(ax, ay); g.rotate(ang);
+  // V3.1: drawn under the pieces, the tip stops at the edge of the destination square (a piece there stays whole)
+  const len = Math.hypot(bx - ax, by - ay) - S.sq * (S.v31 ? 0.42 : 0.28);
+  const w = S.sq * (S.v31 ? 0.17 : 0.15) * st.w, head = S.sq * (S.v31 ? 0.4 : 0.36) * st.w;
+  const start = S.v31 ? Math.min(S.sq * 0.42, Math.max(0, len - head * 1.2)) : S.sq * 0.18;
+  g.save(); g.globalAlpha = (S.v31 ? 0.92 : 0.85) * alpha; g.translate(ax, ay); g.rotate(ang);
   g.strokeStyle = st.col; g.fillStyle = st.col; g.lineWidth = w; g.lineCap = 'round'; g.setLineDash(st.dash);
   g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 6;
-  g.beginPath(); g.moveTo(S.sq * 0.18, 0); g.lineTo(len - head * 0.8, 0); g.stroke(); g.setLineDash([]);
+  g.beginPath(); g.moveTo(start, 0); g.lineTo(len - head * 0.8, 0); g.stroke(); g.setLineDash([]);
   g.beginPath(); g.moveTo(len, 0); g.lineTo(len - head, -head * 0.62); g.lineTo(len - head, head * 0.62); g.closePath(); g.fill();
   g.restore();
 }
@@ -362,6 +440,7 @@ function playerStrip(g, t, side, y) {
   const lost = capturedBy(pos);
   const meta = bc.meta[side === 'w' ? 'white' : 'black'];
   const toMove = (done ? done.fen_after : bc.start_fen).split(' ')[1] === side;
+  if (S.v31) return playerStrip31(g, side, y, meta, toMove, lost, pos);
   const x = bx - 34, w = bs + 68, h = 46;
   g.save();
   g.fillStyle = 'rgba(0,0,0,0.35)'; roundRect(g, x, y, w, h, 8); g.fill();
@@ -383,6 +462,34 @@ function playerStrip(g, t, side, y) {
   const sz = 42;
   for (let i = capt.length - 1; i >= 0; i--) { cx -= sz * 0.6; g.drawImage(pieceImage(capt[i], opp, sz, th), cx - sz * 0.2, y + 2); }
   if (toMove) { g.fillStyle = th.accent; g.font = 'bold 23px Inter'; g.textAlign = 'right'; g.fillText('ĐẾN LƯỢT', Math.min(cx - 14, x + w - 16), y + h / 2 + 1); }
+  g.restore();
+}
+
+// V3.1: as wide as the board, colour named by a tag (TRẮNG/ĐEN) as well as the disc; the right panel no longer
+// repeats the names
+function playerStrip31(g, side, y, meta, toMove, lost, pos) {
+  const { th, bx, bs } = S;
+  const x = bx - 4, w = bs + 8, h = STRIP31;
+  g.save();
+  g.fillStyle = 'rgba(0,0,0,0.38)'; roundRect(g, x, y, w, h, 7); g.fill();
+  if (toMove) { g.strokeStyle = th.accent; g.lineWidth = 2.5; roundRect(g, x, y, w, h, 7); g.stroke(); }
+  const tag = side === 'w' ? 'TRẮNG' : 'ĐEN';
+  g.font = 'bold 19px Inter'; const tw = g.measureText(tag).width + 18;
+  g.fillStyle = side === 'w' ? '#f4ecd8' : '#141014'; roundRect(g, x + 10, y + 8, tw, h - 16, 6); g.fill();
+  g.strokeStyle = th.accent; g.lineWidth = 1.5; roundRect(g, x + 10, y + 8, tw, h - 16, 6); g.stroke();
+  g.fillStyle = side === 'w' ? '#1a140c' : '#f4ecd8'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(tag, x + 10 + tw / 2, y + h / 2 + 1);
+  g.fillStyle = th.text; g.font = 'bold 26px Inter'; g.textAlign = 'left';
+  g.fillText(meta.name, x + 22 + tw, y + h / 2 + 1);
+  const opp = side === 'w' ? 'b' : 'w';
+  const capt = lost[opp];
+  let cx = x + w - 12;
+  const m = material(pos), lead = m[side] - m[opp];
+  g.textAlign = 'right';
+  if (lead > 0) { g.fillStyle = th.accent; g.font = 'bold 32px Inter'; g.fillText(`+${lead}`, cx, y + h / 2 + 1); cx -= g.measureText(`+${lead}`).width + 8; }
+  const sz = 38;
+  for (let i = capt.length - 1; i >= 0; i--) { cx -= sz * 0.62; g.drawImage(pieceImage31(capt[i], opp, sz, th.P31), cx - sz * 0.2, y + 3); }
+  if (toMove) { g.fillStyle = th.accent; g.font = 'bold 22px Inter'; g.fillText('ĐẾN LƯỢT', cx - 14, y + h / 2 + 1); }
   g.restore();
 }
 
@@ -415,8 +522,8 @@ function rightPanel(g, t) {
   g.fillStyle = th.text; fitText(g, bc.meta.event, x, y, w, 38, 'Inter', '800'); y += 46;
   g.fillStyle = th.dim; fitText(g, bc.meta.line2 || '', x, y, w, 28, 'Inter', '600'); y += 36;
   y += 2; hr(g, x, y, w, th); y += 14;
-  // B. players
-  for (const side of ['white', 'black']) {
+  // B. players (V3.1: named in the strips beside the board instead)
+  for (const side of (S.v31 ? [] : ['white', 'black'])) {
     const m = bc.meta[side];
     g.fillStyle = side === 'white' ? '#f4ecd8' : '#141014'; g.strokeStyle = th.accent; g.lineWidth = 2;
     g.lineWidth = 3; g.beginPath(); g.arc(x + 13, y + 15, 13, 0, Math.PI * 2); g.fill(); g.stroke();
@@ -445,7 +552,7 @@ function rightPanel(g, t) {
     y += 38 + extra;
   }
   if (bc.meta.score) { g.fillStyle = th.dim; fitText(g, bc.meta.score, x, y, w, 24, 'Inter', ''); y += 32; }
-  y += 2; hr(g, x, y, w, th); y += 14;
+  if (!S.v31) { y += 2; hr(g, x, y, w, th); y += 14; }
   // C. move: the header move is also the last row of the list
   const ev = shownEvent(t) || cur || done;
   // between the 3D warrior setting off and the 2D piece landing the move is announced as in progress
@@ -702,13 +809,18 @@ window.renderAt = function (t, quality = 0.92) {
   g.drawImage(S.bg, 0, 0);
   const [hx, hy, hw, hh] = S.L.hole;
   drawBoardState(g, t);
-  playerStrip(g, t, 'b', S.by - 34 - 46 - 4 < 0 ? 4 : S.by - 34 - 50);
-  playerStrip(g, t, 'w', S.by + S.bs + 34 + 4);
+  if (S.v31) {
+    playerStrip(g, t, 'b', S.by - 4 - STRIP31 - 2);
+    playerStrip(g, t, 'w', S.by + S.bs + 4 + 2);
+  } else {
+    playerStrip(g, t, 'b', S.by - 34 - 46 - 4 < 0 ? 4 : S.by - 34 - 50);
+    playerStrip(g, t, 'w', S.by + S.bs + 34 + 4);
+  }
   rightPanel(g, t);
   subtitle(g, t);
   holeCaption(g, t);
   window.lastStats = { t, hole: [hx, hy, hw, hh], board: [S.bx, S.by, S.bs], sub: S.subStat };
-  return c.toDataURL('image/jpeg', quality);
+  return quality === 'png' ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', quality);
 };
 window.THEMES = Object.keys(THEMES);
 window.pageReady = true;

@@ -65,8 +65,10 @@ async function main() {
     if (cmd === 'still') {
       const ts = (opt.t || '0').split(',').map(Number);
       for (let i = 0; i < ts.length; i++) {
-        const url = await page.evaluate((t) => window.renderAt(t, 0.92), ts[i]);
-        const out = ts.length > 1 ? opt.out.replace(/(\.jpg)?$/, `_${String(i).padStart(3, '0')}.jpg`) : opt.out;
+        // --png 1: lossless still (broadcast page only), for colour measurements
+        const url = await page.evaluate(([t, q]) => window.renderAt(t, q), [ts[i], opt.png ? 'png' : 0.92]);
+        const ext = opt.png ? 'png' : 'jpg';
+        const out = ts.length > 1 ? opt.out.replace(/(\.(jpg|png))?$/, `_${String(i).padStart(3, '0')}.${ext}`) : opt.out;
         fs.writeFileSync(out, b64jpeg(url));
         const st = await page.evaluate(() => window.lastStats);
         console.log(JSON.stringify({ still: out, ...st }));

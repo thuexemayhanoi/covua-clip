@@ -33,6 +33,19 @@ LAYOUT = {   # 1920x1080: left 30 %, centre 45 %, right 25 %, subtitle bar 12 % 
     "left_w": 576, "center_w": 864, "right_w": 480, "sub_h": 130, "board_px": 784,
     "hole": [24, 24, 528, 902],   # 3D panel inside the left frame (even sizes for yuv420)
 }
+# V3.1 (mobile readability): same three columns and 3D panel; the board grows from 784 to 840 px (area +14.8 %),
+# coordinates move inside the squares and the frame around the board shrinks to a 4 px edge
+LAYOUT31 = dict(LAYOUT, board_px=840)
+UI_VERSIONS = {"3": LAYOUT, "3.1": LAYOUT31}
+V31_THEMES = ("v31_jade", "v31_sage", "v31_walnut")
+
+
+def with_ui_version(ui: dict, version: str, theme: str) -> dict:
+    """The same UI plan drawn by another UI version (V3 stays available for rollback). Only the layout, the
+    version and the theme differ: events, captions and arrows carry no pixel geometry."""
+    if version == "3.1" and theme not in V31_THEMES:
+        raise ValueError(f"V3.1 needs one of {V31_THEMES}, got {theme}")
+    return dict(ui, ui_version=version, theme=theme, layout=UI_VERSIONS[version])
 
 
 def impact_time(p: dict) -> float:
@@ -515,7 +528,7 @@ def analysis_overlays(ep: dict, events: list[dict], an: dict, key_plies: list[in
     return arrows, blocks
 
 
-def build(ep_dir: Path, game_id: str, meta: dict, theme: str = "imperial_gold") -> dict:
+def build(ep_dir: Path, game_id: str, meta: dict, theme: str = "imperial_gold", ui_version: str = "3") -> dict:
     ep = json.loads((ep_dir / "episode.json").read_text())
     an = json.loads((ROOT / "evidence" / "analysis" / f"{game_id}.json").read_text())
     script = json.loads((ep_dir / "script.json").read_text()) if (ep_dir / "script.json").exists() else {"lines": []}
@@ -534,6 +547,8 @@ def build(ep_dir: Path, game_id: str, meta: dict, theme: str = "imperial_gold") 
     (out / "timeline.json").write_text(json.dumps({"game_id": game_id, "fps": ep.get("fps", 30), "events": events},
                                                   ensure_ascii=False, indent=1))
     ui = ui_plan(ep, events, an, meta, theme, prior=prior, pv_blocks=blocks, arrows=arrows)
+    if ui_version != "3":
+        ui = with_ui_version(ui, ui_version, theme)
     (out / "ui.json").write_text(json.dumps(ui, ensure_ascii=False))
     bp = battle_plan(ep, events, meta.get("env3d"))
     (out / "battle.json").write_text(json.dumps(bp, ensure_ascii=False))

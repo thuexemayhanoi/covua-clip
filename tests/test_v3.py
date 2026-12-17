@@ -185,3 +185,35 @@ def test_battle_tune_per_arena_keeps_opera_and_tames_daylight():
     assert B.battle_tune("opera_house")["envIntensity"] == 0.9 and "opera_house" not in B.BATTLE_ENV_TUNE
     assert B.battle_tune("night_hall")["envIntensity"] == 0.9
     assert B.battle_tune("colosseum")["envIntensity"] < 0.5 and B.BATTLE_ENV_TUNE["colosseum"]["exposure"] < 0.82
+
+
+def test_v31_ui_version_keeps_v3_for_rollback_and_checks_theme():
+    ui = {"theme": "emerald", "layout": B.LAYOUT, "events": []}
+    v31 = B.with_ui_version(ui, "3.1", "v31_sage")
+    assert v31["ui_version"] == "3.1" and v31["theme"] == "v31_sage" and v31["layout"]["board_px"] == 840
+    assert ui["theme"] == "emerald" and ui["layout"]["board_px"] == B.LAYOUT["board_px"]   # the V3 plan is untouched
+    try:
+        B.with_ui_version(ui, "3.1", "emerald")
+        assert False, "a V3 theme must be refused for V3.1"
+    except ValueError:
+        pass
+
+
+def test_v31_palettes_contrast_gate_reads_the_drawn_colours():
+    t31 = json.loads((Path(__file__).resolve().parents[1] / "web" / "broadcast" / "themes31.json").read_text())
+    assert set(t31["palettes"]) == set(B.V31_THEMES)
+    for theme in B.V31_THEMES:
+        g = Q3.gate_contrast(theme)
+        assert g["pass"] and min(g["worst_piece_vs_square"].values()) >= 3.0, g
+
+
+def test_readability_lineup_squares_have_the_colour_they_claim():
+    from quality_control import board_readability as R
+    assert R.is_light("a8") and not R.is_light("a1") and R.is_light("h1")
+    board = chess.Board(R.LINEUP_FEN)
+    for (side, sqc), squares in R.LINEUP_SQUARES.items():
+        assert len(squares) == 6
+        assert all(R.is_light(q) == (sqc == "light") for q in squares)
+        pieces = [board.piece_at(chess.parse_square(q)) for q in squares]
+        assert "".join(p.symbol().upper() for p in pieces) == "KQRBNP"
+        assert all(p.color == (side == "white") for p in pieces)
