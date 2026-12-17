@@ -19,13 +19,13 @@ from cinematic_engine import episode as E
 
 PROFILES = {
     # 16:9 broadcast: 10-25 min depending on the game
-    "broadcast": {"settle": 0.8, "line_gap": 0.35, "reveal_lead": 0.25, "reveal_gap": 0.5, "pause": (1.0, 3.0),
+    "broadcast": {"settle": 0.8, "line_gap": 0.35, "reveal_lead": 0.25, "reveal_gap": 0.5, "reveal_clear": 0.2, "pause": (1.0, 3.0),
                   "rest": (1.3, 2.6), "think": (3.0, 5.0), "min_after_action": 0.4, "intro_start": 0.8,
                   "intro_pause": 1.2, "min_intro": 4.0, "outro_lead": 0.6, "outro_pad": 2.5, "min_outro": 6.0,
                   "mate_hold": 6.0, "think_spacing": 6, "max_think": 4, "plies_per_think": 12,
                   "target_s": (600.0, 1500.0)},
     # Shorts: one tactical situation, tighter pauses, a 3 s think hold, under 58 s
-    "short": {"settle": 0.5, "line_gap": 0.25, "reveal_lead": 0.2, "reveal_gap": 0.35, "pause": (0.6, 1.2),
+    "short": {"settle": 0.5, "line_gap": 0.25, "reveal_lead": 0.2, "reveal_gap": 0.35, "reveal_clear": 0.15, "pause": (0.6, 1.2),
               "rest": (0.8, 1.2), "think": (3.0, 3.0), "min_after_action": 0.3, "intro_start": 0.3,
               "intro_pause": 0.5, "min_intro": 2.0, "outro_lead": 0.4, "outro_pad": 1.2, "min_outro": 3.0,
               "mate_hold": 3.0, "think_spacing": 99, "max_think": 1, "plies_per_think": 99,
@@ -208,6 +208,14 @@ def layout(events: dict[int, dict], lo: int, hi: int, decisive: set[int], lines:
         land = landing_offset(ev, D)
         s = sc.get(n, {"score": 0.3})["score"]
         reveal, reveal_end = seq(lines.get(f"reveal:{n}", []), P["reveal_lead"])
+        pre = 0.0
+        if reveal_end is not None and n in think:
+            # the reveal is heard whole before the piece lands: spoken over the clash it masked the hit (QA V31EP001,
+            # ply 19). The silence ends, the reveal starts, and the move starts late enough to land just after it.
+            pre = max(0.0, reveal_end + P["reveal_clear"] - land)
+            if pre:
+                reveal = [dict(x, t=round(x["t"] - pre, 3)) for x in reveal]
+                reveal_end -= pre
         t_exp = land + P["settle"]
         if reveal_end is not None:
             t_exp = max(t_exp, reveal_end + P["reveal_gap"])
@@ -218,7 +226,7 @@ def layout(events: dict[int, dict], lo: int, hi: int, decisive: set[int], lines:
         else:
             after = max(narr_end + pause_after(s, profile), D + P["min_after_action"])
             gap_kind, gap_s = "pause", round(after - narr_end, 3)
-        plies[n] = {"D": D, "land": round(land, 3), "score": s, "reveal": reveal, "explain": explain,
+        plies[n] = {"D": D, "land": round(land, 3), "score": s, "reveal": reveal, "explain": explain, "pre": round(pre, 3),
                     "narr_end": None if narr_end is None else round(narr_end, 3), "after": round(after, 3),
                     "gap_kind": gap_kind, "gap_s": round(gap_s, 3)}
     for n in range(lo, hi + 1):
@@ -229,8 +237,9 @@ def layout(events: dict[int, dict], lo: int, hi: int, decisive: set[int], lines:
             silent = think_hold(plies[nxt]["score"], profile)
             plies[nxt]["ask"] = ask
             plies[nxt]["think"] = {"ask_off": round(step, 3), "silent_off": round(ask_end if ask_end is not None else step, 3),
-                                   "silent_s": silent}
-            step = (ask_end if ask_end is not None else step) + silent
+                                   "silent_s": silent, "pre": plies[nxt]["pre"]}
+            # silence, then the reveal line alone on a still board for `pre` seconds, then the move
+            step = (ask_end if ask_end is not None else step) + silent + plies[nxt]["pre"]
         hold = step - plies[n]["D"]
         if n == hi and events[n].get("mate"):
             hold = max(hold, P["mate_hold"])

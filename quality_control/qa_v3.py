@@ -257,7 +257,8 @@ def gate_spoilers(ui: dict, tl: dict) -> dict:
 def gate_pacing(ep_id: str) -> dict:
     """V3.1 adaptive pacing, measured on the plans and the real TTS files (cinematic_engine.pacing):
     - carry_over: a move's narration ends >= 1 s before the next move (or before the question of a think move);
-    - after_landing: explanation lines start after the piece has landed; a reveal line starts with the move;
+    - after_landing: explanation lines start after the piece has landed; a reveal line starts after the silence, no
+      later than 1 s into the move, and ends before the piece lands (spoken over the clash it masks the hit);
     - pauses: the gap after a move's narration is 1-3 s; a move with no narration rests 1.3-2.6 s after its action;
     - board_still: after every move's action the board stays still >= 0.4 s before the next move starts;
     - think: 3-5 s of silence before each think move, no speech, arrow or engine line in the question + silence,
@@ -289,7 +290,8 @@ def gate_pacing(ep_id: str) -> dict:
     boundary = {n: (think[n]["ask_t0"] if n in think else P[n]["t0"]) for n in plies}
     spans = sorted(((x["t"], x["t"] + dur[x["id"]], x["id"]) for x in nar), key=lambda z: z[0])
     out = {"carry_over": [], "before_landing": [], "reveal_off_move": [], "pause_out_of_range": [], "rest_out_of_range": [],
-           "board_not_still": [], "think": [], "speech_overlaps": [], "speedup": [], "rate_out_of_window": []}
+           "reveal_over_landing": [], "board_not_still": [], "think": [], "speech_overlaps": [], "speedup": [],
+           "rate_out_of_window": []}
     for a, b in zip(spans, spans[1:]):
         if b[0] < a[1] - eps:
             out["speech_overlaps"].append([a[2], b[2]])
@@ -304,8 +306,12 @@ def gate_pacing(ep_id: str) -> dict:
             out["carry_over"].append({"line": lid, "ply": n, "ends": round(t1, 2), "next": boundary[n + 1]})
         if l["anchor"] == "ply" and t0 < P[n]["land_t"] + 0.5 - eps:
             out["before_landing"].append({"line": lid, "ply": n, "starts": round(t0, 2), "landed": P[n]["land_t"]})
-        if l["anchor"] == "reveal" and not (P[n]["t0"] - eps <= t0 <= P[n]["t0"] + 1.0):
-            out["reveal_off_move"].append({"line": lid, "ply": n, "starts": round(t0, 2), "move": P[n]["t0"]})
+        if l["anchor"] == "reveal":
+            s1 = think[n].get("silent_t1", think[n]["t0"]) if n in think else P[n]["t0"]
+            if not (s1 - eps <= t0 <= P[n]["t0"] + 1.0):
+                out["reveal_off_move"].append({"line": lid, "ply": n, "starts": round(t0, 2), "move": P[n]["t0"]})
+            if n in think and t1 > P[n]["land_t"] - 0.1 + eps:
+                out["reveal_over_landing"].append({"line": lid, "ply": n, "ends": round(t1, 2), "lands": P[n]["land_t"]})
     for n in plies[:-1]:
         x, nxt = P[n], boundary[n + 1]
         if x["t0"] + x["D"] + 0.4 > P[n + 1]["t0"] + eps:
@@ -324,11 +330,13 @@ def gate_pacing(ep_id: str) -> dict:
     ui_think = {w["ply"]: w for w in ui.get("think", [])}
     pid = {e["ply"]: e["piece_id"] for e in tl.get("events", [])}
     for m, w in think.items():
+        # t1: the move starts; s1: the silence ends (a reveal line may be heard on the still board in between)
         a, s0, t1 = w["ask_t0"], w["silent_t0"], w["t0"]
+        s1 = w.get("silent_t1", t1)
         prob = []
-        if not (prof["think"][0] - eps <= t1 - s0 <= prof["think"][1] + eps):
-            prob.append(f"silence {t1 - s0:.2f} s")
-        if any(x0 < t1 - eps and x1 > s0 + eps for x0, x1, _ in spans):
+        if not (prof["think"][0] - eps <= s1 - s0 <= prof["think"][1] + eps):
+            prob.append(f"silence {s1 - s0:.2f} s")
+        if any(x0 < s1 - eps and x1 > s0 + eps for x0, x1, _ in spans):
             prob.append("speech in the silence")
         if not by_ply.get(("ask", m)):
             prob.append("no question")
@@ -338,7 +346,7 @@ def gate_pacing(ep_id: str) -> dict:
             for o in ui.get("arrows", []) + ui.get("pv_blocks", []):
                 if o["t0"] < t1 and o["t1"] > a:
                     prob.append(f"overlay {o.get('kind', 'pv')} {o['t0']}-{o['t1']} in the window")
-            mid = (s0 + t1) / 2
+            mid = (s0 + s1) / 2
             cue = next((c for c in ui.get("captions", []) if c["t0"] <= mid <= c["t1"]), None)
             if not cue or not any(meta[l]["text"].strip().endswith(cue["text"].strip()) or cue["text"] in meta[l]["text"]
                                   for _, _, l in by_ply.get(("ask", m), [])):
@@ -347,7 +355,8 @@ def gate_pacing(ep_id: str) -> dict:
             for sh in battle.get("shots", []):
                 if sh["t0"] < t1 - eps and sh["t1"] > a and (sh.get("params") or {}).get("piece") == pid[m]:
                     prob.append(f"3D shot {sh['shot']} on the moving warrior at {sh['t0']}")
-        out["think"].append({"ply": m, "question_s": round(s0 - a, 2), "silence_s": round(t1 - s0, 2), "problems": prob})
+        out["think"].append({"ply": m, "question_s": round(s0 - a, 2), "silence_s": round(s1 - s0, 2),
+                             "reveal_before_move_s": round(t1 - s1, 2), "problems": prob})
     for lid, v in man.items():
         f = d / "tts" / v["file"]
         if f.exists():

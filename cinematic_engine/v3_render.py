@@ -80,8 +80,14 @@ def render_layer(plan: Path, page: str, seg_dir: Path, workers: int, seg: int, c
 
 
 def composite(ui: Path, battle: Path, hole: list[int], audio: Path | None, srt: Path | None, out: Path, duration: float,
-              crf: int = 17, preset: str = "medium") -> dict:
-    preflight(out)
+              crf: int = 17, preset: str = "medium", draft: bool = False) -> dict:
+    """draft: an unmarked review copy for QA (owner's choice: QA the draft now, CVW1-mark it later with
+    `python -m copyright_guard mark <draft> <new.mp4>` on the machine that holds the private config and registry)."""
+    if draft:
+        if out.exists():
+            raise FileExistsError(f"{out} exists: a draft is never overwritten, pass a new --out")
+    else:
+        preflight(out)
     x, y, w, h = hole
     t0 = time.time()
     cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(ui), "-i", str(battle)]
@@ -99,6 +105,10 @@ def composite(ui: Path, battle: Path, hole: list[int], audio: Path | None, srt: 
             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-r", "30",
             "-t", f"{duration:.3f}", "-movflags", "+faststart"]
     out.parent.mkdir(parents=True, exist_ok=True)
+    if draft:
+        subprocess.run([*cmd, str(out)], check=True)
+        return {"out": str(out), "wall_s": round(time.time() - t0, 1), "bytes": out.stat().st_size,
+                "copyright_video_id": None, "draft_unmarked": True}
     copyright_id = finalize_mux(cmd, out)
     return {"out": str(out), "wall_s": round(time.time() - t0, 1), "bytes": out.stat().st_size,
             "copyright_video_id": copyright_id}
@@ -111,9 +121,14 @@ def impact_times(tl_p: Path) -> dict[int, float]:
     return {e["ply"]: e["impact_time"] for e in json.loads(tl_p.read_text())["events"] if e.get("captured_piece_id")}
 
 
-def run(ep_id: str, workers: int = 3, seg: int = 240, out: Path | None = None) -> dict:
-    out = out or (ROOT / "out" / f"{ep_id}.mp4")
-    preflight(out)
+def run(ep_id: str, workers: int = 3, seg: int = 240, out: Path | None = None, draft: bool = False) -> dict:
+    if draft:
+        out = out or (ROOT / "out" / "drafts" / f"{ep_id}.mp4")
+        if out.exists():
+            raise FileExistsError(f"{out} exists: a draft is never overwritten, pass a new --out")
+    else:
+        out = out or (ROOT / "out" / f"{ep_id}.mp4")
+        preflight(out)
     ep_dir = WORK / "episodes" / ep_id
     v3 = ep_dir / "v3"
     ui_plan, battle_plan = v3 / "ui.json", v3 / "battle.json"
@@ -134,7 +149,8 @@ def run(ep_id: str, workers: int = 3, seg: int = 240, out: Path | None = None) -
     report["layers"]["ui"] = render_layer(ui_plan, "broadcast", WORK / "render" / f"{ep_id}_v3_ui", workers, seg, crf=14)
     srt = ep_dir / "subtitles.srt"
     report["composite"] = composite(Path(report["layers"]["ui"]["video"]), Path(report["layers"]["battle"]["video"]),
-                                    ui["layout"]["hole"], audio, srt if srt.exists() else None, out, ui["duration"])
+                                    ui["layout"]["hole"], audio, srt if srt.exists() else None, out, ui["duration"],
+                                    draft=draft)
     (v3 / "render_report.json").write_text(json.dumps(report, indent=1))
     # committed copy (paths made repo-relative): the benchmark tables are built from this file
     rel = json.loads(json.dumps(report).replace(str(ROOT) + "/", ""))
@@ -158,8 +174,9 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--seg", type=int, default=240)
     ap.add_argument("--out")
+    ap.add_argument("--draft", type=int, default=0, help="1: unmarked review copy under out/drafts/ (mark it later)")
     a = ap.parse_args()
-    print(json.dumps(run(a.ep, a.workers, a.seg, Path(a.out) if a.out else None), indent=1))
+    print(json.dumps(run(a.ep, a.workers, a.seg, Path(a.out) if a.out else None, bool(a.draft)), indent=1))
 
 
 if __name__ == "__main__":

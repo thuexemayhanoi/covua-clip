@@ -265,9 +265,11 @@ def plan_episode_paced(record: dict, an: dict, script_lines: list[dict], duratio
             prev = ply_t[n - 1]["t0"]
             th = L["think"]
             ask_t0, silent_t0 = prev + th["ask_off"], prev + th["silent_off"]
-            place(L.get("ask", []), prev, hold_to=p["t0"] - 0.05, ask=True)
+            silent_t1 = silent_t0 + th["silent_s"]      # the reveal line may follow before the move (pacing.layout)
+            place(L.get("ask", []), prev, hold_to=silent_t1 - 0.05, ask=True)
             think_info.append({"ply": n, "side": p["color"], "ask_t0": round(ask_t0, 3), "silent_t0": round(silent_t0, 3),
-                               "t0": p["t0"], "silent_s": round(p["t0"] - silent_t0, 3),
+                               "silent_t1": round(silent_t1, 3), "t0": p["t0"], "silent_s": round(th["silent_s"], 3),
+                               "reveal_lead_s": round(p["t0"] - silent_t1, 3),
                                "lines": [x["id"] for x in L.get("ask", [])]})
         place(L["reveal"], p["t0"])
         place(L["explain"], p["t0"])

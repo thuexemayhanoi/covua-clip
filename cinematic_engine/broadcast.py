@@ -223,8 +223,21 @@ def battle_shots(ep: dict, events: list[dict]) -> list[dict]:
         # the intro names both sides: White's king (Morphy) then Black's king (the two nobles), not one long hold
         kb = [x for x in ep["pieces"] if x["type"] == "k" and x["color"] == "b"][0]
         midi = 2.4 + (intro - 0.2 - 2.4) / 2
-        shots.append({"t0": 2.4, "t1": midi, "shot": "bt_idle", "params": {"piece": k["id"], "focus": k["square"], "h": PIECE_HEIGHT["k"], "a0": 0.6, "side": "w"}})
-        shots.append({"t0": midi, "t1": intro - 0.2, "shot": "bt_idle", "params": {"piece": kb["id"], "focus": kb["square"], "h": PIECE_HEIGHT["k"], "a0": -0.5, "side": "b"}})
+        if ep.get("pacing") and midi - 2.4 > 8.0:
+            # V3.1: a 30 s+ intro walks each side's army (king, queen, knight, bishop, rook) at <= 4 s an arc instead
+            # of five arcs on one king (QA V31EP001)
+            for side, ta, tb, sg in (("w", 2.4, midi, 1), ("b", midi, intro - 0.2, -1)):
+                army = sorted((x for x in ep["pieces"] if x["color"] == side and x["type"] != "p"),
+                              key=lambda x: ("kqnbr".index(x["type"]), x["square"]))
+                n_seg = max(1, math.ceil((tb - ta) / 4.0))
+                for j in range(n_seg):
+                    x = army[j % len(army)]
+                    shots.append({"t0": ta + (tb - ta) * j / n_seg, "t1": ta + (tb - ta) * (j + 1) / n_seg, "shot": "bt_idle",
+                                  "params": {"piece": x["id"], "focus": x["square"], "h": PIECE_HEIGHT[x["type"]],
+                                             "a0": (0.6 if j % 2 == 0 else -0.6) * sg, "side": side}})
+        else:
+            shots.append({"t0": 2.4, "t1": midi, "shot": "bt_idle", "params": {"piece": k["id"], "focus": k["square"], "h": PIECE_HEIGHT["k"], "a0": 0.6, "side": "w"}})
+            shots.append({"t0": midi, "t1": intro - 0.2, "shot": "bt_idle", "params": {"piece": kb["id"], "focus": kb["square"], "h": PIECE_HEIGHT["k"], "a0": -0.5, "side": "b"}})
     alt = 0
     for i, e in enumerate(events):
         t0, imp, end = e["start_time"], e["impact_time"], e["end_time"]
@@ -333,15 +346,27 @@ def battle_shots(ep: dict, events: list[dict]) -> list[dict]:
                 shots.append({"t0": tcur, "t1": min(end, tcur + 4.0), "shot": "bt_hero",
                               "params": dict(base, focus=to, a0=_pick_angle([B], front, 1.35 + 0.6 * h, [0.5, -0.5, 0.2, -0.2, 0.85, -0.85], others_a, 0.5))})
                 tcur = min(end, tcur + 4.0)
-        # quiet hold: slow arcs in front of the piece that just moved, a new angle every <= 4 s
+        # quiet hold: slow arcs in front of the piece that just moved, a new angle every <= 4 s. V3.1 paced holds run
+        # 10-40 s: after the mover the arcs go round what the move is about (the piece it now attacks, the kings), never
+        # the warrior that moves next (QA V31EP001: "hàng chục đoạn bt_idle 4s liên tiếp" on one warrior)
+        nxt_piece = events[i + 1]["piece_id"] if i + 1 < len(events) else None
+        subj = _hold_subjects(e, after, pieces, nxt_piece) if ep.get("pacing") else [(mover, to, e["color"], h)]
         k = 0
         while tcur < end - 0.05:
             seg_end = min(end, tcur + 4.0)
-            pi = 0.7 * (k + 1) * (1 if i % 2 else -1)
+            spid, ssq, sside, sh = subj[k % len(subj)]
+            lap = k // len(subj)
+            sfront = (0.0, -1.0) if sside == "w" else (0.0, 1.0)
+            if ep.get("pacing"):
+                # front-quarter arcs only: a lap past the first swung to 1.3 rad and showed backs (still check)
+                pi = (0.55, 0.85, 0.3)[lap % 3] * (1 if (i + k) % 2 else -1)
+            else:               # V3: one warrior, the arc widens each cut (unchanged)
+                pi = 0.7 * (k + 1) * (1 if i % 2 else -1)
             pi = max(-1.3, min(1.3, pi))
-            a_idle = _pick_angle([B], front, 1.9 + 0.65 * h, [pi, -pi, 0.3, -0.3, 0.75, -0.75, 1.1, -1.1], others_a, pi)
+            others_s = [_xz(q) for pid, q in after.items() if pid != spid]
+            a_idle = _pick_angle([_xz(ssq)], sfront, 1.9 + 0.65 * sh, [pi, -pi, 0.3, -0.3, 0.75, -0.75, 1.1, -1.1], others_s, pi)
             shots.append({"t0": tcur, "t1": seg_end, "shot": "bt_idle",
-                          "params": {"piece": mover, "focus": to, "h": h, "side": e["color"], "a0": a_idle}})
+                          "params": {"piece": spid, "focus": ssq, "h": sh, "side": sside, "a0": a_idle}})
             tcur = seg_end
             k += 1
     shots = [s for s in shots if s["t1"] - s["t0"] >= 0.05]
@@ -416,6 +441,31 @@ def _merge_short(shots: list[dict], min_s: float = 1.3) -> list[dict]:
     return out
 
 
+def _hold_subjects(e: dict, after: dict, pieces: dict, skip: str | None) -> list[tuple]:
+    """Warriors a long hold after move e cycles through: the mover, the most valuable enemy piece it now attacks, the
+    king of the side to move, then the mover's own king. The warrior that moves next is left out (no spoiler)."""
+    import chess
+    b = chess.Board(e["fen_after"])
+    at = {q: pid for pid, q in after.items()}
+    to = chess.parse_square(e["to_square"])
+    me = chess.WHITE if e["color"] == "w" else chess.BLACK
+    val = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3, chess.ROOK: 5, chess.QUEEN: 9, chess.KING: 10}
+    targets = sorted((q for q in b.attacks(to) if b.color_at(q) == (not me)), key=lambda q: (-val[b.piece_type_at(q)], q))
+    squares = [to] + targets[:1] + [b.king(not me), b.king(me)]
+    out, seen = [], set()
+    for q in squares:
+        if q is None:
+            continue
+        name = chess.square_name(q)
+        pid = at.get(name)
+        if not pid or pid in seen or pid == skip:
+            continue
+        seen.add(pid)
+        typ = chess.piece_symbol(b.piece_type_at(q))
+        out.append((pid, name, "w" if b.color_at(q) == chess.WHITE else "b", PIECE_HEIGHT[typ]))
+    return out or [(e["piece_id"], e["to_square"], e["color"], PIECE_HEIGHT[e["piece"]])]
+
+
 def _squares_after(ep: dict, ply: int) -> dict:
     sq = {p["id"]: p["square"] for p in ep["pieces"]}
     for p in ep["plies"]:
@@ -455,10 +505,13 @@ def battle_plan(ep: dict, events: list[dict], env: str | None = None) -> dict:
 
 
 # ------------------------------------------------------------------ UI plan
-def hold_captions(caps: list[dict], duration: float, *, gap_s: float = 1.2, join_chars: int = 60) -> list[dict]:
+def hold_captions(caps: list[dict], duration: float, *, gap_s: float = 1.2, join_chars: int = 60,
+                  max_cps: float | None = None) -> list[dict]:
     """Captions as the viewer reads them: two cues of one sentence pair with no pause between them are shown as one
     (at most two lines), a cue stays on screen through a short pause until the next one starts, and the last cue
-    stays until the end, so no sampled frame catches a caption fading out mid-scene. Times come from the TTS."""
+    stays until the end, so no sampled frame catches a caption fading out mid-scene. Times come from the TTS.
+    max_cps (V3.1 paced episodes): a spoken line whose cues go by faster than this stays up into the pause after it
+    (never closer than 0.3 s to the next cue) and its cues share the longer time by length."""
     out: list[dict] = []
     for c in sorted(caps, key=lambda c: c["t0"]):
         c = dict(c)
@@ -466,6 +519,24 @@ def hold_captions(caps: list[dict], duration: float, *, gap_s: float = 1.2, join
             out[-1] = dict(out[-1], t1=c["t1"], text=out[-1]["text"] + " " + c["text"])
             continue
         out.append(c)
+    i = 0
+    while max_cps and i < len(out):
+        j = i               # cues of one spoken line follow each other with no pause (caption_chunks: 0.04 s)
+        while j + 1 < len(out) and out[j + 1]["t0"] - out[j]["t1"] <= 0.1:
+            j += 1
+        run = out[i:j + 1]
+        chars = sum(len(c["text"]) for c in run)
+        a, b = run[0]["t0"], run[-1]["t1"]
+        need = chars / max_cps
+        if any(len(c["text"]) / max(0.1, c["t1"] - c["t0"]) > max_cps for c in run):
+            room = (out[j + 1]["t0"] - 0.3) if j + 1 < len(out) else duration - 0.2
+            b2 = max(b, min(a + need, room))
+            t = a
+            for k, c in enumerate(run):
+                d = (b2 - a) * len(c["text"]) / chars
+                c["t0"], c["t1"] = round(t, 3), round(t + d - (0.04 if k < len(run) - 1 else 0.0), 3)
+                t += d
+        i = j + 1
     for a, b in zip(out, out[1:]):
         if b["t0"] - a["t1"] <= gap_s:
             a["t1"] = round(b["t0"] - 0.04, 3)
@@ -491,7 +562,7 @@ def ui_plan(ep: dict, events: list[dict], an: dict, meta: dict, theme: str, *, p
         "layout": LAYOUT, "meta": meta, "start_fen": first["fen_before"] if first else ep["start_fen"],
         "eval_start": first["eval_before"] if first else None, "start_info": start_info, "prior_evals": prior_evals,
         "events": events, "prior": prior or [],
-        "captions": hold_captions(ep["hud"].get("captions", []), ep["duration"]),
+        "captions": hold_captions(ep["hud"].get("captions", []), ep["duration"], max_cps=20.5 if ep.get("pacing") else None),
         "arrows": arrows or [], "pv_blocks": pv_blocks or [],
         "cards": [{"t0": t["t0"], "t1": t["t1"], "title": t["title"], "sub": t.get("sub", "")}
                   for t in ep["hud"].get("titles", []) if t["t0"] > (events[-1]["impact_time"] if events else 0)],
@@ -589,7 +660,8 @@ def build(ep_dir: Path, game_id: str, meta: dict, theme: str = "imperial_gold", 
                                                   ensure_ascii=False, indent=1))
     ui = ui_plan(ep, events, an, meta, theme, prior=prior, pv_blocks=blocks, arrows=arrows)
     if think:
-        ui["think"] = [{"ply": t["ply"], "side": t["side"], "t0": t["ask_t0"], "silent_t0": t["silent_t0"], "t1": t["t0"]}
+        ui["think"] = [{"ply": t["ply"], "side": t["side"], "t0": t["ask_t0"], "silent_t0": t["silent_t0"],
+                        "t1": t.get("silent_t1", t["t0"])}
                        for t in think]
     if ui_version != "3":
         ui = with_ui_version(ui, ui_version, theme)

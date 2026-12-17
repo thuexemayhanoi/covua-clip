@@ -67,13 +67,16 @@ def test_paced_plan_keeps_every_rule_on_the_opera_game():
         if l["anchor"] == "ply":
             assert q["t"] >= pp[l["ply"]]["land_t"] + 0.8 - 1e-3                # commentary after the piece lands
         if l["anchor"] == "reveal":
-            assert abs(q["t"] - (pp[l["ply"]]["t0"] + 0.25)) < 1e-3            # said as the piece starts moving
+            t = th[l["ply"]]
+            assert t["silent_t1"] - 1e-3 <= q["t"] <= pp[l["ply"]]["t0"] + 1.0    # after the silence, with the move
+            assert q["t"] + dur[q["id"]] <= pp[l["ply"]]["land_t"] - 0.1 + 1e-3  # heard whole before the piece lands
     spans = sorted((q["t"], q["t"] + dur[q["id"]]) for q in pl)
     assert all(b[0] >= a[1] - 1e-6 for a, b in zip(spans, spans[1:]))         # one voice at a time
     for m, t in th.items():
-        assert 3.0 <= t["t0"] - t["silent_t0"] <= 5.0                          # 3-5 s of silence before the move
-        assert not any(a < t["t0"] and b > t["silent_t0"] for a, b in spans)
-        mid = (t["silent_t0"] + t["t0"]) / 2
+        assert 3.0 <= t["silent_t1"] - t["silent_t0"] <= 5.0                   # 3-5 s of silence before the move
+        assert t["silent_t1"] <= t["t0"] <= t["silent_t1"] + 1.5               # then the reveal, then the move
+        assert not any(a < t["silent_t1"] - 1e-3 and b > t["silent_t0"] + 1e-3 for a, b in spans)
+        mid = (t["silent_t0"] + t["silent_t1"]) / 2
         cue = [c for c in ep["hud"]["captions"] if c["t0"] <= mid <= c["t1"]]
         assert cue and cue[0]["text"] in ASK                                    # the question stays on screen
     assert ep["plies"][-1]["t1"] + 6.0 <= ep["duration"]                       # mate holds, then the outro
@@ -91,7 +94,7 @@ def test_short_profile_tells_one_situation_in_under_a_minute():
     assert dropped and {"ask", "reveal"} <= {l["anchor"] for l in kept}
     ep, _ = plan(kept)
     t = ep["pacing"]["think"][0]
-    assert t["t0"] - t["silent_t0"] == pytest.approx(3.0, abs=1e-3)
+    assert t["silent_t1"] - t["silent_t0"] == pytest.approx(3.0, abs=1e-3)
     assert ep["duration"] <= 58.0
     assert any(pn["title"] == "BẠN SẼ ĐI NƯỚC NÀO?" for pn in ep["hud"]["panels"])
 
@@ -162,3 +165,17 @@ def test_bed_stays_low_in_the_think_silence_and_unchanged_elsewhere():
     assert at(1.0) == 1.0 and at(9.0) == 1.0
     assert at(4.0) == pytest.approx(10 ** (M.THINK_BED_DB / 20), rel=1e-4)
     assert 10 ** (M.THINK_BED_DB / 20) < at(1.8) < 1.0                          # ramped, no click
+
+
+
+def test_paced_captions_get_reading_time_from_the_pause_after_them():
+    from cinematic_engine import broadcast as B
+    # one spoken line of 87 characters in 4.0 s (21.7 chars/s), a 2 s pause, then the next line
+    caps = [{"t0": 10.0, "t1": 12.19, "text": "Nhưng nhìn kìa, Vua Đen vẫn đứng giữa đấu trường,"},
+            {"t0": 12.23, "t1": 14.0, "text": "các quân cánh Vua chưa rời doanh trại."},
+            {"t0": 16.0, "t1": 18.0, "text": "Câu sau."}]
+    v3 = B.hold_captions(caps, 30.0)
+    assert v3[0]["t1"] == 12.19                                               # V3: unchanged
+    out = B.hold_captions(caps, 30.0, max_cps=20.5)
+    assert all(len(c["text"]) / (c["t1"] - c["t0"]) <= 21.0 for c in out)
+    assert out[0]["t0"] == 10.0 and out[1]["t1"] <= 16.0 - 0.3 + 1e-6 and out[2]["t0"] == 16.0

@@ -618,7 +618,8 @@ function rightPanel(g, t) {
   g.fillStyle = th.accent; g.fillRect(x + w / 2 - 1, y - 3, 2, barH + 6);
   // a strong centre line marks equality (scale ticks read as clutter: QA lần 8); the bar is logarithmic in pawns
   g.fillStyle = th.accent; g.fillRect(x + w / 2 - 2, y - 7, 4, barH + 14);
-  g.font = 'bold 18px Inter'; g.textBaseline = 'middle';
+  // V3.1: the side labels in the bar are 24 px (18 px read as 8 px on a 480p phone: QA V31EP001)
+  g.font = S.v31 ? 'bold 24px Inter' : 'bold 18px Inter'; g.textBaseline = 'middle';
   g.fillStyle = '#2a2224'; g.textAlign = 'left'; if (et.frac > 0.2) g.fillText('TRẮNG', x + 10, y + barH / 2 + 1);
   g.fillStyle = '#e9e2d4'; g.textAlign = 'right'; if (et.frac < 0.8) g.fillText('ĐEN', x + w - 10, y + barH / 2 + 1);
   g.textAlign = 'left'; g.textBaseline = 'top';
@@ -643,9 +644,15 @@ function rightPanel(g, t) {
   g.textAlign = 'left'; y += (info.win != null && !isMate) ? 108 : 70;
   if (ref) {
     // the engine's choice in the same position, written with its own move number so it never reads as the next move
-    if (ref.best_san && ref.best_san !== ref.san) { g.fillStyle = '#a6f0bb'; fitText(g, `Engine thích hơn: ${mvNo(ref)} ${ref.best_san}`, x, y, w, 29, 'Inter', 'bold'); y += 38; }
+    if (ref.best_san && ref.best_san !== ref.san) { g.fillStyle = '#a6f0bb'; fitText(g, `Engine thích hơn: ${mvNo(ref)} ${ref.best_san}`, x, y, w, S.v31 ? 32 : 29, 'Inter', 'bold'); y += S.v31 ? 41 : 38; }
     else if (ref.best_san && !(LABEL[ref.label] && ref.label !== 'book')) { g.fillStyle = '#7fd69a'; fitText(g, 'Engine: nước tốt nhất ✓', x, y, w, 26, 'Inter', 'bold'); y += 36; }
-    if (ref.motifs_vi && ref.motifs_vi.length) { g.fillStyle = th.accent; fitText(g, 'Chiến thuật: ' + ref.motifs_vi.join(', '), x, y, w, 25, 'Inter', 'bold'); y += 35; }
+    if (ref.motifs_vi && ref.motifs_vi.length && S.v31) {
+      // V3.1: 30 px on up to two lines instead of one line shrunk to fit (it fell to ~8 px at 480p: QA V31EP001)
+      g.fillStyle = th.accent;
+      for (const ln of wrapWords(g, 'Chiến thuật: ' + ref.motifs_vi.join(', '), w, 'bold 30px Inter', 2)) {
+        fitText(g, ln, x, y, w, 30, 'Inter', 'bold'); y += 38;
+      }
+    } else if (ref.motifs_vi && ref.motifs_vi.length) { g.fillStyle = th.accent; fitText(g, 'Chiến thuật: ' + ref.motifs_vi.join(', '), x, y, w, 25, 'Inter', 'bold'); y += 35; }
     const lb = LABEL[ref.mate ? 'mate' : ref.label];
     // "good"/"excellent" next to "engine prefers X" reads as a contradiction: the preference alone is shown
     const soft = ['good', 'excellent'].includes(ref.label) && ref.best_san && ref.best_san !== ref.san;
@@ -725,14 +732,14 @@ function evalGraph(g, t, x, y, w, h) {
   g.fillText('DIỄN BIẾN ĐÁNH GIÁ', x, y);
   g.font = 'bold 22px Inter'; g.textAlign = 'right'; g.fillStyle = '#f2eadb'; g.fillText('▲ Trắng  ▼ Đen', x + w, y);
   const ax = 50;                       // room for the axis labels
-  const gx = x + ax, gw = w - ax, gy = y + 32, gh = h - 32 - 26;
+  const gx = x + ax, gw = w - ax, gy = y + 32, gh = h - 32 - (S.v31 ? 30 : 26);
   g.fillStyle = 'rgba(0,0,0,0.28)'; roundRect(g, gx, gy, gw, gh, 6); g.fill();
   g.strokeStyle = th.panelEdge; g.globalAlpha = 0.6; g.lineWidth = 1; roundRect(g, gx, gy, gw, gh, 6); g.stroke(); g.globalAlpha = 1;
   const lastPly = Math.max(pts[pts.length - 1].ply, (bc.events[0] ? bc.events[0].ply : 1) + 7);
   const X = ply => gx + 6 + (gw - 12) * (ply / Math.max(1, lastPly));
   const Y = f => gy + 5 + (gh - 10) * (1 - f);
   // axis: 0 and +/-5 pawns (the curve is the win-chance scale, so the marks are where those evaluations sit)
-  g.font = 'bold 26px Inter'; g.textAlign = 'right'; g.textBaseline = 'middle';
+  g.font = S.v31 ? 'bold 28px Inter' : 'bold 26px Inter'; g.textAlign = 'right'; g.textBaseline = 'middle';
   // a short graph keeps only the 0 line labelled, so the axis numbers never sit on top of each other
   const roomy = Y(evalText({ cp: -500 }).frac) - Y(evalText({ cp: 0 }).frac) >= 26;
   for (const [cp, lab] of (roomy ? [[500, '+5'], [0, '0'], [-500, '−5']] : [[0, '0']])) {
@@ -749,10 +756,22 @@ function evalGraph(g, t, x, y, w, h) {
   const last = pts[pts.length - 1];
   g.fillStyle = th.accent; g.beginPath(); g.arc(X(last.ply), Y(last.f), 7, 0, Math.PI * 2); g.fill();
   // move-number ticks under the graph
-  g.fillStyle = th.dim; g.font = 'bold 25px Inter'; g.textBaseline = 'top'; g.textAlign = 'center';
+  g.fillStyle = th.dim; g.font = S.v31 ? 'bold 28px Inter' : 'bold 25px Inter'; g.textBaseline = 'top'; g.textAlign = 'center';
   const step = lastPly > 30 ? 10 : 5;
   for (let mv = step; 2 * mv - 1 <= lastPly; mv += step) g.fillText(String(mv), X(2 * mv - 1), gy + gh + 4);
   g.textAlign = 'left'; g.fillText('nước', gx, gy + gh + 4);
+}
+// greedy word wrap into at most `max` lines (the last line keeps the rest; fitText shrinks it only if it must)
+function wrapWords(g, s, w, font, max) {
+  g.font = font;
+  const words = s.split(' '), lines = [];
+  let cur = '';
+  for (const wd of words) {
+    const t = cur ? cur + ' ' + wd : wd;
+    if (cur && g.measureText(t).width > w && lines.length < max - 1) { lines.push(cur); cur = wd; } else cur = t;
+  }
+  if (cur) lines.push(cur);
+  return lines;
 }
 function hr(g, x, y, w, th) { g.fillStyle = th.panelEdge; g.globalAlpha = 0.5; g.fillRect(x, y, w, 1); g.globalAlpha = 1; }
 function fitText(g, s, x, y, w, size, font, weight, align = 'left') {
