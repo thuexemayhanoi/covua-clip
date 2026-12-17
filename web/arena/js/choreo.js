@@ -1,0 +1,278 @@
+// Battle choreography: turns the engine-verified move list (episode.plies) into per-piece
+// actions and evaluates every piece's transform + pose as a pure function of t.
+// The board result is never altered: pieces only ever end on the squares the game record says.
+import * as THREE from 'three';
+import { sqToVec, sqToXZ, clamp, smooth, seg, lerp, lerpAngle, hashStr, easeOut } from './util.js';
+import { clipFor, samplePose, blendPose, applyPose } from './clips.js';
+
+const FORWARD = { w: Math.PI, b: 0 };
+const REACH = { p: 0.62, n: 0.85, b: 0.7, r: 0.66, q: 0.8, k: 0.66 };
+const STRIDE = 1.4; // model meters per walk cycle
+
+const yawTo = (dx, dz) => Math.atan2(dx, dz);
+
+// Capture choreography: 8 steps as fractions of the action window (see docs/ANIMATION_LIBRARY.md)
+export const CAPTURE_STEPS = [
+  ['anticipation', 0.0, 0.1], ['approach', 0.1, 0.35], ['windup', 0.35, 0.47], ['strike', 0.47, 0.55],
+  ['impact', 0.55, 0.6], ['reaction', 0.6, 0.68], ['defeat', 0.66, 0.84], ['occupy', 0.84, 1.0],
+];
+const ATTACK_WIN = [0.35, 0.66];
+
+export class Choreographer {
+  constructor(episode, chars, fx, palettes) {
+    this.ep = episode;
+    this.chars = chars;           // id -> character
+    this.fx = fx;
+    this.palettes = palettes;
+    this.actions = {};            // id -> [action]
+    this.squares = {};            // id -> [[t, square]]
+    this.lifetimes = {};          // id -> {born, gone}
+    for (const p of episode.pieces) {
+      this.actions[p.id] = [];
+      this.squares[p.id] = [[-1e9, p.square]];
+      this.lifetimes[p.id] = { born: p.square ? -1e9 : Infinity, gone: Infinity };
+    }
+    this._build();
+  }
+
+  _push(id, a) { (this.actions[id] ||= []).push(a); }
+
+  _build() {
+    const ep = this.ep;
+    const plies = ep.plies;
+    for (let i = 0; i < plies.length; i++) {
+      const P = plies[i];
+      const D = P.t1 - P.t0;
+      const next = plies[i + 1];
+      const holdEnd = next ? next.t0 : ep.duration + 10;
+      const promo = P.promotion;
+      const capWindow = promo && P.capture ? 0.72 : 1.0;   // capture-promotion: capture first, transform after
+      for (const mv of P.moves) {
+        const type = this.chars[mv.id].type;
+        if (P.capture && mv.id === P.moves[0].id) {
+          const victim = this.chars[P.capture.id];
+          const a = { kind: 'attack', t0: P.t0, t1: P.t0 + D * capWindow, from: mv.from, to: mv.to, victimSq: P.capture.square, type, decisive: !!P.decisive };
+          this._push(mv.id, a);
+          const tImpact = a.t0 + (a.t1 - a.t0) * (ATTACK_WIN[0] + (ATTACK_WIN[1] - ATTACK_WIN[0]) * clipFor(type, 'attack').impact);
+          this._push(P.capture.id, { kind: 'victim', t0: P.t0, t1: a.t1, tImpact, attackerFrom: mv.from, sq: P.capture.square, decisive: !!P.decisive });
+          this.lifetimes[P.capture.id].gone = a.t0 + (a.t1 - a.t0) * 0.9;
+          const col = this.palettes[victim.color].glow;
+          const vpos = sqToVec(P.capture.square);
+          this.fx.add('sparks', tImpact, vpos.clone().setY(0.45), 0xfff2c0, hashStr(P.capture.id + i));
+          this.fx.add('dust', tImpact + (a.t1 - a.t0) * 0.08, vpos, col, hashStr(P.capture.id) + i);
+          if (type === 'b') this.fx.add('blast', tImpact, vpos.clone().setY(0.5), this.palettes[this.chars[mv.id].color].glow, hashStr(mv.id) + i);
+        } else {
+          const castleRook = P.kind === 'castle' && type === 'r';
+          this._push(mv.id, { kind: castleRook ? 'castle_rook' : (type === 'n' ? 'leap' : 'walk'), t0: P.t0, t1: P.t0 + D * (promo ? 0.6 : 1.0), from: mv.from, to: mv.to, type });
+        }
+        this.squares[mv.id].push([P.t1, mv.to]);
+      }
+      if (promo) {
+        const tP = P.t0 + D * (P.capture ? capWindow : 0.6);
+        this._push(promo.fromId, { kind: 'promo_out', t0: tP, t1: P.t1, sq: promo.square });
+        this._push(promo.toId, { kind: 'promo_in', t0: tP, t1: P.t1, sq: promo.square });
+        this.lifetimes[promo.fromId].gone = P.t1;
+        this.lifetimes[promo.toId].born = tP;
+        this.squares[promo.toId] = [[tP, promo.square]];
+        this.fx.add('burst', tP + (P.t1 - tP) * 0.25, sqToVec(promo.square), this.palettes[this.chars[promo.toId].color].glow, hashStr(promo.toId));
+      }
+      if (P.check && P.kingId) {
+        if (P.mate) {
+          this._push(P.kingId, { kind: 'hold', clip: 'yield', t0: P.t1, t1: ep.duration + 100 });
+          this._push(P.moves[0].id, { kind: 'hold', clip: 'victory', t0: P.t1 + 0.4, t1: ep.duration + 100, faceKing: P.kingSq });
+        } else {
+          this._push(P.kingId, { kind: 'hold', clip: 'alert', t0: P.t1, t1: holdEnd });
+        }
+      }
+    }
+    for (const id of Object.keys(this.actions)) this.actions[id].sort((a, b) => a.t0 - b.t0);
+  }
+
+  squareAt(id, t) {
+    const s = this.squares[id];
+    let sq = s[0][1];
+    for (const [tt, q] of s) { if (tt <= t) sq = q; else break; }
+    return sq;
+  }
+
+  // returns {visible, pos, yaw, pose, opacity, scale, glow}
+  stateAt(id, t) {
+    const ch = this.chars[id];
+    const life = this.lifetimes[id];
+    const st = { visible: true, pos: null, yaw: FORWARD[ch.color], pose: null, opacity: 1, scale: 1, glow: 0 };
+    if (t < life.born || t > life.gone) { st.visible = false; return st; }
+    const sq = this.squareAt(id, t);
+    if (!sq) { st.visible = false; return st; }
+    st.pos = sqToVec(sq);
+    const phase = (hashStr(id) % 1000) / 1000 * 2.4;
+    let pose = samplePose(clipFor(ch.type, 'idle'), t + phase);
+    let act = null;
+    for (const a of this.actions[id]) if (t >= a.t0 && t <= a.t1) act = a;
+    // lingering hold actions (alert / yield / victory) are active across their window
+    if (act) pose = this._evalAction(ch, act, t, st, pose);
+    st.pose = pose;
+    return st;
+  }
+
+  _walkTo(ch, st, from, to, u, t0dur, baseYaw, opts = {}) {
+    // u in [0,1] over the whole window: turn 0-0.15, travel 0.15-0.85, turn back 0.85-1
+    const A = sqToVec(from), B = to instanceof THREE.Vector3 ? to : sqToVec(to);
+    const dx = B.x - A.x, dz = B.z - A.z, dist = Math.hypot(dx, dz);
+    const yMove = dist > 1e-4 ? yawTo(dx, dz) : baseYaw;
+    const tu = opts.turn ?? 0.15;
+    const k = smooth(seg(u, tu, 1 - tu));
+    st.pos = A.clone().lerp(B, k);
+    if (u < tu) st.yaw = lerpAngle(baseYaw, yMove, smooth(u / tu));
+    else if (u > 1 - tu) st.yaw = lerpAngle(yMove, opts.endYaw ?? baseYaw, smooth((u - (1 - tu)) / tu));
+    else st.yaw = yMove;
+    const speed = dist / Math.max(0.05, t0dur * (1 - 2 * tu));
+    const clipName = speed > 2.4 ? 'run' : 'walk';
+    const clip = clipFor(ch.type, clipName);
+    const travelled = dist * k;
+    const cycles = travelled / (STRIDE * ch.scale * (clipName === 'run' ? 1.6 : 1));
+    const moving = clamp(Math.min(seg(u, tu * 0.5, tu * 1.3), 1 - seg(u, 1 - tu * 1.3, 1 - tu * 0.5)));
+    return { clip, ct: cycles * clip.duration, w: moving };
+  }
+
+  _evalAction(ch, a, t, st, idlePose) {
+    const D = a.t1 - a.t0;
+    const u = clamp((t - a.t0) / D);
+    const base = FORWARD[ch.color];
+    if (a.kind === 'walk' || a.kind === 'castle_rook') {
+      let to = a.to;
+      if (a.kind === 'castle_rook') {
+        // detour one lane behind the king's path so the two never intersect
+        const back = ch.color === 'w' ? 0.55 : -0.55;
+        const A = sqToVec(a.from), B = sqToVec(a.to);
+        const pts = [A, A.clone().setZ(A.z + back), B.clone().setZ(B.z + back), B];
+        const L = [0, pts[0].distanceTo(pts[1]), pts[1].distanceTo(pts[2]), pts[2].distanceTo(pts[3])];
+        const total = L[1] + L[2] + L[3];
+        const k = smooth(seg(u, 0.1, 0.9)) * total;
+        let acc = 0, p = pts[3].clone(), dir = new THREE.Vector3(0, 0, 1);
+        for (let i = 1; i < 4; i++) {
+          if (k <= acc + L[i] || i === 3) { const f = clamp((k - acc) / Math.max(1e-6, L[i])); p = pts[i - 1].clone().lerp(pts[i], f); dir = pts[i].clone().sub(pts[i - 1]); break; }
+          acc += L[i];
+        }
+        st.pos = p;
+        const yMove = yawTo(dir.x, dir.z);
+        st.yaw = u < 0.1 ? lerpAngle(base, yMove, smooth(u / 0.1)) : u > 0.9 ? lerpAngle(yMove, base, smooth((u - 0.9) / 0.1)) : yMove;
+        const clip = clipFor(ch.type, 'walk');
+        const moving = clamp(Math.min(seg(u, 0.05, 0.14), 1 - seg(u, 0.86, 0.95)));
+        return blendPose(idlePose, samplePose(clip, k / (STRIDE * ch.scale) * clip.duration), moving);
+      }
+      const w = this._walkTo(ch, st, a.from, to, u, D, base);
+      return blendPose(idlePose, samplePose(w.clip, w.ct), w.w);
+    }
+    if (a.kind === 'leap') {
+      // knight: L-shaped jump arc over other pieces
+      const A = sqToVec(a.from), B = sqToVec(a.to);
+      const k = smooth(seg(u, 0.12, 0.88));
+      st.pos = A.clone().lerp(B, k);
+      st.pos.y = Math.sin(Math.PI * seg(u, 0.18, 0.82)) * 1.05;
+      const yMove = yawTo(B.x - A.x, B.z - A.z);
+      st.yaw = u < 0.12 ? lerpAngle(base, yMove, smooth(u / 0.12)) : u > 0.88 ? lerpAngle(yMove, base, smooth((u - 0.88) / 0.12)) : yMove;
+      const leap = clipFor('n', 'leap');
+      const w = clamp(Math.min(seg(u, 0.05, 0.15), 1 - seg(u, 0.9, 1)));
+      return blendPose(idlePose, samplePose(leap, seg(u, 0.12, 0.92) * leap.duration), w);
+    }
+    if (a.kind === 'attack') {
+      const A = sqToVec(a.from), V = sqToVec(a.victimSq), Tt = sqToVec(a.to);
+      const dir = V.clone().sub(A); const dist = dir.length(); dir.normalize();
+      const reach = REACH[ch.type];
+      const P = dist > reach ? V.clone().addScaledVector(dir, -reach) : A.clone();
+      const faceV = yawTo(V.x - A.x, V.z - A.z);
+      const atk = clipFor(ch.type, 'attack');
+      if (u < 0.1) {             // 1 anticipation: face the target
+        st.pos = A; st.yaw = lerpAngle(base, faceV, smooth(u / 0.1));
+        return idlePose;
+      }
+      if (u < ATTACK_WIN[0]) {   // 2 approach
+        const v = seg(u, 0.1, ATTACK_WIN[0]);
+        if (ch.type === 'n') {
+          st.pos = A.clone().lerp(P, smooth(v)); st.pos.y = Math.sin(Math.PI * v) * 0.9; st.yaw = yawTo(P.x - A.x, P.z - A.z) || faceV;
+          const leap = clipFor('n', 'leap');
+          return samplePose(leap, v * leap.duration);
+        }
+        st.pos = A.clone().lerp(P, smooth(v)); st.yaw = faceV;
+        const d = A.distanceTo(P);
+        const clip = clipFor(ch.type, d > 2.2 ? 'run' : 'walk');
+        const cyc = d * smooth(v) / (STRIDE * ch.scale * (d > 2.2 ? 1.6 : 1));
+        return blendPose(idlePose, samplePose(clip, cyc * clip.duration), clamp(Math.min(v * 5, (1 - v) * 5)));
+      }
+      if (u < ATTACK_WIN[1]) {   // 3-5 windup, strike, impact
+        st.pos = P; st.yaw = faceV;
+        const v = seg(u, ATTACK_WIN[0], ATTACK_WIN[1]);
+        return samplePose(atk, v * atk.duration);
+      }
+      if (u < 0.84) { st.pos = P; st.yaw = faceV; return blendPose(samplePose(atk, atk.duration), idlePose, seg(u, ATTACK_WIN[1], 0.8)); }
+      // 8 occupy the square
+      const v = seg(u, 0.84, 1);
+      st.pos = P.clone().lerp(Tt, smooth(seg(v, 0, 0.75)));
+      const yMove = P.distanceTo(Tt) > 1e-3 ? yawTo(Tt.x - P.x, Tt.z - P.z) : faceV;
+      st.yaw = v < 0.75 ? yMove : lerpAngle(yMove, base, smooth((v - 0.75) / 0.25));
+      const walk = clipFor(ch.type, 'walk');
+      return blendPose(idlePose, samplePose(walk, P.distanceTo(Tt) * smooth(seg(v, 0, 0.75)) / (STRIDE * ch.scale) * walk.duration), clamp(Math.min(v * 6, (0.8 - v) * 6)));
+    }
+    if (a.kind === 'victim') {
+      const A = sqToVec(a.attackerFrom), V = sqToVec(a.sq);
+      st.pos = V;
+      const faceA = yawTo(A.x - V.x, A.z - V.z);
+      st.yaw = lerpAngle(base, faceA, smooth(u / 0.12));
+      const tI = a.tImpact;
+      if (t < tI) return blendPose(idlePose, samplePose(clipFor(ch.type, 'alert'), (t - a.t0)), smooth(u / 0.15));
+      const react = clipFor(ch.type, 'react'), defeat = clipFor(ch.type, 'defeat');
+      const rEnd = tI + D * 0.1;
+      if (t < rEnd) return samplePose(react, seg(t, tI, rEnd) * react.duration * 0.6);
+      const dv = seg(t, rEnd, a.t1);
+      st.opacity = 1 - smooth(seg(dv, 0.25, 0.85));
+      st.glow = Math.sin(Math.PI * clamp(dv * 1.2));
+      st.pos = V.clone(); st.pos.y = -0.12 * smooth(seg(dv, 0.5, 1));
+      return samplePose(defeat, dv * defeat.duration);
+    }
+    if (a.kind === 'promo_out') {
+      st.pos = sqToVec(a.sq);
+      st.scale = 1 - smooth(seg(u, 0.15, 0.5));
+      st.glow = Math.sin(Math.PI * seg(u, 0, 0.6));
+      return idlePose;
+    }
+    if (a.kind === 'promo_in') {
+      st.pos = sqToVec(a.sq);
+      st.scale = easeOut(seg(u, 0.35, 0.8)) * (1 + 0.15 * Math.sin(Math.PI * seg(u, 0.35, 0.9)));
+      st.glow = Math.sin(Math.PI * seg(u, 0.3, 1));
+      if (st.scale <= 0.001) st.visible = false;
+      return blendPose(idlePose, samplePose(clipFor(ch.type, 'victory'), seg(u, 0.5, 1) * 1.2), seg(u, 0.5, 0.8));
+    }
+    if (a.kind === 'hold') {
+      const clip = clipFor(ch.type, a.clip);
+      if (a.faceKing) {
+        const K = sqToVec(a.faceKing), me = st.pos;
+        st.yaw = lerpAngle(base, yawTo(K.x - me.x, K.z - me.z), smooth(seg(t, a.t0, a.t0 + 0.6)));
+      }
+      return blendPose(idlePose, samplePose(clip, Math.min(t - a.t0, clip.duration)), smooth(seg(t, a.t0, a.t0 + 0.35)));
+    }
+    return idlePose;
+  }
+
+  apply(t) {
+    const info = [];
+    for (const [id, ch] of Object.entries(this.chars)) {
+      const st = this.stateAt(id, t);
+      ch.object.visible = st.visible;
+      if (!st.visible) continue;
+      ch.object.position.copy(st.pos);
+      ch.object.rotation.y = st.yaw;
+      ch.object.scale.setScalar(Math.max(0.0001, st.scale));
+      applyPose(ch, st.pose);
+      const glowCol = ch.materials.glow.color;
+      for (const m of Object.values(ch.materials)) {
+        m.opacity = st.opacity;
+        if (st.glow > 0) { m.emissive.copy(glowCol).multiplyScalar(st.glow * 0.9).add(m.userData.baseEmissive); }
+        else m.emissive.copy(m.userData.baseEmissive);
+      }
+      ch.materials.glow.emissive.copy(glowCol);
+      info.push(id);
+    }
+    return info;
+  }
+}
+

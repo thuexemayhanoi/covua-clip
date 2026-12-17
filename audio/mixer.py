@@ -1,0 +1,203 @@
+"""Episode audio: narration + event SFX + crowd/torch ambience + original music, with
+ducking under the voice and a two-pass EBU R128 master (-14 LUFS, true peak <= -1.5 dBTP).
+
+    python -m audio.mixer --episode work/episodes/EP.json --narration work/episodes/EP.narration.json --out work/audio/EP.wav
+narration.json = [{"t": start_seconds, "wav": path}, ...]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
+from audio import synth as S
+
+SR = S.SR
+
+
+def _place(buf: np.ndarray, x: np.ndarray, t: float, gain: float = 1.0) -> None:
+    s = int(round(t * SR))
+    if s >= len(buf) or s + len(x) <= 0:
+        return
+    if s < 0:
+        x, s = x[-s:], 0
+    e = min(len(buf), s + len(x))
+    buf[s:e] += x[: e - s] * gain
+
+
+def sfx_stem(ep: dict) -> np.ndarray:
+    n = int((ep["duration"] + 1) * SR)
+    out = np.zeros(n, dtype=np.float32)
+    types = {p["id"]: p["type"] for p in ep["pieces"]}
+    k = 0
+    for p in ep["plies"]:
+        if p["t0"] < 0:
+            continue
+        D = p["t1"] - p["t0"]
+        mv = p["moves"][0]
+        ptype = types.get(mv["id"], "p")
+        heavy = {"r": 1.4, "k": 1.2, "q": 1.1}.get(ptype, 1.0)
+        if p["capture"]:
+            t_imp = p["t0"] + D * (0.35 + 0.31 * 0.5)
+            if ptype == "n":
+                _place(out, S.gallop(D * 0.3, seed=k), p["t0"] + D * 0.1, 0.5)
+            else:
+                for j in range(3):
+                    _place(out, S.footstep(k + j, heavy), p["t0"] + D * (0.12 + j * 0.07), 0.6)
+            _place(out, S.whoosh(0.5, seed=k, up=True), t_imp - 0.45, 0.55)
+            _place(out, S.metal_clash(seed=k, bright=1.0), t_imp, 0.8)
+            if p.get("decisive"):
+                _place(out, S.impact_boom(seed=k), t_imp, 0.9)
+            _place(out, S.shimmer(1.4, seed=k, base=660 if p["color"] == "b" else 880), t_imp + D * 0.12, 0.45)
+        elif ptype == "n":
+            _place(out, S.whoosh(0.6, seed=k, up=True), p["t0"] + D * 0.15, 0.4)
+            _place(out, S.hoof(k), p["t0"] + D * 0.18, 0.5)
+            _place(out, S.hoof(k + 1), p["t0"] + D * 0.82, 0.6)
+            _place(out, S.hoof(k + 2), p["t0"] + D * 0.88, 0.5)
+        else:
+            travel = D * 0.7
+            steps = max(2, int(travel / 0.32))
+            for j in range(steps):
+                _place(out, S.footstep(k * 31 + j, heavy), p["t0"] + D * 0.15 + j * travel / steps, 0.45)
+            if p["kind"] == "castle":
+                _place(out, S.brass([146.8, 220.0], 0.8, seed=k, bright=0.3), p["t0"] + D * 0.5, 0.3)
+        if p.get("promotion"):
+            _place(out, S.shimmer(2.0, seed=k + 5, base=1046), p["t0"] + D * 0.6, 0.6)
+            _place(out, S.brass([293.7, 440.0, 587.3], 1.6, seed=k, bright=0.7), p["t0"] + D * 0.7, 0.35)
+        if p.get("mate"):
+            _place(out, S.impact_boom(seed=k + 9), p["t1"], 0.8)
+            _place(out, S.fanfare(seed=k), p["t1"] + 0.3, 0.7)
+        elif p.get("check"):
+            _place(out, S.horn_alert(seed=k), p["t1"] - 0.1, 0.45)
+        k += 1
+    # gentle whooshes on hard cuts into dynamic shots
+    for s in ep.get("shots", []):
+        if s["shot"] in ("capture_close", "dolly_in", "king_close", "low_hero") and s["t0"] > 1:
+            _place(out, S.whoosh(0.45, seed=int(s["t0"] * 10), up=False), s["t0"] - 0.2, 0.2)
+    return out
+
+
+def ambience_stem(ep: dict) -> np.ndarray:
+    dur = ep["duration"] + 1
+    n = int(dur * SR)
+    out = np.zeros(n, dtype=np.float32)
+    bed = S.crowd(min(dur, 30.0), seed=10)
+    reps = int(np.ceil(dur / 30.0))
+    loop = np.tile(bed, reps)[:n]
+    # crossfade-free loop: crowd is broadband noise, seams are inaudible after low gain
+    crowd_track = ep.get("crowd") or [[0, 0.15]]
+    tt = np.arange(n) / SR
+    level = np.interp(tt, [a for a, _ in crowd_track], [b for _, b in crowd_track])
+    out += loop * (0.10 + 0.25 * level)
+    for p in ep["plies"]:
+        if p["t0"] >= 0 and (p["capture"] or p.get("check")):
+            amp = 0.9 if p.get("mate") else (0.6 if p.get("decisive") else 0.3)
+            _place(out, S.crowd(3.5, seed=int(p["t0"] * 7), excite=amp), p["t0"] + (p["t1"] - p["t0"]) * 0.5, 0.35 * amp)
+    if ep.get("env") != "night_hall":
+        out += np.tile(S.torch_crackle(20.0, seed=11), int(np.ceil(dur / 20.0)))[:n] * 0.05
+    return out
+
+
+def music_stem(ep: dict, seed: int = 42) -> np.ndarray:
+    dur = ep["duration"] + 1
+    key = [(0, 0.35), (max(1.0, ep.get("intro_s", 5)), 0.3)]
+    for p in ep["plies"]:
+        if p["t0"] < 0:
+            continue
+        if p.get("decisive") or p.get("mate"):
+            key += [(p["t0"] - 4, 0.45), (p["t0"], 0.85), (p["t1"] + 6, 0.5)]
+        elif p["capture"]:
+            key += [(p["t0"], 0.55), (p["t1"] + 3, 0.35)]
+    key.append((dur, 0.3))
+    key.sort()
+    return S.music_bed(dur, key, seed=seed)
+
+
+def narration_stem(ep: dict, narr: list[dict]) -> np.ndarray:
+    n = int((ep["duration"] + 1) * SR)
+    out = np.zeros(n, dtype=np.float32)
+    for item in narr:
+        x, sr = sf.read(item["wav"], dtype="float32")
+        if x.ndim > 1:
+            x = x.mean(axis=1)
+        assert sr == SR, f"narration must be {SR} Hz"
+        _place(out, x, item["t"], 1.0)
+    return out
+
+
+def duck(bed: np.ndarray, voice: np.ndarray, depth_db: float = 12.0, attack: float = 0.03, release: float = 0.45) -> np.ndarray:
+    """Envelope follower on the voice drives gain reduction on the bed (sidechain ducking)."""
+    hop = 480
+    frames = len(voice) // hop + 1
+    v = np.pad(voice, (0, frames * hop - len(voice)))
+    rms = np.sqrt(np.mean(v.reshape(frames, hop) ** 2, axis=1) + 1e-12)
+    target = np.clip((20 * np.log10(rms + 1e-9) + 50) / 20, 0, 1)   # 0 when silent, 1 when speaking
+    g = np.zeros(frames)
+    a_c, r_c = np.exp(-hop / (attack * SR)), np.exp(-hop / (release * SR))
+    cur = 0.0
+    for i, x in enumerate(target):
+        c = a_c if x > cur else r_c
+        cur = c * cur + (1 - c) * x
+        g[i] = cur
+    gain = 10 ** (-depth_db * g / 20)
+    gain = np.repeat(gain, hop)[: len(bed)]
+    return bed * gain
+
+
+def loudnorm(in_wav: Path, out_wav: Path, I: float = -14.0, TP: float = -1.5, LRA: float = 11.0) -> dict:
+    """Two-pass ffmpeg loudnorm (linear) followed by a true-peak limiter."""
+    p1 = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(in_wav), "-af",
+                         f"loudnorm=I={I}:TP={TP}:LRA={LRA}:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
+    m = json.loads(re.findall(r"\{[^{}]*\"input_i\"[^{}]*\}", p1.stderr, re.S)[-1])
+    af = (f"loudnorm=I={I}:TP={TP}:LRA={LRA}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+          f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,alimiter=limit={10 ** ((TP - 0.8) / 20):.4f}:level=false")
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(in_wav), "-af", af, "-ar", str(SR), "-c:a", "pcm_s16le", str(out_wav)], check=True)
+    return measure(out_wav) | {"pass1": m}
+
+
+def measure(wav: Path) -> dict:
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(wav), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True)
+    tail = r.stderr[r.stderr.rfind("Summary:"):]
+    I = float(re.search(r"I:\s+(-?[\d.]+) LUFS", tail).group(1))
+    LRA = float(re.search(r"LRA:\s+(-?[\d.]+) LU", tail).group(1))
+    TPk = float(re.search(r"Peak:\s+(-?[\d.]+) dBFS", tail).group(1))
+    return {"integrated_lufs": I, "lra": LRA, "true_peak_dbtp": TPk}
+
+
+def build(ep: dict, narr: list[dict], out: Path, music_seed: int = 42) -> dict:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    voice = narration_stem(ep, narr)
+    sfx = sfx_stem(ep)
+    amb = ambience_stem(ep)
+    mus = music_stem(ep, music_seed)
+    n = len(voice)
+    sfx, amb, mus = (np.pad(x, (0, max(0, n - len(x))))[:n] for x in (sfx, amb, mus))
+    bed = duck(mus * 0.42 + amb * 0.8, voice, depth_db=11.0)
+    sfx_d = duck(sfx * 0.9, voice, depth_db=5.0)
+    mix = voice * 1.0 + bed + sfx_d
+    mix = mix / max(1.0, float(np.max(np.abs(mix))) / 0.98)
+    raw = out.with_suffix(".premaster.wav")
+    sf.write(raw, mix.astype(np.float32), SR, subtype="FLOAT")
+    stats = loudnorm(raw, out)
+    raw.unlink()
+    return stats
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--episode", required=True)
+    ap.add_argument("--narration", required=True)
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    ep = json.loads(Path(a.episode).read_text())
+    narr = json.loads(Path(a.narration).read_text())
+    print(json.dumps(build(ep, narr, Path(a.out))))
+
+
+if __name__ == "__main__":
+    main()

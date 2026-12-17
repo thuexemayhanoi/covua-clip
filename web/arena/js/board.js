@@ -1,0 +1,148 @@
+// Marble 8x8 board with coordinates on the frame, square highlights and move arrows.
+import * as THREE from 'three';
+import { FILES, sqToXZ, mulberry32 } from './util.js';
+
+function marbleSquares(size = 2048, seed = 7) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const g = c.getContext('2d');
+  const s = size / 8;
+  const rnd = mulberry32(seed);
+  const light = ['#d9c49c', '#d4bf96', '#dcc8a2'];   // travertine
+  const dark = ['#2e4a3b', '#2a4536', '#33503f'];   // verde antico
+  for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
+    const isLight = (r + f) % 2 === 1;  // a1 dark
+    const pal = isLight ? light : dark;
+    g.fillStyle = pal[Math.floor(rnd() * pal.length)];
+    // canvas y=0 is rank 8 (far side)
+    g.fillRect(f * s, (7 - r) * s, s, s);
+    // veins
+    g.save();
+    g.beginPath(); g.rect(f * s, (7 - r) * s, s, s); g.clip();
+    for (let v = 0; v < 5; v++) {
+      g.strokeStyle = isLight ? `rgba(150,135,110,${0.10 + rnd() * 0.18})` : `rgba(200,225,205,${0.06 + rnd() * 0.12})`;
+      g.lineWidth = 0.6 + rnd() * 2.2;
+      g.beginPath();
+      let x = f * s + rnd() * s, y = (7 - r) * s;
+      g.moveTo(x, y);
+      for (let k = 0; k < 10; k++) { x += (rnd() - 0.5) * s * 0.35; y += s / 10; g.lineTo(x, y); }
+      g.stroke();
+    }
+    g.restore();
+    // bevel line
+    g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 2;
+    g.strokeRect(f * s + 1, (7 - r) * s + 1, s - 2, s - 2);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+
+function frameTexture(size = 2304) {
+  // 9x9 units: 0.5 border around the 8x8 board
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const g = c.getContext('2d');
+  const u = size / 9;
+  const grad = g.createLinearGradient(0, 0, size, size);
+  grad.addColorStop(0, '#3b2414'); grad.addColorStop(0.5, '#4a2e19'); grad.addColorStop(1, '#2e1b10');
+  g.fillStyle = grad; g.fillRect(0, 0, size, size);
+  g.strokeStyle = '#c9a046'; g.lineWidth = u * 0.06;
+  g.strokeRect(u * 0.12, u * 0.12, size - u * 0.24, size - u * 0.24);
+  g.lineWidth = u * 0.03;
+  g.strokeRect(u * 0.46, u * 0.46, size - u * 0.92, size - u * 0.92);
+  g.fillStyle = '#e8c25e';
+  g.font = `bold ${Math.round(u * 0.3)}px "DejaVu Serif", serif`;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (let i = 0; i < 8; i++) {
+    const x = u * (1 + i), y = u * (1 + i);
+    // files: near edge (rank 1 side = bottom of texture = +z) and far edge
+    g.fillText(FILES[i], x, size - u * 0.27);
+    g.save(); g.translate(x, u * 0.27); g.rotate(Math.PI); g.fillText(FILES[i], 0, 0); g.restore();
+    // ranks: canvas row i from top is rank 8-i
+    g.fillText(String(8 - i), u * 0.27, y);
+    g.save(); g.translate(size - u * 0.27, y); g.rotate(Math.PI); g.fillText(String(8 - i), 0, 0); g.restore();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+
+export function buildBoard() {
+  const group = new THREE.Group();
+  group.name = 'board';
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(9, 0.16, 9),
+    [new THREE.MeshStandardMaterial({ color: 0x3a2414, roughness: 0.6, metalness: 0.2 }),
+     new THREE.MeshStandardMaterial({ color: 0x3a2414, roughness: 0.6, metalness: 0.2 }),
+     new THREE.MeshStandardMaterial({ map: frameTexture(), roughness: 0.45, metalness: 0.25 }),
+     new THREE.MeshStandardMaterial({ color: 0x2a190e }),
+     new THREE.MeshStandardMaterial({ color: 0x3a2414, roughness: 0.6, metalness: 0.2 }),
+     new THREE.MeshStandardMaterial({ color: 0x3a2414, roughness: 0.6, metalness: 0.2 })]);
+  frame.position.y = -0.08 - 0.001;
+  frame.receiveShadow = true;
+  group.add(frame);
+  const squares = new THREE.Mesh(new THREE.PlaneGeometry(8, 8),
+    new THREE.MeshStandardMaterial({ map: marbleSquares(), roughness: 0.5, metalness: 0.0, envMapIntensity: 0.18 }));
+  squares.rotation.x = -Math.PI / 2;
+  squares.position.y = 0.002;
+  squares.receiveShadow = true;
+  group.add(squares);
+
+  // highlight tiles (pool) and arrows (created on demand, cached by key)
+  const hlGeom = new THREE.PlaneGeometry(0.96, 0.96);
+  hlGeom.rotateX(-Math.PI / 2);
+  const highlights = [];
+  for (let i = 0; i < 12; i++) {
+    const m = new THREE.Mesh(hlGeom, new THREE.MeshBasicMaterial({ color: 0xffd24a, transparent: true, opacity: 0.0, depthWrite: false }));
+    m.position.y = 0.006; m.visible = false; m.renderOrder = 2;
+    group.add(m); highlights.push(m);
+  }
+  const arrows = new Map();
+  const arrowGroup = new THREE.Group();
+  group.add(arrowGroup);
+
+  function arrowMesh(from, to, color) {
+    const key = `${from}${to}${color}`;
+    if (arrows.has(key)) return arrows.get(key);
+    const [x0, z0] = sqToXZ(from), [x1, z1] = sqToXZ(to);
+    const dx = x1 - x0, dz = z1 - z0;
+    const len = Math.hypot(dx, dz);
+    const shape = new THREE.Shape();
+    const w = 0.1, hw = 0.26, hl = 0.42;
+    const L = len - 0.18;
+    shape.moveTo(0, -w); shape.lineTo(L - hl, -w); shape.lineTo(L - hl, -hw); shape.lineTo(L, 0);
+    shape.lineTo(L - hl, hw); shape.lineTo(L - hl, w); shape.lineTo(0, w); shape.closePath();
+    const g = new THREE.ShapeGeometry(shape);
+    g.rotateX(-Math.PI / 2);
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.8, depthWrite: false }));
+    m.position.set(x0, 0.03, z0);
+    m.rotation.y = -Math.atan2(dz, dx);
+    m.renderOrder = 3;
+    m.visible = false;
+    arrowGroup.add(m);
+    arrows.set(key, m);
+    return m;
+  }
+
+  function setOverlays(list) {
+    // list: [{type:'hl', sq, color, opacity} | {type:'arrow', from, to, color, opacity}]
+    let h = 0;
+    for (const m of arrows.values()) m.visible = false;
+    for (const o of list) {
+      if (o.type === 'hl' && h < highlights.length) {
+        const m = highlights[h++];
+        const [x, z] = sqToXZ(o.sq);
+        m.position.x = x; m.position.z = z;
+        m.material.color.set(o.color);
+        m.material.opacity = o.opacity;
+        m.visible = o.opacity > 0.01;
+      } else if (o.type === 'arrow') {
+        const m = arrowMesh(o.from, o.to, o.color);
+        m.material.opacity = o.opacity;
+        m.visible = o.opacity > 0.01;
+      }
+    }
+    for (; h < highlights.length; h++) highlights[h].visible = false;
+  }
+  return { group, setOverlays };
+}

@@ -1,0 +1,242 @@
+"""Grounded Vietnamese commentary (Claude API) + deterministic fact check + offline fallback.
+
+Claude only writes prose around a fact sheet built from the engine analysis. It never sees
+or decides moves. A validator then rejects any line that names a tactic the position does
+not contain, or a square that is not in the relevant moves/lines; rejected lines are repaired
+once with the cheap model, and dropped (replaced by a template line) if still wrong.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import chess
+
+from commentary import claude_client as cc
+
+ROOT = Path(__file__).resolve().parents[1]
+PIECE_VI = {"p": "Tốt", "n": "Mã", "b": "Tượng", "r": "Xe", "q": "Hậu", "k": "Vua"}
+LABEL_VI = {"brilliant": "nước đi xuất sắc (!!)", "great": "nước đi duy nhất giữ thế (!)", "best": "nước tốt nhất",
+            "good": "nước tốt", "inaccuracy": "thiếu chính xác (?!)", "mistake": "sai lầm (?)", "blunder": "sai lầm nghiêm trọng (??)",
+            "mate": "chiếu hết", "book": "nước khai cuộc theo sách"}
+MOTIF_VI = {"fork": "đòn đôi (chĩa đôi)", "pin": "đòn ghim", "skewer": "đòn xiên", "sacrifice": "thí quân",
+            "discovered_check": "chiếu mở", "discovered_attack": "tấn công mở", "double_check": "chiếu kép",
+            "checkmate": "chiếu hết", "back_rank_mate": "chiếu hết hàng cuối", "smothered_mate": "chiếu hết ngạt",
+            "promotion": "phong cấp", "underpromotion": "phong cấp thấp", "en_passant": "bắt tốt qua đường", "castling": "nhập thành"}
+# words in narration -> motif that must be present near the anchor ply
+KEYWORDS = [
+    (r"chĩa đôi|đòn đôi|tấn công kép|bắt đôi", {"fork", "double_check"}),
+    (r"\bghim\b|bị ghim|đòn ghim", {"pin"}),
+    (r"\bxiên\b|đòn xiên", {"skewer"}),
+    (r"chiếu mở", {"discovered_check"}),
+    (r"chiếu kép", {"double_check"}),
+    (r"\bthí\b|thí quân|hiến tế|dâng (quân|Mã|Tượng|Xe|Hậu)", {"sacrifice"}),
+    (r"chiếu hết", {"checkmate"}),
+    (r"phong cấp|phong Hậu", {"promotion", "underpromotion"}),
+    (r"qua đường", {"en_passant"}),
+    (r"nhập thành", {"castling"}),
+]
+SQUARE_RE = re.compile(r"\b([a-h][1-8])\b")
+
+SYSTEM = """Bạn là biên kịch kiêm bình luận viên của kênh YouTube "Đấu Trường Cờ Vua 3D": các quân cờ là chiến binh La Mã
+trong đấu trường Colosseum. Giọng đọc là nam trưởng thành, trầm, điềm tĩnh và hào hùng.
+
+QUY TẮC BẮT BUỘC
+1. Chỉ dựa vào BẢNG DỮ KIỆN. Không tự nghĩ ra nước đi, biến, đánh giá hay chiến thuật. Chỉ gọi tên một chiến thuật
+   (đòn đôi, ghim, xiên, thí quân, chiếu mở, chiếu kép, chiếu hết, phong cấp...) khi nó có trong cột "motifs" của đúng nước đó
+   hoặc của nước liền kề. Không dùng chữ "thí" hay "hy sinh" theo nghĩa bóng.
+2. Chỉ nhắc tới ô cờ (vd e4, f7) có trong nước đi hoặc biến được cung cấp quanh thời điểm đó.
+3. Đánh giá chỉ được diễn đạt bằng con số trong bảng (lợi thế tính bằng "tốt", hoặc "cơ hội thắng" %). Không nói Elo, không
+   nói đấu sĩ nào thông minh hơn: mọi đấu sĩ đều là nhân vật hư cấu do cùng một engine Stockfish điều khiển, chỉ khác sở thích
+   khai cuộc và ngân sách tính toán (hạng S/A/B/C).
+4. Viết cho máy đọc (TTS): không dùng ký hiệu như Nf3, +, #, !!, ?!. Gọi nước đi bằng lời: "Mã nhảy f3", "Tượng ăn Mã ở f6",
+   "Xe chiếu ở e8". Ô cờ viết liền như e4, f7. Số viết bằng chữ số. Mỗi câu ngắn, rõ, tối đa khoảng 40 chữ.
+5. Tỉ lệ nội dung: khoảng 60% phân tích chiến thuật (beat "tactical"), 25% kể chuyện La Mã (beat "story": đấu trường, khán
+   giả, quân đoàn, hoàng đế, vinh quang), 15% cao trào hùng tráng (beat "epic"). Không bạo lực máu me.
+6. Tiếng Việt chuẩn, tự nhiên, không lặp từ sáo rỗng. Không chào hỏi lặp lại."""
+
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "lines": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "anchor": {"type": "string", "enum": ["intro", "ply", "outro"]},
+                    "ply": {"type": "integer"},
+                    "beat": {"type": "string", "enum": ["tactical", "story", "epic"]},
+                    "text": {"type": "string"},
+                },
+                "required": ["anchor", "ply", "beat", "text"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["lines"],
+    "additionalProperties": False,
+}
+
+
+def pawns(cp):
+    return None if cp is None else round(cp / 100, 2)
+
+
+def fact_sheet(an: dict, meta: dict, focus_plies: set[int], max_plain: int = 400) -> str:
+    rows = []
+    for p in an["plies"]:
+        side = "Trắng" if p["side"] == "white" else "Đen"
+        wcp = p.get("white_cp_after")
+        wm = p.get("white_mate_after")
+        ev = f"chiếu hết sau {abs(wm)} nước cho {'Trắng' if wm > 0 else 'Đen'}" if wm else (f"{pawns(wcp):+} tốt (dương = Trắng hơn)" if wcp is not None else "?")
+        line = {"ply": p["ply"], "nước": f"{(p['ply'] + 1) // 2}{'.' if p['side'] == 'white' else '...'} {p['san']}", "bên": side,
+                "mô tả": describe(p), "nhãn": LABEL_VI.get(p["label"], p["label"]), "đánh giá sau nước": ev,
+                "cơ hội thắng của bên đi (%)": p["wp_played"],
+                "motifs": [MOTIF_VI.get(m["type"], m["type"]) + " " + json.dumps(m["evidence"], ensure_ascii=False) for m in p["motifs"]]}
+        if p["ply"] in focus_plies:
+            line["nước tốt nhất theo engine"] = p["best_san"]
+            line["biến tốt nhất"] = " ".join(p["best_pv_san"][:6])
+            line["mất cơ hội thắng (%)"] = p["wp_loss"]
+            if p.get("hanging_after"):
+                line["quân bị bỏ ngỏ sau nước này"] = p["hanging_after"]
+            line["TRỌNG ĐIỂM"] = True
+        rows.append(line)
+    head = {"Trắng": meta.get("white"), "Đen": meta.get("black"), "kết quả": meta.get("result"), "kết thúc": meta.get("termination"),
+            "engine": an.get("engine"), "phân tích": an.get("settings", {}), "ghi chú đấu sĩ": meta.get("players_note", "")}
+    return "BẢNG DỮ KIỆN (JSON)\n" + json.dumps({"ván": head, "các nước": rows}, ensure_ascii=False)
+
+
+def describe(p: dict) -> str:
+    b = chess.Board(p["fen_before"]) if p.get("fen_before") else None
+    if b is None:
+        return p["san"]
+    mv = chess.Move.from_uci(p["uci"])
+    pc = b.piece_at(mv.from_square)
+    name = PIECE_VI[pc.symbol().lower()]
+    to = chess.square_name(mv.to_square)
+    if b.is_castling(mv):
+        s = "nhập thành cánh Vua" if b.is_kingside_castling(mv) else "nhập thành cánh Hậu"
+    elif b.is_capture(mv):
+        cap = b.piece_at(mv.to_square) or chess.Piece(chess.PAWN, not b.turn)
+        s = f"{name} {chess.square_name(mv.from_square)} ăn {PIECE_VI[cap.symbol().lower()]} ở {to}"
+    else:
+        s = f"{name} từ {chess.square_name(mv.from_square)} đến {to}"
+    if mv.promotion:
+        s += f", phong {PIECE_VI[chess.piece_symbol(mv.promotion)]}"
+    b.push(mv)
+    if b.is_checkmate():
+        s += ", chiếu hết"
+    elif b.is_check():
+        s += ", chiếu"
+    return s
+
+
+def _allowed(an: dict, ply: int, window: int = 2) -> tuple[set[str], set[str]]:
+    motifs, squares = set(), set()
+    for p in an["plies"]:
+        if abs(p["ply"] - ply) <= window:
+            motifs |= {m["type"] for m in p["motifs"]}
+            for u in [p["uci"]] + ([p["best_uci"]] if p.get("best_uci") else []):
+                if u:
+                    squares |= {u[:2], u[2:4]}
+            for s in p["best_pv_san"][:6] + p["played_pv"][:6]:
+                squares |= set(SQUARE_RE.findall(s))
+            for m in p["motifs"]:
+                squares |= set(SQUARE_RE.findall(json.dumps(m["evidence"])))
+            for h in p.get("hanging_after") or []:
+                squares.add(h["square"])
+    for p in an["plies"]:  # played_pv stored as uci
+        if abs(p["ply"] - ply) <= window:
+            for u in p["played_pv"][:6]:
+                if len(u) >= 4:
+                    squares |= {u[:2], u[2:4]}
+    return motifs, squares
+
+
+def validate(lines: list[dict], an: dict) -> list[dict]:
+    issues = []
+    all_motifs = {m["type"] for p in an["plies"] for m in p["motifs"]}
+    last = an["plies"][-1]["ply"] if an["plies"] else 0
+    for i, ln in enumerate(lines):
+        text = ln["text"]
+        if ln["anchor"] == "ply":
+            motifs, squares = _allowed(an, ln["ply"])
+        else:  # intro/outro may summarise the whole game
+            motifs, squares = all_motifs, set().union(*[_allowed(an, p["ply"], 0)[1] for p in an["plies"]]) if an["plies"] else set()
+        for pat, need in KEYWORDS:
+            if re.search(pat, text, flags=re.IGNORECASE) and not (need & motifs):
+                issues.append({"i": i, "kind": "unsupported_tactic", "pattern": pat, "text": text})
+        for s in SQUARE_RE.findall(text):
+            if s not in squares:
+                issues.append({"i": i, "kind": "unsupported_square", "square": s, "text": text})
+        if re.search(r"[A-Z][a-h]?x?[a-h][1-8][+#]?|!!|\?!|\bElo\b", text):
+            issues.append({"i": i, "kind": "notation_or_elo", "text": text})
+        if ln["anchor"] == "ply" and not (1 <= ln["ply"] <= last):
+            issues.append({"i": i, "kind": "bad_anchor", "text": text})
+    return issues
+
+
+def beat_mix(lines: list[dict]) -> dict:
+    tot = sum(len(l["text"]) for l in lines) or 1
+    return {b: round(100 * sum(len(l["text"]) for l in lines if l["beat"] == b) / tot, 1) for b in ("tactical", "story", "epic")}
+
+
+def template_line(p: dict) -> dict:
+    s = describe(p)
+    extra = ""
+    if p["label"] in ("blunder", "mistake") and p.get("best_san"):
+        extra = f" Engine cho rằng nước tốt hơn là một nước khác, cơ hội thắng giảm {p['wp_loss']:.0f} phần trăm."
+    if p["motifs"]:
+        extra += " Đây là " + ", ".join(MOTIF_VI.get(m["type"], m["type"]) for m in p["motifs"][:2]) + "."
+    return {"anchor": "ply", "ply": p["ply"], "beat": "tactical", "text": (s[0].upper() + s[1:] + "." + extra).strip(), "source": "template"}
+
+
+def write(an: dict, meta: dict, key_plies: list[int], *, target_words: int, style_note: str = "", label: str = "",
+          effort: str = "medium", max_tokens: int = 24000) -> dict:
+    focus = set(key_plies)
+    sheet = fact_sheet(an, meta, focus)
+    ask = (f"{sheet}\n\nYÊU CẦU: Viết lời bình cho toàn bộ video ván cờ này, khoảng {target_words} chữ tiếng Việt tổng cộng.\n"
+           f"- 1 đến 3 câu mở đầu (anchor intro, ply 0) giới thiệu đấu trường và hai đấu sĩ.\n"
+           f"- Các TRỌNG ĐIỂM ({sorted(focus)}) cần 3-6 câu mỗi điểm: nước đi, vì sao, nước tốt nhất/biến theo engine nếu khác.\n"
+           f"- Các nước bình thường: bình luận ngắn cho khoảng một phần ba số nước, gom ý theo giai đoạn (khai cuộc, trung cuộc, tàn cuộc).\n"
+           f"- Kết (anchor outro, ply 0): tổng kết kết quả bằng dữ kiện, mời khán giả theo dõi kênh.\n"
+           f"- Mỗi dòng gắn với đúng ply mà nó bình luận. Thứ tự dòng theo thời gian.\n{style_note}")
+    try:
+        data, res = cc.ask_json("commentary", SYSTEM, ask, SCHEMA, max_tokens=max_tokens, effort=effort, label=label or "commentary")
+        lines = data["lines"]
+        src = {"model": res.model, "cost_usd": res.cost_usd, "cached": res.cached}
+    except (cc.ApiUnavailable, cc.BudgetExceeded) as e:
+        lines = [template_line(p) for p in an["plies"] if p["ply"] in focus or p["label"] in ("mate",)]
+        src = {"model": "offline-template", "reason": str(e)}
+    issues = validate(lines, an)
+    repaired = 0
+    if issues and src.get("model") != "offline-template":
+        bad = sorted({x["i"] for x in issues})
+        req = {"lines_to_fix": [{"i": i, **lines[i]} for i in bad], "violations": issues}
+        rsys = ("Bạn sửa lời bình cờ vua cho khớp dữ kiện. Giữ nguyên anchor/ply/beat, sửa 'text' để bỏ mọi chiến thuật hoặc ô cờ "
+                "không có trong dữ kiện; không thêm ký hiệu cờ. Trả về đúng các dòng đã sửa.")
+        rs = {"type": "object", "properties": {"fixed": {"type": "array", "items": {"type": "object", "properties": {"i": {"type": "integer"}, "text": {"type": "string"}},
+              "required": ["i", "text"], "additionalProperties": False}}}, "required": ["fixed"], "additionalProperties": False}
+        try:
+            fx, _ = cc.ask_json("fact_check", rsys, sheet + "\n\n" + json.dumps(req, ensure_ascii=False), rs, max_tokens=6000, effort="low", label=(label or "commentary") + ":repair")
+            for f in fx["fixed"]:
+                if 0 <= f["i"] < len(lines):
+                    lines[f["i"]]["text"] = f["text"]
+                    repaired += 1
+        except (cc.ApiUnavailable, cc.BudgetExceeded):
+            pass
+        issues2 = validate(lines, an)
+        drop = {x["i"] for x in issues2}
+        by_ply = {p["ply"]: p for p in an["plies"]}
+        new = []
+        for i, ln in enumerate(lines):
+            if i in drop:
+                if ln["anchor"] == "ply" and ln["ply"] in by_ply:
+                    new.append(template_line(by_ply[ln["ply"]]))
+            else:
+                new.append(ln)
+        lines = new
+    final_issues = validate(lines, an)
+    return {"lines": lines, "source": src, "issues_initial": issues, "repaired": repaired, "issues_final": final_issues,
+            "beat_mix_pct": beat_mix(lines), "words": sum(len(l["text"].split()) for l in lines)}

@@ -1,0 +1,148 @@
+// Entry point of the deterministic arena page. The capture script calls:
+//   await window.setup(episode)  -> builds scene for that episode (16:9 or 9:16)
+//   window.renderAt(t)           -> renders the frame at time t (seconds), returns JPEG data URL
+// No requestAnimationFrame loop, no wall clock, no Math.random: frames are reproducible.
+import * as THREE from 'three';
+import { buildEnvironment, ENVIRONMENTS } from './environment.js';
+import { buildBoard } from './board.js';
+import { buildCharacter, PALETTES, PIECE_NAMES } from './characters.js';
+import { Choreographer } from './choreo.js';
+import { CameraDirector, SHOT_TYPES } from './camera.js';
+import { HUD } from './hud.js';
+import { FX } from './fx.js';
+import { CLIPS, toAnimationClip, samplePose, applyPose, clipFor } from './clips.js';
+import { sqToVec, seg, smooth, clamp } from './util.js';
+
+let S = null;
+
+function piecewise(track, t, def) {
+  if (!track || !track.length) return def;
+  if (t <= track[0][0]) return track[0][1];
+  for (let i = 0; i < track.length - 1; i++) {
+    const [t0, v0] = track[i], [t1, v1] = track[i + 1];
+    if (t <= t1) return v0 + (v1 - v0) * smooth((t - t0) / Math.max(1e-6, t1 - t0));
+  }
+  return track[track.length - 1][1];
+}
+
+window.setup = async function (ep) {
+  const W = ep.width || 1920, H = ep.height || 1080;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: ep.antialias !== false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(1);
+  renderer.setSize(W, H, false);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = ep.shadows !== false;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  const scene = new THREE.Scene();
+  const env = buildEnvironment(scene, renderer, ep.env || 'colosseum', ep.tune || {});
+  renderer.toneMappingExposure = ep.exposure || env.def.exposure;
+  const board = buildBoard();
+  scene.add(board.group);
+  const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 6000);
+  const director = new CameraDirector(camera, W / H);
+  const fx = new FX(scene);
+  fx.setScale(H, director.baseFov);
+
+  const chars = {};
+  for (const p of ep.pieces || []) {
+    const ch = buildCharacter(p.type, p.color, { lods: ep.lods !== false });
+    ch.id = p.id;
+    chars[p.id] = ch;
+    scene.add(ch.object);
+    if (p.square) ch.object.position.copy(sqToVec(p.square));
+  }
+  const choreo = new Choreographer(ep, chars, fx, PALETTES);
+  const hud = new HUD(W, H, ep.hud || {});
+  S = { ep, W, H, renderer, scene, env, board, camera, director, fx, chars, choreo, hud, canvas };
+  // warm-up: compile every shader once so the first captured frame is not special
+  renderer.compile(scene, camera);
+  window.ready = true;
+  return { pieces: Object.keys(chars).length, env: ep.env || 'colosseum', triangles: renderer.info.render.triangles };
+};
+
+function shotAt(t) {
+  const shots = S.ep.shots || [];
+  for (const s of shots) if (t >= s.t0 && t < s.t1) return s;
+  return shots.length ? shots[shots.length - 1] : { t0: 0, t1: 1, shot: 'broadcast_white', params: {} };
+}
+
+function overlaysAt(t) {
+  const out = [];
+  for (const o of S.ep.overlays || []) {
+    if (t < o.t0 || t > o.t1) continue;
+    const f = clamp((t - o.t0) / 0.25) * clamp((o.t1 - t) / 0.25);
+    out.push({ ...o, opacity: (o.opacity ?? (o.type === 'arrow' ? 0.82 : 0.45)) * f });
+  }
+  return out;
+}
+
+window.renderAt = function (t, quality = 0.9) {
+  const { renderer, scene, camera, director, env, board, fx, choreo, hud } = S;
+  env.update(t);
+  if (env.crowd) env.crowd.uCrowd.value = piecewise(S.ep.crowd, t, 0.15);
+  choreo.apply(t);
+  board.setOverlays(overlaysAt(t));
+  fx.update(t);
+  const s = shotAt(t);
+  const u = (t - s.t0) / Math.max(1e-6, s.t1 - s.t0);
+  const ctx = { piecePos: (id) => (id && S.chars[id] && S.chars[id].object.visible) ? S.chars[id].object.position.clone() : null };
+  director.apply(s.shot, u, s.t1 - s.t0, s.params || {}, ctx);
+  renderer.render(scene, camera);
+  const out = hud.compose(renderer.domElement, t);
+  const cov = director.boardCoverage();
+  window.lastStats = { t, shot: s.shot, boardInside: cov.inside, boardArea: cov.area, triangles: renderer.info.render.triangles, calls: renderer.info.render.calls };
+  return out.toDataURL('image/jpeg', quality);
+};
+
+// ---------- character library tools (gallery stills + GLB export) ----------
+window.setupGallery = async function ({ width = 1920, height = 1080, env = 'colosseum', mode = 'lineup' } = {}) {
+  const pieces = [];
+  const types = ['r', 'n', 'b', 'q', 'k', 'p'];
+  types.forEach((t, i) => { pieces.push({ id: 'w' + t, type: t, color: 'w', square: 'abcdefgh'[i + 1] + '3' }); pieces.push({ id: 'b' + t, type: t, color: 'b', square: 'abcdefgh'[i + 1] + '6' }); });
+  const ep = { width, height, env, pieces, plies: [], duration: 10, shots: [{ t0: 0, t1: 100, shot: 'broadcast_white', params: {} }], hud: { plates: false, brand: false } };
+  return window.setup(ep);
+};
+
+window.posePieces = function (clipName, t) {
+  for (const ch of Object.values(S.chars)) applyPose(ch, samplePose(clipFor(ch.type, clipName), t));
+};
+
+window.renderCustom = function (pos, tgt, fov, quality = 0.92) {
+  const { renderer, scene, camera } = S;
+  camera.position.set(...pos); camera.fov = fov; camera.lookAt(new THREE.Vector3(...tgt)); camera.updateProjectionMatrix();
+  renderer.render(scene, camera);
+  return renderer.domElement.toDataURL('image/jpeg', quality);
+};
+
+window.libraryManifest = async function () {
+  const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js');
+  const out = [];
+  for (const color of ['w', 'b']) for (const type of ['p', 'n', 'b', 'r', 'q', 'k']) {
+    const ch = buildCharacter(type, color, { lods: true });
+    const clips = [];
+    const names = type === 'n' ? Object.keys(CLIPS.horse) : Object.keys(CLIPS.human);
+    for (const n of names) clips.push(toAnimationClip(clipFor(type, n), type));
+    clips.push(toAnimationClip(clipFor(type, 'attack'), type));
+    // export LOD0 only (with skeleton + clips) as the interchange GLB
+    const scene = new THREE.Scene();
+    const root = new THREE.Group(); root.name = `CHR_${color.toUpperCase()}_${type.toUpperCase()}`;
+    root.add(ch.skeleton.bones[0]); root.add(ch.meshes[0]);
+    scene.add(root);
+    const glb = await new GLTFExporter().parseAsync(scene, { binary: true, animations: clips, onlyVisible: false });
+    const bytes = new Uint8Array(glb);
+    let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    out.push({
+      type, color, name_vi: PIECE_NAMES[type].vi, name_en: PIECE_NAMES[type].en, palette: PALETTES[color].name,
+      bones: ch.skeleton.bones.length, lods: ch.stats, clips: clips.map(c => ({ name: c.name, duration: c.duration, tracks: c.tracks.length })),
+      glb_b64: btoa(bin),
+    });
+  }
+  return out;
+};
+
+window.SHOT_TYPES = SHOT_TYPES;
+window.ENVIRONMENTS = ENVIRONMENTS;
+window.pageReady = true;
