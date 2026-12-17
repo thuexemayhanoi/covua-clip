@@ -1,0 +1,143 @@
+{
+ "video": "out/SH001.mp4",
+ "kind": "short",
+ "id": "SH001",
+ "container": {
+  "codec": "h264",
+  "profile": "High",
+  "pix_fmt": "yuv420p",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "color_primaries": "bt709",
+  "color_transfer": "bt709",
+  "color_space": "bt709",
+  "audio_codec": "aac",
+  "audio_rate": 48000,
+  "audio_channels": 2,
+  "duration_s": 54.2,
+  "size_mb": 22.9,
+  "faststart": true,
+  "problems": [],
+  "pass": true
+ },
+ "loudness": {
+  "integrated_lufs": -14.1,
+  "lra_lu": 2.4,
+  "true_peak_dbtp": -4.5,
+  "pass": true
+ },
+ "black_freeze": {
+  "black_segments": [],
+  "freeze_segments_s": [],
+  "pass": true
+ },
+ "board": {
+  "frames": 1626,
+  "board_visible_pct": 96.7,
+  "board_readable_pct": 92.1,
+  "per_shot": {
+   "establishing": [
+    75,
+    0
+   ],
+   "broadcast_white": [
+    1497,
+    1497
+   ],
+   "king_close": [
+    54,
+    0
+   ]
+  },
+  "target_pct": 85.0,
+  "pass": true
+ },
+ "moves": {
+  "plies": 33,
+  "illegal": [],
+  "matches_record": null,
+  "pass": true
+ },
+ "commentary": {
+  "lines": 11,
+  "validation_errors": [],
+  "pass": true,
+  "words": 139
+ },
+ "vision": {
+  "frames": [
+   {
+    "index": 0,
+    "score": 8,
+    "board_readable": true,
+    "issues": [
+     "Quân hàng 8 (d8, e8, h8) chạm/đè lên nhãn tọa độ cột phía trên",
+     "Khoảng trống lớn giữa bàn cờ và chữ phía dưới, bố cục hơi rời rạc",
+     "Bóng quân cờ đổ dài ra ngoài viền bàn cờ"
+    ]
+   },
+   {
+    "index": 1,
+    "score": 7.5,
+    "board_readable": true,
+    "issues": [
+     "Mũi tên xanh/cam chồng lên quân d7, e7, f6, hơi rối mắt",
+     "Khung PHÂN TÍCH ENGINE dày chữ, chiếm nhiều diện tích",
+     "Phụ đề lặp lại nội dung khung phân tích ('nước đi xuất sắc')",
+     "Quân hàng 8 đè lên nhãn tọa độ"
+    ]
+   },
+   {
+    "index": 2,
+    "score": 7.5,
+    "board_readable": true,
+    "issues": [
+     "Quân Trắng d7 và quân Đen d8 chồng lấn thị giác, khó phân biệt từng quân",
+     "Phụ đề bị cắt câu ('nhưng tự rơi' chưa hết ý)",
+     "Nửa dưới màn hình trống nhiều"
+    ]
+   },
+   {
+    "index": 3,
+    "score": 8,
+    "board_readable": true,
+    "issues": [
+     "Quân d7 có tư thế nghiêng/vũ khí chĩa ra, đọc hơi khó",
+     "Ô highlight b5 nhạt, khó nhận",
+     "Nửa dưới màn hình trống nhiều"
+    ]
+   },
+   {
+    "index": 4,
+    "score": 7,
+    "board_readable": true,
+    "issues": [
+     "Mã Đen c8 có dạng ngựa nằm nghiêng, tràn sang ô c7/b8, khó xác định vị trí ô",
+     "Quân Trắng b8 che nhãn cột 'b'",
+     "Không có phụ đề, nửa dưới trống hoàn toàn"
+    ]
+   },
+   {
+    "index": 5,
+    "score": 8,
+    "board_readable": true,
+    "issues": [
+     "Quân d8 và b8 che nhãn tọa độ cột",
+     "Bóng dài đổ ra ngoài bàn cờ xuống vùng UI",
+     "Khoảng trống giữa bàn cờ và banner kết quả"
+    ]
+   }
+  ],
+  "overall": 7.7,
+  "summary": "Bàn cờ 8x8 rõ, phân biệt phe tốt (vàng vs tím đen), ánh sáng ổn, chữ đọc được và không đè nhau. Lỗi lặp lại: quân hàng 8 che nhãn tọa độ, quân lớn tràn ô (đặc biệt Mã ở khung 4), mũi tên phân tích hơi rối, nửa dưới khung hình thường bỏ trống làm bố cục kém cân đối.",
+  "cost_usd": 0.073717,
+  "model": "claude-opus-5-5",
+  "pass": false
+ },
+ "failed": [
+  "vision"
+ ],
+ "unchecked": [],
+ "verdict": "FAIL"
+}

@@ -1,0 +1,140 @@
+{
+ "video": "out/SH007.mp4",
+ "kind": "short",
+ "id": "SH007",
+ "container": {
+  "codec": "h264",
+  "profile": "High",
+  "pix_fmt": "yuv420p",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "color_primaries": "bt709",
+  "color_transfer": "bt709",
+  "color_space": "bt709",
+  "audio_codec": "aac",
+  "audio_rate": 48000,
+  "audio_channels": 2,
+  "duration_s": 52.4,
+  "size_mb": 25.6,
+  "faststart": true,
+  "problems": [],
+  "pass": true
+ },
+ "loudness": {
+  "integrated_lufs": -14.1,
+  "lra_lu": 4.2,
+  "true_peak_dbtp": -3.9,
+  "pass": true
+ },
+ "black_freeze": {
+  "black_segments": [],
+  "freeze_segments_s": [],
+  "pass": true
+ },
+ "board": {
+  "frames": 1572,
+  "board_visible_pct": 96.6,
+  "board_readable_pct": 91.8,
+  "per_shot": {
+   "establishing": [
+    75,
+    0
+   ],
+   "broadcast_white": [
+    1443,
+    1443
+   ],
+   "king_close": [
+    54,
+    0
+   ]
+  },
+  "target_pct": 85.0,
+  "pass": true
+ },
+ "moves": {
+  "plies": 13,
+  "illegal": [],
+  "matches_record": null,
+  "pass": true
+ },
+ "commentary": {
+  "lines": 8,
+  "validation_errors": [],
+  "pass": true,
+  "words": 94
+ },
+ "vision": {
+  "frames": [
+   {
+    "index": 0,
+    "score": 8,
+    "board_readable": true,
+    "issues": [
+     "Nửa dưới khung hình (dưới bàn cờ) nhiều khoảng trống nền đá, chỉ có chữ",
+     "Bóng đổ của quân cờ dài, tràn ra ngoài bàn cờ, hơi rối mắt",
+     "Nhãn tọa độ hàng 8 (a–h) bị đầu quân Đen che một phần"
+    ]
+   },
+   {
+    "index": 1,
+    "score": 7,
+    "board_readable": true,
+    "issues": [
+     "Thẻ nước đi '2. Nf3' mờ/trong suốt (đang fade), khó đọc",
+     "Nửa dưới màn hình trống hoàn toàn, bố cục mất cân đối",
+     "Highlight d7→d6 (mũi tên tím) không khớp với thẻ nước đi Nf3 hiển thị cùng lúc, gây khó hiểu"
+    ]
+   },
+   {
+    "index": 2,
+    "score": 8,
+    "board_readable": true,
+    "issues": [
+     "Nửa dưới màn hình nhiều khoảng trống",
+     "Bóng đổ dài phủ lên một số ô, giảm độ tương phản"
+    ]
+   },
+   {
+    "index": 3,
+    "score": 7,
+    "board_readable": true,
+    "issues": [
+     "Nửa dưới màn hình trống, không có phụ đề",
+     "Biểu tượng quân bị bắt (ô nhỏ cạnh thẻ Legall) rất nhỏ, khó nhận biết",
+     "Ô highlight hồng g4 nhạt, khó thấy"
+    ]
+   },
+   {
+    "index": 4,
+    "score": 7,
+    "board_readable": true,
+    "issues": [
+     "Nửa dưới màn hình trống",
+     "Thanh đánh giá hiển thị 'M1' nhưng thanh đầy, có thể gây nhầm",
+     "Biểu tượng quân bị bắt nhỏ, khó đọc"
+    ]
+   },
+   {
+    "index": 5,
+    "score": 8,
+    "board_readable": true,
+    "issues": [
+     "Mã trắng ở d5 hơi chồng lên vùng tốt Đen d6 về mặt thị giác (góc nhìn), trông như xuyên nhau nhẹ",
+     "Bóng đổ dài tràn khỏi bàn cờ"
+    ]
+   }
+  ],
+  "overall": 7.5,
+  "summary": "Bàn cờ 8x8 rõ ràng, tọa độ đọc được, hai phe phân biệt tốt (vàng/ngà vs thép đen/tím), ánh sáng ổn, không có nội dung bạo lực. Điểm yếu chính: bố cục dọc để trống nhiều nửa dưới màn hình ở các khung giữa, thẻ nước đi ở khung 1 bị mờ và không khớp với highlight, biểu tượng quân bị bắt quá nhỏ, bóng đổ dài gây rối và một chút chồng lấn giữa quân ở khung cuối.",
+  "cost_usd": 0.073977,
+  "model": "claude-opus-5-5",
+  "pass": false
+ },
+ "failed": [
+  "vision"
+ ],
+ "unchecked": [],
+ "verdict": "FAIL"
+}

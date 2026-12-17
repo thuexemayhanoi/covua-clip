@@ -1,0 +1,143 @@
+{
+ "video": "out/SH002.mp4",
+ "kind": "short",
+ "id": "SH002",
+ "container": {
+  "codec": "h264",
+  "profile": "High",
+  "pix_fmt": "yuv420p",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "color_primaries": "bt709",
+  "color_transfer": "bt709",
+  "color_space": "bt709",
+  "audio_codec": "aac",
+  "audio_rate": 48000,
+  "audio_channels": 2,
+  "duration_s": 54.5,
+  "size_mb": 24.1,
+  "faststart": true,
+  "problems": [],
+  "pass": true
+ },
+ "loudness": {
+  "integrated_lufs": -14.1,
+  "lra_lu": 2.4,
+  "true_peak_dbtp": -1.1,
+  "pass": true
+ },
+ "black_freeze": {
+  "black_segments": [],
+  "freeze_segments_s": [],
+  "pass": true
+ },
+ "board": {
+  "frames": 1635,
+  "board_visible_pct": 96.7,
+  "board_readable_pct": 92.1,
+  "per_shot": {
+   "establishing": [
+    75,
+    0
+   ],
+   "broadcast_white": [
+    1506,
+    1506
+   ],
+   "king_close": [
+    54,
+    0
+   ]
+  },
+  "target_pct": 85.0,
+  "pass": true
+ },
+ "moves": {
+  "plies": 45,
+  "illegal": [],
+  "matches_record": null,
+  "pass": true
+ },
+ "commentary": {
+  "lines": 8,
+  "validation_errors": [],
+  "pass": true,
+  "words": 147
+ },
+ "vision": {
+  "frames": [
+   {
+    "index": 0,
+    "score": 7.5,
+    "board_readable": true,
+    "issues": [
+     "Góc nhìn top-down gần như phẳng, thiếu chiều sâu điện ảnh",
+     "Quân cờ nhỏ, khó phân biệt loại quân (Mã/Tượng/Xe) ở kích thước điện thoại",
+     "Bóng đổ dài tràn ra ngoài bàn cờ trông hơi rối",
+     "Nửa dưới khung hình chủ yếu là nền đá trống"
+    ]
+   },
+   {
+    "index": 1,
+    "score": 7.5,
+    "board_readable": true,
+    "issues": [
+     "Hiệu ứng hạt lấp lánh ở a1 che bớt quân Hậu Đen",
+     "Quân cờ nhỏ, khó nhận diện loại quân",
+     "Khoảng trống lớn ở nửa dưới màn hình"
+    ]
+   },
+   {
+    "index": 2,
+    "score": 7.5,
+    "board_readable": true,
+    "issues": [
+     "Quân Mã ở a6 nhô lên đè sang ô a7/quân lân cận do góc nhìn",
+     "Phụ đề 'Sau nước Mã,' bị cắt câu, thiếu ngữ cảnh",
+     "Nửa dưới khung hình trống"
+    ]
+   },
+   {
+    "index": 3,
+    "score": 6.5,
+    "board_readable": true,
+    "issues": [
+     "Quân Vua Đen ở d8 bị đè lên nhãn tọa độ cột 'd'/'e' trên viền bàn cờ",
+     "Quân Trắng ở g7 chồng hình lên quân Đen g8, khó đọc",
+     "Không có phụ đề, nửa dưới màn hình hoàn toàn trống"
+    ]
+   },
+   {
+    "index": 4,
+    "score": 7,
+    "board_readable": true,
+    "issues": [
+     "Thẻ nước đi '22... Nxf6' bị mờ/trong suốt, độ tương phản thấp",
+     "Mũi tên vàng nhạt khó thấy trên ô cờ",
+     "Quân ở hàng 8 đè lên nhãn tọa độ cột"
+    ]
+   },
+   {
+    "index": 5,
+    "score": 8,
+    "board_readable": true,
+    "issues": [
+     "Quân hàng 8 vẫn đè lên nhãn tọa độ",
+     "Phụ đề 'ở nước thứ 23.' bị cắt câu",
+     "Quân cờ nhỏ, khó nhận diện loại"
+    ]
+   }
+  ],
+  "overall": 7.3,
+  "summary": "Bàn cờ 8x8 rõ, tọa độ đọc được, hai phe phân biệt tốt (đế vàng vs đế đen viền tím), ánh sáng ổn, không cháy sáng hay quá tối, không có máu me. Điểm yếu: góc camera gần top-down nên thiếu tính điện ảnh, quân cờ nhỏ khó nhận loại, quân hàng 8 và hàng 7 chồng lên nhau và đè nhãn tọa độ, có khoảng trống lớn ở nửa dưới màn hình, phụ đề đôi khi bị cắt câu, và thẻ nước đi ở khung 4 bị mờ.",
+  "cost_usd": 0.075297,
+  "model": "claude-opus-5-5",
+  "pass": false
+ },
+ "failed": [
+  "vision"
+ ],
+ "unchecked": [],
+ "verdict": "FAIL"
+}
