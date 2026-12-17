@@ -90,3 +90,10 @@ def test_short_form_landscape_push_keeps_board():
     assert ep["duration"] < 75   # short-form rules apply
     pushes = [s for s in ep["shots"] if s["shot"] == "dolly_in"]
     assert pushes and all(s["params"].get("depth") == E.SHORT_PUSH for s in pushes)
+
+
+def test_plans_ask_for_near_edge_coordinates():
+    ep = E.build(_short_game(), {"aspect": "16:9", "env": "colosseum"})
+    assert ep["coords"] == "near"
+    js = (Path(__file__).parent.parent / "web/arena/js/main.js").read_text()
+    assert "ep.coords === 'near'" in js and "nearCoords" in (Path(__file__).parent.parent / "web/arena/js/board.js").read_text()

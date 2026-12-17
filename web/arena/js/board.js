@@ -81,9 +81,9 @@ function coordLabels() {
   const y = 0.2, e = 4.26;
   for (let i = 0; i < 8; i++) {
     const x = -3.5 + i;                       // file a..h  (sqToXZ: a-file at x=-3.5)
-    for (const z of [e, -e]) { const s = labelSprite(FILES[i]); s.position.set(x, y, z); grp.add(s); }
+    for (const z of [e, -e]) { const s = labelSprite(FILES[i]); s.position.set(x, y, z); s.userData.fileEdge = Math.sign(z); grp.add(s); }
     const z = 3.5 - i;                        // rank 1..8 (rank 1 at z=+3.5, nearest the white camera)
-    for (const xx of [-e, e]) { const s = labelSprite(String(i + 1)); s.position.set(xx, y, z); grp.add(s); }
+    for (const xx of [-e, e]) { const s = labelSprite(String(i + 1)); s.position.set(xx, y, z); s.userData.rankEdge = Math.sign(xx); grp.add(s); }
   }
   return grp;
 }
@@ -107,7 +107,8 @@ export function buildBoard() {
   squares.position.y = 0.002;
   squares.receiveShadow = true;
   group.add(squares);
-  group.add(coordLabels());
+  const coords = coordLabels();
+  group.add(coords);
 
   // highlight tiles (pool) and arrows (created on demand, cached by key)
   const hlGeom = new THREE.PlaneGeometry(0.96, 0.96);
@@ -165,5 +166,16 @@ export function buildBoard() {
     }
     for (; h < highlights.length; h++) highlights[h].visible = false;
   }
-  return { group, setOverlays };
+  // chess-diagram convention: one row of file letters and one column of rank numbers, on the edges nearest the
+  // camera. The far row is drawn over the rank-8 figures from most angles (QA vision: "labels over the pieces' feet").
+  // An edge is dropped only when the camera clearly faces it from the other side.
+  function nearCoords(cam) {
+    const ax = Math.abs(cam.x), az = Math.abs(cam.z);
+    for (const sp of coords.children) {
+      const fe = sp.userData.fileEdge, re = sp.userData.rankEdge;
+      if (fe) sp.visible = !(az > 0.5 * ax && fe !== Math.sign(cam.z));
+      else if (re) sp.visible = !(ax > 0.5 * az && re !== Math.sign(cam.x));
+    }
+  }
+  return { group, setOverlays, nearCoords };
 }

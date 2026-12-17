@@ -231,6 +231,8 @@ def build(record: dict, plan: dict | None = None) -> dict:
     duration = round(t + float(plan.get("outro_s", 4.0)), 3)
     ep = {
         "id": plan.get("id", "EP_TEST"), "fps": fps, "width": W, "height": H, "aspect": "9:16" if portrait else "16:9",
+        # coordinates on the edges nearest the camera only (renderer: board.nearCoords; CAMERA_BIBLE "Tọa độ")
+        "coords": "near",
         "env": plan.get("env", "colosseum"), "duration": duration, "start_fen": record["start_fen"], "final_fen": final_fen,
         "pieces": pieces, "plies": plies, "overlays": overlays + plan.get("overlays", []),
         "hud": {"white": record.get("white", {}), "black": record.get("black", {}), "event": plan.get("event", ""),

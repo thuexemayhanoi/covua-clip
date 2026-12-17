@@ -90,6 +90,7 @@ window.renderAt = function (t, quality = 0.9) {
   const u = (t - s.t0) / Math.max(1e-6, s.t1 - s.t0);
   const ctx = { piecePos: (id) => (id && S.chars[id] && S.chars[id].object.visible) ? S.chars[id].object.position.clone() : null };
   director.apply(s.shot, u, s.t1 - s.t0, s.params || {}, ctx);
+  if (S.ep.coords === 'near') board.nearCoords(camera.position);
   renderer.render(scene, camera);
   const out = hud.compose(renderer.domElement, t);
   const cov = director.boardCoverage();

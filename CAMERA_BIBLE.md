@@ -66,7 +66,7 @@ Lần QA đầu của SH001 đo được độ phủ bàn cờ 64,5% và Vision 
 - Bảng phân tích engine ở y = 0,855H.
 - Thẻ tiêu đề và thẻ kết quả ở y = 0,885H, có dải nền tối.
   - Thẻ kết quả thay chỗ bảng phân tích cuối, không vẽ đè lên nó.
-- Ký hiệu tọa độ là 32 sprite đứng, luôn quay về máy quay và được vẽ đè lên quân. Nếu không, các nhân vật hàng 8 che chữ cột ở mép xa.
+- Ký hiệu tọa độ: xem mục "Tọa độ" bên dưới (áp dụng cho mọi khung hình).
 
 ### Thẻ tiêu đề 16:9
 
@@ -77,6 +77,18 @@ Lần QA đầu của SH001 đo được độ phủ bàn cờ 64,5% và Vision 
 - Thứ tự mở đầu: hook (0,2–3,1 s) rồi mới đến tiêu đề.
   - Trước đây hook nằm dưới tiêu đề nên không bao giờ hiện, vì HUD chỉ vẽ một thẻ mỗi lúc.
   - `tests/test_episode.py` kiểm tra các thẻ không trùng thời gian.
+
+### Tọa độ
+
+- 32 sprite chữ đứng, luôn quay về máy quay, được vẽ đè lên quân.
+- Từ bản kế hoạch có `coords: "near"` (mọi bản kế hoạch mới), mỗi khung chỉ hiện hàng chữ cột và cột số hàng ở mép gần máy quay. Đây là quy ước của biểu đồ cờ.
+  - Một mép chỉ bị ẩn khi máy quay nhìn rõ từ phía đối diện. Hình chiếu trục kia phải nhỏ hơn một nửa thì mới ẩn mép đó.
+  - Vì vậy góc `broadcast` giữ cả hai cột số hàng. Góc nhìn ngang giữ cả hai hàng chữ cột.
+- Lý do: QA vision EP001 ghi ở 3/6 khung "nhãn tọa độ hàng 8 đè lên chân quân Đen".
+  - Vẽ dưới quân thì nhân vật hàng 8 che chữ (lỗi cũ ở 9:16).
+  - Vẽ đè lên quân thì chữ dính vào chân quân.
+  - Bỏ mép xa giải quyết được cả hai.
+- Đã kiểm tra bằng ảnh tĩnh ở bốn góc: `broadcast`, `side_h`, `orbit` và 9:16.
 
 ## Đo độ phủ bàn cờ (mục tiêu 85–90% thời lượng)
 
