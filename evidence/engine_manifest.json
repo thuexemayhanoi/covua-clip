@@ -1,0 +1,29 @@
+{
+ "engine": "Stockfish 19",
+ "tag": "sf_19",
+ "source": "https://github.com/official-stockfish/Stockfish",
+ "source_commit": "edb0d9db6731067ec50ce619ff372b463bc4dd5d",
+ "license": "GPL-3.0 (engine and default NNUE network distributed with it)",
+ "binary_sha256": "1d75109e4bc99bdd07f09915c5f625d50d080d4d7192dcbb239e9c12faabddaa",
+ "binary_bytes": 99130520,
+ "compiler_info": [
+  "Stockfish 19 by the Stockfish developers (see AUTHORS file)",
+  "",
+  "Compiled by                : g++ (GNUC) 13.3.0 on Linux",
+  "Compilation architecture   : x86-64-vnni512",
+  "Compilation settings       : 64bit VNNI AVX512 BMI2 AVX2 SSE41 SSSE3 SSE2 POPCNT",
+  "Compiler __VERSION__ macro : 13.3.0"
+ ],
+ "arch": "x86-64-vnni512",
+ "nets": [
+  {
+   "file": "nn-1a298aa575a0.nnue",
+   "present": true,
+   "sha256": "1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2",
+   "bytes": 98511183,
+   "name_matches_sha": true
+  }
+ ],
+ "nets_embedded_in_binary": true,
+ "ok": true
+}
