@@ -1,11 +1,11 @@
 # API_COST — chi phí Claude API
 
-Sinh tự động bởi `python studio.py report` lúc 2026-12-17 11:05 UTC từ `evidence/api_cost_ledger.jsonl`.
+Sinh tự động bởi `python studio.py report` lúc 2026-12-17 12:53 UTC từ `evidence/api_cost_ledger.jsonl`.
 
 ## Ngân sách
 
 - `API_BUDGET_USD` hiện tại: **$5.00**. Đây là mặc định trong mã vì chủ repository chưa cấp con số; đổi bằng biến môi trường hoặc GitHub Actions variable `API_BUDGET_USD`. Không có chế độ không giới hạn.
-- Đã chi: **$0.9863** (19.7% ngân sách) qua 23 lần gọi (1 lần lấy từ bộ nhớ đệm đĩa, $0).
+- Đã chi: **$1.6056** (32.1% ngân sách) qua 37 lần gọi (1 lần lấy từ bộ nhớ đệm đĩa, $0).
 - Trước mỗi lần gọi, client ước tính chi phí tối đa; nếu vượt phần còn lại thì từ chối gọi.
 - Khóa API chỉ đọc từ `ANTHROPIC_API_KEY` (biến môi trường / GitHub Secret); không ghi vào mã, log hay artifact.
 - Không dùng API tạo video trả phí. Render 100% CPU cục bộ.
@@ -16,9 +16,9 @@ Sinh tự động bởi `python studio.py report` lúc 2026-12-17 11:05 UTC từ
 |---|---|---|---|---|---|---|
 | commentary | `claude-opus-5-5` | 9 | 1 | 66,765 | 27,309 | $0.7009 |
 | fact_check | `claude-haiku-5-5` | 6 | 0 | 42,924 | 3,682 | $0.0061 |
-| seo | `claude-haiku-5-5` | 3 | 0 | 4,200 | 7,500 | $0.0042 |
+| seo | `claude-haiku-5-5` | 8 | 0 | 11,208 | 20,880 | $0.0117 |
 | simple | `claude-haiku-5-5` | 1 | 0 | 67 | 29 | $0.0000 |
-| vision_qa | `claude-opus-5-5` | 4 | 0 | 45,670 | 4,489 | $0.2751 |
+| vision_qa | `claude-opus-5-5` | 13 | 0 | 150,580 | 13,801 | $0.8869 |
 
 ## Nhật ký
 
@@ -47,6 +47,20 @@ Sinh tự động bởi `python studio.py report` lúc 2026-12-17 11:05 UTC từ
 | 2026-12-17 10:30 UTC | vision_qa:SH001 | vision_qa | `claude-opus-5-5` | không | $0.0733 |
 | 2026-12-17 10:31 UTC | seo:SH001 | seo | `claude-haiku-5-5` | không | $0.0014 |
 | 2026-12-17 10:55 UTC | vision_qa:SH001 | vision_qa | `claude-opus-5-5` | không | $0.0781 |
+| 2026-12-17 11:10 UTC | vision_qa:SH001 | vision_qa | `claude-opus-5-5` | không | $0.0783 |
+| 2026-12-17 11:17 UTC | vision_qa:SH002 | vision_qa | `claude-opus-5-5` | không | $0.0780 |
+| 2026-12-17 11:18 UTC | seo:SH002 | seo | `claude-haiku-5-5` | không | $0.0014 |
+| 2026-12-17 11:25 UTC | vision_qa:SH007 | vision_qa | `claude-opus-5-5` | không | $0.0776 |
+| 2026-12-17 11:25 UTC | seo:SH007 | seo | `claude-haiku-5-5` | không | $0.0014 |
+| 2026-12-17 11:41 UTC | vision_qa:SH001 | vision_qa | `claude-opus-5-5` | không | $0.0723 |
+| 2026-12-17 11:51 UTC | vision_qa:SH001 | vision_qa | `claude-opus-5-5` | không | $0.0737 |
+| 2026-12-17 11:59 UTC | vision_qa:SH002 | vision_qa | `claude-opus-5-5` | không | $0.0753 |
+| 2026-12-17 12:06 UTC | vision_qa:SH007 | vision_qa | `claude-opus-5-5` | không | $0.0740 |
+| 2026-12-17 12:14 UTC | vision_qa:TRAILER01 | vision_qa | `claude-opus-5-5` | không | $0.0426 |
+| 2026-12-17 12:14 UTC | seo:TRAILER01 | seo | `claude-haiku-5-5` | không | $0.0014 |
+| 2026-12-17 12:24 UTC | seo:SH007 | seo | `claude-haiku-5-5` | không | $0.0016 |
+| 2026-12-17 12:49 UTC | vision_qa:EP001 | vision_qa | `claude-opus-5-5` | không | $0.0401 |
+| 2026-12-17 12:49 UTC | seo:EP001 | seo | `claude-haiku-5-5` | không | $0.0017 |
 
 ## Ước tính (từ số đo ở trên, không phải cam kết)
 

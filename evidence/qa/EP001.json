@@ -1,0 +1,173 @@
+{
+ "video": "out/EP001.mp4",
+ "kind": "long",
+ "id": "EP001",
+ "container": {
+  "codec": "h264",
+  "profile": "High",
+  "pix_fmt": "yuv420p",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "color_primaries": "bt709",
+  "color_transfer": "bt709",
+  "color_space": "bt709",
+  "audio_codec": "aac",
+  "audio_rate": 48000,
+  "audio_channels": 2,
+  "duration_s": 230.0,
+  "size_mb": 194.6,
+  "faststart": true,
+  "problems": [],
+  "pass": true
+ },
+ "loudness": {
+  "integrated_lufs": -14.2,
+  "lra_lu": 2.6,
+  "true_peak_dbtp": -3.4,
+  "pass": true
+ },
+ "black_freeze": {
+  "black_segments": [],
+  "freeze_segments_s": [],
+  "pass": true
+ },
+ "board": {
+  "frames": 6900,
+  "board_visible_pct": 90.8,
+  "board_readable_pct": 88.1,
+  "per_shot": {
+   "establishing": [
+    180,
+    0
+   ],
+   "broadcast_white": [
+    4031,
+    4031
+   ],
+   "capture_close": [
+    450,
+    63
+   ],
+   "side_h": [
+    225,
+    225
+   ],
+   "orbit": [
+    840,
+    840
+   ],
+   "side_a": [
+    456,
+    456
+   ],
+   "dolly_in": [
+    165,
+    124
+   ],
+   "top_down": [
+    343,
+    343
+   ],
+   "king_close": [
+    156,
+    0
+   ],
+   "crowd_sweep": [
+    54,
+    0
+   ]
+  },
+  "target_pct": 85.0,
+  "pass": true
+ },
+ "moves": {
+  "plies": 33,
+  "illegal": [],
+  "matches_record": null,
+  "pass": true
+ },
+ "commentary": {
+  "lines": 31,
+  "validation_errors": [],
+  "pass": true,
+  "words": 559
+ },
+ "vision": {
+  "frames": [
+   {
+    "index": 0,
+    "score": 8,
+    "board_readable": true,
+    "issues": [
+     "Nhãn tọa độ a-h ở hàng 8 đè lên chân quân Đen",
+     "Quân Đen ở xa hơi nhỏ, khó phân biệt loại quân"
+    ]
+   },
+   {
+    "index": 1,
+    "score": 7,
+    "board_readable": true,
+    "issues": [
+     "Góc nhìn xoay ngang khiến nhãn tọa độ (số ở trên, chữ bên cạnh) khó đọc theo quy ước",
+     "Nhãn a-h bên trái và bên phải bị quân cờ che một phần",
+     "Hiệu ứng hạt sáng ở f3 làm nhòe quân bị ăn",
+     "Quân Trắng ở cột 1-2 chồng lấn nhau theo phối cảnh"
+    ]
+   },
+   {
+    "index": 2,
+    "score": 6,
+    "board_readable": true,
+    "issues": [
+     "Góc chéo mạnh, bàn cờ khó đọc vị trí ô chính xác",
+     "Quân Đen tối màu trên ô xanh đậm, thiếu tương phản",
+     "Mũi tên xanh và cam bị quân cờ che, khó theo dõi nước đi",
+     "Hộp phân tích engine che một phần nền góc phải nhưng không đè bàn cờ"
+    ]
+   },
+   {
+    "index": 3,
+    "score": 8,
+    "board_readable": true,
+    "issues": [
+     "Mũi tên xanh xuyên qua quân Đen ở e7/d6",
+     "Nhãn tọa độ hàng 8 đè lên quân Đen",
+     "Hộp engine sát cạnh bàn cờ bên phải"
+    ]
+   },
+   {
+    "index": 4,
+    "score": 8,
+    "board_readable": true,
+    "issues": [
+     "Hộp nước đi 13... Rxd7 bị mờ/trong suốt, độ tương phản chữ thấp",
+     "Nhãn tọa độ hàng 8 đè lên quân Đen",
+     "Quân Đen ở hàng 7-8 chồng lấn khó tách"
+    ]
+   },
+   {
+    "index": 5,
+    "score": 6,
+    "board_readable": false,
+    "issues": [
+     "Cận cảnh quá gần, không đọc được bàn cờ 8x8",
+     "Chữ tọa độ d, e lơ lửng đè lên thân quân cờ",
+     "Quân Trắng bên trái bị cắt khung",
+     "Vật thể tối ở góc phải dưới bị cắt, gây rối",
+     "Phụ đề sát hộp nước đi"
+    ]
+   }
+  ],
+  "overall": 7.2,
+  "summary": "Phân biệt phe tốt (vàng/trắng vs tím/đen), ánh sáng ổn, không có máu me. Lỗi chính: nhãn tọa độ đè lên quân cờ, góc chéo/xoay ở khung 1-2 khó đọc, mũi tên xuyên quân, hộp nước đi khung 4 quá mờ, khung 5 cận cảnh mất khả năng đọc bàn cờ và chữ tọa độ đè lên quân.",
+  "cost_usd": 0.040117,
+  "model": "claude-opus-5-5",
+  "pass": false
+ },
+ "failed": [
+  "vision"
+ ],
+ "unchecked": [],
+ "verdict": "FAIL"
+}
