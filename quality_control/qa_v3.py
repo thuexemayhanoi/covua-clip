@@ -213,7 +213,7 @@ def gate_engine(an: dict, tl: dict) -> dict:
     nodes = [p.get("nodes") for p in used if p.get("nodes")]
     depths = [p.get("depth") for p in used if p.get("depth")]
     eng = an.get("engine", {})
-    shown_ok = all(e["depth_after"] == (plies.get(e["ply"] + 1) or plies[e["ply"]]).get("depth") for e in tl["events"])
+    shown_ok = all(e["depth_after"] == plies[e["ply"]].get("depth") for e in tl["events"])
     return {"engine": eng if isinstance(eng, str) else eng.get("id") or eng.get("name"), "settings": an.get("settings"),
             "min_nodes": min(nodes) if nodes else None, "depth_range": [min(depths), max(depths)] if depths else None,
             "labels_from_engine": sorted({p.get("label") for p in used}), "panel_matches_analysis": shown_ok,

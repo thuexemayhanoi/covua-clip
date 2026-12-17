@@ -1,10 +1,11 @@
 # QA_REPORT — kiểm định chất lượng
 
-Sinh tự động bởi `python studio.py report` lúc 2026-12-17 12:53 UTC từ `evidence/qa/*.json` (mỗi file do `python studio.py qa --ep <ID>` ghi). PASS chỉ được ghi khi mọi kiểm tra bắt buộc đã chạy và đạt.
+Sinh tự động bởi `python studio.py report` lúc 2026-12-17 14:27 UTC từ `evidence/qa/*.json` (mỗi file do `python studio.py qa --ep <ID>` ghi). PASS chỉ được ghi khi mọi kiểm tra bắt buộc đã chạy và đạt.
 
 | Sản phẩm | Kết luận | Kiểm tra trượt | Chưa kiểm tra |
 |---|---|---|---|
 | EP001 | **FAIL** | vision | — |
+| EP026 | **FAIL** | vision | — |
 | SH001 | **FAIL** | vision | — |
 | SH002 | **FAIL** | vision | — |
 | SH007 | **FAIL** | vision | — |
@@ -20,6 +21,18 @@ Sinh tự động bởi `python studio.py report` lúc 2026-12-17 12:53 UTC từ
 | moves | ✅ | plies=33; matches_record=None |
 | commentary | ✅ | lines=31; words=559 |
 | vision | ❌ | overall=7.2; summary=Phân biệt phe tốt (vàng/trắng vs tím/đen), ánh sáng ổn, không có máu me. Lỗi chính: nhãn tọa độ đè lên quân cờ, góc chéo/xoay ở khung 1-2 khó đọc, mũi tên xuyên quân, hộp nước đi khung 4 quá mờ, khung 5 cận cảnh mất khả năng đọc bàn cờ và chữ tọa độ đè lên quân.; cost_usd=0.040117; model=claude-opus-5-5 |
+
+## EP026
+
+| Kiểm tra | Đạt | Chi tiết |
+|---|---|---|
+| container | ✅ | codec=h264; profile=High; pix_fmt=yuv420p; width=1920; height=1080; fps=30.0 |
+| loudness | ✅ | integrated_lufs=-14.2; lra_lu=2.6; true_peak_dbtp=-3.5 |
+| black_freeze | ✅ |  |
+| board | ✅ | frames=17020; board_visible_pct=93.2; board_readable_pct=92.1; target_pct=85.0 |
+| moves | ✅ | plies=103; record_sha256=d7541177aea787ab680c641e2c250d44bbf2e3385c5fbe9f9cf4ec6687dce9aa; episode_record_sha256=d7541177aea787ab680c641e2c250d44bbf2e3385c5fbe9f9cf4ec6687dce9aa; matches_record=True |
+| commentary | ✅ | lines=65; words=1399 |
+| vision | ❌ | overall=7.8; summary=Bàn cờ 8x8 nhìn chung rõ, nhãn tọa độ và chữ trên màn hình đọc được, không đè nhau. Quân Trắng vàng/đỏ nổi bật, nhưng quân Đen thép tối thường hòa vào ô tối và hàng sau. Các khung góc nghiêng (0, 2) gây che khuất quân. Ánh sáng hơi tối nhưng không cháy; không thấy lỗi hình nghiêm trọng hay nội dung bạo lực.; cost_usd=0.035617; model=claude-opus-5-5 |
 
 ## SH001
 

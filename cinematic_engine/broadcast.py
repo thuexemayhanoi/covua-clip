@@ -117,7 +117,9 @@ def move_events(ep: dict, an: dict, game_id: str, commentary_by_ply: dict | None
             "check": bool(p.get("check")), "mate": bool(p.get("mate")), "check_square": check_sq,
             "evaluation_before": prev_eval, "evaluation_after": ev_after,
             "eval_before": prev_eval, "eval_after": ev_after,
-            "depth_after": (nxt or pa or {}).get("depth"), "best_san": (pa or {}).get("best_san"),
+            "depth_after": (pa or {}).get("depth"), "best_san": (pa or {}).get("best_san"),
+            "win_white": (None if not pa or pa.get("wp_played") is None else
+                          round(pa["wp_played"] if pa["side"] == "white" else 100 - pa["wp_played"])),
             "label": (pa or {}).get("label"), "motifs_vi": motifs,
             "commentary": (commentary_by_ply or {}).get(p["ply"], []),
             "animation_id": ("attack_" + p["piece"] if p.get("capture") else "castle" if p["kind"] == "castle"
@@ -204,6 +206,8 @@ def battle_shots(ep: dict, events: list[dict]) -> list[dict]:
     alt = 0
     for i, e in enumerate(events):
         t0, imp, end = e["start_time"], e["impact_time"], e["end_time"]
+        if i + 1 < len(events):
+            end = max(imp + 0.6, events[i + 1]["start_time"] - 0.25)   # the next lead-in starts here
         ply = next(p for p in ep["plies"] if p["ply"] == e["ply"])
         t1 = ply["t1"]
         h = PIECE_HEIGHT[e["piece"]]
@@ -235,14 +239,20 @@ def battle_shots(ep: dict, events: list[dict]) -> list[dict]:
             M = (Apos[0] + (V[0] - Apos[0]) * 0.42, Apos[1] + (V[1] - Apos[1]) * 0.42)
             # portrait two-shot: keep the line of action near the lens axis (0 = over the victim's shoulder onto the
             # attacker's face, pi = over the attacker's shoulder); a side-on angle pushes both warriors to the edges
-            pd = 0.5 if alt % 2 == 0 else -0.5
-            a_duel = _pick_angle([M], fwv, 2.05 + 0.55 * hd, [0.5, -0.5, 0.72, -0.72, 2.65, -2.65, 0.3, -0.3, 0.95, -0.95], others_b, pd)
+            pd = 0.72 if alt % 2 == 0 else -0.72
+            a_duel = _pick_angle([M], fwv, 2.05 + 0.55 * hd, [0.72, -0.72, 0.5, -0.5, 0.95, -0.95, 2.6, -2.6, 0.3, -0.3], others_b, pd)
             mid = t0 + (imp - t0) * 0.45
             shots.append({"t0": pre, "t1": mid, "shot": "bt_track", "params": dict(base, a0=a_trk)})
             shots.append({"t0": mid, "t1": imp + 0.35, "shot": "bt_duel",
                           "params": dict(base, victim=victim, vsq=e["captured_square"], hv=PIECE_HEIGHT[vic], a0=a_duel, shake=1)})
             alt += 1
             hero_end = min(end, max(t1, imp + 0.35) + 1.6)
+            if e["check"] or e["mate"]:
+                # a checking capture: the king's close-up carries the move; the hero shot only gets what is left
+                kneed = 3.2 if e["mate"] else 1.3
+                hero_end = max(imp + 0.35, min(hero_end, end - kneed))
+                if hero_end - (imp + 0.35) < 0.9:
+                    hero_end = imp + 0.35
             ph = 0.5 if alt % 2 else -0.5
             a_hero = _pick_angle([Apos, B], front, 1.35 + 0.6 * h, [ph, -ph, 0.2, -0.2, 0.85, -0.85, 1.15, -1.15], others_a, ph)
             shots.append({"t0": imp + 0.35, "t1": hero_end, "shot": "bt_hero", "params": dict(base, focus=to, a0=a_hero)})
@@ -278,16 +288,53 @@ def battle_shots(ep: dict, events: list[dict]) -> list[dict]:
                           "params": {"piece": mover, "focus": to, "h": h, "side": e["color"], "a0": a_idle}})
             tcur = seg_end
             k += 1
+    shots = [s for s in shots if s["t1"] - s["t0"] >= 0.05]
     shots.sort(key=lambda s: s["t0"])
     out = []
     for s in shots:
+        # overlap: the earlier shot ends where the later one begins
         if out and s["t0"] < out[-1]["t1"]:
             out[-1]["t1"] = s["t0"]
         if out and out[-1]["t1"] - out[-1]["t0"] < 0.05:
             out.pop()
-        out.append(dict(s, t0=round(s["t0"], 3), t1=round(s["t1"], 3)))
+        out.append(dict(s))
+    for x, y in zip(out, out[1:]):
+        if y["t0"] > x["t1"]:          # no gaps: hold the shot until the next cut
+            x["t1"] = y["t0"]
+    out = _merge_short(out)
+    out = [dict(s, t0=round(s["t0"], 3), t1=round(s["t1"], 3)) for s in out]
     if out and out[-1]["t1"] < ep["duration"]:
         out[-1]["t1"] = ep["duration"] + 1
+    return out
+
+
+def _merge_short(shots: list[dict], min_s: float = 0.9) -> list[dict]:
+    """Cut rhythm on a contiguous shot list: no shot shorter than min_s. A short lead-in track before a duel is
+    absorbed by the duel (it starts earlier); a short duel or king close-up borrows time from the shot after it when
+    that one can spare it; any other short shot extends the shot before it."""
+    shots = [dict(s) for s in shots]
+    out: list[dict] = []
+    for i, s in enumerate(shots):
+        dur = s["t1"] - s["t0"]
+        nxt = shots[i + 1] if i + 1 < len(shots) else None
+        if dur < min_s and s["shot"] == "bt_track" and nxt and nxt["shot"] == "bt_duel" and abs(nxt["t0"] - s["t1"]) < 1e-3:
+            nxt["t0"] = s["t0"]
+            continue
+        if dur < min_s and s["shot"] in ("bt_duel", "bt_king") and nxt and nxt["shot"] not in ("bt_duel", "bt_king"):
+            need = min_s - dur
+            if nxt["t1"] - nxt["t0"] - need >= min_s:
+                s["t1"] += need
+                nxt["t0"] += need
+            elif s["shot"] == "bt_king" and out:
+                # no time for a readable close-up: stay on the duel (the 2D board marks the check)
+                out[-1]["t1"] = s["t1"]
+                continue
+            out.append(s)
+            continue
+        if dur < min_s and out and s["shot"] not in ("bt_duel", "bt_king"):
+            out[-1]["t1"] = max(out[-1]["t1"], s["t1"])
+            continue
+        out.append(s)
     return out
 
 
@@ -306,7 +353,10 @@ def _squares_after(ep: dict, ply: int) -> dict:
 def battle_plan(ep: dict, events: list[dict]) -> dict:
     b = copy.deepcopy(ep)
     w, h = LAYOUT["hole"][2], LAYOUT["hole"][3]
-    b.update(width=w, height=h, aspect="battle", noHud=True, coords="none", shots=battle_shots(ep, events))
+    b.update(width=w, height=h, aspect="battle", noHud=True, coords="none", shots=battle_shots(ep, events),
+             ghostOccluders=True,
+             # close portrait shots: more image-based reflection on the metals, a stronger rim to separate armour
+             tune=dict(ep.get("tune") or {}, envIntensity=0.42, keyScale=1.1, rimScale=1.9, hemiScale=0.45))
     b["overlays"] = []          # no board decals in the cinematic panel; the 2D board shows the chess
     b["hud"] = {"plates": False, "brand": False, "evalbar": False, "captions": [], "titles": [], "panels": [], "moves": []}
     return b

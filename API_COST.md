@@ -1,11 +1,11 @@
 # API_COST — chi phí Claude API
 
-Sinh tự động bởi `python studio.py report` lúc 2026-12-17 12:53 UTC từ `evidence/api_cost_ledger.jsonl`.
+Sinh tự động bởi `python studio.py report` lúc 2026-12-17 14:27 UTC từ `evidence/api_cost_ledger.jsonl`.
 
 ## Ngân sách
 
 - `API_BUDGET_USD` hiện tại: **$5.00**. Đây là mặc định trong mã vì chủ repository chưa cấp con số; đổi bằng biến môi trường hoặc GitHub Actions variable `API_BUDGET_USD`. Không có chế độ không giới hạn.
-- Đã chi: **$1.6056** (32.1% ngân sách) qua 37 lần gọi (1 lần lấy từ bộ nhớ đệm đĩa, $0).
+- Đã chi: **$1.8583** (37.2% ngân sách) qua 43 lần gọi (1 lần lấy từ bộ nhớ đệm đĩa, $0).
 - Trước mỗi lần gọi, client ước tính chi phí tối đa; nếu vượt phần còn lại thì từ chối gọi.
 - Khóa API chỉ đọc từ `ANTHROPIC_API_KEY` (biến môi trường / GitHub Secret); không ghi vào mã, log hay artifact.
 - Không dùng API tạo video trả phí. Render 100% CPU cục bộ.
@@ -14,11 +14,13 @@ Sinh tự động bởi `python studio.py report` lúc 2026-12-17 12:53 UTC từ
 
 | Tác vụ | Model | Lần gọi | Từ cache | Token vào | Token ra | Chi phí |
 |---|---|---|---|---|---|---|
-| commentary | `claude-opus-5-5` | 9 | 1 | 66,765 | 27,309 | $0.7009 |
+| commentary | `claude-opus-5-5` | 10 | 1 | 72,405 | 27,974 | $0.7386 |
 | fact_check | `claude-haiku-5-5` | 6 | 0 | 42,924 | 3,682 | $0.0061 |
-| seo | `claude-haiku-5-5` | 8 | 0 | 11,208 | 20,880 | $0.0117 |
+| seo | `claude-haiku-5-5` | 9 | 0 | 13,030 | 23,529 | $0.0132 |
 | simple | `claude-haiku-5-5` | 1 | 0 | 67 | 29 | $0.0000 |
-| vision_qa | `claude-opus-5-5` | 13 | 0 | 150,580 | 13,801 | $0.8869 |
+| vision_qa | `claude-opus-5-5` | 14 | 0 | 155,540 | 14,557 | $0.9225 |
+| vision_qa_v3 | `claude-haiku-5-5` | 2 | 0 | 21,024 | 7,868 | $0.0059 |
+| vision_qa_v3 | `claude-opus-5-5` | 1 | 0 | 10,294 | 6,438 | $0.1719 |
 
 ## Nhật ký
 
@@ -61,9 +63,15 @@ Sinh tự động bởi `python studio.py report` lúc 2026-12-17 12:53 UTC từ
 | 2026-12-17 12:24 UTC | seo:SH007 | seo | `claude-haiku-5-5` | không | $0.0016 |
 | 2026-12-17 12:49 UTC | vision_qa:EP001 | vision_qa | `claude-opus-5-5` | không | $0.0401 |
 | 2026-12-17 12:49 UTC | seo:EP001 | seo | `claude-haiku-5-5` | không | $0.0017 |
+| 2026-12-17 13:55 UTC | vision_qa:EP026 | vision_qa | `claude-opus-5-5` | không | $0.0356 |
+| 2026-12-17 13:55 UTC | seo:EP026 | seo | `claude-haiku-5-5` | không | $0.0015 |
+| 2026-12-17 14:03 UTC | V3S01 | commentary | `claude-opus-5-5` | không | $0.0378 |
+| 2026-12-17 14:12 UTC | vision_qa_v3:V3S01 | vision_qa_v3 | `claude-haiku-5-5` | không | $0.0031 |
+| 2026-12-17 14:13 UTC | vision_qa_v3:V3S01 | vision_qa_v3 | `claude-haiku-5-5` | không | $0.0028 |
+| 2026-12-17 14:26 UTC | vision_qa_v3:V3S01 | vision_qa_v3 | `claude-opus-5-5` | không | $0.1719 |
 
 ## Ước tính (từ số đo ở trên, không phải cam kết)
 
-- Một kịch bản bình luận dài (Opus) trung bình $0.088; kiểm tra sự thật (Haiku) dưới $0,002.
-- 100 video dài + 60 Shorts ≈ 160 kịch bản ≈ $14.02 cho lời bình, chưa tính kiểm tra hình ảnh.
+- Một kịch bản bình luận dài (Opus) trung bình $0.082; kiểm tra sự thật (Haiku) dưới $0,002.
+- 100 video dài + 60 Shorts ≈ 160 kịch bản ≈ $13.13 cho lời bình, chưa tính kiểm tra hình ảnh.
 

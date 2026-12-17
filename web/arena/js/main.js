@@ -90,6 +90,7 @@ window.renderAt = function (t, quality = 0.9) {
   const u = (t - s.t0) / Math.max(1e-6, s.t1 - s.t0);
   const ctx = { piecePos: (id) => (id && S.chars[id] && S.chars[id].object.visible) ? S.chars[id].object.position.clone() : null };
   director.apply(s.shot, u, s.t1 - s.t0, s.params || {}, ctx);
+  const ghosts = S.ep.ghostOccluders ? ghostOccluders(s.params || {}) : 0;
   if (S.ep.coords === 'near') board.nearCoords(camera.position);
   else if (S.ep.coords === 'none') board.hideCoords();
   renderer.render(scene, camera);
@@ -97,10 +98,42 @@ window.renderAt = function (t, quality = 0.9) {
   const out = S.ep.noHud ? renderer.domElement : hud.compose(renderer.domElement, t);
   const cov = director.boardCoverage();
   window.lastStats = { t, shot: s.shot, boardInside: cov.inside, boardArea: cov.area, triangles: renderer.info.render.triangles, calls: renderer.info.render.calls,
-    cam: camera.position.toArray().map(v => +v.toFixed(2)),
+    cam: camera.position.toArray().map(v => +v.toFixed(2)), ghosts,
     subj: [s.params?.piece, s.params?.victim].filter(Boolean).map(id => S.chars[id]?.object.position.toArray().map(v => +v.toFixed(2))) };
   return out.toDataURL('image/jpeg', quality);
 };
+
+// V3 battle panel: a warrior standing between the lens and the subjects of the shot (mover, victim) is faded to
+// a ghost (dithered alpha) for this frame, so the action is never hidden. Deterministic: depends only on the
+// camera and piece positions at time t. Returns how many were faded.
+const _v = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3();
+function ghostOccluders(params) {
+  const cam = S.camera.position;
+  const subj = [params.piece, params.victim].map(id => id && S.chars[id]).filter(c => c && c.object.visible);
+  if (!subj.length) return 0;
+  let n = 0;
+  for (const [id, ch] of Object.entries(S.chars)) {
+    if (!ch.object.visible || subj.includes(ch)) continue;
+    const h = ch.height ?? 1.1;
+    _v.copy(ch.object.position).setY(0.55 * h);
+    const dOcc = _v.distanceTo(cam);
+    let hide = false;
+    for (const sc of subj) {
+      _a.copy(sc.object.position).setY(0.55 * (sc.height ?? 1.1));
+      const dS = _a.distanceTo(cam);
+      if (dOcc >= dS - 0.25) continue;                      // behind or beside the subject: leave it
+      _b.copy(_a).sub(cam).normalize();
+      const along = _v.clone().sub(cam).dot(_b);
+      const perp = _v.clone().sub(cam).addScaledVector(_b, -along).length();
+      if (perp < 0.42 + 0.06 * (dS - dOcc)) { hide = true; break; }
+    }
+    if (hide) {
+      for (const m of Object.values(ch.materials)) m.opacity = Math.min(m.opacity, 0.22);
+      n++;
+    }
+  }
+  return n;
+}
 
 // V3 sync probe: impact times the choreographer actually uses (compared with timeline.json by QA)
 window.impactProbe = function () {

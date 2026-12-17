@@ -196,7 +196,7 @@ def api_cost() -> str:
 
 # --------------------------------------------------------------------------- QA
 def qa_report() -> str:
-    files = sorted(glob.glob(str(EV / "qa" / "*.json")))
+    files = sorted(p for p in glob.glob(str(EV / "qa" / "*.json")) if not p.endswith("_v3.json"))
     L = ["# QA_REPORT — kiểm định chất lượng", "",
          f"Sinh tự động bởi `python studio.py report` lúc {_now()} từ `evidence/qa/*.json` "
          "(mỗi file do `python studio.py qa --ep <ID>` ghi). PASS chỉ được ghi khi mọi kiểm tra bắt buộc đã chạy và đạt.", ""]
@@ -220,9 +220,56 @@ def qa_report() -> str:
     return "\n".join(L)
 
 
+# --------------------------------------------------------------------------- QA V3
+def qa_v3_report() -> str:
+    """V3 broadcast QA: 15 categories, each needs >= threshold with its measured gates passing. Copied from evidence."""
+    files = sorted(glob.glob(str(EV / "qa" / "*_v3.json")))
+    L = ["# V3_QA_REPORT — kiểm định Cinematic Chess Broadcast", "",
+         f"Sinh tự động bởi `python studio.py report` lúc {_now()} từ `evidence/qa/*_v3.json` "
+         "(do `python -m quality_control.qa_v3` ghi). Không sửa tay. Một hạng mục chỉ đạt khi điểm ≥ ngưỡng **và** "
+         "mọi phép đo đi kèm đều đạt; hạng mục chưa đo được ghi `null`, không tính là đạt.", ""]
+    if not files:
+        return "\n".join(L + ["Chưa có sản phẩm V3 nào được kiểm định."])
+    L += ["| Sản phẩm | Kết luận | Ngưỡng | Hạng mục trượt | Chưa đo | Giám khảo hình ảnh |", "|---|---|---|---|---|---|"]
+    for p in files:
+        q = _load(p)
+        j = q.get("judge") or {}
+        L.append(f"| {q.get('id')} | **{q.get('verdict')}** | {q.get('threshold')} | {len(q.get('failed') or [])} | "
+                 f"{len(q.get('unchecked') or [])} | {j.get('model', '—')} |")
+    for p in files:
+        q = _load(p)
+        j = q.get("judge") or {}
+        L += ["", f"## {q.get('id')} — `{q.get('video')}`", "",
+              f"Giám khảo: `{j.get('model', '—')}`, {len(j.get('frames') or [])} khung chọn theo quy tắc cố định "
+              "(0,15 s sau tối đa 4 cú va chạm + 4 khung chia đều ở 960 px + 2 khung 854×480), "
+              f"chi phí ${j.get('cost_usd') or 0:.4f}.", "",
+              f"Nhận xét chung: {j.get('summary', '—')}", "",
+              "| # | Hạng mục | Điểm | Nguồn điểm | Phép đo | Đạt | Vấn đề chính |", "|---|---|---|---|---|---|---|"]
+        for i, (k, c) in enumerate((q.get("categories") or {}).items(), 1):
+            gates = ", ".join(f"{g}{'✅' if v else ('⏭️' if v is None else '❌')}" for g, v in (c.get("gates") or {}).items()) or "—"
+            ok = c.get("pass")
+            iss = "; ".join((c.get("issues") or [])[:2]) or "—"
+            sc = c.get("score")
+            L.append(f"| {i} | {c.get('name')} | {sc if sc is not None else 'null'} | {c.get('score_source', '—')} | {gates} | "
+                     f"{'✅' if ok else ('⏭️' if ok is None else '❌')} | {iss} |")
+        L += ["", "### Phép đo (gate)", "", "| Phép đo | Đạt | Chi tiết |", "|---|---|---|"]
+        for name, g in (q.get("gates") or {}).items():
+            ok = g.get("pass")
+            det = {k: v for k, v in g.items() if k != "pass" and not isinstance(v, (list, dict))}
+            L.append(f"| {name} | {'✅' if ok else ('⏭️' if ok is None else '❌')} | "
+                     + "; ".join(f"{k}={v}" for k, v in list(det.items())[:6]) + " |")
+        for name, g in (q.get("technical") or {}).items():
+            ok = g.get("pass")
+            det = {k: v for k, v in g.items() if k != "pass" and not isinstance(v, (list, dict))}
+            L.append(f"| tech.{name} | {'✅' if ok else ('⏭️' if ok is None else '❌')} | "
+                     + "; ".join(f"{k}={v}" for k, v in list(det.items())[:6]) + " |")
+    return "\n".join(L)
+
+
 def build() -> dict:
     out = {}
-    for name, fn in (("ENGINE_REPORT.md", engine_report), ("API_COST.md", api_cost), ("QA_REPORT.md", qa_report)):
+    for name, fn in (("ENGINE_REPORT.md", engine_report), ("API_COST.md", api_cost), ("QA_REPORT.md", qa_report),
+                     ("V3_QA_REPORT.md", qa_v3_report)):
         txt = fn() + "\n"
         (ROOT / name).write_text(txt, encoding="utf-8")
         out[name] = len(txt)

@@ -111,7 +111,12 @@ function head(R, { visor = true } = {}) {
     R.ball('secondary', 'head', [0, 1.74, 0.025], 0.11, { seg: 12, scale: [1, 1.1, 1], phiLen: Math.PI, rot: [0, -Math.PI / 2, 0] });
     R.box('dark', 'head', [0, 1.765, 0.118], [0.13, 0.022, 0.03]);
     R.box('dark', 'head', [0, 1.715, 0.12], [0.018, 0.06, 0.02]);
+    eyes(R, 1.766, 0.131);
   }
+}
+// two small team-coloured eyes glowing in the visor slit: a stylised face that reads in close-ups (V3 battle panel)
+function eyes(R, y, z, bone = 'head') {
+  for (const x of [-0.034, 0.034]) R.ball('glow', bone, [x, y, z], 0.013, { seg: 8, scale: [1.5, 0.75, 0.6] });
 }
 function galeaHelmet(R, slot, crestSlot) {
   R.ball(slot, 'head', [0, 1.78, 0], 0.125, { seg: 14, thetaLen: Math.PI * 0.58, scale: [1, 1.05, 1.08] });
@@ -180,6 +185,7 @@ function buildRook(R) {
   R.limb('cloth', 'neck', [0, 1.52, 0], [0, 1.66, 0], 0.07, 0.065, 8);
   R.cyl('primary', 'head', [0, 1.76, 0], 0.13, 0.13, 0.24, { seg: 14 });
   R.box('dark', 'head', [0, 1.78, 0.125], [0.16, 0.025, 0.03]);
+  eyes(R, 1.781, 0.139);
   R.cyl('secondary', 'head', [0, 1.9, 0], 0.15, 0.13, 0.05, { seg: 14 });
   for (let i = 0; i < 6; i++) {
     const a = i / 6 * Math.PI * 2;
@@ -313,6 +319,7 @@ function buildKnight(R) {
   R.ball('primary', 'head', [0, 1.78 + dy, 0], 0.122, { seg: 12, thetaLen: Math.PI * 0.62, scale: [1, 1.08, 1.08] });
   R.ball('secondary', 'head', [0, 1.74 + dy, 0.02], 0.112, { seg: 12, scale: [1, 1.1, 1], phiLen: Math.PI, rot: [0, -Math.PI / 2, 0] });
   R.box('dark', 'head', [0, 1.765 + dy, 0.12], [0.13, 0.02, 0.03]);
+  eyes(R, 1.766 + dy, 0.133);
   R.box('cape', 'head', [0, 1.94 + dy, -0.08], [0.04, 0.1, 0.34], [-0.25, 0, 0]);
   // cape over the horse's back
   const g = new THREE.PlaneGeometry(0.42, 0.75, 3, 6);
@@ -368,5 +375,5 @@ export function buildCharacter(type, color, { lods = true } = {}) {
   } else holder.add(meshes[0]);
   const bones = Object.fromEntries(skeleton.bones.map(b => [b.name, b]));
   const rest = Object.fromEntries(skeleton.bones.map(b => [b.name, b.position.clone()]));
-  return { object, holder, skeleton, bones, rest, meshes, materials, stats, scale, type, color };
+  return { object, holder, skeleton, bones, rest, meshes, materials, stats, scale, type, color, height: PIECE_HEIGHT[type] };
 }

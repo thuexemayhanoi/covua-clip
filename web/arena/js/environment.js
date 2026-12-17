@@ -334,6 +334,7 @@ export function buildEnvironment(scene, renderer, name = 'colosseum', tune = {})
   scene.add(hemi);
   const rim = new THREE.DirectionalLight(E.kind === 'night' ? 0xffa050 : 0xfff0e0, E.kind === 'night' ? 1.4 : 0.9);
   rim.position.set(-keyDir.x * 20, 14, -keyDir.z * 20);
+  rim.intensity *= tune.rimScale ?? 1;
   scene.add(rim);
   if (E.kind === 'night') {
     // warm brazier light hanging over the board: the arena stays dark, the pieces read in their team colours

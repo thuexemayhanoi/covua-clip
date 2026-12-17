@@ -17,7 +17,7 @@
    "audio_rate": 48000,
    "audio_channels": 2,
    "duration_s": 58.2,
-   "size_mb": 31.9,
+   "size_mb": 39.5,
    "faststart": true,
    "problems": [],
    "pass": true
@@ -102,7 +102,7 @@
   "subtitles": {
    "frames_with_caption": 768,
    "font_px": [
-    46
+    50
    ],
    "max_lines": 1,
    "captions": 12,
@@ -176,7 +176,7 @@
    "pass": true
   },
   "camera": {
-   "shots": 42,
+   "shots": 27,
    "kinds": [
     "bt_duel",
     "bt_hero",
@@ -185,9 +185,9 @@
     "bt_track",
     "establishing"
    ],
-   "longest_s": 4.0,
+   "longest_s": 4.45,
    "longest_idle_s": 2.11,
-   "mean_s": 1.29,
+   "mean_s": 2.16,
    "pass": true
   },
   "engine": {
@@ -240,9 +240,9 @@
   }
  },
  "judge": {
-  "summary": "Video có bố cục ba cột rõ ràng và bàn cờ 2D dễ đọc với highlight nước đi và ô Vua bị chiếu tốt, nhưng cảnh 3D còn thô: nhân vật thiếu chi tiết mặt và vật liệu, va chạm và phản ứng nạn nhân khó theo dõi, máy quay nhiều khung bị che khuất. Trên 480p, bảng thông tin và nhãn engine nhỏ, ảnh hưởng đến khả năng đọc trên điện thoại. Lời bình đúng cờ nhưng có khẳng định chưa được chứng minh (90% thắng) và bỏ qua nước đi bị đánh giá thiếu chính xác. Dựng cắt nhịp giật và có khoảng lặng chưa đồng bộ, cần chỉnh để đạt chuẩn phát hành.",
-  "cost_usd": 0.00280574,
-  "model": "claude-haiku-5-5",
+  "summary": "Bàn 2D và bảng thông tin đạt mức gần phát hành: vị trí cờ đúng ván Opera, có ô Vua bị chiếu và nhãn nước. Vẫn còn lỗi màu highlight không thống nhất và danh sách nước thiếu. Phần 3D là điểm yếu nặng: nhân vật thô, chiến đấu gần như không có va chạm, máy quay cắt mất nhân vật, đế tiền cảnh che khuất, ánh sáng phẳng. Lời bình quá thưa, sai thuật ngữ 'xiên', và đọc số liệu khô. Panel engine không nhất quán giữa các khung. Ở 480p, chữ phụ bên phải khó đọc. Tổng thể chưa đủ chuẩn phát hành, cần làm lại phần 3D và lời bình.",
+  "cost_usd": 0.17193,
+  "model": "claude-opus-5-5",
   "frames": [
    {
     "kind": "impact",
@@ -299,99 +299,96 @@
  "categories": {
   "board_2d": {
    "name": "2D Board Readability",
-   "score": 8.5,
+   "score": 8,
    "score_source": "claude_vision",
    "gates": {
     "moves": true,
     "contrast": true,
     "layout": true
    },
-   "pass": true,
+   "pass": false,
    "issues": [
-    "Ở 480p, nhãn tọa độ và ký hiệu quân nhỏ, khó đọc",
-    "Chỉ báo engine (biểu tượng nhỏ trên ô) không có chú thích giải thích"
+    "Highlight màu ô đi không thống nhất: khung 0, 5, 6, 7 dùng ô xuất phát xanh ô-liu (c3, e1, e7, d1), còn khung 1, 2, 3 dùng vàng nhạt (c6, c4, d1). Người xem khó biết đâu là ô đi, đâu là ô đến.",
+    "Huy hiệu nhãn nước đi (!, ?!, ★) đè lên góc trên phải quân vừa đi và che một phần hình quân (b5 ở khung 0–2, c1 ở khung 5).",
+    "Tọa độ a–h và 1–8 nhỏ, màu nhạt trên viền xanh đậm, khó đọc ở 480p.",
+    "Ô Vua bị chiếu đỏ (e8 khung 2, khung 7) rõ, nhưng không có mũi tên chỉ đường chiếu hay đường ghim (Bb5–d7–e8), dù lời bình nhắc tới ghim."
    ]
   },
   "characters_3d": {
    "name": "3D Character Quality",
-   "score": 6.5,
+   "score": 4.5,
    "score_source": "claude_vision",
    "gates": {},
    "pass": false,
    "issues": [
-    "Mặt nhân vật gần như trống, không có chi tiết biểu cảm",
-    "Vật liệu nhựa đơn giản, thiếu độ phân lớp giáp và trang phục",
-    "Một số quân nhìn như khối hình học, nhận diện vai trò chỉ dựa vào đầu quân cờ"
+    "Nhân vật là hình nhân lắp ghép từ khối trụ/hộp thô, tay chân là que tròn (quân Đen khung 0, 7), không có khớp hay chi tiết giải phẫu.",
+    "Mặt là mặt nạ trơn hoặc khối màu (khung 4, 5, 6), không có nét mặt nên không truyền tải được cảm xúc.",
+    "Vật liệu trắng phẳng như nhựa, giáp vàng không có chi tiết chạm khắc; quân Xe khung 6 chỉ là hộp trắng có tháp nhỏ trên đầu.",
+    "Khó nhận vai trò quân: khung 3 Xe trắng có đầu ca-rô xanh khó hiểu; Tốt và Tượng trắng (khung 0, 2) đều là người áo dài trắng cầm giáo, rất giống nhau.",
+    "Quân Mã đen là ngựa tím dạng que (khung 1, 3), thô và bị cắt mất phần lớn."
    ]
   },
   "combat": {
    "name": "Combat Animation",
-   "score": 6.5,
+   "score": 3.5,
    "score_source": "claude_vision",
    "gates": {
     "sync": true
    },
    "pass": false,
    "issues": [
-    "Khung impact (Khung 1, 2) có va chạm chồng lấp, khó thấy rõ tư thế đòn đánh",
-    "Phản ứng nạn nhân không rõ ở các khung sau va chạm",
-    "Vũ khí và thân nhân vật đan xen gây rối mắt"
+    "Khung 0 (va chạm Nxb5): kẻ tấn công quay lưng, vung que vào khoảng trống; Tốt đen nạn nhân không thấy rõ trong khung.",
+    "Khung 1 (cxb5): Mã trắng nghiêng đổ bị cắt ở mép phải; Tốt đen đứng thẳng cầm que, không có tư thế đánh hay điểm tiếp xúc.",
+    "Khung 2 (Bxb5+): Tượng trắng đứng im; nạn nhân chỉ còn một cây que nằm ngang ở mép phải, không thấy phản ứng.",
+    "Khung 3 (Rxd7): Mã tím bị cắt ở mép trái, Xe trắng đứng tư thế nghỉ.",
+    "Hiệu ứng va chạm chỉ là vài đốm sáng nhỏ: không có flash, bụi, hay giật lùi khiến trận đấu có cảm giác mạnh."
    ]
   },
   "camera": {
    "name": "Cinematic Camera",
-   "score": 6,
+   "score": 4.5,
    "score_source": "claude_vision",
    "gates": {
     "camera": true
    },
    "pass": false,
    "issues": [
-    "Nhân vật chính bị che khuất bởi nhân vật khác ở Khung 0 và Khung 3",
-    "Cỡ cảnh không ổn định, một số khung nhân vật bị cắt khỏi biên",
-    "Khung 6 cận cảnh quân Xe làm mất bối cảnh, không nằm trong khoảng 55-80% chiều cao"
+    "Nạn nhân hoặc kẻ tấn công thường bị cắt ở mép khung: khung 1 (Mã trắng, mép phải), khung 3 (Mã tím, mép trái), khung 4 (đỉnh đầu bị cắt).",
+    "Đế tròn tiền cảnh che khung hình: đĩa vàng lớn khung 1, đĩa đen khung 2 và 3, đế tím khung 0.",
+    "Khung 0 đặt nhân vật chính quay lưng ở tiền cảnh dưới, các nhân vật phụ chiếm nhiều diện tích hơn, gây phân cấp sai.",
+    "Panel dọc hẹp 30% khiến cảnh đấu hai nhân vật khó lọt khung; chỉ khung 5 và 6 đạt mức 55–80% chiều cao khung."
    ]
   },
   "lighting": {
    "name": "Lighting / Materials",
-   "score": 7,
+   "score": 5,
    "score_source": "claude_vision",
    "gates": {},
    "pass": false,
    "issues": [
-    "Ánh sáng phẳng, thiếu khối và bóng đổ rõ trên nhân vật",
-    "Vật liệu vàng và trắng chưa có phản xạ tinh tế"
+    "Ánh sáng phẳng, gần như không có bóng đổ định hướng, nhân vật thiếu khối.",
+    "Áo trắng bị cháy sáng, mất chi tiết (khung 2, 4).",
+    "Phông nền là tường be phẳng với các hình chữ nhật đỏ/đen như placeholder (khung 0, 2), không có không khí nhà hát opera.",
+    "Sàn cờ có vệt nứt trắng lạ (khung 2, 6), vật liệu không thuyết phục."
    ]
   },
   "match_info": {
    "name": "Match Info UI",
-   "score": 8.5,
+   "score": 8,
    "score_source": "claude_vision",
    "gates": {
     "spoilers": true
    },
-   "pass": true,
+   "pass": false,
    "issues": [
-    "Chữ nhỏ ở 480p, thông tin phụ (trích đoạn, lịch sử nước) khó đọc",
-    "Dòng đánh giá engine và nhãn chiến thuật đặt cạnh nhau nhưng thiếu khoảng cách rõ"
+    "Danh sách nước khung 6 kết thúc ở '14. Rd1', thiếu chính nước tiêu đề 14...Qe6.",
+    "Khung 5 tiêu đề là 12. O-O-O nhưng danh sách chỉ đến 11...Nbd7, không nhất quán với các khung khác vốn có nước hiện tại.",
+    "Dòng 'Trích đoạn', địa điểm và tên kỳ thủ chữ nhỏ, độ tương phản trung bình.",
+    "Nửa dưới panel còn nhiều khoảng trống chưa dùng."
    ]
   },
   "composition": {
    "name": "Visual Composition",
-   "score": 7.5,
-   "score_source": "claude_vision",
-   "gates": {
-    "layout": true
-   },
-   "pass": false,
-   "issues": [
-    "Tỉ lệ 3 cột chưa đúng 30/45/25, cột 3D hẹp hơn mong đợi",
-    "Khoảng trống lớn bên dưới bảng thông tin làm nặng cột phải",
-    "Phân cấp thị giác hướng về bàn cờ tốt nhưng cột 3D cạnh tranh sự chú ý"
-   ]
-  },
-  "mobile": {
-   "name": "Mobile Readability",
    "score": 6.5,
    "score_source": "claude_vision",
    "gates": {
@@ -399,23 +396,40 @@
    },
    "pass": false,
    "issues": [
-    "Ở 480p, bảng thông tin và nhãn engine quá nhỏ để đọc trên điện thoại",
-    "Cảnh 3D chiếm diện tích nhưng chi tiết nhân vật không đọc được",
-    "Phụ đề đọc được nhưng bàn cờ bị thu nhỏ đáng kể"
+    "Dải phụ đề 12% trống trơn ở phần lớn khung (1, 2, 5, 6), chỉ có logo nhỏ ở góc trái: lãng phí diện tích.",
+    "Panel phải trống lớn giữa phần phân tích và biểu đồ (khung 5, 6), nhìn nặng trên, rỗng dưới.",
+    "Cột 3D dọc hẹp, nội dung lộn xộn, không cân trọng lượng thị giác với bàn cờ."
+   ]
+  },
+  "mobile": {
+   "name": "Mobile Readability",
+   "score": 6,
+   "score_source": "claude_vision",
+   "gates": {
+    "layout": true
+   },
+   "pass": false,
+   "issues": [
+    "Ở 480p, danh sách nước, 'Trích đoạn', 'độ sâu', 'Cơ hội thắng' chỉ khoảng 7–9px, gần như không đọc được trên điện thoại.",
+    "Biểu tượng quân bị bắt và nhãn 'ĐẾN LƯỢT' ở thanh tên kỳ thủ quá nhỏ.",
+    "Tọa độ bàn cờ nhỏ, mờ.",
+    "Chữ 'DIỄN BIẾN ĐÁNH GIÁ' và nhãn Trắng/Đen trên biểu đồ quá bé."
    ]
   },
   "commentary": {
    "name": "Chess Commentary",
-   "score": 7.5,
+   "score": 5.5,
    "score_source": "claude_vision",
    "gates": {
     "commentary": true
    },
    "pass": false,
    "issues": [
-    "Câu 'cơ hội thắng 90 phần trăm' không khớp với thanh đánh giá +5.8 trên khung",
-    "Không đề cập nước Qb4+ được engine đề xuất ở Khung 1 (nhãn 'THIẾU CHÍNH XÁC')",
-    "Ký hiệu nước đi vẫn xuất hiện nguyên dạng trong một số câu, chưa đủ tự nhiên khi TTS"
+    "Sai thuật ngữ: 16.Qb8+ là thí Hậu để lôi kéo/chệch hướng Mã khỏi d7, không phải 'đòn xiên'.",
+    "Quá thưa: khoảng 58 giây chỉ có 7 câu, bỏ qua 11.Bxb5+, 12.O-O-O, 14.Rd1, 15.Bxd7+ là các nước then chốt của ván Opera.",
+    "'Engine chấm đây là nước tốt nhất, cơ hội thắng 90 phần trăm' là đọc số liệu khô, lặp lại thông tin đã có trên màn hình.",
+    "Phần mở đầu không giới thiệu đối thủ (Công tước Karl, Bá tước Isouard) hay bối cảnh ván đấu trong lô nhà hát.",
+    "Không giải thích ý đồ phát triển nhanh và mở cột d, nên kịch tính bị hụt."
    ]
   },
   "sound": {
@@ -440,15 +454,16 @@
   },
   "subtitles": {
    "name": "Subtitle Quality",
-   "score": 8,
+   "score": 7,
    "score_source": "claude_vision",
    "gates": {
     "subtitles": true
    },
    "pass": false,
    "issues": [
-    "Phụ đề chỉ một dòng, không có ở các khung 2D không lời bình, gây khoảng lặng",
-    "Cỡ chữ ở 480p hơi nhỏ so với khung 960x540"
+    "Phụ đề vắng ở nhiều khung có hành động quan trọng (1, 2, 5, 6), do lời bình thưa.",
+    "Không có viền hoặc bóng chữ; chữ dựa hoàn toàn vào nền tối.",
+    "Câu dài bị tách theo từng mệnh đề (khung 7 chỉ còn 'Vinh quang thuộc về Morphy.'), mất ngữ cảnh 'chiếu hết'."
    ]
   },
   "history": {
@@ -463,20 +478,22 @@
   },
   "engine": {
    "name": "Engine Analysis",
-   "score": 8,
+   "score": 6.5,
    "score_source": "claude_vision",
    "gates": {
     "engine": true
    },
    "pass": false,
    "issues": [
-    "Khung 2 và 3 không hiện nước đề xuất của engine, người xem không so sánh được",
-    "Độ sâu và số đánh giá hiển thị đúng nhưng thanh đánh giá gần như bão hòa, ít phân biệt"
+    "Khung 5 và 6 chỉ hiện '+8.8', mất độ sâu, % thắng, nước đề xuất và nhãn nước: trình bày không nhất quán.",
+    "Thanh đánh giá nằm ngang, có vạch giữa nhưng không có thang hay ký hiệu bên Trắng/Đen; ít trực quan hơn thanh dọc chuẩn.",
+    "Biểu đồ diễn biến quá nhỏ và dẹt, gần như không đọc được đường cong.",
+    "Nhãn 'Chiến thuật: thí quân' xuất hiện cả ở khung 3 nhưng không giải thích gì thêm."
    ]
   },
   "editing": {
    "name": "Video Editing",
-   "score": 7,
+   "score": 5.5,
    "score_source": "claude_vision",
    "gates": {
     "sync": true,
@@ -484,17 +501,21 @@
    },
    "pass": false,
    "issues": [
-    "Danh sách cảnh có nhiều đoạn bt_track ngắn tạo nhịp cắt giật",
-    "Khoảng trống 17.3-18.9s và các đoạn idle có độ dài 0 (35.4s) làm đồng bộ 3D với 2D thiếu nhất quán",
-    "Sự kiện impact t=7.10s rơi vào bt_duel nhưng bt_hero ngay sau làm mất đỉnh điểm"
+    "Lạm dụng bt_idle (6 đoạn), có hai đoạn idle liền nhau (23.2–24.8 và 24.8–25.8s) tạo một cú cắt thừa.",
+    "Nhiều đoạn bt_duel nối tiếp nhau (12.6–16.4s, 37.2–40.9s) gây lặp nhịp.",
+    "Khung 6 (t=36.38, 14...Qe6): cảnh 3D là Xe trắng đứng im, không phải Hậu đen di chuyển, nên 3D lệch với bàn 2D.",
+    "Khung 4 (t=7.28) vẫn trong đoạn bt_duel nhưng đã đổi hẳn bối cảnh, gây gãy liên tục không gian so với khung 0.",
+    "Cảnh va chạm không bắt được khoảnh khắc tiếp xúc, nên nhịp cắt không ăn với điểm nhấn."
    ]
   }
  },
  "failed": [
+  "board_2d",
   "characters_3d",
   "combat",
   "camera",
   "lighting",
+  "match_info",
   "composition",
   "mobile",
   "commentary",
