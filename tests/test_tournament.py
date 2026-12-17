@@ -73,3 +73,12 @@ def test_swiss_round1_top_half_vs_bottom_half():
     ids = [p["id"] for p in P.all_players()]
     pr = M.swiss_pairings(M.new_standings(ids), set(), {})
     assert {frozenset(p) for p in pr} == {frozenset((ids[i], ids[i + 8])) for i in range(8)}
+
+
+def test_pgn_time_control_shows_each_sides_real_budget():
+    from chess_engine import match
+    mode = {"base_s": None, "nodes": 100000, "time_control": "100,000 nodes/move"}
+    uneven = {"mode": mode, "white": {"nodes": 800000}, "black": {"nodes": 100000}}
+    even = {"mode": mode, "white": {"nodes": None}, "black": {}}
+    assert match.time_control(uneven) == "White 800,000 / Black 100,000 nodes/move"
+    assert match.time_control(even) == "100,000 nodes/move"

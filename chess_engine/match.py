@@ -66,6 +66,16 @@ def termination(board: chess.Board) -> tuple[str, str] | None:
     return None
 
 
+def time_control(rec: dict) -> str:
+    """The budget each side really searched with, by the same rule play() uses for 'go' (player nodes, else mode
+    nodes). A player override used to be hidden behind the mode default (an 800k-node White shown as 100k)."""
+    mode = rec["mode"]
+    budgets = [(rec.get(s) or {}).get("nodes") or mode.get("nodes") for s in ("white", "black")]
+    if mode.get("base_s") is None and all(budgets) and budgets[0] != budgets[1]:
+        return f"White {budgets[0]:,} / Black {budgets[1]:,} nodes/move"
+    return mode["time_control"]
+
+
 def to_pgn(rec: dict) -> str:
     g = chess.pgn.Game()
     g.headers["Event"] = rec.get("event", "Chess Arena 3D")
@@ -75,7 +85,7 @@ def to_pgn(rec: dict) -> str:
     g.headers["White"] = rec["white"]["name"]
     g.headers["Black"] = rec["black"]["name"]
     g.headers["Result"] = rec.get("result", "*")
-    g.headers["TimeControl"] = rec["mode"]["time_control"]
+    g.headers["TimeControl"] = time_control(rec)
     g.headers["Termination"] = rec.get("termination", "")
     if rec["start_fen"] != chess.STARTING_FEN:
         g.headers["FEN"] = rec["start_fen"]
