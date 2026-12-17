@@ -36,6 +36,11 @@ def run_tts(lines: list[dict], out: Path, voice: str, threads: int = 3) -> dict:
     return json.loads((out / "manifest.json").read_text())
 
 
+def card_pos(aspect: str) -> dict:
+    """Where title and result cards go: lower third in 9:16, top-centre box between the plates in 16:9."""
+    return {"full": False, "y": 0.885} if aspect == "9:16" else {"full": False, "y": 0.02, "pill": True}
+
+
 def caption_chunks(text: str, t0: float, dur: float, max_words: int = 11) -> list[dict]:
     words = text.split()
     sentences = re.split(r"(?<=[.!?…])\s+", text.strip())
@@ -110,12 +115,16 @@ def plan_episode(record: dict, an: dict, script_lines: list[dict], durations: di
             holds[n] = max(holds[n], 4.0 if tight else 5.5)
     rec = dict(record)
     titles = []
-    if title:
-        # 9:16: the board fills the upper half, so the title card sits in the empty lower third
-        titles.append({"t0": 0.3, "t1": intro_s - 0.3, "title": title, "sub": subtitle, "full": False,
-                       "y": 0.885 if aspect == "9:16" else 0.4})
+    # 9:16: the board fills the upper half, so cards sit in the empty lower third. 16:9: a compact box at the top
+    # centre between the player plates, so the board stays whole (QA vision flagged full-width bands over ranks 4-6).
+    # The hook comes first (it used to sit under the title and never showed), then the title.
+    t_title = 0.3
     if hook:
-        titles.append({"t0": 0.2, "t1": min(intro_s, 3.2) - 0.1, "title": hook, "full": False, "y": 0.3, "size": 80})
+        h_end = min(intro_s, 3.2) - 0.1
+        titles.append({"t0": 0.2, "t1": h_end, "title": hook, **card_pos(aspect)})
+        t_title = h_end + 0.1
+    if title and intro_s - 0.3 - t_title >= 1.0:
+        titles.append({"t0": t_title, "t1": intro_s - 0.3, "title": title, "sub": subtitle, **card_pos(aspect)})
     plan = {"aspect": aspect, "env": env, "intro_s": intro_s, "outro_s": outro_s, "holds": holds, "decisive": sorted(decisive),
             "plies": [lo, hi], "id": ep_id, "event": event, "evalbar": evalbar, "titles": titles, "default_hold": default_hold}
     ep = E.build(rec, plan)
@@ -166,7 +175,7 @@ def plan_episode(record: dict, an: dict, script_lines: list[dict], durations: di
     ep["hud"]["titles"].append({"t0": ep["duration"] - outro_s + 0.3, "t1": ep["duration"] - 0.6,
                                 "title": {"1-0": "TRẮNG THẮNG", "0-1": "ĐEN THẮNG", "1/2-1/2": "HÒA"}.get(result, "KẾT THÚC"),
                                 "sub": f"{record['white']['name']} {result} {record['black']['name']}",
-                                "y": 0.885 if ep["aspect"] == "9:16" else 0.3})
+                                **card_pos(ep["aspect"])})
     # the result card replaces the last analysis panel instead of drawing over it
     t_res = ep["hud"]["titles"][-1]["t0"]
     pans = sorted((dict(pn, t1=min(pn["t1"], t_res - 0.2)) for pn in ep["hud"]["panels"] if pn["t0"] < t_res - 0.8),

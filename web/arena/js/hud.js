@@ -139,12 +139,17 @@ export class HUD {
       const save = y;
       g.save(); g.translate(0, this.H * 0.677 - save); draw((W - w) / 2, 'white'); g.restore();
     }
-    if (hud.event) {
+    // a top-centre title box takes the event line's place while it is on screen (cross-fade, no overlap)
+    const pill = (hud.titles || []).find(e => e.pill && t >= e.t0 && t <= e.t1);
+    const evA = pill ? 1 - clamp((t - pill.t0) / 0.3) * clamp((pill.t1 - t) / 0.3) : 1;
+    if (hud.event && evA > 0.01) {
+      g.save(); g.globalAlpha *= evA;
       g.font = `bold ${Math.round(24 * s)}px "DejaVu Serif"`; g.textAlign = 'center'; g.textBaseline = 'top';
       g.lineJoin = 'round'; g.lineWidth = 5 * s; g.strokeStyle = 'rgba(0,0,0,0.7)';
       g.strokeText(hud.event, W / 2, (P ? 26 : 28) * s);
       g.fillStyle = '#f4ecd8';
       g.fillText(hud.event, W / 2, (P ? 26 : 28) * s);
+      g.restore();
     }
   }
 
@@ -244,6 +249,7 @@ export class HUD {
     g.save(); g.globalAlpha = a;
     if (e.full) { g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 0, W, H); }
     g.textAlign = 'center'; g.textBaseline = 'middle';
+    if (e.pill) { this.pillTitle(e); g.restore(); return; }
     const size = (e.size || (this.portrait ? 76 : 88)) * s;
     g.font = `bold ${Math.round(size)}px "DejaVu Serif"`;
     const lines = wrap(g, e.title, W * 0.86);
@@ -275,6 +281,38 @@ export class HUD {
       });
     }
     g.restore();
+  }
+
+  // landscape title card that keeps the whole board visible: a compact box at the top centre, between the two
+  // player plates (QA vision flagged full-width bands over the middle ranks). Text shrinks to fit the gap.
+  pillTitle(e) {
+    const g = this.g, s = this.s, W = this.W, H = this.H;
+    const gap = W - 2 * (24 + 520 + 18) * s, pad = 26 * s;
+    let size = (e.size || 56) * s;
+    g.font = `bold ${Math.round(size)}px "DejaVu Serif"`;
+    while (g.measureText(e.title).width > gap - 2 * pad && size > 30 * s) { size -= 2 * s; g.font = `bold ${Math.round(size)}px "DejaVu Serif"`; }
+    let sub = size * 0.5;
+    const subFont = () => `${Math.round(sub)}px "DejaVu Sans"`;
+    g.font = subFont();
+    while (e.sub && g.measureText(e.sub).width > gap - 2 * pad && sub > 18 * s) { sub -= 1 * s; g.font = subFont(); }
+    const sw = e.sub ? g.measureText(e.sub).width : 0;
+    g.font = `bold ${Math.round(size)}px "DejaVu Serif"`;
+    const tw = Math.max(g.measureText(e.title).width, sw);
+    const top = (e.y ?? 0.02) * H, cy = top + 12 * s + size * 0.55;
+    const bh = 12 * s + size * 1.1 + (e.sub ? sub * 1.35 : 0) + 12 * s;
+    roundRect(g, W / 2 - tw / 2 - pad, top, tw + 2 * pad, bh, 14 * s);
+    g.fillStyle = 'rgba(10,8,6,0.82)'; g.fill();
+    g.lineWidth = 2 * s; g.strokeStyle = 'rgba(232,192,106,0.75)'; g.stroke();
+    g.lineWidth = 6 * s; g.strokeStyle = 'rgba(20,10,0,0.85)'; g.strokeText(e.title, W / 2, cy);
+    const gr = g.createLinearGradient(0, cy - size / 2, 0, cy + size / 2);
+    gr.addColorStop(0, '#fff2c0'); gr.addColorStop(0.5, GOLD); gr.addColorStop(1, '#a8771f');
+    g.fillStyle = gr; g.fillText(e.title, W / 2, cy);
+    if (e.sub) {
+      g.font = subFont();
+      const yy = cy + size * 0.55 + sub * 0.75;
+      g.lineWidth = 4 * s; g.strokeStyle = 'rgba(0,0,0,0.8)'; g.strokeText(e.sub, W / 2, yy);
+      g.fillStyle = IVORY; g.fillText(e.sub, W / 2, yy);
+    }
   }
 
   caption(text, t, cap) {

@@ -132,7 +132,8 @@ def move_label(ev: dict) -> str:
 
 # environment key -> short kind (must match web/arena/js/environment.js)
 MIN_SHOT_S = 0.8   # shortest cut the director may produce
-STATIC_SHOTS = {"broadcast_white", "broadcast_black"}   # framing does not depend on params
+STATIC_SHOTS = {"broadcast_white", "broadcast_black"}
+SHORT_PUSH = 0.38   # dolly_in depth for short-form landscape: board stays whole (checked on stills)   # framing does not depend on params
 
 ENV_KEYS = {"colosseum": "colosseum", "sunset_temple": "temple", "mountain_fortress": "fortress",
             "desert_ruins": "ruins", "night_hall": "night"}
@@ -325,13 +326,17 @@ def auto_shots(ep: dict, plan: dict) -> list:
         side_i = -1 if dur_side == "b" else 1
         return {"piece": p["kingId"], "focus": p["kingSq"], "side": dur_side,
                 "angle": clear_angle(boards[p["ply"]], p["kingSq"], side_i)}
+    def push(sq, side):
+        # short-form landscape (trailer): a gentle push that keeps the whole board in frame (QA vision marked the
+        # full dolly down for losing the coordinates); long episodes keep the full push
+        return {"focus": sq, "side": side, **({"depth": SHORT_PUSH} if portrait else {})}
     for idx, p in enumerate(live):
         nxt = live[idx + 1]["t0"] if idx + 1 < len(live) else ep["duration"]
         m = p["moves"][0]
         side = "w"
         if p.get("mate"):
             shots.append({"t0": p["t0"], "t1": p["t1"], "shot": "broadcast_white" if vertical else "dolly_in",
-                          "params": {} if vertical else {"focus": m["to"], "side": side}})
+                          "params": {} if vertical else push(m["to"], side)})
             if portrait:   # Shorts: short king close-up, then straight back to the whole board (no crowd shot)
                 shots.append({"t0": p["t1"], "t1": p["t1"] + 1.8, "shot": "king_close", "params": kc(p, p["color"])})
                 # stable full-board view for the result card (an orbit tilts the board out of a 9:16 frame)
@@ -345,7 +350,7 @@ def auto_shots(ep: dict, plan: dict) -> list:
         if p["capture"] and p["decisive"] and portrait:
             # short form: push in on the capture but keep the board in frame; 9:16 keeps the fixed camera
             shots.append({"t0": p["t0"], "t1": p["t1"] + 0.3, "shot": "broadcast_white" if vertical else "dolly_in",
-                          "params": {} if vertical else {"focus": p["capture"]["square"], "side": side}})
+                          "params": {} if vertical else push(p["capture"]["square"], side)})
             shots.append({"t0": p["t1"] + 0.3, "t1": nxt, "shot": "broadcast_white", "params": {}})
             continue
         if p["capture"] and p["decisive"]:

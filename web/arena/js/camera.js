@@ -104,7 +104,7 @@ export class CameraDirector {
         break;
       }
       case 'dolly_in': {
-        const k = smooth(u);
+        const k = smooth(u) * (p.depth ?? 1);   // depth < 1: a gentler push that keeps most of the board in frame
         const start = P ? V(0, 13.0, 5.5 * side) : V(0, 10.6, 10.4 * side);
         const end = V(f.x * 0.7, P ? 6.4 : 4.4, f.z + (P ? 5.8 : 4.6) * side);
         pos = start.lerp(end, k);

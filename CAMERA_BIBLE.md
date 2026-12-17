@@ -43,8 +43,11 @@ Lần QA đầu của SH001 đo được độ phủ bàn cờ 64,5% và Vision 
 
 **Trailer 16:9 dưới 75 s:**
 - `establishing` tối đa 2,5 s.
-- Bắt quân quyết định: `dolly_in` ngắn.
-- Chiếu hết: `dolly_in` → `king_close` 1,8 s → `broadcast_white`.
+- Bắt quân quyết định: `dolly_in` nhẹ (`depth` 0,38, hằng `SHORT_PUSH`).
+  - QA vision chấm khung `dolly_in` đầy đủ 7/10 vì mất cột a và nhãn tọa độ.
+  - Với `depth` 0,38, ảnh tĩnh ở ply 38 cho thấy trọn bàn 8×8 và quân to hơn `broadcast`.
+  - Video dài vẫn đẩy máy hết cỡ (`depth` mặc định 1).
+- Chiếu hết: `dolly_in` nhẹ → `king_close` 1,8 s → `broadcast_white`.
 - Không dùng `crowd_sweep`.
 
 **Mọi video:**
@@ -64,6 +67,16 @@ Lần QA đầu của SH001 đo được độ phủ bàn cờ 64,5% và Vision 
 - Thẻ tiêu đề và thẻ kết quả ở y = 0,885H, có dải nền tối.
   - Thẻ kết quả thay chỗ bảng phân tích cuối, không vẽ đè lên nó.
 - Ký hiệu tọa độ là 32 sprite đứng, luôn quay về máy quay và được vẽ đè lên quân. Nếu không, các nhân vật hàng 8 che chữ cột ở mép xa.
+
+### Thẻ tiêu đề 16:9
+
+- Thẻ hook, thẻ tiêu đề và thẻ kết quả là một hộp gọn ở giữa mép trên (`pill`), nằm giữa hai plate tên.
+  - Chữ tự co cho vừa khoảng trống giữa hai plate.
+  - Trước đây là dải tối ngang cả khung ở y = 0,4H / 0,3H. QA vision trailer ghi "che hàng 4–6" và "che hàng 6–7 ở thế cờ cuối".
+- Dòng sự kiện (giải, vòng) nhường chỗ khi hộp tiêu đề đang hiện, hai thứ mờ chéo sang nhau, không chồng lên nhau.
+- Thứ tự mở đầu: hook (0,2–3,1 s) rồi mới đến tiêu đề.
+  - Trước đây hook nằm dưới tiêu đề nên không bao giờ hiện, vì HUD chỉ vẽ một thẻ mỗi lúc.
+  - `tests/test_episode.py` kiểm tra các thẻ không trùng thời gian.
 
 ## Đo độ phủ bàn cờ (mục tiêu 85–90% thời lượng)
 
