@@ -623,7 +623,7 @@ function subtitle(g, t) {
   g.save();
   // channel name: small and dim in the bar's bottom-right corner, outside the subtitle area
   g.globalAlpha = 0.6; g.fillStyle = th.dim; g.font = '600 18px Inter'; g.textAlign = 'right'; g.textBaseline = 'bottom';
-  g.fillText(bc.meta.brand || 'CỜ VUA ĐẤU TRƯỜNG', W - 22, H - 12); g.globalAlpha = 1;
+  g.fillText(bc.meta.brand || 'ĐẤU TRƯỜNG CỜ VUA 3D', W - 22, H - 12); g.globalAlpha = 1;
   S.subStat = null;
   if (cap) {
     const a = clamp((t - cap.t0) / 0.08) * clamp((cap.t1 - t) / 0.08);

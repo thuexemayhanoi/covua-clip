@@ -179,3 +179,9 @@ def test_mixer_capture_sfx_follows_master_timeline():
     b = mixer.sfx_stem(ep, {p["ply"]: p["t0"] + 0.5 * (p["t1"] - p["t0"]) + 0.2})
     assert not np.allclose(a, b)
     assert np.allclose(mixer.sfx_stem(ep, {}), a)            # no timeline: V1/V2 placement unchanged
+
+
+def test_battle_tune_per_arena_keeps_opera_and_tames_daylight():
+    assert B.battle_tune("opera_house")["envIntensity"] == 0.9 and "opera_house" not in B.BATTLE_ENV_TUNE
+    assert B.battle_tune("night_hall")["envIntensity"] == 0.9
+    assert B.battle_tune("colosseum")["envIntensity"] < 0.5 and B.BATTLE_ENV_TUNE["colosseum"]["exposure"] < 0.82

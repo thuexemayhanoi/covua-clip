@@ -417,6 +417,13 @@ def _squares_after(ep: dict, ply: int) -> dict:
 # meta["env3d"] can name another arena for an episode.
 BATTLE_ENV = "opera_house"
 BATTLE_TUNE = {"envIntensity": 0.9, "keyScale": 1.0, "rimScale": 1.0, "hemiScale": 0.5}
+# envIntensity 0.9 was set for the lamp-lit opera env map. A daylight sky env map is several times brighter and
+# washed the colosseum out (white sand, flat armour); these were chosen from stills of V3EP003 (intro, duel, mate).
+BATTLE_ENV_TUNE = {"colosseum": {"tune": {"envIntensity": 0.25}, "exposure": 0.72}}
+
+
+def battle_tune(env: str, base: dict | None = None) -> dict:
+    return {**(base or {}), **BATTLE_TUNE, **BATTLE_ENV_TUNE.get(env, {}).get("tune", {})}
 
 
 def battle_plan(ep: dict, events: list[dict], env: str | None = None) -> dict:
@@ -424,7 +431,9 @@ def battle_plan(ep: dict, events: list[dict], env: str | None = None) -> dict:
     w, h = LAYOUT["hole"][2], LAYOUT["hole"][3]
     b.update(width=w, height=h, aspect="battle", noHud=True, coords="none", shots=battle_shots(ep, events),
              ghostOccluders=True, env=env or BATTLE_ENV,
-             tune=dict(ep.get("tune") or {}, **BATTLE_TUNE))
+             tune=battle_tune(env or BATTLE_ENV, ep.get("tune")))
+    if BATTLE_ENV_TUNE.get(b["env"], {}).get("exposure"):
+        b["exposure"] = BATTLE_ENV_TUNE[b["env"]]["exposure"]
     b["overlays"] = []          # no board decals in the cinematic panel; the 2D board shows the chess
     b["hud"] = {"plates": False, "brand": False, "evalbar": False, "captions": [], "titles": [], "panels": [], "moves": []}
     return b

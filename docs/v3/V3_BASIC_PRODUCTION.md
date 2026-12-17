@@ -50,14 +50,19 @@ Không nới: luật cờ, biên bản so với nguồn, đồng bộ 3D/2D (1 k
 
 ```
 python -m chess_analysis.analyze --pgn <nguồn.pgn> --index <n> --id <GAME>     # hoặc --game S1RxxGyy
-python -m cinematic_engine.produce --game <GAME> --ep <EP> ...                 # lời bình (API) + TTS + kế hoạch
-python -c "from cinematic_engine import broadcast as B; ..."                   # B.build(ep_dir, GAME, meta, theme='emerald')
+# thêm một mục <EP> vào cinematic_engine/v3_episodes.json (ván, số chữ, sân 3D, dòng thẻ trận có nguồn)
+python -m cinematic_engine.v3_episode --ep <EP>                                # lời bình (API) + TTS + kế hoạch V3
 python -m cinematic_engine.v3_render --ep <EP> --workers 4
 python -m quality_control.qa_v3 --ep <EP> --game <GAME> --vision 1
 python studio.py report
 ```
 
-Mọi bước ghi ra đĩa và chạy tiếp được; không bước nào để LLM chọn nước đi.
+Mọi bước ghi ra đĩa và chạy tiếp được; không bước nào để LLM chọn nước đi. Lời bình đã lưu (`script.json`) được dùng lại;
+câu sửa tay ghi vào `script["edits"]` (trước, sau, lý do) và phải qua lại `writer.validate()`. Dữ kiện lịch sử chỉ đến
+từ `historical_archive/verification/<GAME>.json` mức `two_sources_identical`.
+
+Ánh sáng 3D theo sân: `BATTLE_TUNE` (nhà hát opera, sảnh đêm) và `BATTLE_ENV_TUNE` cho sân ban ngày (Colosseum: ánh sáng
+môi trường 0,25, phơi sáng 0,72), chọn bằng khung tĩnh trước khi render (`cinematic_engine/broadcast.py`).
 
 ## Không thuộc phạm vi BASIC (để dành cho V4)
 
