@@ -550,6 +550,18 @@ def judge(video: Path, ep_id: str, tl: dict, battle: dict) -> dict:
     return data
 
 
+def copyright_status(video: Path) -> dict:
+    """Record whether the judged file carries a verified CVW1 mark. Informational: it never changes the verdict,
+    and a decodable mark says nothing about quality (COPYRIGHT-GUARD.md)."""
+    if not video.with_suffix(".copyright.json").is_file():
+        return {"marked": False, "note": "no CVW1 sidecar: this file is unmarked; mark a copy to a new MP4 before release"}
+    from copyright_guard import verified_id
+    try:
+        return {"marked": True, "video_id": verified_id(video)}
+    except Exception as e:      # a changed file or a ledger mismatch is reported, not raised
+        return {"marked": False, "note": str(e)[:200]}
+
+
 # ------------------------------------------------------------------ report
 def run(ep_id: str, video: Path, game_id: str, vision: bool = True, profile_name: str | None = None) -> dict:
     v3 = WORK / "episodes" / ep_id / "v3"
@@ -611,7 +623,7 @@ def run(ep_id: str, video: Path, game_id: str, vision: bool = True, profile_name
     rep = {"id": ep_id, "game_id": game_id, "video": str(video.relative_to(ROOT)), "profile": prof, "technical": tech,
            "gates": g, "audio": audio, "judge": {k: v for k, v in jd.items() if k != "scores"}, "categories": cats,
            "mean": acc["mean"], "failed": acc["failed"], "unchecked": acc["unchecked"], "verdict": acc["verdict"],
-           "profiles": verdicts}
+           "profiles": verdicts, "copyright": copyright_status(video)}
     Q.QA_DIR.mkdir(parents=True, exist_ok=True)
     (Q.QA_DIR / f"{ep_id}_v3.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1))
     return rep

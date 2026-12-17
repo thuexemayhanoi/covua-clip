@@ -217,3 +217,15 @@ def test_readability_lineup_squares_have_the_colour_they_claim():
         pieces = [board.piece_at(chess.parse_square(q)) for q in squares]
         assert "".join(p.symbol().upper() for p in pieces) == "KQRBNP"
         assert all(p.color == (side == "white") for p in pieces)
+
+
+def test_qa_records_an_unmarked_file_without_changing_the_verdict(tmp_path):
+    from quality_control import qa_v3 as Q3
+    mp4 = tmp_path / "draft.mp4"
+    mp4.write_bytes(b"\0" * 16)
+    st = Q3.copyright_status(mp4)
+    assert st["marked"] is False and "unmarked" in st["note"]
+    # a sidecar that does not match the file is reported, never raised
+    mp4.with_suffix(".copyright.json").write_text('{"watermark": "CVW1", "sha256": "x", "video_id": "CV-00000001"}')
+    st = Q3.copyright_status(mp4)
+    assert st["marked"] is False and st["note"]

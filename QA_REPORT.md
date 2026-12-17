@@ -1,6 +1,6 @@
 # QA_REPORT — kiểm định chất lượng
 
-Sinh tự động bởi `python studio.py report` lúc 2026-12-17 16:59 UTC từ `evidence/qa/*.json` (mỗi file do `python studio.py qa --ep <ID>` ghi). PASS chỉ được ghi khi mọi kiểm tra bắt buộc đã chạy và đạt.
+Sinh tự động bởi `python studio.py report` lúc 2026-12-17 20:14 UTC từ `evidence/qa/*.json` (mỗi file do `python studio.py qa --ep <ID>` ghi). PASS chỉ được ghi khi mọi kiểm tra bắt buộc đã chạy và đạt.
 
 | Sản phẩm | Kết luận | Kiểm tra trượt | Chưa kiểm tra |
 |---|---|---|---|
@@ -9,6 +9,9 @@ Sinh tự động bởi `python studio.py report` lúc 2026-12-17 16:59 UTC từ
 | SH001 | **FAIL** | vision | — |
 | SH002 | **FAIL** | vision | — |
 | SH007 | **FAIL** | vision | — |
+| V31_board_readability | **None** | — | — |
+| V31_pacing_sample | **None** | — | — |
+| V31_sample_B | **None** | — | — |
 
 ## EP001
 
@@ -69,3 +72,19 @@ Sinh tự động bởi `python studio.py report` lúc 2026-12-17 16:59 UTC từ
 | moves | ✅ | plies=13; matches_record=None |
 | commentary | ✅ | lines=8; words=94 |
 | vision | ❌ | overall=7.5; summary=Bàn cờ 8x8 rõ ràng, tọa độ đọc được, hai phe phân biệt tốt (vàng/ngà vs thép đen/tím), ánh sáng ổn, không có nội dung bạo lực. Điểm yếu chính: bố cục dọc để trống nhiều nửa dưới màn hình ở các khung giữa, thẻ nước đi ở khung 1 bị mờ và không khớp với highlight, biểu tượng quân bị bắt quá nhỏ, bóng đổ dài gây rối và một chút chồng lấn giữa quân ở khung cuối.; cost_usd=0.073977; model=claude-opus-5-5 |
+
+## V31_board_readability
+
+| Kiểm tra | Đạt | Chi tiết |
+|---|---|---|
+
+## V31_pacing_sample
+
+| Kiểm tra | Đạt | Chi tiết |
+|---|---|---|
+| pacing_gate | ✅ | profile=broadcast; duration_s=583.237; plies=33; think_moments=3; seconds_per_ply=15.98; voice_wps_mean=3.81 |
+
+## V31_sample_B
+
+| Kiểm tra | Đạt | Chi tiết |
+|---|---|---|
