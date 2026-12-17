@@ -20,6 +20,7 @@ from pathlib import Path
 from cinematic_engine import broadcast as B
 from cinematic_engine import v3_render as R
 from cinematic_engine.v3_compose import _node_env
+from copyright_guard import preflight
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "work"
@@ -92,6 +93,8 @@ def run(ep_id: str, version: str, theme: str, start: float, end: float, out: Pat
         raise SystemExit(f"{ep_id}: the 3D layer is missing or older than its plan; render the episode first "
                          "(or pass --render-3d 1 to render the window's 3D frames)")
     name = f"{ep_id}_{version.replace('.', '')}_{theme}_{a}_{b}"
+    out = out or (ROOT / "out" / "samples" / f"{name}.mp4")
+    preflight(out)
     wd = WORK / "samples" / name
     wd.mkdir(parents=True, exist_ok=True)
     plan = B.with_ui_version(ui, version, theme) if version != "3" else dict(ui, theme=theme)
@@ -120,7 +123,6 @@ def run(ep_id: str, version: str, theme: str, start: float, end: float, out: Pat
     mix = ensure_mix(ep_id) if own_3d else WORK / "audio" / f"{ep_id}.wav"
     subprocess.run(ff + ["-ss", f"{t0:.4f}", "-t", f"{dur:.4f}", "-i", str(mix),
                          "-af", f"afade=t=in:d=0.25,afade=t=out:st={dur - 0.6:.3f}:d=0.6", str(wav)], check=True)
-    out = out or (ROOT / "out" / "samples" / f"{name}.mp4")
     comp = R.composite(ui_mp4, battle_mp4, plan["layout"]["hole"], wav, None, out, dur)
     report = {"ep": ep_id, "ui_version": version, "theme": theme, "frames": [a, b], "start_s": round(t0, 3),
               "duration_s": round(dur, 3), "ui_layer": ui_info, "battle_window": battle_info, "composite": comp,

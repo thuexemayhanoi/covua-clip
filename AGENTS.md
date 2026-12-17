@@ -33,3 +33,10 @@
 - Render 1080p: 0,69 s/khung với 1 tiến trình; 0,28 s/khung hiệu dụng với 4 tiến trình. 1 phút video tốn khoảng 8–10 phút CPU.
 - Stockfish 4 luồng: khoảng 3,6–3,8 triệu nps. Số liệu chi tiết ở `BENCHMARK.md`.
 - Không chạy song song giải đấu, phân tích sâu và render nếu cần render nhanh, vì chúng tranh nhau CPU.
+
+## Bản quyền MP4 (CVW1)
+- Đọc `COPYRIGHT-GUARD.md`. Chỉ nhúng cho nội dung do chủ repo sản xuất hoặc có quyền đánh dấu.
+- Video mới qua V1/V2, V3/V3.1 và mẫu V3 phải có watermark CVW1, mã CV tăng tự động, giải mã đúng và hồ sơ kiểm SHA-256 trước QA/phát hành. Không nhúng metadata vào lời bình, không đổi TTS, kỳ phổ, luật cờ hoặc âm thanh/phụ đề.
+- Không ghi đè phim cũ. Nếu cần bảo vệ MP4 có sẵn, tạo bản sao mới bằng CLI mark rồi QA lại.
+- Cấu hình và registry chứa số điện thoại là dữ liệu riêng; không commit/in log/đưa vào artifact công khai. Dùng một registry bền vững, không cấp số mới từ nhiều runner tách rời. Không chạy các workflow sản xuất trên runner tạm thời khi chưa cấu hình giải pháp cấp số bền vững.
+- Không tự đăng, không tự khiếu nại dựa trên dấu bản quyền. Không gọi PASS chất lượng phim chỉ vì watermark giải mã được.
