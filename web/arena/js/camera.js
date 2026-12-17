@@ -192,8 +192,11 @@ export class CameraDirector {
       case 'bt_king': {    // check / mate: the threatened king from its front quarter, slow push in
         const fp = ctx.piecePos(p.piece) || f;
         const h = p.h ?? 1.32;
-        pos = around(fp, V(0, 0, -side), (p.a0 ?? 0.45) + 0.2 * u, 1.55 + 0.6 * h - 0.25 * u, 0.62 * h + 0.3);
-        tgt = V(fp.x, 0.6 * h, fp.z);
+        // the lens sinks during the shot: a mated king bows (yield clip) and a lens above its head saw only the
+        // crown and shoulders, which read as a shot from behind (QA V3: "chiếu hết quay từ phía sau")
+        const sink = smooth(clamp(u * 1.4, 0, 1));
+        pos = around(fp, V(0, 0, -side), (p.a0 ?? 0.45) + 0.2 * u, 1.55 + 0.6 * h - 0.25 * u, (0.62 * h + 0.3) * (1 - sink) + (0.3 * h + 0.12) * sink);
+        tgt = V(fp.x, (0.6 - 0.12 * sink) * h, fp.z);
         fov = 42;
         break;
       }
