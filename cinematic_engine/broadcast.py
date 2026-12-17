@@ -122,6 +122,8 @@ def move_events(ep: dict, an: dict, game_id: str, commentary_by_ply: dict | None
             "win_white": (None if not pa or pa.get("wp_played") is None else
                           round(pa["wp_played"] if pa["side"] == "white" else 100 - pa["wp_played"])),
             "label": (pa or {}).get("label"), "motifs_vi": motifs,
+            # an "only move" label shows its evidence: how many win-% points the engine's second line loses
+            "second_gap": (round(pa["second_gap"]) if pa and pa.get("second_gap") is not None else None),
             "commentary": (commentary_by_ply or {}).get(p["ply"], []),
             "animation_id": ("attack_" + p["piece"] if p.get("capture") else "castle" if p["kind"] == "castle"
                              else "leap" if p["piece"] == "n" else "walk"),
