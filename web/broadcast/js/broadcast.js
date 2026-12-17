@@ -406,6 +406,9 @@ function arrow(g, from, to, st, alpha) {
   const h = S.sq / 2;
   const ax = x0 + h, ay = y0 + h, bx = x1 + h, by = y1 + h;
   const ang = Math.atan2(by - ay, bx - ax);
+  // V3.1: between neighbouring squares an arrow under the pieces is only a scrap between them; the from/to and
+  // check squares already say it
+  if (S.v31 && Math.hypot(bx - ax, by - ay) < S.sq * 1.5) return;
   // V3.1: drawn under the pieces, the tip stops at the edge of the destination square (a piece there stays whole)
   const len = Math.hypot(bx - ax, by - ay) - S.sq * (S.v31 ? 0.42 : 0.28);
   const w = S.sq * (S.v31 ? 0.17 : 0.15) * st.w, head = S.sq * (S.v31 ? 0.4 : 0.36) * st.w;
@@ -440,7 +443,8 @@ function playerStrip(g, t, side, y) {
   const lost = capturedBy(pos);
   const meta = bc.meta[side === 'w' ? 'white' : 'black'];
   const toMove = (done ? done.fen_after : bc.start_fen).split(' ')[1] === side;
-  if (S.v31) return playerStrip31(g, side, y, meta, toMove, lost, pos);
+  // V3.1: once mate is on the board nobody is to move (no turn marker on the mated side)
+  if (S.v31) return playerStrip31(g, side, y, meta, toMove && !(done && done.mate), lost, pos);
   const x = bx - 34, w = bs + 68, h = 46;
   g.save();
   g.fillStyle = 'rgba(0,0,0,0.35)'; roundRect(g, x, y, w, h, 8); g.fill();
@@ -479,8 +483,7 @@ function playerStrip31(g, side, y, meta, toMove, lost, pos) {
   g.strokeStyle = th.accent; g.lineWidth = 1.5; roundRect(g, x + 10, y + 8, tw, h - 16, 6); g.stroke();
   g.fillStyle = side === 'w' ? '#1a140c' : '#f4ecd8'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(tag, x + 10 + tw / 2, y + h / 2 + 1);
-  g.fillStyle = th.text; g.font = 'bold 26px Inter'; g.textAlign = 'left';
-  g.fillText(meta.name, x + 22 + tw, y + h / 2 + 1);
+  // right block first (material lead, captured pieces, turn), so a long name is shortened instead of touching it
   const opp = side === 'w' ? 'b' : 'w';
   const capt = lost[opp];
   let cx = x + w - 12;
@@ -489,7 +492,12 @@ function playerStrip31(g, side, y, meta, toMove, lost, pos) {
   if (lead > 0) { g.fillStyle = th.accent; g.font = 'bold 32px Inter'; g.fillText(`+${lead}`, cx, y + h / 2 + 1); cx -= g.measureText(`+${lead}`).width + 8; }
   const sz = 38;
   for (let i = capt.length - 1; i >= 0; i--) { cx -= sz * 0.62; g.drawImage(pieceImage31(capt[i], opp, sz, th.P31), cx - sz * 0.2, y + 3); }
-  if (toMove) { g.fillStyle = th.accent; g.font = 'bold 22px Inter'; g.fillText('ĐẾN LƯỢT', cx - 14, y + h / 2 + 1); }
+  if (toMove) { g.fillStyle = th.accent; g.font = 'bold 22px Inter'; g.fillText('ĐẾN LƯỢT', cx - 14, y + h / 2 + 1); cx -= 14 + g.measureText('ĐẾN LƯỢT').width; }
+  g.fillStyle = th.text; g.font = 'bold 26px Inter'; g.textAlign = 'left';
+  const nx = x + 22 + tw, room = cx - 24 - nx;
+  let name = meta.name;
+  while (name.length > 4 && g.measureText(name).width > room) name = name.slice(0, -2).trimEnd() + '…';
+  g.fillText(name, nx, y + h / 2 + 1);
   g.restore();
 }
 

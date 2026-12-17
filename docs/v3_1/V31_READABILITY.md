@@ -102,3 +102,17 @@ Cổng `qa_v3.gate_contrast` đọc cùng file `themes31.json`, nên cũng cho c
 
 - `cinematic_engine.broadcast.build(..., ui_version="3.1")` hoặc `with_ui_version(ui, "3.1", "v31_sage")`.
 - Rollback: `ui_version="3"`, theme `emerald`. Không cần sửa gì khác. Lớp 3D đã render không đổi, nên dùng lại được.
+
+## Video mẫu 15 giây (phương án B)
+
+`python -m cinematic_engine.v3_sample --ep V3EP001 --ui-version 3.1 --theme v31_sage --start 143.17 --end 158.83`
+→ `out/samples/V3EP001_31_v31_sage_4295_4764.mp4` (không commit). Thông số: 15,7 s, 1080p30, 470 khung. Nội dung: 16.Qb8+ (chiếu), 16...Nxb8, 17.Rd8# (chiếu hết) trong ván Opera.
+Lớp 2D được render mới cho đúng đoạn này. Lớp 3D và âm thanh cắt từ bản V3 đã dựng, không đổi gì.
+Bằng chứng nằm ở `evidence/qa/V31_sample_B.json`:
+- **Lớp 3D**: so từng khung trong 470 khung với khung nguồn, sai khác tối đa 2,34/255 (chỉ là nhiễu nén). Lần cắt đầu lệch sớm 1 khung do ffmpeg làm tròn mốc cắt; đã sửa trong `v3_sample.py`.
+- **Âm thanh**: lệch 0,3 ms so với bản V3 (tương quan 0,989). Độ ồn −13,7 LUFS, đỉnh −3,1 dBTP.
+- **Sửa thêm sau khi xem video** (chỉ V3.1):
+  - Sau chiếu hết, không còn bên nào hiện "ĐẾN LƯỢT".
+  - Mũi tên giữa hai ô kề nhau không vẽ nữa; ô đi/đến và ô Vua bị chiếu đã đủ báo nước đi.
+  - Tên kỳ thủ dài được rút gọn thay vì chạm vào nhãn.
+- **Chưa làm**: chấm AI Vision (chờ chủ repo chọn màu), nghe thử bằng tai người.
