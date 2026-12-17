@@ -39,8 +39,8 @@ def test_2d_sync_rules():
     ep, an, ev = _setup()
     for e in ev:
         assert 0.3 - 1e-9 <= e["anim_t1"] - e["anim_t0"] <= 0.7 + 1e-9 or e["captured_piece_id"] is None
-        if e["captured_piece_id"]:
-            assert e["anim_t1"] == e["impact_time"]           # victim leaves both boards on the same frame
+        if e["captured_piece_id"] or e["mate"]:
+            assert e["anim_t1"] == e["impact_time"]           # victim leaves / mate shows on both boards on one frame
             assert e["highlight_t0"] == e["start_time"]       # 2D reacts as soon as the 3D attacker sets off
         else:
             assert e["anim_t0"] == round(e["start_time"], 3)  # 2D starts with the 3D walk

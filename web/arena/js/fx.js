@@ -23,7 +23,7 @@ const KINDS = {
   burst: { n: 120, life: 1.2, size: 0.08, spread: 0.15, up: 1.0, grav: -0.6, speed: 1.2 },
   blast: { n: 60, life: 0.7, size: 0.1, spread: 0.08, up: 0.1, grav: 0.0, speed: 1.6 },
   // impact flash: a few large soft sprites for ~0.3 s at the point of contact
-  flash: { n: 8, life: 0.2, size: 0.8, spread: 0.04, up: 0.1, grav: 0.0, speed: 0.25 },
+  flash: { n: 5, life: 0.18, size: 0.55, spread: 0.04, up: 0.1, grav: 0.0, speed: 0.25 },   // smaller since lần 7: QA "lóa che mất điểm chạm"
   // ground shock: dust thrown out low along the floor
   shock: { n: 70, life: 0.75, size: 0.11, spread: 0.12, up: 0.08, grav: -0.2, speed: 2.1 },
 };

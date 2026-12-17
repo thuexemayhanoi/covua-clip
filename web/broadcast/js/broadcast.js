@@ -272,7 +272,7 @@ function drawBoardState(g, t) {
     const lb = LABEL[done.mate ? 'mate' : done.label];
     if (!done.mate && ['brilliant', 'great', 'mistake', 'blunder', 'inaccuracy', 'best'].includes(done.label)) {
       const [x, y] = sqXY(done.to_square);
-      badge(g, x + S.sq - 1, y + 1, 19, lb);   // on the corner: three quarters outside the piece's square
+      badge(g, x + S.sq + 3, y - 3, 18, lb);   // centred just outside the corner: it no longer covers the piece
     }
   }
   if (done && !animating && done.check_square && (done.checkers || []).length) {
@@ -430,9 +430,19 @@ function rightPanel(g, t) {
     g.strokeStyle = th.accent; g.lineWidth = 1.5; roundRect(g, tx, y + 2, tw, 28, 6); g.stroke();
     g.fillStyle = side === 'white' ? '#1a140c' : '#f4ecd8'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillText(tag, tx + tw / 2, y + 17); g.textAlign = 'left'; g.textBaseline = 'top';
-    g.fillStyle = th.text; fitText(g, m.name, x + 36, y, w - 36 - tw - 12 - (right ? 110 : 0), 29, 'Inter', 'bold');
+    const avail = w - 36 - tw - 12 - (right ? 110 : 0);
+    g.fillStyle = th.text; g.font = 'bold 29px Inter';
+    let extra = 0;
+    if (g.measureText(m.name).width > avail) {
+      // a long name (two consulting players) goes on two lines at a readable size instead of shrinking to ~20 px
+      const words = m.name.split(' ');
+      let k = words.indexOf('&'); if (k < 1) k = Math.ceil(words.length / 2);
+      const l1 = words.slice(0, k).join(' '), l2 = words.slice(k).join(' ');
+      fitText(g, l1, x + 36, y, avail, 27, 'Inter', 'bold'); fitText(g, l2, x + 36, y + 32, avail, 27, 'Inter', 'bold');
+      extra = 32;
+    } else g.fillText(m.name, x + 36, y);
     if (right) { g.fillStyle = th.dim; g.font = '24px Inter'; g.textAlign = 'right'; g.fillText(right, tx - 10, y + 2); g.textAlign = 'left'; }
-    y += 38;
+    y += 38 + extra;
   }
   if (bc.meta.score) { g.fillStyle = th.dim; fitText(g, bc.meta.score, x, y, w, 24, 'Inter', ''); y += 32; }
   y += 2; hr(g, x, y, w, th); y += 14;
@@ -463,16 +473,16 @@ function rightPanel(g, t) {
   // the last four move numbers (up to eight plies), rows start on a White move
   let rows = [...pre, ...bc.events.filter(e => e.ply <= upto).map(e => ({ ply: e.ply, san: e.san }))].slice(-8);
   while (rows.length && rows[0].ply % 2 === 0 && rows.length > 7) rows = rows.slice(1);
-  g.font = '30px "JetBrains Mono"';
+  g.font = '600 33px "JetBrains Mono"';
   let ry = y;
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i];
     const col = r.ply % 2 === 1 ? 0 : 1;
-    if (col === 0 || i === 0) { if (i > 0) ry += 36; g.fillStyle = th.dim; g.fillText(`${Math.ceil(r.ply / 2)}.`, x, ry); }
+    if (col === 0 || i === 0) { if (i > 0) ry += 38; g.fillStyle = th.dim; g.fillText(`${Math.ceil(r.ply / 2)}.`, x, ry); }
     g.fillStyle = i === rows.length - 1 ? th.accent : th.text;
     g.fillText(col === 0 ? r.san : (i === 0 ? '… ' + r.san : r.san), x + 66 + col * 170, ry);
   }
-  y = rows.length ? ry + 44 : y;
+  y = rows.length ? ry + 46 : y;
   if (inProgress) { /* the row being played is drawn in the accent colour; nothing else changes until it lands */ }
   hr(g, x, y, w, th); y += 14;
   // D. Stockfish: always about the last completed move, and says which one
@@ -488,13 +498,8 @@ function rightPanel(g, t) {
   g.fillStyle = '#f2eadb'; roundRect(g, x, y, Math.max(8, w * et.frac), barH, 8); g.fill();
   g.strokeStyle = th.panelEdge; g.lineWidth = 1.5; roundRect(g, x, y, w, barH, 8); g.stroke();
   g.fillStyle = th.accent; g.fillRect(x + w / 2 - 1, y - 3, 2, barH + 6);
-  // scale marks at 1, 3 and 10 pawns each side (the bar is logarithmic, so equal steps are not equal pawns)
-  for (const pw of [1, 3, 10]) for (const sgn of [1, -1]) {
-    const fx = x + w * evalText({ cp: sgn * pw * 100 }).frac;
-    const onWhite = fx < x + w * et.frac;
-    g.fillStyle = onWhite ? 'rgba(70,55,35,0.85)' : 'rgba(255,240,210,0.8)';
-    g.fillRect(fx - 1, y, 2, 9); g.fillRect(fx - 1, y + barH - 9, 2, 9);
-  }
+  // a strong centre line marks equality (scale ticks read as clutter: QA lần 8); the bar is logarithmic in pawns
+  g.fillStyle = th.accent; g.fillRect(x + w / 2 - 2, y - 7, 4, barH + 14);
   g.font = 'bold 18px Inter'; g.textBaseline = 'middle';
   g.fillStyle = '#2a2224'; g.textAlign = 'left'; if (et.frac > 0.2) g.fillText('TRẮNG', x + 10, y + barH / 2 + 1);
   g.fillStyle = '#e9e2d4'; g.textAlign = 'right'; if (et.frac < 0.8) g.fillText('ĐEN', x + w - 10, y + barH / 2 + 1);
@@ -509,16 +514,16 @@ function rightPanel(g, t) {
     const d = ((evNow.cp || 0) - (ref.eval_before.cp || 0)) / 100;
     if (Math.abs(d) >= 0.3) {
       g.font = 'bold 26px Inter'; g.fillStyle = d > 0 ? '#f2eadb' : '#9fb4ff';
-      g.fillText(`${d > 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(1)} so với trước nước`, x, y + 70);
+      g.fillText(`${d > 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(1)} nghiêng về ${d > 0 ? 'Trắng' : 'Đen'}`, x, y + 70);
       y += 42;
     }
   }
   const info = ref ? { depth: ref.depth_after, win: ref.win_white } : { depth: (bc.start_info || {}).depth, win: (bc.start_info || {}).win_white };
-  g.fillStyle = th.text; g.font = '600 31px Inter'; g.textAlign = 'right';
+  g.fillStyle = th.text; g.font = '600 33px Inter'; g.textAlign = 'right';
   { const yy = y0e; const yb = y; y = yy;
   // a forced mate is the information itself; a mate-in-1 search reports a meaningless max depth
   if (info.depth && !isMate) g.fillText(`độ sâu ${info.depth}`, x + w, y - 4);
-  if (info.win != null && !isMate) g.fillText(`Trắng thắng ${info.win}%`, x + w, y + 31);
+  if (info.win != null && !isMate) g.fillText(`Trắng thắng ${info.win}%`, x + w, y + 33);
   if (isMate) {
     g.fillStyle = th.accent; g.font = 'bold 31px Inter';
     if (evNow.mated) g.fillText('Chiếu hết!', x + w, y + 14);
@@ -528,7 +533,7 @@ function rightPanel(g, t) {
   g.textAlign = 'left'; y += 70;
   if (ref) {
     // the engine's choice in the same position, written with its own move number so it never reads as the next move
-    if (ref.best_san && ref.best_san !== ref.san) { g.fillStyle = '#7fd69a'; fitText(g, `Engine thích hơn: ${mvNo(ref)} ${ref.best_san}`, x, y, w, 26, 'Inter', 'bold'); y += 36; }
+    if (ref.best_san && ref.best_san !== ref.san) { g.fillStyle = '#a6f0bb'; fitText(g, `Engine thích hơn: ${mvNo(ref)} ${ref.best_san}`, x, y, w, 29, 'Inter', 'bold'); y += 38; }
     else if (ref.best_san && !(LABEL[ref.label] && ref.label !== 'book')) { g.fillStyle = '#7fd69a'; fitText(g, 'Engine: nước tốt nhất ✓', x, y, w, 26, 'Inter', 'bold'); y += 36; }
     if (ref.motifs_vi && ref.motifs_vi.length) { g.fillStyle = th.accent; fitText(g, 'Chiến thuật: ' + ref.motifs_vi.join(', '), x, y, w, 25, 'Inter', 'bold'); y += 35; }
     const lb = LABEL[ref.mate ? 'mate' : ref.label];
@@ -582,8 +587,10 @@ function evalGraph(g, t, x, y, w, h) {
   const X = ply => gx + 6 + (gw - 12) * (ply / Math.max(1, lastPly));
   const Y = f => gy + 5 + (gh - 10) * (1 - f);
   // axis: 0 and +/-5 pawns (the curve is the win-chance scale, so the marks are where those evaluations sit)
-  g.font = '20px Inter'; g.textAlign = 'right'; g.textBaseline = 'middle';
-  for (const [cp, lab] of [[500, '+5'], [0, '0'], [-500, '−5']]) {
+  g.font = 'bold 23px Inter'; g.textAlign = 'right'; g.textBaseline = 'middle';
+  // a short graph keeps only the 0 line labelled, so the axis numbers never sit on top of each other
+  const roomy = Y(evalText({ cp: -500 }).frac) - Y(evalText({ cp: 0 }).frac) >= 26;
+  for (const [cp, lab] of (roomy ? [[500, '+5'], [0, '0'], [-500, '−5']] : [[0, '0']])) {
     const yy = Y(evalText({ cp }).frac);
     g.fillStyle = th.panelEdge; g.globalAlpha = cp === 0 ? 0.6 : 0.3; g.fillRect(gx + 2, yy, gw - 4, 1); g.globalAlpha = 1;
     g.fillStyle = th.dim; g.fillText(lab, gx - 6, yy);
@@ -597,7 +604,7 @@ function evalGraph(g, t, x, y, w, h) {
   const last = pts[pts.length - 1];
   g.fillStyle = th.accent; g.beginPath(); g.arc(X(last.ply), Y(last.f), 5, 0, Math.PI * 2); g.fill();
   // move-number ticks under the graph
-  g.fillStyle = th.dim; g.font = '20px Inter'; g.textBaseline = 'top'; g.textAlign = 'center';
+  g.fillStyle = th.dim; g.font = 'bold 22px Inter'; g.textBaseline = 'top'; g.textAlign = 'center';
   const step = lastPly > 30 ? 10 : 5;
   for (let mv = step; 2 * mv - 1 <= lastPly; mv += step) g.fillText(String(mv), X(2 * mv - 1), gy + gh + 4);
   g.textAlign = 'left'; g.fillText('nước', gx, gy + gh + 4);

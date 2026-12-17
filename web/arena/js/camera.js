@@ -174,8 +174,9 @@ export class CameraDirector {
         const a = a0 + Math.sign(a0) * 0.06 * u;
         fov = 44;
         const d = Math.hypot(Vp.x - A.x, Vp.z - A.z);
-        const r = Math.min(3.0, 1.75 + 0.42 * h + 0.35 * Math.min(d, 2.2)) - 0.15 * u;   // slow push during the strike
-        const M = A.clone().lerp(Vp, Math.abs(a) > Math.PI / 2 ? 0.58 : 0.42);
+        const front = Math.abs(a) < Math.PI / 2;      // lens on the victim's side (knight, bishop)
+        const r = Math.min(front ? 3.35 : 3.0, (front ? 2.1 : 1.75) + 0.42 * h + 0.35 * Math.min(d, 2.2)) - 0.15 * u;   // slow push during the strike
+        const M = A.clone().lerp(Vp, front ? 0.55 : 0.58);
         pos = around(M, fw, a, r, 0.92 * h + 0.45);
         tgt = M.clone().add(V(0, 0.42 * h, 0));
         break;

@@ -36,29 +36,31 @@ Khung 1920×1080, 30 fps: 3D bên trái 30 %, bàn 2D ở giữa 45 %, thông ti
 | Hybrid endgame (Syzygy 3–5 offline, lichess 6–7 online có cache, Stockfish sâu dự phòng) | ✅ | `chess_analysis/endgame.py`, `tests/test_endgame.py`. Không tải Syzygy 6 quân (chủ repo không cho phép) |
 | Master Timeline, lớp 3D/UI, render tiếp tục được, ghép ffmpeg | ✅ | `cinematic_engine/broadcast.py`, `cinematic_engine/v3_render.py`. Đồng bộ đo được: lệch 3D tối đa 0,5 ms, 2D 0 ms, dung sai 33,3 ms (1 khung) |
 | 3 layout PNG cùng một thế cờ thật (sau 10.Nxb5, ván Opera) | ✅ | `docs/v3/V3_LAYOUT_A.png` (imperial_gold), `B` (emerald, đang dùng), `C` (dark_roman), `docs/v3/layouts.json` |
-| Mẫu 30–60 giây ván Opera (nước 10–17) | ✅ đã dựng · ❌ chưa đạt QA | `out/V3S01.mp4` (lần 7, 59,8 s, 1080p30, không commit; cũng chép ra `out/V3_SAMPLE_60S.mp4` và bản 720p cho điện thoại `out/samples/V3_SAMPLE_60S_720p.mp4`; bản lần 6 giữ ở `out/V3S01_pass6.mp4`, mẫu cũ ở `out/V3_SAMPLE_60S_prev.mp4`). QA V3 lần 7: **FAIL**, 4/13 hạng mục đạt ≥ 8,5: bàn 2D 8,5, thông tin 8,5, phụ đề 8,5, lịch sử 10. Các hạng mục 3D còn 5–6,5. Âm thanh và giọng: `null` (giám khảo hình ảnh không chấm được). Xem `V3_QA_REPORT.md` |
+| Mẫu 30–60 giây ván Opera (nước 10–17) | ✅ đã dựng · ❌ chưa đạt QA | `out/V3S01.mp4` (lần 8, 59,8 s, 1080p30, không commit; cũng chép ra `out/V3_SAMPLE_60S.mp4` và bản 720p cho điện thoại `out/samples/V3_SAMPLE_60S_720p.mp4`; các bản trước giữ ở `out/V3S01_pass6.mp4`, `out/V3S01_pass7.mp4`, mẫu cũ ở `out/V3_SAMPLE_60S_prev.mp4`). QA V3 lần 8: **FAIL**, 3/13 hạng mục đạt ≥ 8,5: bàn 2D 8,6, phụ đề 8,7, lịch sử 10. Thông tin trận 8,2 (lần 7: 8,5). Các hạng mục 3D 6,3–7. Âm thanh và giọng: `null` (giám khảo hình ảnh không chấm được). Xem `V3_QA_REPORT.md` |
 | QA V3: 15 hạng mục, ngưỡng 8,5, phép đo + giám khảo Opus trên 10 khung chọn theo quy tắc cố định | ✅ công cụ | `quality_control/qa_v3.py`, `evidence/qa/V3S01_v3.json`. Tất cả 13 phép đo đều đạt |
-| Benchmark dựng lớp | ✅ | `V3_BENCHMARK.md`: 4,43 s máy cho 1 s video ở lần 7 (lần 6: 3,64 s; nhân vật và nhà hát nặng hơn). V2 một lớp: khoảng 8,4 s |
+| Benchmark dựng lớp | ✅ | `V3_BENCHMARK.md`: 3,88 s máy cho 1 s video ở lần 8 (lần 7: 4,43 s; lần 6: 3,64 s). V2 một lớp: khoảng 8,4 s |
 | V3_MASTER_MATRIX.xlsx | ✅ | `python -m automation.v3_matrix` (sinh từ evidence) |
 | Phát hiện chiến thuật chệch hướng, sửa báo nhầm "xiên" | ✅ | `chess_analysis/tactics.py` (`line_motifs`), `tests/test_tactics.py`. 16.Qb8+ giờ là thí Hậu chệch hướng, không còn là "xiên" |
 | EP001 V3, World Chess Legends, AI Gladiators | ⛔ | Chưa làm. Làm sau khi mẫu đạt QA |
 
 Điểm QA V3 qua các lần (giám khảo Opus):
 
-| Hạng mục | Lần 2 | Lần 3 | Lần 4 | Lần 5 | Lần 6 | Lần 7 |
-|---|---|---|---|---|---|---|
-| Bàn 2D | 8 | 7,5 | 8,2 | **8,5** | 8,4 | **8,5** |
-| Nhân vật 3D | 4,5 | 4,5 | 5 | 5,5 | 5,5 | 6,5 |
-| Chiến đấu | 3,5 | 4 | 4 | 4,5 | 5 | 5 |
-| Máy quay | 4,5 | 4,5 | 5 | 5,5 | 5,5 | 5,5 |
-| Ánh sáng | 5 | 5 | 5,5 | 6 | 6 | 6,5 |
-| Thông tin trận | 8 | 7,5 | 7,8 | **8,5** | 8 | **8,5** |
-| Bố cục | 6,5 | 7 | 7,5 | 7,5 | 7,8 | 8 |
-| Điện thoại | 6 | 6 | 6,3 | 6,5 | 6,3 | 7 |
-| Lời bình | 5,5 | 6,5 | 7 | 6,5 | 7,4 | 7,5 |
-| Phụ đề | 7 | 7,5 | 6,8 | 8 | 8,2 | **8,5** |
-| Engine | 6,5 | 6,5 | 7,4 | 7,5 | 7,5 | 8 |
-| Dựng | 5,5 | 6 | 6 | 6,5 | 7,5 | 6,5 |
+| Hạng mục | Lần 2 | Lần 3 | Lần 4 | Lần 5 | Lần 6 | Lần 7 | Lần 8a | Lần 8 |
+|---|---|---|---|---|---|---|---|---|
+| Bàn 2D | 8 | 7,5 | 8,2 | **8,5** | 8,4 | **8,5** | 8,4 | **8,6** |
+| Nhân vật 3D | 4,5 | 4,5 | 5 | 5,5 | 5,5 | 6,5 | 6,8 | 6,5 |
+| Chiến đấu | 3,5 | 4 | 4 | 4,5 | 5 | 5 | 5,8 | 6,3 |
+| Máy quay | 4,5 | 4,5 | 5 | 5,5 | 5,5 | 5,5 | 5,7 | 6,5 |
+| Ánh sáng | 5 | 5 | 5,5 | 6 | 6 | 6,5 | 7 | 7 |
+| Thông tin trận | 8 | 7,5 | 7,8 | **8,5** | 8 | **8,5** | **8,5** | 8,2 |
+| Bố cục | 6,5 | 7 | 7,5 | 7,5 | 7,8 | 8 | 7,6 | 8 |
+| Điện thoại | 6 | 6 | 6,3 | 6,5 | 6,3 | 7 | 6,8 | 7,3 |
+| Lời bình | 5,5 | 6,5 | 7 | 6,5 | 7,4 | 7,5 | 8 | 7,8 |
+| Phụ đề | 7 | 7,5 | 6,8 | 8 | 8,2 | **8,5** | **8,5** | **8,7** |
+| Engine | 6,5 | 6,5 | 7,4 | 7,5 | 7,5 | 8 | 7,5 | 7,8 |
+| Dựng | 5,5 | 6 | 6 | 6,5 | 7,5 | 6,5 | 7,4 | 7,6 |
+
+Lần 8a và lần 8 dùng cùng lời bình nhưng điểm lời bình khác nhau 0,2; giữa lần 7 và 8a là 0,5. Giám khảo dao động khoảng ±0,5, nên một hạng mục ở 8,4–8,6 chưa phải là đạt chắc chắn.
 
 Lần 6 đã sửa: phụ đề giữ đến câu kế tiếp, tiêu đề "ĐANG ĐI" khớp bàn 2D khi quân đang chạy, bỏ hiệu ứng làm mờ quân che máy quay, góc đấu qua vai người tấn công và tự lùi máy cho vừa hai quân, nạn nhân ngả người khi trúng đòn, đồ thị đánh giá có trục và lịch sử trước đoạn cắt, lời bình 16 câu viết lại (qua `writer.validate()`), thêm 2 sự kiện lịch sử có trích dẫn nguyên văn. Render tiếp tục được giờ so khóa băm của kế hoạch và mã trang, nên không còn dùng lại đoạn cũ khi mã đã đổi.
 
@@ -92,11 +94,34 @@ Giám khảo lần 7 còn nêu:
 - Hai cảnh chờ liền nhau ở đầu video (2,4–6,9 s).
 - Cảnh cận Vua bị chiếu hết bắt đầu sau khi bàn 2D đã hiện chiếu hết khoảng 0,6 s.
 
-Điểm nghẽn chính: các hạng mục 3D (nhân vật 6,5, chiến đấu 5, máy quay 5,5, ánh sáng 6,5) và dựng (6,5). Cần biên đạo bắt quân có phản ứng nạn nhân thật (ngã, bật lùi, tan biến rõ) và nhân vật có khớp liền, không phải sửa giao diện.
+Lần 8 đã sửa:
+- Nạn nhân không còn bị hit-stop đóng băng. Khi trúng đòn, nạn nhân ngả người trong 0,06 s, bị hất lùi và nhấc khỏi mặt đất, tay văng ra. Người ra đòn vẫn dừng hình trên cú đánh.
+- Chớp sáng khi va chạm nhỏ lại.
+- Góc đòn Mã/Tượng lệch rộng hơn, khung đặt gần nạn nhân hơn, nên nạn nhân không còn bị cắt ở mép.
+- Đã thử góc hai người nhìn ngang và bỏ, vì nhân vật chỉ chiếm khoảng 35–45% chiều cao khung.
+- Mở đầu quay Vua Trắng rồi Vua Đen.
+- Nước chiếu hết: bàn 2D chạm đúng lúc Xe 3D tới d8, và cắt ngay sang cận Vua bị chiếu hết. Cổng đo `sync` cập nhật theo quy tắc này, vẫn dung sai 1 khung.
+- Cột phải: tên kỳ thủ dài xuống hai dòng thay vì co chữ; danh sách nước 33 px; độ sâu và tỉ lệ thắng 33 px; trục đồ thị lớn hơn và không chồng chữ; "▲ 2,9 nghiêng về Trắng".
+- Thanh đánh giá bỏ vạch chia, có vạch giữa rõ.
+- Huy hiệu đặt ngay ngoài góc ô; viền sáng quân Đen dày hơn.
+
+Giám khảo lần 8 còn nêu:
+- Nhân vật dạng ma-nơ-canh, giáp ít chi tiết, mặt Vua Đen tối.
+- Ở cảnh đòn, người tấn công nhỏ hoặc sát mép, nạn nhân nhòe ở tiền cảnh, tia lửa che chỗ va chạm (Rxd7).
+- Cột phải vẫn nhỏ chữ ở 480p.
+- Độ sâu engine nhảy 15–29 mà không giải thích.
+- Nhịp cắt đều, ít nhấn ở nước then chốt.
+- Hai cảnh hero cuối kéo dài.
+- Giám khảo nghi địa điểm "Salle Ventadour". Hồ sơ `historical_archive/verification/HIST_OPERA.json` có hai nguồn trùng khớp ghi Salle Ventadour, nên giữ nguyên.
+
+Điểm nghẽn chính: nhân vật (6,5), chiến đấu (6,3), máy quay (6,5), ánh sáng (7). Cột trái dọc hẹp (528×902) khiến cảnh hai người khó vừa khung mà vẫn đủ lớn. Hướng tiếp theo:
+- Biên đạo bắt quân có tư thế ra đòn rõ hơn.
+- Cảnh đòn chia hai nhịp, cắt từ người ra đòn sang nạn nhân, thay vì một khung hai người.
+- Chi tiết giáp và vật liệu quân Đen sáng hơn.
 
 Bị chặn hoặc chờ duyệt:
 - lichess.org, chessgames.com và api.github.com ngoài repo này bị proxy hoặc phạm vi phiên chặn. Dùng nguồn thay thế hợp lệ (Wikipedia, sách công cộng); khi thiếu nguồn thì không bịa biên bản.
-- Ngân sách API $5,00, đã chi $2,72 (`API_COST.md`; QA lần 7 tốn $0,147). Không tự nâng ngân sách.
+- Ngân sách API $5,00, đã chi $3,04 (`API_COST.md`). QA lần 7 tốn $0,147, lần 8a $0,140, lần 8 $0,180; lần chạy lại 8a sau khi sửa cổng đo lấy từ bộ nhớ đệm, $0. Không tự nâng ngân sách.
 - Ước tính chi phí trước mỗi lần gọi từng tính dữ liệu base64 của ảnh như chữ, nên một lần chấm 10 khung bị ước tính $2,85 trong khi chi thật khoảng $0,16. Đã sửa: mỗi ảnh tính theo trần 4784 token hình ảnh mà API công bố. Chốt ngân sách vẫn giữ nguyên (`commentary/claude_client.py`, `tests/test_claude_client.py`).
 
 ## V2 (trạng thái tóm tắt)
@@ -109,6 +134,6 @@ Bị chặn hoặc chờ duyệt:
 
 ## Việc tiếp theo theo thứ tự ưu tiên
 
-1. Biên đạo bắt quân có phản ứng nạn nhân (bật lùi, khuỵu, tan biến có thời lượng), khớp tay chân liền, khác biệt hình dáng Trắng/Đen (V2 #13). Bỏ cảnh chờ đôi ở đầu, đưa cảnh cận Vua sớm hơn lúc chiếu hết. Tăng cỡ chữ cột phải cho 480p. QA một lần (khoảng $0,15).
+1. Cảnh đòn hai nhịp (người ra đòn rồi nạn nhân), tư thế ra đòn rõ, chi tiết giáp và quân Đen sáng hơn, khớp tay chân liền (V2 #13). Rút gọn cột phải cho 480p. QA một lần (khoảng $0,15–0,18). Còn khoảng $1,96 ngân sách.
 2. EP001 V3, rồi World Chess Legends và AI Gladiators.
 3. Shorts, trailer, video dài từ ván giải.

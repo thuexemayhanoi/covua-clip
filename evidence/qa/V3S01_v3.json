@@ -589,7 +589,7 @@
    "pass": true
   },
   "camera": {
-   "shots": 22,
+   "shots": 23,
    "kinds": [
     "bt_duel",
     "bt_hero",
@@ -598,9 +598,9 @@
     "bt_track",
     "establishing"
    ],
-   "longest_s": 3.85,
-   "longest_idle_s": 2.26,
-   "mean_s": 2.72,
+   "longest_s": 3.54,
+   "longest_idle_s": 2.28,
+   "mean_s": 2.6,
    "pass": true
   },
   "engine": {
@@ -653,8 +653,8 @@
   }
  },
  "judge": {
-  "summary": "The 2D board, match info panel, and subtitles are solid and near release quality. The commentary is accurate but dry and too brief. The weakest part is the 3D panel: toy-like characters, unclear combat with no victim reactions, frequent occlusion by foreground objects, and poor shot selection at key moments, especially the checkmate seen from behind. Small text on mobile and poor 3D–2D sync drag the overall result below release standard.",
-  "cost_usd": 0.146946,
+  "summary": "Bàn 2D, phụ đề và thông tin trận làm tốt. Nước đi và highlight chính xác theo ván Opera 1858, có mũi tên chiếu và ô Vua đỏ. Điểm yếu lớn nằm ở cảnh 3D: nhân vật ma-nơ-canh đơn giản, quân Đen tối, máy quay cảnh duel cắt hoặc che chủ thể, va chạm thiếu rõ ràng. Cột phải dày chữ nhỏ, khó đọc trên di động. Trình bày engine thiếu nhất quán về nhãn và biểu đồ. Lời bình đúng cờ nhưng cụt và thiếu giải thích.",
+  "cost_usd": 0.179866,
   "model": "claude-opus-5-5",
   "frames": [
    {
@@ -712,7 +712,7 @@
  "categories": {
   "board_2d": {
    "name": "2D Board Readability",
-   "score": 8.5,
+   "score": 8.6,
    "score_source": "claude_vision",
    "gates": {
     "moves": true,
@@ -721,11 +721,11 @@
    },
    "pass": true,
    "issues": [
-    "White pieces (cream) on light squares have lower contrast than Black pieces, e.g., Ra1, Rh1, and the a2/b2 pawns in Frame 0.",
-    "The square of the last move uses a dashed yellow outline, while the destination square is filled yellow. On light squares, such as c3 in Frame 0 and d1 in Frames 3 and 7, the dashed outline is faint and easy to miss.",
-    "The move-quality badges (!!, ?!, star) next to pieces are very small, about 12px at 960 width, and overlap the corners of adjacent squares.",
-    "The a–h and 1–8 coordinates sit outside the board in small type.",
-    "Material counters are ambiguous. '+10' sits next to Black's name in Frame 7 and '+1' sits under Morphy in Frame 0, with no indication of which side holds the advantage."
+    "Quân Đen và Trắng đều có viền vàng giống nhau. Quân Đen trên ô xanh đậm (Rd8, Qe6 ở khung 7) có độ tách nền thấp hơn quân Trắng.",
+    "Ô đi và ô đến cùng tông vàng, chỉ khác nét đứt. Ở 480p khó phân biệt ô xuất phát với ô đích.",
+    "Ký hiệu nhãn nước đi (!!, ?!) đặt đè lên góc ô đích, có lúc che một phần quân, ví dụ biểu tượng ở góc e8/d8 khung 3.",
+    "Khung 6 (14...Qe6, nước sụt 3.7) không có biểu tượng nhãn trên bàn, không nhất quán với các nước khác.",
+    "Khung 7 đã chiếu hết nhưng thanh trên bàn vẫn hiện 'ĐẾN LƯỢT' cho Đen."
    ]
   },
   "characters_3d": {
@@ -735,116 +735,115 @@
    "gates": {},
    "pass": false,
    "issues": [
-    "Characters look like wooden mannequins with visible ball joints at the knees and elbows. The low-poly style reads as toys rather than soldiers.",
-    "Faces are simplified with no expression. Pawns' faces are nearly blank (Frames 2 and 6).",
-    "Black and White pieces differ mainly by color (purple/dark vs. white/gold). In a group shot like Frame 3, sides are hard to tell apart.",
-    "The rook role is not clearly recognizable. In Frame 3, the Rxd7 rook cannot be distinguished from the surrounding figures.",
-    "Armor materials are uniformly glossy with no wear or texture."
+    "Nhân vật dạng ma-nơ-canh khối trụ, khớp gỗ lộ rõ. Giáp chỉ là vài khối cầu vai và váy phẳng, thiếu chi tiết vải, đinh tán, hoa văn.",
+    "Khuôn mặt đơn giản, mặt Vua Đen (khung 7) gần như tối đen, không đọc được biểu cảm.",
+    "Vật liệu quân Đen (đen tím) phẳng, ít phân tầng. Ngựa Đen ở khung 3 bị chìm vào nền tối.",
+    "Vai trò quân nhận ra được nhờ phụ kiện (vương miện, giáo, ngựa), nhưng Tốt, Tượng và Xe có hình khối khá giống nhau khi nhìn ở cỡ trung."
    ]
   },
   "combat": {
    "name": "Combat Animation",
-   "score": 5,
+   "score": 6.3,
    "score_source": "claude_vision",
    "gates": {
     "sync": true
    },
    "pass": false,
    "issues": [
-    "Frame 0 (Nxb5): the white knight stands still in the background with no strike pose, and the victim pawn does not appear clearly.",
-    "Frame 1 (cxb5): the pawn thrusts a sword, but the white knight shows no clear reaction such as recoiling or falling. Only sparks are visible.",
-    "Frame 2 (Bxb5+): the bishop stands upright holding its staff with no attack motion. The point of impact is hidden behind a foreground figure.",
-    "Frame 3 (Rxd7): a cluster of dark figures and glare makes it impossible to identify the attacker, the victim, or the point of contact.",
-    "No frame shows the victim falling or disappearing after impact. The effects rely on generic particles only."
+    "Khung 0 (Nxb5): kẻ tấn công là Mã Trắng chỉ lộ một mảng ở mép trái. Nạn nhân ngã nghiêng nhưng bị nhòe và cắt khung, không thấy điểm va chạm.",
+    "Khung 2 (Bxb5+): nạn nhân chỉ là vệt tím nhòe ở tiền cảnh, không rõ đòn của Tượng.",
+    "Khung 3 (Rxd7): Xe tấn công gần như không thấy. Hiệu ứng tia lửa che vùng va chạm, nạn nhân Mã Đen chìm trong tối.",
+    "Khung 1 có tư thế đâm kiếm khá rõ nhưng kiếm chỉ chạm hờ vào ngựa, không có phản ứng giật lùi hay biến dạng.",
+    "Hiệu ứng tia lửa vàng lặp lại giống hệt ở mọi đòn, thiếu đa dạng."
    ]
   },
   "camera": {
    "name": "Cinematic Camera",
-   "score": 5.5,
+   "score": 6.5,
    "score_source": "claude_vision",
    "gates": {
     "camera": true
    },
    "pass": false,
    "issues": [
-    "Frame 0: a purple figure in the foreground fills the lower right corner and is cropped. The main subject (the knight) occupies only about 40% of the frame height and is partly hidden.",
-    "Frame 2: a foreground figure on the right covers about 30% of the frame, and the bishop is set back in the distance.",
-    "Frame 4: the subjects are small, around 35% of frame height, with a stray object on the right edge.",
-    "Frame 7 (checkmate): the camera shows a figure from behind. The rook delivering mate is not visible, and the face is not shown.",
-    "Frames 5 and 6 are the only correct shots, with the subject facing the camera at 65–75% of frame height."
+    "Khung 3: một nhân vật tiền cảnh chiếm góc phải dưới, che cảnh ăn quân chính.",
+    "Khung 0 và khung 2: nạn nhân bị cắt ở mép khung. Nhân vật chính không nằm trong vùng 55-80% chiều cao.",
+    "Khung 6: nhân vật chính bị cắt sát mép trái, có quân khác chen chúc phía sau.",
+    "Khung 5 và khung 7 (hero/king) đạt chuẩn cỡ cảnh khoảng 65-75%, nhưng các cảnh duel thường quá rộng hoặc lệch tâm.",
+    "Khung dọc hẹp (30%) khiến cảnh duel hai nhân vật khó bố trí cả hai cùng lúc."
    ]
   },
   "lighting": {
    "name": "Lighting / Materials",
-   "score": 6.5,
+   "score": 7.0,
    "score_source": "claude_vision",
    "gates": {},
    "pass": false,
    "issues": [
-    "Warm opera-house lighting with gold rim light gives the scene atmosphere, but the subjects are lit flatly and lack separation from the background.",
-    "Frames 1 and 3 have strong glare and sparks that burn out detail around the impact point.",
-    "The board floor is a glossy flat surface with no depth or texture, and its reflections look fake.",
-    "Plastic and metal materials look alike, with highlights of uniform intensity."
+    "Ánh sáng ấm tông nhà hát hợp chủ đề, nhưng quân Đen thiếu đèn viền (rim light), mặt và giáp gần như đen kịt (khung 7, khung 3).",
+    "Sàn bàn cờ phản chiếu mờ, vật liệu gỗ và kim loại khó phân biệt.",
+    "Tia lửa phát sáng làm cháy sáng cục bộ nhưng không tạo ánh sáng hắt lên nhân vật."
    ]
   },
   "match_info": {
    "name": "Match Info UI",
-   "score": 8.5,
+   "score": 8.2,
    "score_source": "claude_vision",
    "gates": {
     "spoilers": true
    },
-   "pass": true,
+   "pass": false,
    "issues": [
-    "The Black players' line 'Công tước Karl & Bá tước Isouard' is very small, about 9px, noticeably smaller than 'Paul Morphy'.",
-    "The heading 'Ván đấu tại nhà hát opera Paris' is a description, not a tournament or match name, and no round or game type (casual/consultation) is shown.",
-    "The move list shows only 4 moves, so the opening context is missing."
+    "Địa điểm ghi 'Salle Ventadour'. Nguồn phổ biến ghi Opera Paris (Salle Le Peletier), cần kiểm chứng.",
+    "Danh sách nước đi chỉ hiển thị 4 nước gần nhất, chữ monospace nhỏ.",
+    "Tên phe Đen xuống 2 dòng, đẩy layout. Nhãn TRẮNG/ĐEN nhỏ.",
+    "Dòng 'Chiến thuật: thí quân, đòn chệch hướng' quá nhỏ so với các mục khác."
    ]
   },
   "composition": {
    "name": "Visual Composition",
-   "score": 8,
+   "score": 8.0,
    "score_source": "claude_vision",
    "gates": {
     "layout": true
    },
    "pass": false,
    "issues": [
-    "The left 3D panel is a narrow portrait shape, so the 3D scene looks cramped and is often filled with foreground objects.",
-    "The gold borders on all three columns plus the top and bottom bars make the frame cluttered, with no clear visual focus.",
-    "The right column is dense with no breathing space between the engine section, the label, and the chart.",
-    "The bottom band is mostly empty dark space around a short subtitle, while the columns above are crowded."
+    "Cột phải dày đặc chữ nhiều cỡ (tiêu đề, nước đi, list, engine, biểu đồ), phân cấp thị giác bị loãng ở nửa dưới.",
+    "Cột 3D dạng dọc hẹp, cảnh nhiều nhân vật trông chật.",
+    "Thanh trên bàn cờ chứa vật chất bị bắt và 'ĐẾN LƯỢT' với icon rất nhỏ, gây nhiễu.",
+    "Watermark góc phải dưới sát dải phụ đề."
    ]
   },
   "mobile": {
    "name": "Mobile Readability",
-   "score": 7,
+   "score": 7.3,
    "score_source": "claude_vision",
    "gates": {
     "layout": true
    },
    "pass": false,
    "issues": [
-    "At 854x480, the move list, 'độ sâu', 'Trắng thắng %', and chart labels (+5/0/−5, 'nước') are about 7–9px and hard to read.",
-    "The Black players' name line and the top bar are nearly unreadable.",
-    "'Engine thích hơn: 14... Qb4' (Frame 9) is small and in low-contrast light green.",
-    "The board, the large move notation, and the subtitles remain readable."
+    "Ở 854x480, danh sách nước, 'độ sâu', 'Trắng thắng %' và 'Engine thích hơn' chỉ khoảng 8-10px, khó đọc.",
+    "Biểu đồ diễn biến đánh giá gần như không đọc được nhãn trục.",
+    "Icon quân bị bắt ở thanh trên và dưới bàn quá nhỏ.",
+    "Bàn cờ và phụ đề vẫn rõ."
    ]
   },
   "commentary": {
    "name": "Chess Commentary",
-   "score": 7.5,
+   "score": 7.8,
    "score_source": "claude_vision",
    "gates": {
     "commentary": true
    },
    "pass": false,
    "issues": [
-    "The chess content is accurate, including Qb4+ as the engine alternative, the pin on d7, and the queen sacrifice on b8. However, lines are very short and terse, with little sense of story or emotion.",
-    "Several lines just describe the move: 'Hậu lên e6, chưa tối ưu.' and 'Xe thứ hai vào cột d.' do not explain why.",
-    "Frame 3's subtitle 'thí đổi để giữ ghim' is a bit awkward. A more natural phrasing would be 'thí đổi chất để duy trì đòn ghim'.",
-    "Most of the opening up to move 10 is skipped, and the intro does not set up the context of the trap.",
-    "The climax (16.Qb8+) gets only 'Hậu thí xuống b8, chiếu!' with no build-up."
+    "Một số câu cụt, không giải thích lý do. Ví dụ 'Hậu lên e6, chưa tối ưu' không nói vì sao, cũng không nêu Qb4.",
+    "'Đen ăn Mã, nhưng Hậu b4 chiếu mới hay hơn' hơi vụng. Nên nói 'lẽ ra Hậu b4 chiếu tốt hơn'.",
+    "Phần mở đầu thiếu kịch tính: không nhắc Morphy vội xem opera hay ván cờ kinh điển nhất.",
+    "Nhịp câu lặp kiểu '[quân] ăn [quân], chiếu' đọc như ký hiệu diễn giải.",
+    "Nội dung cờ đúng, ví dụ chuỗi ghim cột d và mate sau hai nước."
    ]
   },
   "sound": {
@@ -869,16 +868,16 @@
   },
   "subtitles": {
    "name": "Subtitle Quality",
-   "score": 8.5,
+   "score": 8.7,
    "score_source": "claude_vision",
    "gates": {
     "subtitles": true
    },
    "pass": true,
    "issues": [
-    "Frame 4 mixes formats: notation in gold ('10. Nxb5') sits next to plain text, inconsistent with other frames.",
-    "Subtitles fit on one line with good contrast, but the background pill is narrow and the text is relatively small for the 12% band.",
-    "The 'CỜ VUA ĐẤU TRƯỜNG' watermark is small and sits close to the subtitle area."
+    "Dòng dài nhất (khung 7) chiếm gần hết chiều ngang, sát giới hạn.",
+    "Khung 4 dùng định dạng ký hiệu kèm mô tả, không đồng nhất với phụ đề lời bình.",
+    "Nền viên thuốc tối đặt trên nền xanh tối nên ranh giới dải phụ đề yếu."
    ]
   },
   "history": {
@@ -893,23 +892,23 @@
   },
   "engine": {
    "name": "Engine Analysis",
-   "score": 8,
+   "score": 7.8,
    "score_source": "claude_vision",
    "gates": {
     "engine": true
    },
    "pass": false,
    "issues": [
-    "'độ sâu 19' is squeezed against the large evaluation number on the same line and is misaligned.",
-    "Search depth varies a lot (15–29) between moves with no explanation, and depth 15 in Frame 1 looks unreliable.",
-    "The horizontal evaluation bar is thin with tiny labels, so the balance of advantage is hard to read quickly.",
-    "In Frame 1, '▲ 2.9 so với trước nước' does not state which side benefits.",
-    "The evaluation chart is small, and its axes and data points are illegible at 480p."
+    "'STOCKFISH 19' đặt gần 'độ sâu 19' gây nhầm phiên bản với độ sâu. Độ sâu nhảy thất thường (15-29) mà không giải thích.",
+    "Thanh đánh giá có vạch giữa dễ hiểu nhầm là vị trí đánh giá. Phần Đen gần như biến mất, khó đọc tỉ lệ.",
+    "Khung 6: nước sụt 3.7 nhưng không có huy hiệu nhãn (?/?!) như khung 1, không nhất quán.",
+    "Biểu đồ diễn biến lúc có lúc không (khung 0, 1, 3, 6 không có). Trục y khi thì có ±5, khi thì chỉ có 0.",
+    "Giá trị +5.8 sau 10.Nxb5 có vẻ cao so với đánh giá phổ biến của thế cờ, cần kiểm tra."
    ]
   },
   "editing": {
    "name": "Video Editing",
-   "score": 6.5,
+   "score": 7.6,
    "score_source": "claude_vision",
    "gates": {
     "sync": true,
@@ -917,11 +916,10 @@
    },
    "pass": false,
    "issues": [
-    "The shot list cuts every 2.2–3.8s with 22 shots in 60s, which is fast and uneven. The 'bt_track' and 'bt_duel' shots repeat with no clear variety.",
-    "Frame 7 (52.35s, bt_track) shows the 2D checkmate while the 3D panel shows a figure from behind. The mate shot (bt_king) only starts at 52.9s, so the 3D view lags the 2D board.",
-    "At the Nxb5 impact (Frame 0), the 3D action does not match the move. The knight stands still while the board already shows the capture.",
-    "The two consecutive bt_idle shots at the start (2.4–6.9s) waste time.",
-    "There is no evidence of transitions other than hard cuts."
+    "Chuỗi cảnh bt_duel/bt_track xen kẽ đều 2-3.5s, nhịp đơn điệu, ít nhấn cho các nước then chốt (Rxd7, Qb8+).",
+    "Cảnh va chạm (khung 0, 2, 3) không đặt chủ thể vào giữa nên đồng bộ 3D với 2D khó cảm nhận.",
+    "Cảnh king lúc chiếu hết (52.3s) khớp tốt, nhưng hai cảnh hero cuối (55.5-59.8s) kéo dài, không có tổng kết bàn cờ.",
+    "Không thấy chuyển cảnh đặc biệt cho nước thí Hậu."
    ]
   }
  },
@@ -930,6 +928,7 @@
   "combat",
   "camera",
   "lighting",
+  "match_info",
   "composition",
   "mobile",
   "commentary",

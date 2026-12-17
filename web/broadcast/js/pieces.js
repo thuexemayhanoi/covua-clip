@@ -70,7 +70,7 @@ export function pieceImage(type, color, size, theme) {
   g.lineJoin = 'round'; g.lineCap = 'round';
   if (!white) {
     // black pieces: a light halo under the gold outline keeps the silhouette on dark squares at phone size
-    g.strokeStyle = 'rgba(244,232,196,0.92)'; g.lineWidth = 8.5;
+    g.strokeStyle = 'rgba(244,232,196,0.95)'; g.lineWidth = 11;
     for (const d of P.body) g.stroke(new Path2D(d));
   }
   for (const d of P.body) {

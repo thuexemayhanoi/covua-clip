@@ -129,8 +129,10 @@ def move_events(ep: dict, an: dict, game_id: str, commentary_by_ply: dict | None
             # 2D sync: a quiet move starts on the 2D board when the 3D warrior starts walking (0.3-0.7 s glide);
             # a capture lands on the 2D board exactly at the 3D impact (the victim vanishes in both at once) and its
             # squares are marked from the moment the 3D attacker sets off (highlight_t0)
-            "anim_t0": round(imp - anim_2d(p), 3) if p.get("capture") else round(p["t0"], 3),
-            "anim_t1": round(imp, 3) if p.get("capture") else round(min(imp, p["t0"] + anim_2d(p)), 3),
+            # a mating move lands on the 2D board when the 3D warrior arrives, so "chiếu hết" appears in both at
+            # once (QA V3 lần 7: the board showed mate 2.3 s before the 3D rook reached d8)
+            "anim_t0": round(imp - anim_2d(p), 3) if (p.get("capture") or p.get("mate")) else round(p["t0"], 3),
+            "anim_t1": round(imp, 3) if (p.get("capture") or p.get("mate")) else round(min(imp, p["t0"] + anim_2d(p)), 3),
             "highlight_t0": round(p["t0"], 3), "anims": anims, "vi": vi_move(p),
         })
         prev_eval = ev_after
@@ -203,7 +205,11 @@ def battle_shots(ep: dict, events: list[dict]) -> list[dict]:
     shots.append({"t0": 0, "t1": min(2.4, intro), "shot": "establishing", "params": {"side": "w"}})
     if intro > 2.4:
         k = [x for x in ep["pieces"] if x["type"] == "k" and x["color"] == "w"][0]
-        shots.append({"t0": 2.4, "t1": intro - 0.2, "shot": "bt_idle", "params": {"piece": k["id"], "focus": k["square"], "h": PIECE_HEIGHT["k"], "a0": 0.6, "side": "w"}})
+        # the intro names both sides: White's king (Morphy) then Black's king (the two nobles), not one long hold
+        kb = [x for x in ep["pieces"] if x["type"] == "k" and x["color"] == "b"][0]
+        midi = 2.4 + (intro - 0.2 - 2.4) / 2
+        shots.append({"t0": 2.4, "t1": midi, "shot": "bt_idle", "params": {"piece": k["id"], "focus": k["square"], "h": PIECE_HEIGHT["k"], "a0": 0.6, "side": "w"}})
+        shots.append({"t0": midi, "t1": intro - 0.2, "shot": "bt_idle", "params": {"piece": kb["id"], "focus": kb["square"], "h": PIECE_HEIGHT["k"], "a0": -0.5, "side": "b"}})
     alt = 0
     for i, e in enumerate(events):
         t0, imp, end = e["start_time"], e["impact_time"], e["end_time"]
@@ -266,7 +272,9 @@ def battle_shots(ep: dict, events: list[dict]) -> list[dict]:
             # robe filled a third of the frame). Others: three-quarter rear (2.2 rad), so the attacker's profile and
             # the victim's front are both on screen; 2.65-2.95 showed the attacker's back only (QA: "quay lưng")
             if e["piece"] in ("n", "b"):
-                a_duel = _pick_angle([M], fwv, 1.75 + 0.42 * hd, [0.45, -0.45, 0.6, -0.6, 0.35, -0.35], others_b, 0.45 if alt % 2 == 0 else -0.45)
+                # pass 8: wider offset and the frame centred nearer the victim, so the victim is beside the attacker,
+                # not cut at the frame edge (QA lần 8)
+                a_duel = _pick_angle([M], fwv, 2.1 + 0.42 * hd, [0.62, -0.62, 0.75, -0.75, 0.5, -0.5], others_b, 0.62 if alt % 2 == 0 else -0.62)
             else:
                 a_duel = _pick_angle([M], fwv, 1.75 + 0.42 * hd, [2.2, -2.2, 2.05, -2.05, 2.35, -2.35, 2.5, -2.5], others_b, 2.2 if alt % 2 == 0 else -2.2)
             mid = t0 + (imp - t0) * 0.45
@@ -288,7 +296,7 @@ def battle_shots(ep: dict, events: list[dict]) -> list[dict]:
                 shots.append({"t0": imp + 1.1, "t1": hero_end, "shot": "bt_hero", "params": dict(base, focus=to, a0=a_hero)})
             tcur = hero_end
         else:
-            hold = 0.6 if e["mate"] else 0.25   # a mating arrival stays on screen before the king close-up
+            hold = 0.0 if e["mate"] else 0.25    # cut to the mated king on the arrival frame (2D shows mate on it too)
             shots.append({"t0": pre, "t1": max(pre + 0.3, min(t1 + hold, end)), "shot": "bt_track", "params": dict(base, a0=a_trk)})
             tcur = min(t1 + hold, end)
         if e["check"] or e["mate"]:

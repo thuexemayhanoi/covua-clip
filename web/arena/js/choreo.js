@@ -145,7 +145,8 @@ export class Choreographer {
     let act = null;
     for (const a of this.actions[id]) if (t >= a.t0 && t <= a.t1) act = a;
     // lingering hold actions (alert / yield / victory) are active across their window
-    if (act) pose = this._evalAction(ch, act, act.tImpact !== undefined ? hitStop(t, act.tImpact) : t, st, pose);
+    // hit-stop holds the attacker on its blow; the victim is not frozen: its recoil starts on the impact frame
+    if (act) pose = this._evalAction(ch, act, act.tImpact !== undefined && act.kind !== 'victim' ? hitStop(t, act.tImpact) : t, st, pose);
     st.pose = pose;
     return st;
   }
@@ -259,11 +260,16 @@ export class Choreographer {
       const react = clipFor(ch.type, 'react'), defeat = clipFor(ch.type, 'defeat');
       const rEnd = tI + D * 0.1;
       const away = V.clone().sub(A).setY(0); if (away.lengthSq() > 1e-6) away.normalize();
-      // the hit reads on screen: thrown back about half a metre and leaning away from the blow, then the defeat
-      const kb = 1.8 * a.pair.knock * easeOut(seg(t, tI, rEnd + D * 0.08));
-      const leanMax = 0.42 * a.pair.react;
-      st.lean = leanMax * easeOut(seg(t, tI, tI + 0.14));
-      if (t < rEnd) { st.pos = V.clone().addScaledVector(away, kb); return blendPose(idlePose, samplePose(react, seg(t, tI, rEnd) * react.duration * 0.6), a.pair.react); }
+      // the hit reads on screen within a few frames: snapped back from the blow (lean in 0.06 s), thrown back and
+      // lifted off its feet a little, arms flung (react clip at full weight), then the defeat (QA V3 lần 7: "không
+      // thấy nạn nhân phản ứng" at impact + 0.15 s)
+      const kb = 2.6 * a.pair.knock * easeOut(seg(t, tI, tI + 0.32));
+      const leanMax = 0.58 * a.pair.react;
+      st.lean = leanMax * easeOut(seg(t, tI, tI + 0.06));
+      if (t < rEnd) {
+        st.pos = V.clone().addScaledVector(away, kb); st.pos.y = 0.09 * Math.sin(Math.PI * seg(t, tI, tI + 0.3));
+        return blendPose(idlePose, samplePose(react, (0.25 + 0.75 * seg(t, tI, rEnd)) * react.duration * 0.6), 1);
+      }
       const tGone = a.t0 + D * VICTIM_GONE;   // fully faded before the attacker steps onto the square
       const dv = seg(t, rEnd, Math.max(tGone, rEnd + 1e-3));
       st.opacity = 1 - smooth(seg(dv, 0.3, 1));

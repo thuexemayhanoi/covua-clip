@@ -65,7 +65,7 @@ def gate_moves(tl: dict) -> dict:
 
 def gate_sync(ep_id: str, tl: dict, ui: dict) -> dict:
     """3D impact times measured from the choreographer itself vs the master timeline (tolerance 1 frame);
-    2D: captures land exactly at impact, quiet moves start with the 3D walk."""
+    2D: captures and mating moves land exactly at impact (the 3D arrival), other quiet moves start with the 3D walk."""
     v3 = WORK / "episodes" / ep_id / "v3"
     probe = v3 / "impact_probe.json"
     r = subprocess.run(["node", str(ROOT / "renderer" / "capture.mjs"), "probe", "--episode", str(v3 / "battle.json"),
@@ -86,7 +86,7 @@ def gate_sync(ep_id: str, tl: dict, ui: dict) -> dict:
     d2 = []
     for e in tl["events"]:
         u = ui_ev[e["ply"]]
-        if e["captured_piece_id"]:
+        if e["captured_piece_id"] or e.get("mate"):
             d2.append(abs(u["anim_t1"] - e["impact_time"]))
         else:
             d2.append(abs(u["anim_t0"] - e["start_time"]))
