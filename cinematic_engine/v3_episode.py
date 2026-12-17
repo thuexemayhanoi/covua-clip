@@ -55,12 +55,12 @@ def run(ep_id: str) -> dict:
     info = P.produce(entry["game"], ep_id=ep_id, plies=tuple(entry["plies"]) if entry.get("plies") else None,
                      target_words=entry["words"], env=entry["env"], event=entry.get("event", ""),
                      title=entry.get("title", ""), subtitle=entry.get("subtitle", ""), style_note=style_note(entry),
-                     k_moments=entry.get("moments", 6))
+                     k_moments=entry.get("moments", 6), pacing=entry.get("pacing"), think=entry.get("think"))
     ep_dir = P.WORK / ep_id
     meta = dict(entry["meta"], env3d=entry["env3d"])
     (ep_dir / "v3").mkdir(parents=True, exist_ok=True)
     (ep_dir / "v3" / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
-    built = B.build(ep_dir, entry["game"], meta, theme=entry.get("theme", "emerald"))
+    built = B.build(ep_dir, entry["game"], meta, theme=entry.get("theme", "emerald"), ui_version=entry.get("ui_version", "3"))
     return {"ep": ep_id, "game": entry["game"], "duration_s": info["duration_s"], "lines": info["lines"],
             "words": info["words"], "script_source": info["source"], "issues_final": info["issues_final"], **built}
 

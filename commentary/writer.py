@@ -273,3 +273,186 @@ def write(an: dict, meta: dict, key_plies: list[int], *, target_words: int, styl
     final_issues = validate(lines, an)
     return {"lines": lines, "source": src, "issues_initial": issues, "repaired": repaired, "issues_final": final_issues,
             "beat_mix_pct": beat_mix(lines), "words": sum(len(l["text"].split()) for l in lines)}
+
+
+# ------------------------------------------------------------------ V3.1 adaptive pacing: ask / reveal / explain
+SCHEMA_PACED = json.loads(json.dumps(SCHEMA))
+SCHEMA_PACED["properties"]["lines"]["items"]["properties"]["anchor"]["enum"] = ["intro", "ask", "reveal", "ply", "outro"]
+ASK_TEMPLATE = "Nếu là các bạn, trong tình huống này các bạn sẽ đi quân nào?"
+SENT_RE = re.compile(r"(?<=[.!?…])\s+")
+
+
+def _move_facts(p: dict) -> dict:
+    b = chess.Board(p["fen_before"])
+    mv = chess.Move.from_uci(p["uci"])
+    return {"piece": PIECE_VI[b.piece_at(mv.from_square).symbol().lower()], "to": chess.square_name(mv.to_square),
+            "side": "Trắng" if p["side"] == "white" else "Đen", "motifs": {m["type"] for m in p["motifs"]}}
+
+
+def mate_puzzle(p: dict) -> int | None:
+    """Moves to mate for the side to play, counting this move, when the move played keeps a forced mate."""
+    m = p.get("mate_played_mover")
+    return m if isinstance(m, int) and m > 0 else None
+
+
+def spoiler_issues(lines: list[dict], an: dict, think: list[int]) -> list[dict]:
+    """Lines that would give away a think move before the viewer has had the pause to find it:
+    - an ask line naming a square, the moving piece or a tactic (a forced mate may be announced as a puzzle);
+    - a line of the three plies before it, or of the intro, naming that piece together with its destination square;
+    - a line of the three plies before it naming its tactic when no move just played carries that tactic."""
+    by = {p["ply"]: p for p in an["plies"]}
+    issues = []
+    for m in think:
+        if m not in by:
+            continue
+        f = _move_facts(by[m])
+        piece_re = re.compile(rf"(?<!\w){f['piece']}(?!\w)", re.IGNORECASE)
+        for i, ln in enumerate(lines):
+            txt, a, n = ln["text"], ln["anchor"], ln.get("ply", 0)
+            if a == "ask" and n == m:
+                if SQUARE_RE.search(txt):
+                    issues.append({"i": i, "kind": "ask_names_square", "ply": m, "text": txt})
+                if piece_re.search(txt):
+                    issues.append({"i": i, "kind": "ask_names_piece", "ply": m, "piece": f["piece"], "text": txt})
+                for pat, need in KEYWORDS:
+                    if need == {"checkmate"} and mate_puzzle(by[m]):
+                        continue
+                    if re.search(pat, txt, flags=re.IGNORECASE):
+                        issues.append({"i": i, "kind": "ask_names_tactic", "ply": m, "pattern": pat, "text": txt})
+                continue
+            before = (a == "ply" and m - 3 <= n <= m - 1) or (a == "ask" and n < m and n >= m - 3) or a == "intro"
+            if not before:
+                continue
+            for s in SENT_RE.split(txt):
+                if f["to"] in SQUARE_RE.findall(s) and piece_re.search(s):
+                    issues.append({"i": i, "kind": "names_think_move_early", "ply": m, "square": f["to"], "text": txt})
+                    break
+            if a == "intro":
+                if "sacrifice" in f["motifs"] and re.search(rf"\bthí\s+{f['piece']}|{f['piece']}\s+bị\s+thí", txt, re.I):
+                    issues.append({"i": i, "kind": "intro_names_think_sacrifice", "ply": m, "text": txt})
+                continue
+            own = set().union(*[{x["type"] for x in by[k]["motifs"]} for k in range(n - 2, n + 1) if k in by])
+            for pat, need in KEYWORDS:
+                if (need & f["motifs"]) and not (need & own) and re.search(pat, txt, flags=re.IGNORECASE):
+                    issues.append({"i": i, "kind": "names_think_tactic_early", "ply": m, "pattern": pat, "text": txt})
+    return issues
+
+
+def ask_template(p: dict) -> dict:
+    f = _move_facts(p)
+    mt = mate_puzzle(p)
+    text = (f"{f['side']} có thể chiếu hết sau {mt} nước. Các bạn có tìm ra không?" if mt and mt <= 3
+            else f"{f['side']} đi. {ASK_TEMPLATE}")
+    return {"anchor": "ask", "ply": p["ply"], "beat": "tactical", "text": text, "source": "template"}
+
+
+def reveal_template(p: dict, prev: dict | None, prev2: dict | None) -> dict:
+    """A short reveal said as the piece starts moving. Each adjective is backed by a fact: mate, a forced mate, the
+    sacrifice motif, an only move, or a reversal (the mover was not ahead before the opponent's mistake and is now)."""
+    f = _move_facts(p)
+    mt = mate_puzzle(p)
+    reversed_ = bool(prev and prev2 and (prev.get("wp_loss") or 0) >= 10 and (p.get("wp_loss") or 0) <= 1
+                     and (prev2.get("wp_played") or 0) <= 50 and (p.get("wp_played") or 0) >= 60)
+    if p.get("label") == "mate" or p["san"].endswith("#"):
+        text = "Và đây rồi, nước chiếu hết!"
+    elif mt:
+        text = "Và đây là đòn mở màn cho đợt chiếu hết!"
+    elif reversed_:
+        text = "Và đây chính là nước đi khiến cả thế cờ đảo chiều!"
+    elif "sacrifice" in f["motifs"]:
+        text = f"Và đây là đòn thí {f['piece']} táo bạo!"
+    elif (p.get("second_gap") or 0) >= 15:
+        text = "Và đây là nước đi duy nhất giữ được thế trận!"
+    else:
+        text = f"Và đây là nước đi của {f['side']}!"
+    return {"anchor": "reveal", "ply": p["ply"], "beat": "epic", "text": text, "source": "template"}
+
+
+def write_paced(an: dict, meta: dict, key_plies: list[int], think: list[int], *, target_words: int,
+                style_note: str = "", label: str = "", effort: str = "medium", max_tokens: int = 28000) -> dict:
+    """Commentary for an adaptively paced episode (cinematic_engine.pacing): nearly every move gets a line or two,
+    each think move gets an ask line (no square, piece or tactic), a short reveal line and its explanation. The
+    usual fact check runs first, then the spoiler check; both get one repair pass with the cheap model, and a line
+    still wrong is dropped (ask and reveal fall back to templates built from engine facts)."""
+    by = {p["ply"]: p for p in an["plies"]}
+    focus = set(key_plies) | set(think) | {p["ply"] for p in an["plies"] if p["label"] in
+                                          ("brilliant", "great", "mistake", "blunder", "mate")}
+    sheet = fact_sheet(an, meta, focus)
+    puzzles = {m: mate_puzzle(by[m]) for m in think}
+    hints = "; ".join(f"ply {m}: {by[m]['side'] == 'white' and 'Trắng' or 'Đen'} đi"
+                      + (f", có thể nói là chiếu hết sau {puzzles[m]} nước" if puzzles[m] and puzzles[m] <= 3 else "")
+                      for m in think)
+    ask = (f"{sheet}\n\nYÊU CẦU: Viết lời bình cho toàn bộ video ván cờ này, khoảng {target_words} chữ tiếng Việt.\n"
+           "Video có NHỊP CHẬM: sau mỗi nước bàn cờ đứng yên để người xem quan sát. Lời bình của một nước được đọc SAU "
+           "khi quân đã đặt xuống và phải nói xong trước nước tiếp theo, nên chỉ bình nước đã đi.\n"
+           "- Mở đầu (anchor intro, ply 0): 4 đến 8 câu giới thiệu ván đấu, bối cảnh, hai bên. Không hé lộ trước "
+           "các nước then chốt phía sau (không nói trước quân nào bị thí, ở ô nào).\n"
+           "- Gần như mọi nước (anchor ply) có 1 đến 3 câu: ý đồ, kế hoạch, đe dọa, quân nào hoạt động, vì sao engine "
+           "chấm như vậy. Chỉ dựa vào mô tả, nhãn, đánh giá và motifs của đúng nước đó hoặc nước liền trước.\n"
+           f"- TRỌNG ĐIỂM {sorted(focus)}: 4 đến 7 câu mỗi điểm: vì sao, chiến thuật, hậu quả, biến tốt nhất của engine "
+           "đọc bằng lời (ghi rõ đó là biến phân tích).\n"
+           f"- KHOẢNH KHẮC SUY NGHĨ {sorted(think)} ({hints}). Với mỗi ply m trong danh sách:\n"
+           "  * 1 dòng anchor \"ask\", ply m: mời người xem tự tìm nước đi, ví dụ \"" + ASK_TEMPLATE + "\". "
+           "Được nói bên nào đi và gợi ý mức độ (\"có một đòn rất mạnh\"). TUYỆT ĐỐI không nêu ô cờ, không nêu tên quân "
+           "sẽ đi, không nêu tên chiến thuật (thí, ghim, chệch hướng...).\n"
+           "  * Sau dòng ask, video dừng 3 đến 5 giây im lặng, giữ nguyên thế cờ, rồi quân mới di chuyển.\n"
+           "  * 1 dòng anchor \"reveal\", ply m: câu ngắn tối đa 14 chữ đọc đúng lúc quân bắt đầu đi, ví dụ \"Và đây "
+           "chính là nước đi khiến cả thế cờ đảo chiều!\". Chỉ dùng chữ \"đảo chiều\" khi đánh giá thực sự đổi bên.\n"
+           "  * Sau đó 4 đến 7 dòng anchor \"ply\", ply m: giải thích ý đồ, chiến thuật, hậu quả và biến của engine.\n"
+           "  * Các dòng của ba nước ngay trước m không được nhắc tới nước m hay tên chiến thuật của nó.\n"
+           "- Kết (anchor outro, ply 0): 2 đến 4 câu tổng kết bằng dữ kiện, mời khán giả theo dõi kênh.\n"
+           "- Mỗi dòng 1 đến 2 câu. Thứ tự dòng theo thời gian: intro, rồi theo ply (ask trước reveal, reveal trước "
+           f"ply của cùng nước), rồi outro.\n{style_note}")
+    try:
+        data, res = cc.ask_json("commentary", SYSTEM, ask, SCHEMA_PACED, max_tokens=max_tokens, effort=effort,
+                                label=label or "commentary")
+        lines = data["lines"]
+        src = {"model": res.model, "cost_usd": res.cost_usd, "cached": res.cached}
+    except (cc.ApiUnavailable, cc.BudgetExceeded) as e:
+        lines = [template_line(p) for p in an["plies"] if p["ply"] in focus]
+        src = {"model": "offline-template", "reason": str(e)}
+    # ask and reveal lines are checked like commentary of their own move (squares and tactics near that move)
+    check = lambda ls: (validate([dict(l, anchor="ply") if l["anchor"] in ("ask", "reveal") else l for l in ls], an)
+                        + spoiler_issues(ls, an, think))
+    issues = check(lines)
+    repaired = 0
+    if issues and src.get("model") != "offline-template":
+        bad = sorted({x["i"] for x in issues})
+        req = {"lines_to_fix": [{"i": i, **lines[i]} for i in bad], "violations": issues}
+        rsys = ("Bạn sửa lời bình cờ vua cho khớp dữ kiện. Giữ nguyên anchor/ply/beat, sửa 'text' để bỏ mọi chiến thuật hoặc ô cờ "
+                "không có trong dữ kiện; không thêm ký hiệu cờ; không viết số thập phân hay ký hiệu % (đọc thành lời, làm tròn); "
+                "với ván lịch sử không nói engine chơi hay điều khiển. Dòng anchor ask không được nêu ô cờ, tên quân sẽ đi "
+                "hay tên chiến thuật; dòng của các nước trước một khoảnh khắc suy nghĩ không được nói trước nước đó. "
+                "Trả về đúng các dòng đã sửa.")
+        rs = {"type": "object", "properties": {"fixed": {"type": "array", "items": {"type": "object", "properties": {"i": {"type": "integer"}, "text": {"type": "string"}},
+              "required": ["i", "text"], "additionalProperties": False}}}, "required": ["fixed"], "additionalProperties": False}
+        try:
+            fx, _ = cc.ask_json("fact_check", rsys, sheet + "\n\n" + json.dumps(req, ensure_ascii=False), rs, max_tokens=8000,
+                                effort="low", label=(label or "commentary") + ":repair")
+            for f in fx["fixed"]:
+                if 0 <= f["i"] < len(lines):
+                    lines[f["i"]]["text"] = f["text"]
+                    repaired += 1
+        except (cc.ApiUnavailable, cc.BudgetExceeded):
+            pass
+    drop = {x["i"] for x in check(lines)}
+    kept = [ln for i, ln in enumerate(lines) if i not in drop]
+    dropped = [ln for i, ln in enumerate(lines) if i in drop]
+    # every ply that had lines keeps at least one; every think move has exactly its ask and reveal
+    have = {(l["anchor"], l.get("ply")) for l in kept}
+    for ln in dropped:
+        if ln["anchor"] == "ply" and ("ply", ln["ply"]) not in have and ln["ply"] in by:
+            kept.append(template_line(by[ln["ply"]]))
+            have.add(("ply", ln["ply"]))
+    for m in think:
+        if ("ask", m) not in have:
+            kept.append(ask_template(by[m]))
+        if ("reveal", m) not in have:
+            kept.append(reveal_template(by[m], by.get(m - 1), by.get(m - 2)))
+    order = {"intro": 0, "ask": 1, "reveal": 2, "ply": 3, "outro": 9}
+    kept.sort(key=lambda l: (0 if l["anchor"] == "intro" else 2 if l["anchor"] == "outro" else 1,
+                             l.get("ply", 0) if l["anchor"] not in ("intro", "outro") else 0, order[l["anchor"]]))
+    final = check(kept)
+    return {"lines": kept, "source": src, "issues_initial": issues, "repaired": repaired, "issues_final": final,
+            "dropped": dropped, "beat_mix_pct": beat_mix(kept), "words": sum(len(l["text"].split()) for l in kept),
+            "think": sorted(think), "paced": True}

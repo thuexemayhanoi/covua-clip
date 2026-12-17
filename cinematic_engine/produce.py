@@ -18,6 +18,7 @@ import subprocess
 from pathlib import Path
 
 from cinematic_engine import episode as E
+from cinematic_engine import pacing as PACE
 from chess_analysis import selection
 from commentary import writer
 from chess_analysis.analyze import mate_after
@@ -189,6 +190,129 @@ def plan_episode(record: dict, an: dict, script_lines: list[dict], durations: di
     return ep, placements
 
 
+def plan_episode_paced(record: dict, an: dict, script_lines: list[dict], durations: dict[str, float], *,
+                       aspect: str = "16:9", env: str = "colosseum", plies: tuple[int, int] | None = None,
+                       ep_id: str = "EP", event: str = "", title: str = "", subtitle: str = "",
+                       analysis_moments: list[dict] | None = None, evalbar: bool = True, hook: str | None = None,
+                       think: list[int] | None = None, profile: str = "broadcast") -> tuple[dict, list[dict]]:
+    """V3.1 adaptive pacing (cinematic_engine.pacing): a move's commentary starts once the piece has landed, the next
+    move waits until it has ended plus a natural pause, and before each think move the viewer is asked what they would
+    play and the position is held in silence. The voice is never sped up; the timeline grows to fit it.
+    plan_episode (V1/V2/V3) is unchanged."""
+    pre_ev = E.replay(record["start_fen"], record["moves"])[1]
+    by_ply = {ev["ply"]: ev for ev in pre_ev}
+    lo, hi = plies or (1, len(pre_ev))
+    think = sorted(n for n in (think or []) if lo < n <= hi)
+    decisive = set()
+    for m in analysis_moments or []:
+        ev = by_ply.get(m["ply"])
+        if ev and ev["capture"] and (m["label"] in ("brilliant", "great", "mate", "blunder") or any(x["type"] in ("sacrifice", "fork", "skewer") for x in m.get("motifs", []))):
+            decisive.add(m["ply"])
+    for n in think:     # a think move is a special move: its capture gets the full duel
+        if by_ply[n]["capture"]:
+            decisive.add(n)
+    for ev in pre_ev:
+        if ev.get("mate"):
+            decisive.add(ev["ply"])
+    groups: dict[str, list[dict]] = {}
+    for l in script_lines:
+        a = l["anchor"]
+        if a in ("intro", "outro"):
+            groups.setdefault(a, []).append(l)
+        elif lo <= l.get("ply", 0) <= hi and not (a in ("ask", "reveal") and l["ply"] not in think):
+            groups.setdefault(f"{a}:{l['ply']}", []).append(l)
+        elif a in ("ask", "reveal") and lo <= l.get("ply", 0) <= hi:
+            # an ask/reveal line for a move that is not a think move is told as ordinary commentary of that move
+            groups.setdefault(f"ply:{l['ply']}", []).append(dict(l, anchor="ply"))
+    sc = PACE.scores(an, lo, hi)
+    lay = PACE.layout(by_ply, lo, hi, decisive, groups, durations, sc, think, profile)
+    Pp = PACE.PROFILES[profile]
+    intro_s, outro_s = lay["intro_s"], lay["outro_s"]
+    titles = []
+    t_title = 0.3
+    if hook:
+        h_end = min(intro_s, 3.2) - 0.1
+        titles.append({"t0": 0.2, "t1": h_end, "title": hook, **card_pos(aspect)})
+        t_title = h_end + 0.1
+    if title and intro_s - 0.3 - t_title >= 1.0:
+        titles.append({"t0": t_title, "t1": intro_s - 0.3, "title": title, "sub": subtitle, **card_pos(aspect)})
+    plan = {"aspect": aspect, "env": env, "intro_s": intro_s, "outro_s": outro_s, "holds": lay["holds"],
+            "decisive": sorted(decisive), "plies": [lo, hi], "id": ep_id, "event": event, "evalbar": evalbar,
+            "titles": titles, "default_hold": 0.5}
+    ep = E.build(dict(record), plan)
+    ply_t = {p["ply"]: p for p in ep["plies"] if p["t0"] >= 0}
+    vertical = ep["aspect"] == "9:16"
+    mw = 7 if vertical else 11
+    lid = {l["id"]: l for l in script_lines}
+    placements, captions, panels = [], [], []
+
+    def place(items, base, *, hold_to=None, ask=False):
+        for k, it in enumerate(items):
+            l = lid[it["id"]]
+            t = base + it["t"]
+            placements.append({"t": round(t, 3), "wav": l["wav"], "id": l["id"]})
+            cs = caption_chunks(l["text"], t, durations[l["id"]], max_words=16 if ask else mw)
+            if hold_to is not None and k == len(items) - 1 and cs:
+                cs[-1]["t1"] = round(hold_to, 3)      # the question stays on screen through the silent think
+            captions.extend(cs)
+
+    place(lay["intro"], 0.0)
+    think_info = []
+    an_by = {x["ply"]: x for x in an["plies"]}
+    for n in range(lo, hi + 1):
+        L, p = lay["plies"][n], ply_t[n]
+        if "think" in L:
+            prev = ply_t[n - 1]["t0"]
+            th = L["think"]
+            ask_t0, silent_t0 = prev + th["ask_off"], prev + th["silent_off"]
+            place(L.get("ask", []), prev, hold_to=p["t0"] - 0.05, ask=True)
+            think_info.append({"ply": n, "side": p["color"], "ask_t0": round(ask_t0, 3), "silent_t0": round(silent_t0, 3),
+                               "t0": p["t0"], "silent_s": round(p["t0"] - silent_t0, 3),
+                               "lines": [x["id"] for x in L.get("ask", [])]})
+        place(L["reveal"], p["t0"])
+        place(L["explain"], p["t0"])
+        if vertical and n in an_by:
+            # 9:16: a short engine readout on every move; nothing about the next move while the viewer thinks
+            nxt_think = next((ti for ti in [lay["plies"].get(n + 1, {}).get("think")] if ti), None)
+            t_end = (p["t0"] + L["after"]) if nxt_think else ((ply_t[n + 1]["t0"] + 0.15) if n + 1 in ply_t else ep["duration"] - 2)
+            pa = an_by[n]
+            panels.append({"t0": round(p["t0"] + 0.2, 3), "t1": round(t_end, 3), "title": "PHÂN TÍCH ENGINE",
+                           "lines": panel_lines(an, pa, pa["label"], pa.get("motifs", []), rich=False)})
+    for ti in think_info:
+        if vertical:
+            panels.append({"t0": ti["ask_t0"], "t1": round(ti["t0"] - 0.1, 3), "title": "BẠN SẼ ĐI NƯỚC NÀO?",
+                           "lines": [{"text": ("Trắng" if ti["side"] == "w" else "Đen") + " đi"}]})
+    t_out = ep["duration"] - outro_s + Pp["outro_lead"]
+    for l in groups.get("outro", []):
+        placements.append({"t": round(t_out, 3), "wav": l["wav"], "id": l["id"]})
+        captions += caption_chunks(l["text"], t_out, durations[l["id"]], max_words=mw)
+        t_out += durations[l["id"]] + Pp["line_gap"]
+    ep["hud"]["captions"] = sorted(captions, key=lambda c: c["t0"])
+    result = record.get("result") or ""
+    ep["hud"]["titles"].append({"t0": ep["duration"] - outro_s + 0.3, "t1": ep["duration"] - 0.6,
+                                "title": {"1-0": "TRẮNG THẮNG", "0-1": "ĐEN THẮNG", "1/2-1/2": "HÒA"}.get(result, "KẾT THÚC"),
+                                "sub": f"{record['white']['name']} {result} {record['black']['name']}",
+                                **card_pos(ep["aspect"])})
+    t_res = ep["hud"]["titles"][-1]["t0"]
+    ep["hud"]["panels"] = sorted((dict(pn, t1=min(pn["t1"], t_res - 0.2)) for pn in panels if pn["t0"] < t_res - 0.8),
+                                 key=lambda pn: pn["t0"])
+    ep["pacing"] = {
+        "profile": profile, "think": think_info,
+        "plies": {str(n): {"score": lay["plies"][n]["score"], "t0": ply_t[n]["t0"], "D": lay["plies"][n]["D"],
+                           "land_t": round(ply_t[n]["t0"] + lay["plies"][n]["land"], 3),
+                           "narr_t0": (round(ply_t[n]["t0"] + (lay["plies"][n]["reveal"] or lay["plies"][n]["explain"])[0]["t"], 3)
+                                       if (lay["plies"][n]["reveal"] or lay["plies"][n]["explain"]) else None),
+                           "narr_t1": (None if lay["plies"][n]["narr_end"] is None
+                                       else round(ply_t[n]["t0"] + lay["plies"][n]["narr_end"], 3)),
+                           "gap_kind": lay["plies"][n]["gap_kind"], "gap_s": lay["plies"][n]["gap_s"],
+                           "reveal_lines": [x["id"] for x in lay["plies"][n]["reveal"]],
+                           "lines": [x["id"] for x in lay["plies"][n]["explain"]]}
+                  for n in range(lo, hi + 1)},
+        "intro_s": intro_s, "outro_s": outro_s,
+    }
+    return ep, placements
+
+
 def panel_lines(an: dict, pa: dict, label_key: str, motifs: list, rich: bool) -> list[dict]:
     """Engine readout for one ply: move + label, evaluation, then (rich) the line that follows or (short) the engine's
     choice when it differs, and the tactic names that carry evidence."""
@@ -267,6 +391,8 @@ def fit_duration(lines: list[dict], durations: dict, max_s: float, duration_of) 
             if l.get("anchor") == "ply" and l.get("ply") not in seen:
                 seen.add(l.get("ply"))
                 protected.add(id(l))
+            if l.get("anchor") in ("ask", "reveal"):     # V3.1 pacing: a think moment keeps its question and reveal
+                protected.add(id(l))
         cands = [l for l in kept if id(l) not in protected]
         if not cands:
             break
@@ -278,7 +404,11 @@ def fit_duration(lines: list[dict], durations: dict, max_s: float, duration_of) 
 
 def produce(game_id: str, *, ep_id: str, aspect: str = "16:9", plies=None, target_words: int = 2600, voice: str = "Thiện Minh",
             env: str = "colosseum", event: str = "", title: str = "", subtitle: str = "", style_note: str = "", hook: str | None = None,
-            k_moments: int = 8, effort: str = "medium", max_duration: float | None = None) -> dict:
+            k_moments: int = 8, effort: str = "medium", max_duration: float | None = None,
+            pacing: str | None = None, think: list[int] | None = None) -> dict:
+    """pacing: None keeps the V1/V2/V3 planner (plan_episode); "broadcast" or "short" uses the V3.1 adaptive
+    planner (plan_episode_paced) with think moments chosen from the analysis (or given), and sizes the script
+    from the planned length (target_words is then only used if the entry asks for a fixed count)."""
     out = WORK / ep_id
     out.mkdir(parents=True, exist_ok=True)
     an = json.loads((ROOT / "evidence" / "analysis" / f"{game_id}.json").read_text())
@@ -301,14 +431,32 @@ def produce(game_id: str, *, ep_id: str, aspect: str = "16:9", plies=None, targe
     moments = [m for m in selection.key_moments(an, k=k_moments) if lo <= m["ply"] <= hi]
     sub_an = dict(an, plies=[p for p in an["plies"] if lo <= p["ply"] <= hi])
     script_p = out / "script.json"
+    pace_info = None
+    if pacing:
+        if think is None:
+            think = PACE.select_think(an, lo, hi, pacing)
+        pre = E.replay(record["start_fen"], record["moves"])[1]
+        dec = {ev["ply"] for ev in pre if ev.get("mate")} | {n for n in think if pre[n - 1]["capture"]}
+        target_s = PACE.target_seconds(hi - lo + 1, len(think), pacing)
+        nonspeech = PACE.estimate_nonspeech(an, pre, lo, hi, think, dec, pacing)
+        if not target_words:
+            target_words = PACE.words_for(target_s, nonspeech)
+        pace_info = {"profile": pacing, "think": think, "target_s": target_s, "nonspeech_s": nonspeech,
+                     "target_words": target_words}
     if script_p.exists():
         script = json.loads(script_p.read_text())
     else:
         full = {v: k for k, v in E.ENV_KEYS.items()}.get(env, env)
         meta = dict(an["meta"], setting=E.ENV_SETTING_VI.get(full))
-        script = writer.write(sub_an, meta, [m["ply"] for m in moments], target_words=target_words, style_note=style_note,
-                              label=ep_id, effort=effort)
+        if pacing:
+            script = writer.write_paced(sub_an, meta, [m["ply"] for m in moments], think, target_words=target_words,
+                                        style_note=style_note, label=ep_id, effort=effort)
+        else:
+            script = writer.write(sub_an, meta, [m["ply"] for m in moments], target_words=target_words, style_note=style_note,
+                                  label=ep_id, effort=effort)
         script_p.write_text(json.dumps(script, ensure_ascii=False, indent=1))
+    if pacing and script.get("think") is not None:
+        think = script["think"]          # the script was written for these think moments: keep them
     lines = []
     for i, l in enumerate(script["lines"]):
         l["id"] = l.get("id") or f"L{i + 1:03d}"   # stable ids once saved (trimmed Shorts keep their audio)
@@ -320,13 +468,17 @@ def produce(game_id: str, *, ep_id: str, aspect: str = "16:9", plies=None, targe
     tight = False
 
     def _plan(ls):
+        if pacing:
+            return plan_episode_paced(record, an, ls, durations, aspect=aspect, env=env, plies=(lo, hi), ep_id=ep_id,
+                                      event=event, title=title, subtitle=subtitle, analysis_moments=moments, hook=hook,
+                                      think=think, profile=pacing)
         return plan_episode(record, an, ls, durations, aspect=aspect, env=env, plies=(lo, hi), ep_id=ep_id,
                             event=event, title=title, subtitle=subtitle, analysis_moments=moments, hook=hook, tight=tight)
 
     ep, placements = _plan(script["lines"])
     if max_duration is None and aspect == "9:16":
         max_duration = SHORTS_MAX_S
-    if max_duration and ep["duration"] > max_duration:
+    if max_duration and ep["duration"] > max_duration and not pacing:
         tight = True   # first shorten pauses, then (if still too long) drop secondary lines
         ep, placements = _plan(script["lines"])
     if max_duration and ep["duration"] > max_duration:
@@ -347,6 +499,8 @@ def produce(game_id: str, *, ep_id: str, aspect: str = "16:9", plies=None, targe
             "result": record.get("result"), "voice": voice, "env": env,
             "key_moments": [{"ply": m["ply"], "san": next((p["san"] for p in an["plies"] if p["ply"] == m["ply"]), ""),
                              "label": next((p.get("label") for p in an["plies"] if p["ply"] == m["ply"]), None)} for m in moments]}
+    if pace_info:
+        info["pacing"] = dict(pace_info, think=think, planned_s=ep["duration"])
     (out / "plan_info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1))
     return info
 

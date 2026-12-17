@@ -258,6 +258,8 @@ function lastDone(t) {
   for (const e of S.bc.events) { if (e.impact_time <= t) d = e; else break; }
   return d;
 }
+// V3.1 pacing: the question + silence before a think move (absent from V3 plans, so V3 draws exactly as before)
+function thinkAt(t) { return (S.bc.think || []).find(w => t >= w.t0 && t < w.t1) || null; }
 function sqXY(sq) { return [S.bx + FILES.indexOf(sq[0]) * S.sq, S.by + (8 - +sq[1]) * S.sq]; }
 
 function drawBoardState(g, t) {
@@ -311,7 +313,7 @@ function drawBoardState(g, t) {
     }
     if (pending && S.pendingArrow === pending) arrow(g, pending.from_square, pending.captured_square, ARROW.danger, clamp((t - pending.highlight_t0) / 0.1));
     // arrows (max two at once)
-    const arr = (S.bc.arrows || []).filter(a => t >= a.t0 && t <= a.t1).slice(0, 2);
+    const arr = thinkAt(t) ? [] : (S.bc.arrows || []).filter(a => t >= a.t0 && t <= a.t1).slice(0, 2);
     for (const a of arr) {
       const al = clamp((t - a.t0) / 0.25) * clamp((a.t1 - t) / 0.25);
       arrow(g, a.from, a.to, ARROW[a.kind] || ARROW.line, al);
@@ -663,9 +665,12 @@ function rightPanel(g, t) {
   }
   const bottom = H - L.sub_h - 22;
   // analysis line (clearly a variation) takes the graph's place while it is shown
-  const pv = (bc.pv_blocks || []).find(b => t >= b.t0 && t <= b.t1);
+  const think = thinkAt(t);
+  const pv = think ? null : (bc.pv_blocks || []).find(b => t >= b.t0 && t <= b.t1);
   const res = (bc.cards || []).find(cd => t >= cd.t0 && t <= cd.t1);
-  if (pv && !res) {
+  if (think && !res) {
+    thinkCard(g, t, think, x, w, bottom);
+  } else if (pv && !res) {
     const py = Math.max(y + 6, bottom - 104);
     g.fillStyle = '#4aa8ff'; g.font = 'bold 20px Inter'; g.fillText('BIẾN PHÂN TÍCH (chưa xảy ra)', x, py);
     g.fillStyle = '#9fd0ff'; fitText(g, pv.text, x, py + 32, w, 25, '"JetBrains Mono"', '');
@@ -681,6 +686,33 @@ function rightPanel(g, t) {
     // eval history of the moves already played fills the rest of the panel (nothing about later moves is shown)
     evalGraph(g, t, x, y + 8, w, Math.min(230, bottom - (y + 8)));
   }
+}
+// the invitation to think: whose turn it is and, during the silence, a countdown to the move. Nothing about the
+// answer: no square, piece, arrow or engine line is drawn while it is on screen.
+function thinkCard(g, t, w0, x, w, bottom) {
+  const { th } = S;
+  const h = 156, y = bottom - h;
+  const a = clamp((t - w0.t0) / 0.3) * clamp((w0.t1 - t) / 0.15);
+  g.save(); g.globalAlpha = a;
+  g.fillStyle = 'rgba(0,0,0,0.6)'; roundRect(g, x - 8, y, w + 16, h, 12); g.fill();
+  g.strokeStyle = th.accent; g.lineWidth = 2.5; roundRect(g, x - 8, y, w + 16, h, 12); g.stroke();
+  g.textAlign = 'left'; g.textBaseline = 'top';
+  g.fillStyle = th.accent; fitText(g, 'BẠN SẼ ĐI NƯỚC NÀO?', x + 8, y + 14, w - 16, 31, 'Inter', '800');
+  const side = w0.side === 'w' ? 'TRẮNG' : 'ĐEN';
+  g.fillStyle = w0.side === 'w' ? '#f4ecd8' : '#141014'; g.strokeStyle = th.accent; g.lineWidth = 2;
+  g.beginPath(); g.arc(x + 22, y + 72, 13, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.fillStyle = th.text; fitText(g, `Lượt ${side} · hãy tự tìm nước đi`, x + 46, y + 58, w - 54, 27, 'Inter', 'bold');
+  // countdown: the bar empties over the silence; the seconds left stand at its right end
+  const bx = x + 8, by = y + 112, bw = w - 70, bh = 18;
+  const silent = t >= w0.silent_t0;
+  const frac = silent ? clamp((w0.t1 - t) / Math.max(0.1, w0.t1 - w0.silent_t0)) : 1;
+  g.fillStyle = '#16121a'; roundRect(g, bx, by, bw, bh, 9); g.fill();
+  g.fillStyle = th.accent; roundRect(g, bx, by, Math.max(bh, bw * frac), bh, 9); g.fill();
+  if (silent) {
+    g.fillStyle = th.text; g.font = 'bold 40px Inter'; g.textAlign = 'right'; g.textBaseline = 'middle';
+    g.fillText(String(Math.max(1, Math.ceil(w0.t1 - t - 1e-6))), x + w, by + bh / 2 + 1);
+  }
+  g.restore();
 }
 function evalGraph(g, t, x, y, w, h) {
   const { th, bc } = S;

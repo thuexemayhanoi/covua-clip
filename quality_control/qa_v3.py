@@ -254,6 +254,118 @@ def gate_spoilers(ui: dict, tl: dict) -> dict:
             "eval_graph": "only plies already played (axis grows with the game)", "pass": not early and pv_ok}
 
 
+def gate_pacing(ep_id: str) -> dict:
+    """V3.1 adaptive pacing, measured on the plans and the real TTS files (cinematic_engine.pacing):
+    - carry_over: a move's narration ends >= 1 s before the next move (or before the question of a think move);
+    - after_landing: explanation lines start after the piece has landed; a reveal line starts with the move;
+    - pauses: the gap after a move's narration is 1-3 s; a move with no narration rests 1.3-2.6 s after its action;
+    - board_still: after every move's action the board stays still >= 0.4 s before the next move starts;
+    - think: 3-5 s of silence before each think move, no speech, arrow or engine line in the question + silence,
+      the question still on screen during the silence, and the 3D camera not on the warrior about to move;
+    - no_speedup: every voice file has the length the manifest recorded at synthesis (the mixer places files as they
+      are: no tempo change), and each line's speaking rate is inside the measured natural window (2.0-6.6 words/s).
+    Not a paced episode -> pass None (nothing to measure)."""
+    import wave
+    d = WORK / "episodes" / ep_id
+    ep = json.loads((d / "episode.json").read_text())
+    pace = ep.get("pacing")
+    if not pace:
+        return {"pass": None, "reason": "not a paced episode"}
+    from cinematic_engine import pacing as PACE
+    prof = PACE.PROFILES[pace["profile"]]
+    script = json.loads((d / "script.json").read_text())
+    man = json.loads((d / "tts" / "manifest.json").read_text())
+    nar = json.loads((d / "narration.json").read_text())
+    ui = json.loads((d / "v3" / "ui.json").read_text()) if (d / "v3" / "ui.json").exists() else {}
+    battle = json.loads((d / "v3" / "battle.json").read_text()) if (d / "v3" / "battle.json").exists() else {}
+    tl = json.loads((d / "v3" / "timeline.json").read_text()) if (d / "v3" / "timeline.json").exists() else {"events": []}
+    meta = {l["id"]: l for l in script["lines"]}
+    dur = {k: v["seconds"] for k, v in man.items()}
+    P = {int(k): v for k, v in pace["plies"].items()}
+    plies = sorted(P)
+    think = {t["ply"]: t for t in pace["think"]}
+    eps = 0.02
+    boundary = {n: (think[n]["ask_t0"] if n in think else P[n]["t0"]) for n in plies}
+    spans = sorted(((x["t"], x["t"] + dur[x["id"]], x["id"]) for x in nar), key=lambda z: z[0])
+    out = {"carry_over": [], "before_landing": [], "reveal_off_move": [], "pause_out_of_range": [], "rest_out_of_range": [],
+           "board_not_still": [], "think": [], "speech_overlaps": [], "speedup": [], "rate_out_of_window": []}
+    for a, b in zip(spans, spans[1:]):
+        if b[0] < a[1] - eps:
+            out["speech_overlaps"].append([a[2], b[2]])
+    by_ply: dict[int, list] = {}
+    for t0, t1, lid in spans:
+        l = meta[lid]
+        if l["anchor"] in ("intro", "outro"):
+            continue
+        n = l["ply"]
+        by_ply.setdefault((l["anchor"], n), []).append((t0, t1, lid))
+        if l["anchor"] in ("ply", "reveal") and n + 1 in boundary and t1 > boundary[n + 1] - 1.0 + eps:
+            out["carry_over"].append({"line": lid, "ply": n, "ends": round(t1, 2), "next": boundary[n + 1]})
+        if l["anchor"] == "ply" and t0 < P[n]["land_t"] + 0.5 - eps:
+            out["before_landing"].append({"line": lid, "ply": n, "starts": round(t0, 2), "landed": P[n]["land_t"]})
+        if l["anchor"] == "reveal" and not (P[n]["t0"] - eps <= t0 <= P[n]["t0"] + 1.0):
+            out["reveal_off_move"].append({"line": lid, "ply": n, "starts": round(t0, 2), "move": P[n]["t0"]})
+    for n in plies[:-1]:
+        x, nxt = P[n], boundary[n + 1]
+        if x["t0"] + x["D"] + 0.4 > P[n + 1]["t0"] + eps:
+            out["board_not_still"].append(n)
+        ends = [t1 for (a, k), v in by_ply.items() if k == n and a in ("ply", "reveal") for _, t1, _ in v]
+        if ends:
+            g = nxt - max(ends)
+            lo_, hi_ = prof["pause"]
+            if not (lo_ - eps <= g <= hi_ + eps):
+                out["pause_out_of_range"].append({"ply": n, "pause_s": round(g, 2)})
+        else:
+            g = nxt - max(x["t0"] + x["D"], x["land_t"])
+            lo_, hi_ = prof["rest"]
+            if not (lo_ - eps <= g <= hi_ + eps):
+                out["rest_out_of_range"].append({"ply": n, "rest_s": round(g, 2)})
+    ui_think = {w["ply"]: w for w in ui.get("think", [])}
+    pid = {e["ply"]: e["piece_id"] for e in tl.get("events", [])}
+    for m, w in think.items():
+        a, s0, t1 = w["ask_t0"], w["silent_t0"], w["t0"]
+        prob = []
+        if not (prof["think"][0] - eps <= t1 - s0 <= prof["think"][1] + eps):
+            prob.append(f"silence {t1 - s0:.2f} s")
+        if any(x0 < t1 - eps and x1 > s0 + eps for x0, x1, _ in spans):
+            prob.append("speech in the silence")
+        if not by_ply.get(("ask", m)):
+            prob.append("no question")
+        if ui:
+            if m not in ui_think:
+                prob.append("no think window in ui.json")
+            for o in ui.get("arrows", []) + ui.get("pv_blocks", []):
+                if o["t0"] < t1 and o["t1"] > a:
+                    prob.append(f"overlay {o.get('kind', 'pv')} {o['t0']}-{o['t1']} in the window")
+            mid = (s0 + t1) / 2
+            cue = next((c for c in ui.get("captions", []) if c["t0"] <= mid <= c["t1"]), None)
+            if not cue or not any(meta[l]["text"].strip().endswith(cue["text"].strip()) or cue["text"] in meta[l]["text"]
+                                  for _, _, l in by_ply.get(("ask", m), [])):
+                prob.append("question not on screen during the silence")
+        if battle and m in pid:
+            for sh in battle.get("shots", []):
+                if sh["t0"] < t1 - eps and sh["t1"] > a and (sh.get("params") or {}).get("piece") == pid[m]:
+                    prob.append(f"3D shot {sh['shot']} on the moving warrior at {sh['t0']}")
+        out["think"].append({"ply": m, "question_s": round(s0 - a, 2), "silence_s": round(t1 - s0, 2), "problems": prob})
+    for lid, v in man.items():
+        f = d / "tts" / v["file"]
+        if f.exists():
+            with wave.open(str(f)) as w:
+                real = w.getnframes() / w.getframerate()
+            if abs(real - v["seconds"]) > 0.011:
+                out["speedup"].append({"line": lid, "manifest_s": v["seconds"], "file_s": round(real, 3)})
+        if v.get("rate_wps") is not None and not (2.0 <= v["rate_wps"] <= 6.6):
+            out["rate_out_of_window"].append({"line": lid, "wps": v["rate_wps"]})
+    hard = [k for k, v in out.items() if (v if k != "think" else [x for x in v if x["problems"]])]
+    lo_s, hi_s = prof["target_s"]
+    words = sum(v.get("words", 0) for v in man.values() if v["file"].split(".")[0] in {x["id"] for x in nar})
+    return {"profile": pace["profile"], "duration_s": ep["duration"], "plies": len(plies), "think_moments": len(think),
+            "seconds_per_ply": round((ep["duration"] - pace["intro_s"] - pace["outro_s"]) / max(1, len(plies)), 2),
+            "voice_wps_mean": round(words / max(1e-6, sum(dur[x["id"]] for x in nar)), 2),
+            "duration_window_s": [lo_s, hi_s], "duration_in_window": lo_s <= ep["duration"] <= hi_s,
+            **out, "failed_checks": hard, "pass": not hard}
+
+
 def gate_camera(battle: dict) -> dict:
     shots = battle["shots"]
     lens = [s["t1"] - s["t0"] for s in shots]
@@ -440,7 +552,7 @@ def run(ep_id: str, video: Path, game_id: str, vision: bool = True, profile_name
         "moves": gate_moves(tl), "record": rec, "sync": gate_sync(ep_id, tl, ui), "subtitles": gate_subtitles(ep_id, ui),
         "commentary": gate_commentary(ep_id, tl, an), "layout": gate_layout(ui), "contrast": gate_contrast(ui["theme"]),
         "spoilers": gate_spoilers(ui, tl), "camera": gate_camera(battle), "engine": gate_engine(an, tl),
-        "history": gate_history(game_id, rec),
+        "history": gate_history(game_id, rec), "pacing": gate_pacing(ep_id),
         "loudness": {"pass": audio["sound"]["gates"]["loudness"], **audio["sound"]["loudness"]},
         "av_sync": {"pass": audio["sound"]["gates"]["sfx_sync"], "lead_ms_max": 40, "lag_ms_max": 60, "rule": "EBU R37",
                     "captures": audio["sound"]["sfx"]},
@@ -455,6 +567,9 @@ def run(ep_id: str, video: Path, game_id: str, vision: bool = True, profile_name
         "commentary": ["commentary"], "sound": ["loudness", "av_sync", "no_clipping"], "voice": ["voice_lines"],
         "subtitles": ["subtitles"], "history": ["record", "history"], "engine": ["engine"], "editing": ["sync", "camera"],
     }
+    if g["pacing"]["pass"] is not None:     # a paced episode (V3.1): pacing counts for commentary and editing
+        gates_for["commentary"] = gates_for["commentary"] + ["pacing"]
+        gates_for["editing"] = gates_for["editing"] + ["pacing"]
     jd = judge(video, ep_id, tl, battle) if vision else {"skipped": "vision disabled"}
     cats = {}
     for key, name in CATEGORIES:

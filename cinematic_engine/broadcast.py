@@ -229,7 +229,8 @@ def battle_shots(ep: dict, events: list[dict]) -> list[dict]:
     for i, e in enumerate(events):
         t0, imp, end = e["start_time"], e["impact_time"], e["end_time"]
         if i + 1 < len(events):
-            end = events[i + 1]["start_time"] - 0.25   # the next move's lead-in starts here: holds never run into it
+            # the next move's lead-in starts here: holds never run into it (a think move has none)
+            end = events[i + 1]["start_time"] - (0.0 if events[i + 1].get("think_t0") is not None else 0.25)
         ply = next(p for p in ep["plies"] if p["ply"] == e["ply"])
         t1 = ply["t1"]
         h = PIECE_HEIGHT[e["piece"]]
@@ -243,7 +244,8 @@ def battle_shots(ep: dict, events: list[dict]) -> list[dict]:
         fw = _unit(B[0] - A[0], B[1] - A[1], (0.0, -sgn))
         front = (0.0, -float(sgn))
         base = {"piece": mover, "from": fr, "to": to, "h": h, "side": e["color"]}
-        pre = max(0.0, t0 - 0.25)
+        # a think move (V3.1 pacing) gets no lead-in: the camera stays off the warrior about to move until it moves
+        pre = t0 if e.get("think_t0") is not None else max(0.0, t0 - 0.25)
         pref = 0.62 if (alt if victim else i) % 2 == 0 else -0.62
         if victim:
             V = _xz(e["captured_square"])
@@ -528,6 +530,36 @@ def analysis_overlays(ep: dict, events: list[dict], an: dict, key_plies: list[in
     return arrows, blocks
 
 
+def without_spoilers(arrows: list, blocks: list, events: list[dict], an: dict, think: list[dict]) -> tuple[list, list]:
+    """V3.1 pacing: nothing on the board or in the panel may show a think move before it is played. An analysis
+    line (arrow or PV block) of an earlier move goes when the think move is inside the line it shows; any overlay
+    still reaching into a think window (question + silence) ends before it."""
+    an_by = {p["ply"]: p for p in an["plies"]}
+    win = [(t["ask_t0"], t["t0"], t["ply"]) for t in think]
+    def owner(o):   # the move an overlay belongs to: the last move landed before it appears
+        cands = [e for e in events if e["impact_time"] <= o["t0"] + 1e-6]
+        return cands[-1]["ply"] if cands else None
+
+    def shows(ply, m):
+        pa = an_by.get(ply)
+        um = (an_by.get(m) or {}).get("uci")
+        return bool(pa and um and um in (pa.get("played_pv") or [])[1:5])
+
+    def keep(o, kind):
+        n = owner(o)
+        if n is not None and kind == "line" and any(m > n and shows(n, m) for _, _, m in win):
+            return None
+        o = dict(o)
+        for a, b, m in win:
+            if o["t0"] < b and o["t1"] > a:
+                o["t1"] = round(a - 0.2, 3)
+        return o if o["t1"] - o["t0"] >= 1.2 else None
+
+    arrows2 = [x for x in (keep(a, a.get("kind")) for a in arrows) if x]
+    blocks2 = [x for x in (keep(b, "line") for b in blocks) if x]
+    return arrows2, blocks2
+
+
 def build(ep_dir: Path, game_id: str, meta: dict, theme: str = "imperial_gold", ui_version: str = "3") -> dict:
     ep = json.loads((ep_dir / "episode.json").read_text())
     an = json.loads((ROOT / "evidence" / "analysis" / f"{game_id}.json").read_text())
@@ -539,7 +571,16 @@ def build(ep_dir: Path, game_id: str, meta: dict, theme: str = "imperial_gold", 
     events = move_events(ep, an, game_id, by_ply)
     info = json.loads((ep_dir / "plan_info.json").read_text()) if (ep_dir / "plan_info.json").exists() else {}
     keys = [k["ply"] for k in info.get("key_moments", [])]
+    think = (ep.get("pacing") or {}).get("think") or []
+    if think:
+        keys = sorted(set(keys) | {t["ply"] for t in think})
+        tw = {t["ply"]: t["ask_t0"] for t in think}
+        for e in events:
+            if e["ply"] in tw:
+                e["think_t0"] = tw[e["ply"]]
     arrows, blocks = analysis_overlays(ep, events, an, keys)
+    if think:
+        arrows, blocks = without_spoilers(arrows, blocks, events, an, think)
     lo = events[0]["ply"] if events else 1
     prior = [{"ply": p["ply"], "san": p["san"]} for p in an["plies"] if p["ply"] < lo][-6:]
     out = ep_dir / "v3"
@@ -547,6 +588,9 @@ def build(ep_dir: Path, game_id: str, meta: dict, theme: str = "imperial_gold", 
     (out / "timeline.json").write_text(json.dumps({"game_id": game_id, "fps": ep.get("fps", 30), "events": events},
                                                   ensure_ascii=False, indent=1))
     ui = ui_plan(ep, events, an, meta, theme, prior=prior, pv_blocks=blocks, arrows=arrows)
+    if think:
+        ui["think"] = [{"ply": t["ply"], "side": t["side"], "t0": t["ask_t0"], "silent_t0": t["silent_t0"], "t1": t["t0"]}
+                       for t in think]
     if ui_version != "3":
         ui = with_ui_version(ui, ui_version, theme)
     (out / "ui.json").write_text(json.dumps(ui, ensure_ascii=False))
