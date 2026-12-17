@@ -152,3 +152,9 @@ Ngân sách API: đã chi $3,9619/$5,00 (kịch bản V31EP001 $0,2262). Không 
 1. Cảnh đòn hai nhịp (người ra đòn rồi nạn nhân), tư thế ra đòn rõ, chi tiết giáp và quân Đen sáng hơn, khớp tay chân liền (V2 #13). Rút gọn cột phải cho 480p. QA một lần (khoảng $0,15–0,18). Còn khoảng $1,96 ngân sách.
 2. EP001 V3, rồi World Chess Legends và AI Gladiators.
 3. Shorts, trailer, video dài từ ván giải.
+
+## CP-COPYRIGHT • 18/12/2026
+- Port module CVW1 từ XQW1, prefix CV riêng; tích hợp mux V1/V2, V3/V3.1, mẫu V3; bảo vệ MP4 cũ khỏi ghi đè. Private config dùng cùng chủ sở hữu, registry cờ vua giữ riêng.
+- Thêm cổng SHA-256/ledger trước QA Autopilot và CLI mark/decode/lookup/compare. Xem COPYRIGHT-GUARD.md.
+- Kiểm thử cục bộ 4/4 PASS: dọc/ngang + nén/scale; registry/không ghi đè; V2 mux segment cache; V3 composite + bảo toàn packet audio/phụ đề. Kiểm riêng config thật PASS.
+- Chưa chạy render tập V3.1 đầy đủ hoặc kiểm upload/download YouTube; không sửa điểm QA phim đã có. Doctor trên snapshot cục bộ thiếu engine/Chromium/TTS và một số thư viện; chỉ kiểm thử watermark/FFmpeg, không gọi API. Không đăng video.
