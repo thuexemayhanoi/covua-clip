@@ -518,6 +518,12 @@ def judge(video: Path, ep_id: str, tl: dict, battle: dict) -> dict:
     frames = [("impact", t, _grab(video, t, out / f"imp_{i}.jpg", "960:-2")) for i, t in enumerate(impacts)]
     frames += [("even", t, _grab(video, t, out / f"even_{i}.jpg", "960:-2")) for i, t in enumerate(even)]
     frames += [("480p", t, _grab(video, t, out / f"m480_{i}.jpg", "854:480")) for i, t in enumerate(even[1:3])]
+    # paced episodes: by rule, the middle of the silence in the first and the last think window (no picking)
+    ui_p = WORK / "episodes" / ep_id / "v3" / "ui.json"
+    think = (json.loads(ui_p.read_text()).get("think") or []) if ui_p.exists() else []
+    picks = [think[0], think[-1]] if len(think) > 1 else think
+    frames += [("think", t, _grab(video, t, out / f"think_{i}.jpg", "960:-2"))
+               for i, t in enumerate((w["silent_t0"] + w["t1"]) / 2 for w in picks)]
     script = json.loads((WORK / "episodes" / ep_id / "script.json").read_text())
     narr_ids = {n["id"] for n in json.loads((WORK / "episodes" / ep_id / "narration.json").read_text())}
     text = "\n".join(f"- [{l['anchor']} {l.get('ply') or ''}] {l['text']}" for l in script["lines"] if l["id"] in narr_ids)
@@ -526,8 +532,13 @@ def judge(video: Path, ep_id: str, tl: dict, battle: dict) -> dict:
     for i, (kind, t, f) in enumerate(frames):
         content.append({"type": "text", "text": f"Khung {i} ({kind}, t={t:.2f}s):"})
         content.append(cc.image_block(f))
+    pacing = ""
+    if think:
+        pacing = (f"Nhịp độ: sau mỗi nước bàn cờ đứng yên để người xem quan sát. Trước {len(think)} nước then chốt, "
+                  "lời bình hỏi người xem sẽ đi nước nào rồi im lặng vài giây trước khi quân di chuyển. Khung 'think' "
+                  "chụp giữa lúc im lặng đó: giao diện không được lộ nước sắp đi (mũi tên, biến Stockfish).\n\n")
     content.append({"type": "text", "text": f"Lời bình tiếng Việt (đọc bằng TTS, hiện làm phụ đề):\n{text}\n\n"
-                                            f"Danh sách cảnh máy quay 3D:\n{shots}\n\nChấm từng hạng mục."})
+                                            f"Danh sách cảnh máy quay 3D:\n{shots}\n\n{pacing}Chấm từng hạng mục."})
     try:
         data, r = cc.ask_json("vision_qa_v3", JUDGE_SYSTEM, content, JUDGE_SCHEMA, max_tokens=16000, effort="medium",
                               label=f"vision_qa_v3:{ep_id}")

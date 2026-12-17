@@ -96,7 +96,9 @@ Cổng `qa_v3.gate_contrast` đọc cùng file `themes31.json`, nên cũng cho c
 
 ## Đề xuất
 
-**B · Xanh lá dịu + trắng ngà**: số đo tốt nhất ở cỡ điện thoại, và dịu mắt khi xem lâu. Chủ repo chọn; sau khi chọn mới render lại V3EP001–003.
+**B · Xanh lá dịu + trắng ngà**: số đo tốt nhất ở cỡ điện thoại, và dịu mắt khi xem lâu.
+
+**Quyết định (2026-12-17):** chủ repo chọn **B** (`v31_sage`). Tập đầu tiên dựng với B là V31EP001 (ván Opera, nhịp thích ứng). V3EP001–003 giữ nguyên bảng màu V3 để rollback.
 
 ## Bật / tắt
 
@@ -115,4 +117,4 @@ Bằng chứng nằm ở `evidence/qa/V31_sample_B.json`:
   - Sau chiếu hết, không còn bên nào hiện "ĐẾN LƯỢT".
   - Mũi tên giữa hai ô kề nhau không vẽ nữa; ô đi/đến và ô Vua bị chiếu đã đủ báo nước đi.
   - Tên kỳ thủ dài được rút gọn thay vì chạm vào nhãn.
-- **Chưa làm**: chấm AI Vision (chờ chủ repo chọn màu), nghe thử bằng tai người.
+- **Chưa làm**: nghe thử bằng tai người. AI Vision chấm trên bản đầy đủ V31EP001 (xem `docs/v3_1/V31_PACING.md`).
