@@ -101,6 +101,13 @@ def composite(ui: Path, battle: Path, hole: list[int], audio: Path | None, srt: 
     return {"out": str(out), "wall_s": round(time.time() - t0, 1), "bytes": out.stat().st_size}
 
 
+def impact_times(tl_p: Path) -> dict[int, float]:
+    """Capture SFX land on the visual impact of the master timeline (the 3D hit, measured by gate_sync)."""
+    if not tl_p.exists():
+        return {}
+    return {e["ply"]: e["impact_time"] for e in json.loads(tl_p.read_text())["events"] if e.get("captured_piece_id")}
+
+
 def run(ep_id: str, workers: int = 3, seg: int = 240, out: Path | None = None) -> dict:
     ep_dir = WORK / "episodes" / ep_id
     v3 = ep_dir / "v3"
@@ -108,13 +115,15 @@ def run(ep_id: str, workers: int = 3, seg: int = 240, out: Path | None = None) -
     ui = json.loads(ui_plan.read_text())
     audio = WORK / "audio" / f"{ep_id}.wav"
     narr_p = ep_dir / "narration.json"
-    # the mix is rebuilt when the narration or the episode timing is newer than it
-    stale = audio.exists() and max(narr_p.stat().st_mtime, (ep_dir / "episode.json").stat().st_mtime) > audio.stat().st_mtime
+    # the mix is rebuilt when the narration, the episode timing or the master timeline is newer than it
+    tl_p = v3 / "timeline.json"
+    deps = [narr_p, ep_dir / "episode.json", tl_p]
+    stale = audio.exists() and max(p.stat().st_mtime for p in deps if p.exists()) > audio.stat().st_mtime
     if not audio.exists() or stale:
         from audio import mixer
         ep = json.loads((ep_dir / "episode.json").read_text())
         narr = json.loads((ep_dir / "narration.json").read_text())
-        mixer.build(ep, narr, audio)
+        mixer.build(ep, narr, audio, impact_at=impact_times(tl_p))
     report = {"ep": ep_id, "layers": {}}
     report["layers"]["battle"] = render_layer(battle_plan, "arena", WORK / "render" / f"{ep_id}_v3_battle", workers, seg, crf=16)
     report["layers"]["ui"] = render_layer(ui_plan, "broadcast", WORK / "render" / f"{ep_id}_v3_ui", workers, seg, crf=14)

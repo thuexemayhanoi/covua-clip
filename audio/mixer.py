@@ -30,7 +30,8 @@ def _place(buf: np.ndarray, x: np.ndarray, t: float, gain: float = 1.0) -> None:
     buf[s:e] += x[: e - s] * gain
 
 
-def sfx_stem(ep: dict) -> np.ndarray:
+def sfx_stem(ep: dict, impact_at: dict[int, float] | None = None) -> np.ndarray:
+    """impact_at: ply -> visual impact time from the V3 master timeline; without it the V1/V2 estimate is used."""
     n = int((ep["duration"] + 1) * SR)
     out = np.zeros(n, dtype=np.float32)
     types = {p["id"]: p["type"] for p in ep["pieces"]}
@@ -43,7 +44,7 @@ def sfx_stem(ep: dict) -> np.ndarray:
         ptype = types.get(mv["id"], "p")
         heavy = {"r": 1.4, "k": 1.2, "q": 1.1}.get(ptype, 1.0)
         if p["capture"]:
-            t_imp = p["t0"] + D * (0.35 + 0.31 * 0.5)
+            t_imp = (impact_at or {}).get(p.get("ply"), p["t0"] + D * (0.35 + 0.31 * 0.5))
             if ptype == "n":
                 _place(out, S.gallop(D * 0.3, seed=k), p["t0"] + D * 0.1, 0.5)
             else:
@@ -178,16 +179,23 @@ def measure(wav: Path) -> dict:
     return {"integrated_lufs": I, "lra": LRA, "true_peak_dbtp": TPk}
 
 
-def build(ep: dict, narr: list[dict], out: Path, music_seed: int = 42) -> dict:
-    out.parent.mkdir(parents=True, exist_ok=True)
+def stems(ep: dict, narr: list[dict], music_seed: int = 42, impact_at: dict[int, float] | None = None) -> dict[str, np.ndarray]:
+    """The three mixed stems before the master: voice, ducked bed (music + ambience), ducked SFX.
+    Deterministic (seeded), so QA can rebuild them to measure ducking and voice-to-bed balance."""
     voice = narration_stem(ep, narr)
-    sfx = sfx_stem(ep)
+    sfx = sfx_stem(ep, impact_at)
     amb = ambience_stem(ep)
     mus = music_stem(ep, music_seed)
     n = len(voice)
     sfx, amb, mus = (np.pad(x, (0, max(0, n - len(x))))[:n] for x in (sfx, amb, mus))
-    bed = duck(mus * 0.42 + amb * 0.8, voice, depth_db=11.0)
-    sfx_d = duck(sfx * 0.9, voice, depth_db=5.0)
+    return {"voice": voice, "bed": duck(mus * 0.42 + amb * 0.8, voice, depth_db=11.0),
+            "bed_dry": mus * 0.42 + amb * 0.8, "music": mus * 0.42, "sfx": duck(sfx * 0.9, voice, depth_db=5.0)}
+
+
+def build(ep: dict, narr: list[dict], out: Path, music_seed: int = 42, impact_at: dict[int, float] | None = None) -> dict:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    st = stems(ep, narr, music_seed, impact_at)
+    voice, bed, sfx_d = st["voice"], st["bed"], st["sfx"]
     mix = voice * 1.0 + bed + sfx_d
     mix = mix / max(1.0, float(np.max(np.abs(mix))) / 0.98)
     raw = out.with_suffix(".premaster.wav")
