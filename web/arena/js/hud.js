@@ -239,7 +239,7 @@ export class HUD {
 
   title(e, t) {
     const g = this.g, s = this.s, W = this.W, H = this.H;
-    const a = clamp((t - e.t0) / 0.5) * clamp((e.t1 - t) / 0.5);
+    const a = clamp((t - e.t0) / 0.3) * clamp((e.t1 - t) / 0.3);   // crisp reveal: a paused frame shows the card, not a ghost of it
     g.save(); g.globalAlpha = a;
     if (e.full) { g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 0, W, H); }
     g.textAlign = 'center'; g.textBaseline = 'middle';

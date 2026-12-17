@@ -31,21 +31,39 @@ Mã nguồn:
 
 ### Luật cho video ngắn (Shorts 9:16 và trailer dưới 75 s)
 
-Lần QA đầu của SH001 đo được độ phủ 64,5% và Vision chấm 7,2. Trong 1 phút, mỗi shot không có bàn cờ chiếm tỉ trọng lớn, nên `episode.auto_shots` dùng luật riêng khi `aspect == "9:16"` hoặc `duration < 75`:
-- `establishing` tối đa 2,5 s.
-- Chiếu hết: `dolly_in` → `king_close` 1,8 s → `orbit`. Không dùng `crowd_sweep`.
-- Bắt quân quyết định: `dolly_in` đến `t1 + 0.3`, rồi trở lại `broadcast`.
-- Bắt quân thường và nước Mã: không dùng `capture_close`/`follow`. Bàn cờ phải luôn đọc được.
-- Chiếu (chưa hết): chỉ `broadcast_white`, không cắt sang `king_close`.
+Lần QA đầu của SH001 đo được độ phủ bàn cờ 64,5% và Vision chấm 7,2. Sau ba vòng sửa theo nhận xét của QA Vision, luật hiện tại (`episode.auto_shots`) như sau.
 
-Ước tính độ phủ sau khi đổi luật (tính từ lịch shot, chưa phải số đo khi render): SH001 89,1%, SH002 90,8%, SH007 86,7%, TRAILER01 88,4% (bản trước 59,8%). Số đo thật lấy từ QA khi render xong.
+**Dọc 9:16 (Shorts):** dùng một máy quay cố định `broadcast_white`, phía Trắng ở dưới.
+- Mở đầu bằng `establishing` 2,5 s.
+- Khi chiếu hết: giữ `broadcast_white` trong lúc đi nước, rồi `king_close` 1,8 s, rồi trở về `broadcast_white` cho thẻ kết quả.
+- Không dùng `side_a`/`side_h`/`orbit`: QA bắt lỗi "bàn xoay 90°, nhãn hàng/cột bị đổi chỗ".
+- Không dùng `dolly_in`: QA bắt lỗi "bàn bị đẩy xuống dưới thẻ nước đi".
+- Không dùng `capture_close`/`follow`/`crowd_sweep`.
+- Ở 9:16, `broadcast_white` không trôi ngang (trôi ngang làm bàn lệch khỏi khung), chỉ nhấp nhô dọc rất nhẹ.
+
+**Trailer 16:9 dưới 75 s:**
+- `establishing` tối đa 2,5 s.
+- Bắt quân quyết định: `dolly_in` ngắn.
+- Chiếu hết: `dolly_in` → `king_close` 1,8 s → `broadcast_white`.
+- Không dùng `crowd_sweep`.
+
+**Mọi video:**
+- Không có shot ngắn hơn 0,8 s; shot ngắn hơn được gộp vào shot trước (`MIN_SHOT_S`).
+- Hai shot tĩnh giống nhau liền kề được gộp thành một shot liền mạch để không giật cắt.
+
+Ước tính độ phủ tính từ lịch shot (chưa phải số đo khi render) ở vòng sửa thứ hai: SH001 89,1%, SH002 90,8%, SH007 86,7%, TRAILER01 88,4%. Số đo khi render nằm trong `evidence/qa/<EP>.json` và `QA_REPORT.md`.
 
 ### HUD dọc
 
-- Thanh eval đặt dưới plate tên, lệch khỏi mép trên bàn cờ để không che chữ cột a–h. Nhãn eval là chip riêng.
-- Khay quân bị bắt nằm cạnh plate tên, tự co theo bề ngang.
-- Tiêu đề có dải gradient tối phía sau, không đè lên đuốc hay khán đài.
-- Ký hiệu tọa độ là 32 sprite đứng (luôn quay về máy quay, không bị tone map hay sương mù), thay cho chữ in trên khung bàn.
+- Thanh eval nằm dưới plate tên, không che chữ cột a–h. Nhãn eval là chip riêng. Mx là số nước còn lại của bên chiếu hết sau nước vừa đi. Khi chiếu hết đã xảy ra, chip ghi 1-0 hoặc 0-1.
+- Khay quân bị bắt nằm cạnh plate tên và tự co theo bề ngang.
+- Phụ đề lớn (56 px) đặt ở một phần ba dưới (y = 0,79H).
+  - Mỗi đoạn tối đa 7 từ, ưu tiên cắt ở dấu phẩy.
+  - Hai dòng được cân độ dài, không để một chữ đứng lẻ ở dòng sau.
+- Bảng phân tích engine ở y = 0,855H.
+- Thẻ tiêu đề và thẻ kết quả ở y = 0,885H, có dải nền tối.
+  - Thẻ kết quả thay chỗ bảng phân tích cuối, không vẽ đè lên nó.
+- Ký hiệu tọa độ là 32 sprite đứng, luôn quay về máy quay và được vẽ đè lên quân. Nếu không, các nhân vật hàng 8 che chữ cột ở mép xa.
 
 ## Đo độ phủ bàn cờ (mục tiêu 85–90% thời lượng)
 
