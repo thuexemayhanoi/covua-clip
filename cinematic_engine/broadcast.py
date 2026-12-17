@@ -240,8 +240,11 @@ def battle_shots(ep: dict, events: list[dict]) -> list[dict]:
             M = (Apos[0] + (V[0] - Apos[0]) * 0.42, Apos[1] + (V[1] - Apos[1]) * 0.42)
             # portrait two-shot: keep the line of action near the lens axis (0 = over the victim's shoulder onto the
             # attacker's face, pi = over the attacker's shoulder); a side-on angle pushes both warriors to the edges
-            pd = 0.55 if alt % 2 == 0 else -0.55
-            a_duel = _pick_angle([M], fwv, 1.8 + 0.5 * hd, [0.55, -0.55, 0.4, -0.4, 0.75, -0.75, 2.6, -2.6, 0.95, -0.95], others_b, pd)
+            # pass 6: 0.8 rad separates attacker and victim on screen (0.55 stacked them behind each other)
+            # pass 6: over the attacker's shoulder (pi - 0.75): the victim faces the lens, takes the blow and is
+            # thrown back away from it; from the victim's side it filled the foreground and was cut by the frame
+            pd = 2.39 if alt % 2 == 0 else -2.39
+            a_duel = _pick_angle([M], fwv, 1.95 + 0.5 * hd, [2.39, -2.39, 2.2, -2.2, 2.6, -2.6, 2.0, -2.0, 0.8, -0.8], others_b, pd)
             mid = t0 + (imp - t0) * 0.45
             shots.append({"t0": pre, "t1": mid, "shot": "bt_track", "params": dict(base, a0=a_trk)})
             # the duel holds 1.1 s past the impact so the victim's reaction (knock-back, dissolve) is on screen
@@ -382,21 +385,51 @@ def battle_plan(ep: dict, events: list[dict]) -> dict:
     b.update(width=w, height=h, aspect="battle", noHud=True, coords="none", shots=battle_shots(ep, events),
              ghostOccluders=True,
              # close portrait shots: more image-based reflection on the metals, a stronger rim to separate armour
-             tune=dict(ep.get("tune") or {}, envIntensity=0.42, keyScale=1.1, rimScale=1.9, hemiScale=0.45))
+             tune=dict(ep.get("tune") or {}, envPanels=True, envIntensity=0.7, keyScale=1.3, rimScale=1.9, hemiScale=0.3))
     b["overlays"] = []          # no board decals in the cinematic panel; the 2D board shows the chess
     b["hud"] = {"plates": False, "brand": False, "evalbar": False, "captions": [], "titles": [], "panels": [], "moves": []}
     return b
 
 
 # ------------------------------------------------------------------ UI plan
+def hold_captions(caps: list[dict], duration: float, *, gap_s: float = 1.2, join_chars: int = 60) -> list[dict]:
+    """Captions as the viewer reads them: two cues of one sentence pair with no pause between them are shown as one
+    (at most two lines), a cue stays on screen through a short pause until the next one starts, and the last cue
+    stays until the end, so no sampled frame catches a caption fading out mid-scene. Times come from the TTS."""
+    out: list[dict] = []
+    for c in sorted(caps, key=lambda c: c["t0"]):
+        c = dict(c)
+        if out and c["t0"] - out[-1]["t1"] <= 0.1 and len(out[-1]["text"]) + 1 + len(c["text"]) <= join_chars:
+            out[-1] = dict(out[-1], t1=c["t1"], text=out[-1]["text"] + " " + c["text"])
+            continue
+        out.append(c)
+    for a, b in zip(out, out[1:]):
+        if b["t0"] - a["t1"] <= gap_s:
+            a["t1"] = round(b["t0"] - 0.04, 3)
+    if out:
+        out[-1]["t1"] = round(max(out[-1]["t1"], duration - 0.2), 3)
+    return out
+
+
 def ui_plan(ep: dict, events: list[dict], an: dict, meta: dict, theme: str, *, prior: list[dict] | None = None,
             pv_blocks: list | None = None, arrows: list | None = None) -> dict:
     first = events[0] if events else None
+    an_by = {p["ply"]: p for p in an["plies"]}
+    lo = first["ply"] if first else 1
+    pre = an_by.get(lo - 1)
+    # the position the excerpt starts from: depth and win chance of the engine's last search before it
+    start_info = ({"depth": pre.get("depth"),
+                   "win_white": None if pre.get("wp_played") is None else
+                   round(pre["wp_played"] if pre["side"] == "white" else 100 - pre["wp_played"])} if pre else {})
+    # evaluations of the moves played before the excerpt (already played: no spoiler) feed the eval graph
+    prior_evals = [{"ply": q["ply"], "eval": _eval(q)} for q in an["plies"] if q["ply"] < lo and _eval(q)]
     return {
         "width": 1920, "height": 1080, "fps": ep.get("fps", 30), "duration": ep["duration"], "theme": theme,
         "layout": LAYOUT, "meta": meta, "start_fen": first["fen_before"] if first else ep["start_fen"],
-        "eval_start": first["eval_before"] if first else None, "events": events, "prior": prior or [],
-        "captions": ep["hud"].get("captions", []), "arrows": arrows or [], "pv_blocks": pv_blocks or [],
+        "eval_start": first["eval_before"] if first else None, "start_info": start_info, "prior_evals": prior_evals,
+        "events": events, "prior": prior or [],
+        "captions": hold_captions(ep["hud"].get("captions", []), ep["duration"]),
+        "arrows": arrows or [], "pv_blocks": pv_blocks or [],
         "cards": [{"t0": t["t0"], "t1": t["t1"], "title": t["title"], "sub": t.get("sub", "")}
                   for t in ep["hud"].get("titles", []) if t["t0"] > (events[-1]["impact_time"] if events else 0)],
     }

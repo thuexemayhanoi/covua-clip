@@ -315,6 +315,21 @@ export function buildEnvironment(scene, renderer, name = 'colosseum', tune = {})
   const envScene = new THREE.Scene();
   envScene.add(sky.clone());
   if (E.kind === 'night') envScene.background = new THREE.Color(0x0a0d18);
+  if (tune.envPanels) {
+    // studio-style reflections for the V3 close-ups: a large warm panel on the sun side, a cooler one opposite,
+    // two thin strips overhead and a dark floor, so armour and gold show shaped highlights instead of a flat sheen
+    const sunDir = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - Math.max(15, E.sunElev)), THREE.MathUtils.degToRad(E.sunAzim));
+    const panel = (w, h, col, pos) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide }));
+      m.position.copy(pos); m.lookAt(0, 0, 0); envScene.add(m);
+    };
+    panel(60, 40, new THREE.Color(0xffd9a8).multiplyScalar(5.0), sunDir.clone().multiplyScalar(90));
+    panel(50, 30, new THREE.Color(0xb8cfff).multiplyScalar(1.6), sunDir.clone().multiplyScalar(-90).setY(30));
+    panel(120, 6, new THREE.Color(0xffffff).multiplyScalar(3.0), new THREE.Vector3(0, 80, 25));
+    panel(120, 6, new THREE.Color(0xffffff).multiplyScalar(2.2), new THREE.Vector3(0, 80, -25));
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(400, 24), new THREE.MeshBasicMaterial({ color: 0x1c140c, side: THREE.DoubleSide }));
+    floor.rotation.x = -Math.PI / 2; floor.position.y = -2; envScene.add(floor);
+  }
   const envRT = pmrem.fromScene(envScene, 0.02);
   scene.environment = envRT.texture;
   scene.environmentIntensity = tune.envIntensity ?? (E.kind === 'night' ? 0.08 : 0.14);

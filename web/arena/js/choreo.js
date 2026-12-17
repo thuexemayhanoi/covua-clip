@@ -113,7 +113,7 @@ export class Choreographer {
   stateAt(id, t) {
     const ch = this.chars[id];
     const life = this.lifetimes[id];
-    const st = { visible: true, pos: null, yaw: FORWARD[ch.color], pose: null, opacity: 1, scale: 1, glow: 0 };
+    const st = { visible: true, pos: null, yaw: FORWARD[ch.color], pose: null, opacity: 1, scale: 1, glow: 0, lean: 0 };
     if (t < life.born || t > life.gone) { st.visible = false; return st; }
     const sq = this.squareAt(id, t);
     if (!sq) { st.visible = false; return st; }
@@ -237,13 +237,17 @@ export class Choreographer {
       const react = clipFor(ch.type, 'react'), defeat = clipFor(ch.type, 'defeat');
       const rEnd = tI + D * 0.1;
       const away = V.clone().sub(A).setY(0); if (away.lengthSq() > 1e-6) away.normalize();
-      const kb = a.pair.knock * easeOut(seg(t, tI, rEnd + D * 0.08));
+      // the hit reads on screen: thrown back about half a metre and leaning away from the blow, then the defeat
+      const kb = 1.8 * a.pair.knock * easeOut(seg(t, tI, rEnd + D * 0.08));
+      const leanMax = 0.42 * a.pair.react;
+      st.lean = leanMax * easeOut(seg(t, tI, tI + 0.14));
       if (t < rEnd) { st.pos = V.clone().addScaledVector(away, kb); return blendPose(idlePose, samplePose(react, seg(t, tI, rEnd) * react.duration * 0.6), a.pair.react); }
       const tGone = a.t0 + D * VICTIM_GONE;   // fully faded before the attacker steps onto the square
       const dv = seg(t, rEnd, Math.max(tGone, rEnd + 1e-3));
       st.opacity = 1 - smooth(seg(dv, 0.3, 1));
       st.glow = Math.sin(Math.PI * clamp(dv * 1.2));
       st.pos = V.clone().addScaledVector(away, kb); st.pos.y = -0.12 * smooth(seg(dv, 0.5, 1));
+      st.lean = leanMax * (1 - 0.5 * smooth(seg(dv, 0, 0.6)));
       return samplePose(defeat, dv * defeat.duration);
     }
     if (a.kind === 'promo_out') {
@@ -280,6 +284,8 @@ export class Choreographer {
       ch.object.rotation.y = st.yaw;
       ch.object.scale.setScalar(Math.max(0.0001, st.scale));
       applyPose(ch, st.pose);
+      // a hit warrior leans away from the blow about its hips (the pedestal under it stays flat on the floor)
+      if (st.lean) { const hb = ch.bones.hips || ch.bones['horse.body']; if (hb) hb.rotateX(-st.lean); }
       const glowCol = ch.materials.glow.color;
       for (const m of Object.values(ch.materials)) {
         m.opacity = st.opacity;

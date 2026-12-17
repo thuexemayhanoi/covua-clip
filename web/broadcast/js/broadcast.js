@@ -123,8 +123,13 @@ function drawStatic() {
   }
   g.strokeStyle = 'rgba(0,0,0,0.55)'; g.lineWidth = 2; g.strokeRect(bx, by, bs, bs);
   // coordinates on the frame (outside the playing area)
-  g.fillStyle = th.coord; g.font = 'bold 30px Inter'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowBlur = 4; g.shadowOffsetY = 1;
+  g.font = 'bold 32px Inter'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.lineJoin = 'round'; g.strokeStyle = 'rgba(0,0,0,0.9)'; g.lineWidth = 5;
+  for (let i = 0; i < 8; i++) {
+    g.strokeText(FILES[i], bx + (i + 0.5) * S.sq, by + bs + fr / 2 + 1);
+    g.strokeText(String(8 - i), bx - fr / 2, by + (i + 0.5) * S.sq);
+  }
+  g.fillStyle = '#fff8e2';
   for (let i = 0; i < 8; i++) {
     g.fillText(FILES[i], bx + (i + 0.5) * S.sq, by + bs + fr / 2 + 1);
     g.fillText(String(8 - i), bx - fr / 2, by + (i + 0.5) * S.sq);
@@ -208,8 +213,12 @@ function drawBoardState(g, t) {
   const animating = cur && t < end2d(cur);
   const pos = animating ? cur._before : (done ? done._after : S.start);
   const hlEv = animating ? cur : done;
+  // a capture being played in 3D: its attacker is marked from the moment it sets off (replacing the previous
+  // move's marks), so the board shows which piece is going where before it lands
+  const pending = S.bc.events.find(e => e.captured_square && t >= (e.highlight_t0 ?? e.anim_t0) && t < e.anim_t0);
   // last-move highlight (yellow) with outline so it does not rely on colour alone
-  if (hlEv) for (const a of (hlEv.anims && hlEv.anims.length ? hlEv.anims : [{ from: hlEv.from_square, to: hlEv.to_square }])) lastMoveMark(g, a.from, a.to);
+  if (pending) lastMoveMark(g, pending.from_square, null);
+  else if (hlEv) for (const a of (hlEv.anims && hlEv.anims.length ? hlEv.anims : [{ from: hlEv.from_square, to: hlEv.to_square }])) lastMoveMark(g, a.from, a.to);
   // king in check (after impact)
   if (done && !animating && done.check_square) {
     const [x, y] = sqXY(done.check_square);
@@ -226,10 +235,9 @@ function drawBoardState(g, t) {
   }
   // capture announced: from the moment the 3D attacker sets off until the 2D piece moves, mark the attacker
   // (yellow) and its target (red, dashed) so the board reacts as soon as the 3D action starts
-  const pending = S.bc.events.find(e => e.captured_square && t >= (e.highlight_t0 ?? e.anim_t0) && t < e.anim_t0);
   if (pending) {
     const [vx, vy] = sqXY(pending.captured_square);
-    const pulse = 0.65 + 0.35 * Math.sin((t - pending.highlight_t0) * 9);
+    const pulse = 0.8 + 0.2 * Math.sin((t - pending.highlight_t0) * 9);
     g.fillStyle = `rgba(230,60,60,${0.25 * pulse})`; g.fillRect(vx, vy, S.sq, S.sq);
     g.strokeStyle = `rgba(240,70,70,${0.95 * pulse})`; g.lineWidth = 4; g.strokeRect(vx + 3, vy + 3, S.sq - 6, S.sq - 6);
     S.pendingArrow = pending;
@@ -258,14 +266,14 @@ function drawBoardState(g, t) {
     const lb = LABEL[done.mate ? 'mate' : done.label];
     if (!done.mate && ['brilliant', 'great', 'mistake', 'blunder', 'inaccuracy', 'best'].includes(done.label)) {
       const [x, y] = sqXY(done.to_square);
-      badge(g, x + S.sq - 3, y + 3, 14, lb);
+      badge(g, x + S.sq - 4, y + 4, 16, lb);
     }
   }
   if (done && !animating && done.check_square && (done.checkers || []).length) {
     const al = clamp((t - end2d(done)) / 0.25);
     for (const c of done.checkers) arrow(g, c, done.check_square, ARROW.danger, al);
   }
-  if (pending && S.pendingArrow === pending) arrow(g, pending.from_square, pending.captured_square, ARROW.danger, clamp((t - pending.highlight_t0) / 0.25));
+  if (pending && S.pendingArrow === pending) arrow(g, pending.from_square, pending.captured_square, ARROW.danger, clamp((t - pending.highlight_t0) / 0.1));
   // arrows (max two at once)
   const arr = (S.bc.arrows || []).filter(a => t >= a.t0 && t <= a.t1).slice(0, 2);
   for (const a of arr) {
@@ -279,13 +287,13 @@ function drawBoardState(g, t) {
 function lastMoveMark(g, from, to) {
   if (from) {
     const [x, y] = sqXY(from);
-    g.fillStyle = '#eadb8c'; g.fillRect(x, y, S.sq, S.sq);
-    g.strokeStyle = '#c9a521'; g.lineWidth = 3; g.strokeRect(x + 2, y + 2, S.sq - 4, S.sq - 4);
+    g.fillStyle = '#e2bf45'; g.fillRect(x, y, S.sq, S.sq);
+    g.strokeStyle = '#8a5d00'; g.lineWidth = 4; g.setLineDash([12, 7]); g.strokeRect(x + 3, y + 3, S.sq - 6, S.sq - 6); g.setLineDash([]);
   }
   if (to) {
     const [x, y] = sqXY(to);
-    g.fillStyle = '#f5d24a'; g.fillRect(x, y, S.sq, S.sq);
-    g.strokeStyle = '#b8870b'; g.lineWidth = 4; g.strokeRect(x + 2, y + 2, S.sq - 4, S.sq - 4);
+    g.fillStyle = '#f7d43c'; g.fillRect(x, y, S.sq, S.sq);
+    g.strokeStyle = '#a87400'; g.lineWidth = 5; g.strokeRect(x + 2.5, y + 2.5, S.sq - 5, S.sq - 5);
   }
 }
 
@@ -357,9 +365,9 @@ function playerStrip(g, t, side, y) {
   let cx = x + w - 16;
   const m = material(pos), lead = m[side] - m[opp];
   g.textAlign = 'right';
-  if (lead > 0) { g.fillStyle = th.accent; g.font = 'bold 28px Inter'; g.fillText(`+${lead}`, cx, y + h / 2 + 1); cx -= g.measureText(`+${lead}`).width + 8; }
-  const sz = 36;
-  for (let i = capt.length - 1; i >= 0; i--) { cx -= sz * 0.62; g.drawImage(pieceImage(capt[i], opp, sz, th), cx - sz * 0.2, y + 8); }
+  if (lead > 0) { g.fillStyle = th.accent; g.font = 'bold 34px Inter'; g.fillText(`+${lead}`, cx, y + h / 2 + 1); cx -= g.measureText(`+${lead}`).width + 8; }
+  const sz = 42;
+  for (let i = capt.length - 1; i >= 0; i--) { cx -= sz * 0.6; g.drawImage(pieceImage(capt[i], opp, sz, th), cx - sz * 0.2, y + 2); }
   if (toMove) { g.fillStyle = th.accent; g.font = 'bold 18px Inter'; g.textAlign = 'right'; g.fillText('ĐẾN LƯỢT', Math.min(cx - 14, x + w - 16), y + h / 2 + 1); }
   g.restore();
 }
@@ -393,10 +401,10 @@ function rightPanel(g, t) {
   for (const side of ['white', 'black']) {
     const m = bc.meta[side];
     g.fillStyle = side === 'white' ? '#f4ecd8' : '#141014'; g.strokeStyle = th.accent; g.lineWidth = 2;
-    g.beginPath(); g.arc(x + 11, y + 14, 10, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.lineWidth = 3; g.beginPath(); g.arc(x + 13, y + 15, 13, 0, Math.PI * 2); g.fill(); g.stroke();
     // the disc gives the colour; an Elo is shown only when a source gives one
     const right = m.elo ? `Elo ${m.elo}` : '';
-    g.fillStyle = th.text; fitText(g, m.name, x + 30, y, w - 30 - (right ? 110 : 0), 27, 'Inter', 'bold');
+    g.fillStyle = th.text; fitText(g, m.name, x + 36, y, w - 36 - (right ? 110 : 0), 27, 'Inter', 'bold');
     if (right) { g.fillStyle = th.dim; g.font = '24px Inter'; g.textAlign = 'right'; g.fillText(right, x + w, y + 2); g.textAlign = 'left'; }
     y += 37;
   }
@@ -404,7 +412,10 @@ function rightPanel(g, t) {
   y += 2; hr(g, x, y, w, th); y += 14;
   // C. move: the header move is also the last row of the list
   const ev = shownEvent(t) || cur || done;
-  g.fillStyle = th.accent; g.font = 'bold 20px Inter'; g.fillText('NƯỚC ĐI', x, y); y += 28;
+  // between the 3D warrior setting off and the 2D piece landing the move is announced as in progress
+  const inProgress = ev && t < (ev.anim_t1 ?? ev.impact_time);
+  g.fillStyle = inProgress ? '#ff8f6b' : th.accent; g.font = 'bold 22px Inter';
+  g.fillText(inProgress ? 'ĐANG ĐI ▸' : 'NƯỚC ĐI', x, y); y += 30;
   if (ev) {
     g.fillStyle = th.text; g.font = `bold 52px ${th.titleFont}`; g.fillText(mvNum(ev), x, y);
     const lbKey = t >= ev.impact_time ? (ev.mate ? 'mate' : ev.label) : null;
@@ -423,18 +434,20 @@ function rightPanel(g, t) {
   }
   const upto = ev ? ev.ply : 0;
   const pre = bc.prior || [];
-  let rows = [...pre, ...bc.events.filter(e => e.ply <= upto).map(e => ({ ply: e.ply, san: e.san }))].slice(-5);
-  if (rows.length > 4) rows = rows.slice(rows[rows.length - 4].ply % 2 === 1 ? -4 : -5);
-  g.font = '28px "JetBrains Mono"';
+  // the last four move numbers (up to eight plies), rows start on a White move
+  let rows = [...pre, ...bc.events.filter(e => e.ply <= upto).map(e => ({ ply: e.ply, san: e.san }))].slice(-8);
+  while (rows.length && rows[0].ply % 2 === 0 && rows.length > 7) rows = rows.slice(1);
+  g.font = '30px "JetBrains Mono"';
   let ry = y;
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i];
     const col = r.ply % 2 === 1 ? 0 : 1;
-    if (col === 0 || i === 0) { if (i > 0) ry += 35; g.fillStyle = th.dim; g.fillText(`${Math.ceil(r.ply / 2)}.`, x, ry); }
+    if (col === 0 || i === 0) { if (i > 0) ry += 36; g.fillStyle = th.dim; g.fillText(`${Math.ceil(r.ply / 2)}.`, x, ry); }
     g.fillStyle = i === rows.length - 1 ? th.accent : th.text;
     g.fillText(col === 0 ? r.san : (i === 0 ? '… ' + r.san : r.san), x + 66 + col * 170, ry);
   }
   y = rows.length ? ry + 44 : y;
+  if (inProgress) { /* the row being played is drawn in the accent colour; nothing else changes until it lands */ }
   hr(g, x, y, w, th); y += 14;
   // D. Stockfish: always about the last completed move, and says which one
   const ref = done;
@@ -455,20 +468,36 @@ function rightPanel(g, t) {
   g.textAlign = 'left'; g.textBaseline = 'top';
   y += barH + 10;
   g.fillStyle = th.text; g.font = 'bold 48px Inter'; g.fillText(et.txt, x, y);
+  const y0e = y;
   const isMate = evNow && (evNow.mate || evNow.mated);
-  g.fillStyle = th.text; g.font = '26px Inter'; g.textAlign = 'right';
+  // change against the position before the move (White's view, in pawns): the number that moves when the bar
+  // is already near its end
+  if (ref && !isMate && ref.eval_before && ref.eval_before.mate == null && evNow && evNow.mate == null) {
+    const d = ((evNow.cp || 0) - (ref.eval_before.cp || 0)) / 100;
+    if (Math.abs(d) >= 0.3) {
+      g.font = 'bold 26px Inter'; g.fillStyle = d > 0 ? '#f2eadb' : '#9fb4ff';
+      g.fillText(`${d > 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(1)} so với trước nước`, x, y + 70);
+      y += 42;
+    }
+  }
+  const info = ref ? { depth: ref.depth_after, win: ref.win_white } : { depth: (bc.start_info || {}).depth, win: (bc.start_info || {}).win_white };
+  g.fillStyle = th.text; g.font = '30px Inter'; g.textAlign = 'right';
+  { const yy = y0e; const yb = y; y = yy;
   // a forced mate is the information itself; a mate-in-1 search reports a meaningless max depth
-  if (ref && ref.depth_after && !isMate) g.fillText(`độ sâu ${ref.depth_after}`, x + w, y - 2);
-  if (ref && ref.win_white != null && !isMate) g.fillText(`Trắng thắng ${ref.win_white}%`, x + w, y + 30);
+  if (info.depth && !isMate) g.fillText(`độ sâu ${info.depth}`, x + w, y - 4);
+  if (info.win != null && !isMate) g.fillText(`Trắng thắng ${info.win}%`, x + w, y + 30);
   if (ref && isMate) { g.fillStyle = th.accent; g.fillText(ref.mate ? 'Chiếu hết' : 'Chiếu hết bắt buộc', x + w, y + 14); }
-  g.textAlign = 'left'; y += 66;
+  y = yb; }
+  g.textAlign = 'left'; y += 70;
   if (ref) {
     // the engine's choice in the same position, written with its own move number so it never reads as the next move
     if (ref.best_san && ref.best_san !== ref.san) { g.fillStyle = '#7fd69a'; fitText(g, `Engine thích hơn: ${mvNo(ref)} ${ref.best_san}`, x, y, w, 26, 'Inter', 'bold'); y += 36; }
     else if (ref.best_san && !(LABEL[ref.label] && ref.label !== 'book')) { g.fillStyle = '#7fd69a'; fitText(g, 'Engine: nước tốt nhất ✓', x, y, w, 26, 'Inter', 'bold'); y += 36; }
     if (ref.motifs_vi && ref.motifs_vi.length) { g.fillStyle = th.accent; fitText(g, 'Chiến thuật: ' + ref.motifs_vi.join(', '), x, y, w, 25, 'Inter', 'bold'); y += 35; }
     const lb = LABEL[ref.mate ? 'mate' : ref.label];
-    if (lb && ref.label !== 'book') { g.fillStyle = lb.col; fitText(g, `${lb.vi} ${lb.sym}`, x, y, w, 27, 'Inter', 'bold'); y += 38; }
+    // "good"/"excellent" next to "engine prefers X" reads as a contradiction: the preference alone is shown
+    const soft = ['good', 'excellent'].includes(ref.label) && ref.best_san && ref.best_san !== ref.san;
+    if (lb && ref.label !== 'book' && !soft) { g.fillStyle = lb.col; fitText(g, `${lb.vi} ${lb.sym}`, x, y, w, 27, 'Inter', 'bold'); y += 38; }
   }
   const bottom = H - L.sub_h - 22;
   // analysis line (clearly a variation) takes the graph's place while it is shown
@@ -488,32 +517,46 @@ function rightPanel(g, t) {
     g.restore();
   } else if (bottom - (y + 8) >= 110) {
     // eval history of the moves already played fills the rest of the panel (nothing about later moves is shown)
-    evalGraph(g, t, x, y + 8, w, Math.min(210, bottom - (y + 8)));
+    evalGraph(g, t, x, y + 8, w, Math.min(230, bottom - (y + 8)));
   }
 }
 function evalGraph(g, t, x, y, w, h) {
   const { th, bc } = S;
   const played = bc.events.filter(e => e.impact_time <= t);
-  const pts = [evalText(bc.eval_start).frac, ...played.map(e => evalText(e.eval_after).frac)];
-  g.fillStyle = th.accent; g.font = 'bold 20px Inter'; g.textAlign = 'left'; g.textBaseline = 'top';
+  // the whole game so far: moves before the excerpt (already played) then the excerpt's moves as they land
+  const prior = (bc.prior_evals || []).map(p => ({ ply: p.ply, f: evalText(p.eval).frac }));
+  const pts = [...prior, ...played.map(e => ({ ply: e.ply, f: evalText(e.eval_after).frac }))];
+  if (!pts.length) pts.push({ ply: (bc.events[0] ? bc.events[0].ply - 1 : 0), f: evalText(bc.eval_start).frac });
+  g.fillStyle = th.accent; g.font = 'bold 22px Inter'; g.textAlign = 'left'; g.textBaseline = 'top';
   g.fillText('DIỄN BIẾN ĐÁNH GIÁ', x, y);
-  const gy = y + 30, gh = h - 30;
-  g.fillStyle = 'rgba(0,0,0,0.28)'; roundRect(g, x, gy, w, gh, 6); g.fill();
-  g.strokeStyle = th.panelEdge; g.globalAlpha = 0.6; g.lineWidth = 1; roundRect(g, x, gy, w, gh, 6); g.stroke(); g.globalAlpha = 1;
-  g.fillStyle = th.panelEdge; g.globalAlpha = 0.5; g.fillRect(x + 4, gy + gh / 2, w - 8, 1); g.globalAlpha = 1;
-  const n = Math.max(8, pts.length - 1);
-  const X = i => x + 8 + (w - 16) * i / n, Y = f => gy + 6 + (gh - 12) * (1 - f);
-  // white advantage area above the midline, black below
-  g.beginPath(); g.moveTo(X(0), Y(0.5));
-  pts.forEach((f, i) => g.lineTo(X(i), Y(f)));
-  g.lineTo(X(pts.length - 1), Y(0.5)); g.closePath();
+  g.font = 'bold 22px Inter'; g.textAlign = 'right'; g.fillStyle = '#f2eadb'; g.fillText('▲ Trắng  ▼ Đen', x + w, y);
+  const ax = 44;                       // room for the axis labels
+  const gx = x + ax, gw = w - ax, gy = y + 32, gh = h - 32 - 26;
+  g.fillStyle = 'rgba(0,0,0,0.28)'; roundRect(g, gx, gy, gw, gh, 6); g.fill();
+  g.strokeStyle = th.panelEdge; g.globalAlpha = 0.6; g.lineWidth = 1; roundRect(g, gx, gy, gw, gh, 6); g.stroke(); g.globalAlpha = 1;
+  const lastPly = Math.max(pts[pts.length - 1].ply, (bc.events[0] ? bc.events[0].ply : 1) + 7);
+  const X = ply => gx + 6 + (gw - 12) * (ply / Math.max(1, lastPly));
+  const Y = f => gy + 5 + (gh - 10) * (1 - f);
+  // axis: 0 and +/-5 pawns (the curve is the win-chance scale, so the marks are where those evaluations sit)
+  g.font = '20px Inter'; g.textAlign = 'right'; g.textBaseline = 'middle';
+  for (const [cp, lab] of [[500, '+5'], [0, '0'], [-500, '−5']]) {
+    const yy = Y(evalText({ cp }).frac);
+    g.fillStyle = th.panelEdge; g.globalAlpha = cp === 0 ? 0.6 : 0.3; g.fillRect(gx + 2, yy, gw - 4, 1); g.globalAlpha = 1;
+    g.fillStyle = th.dim; g.fillText(lab, gx - 6, yy);
+  }
+  g.beginPath(); g.moveTo(X(pts[0].ply), Y(0.5));
+  pts.forEach(p => g.lineTo(X(p.ply), Y(p.f)));
+  g.lineTo(X(pts[pts.length - 1].ply), Y(0.5)); g.closePath();
   g.fillStyle = 'rgba(242,234,219,0.22)'; g.fill();
-  g.beginPath(); pts.forEach((f, i) => (i ? g.lineTo(X(i), Y(f)) : g.moveTo(X(i), Y(f))));
-  g.strokeStyle = '#f2eadb'; g.lineWidth = 2.2; g.stroke();
+  g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(X(p.ply), Y(p.f)) : g.moveTo(X(p.ply), Y(p.f))));
+  g.strokeStyle = '#f2eadb'; g.lineWidth = 2.4; g.stroke();
   const last = pts[pts.length - 1];
-  g.fillStyle = th.accent; g.beginPath(); g.arc(X(pts.length - 1), Y(last), 4.5, 0, Math.PI * 2); g.fill();
-  g.font = 'bold 20px Inter'; g.textAlign = 'right'; g.textBaseline = 'top';
-  g.fillStyle = '#f2eadb'; g.fillText('▲ Trắng   ▼ Đen', x + w, y); g.textAlign = 'left';
+  g.fillStyle = th.accent; g.beginPath(); g.arc(X(last.ply), Y(last.f), 5, 0, Math.PI * 2); g.fill();
+  // move-number ticks under the graph
+  g.fillStyle = th.dim; g.font = '20px Inter'; g.textBaseline = 'top'; g.textAlign = 'center';
+  const step = lastPly > 30 ? 10 : 5;
+  for (let mv = step; 2 * mv - 1 <= lastPly; mv += step) g.fillText(String(mv), X(2 * mv - 1), gy + gh + 4);
+  g.textAlign = 'left'; g.fillText('nước', gx, gy + gh + 4);
 }
 function hr(g, x, y, w, th) { g.fillStyle = th.panelEdge; g.globalAlpha = 0.5; g.fillRect(x, y, w, 1); g.globalAlpha = 1; }
 function fitText(g, s, x, y, w, size, font, weight, align = 'left') {
@@ -530,7 +573,7 @@ function subtitle(g, t) {
   const sy = H - L.sub_h;
   g.save();
   // small brand at the left of the bar
-  g.fillStyle = th.accent; g.font = `bold 24px ${th.titleFont}`; g.textAlign = 'left'; g.textBaseline = 'middle';
+  g.fillStyle = th.accent; g.font = `bold 26px ${th.titleFont}`; g.textAlign = 'left'; g.textBaseline = 'middle';
   g.fillText(bc.meta.brand || 'CỜ VUA ĐẤU TRƯỜNG', 26, sy + L.sub_h / 2 + 2);
   S.subStat = null;
   if (cap) {
@@ -543,6 +586,10 @@ function subtitle(g, t) {
     S.subStat = { size: fs, lines: ls.length, chars: cap.text.length };
     g.font = `600 ${fs}px Inter`;
     const lh = fs * 1.18, y0 = sy + L.sub_h / 2 - (ls.length - 1) * lh / 2;
+    // a plate of its own behind the words, then a dark outline: readable on any background
+    const tw = Math.max(...ls.map(l => g.measureText(l).width));
+    g.fillStyle = 'rgba(0,0,0,0.42)'; roundRect(g, W / 2 - tw / 2 - 26, y0 - lh / 2 - 6, tw + 52, ls.length * lh + 12, 12); g.fill();
+    g.fillStyle = th.text;
     // dark outline + soft shadow: readable on any frame, not only on the dark bar
     g.lineJoin = 'round'; g.strokeStyle = 'rgba(0,0,0,0.9)'; g.lineWidth = 6;
     ls.forEach((ln, i) => g.strokeText(ln, W / 2, y0 + i * lh));
@@ -555,16 +602,17 @@ function subtitle(g, t) {
     if (ev) {
       const a = clamp((t - (ev.start_time ?? 0)) / 0.3);
       const num = `${Math.ceil(ev.ply / 2)}${ev.color === 'w' ? '.' : '...'} ${ev.san}`;
-      // a move ticker at the right edge (label + notation box), styled apart from the centred spoken subtitles
+      // the move on a plate in the same place as the subtitles (accent number, no outline: a caption of the
+      // picture, not speech)
       g.globalAlpha = a; g.textBaseline = 'middle';
       const yy = sy + L.sub_h / 2;
-      g.font = '700 30px Inter'; const wn = g.measureText(num).width;
-      g.font = '500 28px Inter'; const wv = g.measureText(ev.vi).width;
-      const bw = wn + wv + 56, bx = W - 26 - bw;
-      g.fillStyle = 'rgba(0,0,0,0.35)'; roundRect(g, bx, yy - 26, bw, 52, 10); g.fill();
-      g.strokeStyle = th.panelEdge; g.lineWidth = 1.5; roundRect(g, bx, yy - 26, bw, 52, 10); g.stroke();
-      g.textAlign = 'left'; g.fillStyle = th.accent; g.font = '700 30px Inter'; g.fillText(num, bx + 18, yy + 1);
-      g.fillStyle = th.dim; g.font = '500 28px Inter'; g.fillText(ev.vi, bx + 38 + wn, yy + 1);
+      g.font = '700 44px Inter'; const wn = g.measureText(num).width;
+      g.font = '500 40px Inter'; const wv = g.measureText(ev.vi).width;
+      const bw = wn + wv + 80, bx = W / 2 - bw / 2;
+      g.fillStyle = 'rgba(0,0,0,0.42)'; roundRect(g, bx, yy - 34, bw, 68, 12); g.fill();
+      g.strokeStyle = th.panelEdge; g.lineWidth = 1.5; roundRect(g, bx, yy - 34, bw, 68, 12); g.stroke();
+      g.textAlign = 'left'; g.fillStyle = th.accent; g.font = '700 44px Inter'; g.fillText(num, bx + 26, yy + 1);
+      g.fillStyle = th.text; g.font = '500 40px Inter'; g.fillText(ev.vi, bx + 54 + wn, yy + 1);
     }
   }
   g.restore();

@@ -12,6 +12,7 @@ subtitles. Segments are resumable (a finished part is never rendered again).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import subprocess
@@ -24,10 +25,11 @@ from cinematic_engine.v3_compose import CAPTURE, ROOT, _node_env
 WORK = ROOT / "work"
 
 
-def _segment(plan: Path, page: str, seg_dir: Path, i: int, a: int, b: int, crf: int, preset: str) -> dict:
+def _segment(plan: Path, page: str, seg_dir: Path, i: int, a: int, b: int, crf: int, preset: str, key: str = "") -> dict:
     out = seg_dir / f"seg_{i:05d}.mp4"
     done = seg_dir / f"seg_{i:05d}.done"
-    if out.exists() and done.exists():
+    # a finished segment is reused only when it was rendered from the same plan and page code (key)
+    if out.exists() and done.exists() and json.loads(done.read_text()).get("key") == key:
         return dict(json.loads(done.read_text()), skipped=True)
     t0 = time.time()
     cmd = ["node", str(CAPTURE), "frames", "--episode", str(plan), "--start", str(a), "--end", str(b), "--out", str(out),
@@ -36,9 +38,20 @@ def _segment(plan: Path, page: str, seg_dir: Path, i: int, a: int, b: int, crf: 
     if r.returncode != 0:
         raise RuntimeError(f"{page} segment {i} failed: {r.stderr[-1500:]}")
     info = json.loads(r.stdout.strip().splitlines()[-1])
-    info.update(seg=i, wall_s=round(time.time() - t0, 2))
+    info.update(seg=i, wall_s=round(time.time() - t0, 2), key=key)
     done.write_text(json.dumps(info))
     return info
+
+
+def _render_key(plan: Path, page: str, seg: int, crf: int, preset: str) -> str:
+    """Hash of everything a segment's pixels depend on: the plan, the page's JS/HTML and the encoder settings."""
+    h = hashlib.sha256(plan.read_bytes())
+    web = ROOT / "web" / ("arena" if page == "arena" else "broadcast")
+    for f in sorted(web.rglob("*")):
+        if f.is_file() and f.suffix in (".js", ".html", ".css"):
+            h.update(f.name.encode()); h.update(f.read_bytes())
+    h.update(f"{page}|{seg}|{crf}|{preset}".encode())
+    return h.hexdigest()[:16]
 
 
 def render_layer(plan: Path, page: str, seg_dir: Path, workers: int, seg: int, crf: int, preset: str = "faster") -> dict:
@@ -47,9 +60,10 @@ def render_layer(plan: Path, page: str, seg_dir: Path, workers: int, seg: int, c
     total = int(math.ceil(ep["duration"] * fps))
     seg_dir.mkdir(parents=True, exist_ok=True)
     jobs = [(i, a, min(a + seg - 1, total - 1)) for i, a in enumerate(range(0, total, seg))]
+    key = _render_key(plan, page, seg, crf, preset)
     t0 = time.time()
     with ThreadPoolExecutor(max_workers=workers) as ex:
-        results = list(ex.map(lambda j: _segment(plan, page, seg_dir, j[0], j[1], j[2], crf, preset), jobs))
+        results = list(ex.map(lambda j: _segment(plan, page, seg_dir, j[0], j[1], j[2], crf, preset, key), jobs))
     wall = time.time() - t0
     lst = seg_dir / "concat.txt"
     lst.write_text("".join(f"file '{seg_dir / f'seg_{i:05d}.mp4'}'\n" for i, _, _ in jobs))
@@ -93,7 +107,10 @@ def run(ep_id: str, workers: int = 3, seg: int = 240, out: Path | None = None) -
     ui_plan, battle_plan = v3 / "ui.json", v3 / "battle.json"
     ui = json.loads(ui_plan.read_text())
     audio = WORK / "audio" / f"{ep_id}.wav"
-    if not audio.exists():
+    narr_p = ep_dir / "narration.json"
+    # the mix is rebuilt when the narration or the episode timing is newer than it
+    stale = audio.exists() and max(narr_p.stat().st_mtime, (ep_dir / "episode.json").stat().st_mtime) > audio.stat().st_mtime
+    if not audio.exists() or stale:
         from audio import mixer
         ep = json.loads((ep_dir / "episode.json").read_text())
         narr = json.loads((ep_dir / "narration.json").read_text())
@@ -109,7 +126,16 @@ def run(ep_id: str, workers: int = 3, seg: int = 240, out: Path | None = None) -
     # committed copy (paths made repo-relative): the benchmark tables are built from this file
     rel = json.loads(json.dumps(report).replace(str(ROOT) + "/", ""))
     rel["utc"] = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    (ROOT / "evidence" / "benchmarks" / f"{ep_id}_v3_render.json").write_text(json.dumps(rel, indent=1))
+    bench = ROOT / "evidence" / "benchmarks" / f"{ep_id}_v3_render.json"
+    prev = json.loads(bench.read_text()) if bench.exists() else {}
+    for name, lay in rel["layers"].items():
+        # a layer reused from finished segments was not timed now: keep its last measured run, marked as such
+        old = prev.get("layers", {}).get(name)
+        if lay.get("wall_s") is None and old and old.get("wall_s") is not None:
+            rel["layers"][name] = dict(old, reused_segments=True, measured_utc=old.get("measured_utc") or prev.get("utc"))
+        elif lay.get("wall_s") is not None:
+            lay["measured_utc"] = rel["utc"]
+    bench.write_text(json.dumps(rel, indent=1))
     return report
 
 

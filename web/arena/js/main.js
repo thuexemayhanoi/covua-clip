@@ -90,10 +90,12 @@ window.renderAt = function (t, quality = 0.9) {
   const u = (t - s.t0) / Math.max(1e-6, s.t1 - s.t0);
   const ctx = { piecePos: (id) => (id && S.chars[id] && S.chars[id].object.visible) ? S.chars[id].object.position.clone() : null };
   director.apply(s.shot, u, s.t1 - s.t0, s.params || {}, ctx);
-  const ghosts = S.ep.ghostOccluders ? ghostOccluders(s.params || {}) : 0;
+  const hidden = S.ep.ghostOccluders ? ghostOccluders(s.params || {}) : [];
+  const ghosts = hidden.length;
   if (S.ep.coords === 'near') board.nearCoords(camera.position);
   else if (S.ep.coords === 'none') board.hideCoords();
   renderer.render(scene, camera);
+  for (const o of hidden) o.visible = true;     // hidden for this frame only
   // V3 battle panel: the 3D layer is composited into the broadcast frame, so it carries no HUD of its own
   const out = S.ep.noHud ? renderer.domElement : hud.compose(renderer.domElement, t);
   const cov = director.boardCoverage();
@@ -103,36 +105,38 @@ window.renderAt = function (t, quality = 0.9) {
   return out.toDataURL('image/jpeg', quality);
 };
 
-// V3 battle panel: a warrior standing between the lens and the subjects of the shot (mover, victim) is faded to
-// a ghost (dithered alpha) for this frame, so the action is never hidden. Deterministic: depends only on the
-// camera and piece positions at time t. Returns how many were faded.
+// V3 battle panel: a warrior standing between the lens and the subjects of the shot (mover, victim), or so close
+// to the lens that it fills a corner of the frame, is left out of this frame only, so the action is never hidden.
+// (A dithered ghost read as the capture dissolve on screen, so occluders are hidden, not faded.) Deterministic:
+// depends only on the camera and piece positions at time t. Returns the objects hidden; renderAt restores them.
 const _v = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3();
 function ghostOccluders(params) {
   const cam = S.camera.position;
   const subj = [params.piece, params.victim].map(id => id && S.chars[id]).filter(c => c && c.object.visible);
-  if (!subj.length) return 0;
-  let n = 0;
+  if (!subj.length) return [];
+  const out = [];
+  const dNear = Math.min(...subj.map(sc => _a.copy(sc.object.position).setY(0.55 * (sc.height ?? 1.1)).distanceTo(cam)));
+  const inView = (p) => { const n = p.clone().project(S.camera); return n.z < 1 && Math.abs(n.x) < 1.25 && n.y > -1.45 && n.y < 1.2; };
   for (const [id, ch] of Object.entries(S.chars)) {
     if (!ch.object.visible || subj.includes(ch)) continue;
     const h = ch.height ?? 1.1;
     _v.copy(ch.object.position).setY(0.55 * h);
     const dOcc = _v.distanceTo(cam);
-    let hide = false;
+    // fills the frame edge (a blur of armour or a base disc in a corner), or stands in front of the subjects
+    let hide = dOcc < 1.25 || (dOcc < dNear - 0.35 && (inView(_v) || inView(ch.object.position.clone().setY(0.05))));
     for (const sc of subj) {
+      if (hide) break;
       _a.copy(sc.object.position).setY(0.55 * (sc.height ?? 1.1));
       const dS = _a.distanceTo(cam);
       if (dOcc >= dS - 0.25) continue;                      // behind or beside the subject: leave it
       _b.copy(_a).sub(cam).normalize();
       const along = _v.clone().sub(cam).dot(_b);
       const perp = _v.clone().sub(cam).addScaledVector(_b, -along).length();
-      if (perp < 0.42 + 0.06 * (dS - dOcc)) { hide = true; break; }
+      if (perp < 0.42 + 0.06 * (dS - dOcc)) hide = true;
     }
-    if (hide) {
-      for (const m of Object.values(ch.materials)) m.opacity = Math.min(m.opacity, 0.22);
-      n++;
-    }
+    if (hide) { ch.object.visible = false; out.push(ch.object); }
   }
-  return n;
+  return out;
 }
 
 // V3 sync probe: impact times the choreographer actually uses (compared with timeline.json by QA)

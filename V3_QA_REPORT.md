@@ -1,34 +1,34 @@
 # V3_QA_REPORT — kiểm định Cinematic Chess Broadcast
 
-Sinh tự động bởi `python studio.py report` lúc 2026-12-17 15:01 UTC từ `evidence/qa/*_v3.json` (do `python -m quality_control.qa_v3` ghi). Không sửa tay. Một hạng mục chỉ đạt khi điểm ≥ ngưỡng **và** mọi phép đo đi kèm đều đạt; hạng mục chưa đo được ghi `null`, không tính là đạt.
+Sinh tự động bởi `python studio.py report` lúc 2026-12-17 15:24 UTC từ `evidence/qa/*_v3.json` (do `python -m quality_control.qa_v3` ghi). Không sửa tay. Một hạng mục chỉ đạt khi điểm ≥ ngưỡng **và** mọi phép đo đi kèm đều đạt; hạng mục chưa đo được ghi `null`, không tính là đạt.
 
 | Sản phẩm | Kết luận | Ngưỡng | Hạng mục trượt | Chưa đo | Giám khảo hình ảnh |
 |---|---|---|---|---|---|
-| V3S01 | **FAIL** | 8.5 | 10 | 2 | claude-opus-5-5 |
+| V3S01 | **FAIL** | 8.5 | 12 | 2 | claude-opus-5-5 |
 
 ## V3S01 — `out/V3S01.mp4`
 
-Giám khảo: `claude-opus-5-5`, 10 khung chọn theo quy tắc cố định (0,15 s sau tối đa 4 cú va chạm + 4 khung chia đều ở 960 px + 2 khung 854×480), chi phí $0.1523.
+Giám khảo: `claude-opus-5-5`, 10 khung chọn theo quy tắc cố định (0,15 s sau tối đa 4 cú va chạm + 4 khung chia đều ở 960 px + 2 khung 854×480), chi phí $0.1576.
 
-Nhận xét chung: Phần đồ họa 2D (bàn cờ, bảng thông tin, phân tích engine) đạt gần mức phát hành. Tuy vậy, chữ nhỏ ở 480p và thanh đánh giá kém biểu cảm. Điểm yếu lớn nằm ở cảnh 3D: nhân vật thô, khó nhận vai trò quân, chiến đấu không đọc được, máy quay thường bị tiền cảnh che hoặc quá rộng, ánh sáng phẳng. Lời bình đúng cờ nhưng khô, bỏ sót các nước then chốt của Ván cờ Opera. Dựng có cảnh quá ngắn và lệch đồng bộ giữa 3D và 2D. Tổng thể chưa đạt chuẩn 8.5 để phát hành.
+Nhận xét chung: Phần 2D và bảng thông tin đạt gần chuẩn phát hành: bàn cờ rõ, highlight và chiếu tốt, có Stockfish, nhãn nước đi và biểu đồ. Phần 3D là điểm yếu lớn nhất: nhân vật khối thô không có mặt, ánh sáng phẳng, va chạm khó đọc, máy quay hay quay lưng, cảnh xa và che khuất. Lời bình đúng cờ nhưng khô, có chỗ phóng đại hoặc sai bản chất (Rxd7 'mở cột'). Trên điện thoại 480p, cột phải gần như không đọc được ngoài số đánh giá. Cần đầu tư lại mô hình và ánh sáng 3D, cận cảnh va chạm và giảm mật độ chữ ở cột phải trước khi phát hành.
 
 | # | Hạng mục | Điểm | Nguồn điểm | Phép đo | Đạt | Vấn đề chính |
 |---|---|---|---|---|---|---|
-| 1 | 2D Board Readability | 8.5 | claude_vision | moves✅, contrast✅, layout✅ | ✅ | Ký hiệu nhãn nước đi (★, !, ?!) đặt sát góc ô, ví dụ góc trên phải ô b5 ở khung 0 và ô d7 ở khung 3, chạm vào hình quân.; Khung 4 (t=7.46s) tiêu đề đã ghi 10. Nxb5 nhưng bàn vẫn để Mã ở c3, chỉ có mũi tên mờ. Người xem dễ hiểu nhầm là bàn chưa cập nhật. |
-| 2 | 3D Character Quality | 5.5 | claude_vision | — | ❌ | Nhân vật dựng từ khối trụ và hộp thô. Mặt trống hoặc chỉ là mặt nạ phẳng, không có nét mặt.; Khó nhận ra vai trò quân. Tượng ở khung 2 và khung 6 chỉ là hình nón trắng cao. Mã ở khung 0 là khối ngựa trừu tượng lẫn với khiên đỏ. |
-| 3 | Combat Animation | 4.5 | claude_vision | sync✅ | ❌ | Khung 0 (va chạm Nxb5): giáo, khiên đỏ và Mã chồng lên nhau, không đọc được đòn đánh hay nạn nhân.; Khung 1 (cxb5): đĩa khiên đỏ và chân ngựa chiếm tiền cảnh, nhòe. Không thấy rõ quân Tốt tấn công. |
-| 4 | Cinematic Camera | 5.5 | claude_vision | camera✅ | ❌ | Khung 0, 2, 3: vật thể tròn đen ở góc dưới che tiền cảnh.; Khung 1: khiên đỏ và đĩa vàng chiếm khoảng 40% khung, che chủ thể. |
-| 5 | Lighting / Materials | 6 | claude_vision | — | ❌ | Ánh sáng phẳng, bóng đổ yếu. Nhân vật thiếu tách nền.; Vật liệu kim loại vàng chỉ là màu vàng bóng, thiếu phản xạ môi trường. |
-| 6 | Match Info UI | 8.5 | claude_vision | spoilers✅ | ✅ | Danh sách nước đi chỉ hiện 3 nước gần nhất, chữ nhỏ.; Màu chấm đánh dấu tên hai kỳ thủ nhỏ, khó phân biệt bên Trắng và bên Đen. |
-| 7 | Visual Composition | 7.5 | claude_vision | layout✅ | ❌ | Cột 3D trái hẹp, nội dung rối, nặng thị giác hơn mức cần so với bàn cờ.; Dải dưới cùng: logo 'CỜ VUA ĐẤU TRƯỜNG' nhỏ, phần lớn dải trống khi không có phụ đề (khung 4, khung 6). |
-| 8 | Mobile Readability | 6.5 | claude_vision | layout✅ | ❌ | Ở 480p, danh sách nước đi, 'độ sâu 24' và 'Trắng thắng 96%' chỉ còn khoảng 7–8px, khó đọc.; Nhãn đồ thị (▲Trắng ▼Đen) và số vật chất trên thanh tên gần như không đọc được. |
-| 9 | Chess Commentary | 6.5 | claude_vision | commentary✅ | ❌ | Câu ngắn, công thức 'X ăn Y', lặp lại nhiều, gần với đọc ký hiệu.; Bỏ qua các nước quan trọng: 12...Rd8, 14.Rd1 (dồn ghim), 14...Qe6, 15...Nxd7. Mạch ghim cột d bị đứt. |
+| 1 | 2D Board Readability | 8.4 | claude_vision | moves✅, contrast✅, layout✅ | ❌ | Ô Vua bị chiếu được tô đỏ, có mũi tên và highlight nước vừa đi rõ ràng (khung 2, 7). Tuy vậy, huy hiệu nhãn nước đi (ngôi sao, ?!) đặt đè lên góc quân ở b5 và d7 (khung 0, 1, 3), che một phần hình quân.; Quân Đen viền vàng trên ô xanh đậm có tương phản thấp hơn quân Trắng. Tượng và Tốt Đen ở cỡ nhỏ dễ lẫn nhau khi nhìn nhanh. |
+| 2 | 3D Character Quality | 5.5 | claude_vision | — | ❌ | Nhân vật dạng hình khối thô, giống ma-nơ-canh ghép trụ và hộp. Khớp tay chân cứng, không có cơ bắp hay nếp vải.; Mặt chỉ là khối đen có vài chấm (khung 6, 9), không có biểu cảm. Đầu Mã là hộp gỗ thô (khung 0, 1). |
+| 3 | Combat Animation | 5.0 | claude_vision | sync✅ | ❌ | Khung 0 (va chạm Nxb5): Mã cầm giáo đứng yên, nạn nhân là Tốt bị cắt ở mép trái khung, không thấy điểm chạm.; Khung 1 (cxb5): Tốt Đen giơ kiếm nhưng cách Mã khá xa, không có tiếp xúc hay phản ứng trúng đòn. |
+| 4 | Cinematic Camera | 5.5 | claude_vision | camera✅ | ❌ | Khung 4: nhân vật chỉ chiếm khoảng 30–40% chiều cao khung, thấp hơn mức chuẩn 55–80%.; Khung 5 và 7 quay lưng nhân vật (Vua áo choàng, Xe), không thấy mặt hay hành động. |
+| 5 | Lighting / Materials | 6.0 | claude_vision | — | ❌ | Ánh sáng phẳng, gần như không có key light hay rim light để tách nhân vật khỏi nền. Nhân vật Đen tím sẫm chìm vào nền (khung 6, 9).; Vật liệu đều bóng nhựa: vàng, gỗ và vải phản xạ giống nhau. |
+| 6 | Match Info UI | 8.0 | claude_vision | spoilers✅ | ❌ | Có đủ tên ván, địa điểm, năm, hai kỳ thủ, nước đi lớn, mô tả và lịch sử nước. Tuy vậy, tiêu đề 'Ván đấu tại nhà hát opera Paris' dùng font serif nhỏ, lệch phong cách với phần còn lại.; Không ghi rõ màu quân bên cạnh tên kỳ thủ, chỉ có chấm tròn trắng/viền rất nhỏ. |
+| 7 | Visual Composition | 7.8 | claude_vision | layout✅ | ❌ | Ba cột đúng tỉ lệ, nhưng cột phải dày đặc chữ, gần như không có khoảng thở giữa các khối thông tin, Stockfish và biểu đồ.; Thanh trên bàn cờ chứa quá nhiều thông tin nhỏ (tên, ĐẾN LƯỢT, quân bị bắt, +điểm) gây nhiễu. |
+| 8 | Mobile Readability | 6.3 | claude_vision | layout✅ | ❌ | Ở 480p, lịch sử nước, dòng 'độ sâu', 'Trắng thắng %' và nhãn trục biểu đồ ('nước', 5, 10, +5, −5) chỉ cao khoảng 6–8px, không đọc được.; Chỉ báo quân bị bắt và 'ĐẾN LƯỢT' trên thanh bàn cờ quá nhỏ. |
+| 9 | Chess Commentary | 7.4 | claude_vision | commentary✅ | ❌ | Nội dung cờ nhìn chung đúng: Qb4+ là phương án tốt hơn, Nd7 bị ghim, thí Hậu b8. Tuy nhiên ply 25 nói 'thí tiếp để mở cột' chưa chính xác: Rxd7 là thí đổi để duy trì ghim chứ không phải mở cột.; Ply 21 gọi Bxb5+ là 'Nước duy nhất giữ thế' là phóng đại khi Trắng đang +8. |
 | 10 | Sound Design | null | None | audio✅ | ⏭️ | — |
 | 11 | Vietnamese Voice | null | None | audio✅ | ⏭️ | — |
-| 12 | Subtitle Quality | 8 | claude_vision | subtitles✅ | ❌ | Khung 7: phụ đề đang mờ dần (xám), tương phản thấp ngay ở khoảnh khắc chiếu hết.; Câu bình ply 21 bị tách, khung 2 chỉ hiện nửa đầu. Nhịp đọc không trọn câu. |
+| 12 | Subtitle Quality | 8.2 | claude_vision | subtitles✅ | ❌ | Phụ đề một dòng, chữ trắng trên nền tối, tương phản tốt. Tuy vậy, khung 4 thay phụ đề bằng thẻ ký hiệu nước '10. Nxb5', không nhất quán với các khung khác.; Phụ đề căn giữa toàn khung nhưng bị nhãn kênh bên trái chen vào cùng dải. |
 | 13 | Historical Accuracy | 10.0 | rubric | history✅ | ✅ | — |
-| 14 | Engine Analysis | 7.5 | claude_vision | engine✅ | ❌ | Thanh đánh giá ngang mảnh, dịch chuyển rất ít giữa +5.8 và +12.5, gần như không truyền tải thay đổi.; Khung 4 (TRƯỚC NƯỚC 10) thiếu độ sâu và tỷ lệ thắng. |
-| 15 | Video Editing | 6.5 | claude_vision | sync✅, camera✅ | ❌ | Có cảnh rất ngắn: 19.8–21.1s (1.3s), 35.8–37.2s (1.4s), 10.7–12.2s (1.5s). Nhịp giật, không khớp nhịp lời bình.; Khung 4 (t=7.46s): 3D đã chạy hiệu ứng tan quân trong khi bàn 2D chưa đi Mã. Hai bên lệch đồng bộ. |
+| 14 | Engine Analysis | 7.5 | claude_vision | engine✅ | ❌ | Thanh đánh giá ngang mảnh, gần như kín màu trắng, nên chênh lệch +5.7 và +12.5 không phân biệt bằng mắt.; Độ sâu dao động 15–29 (khung 1 chỉ có độ sâu 15), làm giảm độ tin cậy. |
+| 15 | Video Editing | 7.5 | claude_vision | sync✅, camera✅ | ❌ | 3D đồng bộ đúng với bàn 2D ở các mốc va chạm: Nxb5, cxb5, Bxb5+, Rxd7, Qe6.; Chuỗi bt_track liên tiếp (17.8–25.3s, 32.9–37.9s) làm nhịp đơn điệu. Các cảnh bt_duel thiếu cận cảnh khoảnh khắc va chạm. |
 
 ### Phép đo (gate)
 
@@ -36,14 +36,14 @@ Nhận xét chung: Phần đồ họa 2D (bàn cờ, bảng thông tin, phân t�
 |---|---|---|
 | moves | ✅ | plies=15 |
 | sync | ✅ | worst_3d_ms=0.5; worst_2d_ms=0.0; tolerance_ms=33.3 |
-| subtitles | ✅ | frames_with_caption=936; max_lines=1; captions=16; max_chars_per_s=20.9; limits=2 lines, 42-54 px, <= 21 chars/s |
-| commentary | ✅ | lines=12; words=108 |
+| subtitles | ✅ | frames_with_caption=1437; max_lines=2; captions=16; max_chars_per_s=16.2; limits=2 lines, 42-54 px, <= 21 chars/s |
+| commentary | ✅ | lines=16; words=123 |
 | layout | ✅ | subtitle_bar_pct=12.0; board_px=784; square_px=98.0; white_at_bottom=True |
 | contrast | ✅ | theme=emerald; min_required=3.0 |
 | spoilers | ✅ | pv_label=BIẾN PHÂN TÍCH (chưa xảy ra); eval_graph=only plies already played (axis grows with the game) |
-| camera | ✅ | shots=24; longest_s=3.85; longest_idle_s=2.38; mean_s=2.49 |
+| camera | ✅ | shots=22; longest_s=3.85; longest_idle_s=3.31; mean_s=2.72 |
 | engine | ✅ | engine=Stockfish 19; min_nodes=1470; panel_matches_analysis=True |
-| history | ✅ | level=two_sources_identical; facts_verified=5/5; record=historical_archive/verification/HIST_OPERA.json |
+| history | ✅ | level=two_sources_identical; facts_verified=7/7; record=historical_archive/verification/HIST_OPERA.json |
 | audio | ✅ | tts_words_per_s=None; voice=VieNeu-TTS v3 Turbo (Apache-2.0), preset 'Thiện Minh' |
 | tech.container | ✅ | codec=h264; profile=High; pix_fmt=yuv420p; width=1920; height=1080; fps=30.0 |
 | tech.black_freeze | ✅ |  |

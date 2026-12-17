@@ -158,11 +158,19 @@ export class CameraDirector {
         if (fw.length() < 0.3) fw = dirXZ(p.from, p.to, side); else fw.normalize();
         const h = Math.max(p.h ?? 1, p.hv ?? 1);
         const a0 = p.a0 ?? (p.reverse ? -1.05 : 1.05);
-        const a = a0 + Math.sign(a0) * 0.1 * u, r = 1.8 + 0.5 * h - 0.2 * u;   // slow push during the strike
-        const M = A.clone().lerp(Vp, 0.42);
-        pos = around(M, fw, a, r, 0.78 * h + 0.42);
-        tgt = M.clone().add(V(0, 0.46 * h, 0));
+        const a = a0 + Math.sign(a0) * 0.1 * u;
         fov = 46;
+        // both warriors must fit the narrow portrait frame: the nearer one sits (d/2) sin a to the side at
+        // r - (d/2) cos a from the lens; keep it inside 80 % of the horizontal half-angle (a long knight's reach
+        // otherwise left the victim cut off at the frame edge as a dark disc)
+        const d = Math.hypot(Vp.x - A.x, Vp.z - A.z);
+        const tanH = 0.8 * Math.tan(THREE.MathUtils.degToRad(fov / 2)) * Math.min(1, this.aspect);
+        const rFit = (d / 2) * (Math.abs(Math.sin(a)) / tanH + Math.abs(Math.cos(a))) + 0.35;
+        const r = Math.min(3.8, Math.max(1.95 + 0.5 * h, rFit)) - 0.2 * u;   // slow push during the strike
+        // aim past the middle toward the victim: the blow landing is the subject of the shot
+        const M = A.clone().lerp(Vp, Math.abs(a) > Math.PI / 2 ? 0.6 : 0.5);
+        pos = around(M, fw, a, r, 0.62 * h + 0.42 + 0.08 * Math.max(0, r - 2.4));
+        tgt = M.clone().add(V(0, 0.46 * h, 0));
         break;
       }
       case 'bt_hero': {    // low angle from the winner's front after the impact

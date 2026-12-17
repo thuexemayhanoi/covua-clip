@@ -73,3 +73,15 @@ def test_layout_matches_v3_spec():
 
 def test_contrast_of_selected_theme():
     assert Q3.gate_contrast("emerald")["pass"]
+
+
+def test_hold_captions_joins_sentence_pairs_and_bridges_pauses():
+    from cinematic_engine.broadcast import hold_captions
+    caps = [{"t0": 1.0, "t1": 2.0, "text": "Tượng ăn Tốt, chiếu."}, {"t0": 2.04, "t1": 3.0, "text": "Nước duy nhất giữ thế!"},
+            {"t0": 3.8, "t1": 5.0, "text": "Mã về d7."}, {"t0": 9.0, "t1": 10.0, "text": "Xe d8 chiếu hết!"}]
+    out = hold_captions(caps, 14.0)
+    assert out[0]["text"] == "Tượng ăn Tốt, chiếu. Nước duy nhất giữ thế!" and out[0]["t0"] == 1.0
+    assert abs(out[0]["t1"] - 3.76) < 1e-6           # held through the 0.8 s pause up to the next cue
+    assert out[1]["t1"] == 5.0                        # a 4 s pause is not bridged
+    assert out[-1]["t1"] == 13.8                      # the last cue stays to the end
+    assert hold_captions([], 5.0) == []
