@@ -158,7 +158,7 @@ export class CameraDirector {
         if (fw.length() < 0.3) fw = dirXZ(p.from, p.to, side); else fw.normalize();
         const h = Math.max(p.h ?? 1, p.hv ?? 1);
         const a0 = p.a0 ?? (p.reverse ? -1.05 : 1.05);
-        const a = a0 + Math.sign(a0) * 0.1 * u, r = 2.05 + 0.55 * h - 0.25 * u;   // slow push during the strike
+        const a = a0 + Math.sign(a0) * 0.1 * u, r = 1.8 + 0.5 * h - 0.2 * u;   // slow push during the strike
         const M = A.clone().lerp(Vp, 0.42);
         pos = around(M, fw, a, r, 0.78 * h + 0.42);
         tgt = M.clone().add(V(0, 0.46 * h, 0));

@@ -97,6 +97,7 @@ def move_events(ep: dict, an: dict, game_id: str, commentary_by_ply: dict | None
         imp = impact_time(p)
         board = chess.Board(p["fen_after"])
         check_sq = chess.square_name(board.king(board.turn)) if board.is_check() else None
+        checkers = [chess.square_name(x) for x in board.checkers()] if board.is_check() else []
         anims = []
         for mv in p["moves"]:
             ch = next(x for x in ep["pieces"] if x["id"] == mv["id"])
@@ -114,7 +115,7 @@ def move_events(ep: dict, an: dict, game_id: str, commentary_by_ply: dict | None
             "piece": p["piece"], "move_type": ("castle" if p["kind"] == "castle" else "promotion" if p.get("promotion")
                                                else "en_passant" if p.get("capture") and p["capture"]["square"] != m["to"]
                                                else "capture" if p.get("capture") else "move"),
-            "check": bool(p.get("check")), "mate": bool(p.get("mate")), "check_square": check_sq,
+            "check": bool(p.get("check")), "mate": bool(p.get("mate")), "check_square": check_sq, "checkers": checkers,
             "evaluation_before": prev_eval, "evaluation_after": ev_after,
             "eval_before": prev_eval, "eval_after": ev_after,
             "depth_after": (pa or {}).get("depth"), "best_san": (pa or {}).get("best_san"),
@@ -207,7 +208,7 @@ def battle_shots(ep: dict, events: list[dict]) -> list[dict]:
     for i, e in enumerate(events):
         t0, imp, end = e["start_time"], e["impact_time"], e["end_time"]
         if i + 1 < len(events):
-            end = max(imp + 0.6, events[i + 1]["start_time"] - 0.25)   # the next lead-in starts here
+            end = events[i + 1]["start_time"] - 0.25   # the next move's lead-in starts here: holds never run into it
         ply = next(p for p in ep["plies"] if p["ply"] == e["ply"])
         t1 = ply["t1"]
         h = PIECE_HEIGHT[e["piece"]]
@@ -239,27 +240,30 @@ def battle_shots(ep: dict, events: list[dict]) -> list[dict]:
             M = (Apos[0] + (V[0] - Apos[0]) * 0.42, Apos[1] + (V[1] - Apos[1]) * 0.42)
             # portrait two-shot: keep the line of action near the lens axis (0 = over the victim's shoulder onto the
             # attacker's face, pi = over the attacker's shoulder); a side-on angle pushes both warriors to the edges
-            pd = 0.72 if alt % 2 == 0 else -0.72
-            a_duel = _pick_angle([M], fwv, 2.05 + 0.55 * hd, [0.72, -0.72, 0.5, -0.5, 0.95, -0.95, 2.6, -2.6, 0.3, -0.3], others_b, pd)
+            pd = 0.55 if alt % 2 == 0 else -0.55
+            a_duel = _pick_angle([M], fwv, 1.8 + 0.5 * hd, [0.55, -0.55, 0.4, -0.4, 0.75, -0.75, 2.6, -2.6, 0.95, -0.95], others_b, pd)
             mid = t0 + (imp - t0) * 0.45
             shots.append({"t0": pre, "t1": mid, "shot": "bt_track", "params": dict(base, a0=a_trk)})
-            shots.append({"t0": mid, "t1": imp + 0.35, "shot": "bt_duel",
+            # the duel holds 1.1 s past the impact so the victim's reaction (knock-back, dissolve) is on screen
+            shots.append({"t0": mid, "t1": imp + 1.1, "shot": "bt_duel",
                           "params": dict(base, victim=victim, vsq=e["captured_square"], hv=PIECE_HEIGHT[vic], a0=a_duel, shake=1)})
             alt += 1
-            hero_end = min(end, max(t1, imp + 0.35) + 1.6)
+            hero_end = min(end, max(t1, imp + 1.1) + 1.6)
             if e["check"] or e["mate"]:
                 # a checking capture: the king's close-up carries the move; the hero shot only gets what is left
                 kneed = 3.2 if e["mate"] else 1.3
-                hero_end = max(imp + 0.35, min(hero_end, end - kneed))
-                if hero_end - (imp + 0.35) < 0.9:
-                    hero_end = imp + 0.35
+                hero_end = max(imp + 1.1, min(hero_end, end - kneed))
+                if hero_end - (imp + 1.1) < 0.9:
+                    hero_end = imp + 1.1
             ph = 0.5 if alt % 2 else -0.5
             a_hero = _pick_angle([Apos, B], front, 1.35 + 0.6 * h, [ph, -ph, 0.2, -0.2, 0.85, -0.85, 1.15, -1.15], others_a, ph)
-            shots.append({"t0": imp + 0.35, "t1": hero_end, "shot": "bt_hero", "params": dict(base, focus=to, a0=a_hero)})
+            if hero_end > imp + 1.1 + 0.05:
+                shots.append({"t0": imp + 1.1, "t1": hero_end, "shot": "bt_hero", "params": dict(base, focus=to, a0=a_hero)})
             tcur = hero_end
         else:
-            shots.append({"t0": pre, "t1": t1 + 0.25, "shot": "bt_track", "params": dict(base, a0=a_trk)})
-            tcur = t1 + 0.25
+            hold = 0.6 if e["mate"] else 0.25   # a mating arrival stays on screen before the king close-up
+            shots.append({"t0": pre, "t1": max(pre + 0.3, min(t1 + hold, end)), "shot": "bt_track", "params": dict(base, a0=a_trk)})
+            tcur = min(t1 + hold, end)
         if e["check"] or e["mate"]:
             ks = e["check_square"]
             kid = next((pid for pid, sq in after.items() if sq == ks), None)
@@ -302,13 +306,35 @@ def battle_shots(ep: dict, events: list[dict]) -> list[dict]:
         if y["t0"] > x["t1"]:          # no gaps: hold the shot until the next cut
             x["t1"] = y["t0"]
     out = _merge_short(out)
-    out = [dict(s, t0=round(s["t0"], 3), t1=round(s["t1"], 3)) for s in out]
+    # two holds on the same warrior back to back are one shot (a cut between them is a jump for nothing)
+    merged: list[dict] = []
+    for s in out:
+        if (merged and s["shot"] == merged[-1]["shot"] == "bt_idle" and s["params"].get("piece") == merged[-1]["params"].get("piece")
+                and s["t1"] - merged[-1]["t0"] <= 4.0):
+            merged[-1]["t1"] = s["t1"]
+            continue
+        merged.append(s)
+    if merged and merged[-1]["t1"] < ep["duration"]:
+        merged[-1]["t1"] = ep["duration"]
+    # no static hold longer than 4 s: a long idle/hero shot is split, the second half from the mirrored angle
+    split: list[dict] = []
+    for s in merged:
+        d = s["t1"] - s["t0"]
+        if s["shot"] in ("bt_idle", "bt_hero") and d > 4.0:
+            n = math.ceil(d / 4.0)
+            for k in range(n):
+                a0 = s["params"].get("a0", 0.5)
+                split.append(dict(s, t0=s["t0"] + d * k / n, t1=s["t0"] + d * (k + 1) / n,
+                                  params=dict(s["params"], a0=a0 if k % 2 == 0 else -a0 * 0.8)))
+        else:
+            split.append(s)
+    out = [dict(s, t0=round(s["t0"], 3), t1=round(s["t1"], 3)) for s in split]
     if out and out[-1]["t1"] < ep["duration"]:
         out[-1]["t1"] = ep["duration"] + 1
     return out
 
 
-def _merge_short(shots: list[dict], min_s: float = 0.9) -> list[dict]:
+def _merge_short(shots: list[dict], min_s: float = 1.3) -> list[dict]:
     """Cut rhythm on a contiguous shot list: no shot shorter than min_s. A short lead-in track before a duel is
     absorbed by the duel (it starts earlier); a short duel or king close-up borrows time from the shot after it when
     that one can spare it; any other short shot extends the shot before it."""

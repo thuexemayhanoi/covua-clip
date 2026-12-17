@@ -3042,6 +3042,17 @@
       "material_offered": 2,
       "captured_now": 3
      }
+    },
+    {
+     "type": "deflection",
+     "evidence": {
+      "defender": "f6",
+      "defender_piece": "Mã",
+      "lured_to": "d7",
+      "follow_up": "Bxe7",
+      "reason": "line_cleared",
+      "mate": false
+     }
     }
    ],
    "hanging_after": [],
@@ -3761,22 +3772,23 @@
    },
    "motifs": [
     {
-     "type": "skewer",
-     "evidence": {
-      "by": "b8",
-      "front": "e8",
-      "front_piece": "Vua",
-      "behind": "f8",
-      "behind_piece": "Tượng"
-     }
-    },
-    {
      "type": "sacrifice",
      "evidence": {
       "square": "b8",
       "piece": "Hậu",
       "material_offered": 9,
       "captured_now": 0
+     }
+    },
+    {
+     "type": "deflection",
+     "evidence": {
+      "defender": "d7",
+      "defender_piece": "Mã",
+      "lured_to": "b8",
+      "follow_up": "Rd8#",
+      "reason": "line_cleared",
+      "mate": true
      }
     }
    ],
@@ -4096,7 +4108,7 @@
    "pin": 5,
    "sacrifice": 3,
    "castling": 1,
-   "skewer": 1,
+   "deflection": 2,
    "checkmate": 1
   }
  }

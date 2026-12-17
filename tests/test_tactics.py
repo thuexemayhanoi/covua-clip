@@ -37,6 +37,8 @@ def test_skewer():
     m = motifs("8/8/8/3k4/8/8/6r1/1B2K3 w - - 0 1", "Be4+")
     assert "skewer" not in m  # bishop e4 is attacked by king: not a clean skewer test
     m = motifs("8/1q6/8/3k4/8/8/8/4K2B w - - 0 1", "Be4+")
+    assert "skewer" not in m  # Kxe4 simply wins the bishop: no working skewer
+    m = motifs("8/1q6/8/3k4/8/3P4/8/4K2B w - - 0 1", "Be4+")  # d3 guards e4: the king must step aside
     assert "skewer" in m and m["skewer"]["behind"] == "b7"
 
 
@@ -80,3 +82,24 @@ def test_hud_eval_after_mate_is_hash():
     from cinematic_engine.episode import eval_after
     assert eval_after(99999, 1, True) == {"cp": 100000, "mate": None, "mated": "w"}
     assert eval_after(99998, 2, True) == {"cp": 99998, "mate": 1}
+
+
+def test_opera_queen_offer_is_deflection_not_skewer():
+    # 16.Qb8+ Nxb8 17.Rd8#: the queen is simply taken, so no skewer; the knight is pulled off d7 and the d-file opens
+    import chess
+    from chess_analysis import tactics
+    b = chess.Board("4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 1 16")
+    mv = chess.Move.from_uci("b3b8")
+    types = {m["type"] for m in tactics.detect(b, mv)}
+    assert "skewer" not in types and "sacrifice" in types
+    lm = tactics.line_motifs(b, mv, ["b3b8", "d7b8", "d1d8"])
+    assert lm and lm[0]["type"] == "deflection" and lm[0]["evidence"]["defender"] == "d7"
+    assert lm[0]["evidence"]["reason"] == "line_cleared" and lm[0]["evidence"]["mate"]
+
+
+def test_even_trade_is_not_deflection():
+    import chess
+    from chess_analysis import tactics
+    # 1.e4 d5 2.exd5 Qxd5: a pawn trade, no offer
+    b = chess.Board("rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2")
+    assert tactics.line_motifs(b, chess.Move.from_uci("e4d5"), ["e4d5", "d8d5", "b1c3"]) == []

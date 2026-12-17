@@ -106,6 +106,10 @@ def run(ep_id: str, workers: int = 3, seg: int = 240, out: Path | None = None) -
     report["composite"] = composite(Path(report["layers"]["ui"]["video"]), Path(report["layers"]["battle"]["video"]),
                                     ui["layout"]["hole"], audio, srt if srt.exists() else None, out, ui["duration"])
     (v3 / "render_report.json").write_text(json.dumps(report, indent=1))
+    # committed copy (paths made repo-relative): the benchmark tables are built from this file
+    rel = json.loads(json.dumps(report).replace(str(ROOT) + "/", ""))
+    rel["utc"] = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    (ROOT / "evidence" / "benchmarks" / f"{ep_id}_v3_render.json").write_text(json.dumps(rel, indent=1))
     return report
 
 

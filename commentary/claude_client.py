@@ -124,6 +124,28 @@ def image_block(path: str | Path) -> dict:
                                          "data": base64.standard_b64encode(data).decode()}}
 
 
+# Upper bound of visual tokens for one image on the high-resolution tier (Opus 4.7 and later,
+# Opus 5.5 included): larger images are downscaled to fit 2576 px and 4784 tokens before billing.
+MAX_IMAGE_TOKENS = 4784
+
+
+def estimate_input_tokens(system: str, user_content: list) -> int:
+    """Conservative input-token bound for the budget pre-check.
+
+    Text counts as one token per 3 characters of its ASCII-escaped JSON (each Vietnamese letter
+    becomes a 6-character escape, so the bound stays high for Vietnamese).
+    An image counts as the per-image maximum: its base64 bytes are not text tokens, and counting
+    them as text inflated a 10-frame vision call about fifty-fold.
+    """
+    n = len(system) // 3
+    for block in user_content:
+        if isinstance(block, dict) and block.get("type") == "image":
+            n += MAX_IMAGE_TOKENS
+        else:
+            n += len(json.dumps(block)) // 3
+    return n
+
+
 def ask(
     task: str,
     system: str,
@@ -159,7 +181,7 @@ def ask(
         return Result(c["text"], c["model"], c["usage"], 0.0, True, c["stop_reason"])
 
     # Worst-case pre-check: all input uncached + full max_tokens output.
-    est_in = len(json.dumps(user_content)) // 3 + len(system) // 3
+    est_in = estimate_input_tokens(system, user_content)
     p = PRICING.get(model, PRICING["claude-opus-5-5"])
     worst = (est_in * p["cache_write"] + max_tokens * p["output"]) / 1_000_000
     if spent_usd() + worst > budget_usd():

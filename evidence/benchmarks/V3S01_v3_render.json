@@ -1,0 +1,39 @@
+{
+ "ep": "V3S01",
+ "layers": {
+  "battle": {
+   "layer": "arena",
+   "video": "work/render/V3S01_v3_battle/layer.mp4",
+   "frames": 1791,
+   "size": [
+    528,
+    902
+   ],
+   "segments": 8,
+   "workers": 3,
+   "wall_s": 155.1,
+   "s_per_frame_single": 0.2218,
+   "frames_per_s_wall": 11.55
+  },
+  "ui": {
+   "layer": "broadcast",
+   "video": "work/render/V3S01_v3_ui/layer.mp4",
+   "frames": 1791,
+   "size": [
+    1920,
+    1080
+   ],
+   "segments": 8,
+   "workers": 3,
+   "wall_s": 35.2,
+   "s_per_frame_single": 0.0438,
+   "frames_per_s_wall": 50.94
+  }
+ },
+ "composite": {
+  "out": "out/V3S01.mp4",
+  "wall_s": 27.0,
+  "bytes": 39098230
+ },
+ "utc": "2026-12-17T14:55:25Z"
+}

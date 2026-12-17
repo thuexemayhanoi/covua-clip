@@ -120,11 +120,12 @@ def analyze_moves(start_fen: str, ucis: list[str], *, nodes: int, multipv: int, 
                 ppv = [m.uci() for m in info.get("pv", [])]
             else:
                 pcp, pmate, ppv = played_line.get("score_mover_cp"), played_line.get("mate_mover"), played_line["pv_uci"]
+            motifs += tactics.line_motifs(board, mv, ppv)
             wp_played = win_pct(pcp, pmate)
             loss = max(0.0, wp_best - wp_played)
             second = lines[1] if len(lines) > 1 else None
             gap = wp_best - win_pct(second.get("score_mover_cp"), second.get("mate_mover")) if second else 0.0
-            critical = loss >= THRESH["mistake"] or gap >= THRESH["only_move_gap"] or any(m["type"] in ("sacrifice", "fork", "skewer", "double_check") for m in motifs)
+            critical = loss >= THRESH["mistake"] or gap >= THRESH["only_move_gap"] or any(m["type"] in ("sacrifice", "fork", "skewer", "double_check", "deflection") for m in motifs)
             deep = None
             if critical and critical_nodes > nodes:
                 deep_lines = eng.search(board, chess.engine.Limit(nodes=critical_nodes), multipv=2)

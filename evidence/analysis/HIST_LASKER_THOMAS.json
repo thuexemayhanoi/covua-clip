@@ -815,7 +815,19 @@
     "wp_before": 52.1,
     "wp_after": 50.7
    },
-   "motifs": [],
+   "motifs": [
+    {
+     "type": "pin",
+     "evidence": {
+      "pinned": "f6",
+      "pinned_piece": "Mã",
+      "by": "g5",
+      "behind": "d8",
+      "behind_piece": "Hậu",
+      "relative": true
+     }
+    }
+   ],
    "hanging_after": [],
    "deep": null,
    "white_cp_after": 8,
@@ -1033,7 +1045,30 @@
     "wp_before": 55.2,
     "wp_after": 55.2
    },
-   "motifs": [],
+   "motifs": [
+    {
+     "type": "pin",
+     "evidence": {
+      "pinned": "g7",
+      "pinned_piece": "Tốt",
+      "by": "f6",
+      "behind": "h8",
+      "behind_piece": "Xe",
+      "relative": true
+     }
+    },
+    {
+     "type": "pin",
+     "evidence": {
+      "pinned": "e7",
+      "pinned_piece": "Tượng",
+      "by": "f6",
+      "behind": "d8",
+      "behind_piece": "Hậu",
+      "relative": true
+     }
+    }
+   ],
    "hanging_after": [],
    "deep": null,
    "white_cp_after": 57,
@@ -2500,6 +2535,17 @@
    },
    "motifs": [
     {
+     "type": "pin",
+     "evidence": {
+      "pinned": "g7",
+      "pinned_piece": "Tốt",
+      "by": "h7",
+      "behind": "e7",
+      "behind_piece": "Hậu",
+      "relative": true
+     }
+    },
+    {
      "type": "sacrifice",
      "evidence": {
       "square": "h7",
@@ -3965,6 +4011,7 @@
    }
   ],
   "motif_counts": {
+   "pin": 4,
    "castling": 1,
    "sacrifice": 1,
    "double_check": 1,

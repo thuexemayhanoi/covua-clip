@@ -1,6 +1,6 @@
 # ENGINE_REPORT — engine, ván đấu và giải
 
-Sinh tự động bởi `python studio.py report` lúc 2026-12-17 14:27 UTC từ `evidence/`. Không có số liệu nhập tay.
+Sinh tự động bởi `python studio.py report` lúc 2026-12-17 15:01 UTC từ `evidence/`. Không có số liệu nhập tay.
 
 ## 1. Engine
 
@@ -80,22 +80,22 @@ Số đo tốc độ và độ sâu theo ngân sách nút / thời gian: xem `BE
 
 | Ván | Số nửa nước | Nhãn nổi bật | Mô-típ chiến thuật có bằng chứng |
 |---|---|---|---|
-| HIST_CENTURY | 82 | great 6, inaccuracy 4, brilliant 2, blunder 1 | pin 2, sacrifice 2, fork 2, discovered_check 2 |
-| HIST_EVERGREEN | 47 | great 8, blunder 3, mistake 2, inaccuracy 1 | pin 4, sacrifice 2, castling 1, skewer 1 |
-| HIST_IMMORTAL | 45 | inaccuracy 8, great 7, mistake 3, blunder 3 | pin 6, fork 1, sacrifice 1, checkmate 1 |
-| HIST_LASKER_THOMAS | 35 | great 4, mistake 2, blunder 1, mate 1 | discovered_check 2, castling 1, sacrifice 1, double_check 1 |
-| HIST_LEGALL | 13 | inaccuracy 1, mistake 1, brilliant 1, blunder 1 | sacrifice 1, checkmate 1 |
-| HIST_OPERA | 33 | inaccuracy 5, brilliant 2, mistake 1, great 1 | pin 5, sacrifice 3, castling 1, skewer 1 |
-| HIST_RETI_TARTAKOWER | 21 | great 4, inaccuracy 2, blunder 1, mate 1 | discovered_attack 1, pin 1, castling 1, skewer 1 |
+| HIST_CENTURY | 82 | great 6, inaccuracy 4, brilliant 2, blunder 1 | pin 6, sacrifice 2, fork 2, discovered_check 2 |
+| HIST_EVERGREEN | 47 | great 8, blunder 3, mistake 2, inaccuracy 1 | pin 8, sacrifice 2, castling 1, skewer 1 |
+| HIST_IMMORTAL | 45 | inaccuracy 8, great 7, mistake 3, blunder 3 | pin 6, fork 1, sacrifice 1, deflection 1 |
+| HIST_LASKER_THOMAS | 35 | great 4, mistake 2, blunder 1, mate 1 | pin 4, discovered_check 2, castling 1, sacrifice 1 |
+| HIST_LEGALL | 13 | inaccuracy 1, mistake 1, brilliant 1, blunder 1 | pin 1, sacrifice 1, checkmate 1 |
+| HIST_OPERA | 33 | inaccuracy 5, brilliant 2, mistake 1, great 1 | pin 5, sacrifice 3, deflection 2, castling 1 |
+| HIST_RETI_TARTAKOWER | 21 | great 4, inaccuracy 2, blunder 1, mate 1 | pin 4, discovered_attack 1, castling 1, sacrifice 1 |
 | S1R01G01 | 152 | great 2, brilliant 1 | pin 6, castling 2, sacrifice 2, fork 1 |
-| S1R01G02 | 161 | great 17 | pin 11, castling 2, discovered_attack 2, skewer 2 |
+| S1R01G02 | 161 | great 17 | pin 11, castling 2, discovered_attack 2, fork 1 |
 | S1R01G03 | 94 | great 7 | pin 6, castling 2, discovered_attack 2, skewer 1 |
 | S1R01G04 | 276 | great 5, brilliant 1 | pin 8, discovered_attack 3, castling 2, en_passant 1 |
 | S1R01G05 | 114 | great 6, brilliant 1 | pin 10, castling 2, fork 2, sacrifice 1 |
-| S1R01G06 | 160 | great 18, brilliant 1 | pin 5, castling 2, skewer 1, sacrifice 1 |
+| S1R01G06 | 160 | great 18, brilliant 1 | pin 5, castling 2, sacrifice 1 |
 | S1R01G07 | 80 | great 6 | pin 6, castling 1, skewer 1 |
 | S1R01G08 | 104 | great 6 | pin 18, castling 2, discovered_attack 1 |
-| S1R02G01 | 181 | great 4, brilliant 1 | pin 8, castling 2, discovered_attack 2, skewer 2 |
+| S1R02G01 | 181 | great 4, brilliant 1 | pin 8, castling 2, discovered_attack 2, fork 1 |
 | S1R02G02 | 277 | great 4 | pin 14, castling 2, discovered_attack 2, skewer 1 |
 | S1R02G03 | 164 | great 11 | pin 5, castling 2, fork 2, sacrifice 1 |
 | S1R02G04 | 132 | great 8, brilliant 1 | pin 4, castling 2, discovered_attack 2, sacrifice 1 |
@@ -104,24 +104,24 @@ Số đo tốc độ và độ sâu theo ngân sách nút / thời gian: xem `BE
 | S1R02G07 | 69 | great 9 | pin 8, castling 2 |
 | S1R02G08 | 128 | great 3 | pin 4, castling 2, skewer 1, discovered_attack 1 |
 | S1R03G01 | 54 | great 2 | castling 2, pin 2, discovered_attack 1 |
-| S1R03G02 | 129 | great 7, brilliant 1 | pin 5, castling 2, discovered_attack 2, skewer 1 |
+| S1R03G02 | 129 | great 7, brilliant 1 | pin 5, castling 2, discovered_attack 2, fork 1 |
 | S1R03G03 | 103 | great 7, brilliant 4, inaccuracy 1, mate 1 | pin 15, sacrifice 7, castling 2, fork 1 |
-| S1R03G04 | 120 | great 6 | pin 7, skewer 3, castling 2, fork 2 |
+| S1R03G04 | 120 | great 6 | pin 7, castling 2, skewer 2, fork 2 |
 | S1R03G05 | 125 | great 13, brilliant 1, inaccuracy 1, mate 1 | pin 9, sacrifice 2, promotion 2, skewer 2 |
 | S1R03G06 | 82 | great 6 | pin 7, castling 2, fork 1 |
 | S1R03G07 | 40 | — | pin 3, castling 2 |
 | S1R03G08 | 208 | great 6, brilliant 1 | pin 12, castling 2, skewer 2, underpromotion 1 |
 | S1R04G01 | 176 | great 9, inaccuracy 1, mate 1 | pin 7, castling 2, discovered_attack 1, discovered_check 1 |
-| S1R04G02 | 168 | great 20 | pin 3, castling 2, skewer 1, discovered_attack 1 |
+| S1R04G02 | 168 | great 20 | pin 3, castling 2, discovered_attack 1, fork 1 |
 | S1R04G03 | 82 | great 5, brilliant 1 | pin 5, castling 1, sacrifice 1 |
-| S1R04G04 | 120 | great 7 | pin 7, skewer 3, castling 2, fork 2 |
+| S1R04G04 | 120 | great 7 | pin 7, castling 2, skewer 2, fork 2 |
 | S1R04G05 | 132 | great 8, brilliant 1 | pin 4, castling 2, discovered_attack 2, sacrifice 1 |
 | S1R04G06 | 85 | great 3 | pin 5, castling 2, skewer 1, discovered_attack 1 |
 | S1R04G07 | 128 | great 3 | pin 4, castling 2, skewer 1, discovered_attack 1 |
 | S1R04G08 | 131 | great 10, mate 1 | pin 5, sacrifice 3, fork 1, discovered_attack 1 |
 | S1R05G01 | 125 | great 12, inaccuracy 1, brilliant 1, mate 1 | pin 9, sacrifice 2, promotion 2, skewer 2 |
 | S1R05G02 | 152 | great 2, brilliant 1 | pin 6, castling 2, sacrifice 2, fork 1 |
-| S1R05G03 | 168 | great 20 | pin 3, castling 2, skewer 1, discovered_attack 1 |
+| S1R05G03 | 168 | great 20 | pin 3, castling 2, discovered_attack 1, fork 1 |
 | S1R05G04 | 93 | great 5 | pin 8, castling 2, discovered_attack 1 |
 | S1R05G05 | 83 | great 7 | castling 2, pin 2, fork 1 |
 | S1R05G06 | 140 | great 8, brilliant 1 | pin 9, castling 2, en_passant 1, sacrifice 1 |
@@ -130,17 +130,17 @@ Số đo tốc độ và độ sâu theo ngân sách nút / thời gian: xem `BE
 | S1R06G01 | 154 | great 3 | pin 14, castling 2, sacrifice 1 |
 | S1R06G02 | 76 | great 12, brilliant 1 | pin 4, castling 2, sacrifice 1, discovered_attack 1 |
 | S1R06G03 | 88 | great 4 | pin 7, castling 2, skewer 1 |
-| S1R06G04 | 97 | great 7 | pin 5, castling 2, skewer 2, discovered_attack 1 |
+| S1R06G04 | 97 | great 7 | pin 5, castling 2, discovered_attack 1, skewer 1 |
 | S1R06G05 | 123 | great 6, brilliant 1 | pin 3, castling 2, discovered_attack 1, sacrifice 1 |
 | S1R06G06 | 54 | great 2 | castling 2, pin 2, discovered_attack 1 |
-| S1R06G07 | 85 | great 7, inaccuracy 1, brilliant 1 | pin 8, castling 2, discovered_attack 2, skewer 1 |
+| S1R06G07 | 85 | great 7, inaccuracy 1, brilliant 1 | pin 8, castling 2, discovered_attack 2, sacrifice 1 |
 | S1R06G08 | 131 | great 13, inaccuracy 2, mate 1 | pin 5, sacrifice 3, fork 1, discovered_attack 1 |
-| S1R07G01 | 184 | great 8, brilliant 1 | pin 10, discovered_attack 3, castling 2, skewer 2 |
+| S1R07G01 | 184 | great 8, brilliant 1 | pin 10, discovered_attack 3, castling 2, skewer 1 |
 | S1R07G02 | 45 | great 2, brilliant 1 | castling 2, sacrifice 1, pin 1 |
 | S1R07G03 | 99 | great 7 | pin 10, castling 2, fork 1 |
 | S1R07G04 | 164 | great 11, brilliant 1 | pin 5, castling 2, fork 2, sacrifice 1 |
 | S1R07G05 | 58 | inaccuracy 1, great 1 | castling 2, pin 2 |
-| S1R07G06 | 167 | great 2 | pin 3, castling 2, skewer 1, discovered_attack 1 |
+| S1R07G06 | 167 | great 2 | pin 3, castling 2, discovered_attack 1 |
 | S1R07G07 | 276 | great 5, brilliant 1 | pin 8, discovered_attack 3, castling 2, en_passant 1 |
 | S1R07G08 | 137 | great 11, mate 1 | pin 8, castling 2, sacrifice 2, promotion 2 |
 

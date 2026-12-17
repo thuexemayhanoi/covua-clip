@@ -24,7 +24,8 @@ LABEL_VI = {"brilliant": "nước đi xuất sắc (!!)", "great": "nước đi 
 MOTIF_VI = {"fork": "đòn đôi (chĩa đôi)", "pin": "đòn ghim", "skewer": "đòn xiên", "sacrifice": "thí quân",
             "discovered_check": "chiếu mở", "discovered_attack": "tấn công mở", "double_check": "chiếu kép",
             "checkmate": "chiếu hết", "back_rank_mate": "chiếu hết hàng cuối", "smothered_mate": "chiếu hết ngạt",
-            "promotion": "phong cấp", "underpromotion": "phong cấp thấp", "en_passant": "bắt tốt qua đường", "castling": "nhập thành"}
+            "promotion": "phong cấp", "underpromotion": "phong cấp thấp", "en_passant": "bắt tốt qua đường", "castling": "nhập thành",
+            "deflection": "đòn chệch hướng (kéo quân phòng thủ khỏi vị trí)"}
 # words in narration -> motif that must be present near the anchor ply
 KEYWORDS = [
     (r"chĩa đôi|đòn đôi|tấn công kép|bắt đôi", {"fork", "double_check"}),
@@ -37,6 +38,7 @@ KEYWORDS = [
     (r"phong cấp|phong Hậu", {"promotion", "underpromotion"}),
     (r"qua đường", {"en_passant"}),
     (r"nhập thành", {"castling"}),
+    (r"chệch hướng|lôi kéo|kéo .{0,24}khỏi", {"deflection"}),
 ]
 SQUARE_RE = re.compile(r"\b([a-h][1-8])\b")
 

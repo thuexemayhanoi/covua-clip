@@ -266,10 +266,45 @@ def qa_v3_report() -> str:
     return "\n".join(L)
 
 
+# --------------------------------------------------------------------------- V3 benchmark
+def v3_benchmark() -> str:
+    files = sorted(glob.glob(str(EV / "benchmarks" / "*_v3_render.json")))
+    L = ["# V3_BENCHMARK — dựng hình phát sóng V3 theo lớp", "",
+         f"Sinh tự động bởi `python studio.py report` lúc {_now()} từ `evidence/benchmarks/*_v3_render.json` "
+         "(do `python -m cinematic_engine.v3_render` ghi sau mỗi lần render). Máy: 4 vCPU, không GPU; Chromium headless + "
+         "SwiftShader (WebGL trên CPU), ffmpeg 6.1.", "",
+         "Cách dựng: lớp 3D (cột trái 528×902) và lớp giao diện (1920×1080, có lỗ chừa cho 3D) render riêng, mỗi lớp chia "
+         "đoạn chạy song song và tiếp tục được; ffmpeg ghép lớp 3D vào lỗ, trộn âm thanh và phụ đề.", ""]
+    if not files:
+        return "\n".join(L + ["Chưa có lần render V3 nào."])
+    L += ["| Tập | Lớp | Kích thước | Khung | Tiến trình | s/khung (1 tiến trình) | Wall (s) | Khung/s (wall) |", "|---|---|---|---|---|---|---|---|"]
+    for p in files:
+        r = _load(p)
+        tot = 0.0
+        for name, x in (r.get("layers") or {}).items():
+            tot += x.get("wall_s") or 0
+            L.append(f"| {r.get('ep')} | {name} | {'×'.join(map(str, x.get('size', [])))} | {x.get('frames')} | {x.get('workers')} | "
+                     f"{x.get('s_per_frame_single')} | {x.get('wall_s')} | {x.get('frames_per_s_wall')} |")
+        c = r.get("composite") or {}
+        tot += c.get("wall_s") or 0
+        L.append(f"| {r.get('ep')} | ghép ffmpeg | 1920×1080 | — | — | — | {c.get('wall_s')} | — |")
+        fr = max((x.get("frames") or 0) for x in (r.get("layers") or {}).values()) if r.get("layers") else 0
+        vid = fr / 30 if fr else 0
+        L += ["", f"**{r.get('ep')}**: tổng wall {tot:.1f} s cho {vid:.1f} s video (30 fps) = "
+              f"{(tot / vid if vid else 0):.2f} s máy cho mỗi giây video. Đo lúc {r.get('utc', '—')}.", ""]
+    L += ["## So với dựng một lớp 1080p (V2)", "",
+          "V2 dựng cả khung 1080p trong WebGL: 0,69 s/khung với 1 tiến trình, 0,28 s/khung hiệu dụng với 4 tiến trình "
+          "(`BENCHMARK.md`), tức khoảng 8,4 s máy cho mỗi giây video. V3 chỉ dựng 3D ở 528×902 và vẽ giao diện bằng Canvas 2D, "
+          "nên nhanh hơn dù khung hình có nhiều thông tin hơn.", "",
+          "Ghi chú: các lần đo không chạy trên máy rảnh hoàn toàn (một số bước phân tích hay TTS có thể chạy cùng lúc); "
+          "số liệu là số đo thật của từng lần render, không phải cam kết.", ""]
+    return "\n".join(L)
+
+
 def build() -> dict:
     out = {}
     for name, fn in (("ENGINE_REPORT.md", engine_report), ("API_COST.md", api_cost), ("QA_REPORT.md", qa_report),
-                     ("V3_QA_REPORT.md", qa_v3_report)):
+                     ("V3_QA_REPORT.md", qa_v3_report), ("V3_BENCHMARK.md", v3_benchmark)):
         txt = fn() + "\n"
         (ROOT / name).write_text(txt, encoding="utf-8")
         out[name] = len(txt)

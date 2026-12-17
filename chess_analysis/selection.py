@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WEIGHTS = {"decisive": 12, "mate_finish": 10, "motif": 3.0, "brilliant": 6, "great": 2.5, "swing": 0.25,
            "comeback": 10, "length_ok": 6, "tension": 0.08, "blunder_penalty": -1.5}
-INTERESTING = {"fork", "pin", "skewer", "sacrifice", "discovered_check", "discovered_attack", "double_check",
+INTERESTING = {"fork", "pin", "skewer", "sacrifice", "deflection", "discovered_check", "discovered_attack", "double_check",
                "back_rank_mate", "smothered_mate", "underpromotion", "promotion", "en_passant"}
 
 

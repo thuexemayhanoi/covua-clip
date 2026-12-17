@@ -23,3 +23,21 @@ def test_complete_json_parses(monkeypatch):
 def test_budget_never_unlimited(monkeypatch):
     monkeypatch.delenv("API_BUDGET_USD", raising=False)
     assert 0 < cc.budget_usd() < float("inf")
+
+
+def test_image_estimate_is_bounded_by_visual_token_cap():
+    # base64 bytes are not text tokens: a large image counts as the per-image maximum only.
+    from commentary import claude_client as cc
+    big = {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": "A" * 900_000}}
+    est = cc.estimate_input_tokens("sys", [big, {"type": "text", "text": "x" * 300}])
+    assert cc.MAX_IMAGE_TOKENS <= est < cc.MAX_IMAGE_TOKENS + 200
+
+
+def test_vietnamese_text_estimate_stays_high():
+    import json
+    from commentary import claude_client as cc
+    block = {"type": "text", "text": "Hậu lao tới b8, chiếu hết!"}
+    est = cc.estimate_input_tokens("", [block])
+    # Counted on the ASCII-escaped JSON, so Vietnamese letters weigh six characters each.
+    assert est == len(json.dumps(block)) // 3
+    assert est > len(json.dumps(block, ensure_ascii=False)) // 3

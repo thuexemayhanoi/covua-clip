@@ -23,8 +23,8 @@ export const PALETTES = {
     cloth: { color: 0x4a1a68, metalness: 0.0, roughness: 0.7 },       // deep purple
     cape: { color: 0x1d0f2a, metalness: 0.0, roughness: 0.82 },       // dark cape
     dark: { color: 0x0e0c10, metalness: 0.3, roughness: 0.55 },
-    glow: 0xb46cff,
-    base: 0x6b3c9a,
+    glow: 0x8fb4e0,   // cold steel: warm gold vs cold steel tells the sides apart without a magenta ring
+    base: 0x2e3440,
   },
 };
 
@@ -339,8 +339,9 @@ const BUILDERS = { p: buildPawn, r: buildRook, n: buildKnight, b: buildBishop, q
 
 function baseDisc(R, color) {
   // team pedestal under every piece (readable square occupancy from any camera)
-  R.cyl('primary', 'root', [0, 0.03, 0], 0.62, 0.66, 0.06, { seg: 24 });
-  R.torus('glow', 'root', [0, 0.065, 0], 0.6, 0.016, { seg: 24, rot: [Math.PI / 2, 0, 0] });
+  // r 0.5 (was 0.62): smaller pedestals clutter the foreground of low close shots less (QA V3 camera notes)
+  R.cyl('primary', 'root', [0, 0.03, 0], 0.5, 0.53, 0.06, { seg: 24 });
+  R.torus('glow', 'root', [0, 0.065, 0], 0.48, 0.014, { seg: 24, rot: [Math.PI / 2, 0, 0] });
 }
 
 export const LOD_LEVELS = [{ detail: 1.0, dist: 0 }, { detail: 0.55, dist: 11 }, { detail: 0.32, dist: 22 }];

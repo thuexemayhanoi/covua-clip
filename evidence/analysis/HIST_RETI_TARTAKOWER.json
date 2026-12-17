@@ -1386,7 +1386,19 @@
     "wp_before": 41.2,
     "wp_after": 34.8
    },
-   "motifs": [],
+   "motifs": [
+    {
+     "type": "pin",
+     "evidence": {
+      "pinned": "a2",
+      "pinned_piece": "Tốt",
+      "by": "a5",
+      "behind": "a1",
+      "behind_piece": "Xe",
+      "relative": true
+     }
+    }
+   ],
    "hanging_after": [],
    "deep": null,
    "white_cp_after": 171,
@@ -1500,7 +1512,18 @@
     "wp_before": 64.9,
     "wp_after": 64.9
    },
-   "motifs": [],
+   "motifs": [
+    {
+     "type": "pin",
+     "evidence": {
+      "pinned": "d2",
+      "pinned_piece": "Tượng",
+      "by": "a5",
+      "to_king": "e1",
+      "self": true
+     }
+    }
+   ],
    "hanging_after": [],
    "deep": null,
    "white_cp_after": 167,
@@ -1629,6 +1652,17 @@
       "pinned_piece": "Mã",
       "by": "e5",
       "to_king": "e1"
+     }
+    },
+    {
+     "type": "pin",
+     "evidence": {
+      "pinned": "b2",
+      "pinned_piece": "Tốt",
+      "by": "e5",
+      "behind": "a1",
+      "behind_piece": "Xe",
+      "relative": true
      }
     }
    ],
@@ -2044,16 +2078,6 @@
     "rule": "second-best line loses >= 15.0 win% points"
    },
    "motifs": [
-    {
-     "type": "skewer",
-     "evidence": {
-      "by": "d8",
-      "front": "e8",
-      "front_piece": "Vua",
-      "behind": "f8",
-      "behind_piece": "Tượng"
-     }
-    },
     {
      "type": "sacrifice",
      "evidence": {
@@ -2580,9 +2604,8 @@
   ],
   "motif_counts": {
    "discovered_attack": 1,
-   "pin": 1,
+   "pin": 4,
    "castling": 1,
-   "skewer": 1,
    "sacrifice": 1,
    "double_check": 1,
    "discovered_check": 1,

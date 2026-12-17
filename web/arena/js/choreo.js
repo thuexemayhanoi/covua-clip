@@ -73,6 +73,8 @@ export class Choreographer {
           this.fx.add('sparks', tImpact, vpos.clone().setY(0.45), 0xfff2c0, hashStr(P.capture.id + i));
           this.fx.add('dust', tImpact + (a.t1 - a.t0) * 0.08, vpos, col, hashStr(P.capture.id) + i);
           if (type === 'b') this.fx.add('blast', tImpact, vpos.clone().setY(0.5), this.palettes[this.chars[mv.id].color].glow, hashStr(mv.id) + i);
+          this.fx.add('flash', tImpact, vpos.clone().setY(0.75), 0xfff4d6, hashStr(mv.id) + 31 * i);
+          this.fx.add('shock', tImpact, vpos.clone().setY(0.06), 0xd8c7a4, hashStr(P.capture.id) + 7 * i);
         } else {
           const castleRook = P.kind === 'castle' && type === 'r';
           this._push(mv.id, { kind: castleRook ? 'castle_rook' : (type === 'n' ? 'leap' : 'walk'), t0: P.t0, t1: P.t0 + D * (promo ? 0.6 : 1.0), from: mv.from, to: mv.to, type });

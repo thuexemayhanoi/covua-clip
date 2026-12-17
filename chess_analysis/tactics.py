@@ -172,7 +172,10 @@ def detect(board_before: chess.Board, move: chess.Move) -> list[dict]:
             ray = _ray_pieces(after, to, df, dr)
             if len(ray) == 2:
                 a, b = after.piece_at(ray[0]), after.piece_at(ray[1])
-                if a.color == them and b.color == them and a.piece_type in (chess.KING, chess.QUEEN, chess.ROOK) and VALUE[a.piece_type] > VALUE[b.piece_type] and b.piece_type != chess.PAWN:
+                # a skewer only works if the skewering piece survives: one that is simply won (e.g. 16.Qb8+ Nxb8 in
+                # the Opera game) is a sacrifice/deflection, not a skewer
+                if (a.color == them and b.color == them and a.piece_type in (chess.KING, chess.QUEEN, chess.ROOK)
+                        and VALUE[a.piece_type] > VALUE[b.piece_type] and b.piece_type != chess.PAWN and see(after, to, them) == 0):
                     motifs.append({"type": "skewer", "evidence": {"by": sq(to), "front": sq(ray[0]), "front_piece": NAME_VI[a.piece_type], "behind": sq(ray[1]), "behind_piece": NAME_VI[b.piece_type]}})
 
     # sacrifice: the moved piece can be won by exchange on its square, and it gave up more than it took
@@ -193,6 +196,56 @@ def detect(board_before: chess.Board, move: chess.Move) -> list[dict]:
         # on a mating move, geometric forks/pins/skewers are irrelevant: the game is over
         motifs = [m for m in motifs if m["type"] not in ("fork", "pin", "skewer", "discovered_attack")]
     return motifs
+
+
+def line_motifs(board_before: chess.Board, move: chess.Move, pv_uci: list[str]) -> list[dict]:
+    """Motifs that need the engine's continuation (the played line, starting with `move`).
+
+    deflection: the move offers a piece (with check, or en prise), the reply captures it with a defender X, and our
+    next move in the engine line either runs through the square X just left (line cleared) or lands on a square X used
+    to guard, with mate, check or a capture of a minor piece or more."""
+    out: list[dict] = []
+    if len(pv_uci) < 3 or pv_uci[0] != move.uci():
+        return out
+    me, them = board_before.turn, not board_before.turn
+    b1 = board_before.copy(stack=False)
+    b1.push(move)
+    to = move.to_square
+    took = board_before.piece_at(to)
+    gain_now = VALUE[took.piece_type] if took else (1 if board_before.is_en_passant(move) else 0)
+    lost = see(b1, to, them)
+    offered = lost >= 2 and lost - gain_now >= 2          # a real offer, not an even trade
+    reply = chess.Move.from_uci(pv_uci[1])
+    if not offered or reply not in b1.legal_moves or reply.to_square != to:
+        return out
+    xs = reply.from_square
+    xp = b1.piece_at(xs)
+    if xp is None or xp.piece_type == chess.KING:
+        return out
+    b2 = b1.copy(stack=False)
+    b2.push(reply)
+    f = chess.Move.from_uci(pv_uci[2])
+    if f not in b2.legal_moves or f.to_square == to:   # recapturing on the same square is an exchange
+        return out
+    fsan = b2.san(f)
+    cap = b2.piece_at(f.to_square)
+    b3 = b2.copy(stack=False)
+    b3.push(f)
+    strong = b3.is_checkmate() or b3.is_check() or (cap is not None and VALUE[cap.piece_type] >= 3)
+    if not strong:
+        return out
+    between = chess.SquareSet(chess.between(f.from_square, f.to_square))
+    fp = b2.piece_at(f.from_square)
+    reason = None
+    if fp and fp.piece_type in (chess.BISHOP, chess.ROOK, chess.QUEEN) and xs in between:
+        reason = "line_cleared"
+    elif xs in b1.attackers(them, f.to_square):
+        reason = "guard_removed"
+    if reason:
+        out.append({"type": "deflection", "evidence": {"defender": sq(xs), "defender_piece": NAME_VI[xp.piece_type],
+                                                       "lured_to": sq(to), "follow_up": fsan, "reason": reason,
+                                                       "mate": b3.is_checkmate()}})
+    return out
 
 
 def hanging_after(board_after: chess.Board, color: chess.Color) -> list[dict]:
@@ -217,7 +270,8 @@ def refresh(analysis_path: str) -> dict:
     counts: dict[str, int] = {}
     for p in an["plies"]:
         b = chess.Board(p["fen_before"])
-        p["motifs"] = detect(b, chess.Move.from_uci(p["uci"]))
+        mv = chess.Move.from_uci(p["uci"])
+        p["motifs"] = detect(b, mv) + line_motifs(b, mv, p.get("played_pv") or [])
         for m in p["motifs"]:
             counts[m["type"]] = counts.get(m["type"], 0) + 1
     an.setdefault("summary", {})["motif_counts"] = counts

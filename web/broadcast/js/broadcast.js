@@ -35,7 +35,7 @@ const NAME_VI = { k: 'Vua', q: 'Hậu', r: 'Xe', b: 'Tượng', n: 'Mã', p: 'T�
 const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 const LABEL = {
   brilliant: { vi: 'NƯỚC ĐI XUẤT SẮC', sym: '!!', col: '#b67cff', shape: 'star' },
-  great: { vi: 'NƯỚC ĐI RẤT HAY', sym: '!', col: '#3fbf6f', shape: 'circle' },
+  great: { vi: 'NƯỚC DUY NHẤT GIỮ THẾ', sym: '!', col: '#3fbf6f', shape: 'circle' },
   best: { vi: 'NƯỚC TỐT NHẤT', sym: '★', col: '#3fbf6f', shape: 'circle' },
   excellent: { vi: 'NƯỚC ĐI TỐT', sym: '✓', col: '#3fbf6f', shape: 'circle' },
   good: { vi: 'NƯỚC ĐI ỔN', sym: '✓', col: '#7fb88f', shape: 'circle' },
@@ -123,11 +123,13 @@ function drawStatic() {
   }
   g.strokeStyle = 'rgba(0,0,0,0.55)'; g.lineWidth = 2; g.strokeRect(bx, by, bs, bs);
   // coordinates on the frame (outside the playing area)
-  g.fillStyle = th.coord; g.font = 'bold 27px Inter'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = th.coord; g.font = 'bold 30px Inter'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowBlur = 4; g.shadowOffsetY = 1;
   for (let i = 0; i < 8; i++) {
     g.fillText(FILES[i], bx + (i + 0.5) * S.sq, by + bs + fr / 2 + 1);
     g.fillText(String(8 - i), bx - fr / 2, by + (i + 0.5) * S.sq);
   }
+  g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0;
   // right panel frame
   frame(g, L.left_w + L.center_w + 8, 8, L.right_w - 16, H - L.sub_h - 16, th, null);
   // subtitle bar
@@ -181,6 +183,12 @@ function activeEvent(t) {
   return cur;
 }
 // last event whose 2D piece has landed (quiet moves land on the 2D board before the 3D walk ends)
+// the move the viewer is watching: it starts when its 3D warrior sets off (the 2D board marks it from then on)
+function shownEvent(t) {
+  let d = null;
+  for (const e of S.bc.events) { if ((e.highlight_t0 ?? e.anim_t0) <= t) d = e; else break; }
+  return d;
+}
 function lastLanded(t) {
   let d = null;
   for (const e of S.bc.events) { if ((e.anim_t1 ?? e.impact_time) <= t) d = e; else break; }
@@ -201,13 +209,7 @@ function drawBoardState(g, t) {
   const pos = animating ? cur._before : (done ? done._after : S.start);
   const hlEv = animating ? cur : done;
   // last-move highlight (yellow) with outline so it does not rely on colour alone
-  if (hlEv) {
-    for (const [sq, a] of [[hlEv.from_square, 0.38], [hlEv.to_square, 0.55]]) {
-      const [x, y] = sqXY(sq);
-      g.fillStyle = `rgba(255,214,64,${a})`; g.fillRect(x, y, S.sq, S.sq);
-      g.strokeStyle = 'rgba(255,200,40,0.95)'; g.lineWidth = 3; g.strokeRect(x + 1.5, y + 1.5, S.sq - 3, S.sq - 3);
-    }
-  }
+  if (hlEv) for (const a of (hlEv.anims && hlEv.anims.length ? hlEv.anims : [{ from: hlEv.from_square, to: hlEv.to_square }])) lastMoveMark(g, a.from, a.to);
   // king in check (after impact)
   if (done && !animating && done.check_square) {
     const [x, y] = sqXY(done.check_square);
@@ -226,13 +228,11 @@ function drawBoardState(g, t) {
   // (yellow) and its target (red, dashed) so the board reacts as soon as the 3D action starts
   const pending = S.bc.events.find(e => e.captured_square && t >= (e.highlight_t0 ?? e.anim_t0) && t < e.anim_t0);
   if (pending) {
-    const [fx, fy] = sqXY(pending.from_square), [vx, vy] = sqXY(pending.captured_square);
-    g.fillStyle = 'rgba(255,214,64,0.38)'; g.fillRect(fx, fy, S.sq, S.sq);
-    g.strokeStyle = 'rgba(255,200,40,0.95)'; g.lineWidth = 3; g.strokeRect(fx + 1.5, fy + 1.5, S.sq - 3, S.sq - 3);
+    const [vx, vy] = sqXY(pending.captured_square);
     const pulse = 0.65 + 0.35 * Math.sin((t - pending.highlight_t0) * 9);
-    g.fillStyle = `rgba(230,60,60,${0.22 * pulse})`; g.fillRect(vx, vy, S.sq, S.sq);
-    g.strokeStyle = `rgba(240,70,70,${0.95 * pulse})`; g.lineWidth = 4; g.setLineDash([10, 7]);
-    g.strokeRect(vx + 3, vy + 3, S.sq - 6, S.sq - 6); g.setLineDash([]);
+    g.fillStyle = `rgba(230,60,60,${0.25 * pulse})`; g.fillRect(vx, vy, S.sq, S.sq);
+    g.strokeStyle = `rgba(240,70,70,${0.95 * pulse})`; g.lineWidth = 4; g.strokeRect(vx + 3, vy + 3, S.sq - 6, S.sq - 6);
+    S.pendingArrow = pending;
   }
   const moving = new Set(animating ? cur.anims.map(a => a.from) : []);
   const pimg = (p) => pieceImage(p.t, p.c, Math.round(S.sq), S.th);
@@ -256,16 +256,36 @@ function drawBoardState(g, t) {
   // move label badge on the destination square (shape + colour + symbol)
   if (done && !animating && done.label && LABEL[done.label] && t - done.impact_time < (done.badge_s ?? 3.0)) {
     const lb = LABEL[done.mate ? 'mate' : done.label];
-    if (['brilliant', 'great', 'mistake', 'blunder', 'inaccuracy', 'mate', 'best'].includes(done.mate ? 'mate' : done.label)) {
+    if (!done.mate && ['brilliant', 'great', 'mistake', 'blunder', 'inaccuracy', 'best'].includes(done.label)) {
       const [x, y] = sqXY(done.to_square);
-      badge(g, x + S.sq - 16, y + 16, 19, lb);
+      badge(g, x + S.sq - 3, y + 3, 14, lb);
     }
   }
+  if (done && !animating && done.check_square && (done.checkers || []).length) {
+    const al = clamp((t - end2d(done)) / 0.25);
+    for (const c of done.checkers) arrow(g, c, done.check_square, ARROW.danger, al);
+  }
+  if (pending && S.pendingArrow === pending) arrow(g, pending.from_square, pending.captured_square, ARROW.danger, clamp((t - pending.highlight_t0) / 0.25));
   // arrows (max two at once)
   const arr = (S.bc.arrows || []).filter(a => t >= a.t0 && t <= a.t1).slice(0, 2);
   for (const a of arr) {
     const al = clamp((t - a.t0) / 0.25) * clamp((a.t1 - t) / 0.25);
     arrow(g, a.from, a.to, ARROW[a.kind] || ARROW.line, al);
+  }
+}
+
+// last move: the same opaque tint on light and dark squares. From-square pale with a dashed edge, to-square strong
+// with a solid edge, so "from" and "to" differ by more than colour.
+function lastMoveMark(g, from, to) {
+  if (from) {
+    const [x, y] = sqXY(from);
+    g.fillStyle = '#eadb8c'; g.fillRect(x, y, S.sq, S.sq);
+    g.strokeStyle = '#c9a521'; g.lineWidth = 3; g.strokeRect(x + 2, y + 2, S.sq - 4, S.sq - 4);
+  }
+  if (to) {
+    const [x, y] = sqXY(to);
+    g.fillStyle = '#f5d24a'; g.fillRect(x, y, S.sq, S.sq);
+    g.strokeStyle = '#b8870b'; g.lineWidth = 4; g.strokeRect(x + 2, y + 2, S.sq - 4, S.sq - 4);
   }
 }
 
@@ -337,8 +357,8 @@ function playerStrip(g, t, side, y) {
   let cx = x + w - 16;
   const m = material(pos), lead = m[side] - m[opp];
   g.textAlign = 'right';
-  if (lead > 0) { g.fillStyle = th.accent; g.font = 'bold 22px Inter'; g.fillText(`+${lead}`, cx, y + h / 2 + 1); cx -= g.measureText(`+${lead}`).width + 8; }
-  const sz = 30;
+  if (lead > 0) { g.fillStyle = th.accent; g.font = 'bold 28px Inter'; g.fillText(`+${lead}`, cx, y + h / 2 + 1); cx -= g.measureText(`+${lead}`).width + 8; }
+  const sz = 36;
   for (let i = capt.length - 1; i >= 0; i--) { cx -= sz * 0.62; g.drawImage(pieceImage(capt[i], opp, sz, th), cx - sz * 0.2, y + 8); }
   if (toMove) { g.fillStyle = th.accent; g.font = 'bold 18px Inter'; g.textAlign = 'right'; g.fillText('ĐẾN LƯỢT', Math.min(cx - 14, x + w - 16), y + h / 2 + 1); }
   g.restore();
@@ -354,117 +374,130 @@ function evalText(ev) {
 }
 
 function rightPanel(g, t) {
-  // V3 QA (phone landscape / 480p): every text >= 18 px at 1080p, key numbers 44-52 px
+  // phone-first sizes (QA V3 at 480p): body text >= 24 px at 1080p, key numbers 48-52 px
   const { th, L, H, bc } = S;
   const x = L.left_w + L.center_w + 30, w = L.right_w - 60;
-  let y = 30;
-  const done = lastDone(t);
+  let y = 28;
+  // the panel follows the 2D board: a move counts as played once it has landed on the 2D board
+  const done = lastLanded(t);
   const cur = activeEvent(t);
+  const mvNo = (e) => `${Math.ceil(e.ply / 2)}${e.color === 'w' ? '.' : '...'}`;
+  const mvNum = (e) => `${mvNo(e)} ${e.san}`;
   // A. event
   g.textAlign = 'left'; g.textBaseline = 'top';
-  g.fillStyle = th.accent; g.font = 'bold 18px Inter'; g.fillText(bc.meta.kicker || 'THÔNG TIN TRẬN ĐẤU', x, y); y += 26;
-  g.fillStyle = th.text; fitText(g, bc.meta.event, x, y, w, 33, th.titleFont, 'bold'); y += 42;
-  g.fillStyle = th.dim; fitText(g, bc.meta.line2 || '', x, y, w, 22, 'Inter', ''); y += 29;
-  if (bc.meta.line3) { g.fillStyle = th.dim; fitText(g, bc.meta.line3, x, y, w, 22, 'Inter', ''); y += 29; }
-  y += 4; hr(g, x, y, w, th); y += 14;
+  g.fillStyle = th.accent; g.font = 'bold 20px Inter'; g.fillText(bc.meta.kicker || 'THÔNG TIN TRẬN ĐẤU', x, y); y += 28;
+  g.fillStyle = th.text; fitText(g, bc.meta.event, x, y, w, 34, th.titleFont, 'bold'); y += 44;
+  g.fillStyle = th.text; fitText(g, bc.meta.line2 || '', x, y, w, 28, 'Inter', ''); y += 36;
+  y += 2; hr(g, x, y, w, th); y += 14;
   // B. players
   for (const side of ['white', 'black']) {
     const m = bc.meta[side];
     g.fillStyle = side === 'white' ? '#f4ecd8' : '#141014'; g.strokeStyle = th.accent; g.lineWidth = 2;
-    g.beginPath(); g.arc(x + 10, y + 13, 9, 0, Math.PI * 2); g.fill(); g.stroke();
-    g.fillStyle = th.text; fitText(g, m.name, x + 28, y, w - 110, 24, 'Inter', 'bold');
-    g.fillStyle = th.dim; g.font = '21px Inter'; g.textAlign = 'right';
-    g.fillText(m.elo ? `Elo ${m.elo}` : (m.tag || ''), x + w, y + 2); g.textAlign = 'left';
-    y += 33;
+    g.beginPath(); g.arc(x + 11, y + 14, 10, 0, Math.PI * 2); g.fill(); g.stroke();
+    // the disc gives the colour; an Elo is shown only when a source gives one
+    const right = m.elo ? `Elo ${m.elo}` : '';
+    g.fillStyle = th.text; fitText(g, m.name, x + 30, y, w - 30 - (right ? 110 : 0), 27, 'Inter', 'bold');
+    if (right) { g.fillStyle = th.dim; g.font = '24px Inter'; g.textAlign = 'right'; g.fillText(right, x + w, y + 2); g.textAlign = 'left'; }
+    y += 37;
   }
-  if (bc.meta.score) { g.fillStyle = th.dim; fitText(g, bc.meta.score, x, y, w, 20, 'Inter', ''); y += 27; }
+  if (bc.meta.score) { g.fillStyle = th.dim; fitText(g, bc.meta.score, x, y, w, 24, 'Inter', ''); y += 32; }
   y += 2; hr(g, x, y, w, th); y += 14;
-  // C. move
-  const ev = (cur && t >= cur.anim_t0 - 0.35) ? cur : done;
-  g.fillStyle = th.accent; g.font = 'bold 18px Inter'; g.fillText('NƯỚC ĐI', x, y); y += 26;
+  // C. move: the header move is also the last row of the list
+  const ev = shownEvent(t) || cur || done;
+  g.fillStyle = th.accent; g.font = 'bold 20px Inter'; g.fillText('NƯỚC ĐI', x, y); y += 28;
   if (ev) {
-    const num = `${Math.ceil(ev.ply / 2)}${ev.color === 'w' ? '.' : '...'} `;
-    g.fillStyle = th.text; g.font = `bold 50px ${th.titleFont}`; g.fillText(num + ev.san, x, y);
+    g.fillStyle = th.text; g.font = `bold 52px ${th.titleFont}`; g.fillText(mvNum(ev), x, y);
     const lbKey = t >= ev.impact_time ? (ev.mate ? 'mate' : ev.label) : null;
     if (lbKey && LABEL[lbKey] && ['brilliant', 'great', 'mistake', 'blunder', 'inaccuracy', 'mate'].includes(lbKey)) {
-      const tw = g.measureText(num + ev.san).width;
-      badge(g, x + tw + 32, y + 28, 20, LABEL[lbKey]);
+      const tw = g.measureText(mvNum(ev)).width;
+      badge(g, x + tw + 30, y + 28, 20, LABEL[lbKey]);
     }
-    y += 60;
-    g.fillStyle = th.text; fitText(g, ev.vi, x, y, w, 26, 'Inter', ''); y += 38;
-  } else { g.fillStyle = th.dim; g.font = '26px Inter'; g.fillText(bc.meta.waiting || 'Chuẩn bị', x, y + 10); y += 98; }
-  // recent moves: the last 4 plies played (lowest row = latest)
-  const hist = bc.events.filter(e => e.impact_time <= t).slice(-5);
+    y += 62;
+    g.fillStyle = th.text; fitText(g, ev.vi, x, y, w, 28, 'Inter', ''); y += 40;
+  } else {
+    const f = bc.events[0];
+    const wait = bc.meta.waiting || (f ? `${f.color === 'w' ? 'Trắng' : 'Đen'} chuẩn bị đi nước ${Math.ceil(f.ply / 2)}` : 'Chuẩn bị');
+    g.fillStyle = th.text; fitText(g, wait, x, y + 6, w, 32, 'Inter', 'bold');
+    if (bc.meta.line3) { g.fillStyle = th.dim; fitText(g, bc.meta.line3, x, y + 50, w, 26, 'Inter', ''); }
+    y += 102;
+  }
+  const upto = ev ? ev.ply : 0;
   const pre = bc.prior || [];
-  let rows = [...pre, ...hist.map(e => ({ ply: e.ply, san: e.san }))].slice(-5);
-  // 4 plies on 2 full move rows; a row never starts with a lone Black move unless it is the latest one
+  let rows = [...pre, ...bc.events.filter(e => e.ply <= upto).map(e => ({ ply: e.ply, san: e.san }))].slice(-5);
   if (rows.length > 4) rows = rows.slice(rows[rows.length - 4].ply % 2 === 1 ? -4 : -5);
-  g.font = '23px "JetBrains Mono"'; g.fillStyle = th.dim;
+  g.font = '28px "JetBrains Mono"';
   let ry = y;
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i];
     const col = r.ply % 2 === 1 ? 0 : 1;
-    if (col === 0 || i === 0) { if (i > 0) ry += 29; g.fillStyle = th.dim; g.fillText(`${Math.ceil(r.ply / 2)}.`, x, ry); }
-    g.fillStyle = i === rows.length - 1 ? th.text : th.dim;
-    g.fillText(col === 0 ? r.san : (i === 0 ? '… ' + r.san : r.san), x + 58 + col * 150, ry);
+    if (col === 0 || i === 0) { if (i > 0) ry += 35; g.fillStyle = th.dim; g.fillText(`${Math.ceil(r.ply / 2)}.`, x, ry); }
+    g.fillStyle = i === rows.length - 1 ? th.accent : th.text;
+    g.fillText(col === 0 ? r.san : (i === 0 ? '… ' + r.san : r.san), x + 66 + col * 170, ry);
   }
-  y = Math.max(y + 62, ry + 38);
+  y = rows.length ? ry + 44 : y;
   hr(g, x, y, w, th); y += 14;
-  // D. Stockfish
-  g.fillStyle = th.accent; g.font = 'bold 18px Inter'; g.fillText(bc.meta.engine_label || 'STOCKFISH', x, y); y += 28;
-  const showAfter = done && (!cur || t >= cur.impact_time || cur === done);
-  const evNow = showAfter ? done.eval_after : (cur ? cur.eval_before : bc.eval_start);
+  // D. Stockfish: always about the last completed move, and says which one
+  const ref = done;
+  const evNow = ref ? ref.eval_after : bc.eval_start;
+  const engLabel = (bc.meta.engine_label || 'STOCKFISH').split('·')[0].trim();
+  g.fillStyle = th.accent; g.font = 'bold 20px Inter';
+  const first = bc.events[0];
+  fitText(g, ref ? `${engLabel} · SAU ${mvNum(ref)}` : `${engLabel} · TRƯỚC NƯỚC ${first ? Math.ceil(first.ply / 2) : 1}`, x, y, w, 20, 'Inter', 'bold'); y += 30;
   const et = evalText(evNow);
-  const barH = 26;
-  g.fillStyle = '#16121a'; roundRect(g, x, y, w, barH, 7); g.fill();
-  g.fillStyle = '#f2eadb'; roundRect(g, x, y, Math.max(7, w * et.frac), barH, 7); g.fill();
-  g.strokeStyle = th.panelEdge; g.lineWidth = 1.5; roundRect(g, x, y, w, barH, 7); g.stroke();
+  const barH = 34;
+  g.fillStyle = '#16121a'; roundRect(g, x, y, w, barH, 8); g.fill();
+  g.fillStyle = '#f2eadb'; roundRect(g, x, y, Math.max(8, w * et.frac), barH, 8); g.fill();
+  g.strokeStyle = th.panelEdge; g.lineWidth = 1.5; roundRect(g, x, y, w, barH, 8); g.stroke();
   g.fillStyle = th.accent; g.fillRect(x + w / 2 - 1, y - 3, 2, barH + 6);
+  g.font = 'bold 18px Inter'; g.textBaseline = 'middle';
+  g.fillStyle = '#2a2224'; g.textAlign = 'left'; if (et.frac > 0.2) g.fillText('TRẮNG', x + 10, y + barH / 2 + 1);
+  g.fillStyle = '#e9e2d4'; g.textAlign = 'right'; if (et.frac < 0.8) g.fillText('ĐEN', x + w - 10, y + barH / 2 + 1);
+  g.textAlign = 'left'; g.textBaseline = 'top';
   y += barH + 10;
-  g.fillStyle = th.text; g.font = 'bold 46px Inter'; g.fillText(et.txt, x, y);
-  g.fillStyle = th.dim; g.font = '21px Inter'; g.textAlign = 'right';
-  const dsrc = showAfter ? done : null;
+  g.fillStyle = th.text; g.font = 'bold 48px Inter'; g.fillText(et.txt, x, y);
   const isMate = evNow && (evNow.mate || evNow.mated);
+  g.fillStyle = th.text; g.font = '26px Inter'; g.textAlign = 'right';
   // a forced mate is the information itself; a mate-in-1 search reports a meaningless max depth
-  if (dsrc && dsrc.depth_after && !isMate) g.fillText(`độ sâu ${dsrc.depth_after}`, x + w, y + 2);
-  if (dsrc && dsrc.win_white != null && !isMate) g.fillText(`Cơ hội thắng: Trắng ${dsrc.win_white}%`, x + w, y + 29);
-  if (dsrc && dsrc.tb) { g.fillStyle = th.accent; g.fillText(dsrc.tb, x + w, y + 29); }
-  g.textAlign = 'left'; y += 62;
-  if (showAfter && done) {
-    if (done.best_san && done.best_san !== done.san) { g.fillStyle = '#7fd69a'; fitText(g, `Engine đề xuất: ${done.best_san}`, x, y, w, 24, 'Inter', 'bold'); y += 33; }
-    else if (done.best_san) { g.fillStyle = '#7fd69a'; fitText(g, 'Engine: đây là nước tốt nhất ✓', x, y, w, 23, 'Inter', 'bold'); y += 33; }
-    if (done.motifs_vi && done.motifs_vi.length) { g.fillStyle = th.accent; fitText(g, 'Chiến thuật: ' + done.motifs_vi.join(', '), x, y, w, 23, 'Inter', 'bold'); y += 33; }
-    const lb = LABEL[done.mate ? 'mate' : done.label];
-    if (lb && done.label !== 'book') { g.fillStyle = lb.col; fitText(g, `${lb.vi} ${lb.sym}`, x, y, w, 25, 'Inter', 'bold'); y += 34; }
+  if (ref && ref.depth_after && !isMate) g.fillText(`độ sâu ${ref.depth_after}`, x + w, y - 2);
+  if (ref && ref.win_white != null && !isMate) g.fillText(`Trắng thắng ${ref.win_white}%`, x + w, y + 30);
+  if (ref && isMate) { g.fillStyle = th.accent; g.fillText(ref.mate ? 'Chiếu hết' : 'Chiếu hết bắt buộc', x + w, y + 14); }
+  g.textAlign = 'left'; y += 66;
+  if (ref) {
+    // the engine's choice in the same position, written with its own move number so it never reads as the next move
+    if (ref.best_san && ref.best_san !== ref.san) { g.fillStyle = '#7fd69a'; fitText(g, `Engine thích hơn: ${mvNo(ref)} ${ref.best_san}`, x, y, w, 26, 'Inter', 'bold'); y += 36; }
+    else if (ref.best_san && !(LABEL[ref.label] && ref.label !== 'book')) { g.fillStyle = '#7fd69a'; fitText(g, 'Engine: nước tốt nhất ✓', x, y, w, 26, 'Inter', 'bold'); y += 36; }
+    if (ref.motifs_vi && ref.motifs_vi.length) { g.fillStyle = th.accent; fitText(g, 'Chiến thuật: ' + ref.motifs_vi.join(', '), x, y, w, 25, 'Inter', 'bold'); y += 35; }
+    const lb = LABEL[ref.mate ? 'mate' : ref.label];
+    if (lb && ref.label !== 'book') { g.fillStyle = lb.col; fitText(g, `${lb.vi} ${lb.sym}`, x, y, w, 27, 'Inter', 'bold'); y += 38; }
   }
-  // analysis line block (clearly labelled as a variation)
+  const bottom = H - L.sub_h - 22;
+  // analysis line (clearly a variation) takes the graph's place while it is shown
   const pv = (bc.pv_blocks || []).find(b => t >= b.t0 && t <= b.t1);
-  if (pv && y < H - L.sub_h - 90) {
-    g.fillStyle = '#4aa8ff'; g.font = 'bold 18px Inter'; g.fillText('BIẾN PHÂN TÍCH (chưa xảy ra)', x, y); y += 26;
-    g.fillStyle = '#9fd0ff'; fitText(g, pv.text, x, y, w, 22, '"JetBrains Mono"', ''); y += 30;
-  }
-  // result card at the end
   const res = (bc.cards || []).find(cd => t >= cd.t0 && t <= cd.t1);
-  if (res) {
+  if (pv && !res) {
+    const py = Math.max(y + 6, bottom - 104);
+    g.fillStyle = '#4aa8ff'; g.font = 'bold 20px Inter'; g.fillText('BIẾN PHÂN TÍCH (chưa xảy ra)', x, py);
+    g.fillStyle = '#9fd0ff'; fitText(g, pv.text, x, py + 32, w, 25, '"JetBrains Mono"', '');
+  } else if (res) {
     const a = clamp((t - res.t0) / 0.4) * clamp((res.t1 - t) / 0.4);
-    const ry2 = H - L.sub_h - 150;
-    g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(0,0,0,0.55)'; roundRect(g, x - 8, ry2, w + 16, 122, 10); g.fill();
-    g.strokeStyle = th.accent; g.lineWidth = 2; roundRect(g, x - 8, ry2, w + 16, 122, 10); g.stroke();
-    g.fillStyle = th.accent; g.textAlign = 'center'; fitText(g, res.title, x + w / 2, ry2 + 14, w, 38, th.titleFont, 'bold', 'center');
-    g.fillStyle = th.text; fitText(g, res.sub || '', x + w / 2, ry2 + 70, w, 22, 'Inter', '', 'center');
+    const ry2 = bottom - 128;
+    g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(0,0,0,0.55)'; roundRect(g, x - 8, ry2, w + 16, 128, 10); g.fill();
+    g.strokeStyle = th.accent; g.lineWidth = 2; roundRect(g, x - 8, ry2, w + 16, 128, 10); g.stroke();
+    g.fillStyle = th.accent; fitText(g, res.title, x + w / 2, ry2 + 14, w, 40, th.titleFont, 'bold', 'center');
+    g.fillStyle = th.text; fitText(g, res.sub || '', x + w / 2, ry2 + 74, w, 25, 'Inter', '', 'center');
     g.restore();
+  } else if (bottom - (y + 8) >= 110) {
+    // eval history of the moves already played fills the rest of the panel (nothing about later moves is shown)
+    evalGraph(g, t, x, y + 8, w, Math.min(210, bottom - (y + 8)));
   }
-  // eval history of the moves already played (the axis grows with the game: nothing about later moves is shown)
-  const gy = H - L.sub_h - 150;
-  if (!res && y < gy - 6) evalGraph(g, t, x, gy, w, 116);
 }
 function evalGraph(g, t, x, y, w, h) {
   const { th, bc } = S;
   const played = bc.events.filter(e => e.impact_time <= t);
   const pts = [evalText(bc.eval_start).frac, ...played.map(e => evalText(e.eval_after).frac)];
-  g.fillStyle = th.accent; g.font = 'bold 18px Inter'; g.textAlign = 'left'; g.textBaseline = 'top';
+  g.fillStyle = th.accent; g.font = 'bold 20px Inter'; g.textAlign = 'left'; g.textBaseline = 'top';
   g.fillText('DIỄN BIẾN ĐÁNH GIÁ', x, y);
-  const gy = y + 26, gh = h - 26;
+  const gy = y + 30, gh = h - 30;
   g.fillStyle = 'rgba(0,0,0,0.28)'; roundRect(g, x, gy, w, gh, 6); g.fill();
   g.strokeStyle = th.panelEdge; g.globalAlpha = 0.6; g.lineWidth = 1; roundRect(g, x, gy, w, gh, 6); g.stroke(); g.globalAlpha = 1;
   g.fillStyle = th.panelEdge; g.globalAlpha = 0.5; g.fillRect(x + 4, gy + gh / 2, w - 8, 1); g.globalAlpha = 1;
@@ -479,8 +512,8 @@ function evalGraph(g, t, x, y, w, h) {
   g.strokeStyle = '#f2eadb'; g.lineWidth = 2.2; g.stroke();
   const last = pts[pts.length - 1];
   g.fillStyle = th.accent; g.beginPath(); g.arc(X(pts.length - 1), Y(last), 4.5, 0, Math.PI * 2); g.fill();
-  g.fillStyle = th.dim; g.font = '18px Inter'; g.textAlign = 'right';
-  g.fillText('Trắng', x + w - 8, gy + 6); g.fillText('Đen', x + w - 8, gy + gh - 24); g.textAlign = 'left';
+  g.font = 'bold 20px Inter'; g.textAlign = 'right'; g.textBaseline = 'top';
+  g.fillStyle = '#f2eadb'; g.fillText('▲ Trắng   ▼ Đen', x + w, y); g.textAlign = 'left';
 }
 function hr(g, x, y, w, th) { g.fillStyle = th.panelEdge; g.globalAlpha = 0.5; g.fillRect(x, y, w, 1); g.globalAlpha = 1; }
 function fitText(g, s, x, y, w, size, font, weight, align = 'left') {
@@ -497,11 +530,11 @@ function subtitle(g, t) {
   const sy = H - L.sub_h;
   g.save();
   // small brand at the left of the bar
-  g.fillStyle = th.accent; g.font = `bold 18px ${th.titleFont}`; g.textAlign = 'left'; g.textBaseline = 'middle';
+  g.fillStyle = th.accent; g.font = `bold 24px ${th.titleFont}`; g.textAlign = 'left'; g.textBaseline = 'middle';
   g.fillText(bc.meta.brand || 'CỜ VUA ĐẤU TRƯỜNG', 26, sy + L.sub_h / 2 + 2);
   S.subStat = null;
   if (cap) {
-    const a = clamp((t - cap.t0) / 0.15) * clamp((cap.t1 - t) / 0.15);
+    const a = clamp((t - cap.t0) / 0.08) * clamp((cap.t1 - t) / 0.08);
     g.globalAlpha = a; g.fillStyle = th.text; g.textAlign = 'center'; g.textBaseline = 'middle';
     const maxW = W - 2 * 290;
     let fs = 50; const lines = wrap(g, cap.text, maxW, fs);
@@ -509,9 +542,30 @@ function subtitle(g, t) {
     while (ls.length > 2 && fs > 44) { fs -= 2; ls = wrap(g, cap.text, maxW, fs); }   // V3 spec: 42-54 px, max 2 lines
     S.subStat = { size: fs, lines: ls.length, chars: cap.text.length };
     g.font = `600 ${fs}px Inter`;
+    const lh = fs * 1.18, y0 = sy + L.sub_h / 2 - (ls.length - 1) * lh / 2;
+    // dark outline + soft shadow: readable on any frame, not only on the dark bar
+    g.lineJoin = 'round'; g.strokeStyle = 'rgba(0,0,0,0.9)'; g.lineWidth = 6;
+    ls.forEach((ln, i) => g.strokeText(ln, W / 2, y0 + i * lh));
     g.shadowColor = 'rgba(0,0,0,0.8)'; g.shadowBlur = 6;
-    const lh = fs * 1.18, y0 = sy + L.sub_h / 2 - (ls.length - 1) * lh / 2 + 3;
     ls.forEach((ln, i) => g.fillText(ln, W / 2, y0 + i * lh));
+  } else {
+    // no narration at this instant: the bar names the move on the board (a caption of the picture, styled apart
+    // from spoken subtitles: smaller, accent colour, move number first)
+    const ev = shownEvent(t);
+    if (ev) {
+      const a = clamp((t - (ev.start_time ?? 0)) / 0.3);
+      const num = `${Math.ceil(ev.ply / 2)}${ev.color === 'w' ? '.' : '...'} ${ev.san}`;
+      // a move ticker at the right edge (label + notation box), styled apart from the centred spoken subtitles
+      g.globalAlpha = a; g.textBaseline = 'middle';
+      const yy = sy + L.sub_h / 2;
+      g.font = '700 30px Inter'; const wn = g.measureText(num).width;
+      g.font = '500 28px Inter'; const wv = g.measureText(ev.vi).width;
+      const bw = wn + wv + 56, bx = W - 26 - bw;
+      g.fillStyle = 'rgba(0,0,0,0.35)'; roundRect(g, bx, yy - 26, bw, 52, 10); g.fill();
+      g.strokeStyle = th.panelEdge; g.lineWidth = 1.5; roundRect(g, bx, yy - 26, bw, 52, 10); g.stroke();
+      g.textAlign = 'left'; g.fillStyle = th.accent; g.font = '700 30px Inter'; g.fillText(num, bx + 18, yy + 1);
+      g.fillStyle = th.dim; g.font = '500 28px Inter'; g.fillText(ev.vi, bx + 38 + wn, yy + 1);
+    }
   }
   g.restore();
 }

@@ -68,6 +68,11 @@ export function pieceImage(type, color, size, theme) {
   const grad = g.createLinearGradient(20, 10, 80, 92);
   grad.addColorStop(0, pal.light); grad.addColorStop(0.55, pal.mid); grad.addColorStop(1, pal.dark);
   g.lineJoin = 'round'; g.lineCap = 'round';
+  if (!white) {
+    // black pieces: a light halo under the gold outline keeps the silhouette on dark squares at phone size
+    g.strokeStyle = 'rgba(244,232,196,0.92)'; g.lineWidth = 8.5;
+    for (const d of P.body) g.stroke(new Path2D(d));
+  }
   for (const d of P.body) {
     const p = new Path2D(d);
     g.fillStyle = grad; g.fill(p);
