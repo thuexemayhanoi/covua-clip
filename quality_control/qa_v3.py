@@ -1,14 +1,24 @@
-"""V3 broadcast QA: 15 categories, each must reach 8.5. Nothing is marked PASS without a measurement.
+"""V3 broadcast QA: 15 categories against the acceptance profile in config/default.json (qa_v3.profile).
+Nothing is marked PASS without a measurement.
 
-    python -m quality_control.qa_v3 --ep V3S01 [--video out/V3S01.mp4] [--vision 1]
+    python -m quality_control.qa_v3 --ep V3S01 --game HIST_OPERA [--video out/V3S01.mp4] [--vision 1] [--profile basic]
+
+Profiles (config/default.json, qa_v3.profiles):
+  basic         V3 BASIC PRODUCTION, set by the repo owner on 2026-12-17: mean of the 15 scores >= 7.5; 3D characters,
+                combat and camera >= 6; lighting >= 6.5; 2D board and subtitles >= 8; every other category >= 7
+  broadcast     the earlier target, 8.5 in every category; still reported for every run, kept for V4
+Neither profile relaxes a gate: move legality, the game record against its sources, 3D/2D sync (1 frame), audio/picture
+sync (EBU R37), loudness, layout, contrast and the technical container checks must all pass in both.
 
 Every category has
-  gates         measured checks (pass/fail with the numbers), from the timeline, the render stats and ffmpeg
+  gates         measured checks (pass/fail with the numbers), from the timeline, the render stats, ffmpeg and the audio
   score         0-10 from an independent judge (Claude vision on frames sampled by rule, never hand-picked),
-                or from a written rubric over measured facts (history), or null when nothing can measure it
-  pass          True only if every gate passes and score >= 8.5; False if a gate fails or score < 8.5;
-                None (UNCHECKED) when the score could not be measured
-Verdict: PASS only when all 15 pass; FAIL when any fails; otherwise INCOMPLETE.
+                or from a written rubric over measured facts (history and game record; sound and voice, measured on
+                the real audio by quality_control/audio_v3.py), or null when nothing can measure it
+  pass          True only if every gate passes and score >= the profile minimum; False if a gate fails or the score is
+                under it; None (UNCHECKED) when the score could not be measured
+Verdict: PASS only when all 15 pass, the mean reaches the profile mean and the technical checks pass; FAIL when any
+fails; otherwise INCOMPLETE.
 
 Frame sampling for the judge (fixed rule): 0.15 s after every capture impact (up to 4, in order), plus 4 frames
 evenly spaced over the video, at 960 px; 2 of the even frames again at 854x480 (phone landscape / 480p).
@@ -27,8 +37,40 @@ from quality_control import qa as Q
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "work"
-THRESHOLD = 8.5
+THRESHOLD = 8.5          # the "broadcast" profile; acceptance uses the profile named in config (see profile())
 FPS = 30
+
+
+def profile(name: str | None = None) -> dict:
+    cfg = json.loads((ROOT / "config" / "default.json").read_text()).get("qa_v3", {})
+    name = name or cfg.get("profile", "broadcast")
+    prof = cfg.get("profiles", {}).get(name) or {"label": "broadcast", "mean_min": None, "default_min": THRESHOLD, "min": {}}
+    return {"name": name, **prof}
+
+
+def minimum(prof: dict, key: str) -> float:
+    return float(prof.get("min", {}).get(key, prof["default_min"]))
+
+
+def verdict_for(cats: dict, prof: dict, tech_fail: list[str]) -> dict:
+    """Apply one acceptance profile to the measured categories (scores and gates are the same for every profile)."""
+    res = {}
+    for k, c in cats.items():
+        lim = minimum(prof, k)
+        if any(v is False for v in c["gates"].values()) or (c["score"] is not None and c["score"] < lim):
+            res[k] = False
+        elif c["score"] is None or any(v is None for v in c["gates"].values()):
+            res[k] = None
+        else:
+            res[k] = True
+    scores = [c["score"] for c in cats.values() if c["score"] is not None]
+    mean = round(sum(scores) / len(scores), 2) if len(scores) == len(cats) else None
+    mean_ok = None if mean is None else (True if prof.get("mean_min") is None else mean >= prof["mean_min"])
+    failed = [k for k, v in res.items() if v is False] + tech_fail + (["mean"] if mean_ok is False else [])
+    unchecked = [k for k, v in res.items() if v is None] + (["mean"] if mean_ok is None else [])
+    return {"profile": prof["name"], "label": prof.get("label"), "mean": mean, "mean_min": prof.get("mean_min"),
+            "minimums": {k: minimum(prof, k) for k in cats}, "category_pass": res, "failed": failed, "unchecked": unchecked,
+            "verdict": "FAIL" if failed else ("INCOMPLETE" if unchecked else "PASS")}
 
 CATEGORIES = [
     ("board_2d", "2D Board Readability"), ("characters_3d", "3D Character Quality"), ("combat", "Combat Animation"),
@@ -220,9 +262,66 @@ def gate_engine(an: dict, tl: dict) -> dict:
             "pass": shown_ok and bool(nodes)}
 
 
-def gate_history(game_id: str) -> dict:
+def _source_moves(game_id: str, an: dict) -> dict:
+    """The game record the episode must reproduce, checked against its own provenance:
+    a historical game against the verification record (moves_sha256 over UCI or SAN, as legends.py / the HIST
+    archive wrote it); an engine game against its tournament record (canonical_sha over start FEN + UCI)."""
+    vp = ROOT / "historical_archive" / "verification" / f"{game_id}.json"
+    gp = ROOT / "evidence" / "games" / f"{game_id}.json"
+    b = chess.Board(an["start_fen"])
+    sans = []
+    for u in an["moves"]:
+        mv = chess.Move.from_uci(u)
+        if mv not in b.legal_moves:
+            return {"kind": "unknown", "pass": False, "error": f"illegal move {u} in the analysis"}
+        sans.append(b.san(mv))
+        b.push(mv)
+    out = {"plies": len(an["moves"]), "final_fen": b.fen(), "result": an.get("meta", {}).get("result")}
+    if vp.exists():
+        import hashlib
+        v = json.loads(vp.read_text())
+        shas = {hashlib.sha256(" ".join(x).encode()).hexdigest() for x in (an["moves"], sans)}
+        out.update(kind="historical", record=str(vp.relative_to(ROOT)), level=v.get("verification_level"),
+                   sha_matches=v.get("moves_sha256") in shas, legal=(v.get("legality") or {}).get("legal", True))
+        out["pass"] = out["sha_matches"] and out["legal"] is not False
+    elif gp.exists():
+        from chess_engine.match import canonical_sha
+        rec = json.loads(gp.read_text())
+        played = [m for m in rec["moves"] if not m.get("not_played_flag_fell")]
+        same = [m["uci"] for m in played] == an["moves"] and rec["start_fen"] == an["start_fen"]
+        sha_ok = canonical_sha(played, rec["start_fen"]) == rec.get("record_sha256")
+        term = rec.get("termination")
+        end_ok = True
+        if term == "checkmate":
+            end_ok = b.is_checkmate() and rec.get("result") == ("1-0" if b.turn == chess.BLACK else "0-1")
+        out.update(kind="engine_game", record=str(gp.relative_to(ROOT)), same_moves=same, sha_matches=sha_ok,
+                   uci_log_sha256=rec.get("uci_log_sha256"), termination=term, ending_consistent=end_ok)
+        out["pass"] = same and sha_ok and end_ok and bool(rec.get("uci_log_sha256"))
+    else:
+        out.update(kind="unknown", pass_none="no verification or tournament record")
+        out["pass"] = None
+    return out
+
+
+def gate_record(game_id: str, an: dict, tl: dict) -> dict:
+    """Biên bản: the episode's moves are exactly the source record's moves at the same plies."""
+    src = _source_moves(game_id, an)
+    wrong = [e["ply"] for e in tl["events"] if e["ply"] > len(an["moves"]) or an["moves"][e["ply"] - 1] != e["uci"]]
+    plies = [e["ply"] for e in tl["events"]]
+    contiguous = plies == list(range(plies[0], plies[-1] + 1)) if plies else False
+    full = bool(plies) and plies[0] == 1 and plies[-1] == len(an["moves"])
+    return {"source": src, "episode_plies": [plies[0], plies[-1]] if plies else None, "full_game": full,
+            "contiguous": contiguous, "moves_differing_from_record": wrong,
+            "pass": (src.get("pass") is True) and not wrong and contiguous if src.get("pass") is not None else None}
+
+
+def gate_history(game_id: str, record: dict | None = None) -> dict:
     p = ROOT / "historical_archive" / "verification" / f"{game_id}.json"
     if not p.exists():
+        if record and record.get("source", {}).get("kind") == "engine_game":
+            # an engine game has no history to verify: the record itself is the fact sheet (moves, hash, UCI log)
+            return {"level": "engine_record", "record": record["source"]["record"], "facts_verified": "n/a",
+                    "pass": record.get("pass")}
         return {"pass": None, "note": "no verification record"}
     v = json.loads(p.read_text())
     facts = v.get("facts", [])
@@ -232,11 +331,13 @@ def gate_history(game_id: str) -> dict:
 
 
 def gate_audio(video: Path, ep_id: str) -> dict:
-    loud = Q.check_loudness(video)
+    """Sound and voice measured on the real audio (quality_control/audio_v3.py)."""
+    from quality_control import audio_v3
+    m = audio_v3.measure(ep_id, video)
     man = json.loads((WORK / "episodes" / ep_id / "tts" / "manifest.json").read_text())
-    rates = [v.get("rate") for v in man.values() if v.get("rate")]
-    return {"loudness": loud, "tts_words_per_s": [min(rates), max(rates)] if rates else None,
-            "voice": "VieNeu-TTS v3 Turbo (Apache-2.0), preset 'Thiện Minh'", "pass": loud.get("pass")}
+    voice_name = next(iter(man.values()), {}).get("voice")
+    m["voice"]["tts"] = f"VieNeu-TTS v3 Turbo (Apache-2.0), preset '{voice_name}'"
+    return m
 
 
 # ------------------------------------------------------------------ independent judge
@@ -312,57 +413,64 @@ def judge(video: Path, ep_id: str, tl: dict, battle: dict) -> dict:
 
 
 # ------------------------------------------------------------------ report
-def run(ep_id: str, video: Path, game_id: str, vision: bool = True) -> dict:
+def run(ep_id: str, video: Path, game_id: str, vision: bool = True, profile_name: str | None = None) -> dict:
     v3 = WORK / "episodes" / ep_id / "v3"
     tl = json.loads((v3 / "timeline.json").read_text())
     ui = json.loads((v3 / "ui.json").read_text())
     battle = json.loads((v3 / "battle.json").read_text())
     an = json.loads((ROOT / "evidence" / "analysis" / f"{game_id}.json").read_text())
     tech = {"container": Q.check_container(video, "long", ui["duration"]), "black_freeze": Q.check_black_freeze(video)}
+    rec = gate_record(game_id, an, tl)
+    audio = gate_audio(video, ep_id)
     g = {
-        "moves": gate_moves(tl), "sync": gate_sync(ep_id, tl, ui), "subtitles": gate_subtitles(ep_id, ui),
+        "moves": gate_moves(tl), "record": rec, "sync": gate_sync(ep_id, tl, ui), "subtitles": gate_subtitles(ep_id, ui),
         "commentary": gate_commentary(ep_id, tl, an), "layout": gate_layout(ui), "contrast": gate_contrast(ui["theme"]),
         "spoilers": gate_spoilers(ui, tl), "camera": gate_camera(battle), "engine": gate_engine(an, tl),
-        "history": gate_history(game_id), "audio": gate_audio(video, ep_id),
+        "history": gate_history(game_id, rec),
+        "loudness": {"pass": audio["sound"]["gates"]["loudness"], **audio["sound"]["loudness"]},
+        "av_sync": {"pass": audio["sound"]["gates"]["sfx_sync"], "lead_ms_max": 40, "lag_ms_max": 60, "rule": "EBU R37",
+                    "captures": audio["sound"]["sfx"]},
+        "no_clipping": {"pass": audio["sound"]["gates"]["no_clipping"], "clipped_samples": audio["sound"]["clipped_samples"]},
+        "voice_lines": {"pass": all(v is not False for v in audio["voice"]["gates"].values())
+                        if None not in audio["voice"]["gates"].values() else None, **audio["voice"]["gates"],
+                        "overlaps": audio["voice"]["overlaps"]},
     }
     gates_for = {
         "board_2d": ["moves", "contrast", "layout"], "characters_3d": [], "combat": ["sync"], "camera": ["camera"],
         "lighting": [], "match_info": ["spoilers"], "composition": ["layout"], "mobile": ["layout"],
-        "commentary": ["commentary"], "sound": ["audio"], "voice": ["audio"], "subtitles": ["subtitles"],
-        "history": ["history"], "engine": ["engine"], "editing": ["sync", "camera"],
+        "commentary": ["commentary"], "sound": ["loudness", "av_sync", "no_clipping"], "voice": ["voice_lines"],
+        "subtitles": ["subtitles"], "history": ["record", "history"], "engine": ["engine"], "editing": ["sync", "camera"],
     }
     jd = judge(video, ep_id, tl, battle) if vision else {"skipped": "vision disabled"}
     cats = {}
     for key, name in CATEGORIES:
         gl = {k: g[k]["pass"] for k in gates_for[key]}
-        if key in ("container",):
-            continue
-        gate_fail = any(v is False for v in gl.values())
-        gate_unk = any(v is None for v in gl.values())
+        issues = ((jd.get("scores") or {}).get(key) or {}).get("issues", [])
         if key == "history":
-            # rubric over measured facts: two independent sources identical and every on-screen fact quoted -> 10
-            h = g["history"]
-            score, src = (10.0 if h.get("pass") else (5.0 if h.get("pass") is False else None)), "rubric"
+            # rubric over measured facts: the record matches its sources, and (historical games) two independent
+            # sources are identical and every on-screen fact is quoted -> 10; a failed check -> 5
+            ok = [g["record"].get("pass"), g["history"].get("pass")]
+            score = 5.0 if False in ok else (None if None in ok else 10.0)
+            src = "rubric"
         elif key in ("sound", "voice"):
-            score, src = None, None   # the judge cannot hear; only the technical gates are measured
+            score, src = audio[key]["score"], ("rubric_measured_audio" if audio[key]["score"] is not None else None)
+            issues = audio[key]["penalties"]
         else:
             js = (jd.get("scores") or {}).get(key)
             score, src = (js["score"], "claude_vision") if js else (None, None)
-        if gate_fail or (score is not None and score < THRESHOLD):
-            p = False
-        elif score is None or gate_unk:
-            p = None
-        else:
-            p = True
-        cats[key] = {"name": name, "score": score, "score_source": src, "gates": gl, "pass": p,
-                     "issues": ((jd.get("scores") or {}).get(key) or {}).get("issues", [])}
+        cats[key] = {"name": name, "score": score, "score_source": src, "gates": gl, "issues": issues}
     tech_fail = [k for k, v in tech.items() if v.get("pass") is False]
-    failed = [k for k, c in cats.items() if c["pass"] is False] + tech_fail
-    unchecked = [k for k, c in cats.items() if c["pass"] is None]
-    verdict = "FAIL" if failed else ("INCOMPLETE" if unchecked else "PASS")
-    rep = {"id": ep_id, "video": str(video.relative_to(ROOT)), "threshold": THRESHOLD, "technical": tech, "gates": g,
-           "judge": {k: v for k, v in jd.items() if k != "scores"}, "categories": cats, "failed": failed,
-           "unchecked": unchecked, "verdict": verdict}
+    prof = profile(profile_name)
+    verdicts = {name: verdict_for(cats, profile(name), tech_fail) for name in ("basic", "broadcast")}
+    verdicts[prof["name"]] = verdict_for(cats, prof, tech_fail)
+    acc = verdicts[prof["name"]]
+    for k, c in cats.items():
+        c["min"] = acc["minimums"][k]
+        c["pass"] = acc["category_pass"][k]
+    rep = {"id": ep_id, "game_id": game_id, "video": str(video.relative_to(ROOT)), "profile": prof, "technical": tech,
+           "gates": g, "audio": audio, "judge": {k: v for k, v in jd.items() if k != "scores"}, "categories": cats,
+           "mean": acc["mean"], "failed": acc["failed"], "unchecked": acc["unchecked"], "verdict": acc["verdict"],
+           "profiles": verdicts}
     Q.QA_DIR.mkdir(parents=True, exist_ok=True)
     (Q.QA_DIR / f"{ep_id}_v3.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1))
     return rep
@@ -374,12 +482,15 @@ def main() -> None:
     ap.add_argument("--game", required=True)
     ap.add_argument("--video")
     ap.add_argument("--vision", type=int, default=1)
+    ap.add_argument("--profile")
     a = ap.parse_args()
     video = Path(a.video) if a.video else ROOT / "out" / f"{a.ep}.mp4"
-    rep = run(a.ep, video, a.game, bool(a.vision))
-    print(json.dumps({k: rep[k] for k in ("verdict", "failed", "unchecked")}, ensure_ascii=False))
+    rep = run(a.ep, video, a.game, bool(a.vision), a.profile)
+    print(json.dumps({k: rep[k] for k in ("verdict", "mean", "failed", "unchecked")}, ensure_ascii=False))
     for k, c in rep["categories"].items():
-        print(f"{c['name']:<24} score={c['score']} src={c['score_source']} gates={c['gates']} pass={c['pass']}")
+        print(f"{c['name']:<24} score={c['score']} min={c['min']} src={c['score_source']} gates={c['gates']} pass={c['pass']}")
+    for name, v in rep["profiles"].items():
+        print(f"profile {name}: {v['verdict']} mean={v['mean']} failed={v['failed']}")
 
 
 if __name__ == "__main__":

@@ -222,20 +222,28 @@ def qa_report() -> str:
 
 # --------------------------------------------------------------------------- QA V3
 def qa_v3_report() -> str:
-    """V3 broadcast QA: 15 categories, each needs >= threshold with its measured gates passing. Copied from evidence."""
+    """V3 broadcast QA: 15 categories against the acceptance profile in config, measured gates passing. Copied from evidence."""
     files = sorted(glob.glob(str(EV / "qa" / "*_v3.json")))
     L = ["# V3_QA_REPORT — kiểm định Cinematic Chess Broadcast", "",
          f"Sinh tự động bởi `python studio.py report` lúc {_now()} từ `evidence/qa/*_v3.json` "
-         "(do `python -m quality_control.qa_v3` ghi). Không sửa tay. Một hạng mục chỉ đạt khi điểm ≥ ngưỡng **và** "
-         "mọi phép đo đi kèm đều đạt; hạng mục chưa đo được ghi `null`, không tính là đạt.", ""]
+         "(do `python -m quality_control.qa_v3` ghi). Không sửa tay. Một hạng mục chỉ đạt khi điểm ≥ mức tối thiểu của "
+         "chuẩn nghiệm thu **và** mọi phép đo đi kèm đều đạt; hạng mục chưa đo được ghi `null`, không tính là đạt.", "",
+         "Chuẩn nghiệm thu đang dùng là **V3 BASIC PRODUCTION** (chủ repo duyệt 2026-12-17, `config/default.json` → `qa_v3`): "
+         "điểm trung bình 15 hạng mục ≥ 7,5; nhân vật 3D, chiến đấu, máy quay ≥ 6; ánh sáng ≥ 6,5; bàn 2D và phụ đề ≥ 8; "
+         "các hạng mục còn lại ≥ 7. Mọi phép đo (luật cờ, biên bản, đồng bộ 3D/2D 1 khung, đồng bộ tiếng/hình EBU R37, "
+         "âm lượng, bố cục, tương phản, kỹ thuật) phải đạt, không nới. Cột \"Chuẩn 8,5\" ghi kết luận theo mục tiêu "
+         "phát sóng cũ, giữ để theo dõi cho V4.", ""]
     if not files:
         return "\n".join(L + ["Chưa có sản phẩm V3 nào được kiểm định."])
-    L += ["| Sản phẩm | Kết luận | Ngưỡng | Hạng mục trượt | Chưa đo | Giám khảo hình ảnh |", "|---|---|---|---|---|---|"]
+    L += ["| Sản phẩm | Ván | Kết luận | Chuẩn | Điểm TB | Hạng mục trượt | Chưa đo | Chuẩn 8,5 | Giám khảo hình ảnh |",
+          "|---|---|---|---|---|---|---|---|---|"]
     for p in files:
         q = _load(p)
         j = q.get("judge") or {}
-        L.append(f"| {q.get('id')} | **{q.get('verdict')}** | {q.get('threshold')} | {len(q.get('failed') or [])} | "
-                 f"{len(q.get('unchecked') or [])} | {j.get('model', '—')} |")
+        prof = (q.get("profile") or {}).get("name", f"ngưỡng {q.get('threshold')}")
+        bc = ((q.get("profiles") or {}).get("broadcast") or {}).get("verdict", "—")
+        L.append(f"| {q.get('id')} | {q.get('game_id', '—')} | **{q.get('verdict')}** | {prof} | {q.get('mean', '—')} | "
+                 f"{', '.join(q.get('failed') or []) or '—'} | {', '.join(q.get('unchecked') or []) or '—'} | {bc} | {j.get('model', '—')} |")
     for p in files:
         q = _load(p)
         j = q.get("judge") or {}
@@ -244,13 +252,14 @@ def qa_v3_report() -> str:
               "(0,15 s sau tối đa 4 cú va chạm + 4 khung chia đều ở 960 px + 2 khung 854×480), "
               f"chi phí ${j.get('cost_usd') or 0:.4f}.", "",
               f"Nhận xét chung: {j.get('summary', '—')}", "",
-              "| # | Hạng mục | Điểm | Nguồn điểm | Phép đo | Đạt | Vấn đề chính |", "|---|---|---|---|---|---|---|"]
+              "| # | Hạng mục | Điểm | Tối thiểu | Nguồn điểm | Phép đo | Đạt | Vấn đề chính |", "|---|---|---|---|---|---|---|---|"]
         for i, (k, c) in enumerate((q.get("categories") or {}).items(), 1):
             gates = ", ".join(f"{g}{'✅' if v else ('⏭️' if v is None else '❌')}" for g, v in (c.get("gates") or {}).items()) or "—"
             ok = c.get("pass")
             iss = "; ".join((c.get("issues") or [])[:2]) or "—"
             sc = c.get("score")
-            L.append(f"| {i} | {c.get('name')} | {sc if sc is not None else 'null'} | {c.get('score_source', '—')} | {gates} | "
+            L.append(f"| {i} | {c.get('name')} | {sc if sc is not None else 'null'} | {c.get('min', q.get('threshold'))} | "
+                     f"{c.get('score_source', '—')} | {gates} | "
                      f"{'✅' if ok else ('⏭️' if ok is None else '❌')} | {iss} |")
         L += ["", "### Phép đo (gate)", "", "| Phép đo | Đạt | Chi tiết |", "|---|---|---|"]
         for name, g in (q.get("gates") or {}).items():
@@ -263,7 +272,35 @@ def qa_v3_report() -> str:
             det = {k: v for k, v in g.items() if k != "pass" and not isinstance(v, (list, dict))}
             L.append(f"| tech.{name} | {'✅' if ok else ('⏭️' if ok is None else '❌')} | "
                      + "; ".join(f"{k}={v}" for k, v in list(det.items())[:6]) + " |")
+        L += _audio_section(q.get("audio"))
     return "\n".join(L)
+
+
+def _audio_section(a: dict | None) -> list[str]:
+    """Sound and voice measured on the real audio (quality_control/audio_v3.py)."""
+    if not a:
+        return []
+    s, v = a.get("sound") or {}, a.get("voice") or {}
+    st = s.get("stems") or {}
+    L = ["", "### Âm thanh và giọng đọc (đo trên âm thanh thật của video)", "",
+         f"- Âm lượng: {s.get('loudness', {}).get('integrated_lufs')} LUFS, đỉnh {s.get('loudness', {}).get('true_peak_dbtp')} dBTP, "
+         f"dải {s.get('loudness', {}).get('lra')} LU; mẫu chạm trần: {s.get('clipped_samples')}.",
+         f"- Nhạc nghe được {st.get('music_audible_pct')} % thời lượng; nền giảm {st.get('ducking_db')} dB khi có lời; "
+         f"giọng cao hơn nền (trung vị) {st.get('voice_to_bed_db_median')} dB. Khoảng lặng > 3 s: {s.get('silence_gaps') or 'không'}.",
+         f"- Điểm âm thanh {s.get('score')} (trừ: {'; '.join(s.get('penalties') or []) or 'không'}).",
+         f"- Giọng đọc: nhận dạng lại bằng `{v.get('asr_model')}` trên bản trộn cuối, độ khớp trung vị "
+         f"{v.get('asr_accuracy_median')}, trung bình {v.get('asr_accuracy_mean')}; câu dưới 0,5: {v.get('lines_below_half') or 'không'}; "
+         f"tốc độ ngoài 2,5–6 âm tiết/s: {v.get('rate_outside') or 'không'}; chồng câu: {v.get('overlaps') or 'không'}.",
+         f"- Điểm giọng đọc {v.get('score')} (trừ: {'; '.join(v.get('penalties') or []) or 'không'}).", "",
+         "| Nước | Va chạm (s) | Tiếng va chạm | Lệch (ms) | Trong chuẩn EBU R37 |", "|---|---|---|---|---|"]
+    for r in s.get("sfx") or []:
+        L.append(f"| {r.get('ply')} | {r.get('t')} | {'có' if r.get('found') else 'không thấy'} ({r.get('rise_db')} dB) | "
+                 f"{r.get('offset_ms')} | {'✅' if r.get('in_sync') else '❌'} |")
+    worst = sorted((l for l in v.get("lines") or [] if "accuracy" in l), key=lambda l: l["accuracy"])[:5]
+    if worst:
+        L += ["", "Năm câu nhận dạng kém nhất (kịch bản → máy nghe được):", "", "| Câu | Độ khớp | Kịch bản | Nghe được |", "|---|---|---|---|"]
+        L += [f"| {l['id']} | {l['accuracy']} | {l['ref']} | {l.get('asr', '')} |" for l in worst]
+    return L
 
 
 # --------------------------------------------------------------------------- V3 benchmark

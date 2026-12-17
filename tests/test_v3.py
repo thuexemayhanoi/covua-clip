@@ -1,10 +1,14 @@
 """V3 broadcast invariants that need no browser: master timeline sync rules, camera angle choice, QA gates."""
+import json
+from pathlib import Path
+
 import chess
 
 from cinematic_engine import broadcast as B
 from cinematic_engine import episode as E
 from quality_control import qa_v3 as Q3
 
+ROOT = Path(__file__).resolve().parents[1]
 START = chess.STARTING_FEN
 # 1.e4 e5 2.Bc4 Nc6 3.Qh5 Nf6 4.Qxf7# : quiet moves, a queen capture with mate
 UCIS = ["e2e4", "e7e5", "f1c4", "b8c6", "d1h5", "g8f6", "h5f7"]
@@ -85,3 +89,93 @@ def test_hold_captions_joins_sentence_pairs_and_bridges_pauses():
     assert out[1]["t1"] == 5.0                        # a 4 s pause is not bridged
     assert out[-1]["t1"] == 13.8                      # the last cue stays to the end
     assert hold_captions([], 5.0) == []
+
+
+# ------------------------------------------------------------------ V3 BASIC acceptance + real audio checks
+def _cats(**scores):
+    from quality_control.qa_v3 import CATEGORIES
+    return {k: {"score": scores.get(k, 8.0), "gates": {"g": True}} for k, _ in CATEGORIES}
+
+
+def test_basic_profile_minimums_and_mean():
+    prof = Q3.profile("basic")
+    assert Q3.minimum(prof, "characters_3d") == 6.0 and Q3.minimum(prof, "lighting") == 6.5
+    assert Q3.minimum(prof, "board_2d") == 8.0 and Q3.minimum(prof, "subtitles") == 8.0
+    assert Q3.minimum(prof, "commentary") == 7.0 and prof["mean_min"] == 7.5
+    ok = Q3.verdict_for(_cats(characters_3d=6.0, combat=6.2, camera=6.1, lighting=6.5), prof, [])
+    assert ok["verdict"] == "PASS"
+    low3d = Q3.verdict_for(_cats(characters_3d=5.9), prof, [])
+    assert low3d["verdict"] == "FAIL" and "characters_3d" in low3d["failed"]
+    board = Q3.verdict_for(_cats(board_2d=7.9), prof, [])
+    assert "board_2d" in board["failed"]
+    mean = Q3.verdict_for(_cats(**{k: 7.0 for k, _ in Q3.CATEGORIES}), prof, [])
+    assert mean["failed"] == ["board_2d", "subtitles", "mean"]
+
+
+def test_basic_profile_never_relaxes_gates_or_unmeasured():
+    prof = Q3.profile("basic")
+    c = _cats()
+    c["combat"]["gates"] = {"sync": False}
+    assert "combat" in Q3.verdict_for(c, prof, [])["failed"]
+    c = _cats()
+    c["voice"]["score"] = None
+    v = Q3.verdict_for(c, prof, [])
+    assert v["verdict"] == "INCOMPLETE" and "voice" in v["unchecked"]
+    assert Q3.verdict_for(_cats(), prof, ["container"])["verdict"] == "FAIL"
+    assert Q3.verdict_for(_cats(), Q3.profile("broadcast"), [])["verdict"] == "FAIL"   # 8.0 < 8.5
+
+
+def test_asr_normalisation():
+    from quality_control import audio_v3 as A
+    assert A.normalize("Hậu lên e6, chưa tối ưu.") == ["hậu", "lên", "e", "sáu", "chưa", "tối", "ưu"]
+    assert A.accuracy("Xe thứ hai vào cột d.", "Xe thứ 2 vào cột đi") == 1.0
+    assert A.accuracy("Paris 1858", "Paris 1.858") == 1.0
+    assert A.accuracy("một hai ba bốn", "") == 0.0
+
+
+def test_voice_and_sound_rubric():
+    from quality_control import audio_v3 as A
+    base = {"asr_accuracy_median": 0.9, "lines_below_half": [], "rate_outside": [], "voice_to_bed_db_median": 12, "clipped_lines": []}
+    assert A.score_voice(base)[0] == 10
+    assert A.score_voice(dict(base, asr_accuracy_median=0.7))[0] == 8
+    assert A.score_voice(dict(base, asr_skipped="no asr"))[0] is None
+    snd = {"sfx": [{"ply": 3, "found": True}], "music_audible_pct": 100, "ducking_db": 10, "silence_gaps": [], "loudness": {"lra": 8}}
+    assert A.score_sound(snd)[0] == 10
+    assert A.score_sound(dict(snd, sfx=[{"ply": 3, "found": False}]))[0] == 9.25
+
+
+def test_sfx_sync_detects_a_clash_offset():
+    import numpy as np
+    from quality_control import audio_v3 as A
+    sr = A.SR
+    x = (np.random.default_rng(0).standard_normal(sr * 3) * 0.001).astype(np.float32)
+    k = int(1.5 * sr) - int(0.05 * sr)                       # clash 50 ms before the visual impact at 1.5 s
+    x[k:k + 2400] += (np.random.default_rng(1).standard_normal(2400) * 0.5 * np.exp(-np.arange(2400) / 600)).astype(np.float32)
+    r = A.sfx_sync(x, [{"ply": 1, "t": 1.5}])[0]
+    assert r["found"] and -60 <= r["offset_ms"] <= -40 and not r["in_sync"]
+
+
+def test_record_gate_matches_sources():
+    an = json.loads((ROOT / "evidence/analysis/HIST_OPERA.json").read_text())
+    src = Q3._source_moves("HIST_OPERA", an)
+    assert src["kind"] == "historical" and src["sha_matches"] and src["pass"]
+    events = [{"ply": i + 1, "uci": u} for i, u in enumerate(an["moves"])]
+    assert Q3.gate_record("HIST_OPERA", an, {"events": events})["full_game"]
+    events[3] = dict(events[3], uci="a2a3")
+    assert not Q3.gate_record("HIST_OPERA", an, {"events": events})["pass"]
+    g = json.loads((ROOT / "evidence/analysis/S1R03G03.json").read_text())
+    s2 = Q3._source_moves("S1R03G03", g)
+    assert s2["kind"] == "engine_game" and s2["pass"] and s2["ending_consistent"]
+
+
+def test_mixer_capture_sfx_follows_master_timeline():
+    import numpy as np
+    from audio import mixer
+    ep = json.loads((ROOT / "work/episodes/V3S01/episode.json").read_text()) if (ROOT / "work/episodes/V3S01/episode.json").exists() else None
+    if ep is None:
+        return
+    p = next(p for p in ep["plies"] if p["capture"] and p["t0"] >= 0)
+    a = mixer.sfx_stem(ep)
+    b = mixer.sfx_stem(ep, {p["ply"]: p["t0"] + 0.5 * (p["t1"] - p["t0"]) + 0.2})
+    assert not np.allclose(a, b)
+    assert np.allclose(mixer.sfx_stem(ep, {}), a)            # no timeline: V1/V2 placement unchanged

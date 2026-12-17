@@ -83,12 +83,12 @@ def build() -> dict:
     for q in qas:
         j = q.get("judge") or {}
         for k, c in (q.get("categories") or {}).items():
-            rows.append([q.get("id"), q.get("verdict"), c.get("name"), c.get("score"), c.get("score_source"),
+            rows.append([q.get("id"), q.get("verdict"), c.get("name"), c.get("score"), c.get("min", q.get("threshold")), c.get("score_source"),
                          ", ".join(f"{g}={v}" for g, v in (c.get("gates") or {}).items()),
                          "PASS" if c.get("pass") else ("—" if c.get("pass") is None else "FAIL"),
                          "; ".join((c.get("issues") or [])[:3]), j.get("model")])
-    sheet(ws, ["Tập", "Kết luận", "Hạng mục", "Điểm", "Nguồn điểm", "Phép đo", "Đạt", "Vấn đề chính", "Giám khảo"], rows,
-          [8, 10, 24, 7, 13, 30, 7, 90, 16])
+    sheet(ws, ["Tập", "Kết luận", "Hạng mục", "Điểm", "Tối thiểu", "Nguồn điểm", "Phép đo", "Đạt", "Vấn đề chính", "Giám khảo"], rows,
+          [8, 10, 24, 7, 9, 13, 30, 7, 90, 16])
 
     ws = wb.create_sheet("Benchmark")
     rows = []
