@@ -1,0 +1,136 @@
+{
+ "episode": "V31EP001",
+ "game": "HIST_OPERA",
+ "rollback": "V3EP001 (unchanged)",
+ "script": {
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.225172,
+  "repair_usd": 0.001035,
+  "words": 1597,
+  "lines": 99,
+  "issues_final": 0,
+  "think": [
+   {
+    "ply": 19,
+    "move": "Nxb5",
+    "label": "brilliant",
+    "ask_t0": 274.219,
+    "silent_s": 5.0,
+    "move_t0": 284.259
+   },
+   {
+    "ply": 25,
+    "move": "Rxd7",
+    "label": "brilliant",
+    "ask_t0": 392.817,
+    "silent_s": 5.0,
+    "move_t0": 401.817
+   },
+   {
+    "ply": 31,
+    "move": "Qb8+",
+    "label": "best",
+    "ask_t0": 489.758,
+    "silent_s": 5.0,
+    "move_t0": 498.518
+   }
+  ]
+ },
+ "pacing_gate": {
+  "profile": "broadcast",
+  "duration_s": 583.237,
+  "plies": 33,
+  "think_moments": 3,
+  "seconds_per_ply": 15.98,
+  "voice_wps_mean": 3.81,
+  "duration_window_s": [
+   600.0,
+   1500.0
+  ],
+  "duration_in_window": false,
+  "carry_over": [],
+  "before_landing": [],
+  "reveal_off_move": [],
+  "pause_out_of_range": [],
+  "rest_out_of_range": [],
+  "board_not_still": [],
+  "think": [
+   {
+    "ply": 19,
+    "question_s": 5.04,
+    "silence_s": 5.0,
+    "problems": []
+   },
+   {
+    "ply": 25,
+    "question_s": 4.0,
+    "silence_s": 5.0,
+    "problems": []
+   },
+   {
+    "ply": 31,
+    "question_s": 3.76,
+    "silence_s": 5.0,
+    "problems": []
+   }
+  ],
+  "speech_overlaps": [],
+  "speedup": [],
+  "rate_out_of_window": [],
+  "failed_checks": [],
+  "pass": true
+ },
+ "v3_vs_v31": {
+  "V3EP001": {
+   "duration_s": 175.654,
+   "step_min_s": 1.52,
+   "step_median_s": 2.4,
+   "step_max_s": 13.39
+  },
+  "V31EP001": {
+   "duration_s": 583.237,
+   "step_min_s": 6.97,
+   "step_median_s": 12.16,
+   "step_max_s": 39.19
+  },
+  "v3_lines_ending_under_1s_before_next_move": 7,
+  "v31_lines_ending_under_1s_before_next_move": 0
+ },
+ "sample": {
+  "file": "out/samples/V31EP001_31_v31_sage_7338_9137.mp4 (not committed)",
+  "window_s": [
+   244.6,
+   304.6
+  ],
+  "frames": [
+   7338,
+   9137
+  ],
+  "covers": "9...b5 (mistake) + commentary, question, 5 s silence with countdown, 10.Nxb5 reveal + duel, explanation",
+  "sync_3d_2d": {
+   "worst_3d_ms": 0.5,
+   "worst_2d_ms": 0.0,
+   "tolerance_ms": 33.3,
+   "pass": true,
+   "source": "qa_v3.gate_sync on the V31EP001 plans"
+  },
+  "loudness": {
+   "integrated_lufs": -14.2,
+   "true_peak_dbtp": -4.3
+  },
+  "audio_offset_s": 0.0,
+  "audio_corr": 1.0,
+  "bed_rms_dbfs": {
+   "speech": -13.1,
+   "question": -13.2,
+   "silence": -22.5,
+   "move": -11.6,
+   "note": "bed held 9 dB down in the silent pause (audio/mixer.think_gain); before the fix the silence measured -13.2 (music swelled)"
+  },
+  "render_wall_s": 287.4,
+  "palette": "v31_sage (recommended B; owner choice still pending)"
+ },
+ "eye_check": "4 stills of the composited sample (question, silence 3 s left, move starting, after impact): no arrow, engine line or square of 10.Nxb5 before it moves; 3D stays on the black pawn that just moved during the question and silence",
+ "pass": null,
+ "pass_note": "pacing gate PASS on the plans; the full episode has not been rendered or judged (no batch render before the palette choice)"
+}

@@ -124,6 +124,18 @@ Bị chặn hoặc chờ duyệt:
 - Ngân sách API $5,00, đã chi $3,04 (`API_COST.md`). QA lần 7 tốn $0,147, lần 8a $0,140, lần 8 $0,180; lần chạy lại 8a sau khi sửa cổng đo lấy từ bộ nhớ đệm, $0. Không tự nâng ngân sách.
 - Ước tính chi phí trước mỗi lần gọi từng tính dữ liệu base64 của ảnh như chữ, nên một lần chấm 10 khung bị ước tính $2,85 trong khi chi thật khoảng $0,16. Đã sửa: mỗi ảnh tính theo trần 4784 token hình ảnh mà API công bố. Chốt ngân sách vẫn giữ nguyên (`commentary/claude_client.py`, `tests/test_claude_client.py`).
 
+## V3.1 — Bàn cờ dễ đọc trên điện thoại + nhịp bình luận thích ứng (2026-12-17)
+
+| Hạng mục | Trạng thái | Bằng chứng |
+|---|---|---|
+| Bàn cờ 840 px, quân to hơn, 3 bảng màu A/B/C, mẫu 15 s | ✅ làm xong · ⏳ chờ chủ repo chọn màu | `docs/v3_1/V31_READABILITY.md`, `evidence/qa/V31_board_readability.json` |
+| Nhịp thích ứng: độ phức tạp từ Stockfish, nghỉ 1–3 s, không tràn lời, 3–5 s suy nghĩ, chống lộ đáp án | ✅ cổng `gate_pacing` PASS trên V31EP001 | `docs/v3_1/V31_PACING.md`, `evidence/qa/V31_pacing_sample.json` |
+| V31EP001 (Opera, 583 s) kịch bản + giọng + kế hoạch + mẫu 60 s | ✅ kế hoạch · ⛔ chưa render đầy đủ | `out/samples/V31EP001_31_v31_sage_7338_9137.mp4` (không commit) |
+| V3EP001–003 (bản V3) | giữ nguyên để rollback | khung V3 giống từng byte sau thay đổi JS (4 khung) |
+| Shorts nhịp riêng (`profile short`, `pacing.short_window`) | ✅ kế hoạch + test · ⛔ chưa dựng | `tests/test_pacing.py` |
+
+Ngân sách API: đã chi $3,9619/$5,00 (kịch bản V31EP001 $0,2262). Không tự nâng.
+
 ## V2 (trạng thái tóm tắt)
 
 | Hạng mục | Trạng thái | Ghi chú |
@@ -133,6 +145,9 @@ Bị chặn hoặc chờ duyệt:
 | Chế độ engine MASTER/GM/TITAN, khai cuộc 100+ dòng, ván AI MASTER, 36 hoạt cảnh bắt quân | ⛔ | Chưa làm |
 
 ## Việc tiếp theo theo thứ tự ưu tiên
+
+0. (V3.1) Chờ chủ repo chọn bảng màu A/B/C và duyệt chi phí viết lại kịch bản nhịp chậm cho WCH1886_G20 (~$0,25) và
+   S1R03G03 (~$0,45); sau đó render đầy đủ ba tập V3.1 và chấm QA mỗi tập một lần.
 
 1. Cảnh đòn hai nhịp (người ra đòn rồi nạn nhân), tư thế ra đòn rõ, chi tiết giáp và quân Đen sáng hơn, khớp tay chân liền (V2 #13). Rút gọn cột phải cho 480p. QA một lần (khoảng $0,15–0,18). Còn khoảng $1,96 ngân sách.
 2. EP001 V3, rồi World Chess Legends và AI Gladiators.

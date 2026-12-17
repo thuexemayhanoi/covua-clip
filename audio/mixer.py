@@ -179,6 +179,26 @@ def measure(wav: Path) -> dict:
     return {"integrated_lufs": I, "lra": LRA, "true_peak_dbtp": TPk}
 
 
+THINK_BED_DB = -9.0     # V3.1 pacing: the bed under the silent "think" pause stays near its level under speech
+
+
+def think_gain(ep: dict, n: int, ramp: float = 0.4) -> np.ndarray | None:
+    """Gain on the bed for a paced episode (episode["pacing"]["think"]): during each silent pause before a think move
+    the bed is held THINK_BED_DB down, ramped in and out over `ramp` s, so the music does not swell to fill the
+    silence the viewer is given to think. None for any other episode (V1/V2/V3 mixes are unchanged)."""
+    think = ((ep.get("pacing") or {}).get("think")) or []
+    if not think:
+        return None
+    t = np.arange(n) / SR
+    depth = np.zeros(n)
+    for w in think:
+        a, b = w["silent_t0"], w["t0"]
+        up = np.clip((t - (a - ramp)) / ramp, 0, 1)
+        down = np.clip(((b + ramp) - t) / ramp, 0, 1)
+        depth = np.maximum(depth, np.minimum(up, down))
+    return (10 ** (THINK_BED_DB * depth / 20)).astype(np.float32)
+
+
 def stems(ep: dict, narr: list[dict], music_seed: int = 42, impact_at: dict[int, float] | None = None) -> dict[str, np.ndarray]:
     """The three mixed stems before the master: voice, ducked bed (music + ambience), ducked SFX.
     Deterministic (seeded), so QA can rebuild them to measure ducking and voice-to-bed balance."""
@@ -188,7 +208,11 @@ def stems(ep: dict, narr: list[dict], music_seed: int = 42, impact_at: dict[int,
     mus = music_stem(ep, music_seed)
     n = len(voice)
     sfx, amb, mus = (np.pad(x, (0, max(0, n - len(x))))[:n] for x in (sfx, amb, mus))
-    return {"voice": voice, "bed": duck(mus * 0.42 + amb * 0.8, voice, depth_db=11.0),
+    bed = duck(mus * 0.42 + amb * 0.8, voice, depth_db=11.0)
+    tg = think_gain(ep, n)
+    if tg is not None:
+        bed = bed * tg
+    return {"voice": voice, "bed": bed,
             "bed_dry": mus * 0.42 + amb * 0.8, "music": mus * 0.42, "sfx": duck(sfx * 0.9, voice, depth_db=5.0)}
 
 

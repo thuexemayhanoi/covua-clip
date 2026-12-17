@@ -461,6 +461,8 @@ def produce(game_id: str, *, ep_id: str, aspect: str = "16:9", plies=None, targe
     for i, l in enumerate(script["lines"]):
         l["id"] = l.get("id") or f"L{i + 1:03d}"   # stable ids once saved (trimmed Shorts keep their audio)
         lines.append({"id": l["id"], "text": l["text"]})
+    if pacing and any("id" not in l for l in json.loads(script_p.read_text())["lines"]):
+        script_p.write_text(json.dumps(script, ensure_ascii=False, indent=1))   # V3.1: ids saved for QA and overlays
     man = run_tts(lines, out / "tts", voice)
     durations = {k: v["seconds"] for k, v in man.items()}
     for l in script["lines"]:

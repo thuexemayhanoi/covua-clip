@@ -151,3 +151,14 @@ def test_pacing_gate_measures_the_plan(tmp_path, monkeypatch):
     (tmp_path / "episodes" / "T" / "narration.json").write_text(json.dumps(late))
     g = Q.gate_pacing("T")
     assert g["pass"] is False and "carry_over" in g["failed_checks"]
+
+
+def test_bed_stays_low_in_the_think_silence_and_unchanged_elsewhere():
+    from audio import mixer as M
+    assert M.think_gain({"duration": 10}, 10 * M.SR) is None                    # V1/V2/V3: no change at all
+    ep = {"pacing": {"think": [{"silent_t0": 2.0, "t0": 6.0}]}}
+    g = M.think_gain(ep, 10 * M.SR)
+    at = lambda t: float(g[int(t * M.SR)])
+    assert at(1.0) == 1.0 and at(9.0) == 1.0
+    assert at(4.0) == pytest.approx(10 ** (M.THINK_BED_DB / 20), rel=1e-4)
+    assert 10 ** (M.THINK_BED_DB / 20) < at(1.8) < 1.0                          # ramped, no click

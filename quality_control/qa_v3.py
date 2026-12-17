@@ -279,7 +279,8 @@ def gate_pacing(ep_id: str) -> dict:
     ui = json.loads((d / "v3" / "ui.json").read_text()) if (d / "v3" / "ui.json").exists() else {}
     battle = json.loads((d / "v3" / "battle.json").read_text()) if (d / "v3" / "battle.json").exists() else {}
     tl = json.loads((d / "v3" / "timeline.json").read_text()) if (d / "v3" / "timeline.json").exists() else {"events": []}
-    meta = {l["id"]: l for l in script["lines"]}
+    # ids as cinematic_engine.produce gives them (L001... in script order) when script.json was saved without them
+    meta = {(l.get("id") or f"L{i + 1:03d}"): l for i, l in enumerate(script["lines"])}
     dur = {k: v["seconds"] for k, v in man.items()}
     P = {int(k): v for k, v in pace["plies"].items()}
     plies = sorted(P)
