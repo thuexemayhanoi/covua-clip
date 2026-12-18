@@ -22,7 +22,7 @@ python studio.py doctor
 # lời bình đã viết sẵn (không viết lại): chép vào work/
 for e in <TẬP CỦA NHÓM>; do mkdir -p work/episodes/$e && cp season01/scripts/$e.script.json work/episodes/$e/script.json; done
 N0=$(wc -l < evidence/api_cost_ledger.jsonl)
-export API_BUDGET_USD=24.8                # trần riêng mỗi phiên phụ: $20,76 đã chi + $4 (tổng 4 phiên + gốc ≤ $44,55)
+export API_BUDGET_USD=27.3                # trần mỗi phiên phụ (sửa 2026-12-18 18:50): nền $20,76 + $2,54 phần phiên gốc (đã nằm trong sổ chung) + $4 của nhóm; tổng xấu nhất $39,3 ≤ $44,55
 python -m season01.run --all --eps <TẬP,CÁCH,NHAU,BẰNG,DẤU,PHẨY> --workers 4
 ```
 
