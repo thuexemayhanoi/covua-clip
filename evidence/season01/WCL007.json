@@ -1,7 +1,7 @@
 {
  "ep": "WCL007",
  "game": "WCH1957_G17",
- "status": "VERIFIED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-18T14:00:58Z",
@@ -46,17 +46,127 @@
    }
   },
   "script": {
-   "started_utc": "2026-12-18T15:58:22Z",
-   "done": false
+   "started_utc": "2026-12-18T16:32:02Z",
+   "finished_utc": "2026-12-18T16:35:26Z",
+   "wall_s": 204.4,
+   "done": true,
+   "result": {
+    "duration_s": 1721.101,
+    "lines": 265,
+    "words": 4315,
+    "extended": [],
+    "outro_audit_fixes": 5,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.7470656,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season01",
+     "think": [
+      56,
+      71,
+      80,
+      120,
+      132
+     ],
+     "target_s": 1962.0,
+     "nonspeech_s": 534.8,
+     "target_words": 6402,
+     "planned_s": 1721.101
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 138,
+     "duration": 1721.101,
+     "battle_shots": 589,
+     "arrows": 11
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-18T16:35:26Z",
+   "finished_utc": "2026-12-18T17:48:48Z",
+   "wall_s": 4402.0,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S01/WCL007/WCL007_MASTER_1080p.mp4",
+    "battle_wall_s": 2892.8,
+    "ui_wall_s": 865.0,
+    "composite_wall_s": 469.3,
+    "bytes": 564444756,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-18T17:48:48Z",
+   "finished_utc": "2026-12-18T18:09:29Z",
+   "wall_s": 1240.5,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 6.73,
+    "failed": [
+     "board_2d",
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "mobile",
+     "commentary",
+     "sound",
+     "subtitles",
+     "engine",
+     "editing",
+     "mean"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL007_v3.json",
+    "scores": {
+     "board_2d": 7.5,
+     "characters_3d": 4.5,
+     "combat": 4,
+     "camera": 4.5,
+     "lighting": 5.5,
+     "match_info": 7.5,
+     "composition": 7,
+     "mobile": 6,
+     "commentary": 6,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 7.5,
+     "history": 10.0,
+     "engine": 6,
+     "editing": 5.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-18T18:09:29Z",
+   "finished_utc": "2026-12-18T18:14:08Z",
+   "wall_s": 279.2,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S01/WCL007",
+    "duration_s": 1721.13,
+    "files": 13,
+    "master_sha256": "a31acc3f40971c371ee8f83a6400e9e8647aeaaa7b9d9670cff1f53e264c3155",
+    "chapters": 9,
+    "seo_title": "Botvinnik vs Smyslov 1957: Ván 17 tranh ngôi vô địch và thế tàn cuộc Tốt, Mã, Tượng siết chặt"
+   }
   }
  },
  "created_utc": "2026-12-18T14:00:58Z",
- "updated_utc": "2026-12-18T15:58:22Z",
+ "updated_utc": "2026-12-18T18:14:08Z",
  "errors": [
   {
    "utc": "2026-12-18T14:00:58Z",
    "error": "KeyError: 'id'",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 141, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 236, in script\n    audit_outro(ep, c)          # existing script (written ahead): check it before any voice is made\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 308, in audit_outro\n    lines = [{\"id\": l[\"id\"], \"text\": l[\"text\"]} for l in sc[\"lines\"] if l[\"anchor\"] == \"outro\"]\n                    ~^^^^^^\nKeyError: 'id'\n"
   }
- ]
+ ],
+ "review_reason": "QA FAIL: board_2d 7.5, characters_3d 4.5, combat 4, camera 4.5, lighting 5.5, mobile 6, commentary 6, sound 10.0, subtitles 7.5, engine 6, editing 5.5",
+ "copyright": "PENDING_MARK"
 }
