@@ -232,9 +232,34 @@ def build(ep: dict, narr: list[dict], out: Path, music_seed: int = 42, impact_at
     mix = mix / max(1.0, float(np.max(np.abs(mix))) / 0.98)
     raw = out.with_suffix(".premaster.wav")
     sf.write(raw, mix.astype(np.float32), SR, subtype="FLOAT")
-    stats = loudnorm(raw, out)
+    stats = master_for_aac(raw, out)
     raw.unlink()
     return stats
+
+
+def aac_true_peak(wav: Path) -> float:
+    """True peak of the WAV after the same AAC encode the composite uses (192k, 48 kHz, stereo):
+    the encoder overshoots on sharp SFX transients (QA WCL003: WAV -1.8 dBTP, MP4 +1.4 dBTP)."""
+    m4a = wav.with_suffix(".tpcheck.m4a")
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(wav), "-c:a", "aac", "-b:a", "192k",
+                    "-ar", "48000", "-ac", "2", str(m4a)], check=True)
+    try:
+        return measure(m4a)["true_peak_dbtp"]
+    finally:
+        m4a.unlink(missing_ok=True)
+
+
+def master_for_aac(raw: Path, out: Path, ceiling: float = -1.2, tries: int = 4) -> dict:
+    """loudnorm, then lower the limiter until the AAC-encoded true peak is <= ceiling (final MP4 <= -1 dBTP)."""
+    TP, hist = -2.0, []
+    for _ in range(tries):
+        stats = loudnorm(raw, out, TP=TP)
+        aac_tp = aac_true_peak(out)
+        hist.append({"limiter_tp": TP, "wav_tp": stats["true_peak_dbtp"], "aac_tp": aac_tp, "lufs": stats["integrated_lufs"]})
+        if aac_tp <= ceiling:
+            break
+        TP -= (aac_tp - ceiling) + 0.3
+    return stats | {"aac_true_peak_dbtp": aac_tp, "aac_passes": hist}
 
 
 def main() -> None:
