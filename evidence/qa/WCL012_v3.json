@@ -312,11 +312,11 @@
    "pass": true,
    "integrated_lufs": -14.3,
    "lra_lu": 2.5,
-   "true_peak_dbtp": -3.7,
+   "true_peak_dbtp": -3.5,
    "lra": 2.5
   },
   "av_sync": {
-   "pass": false,
+   "pass": true,
    "lead_ms_max": 40,
    "lag_ms_max": 60,
    "rule": "EBU R37",
@@ -325,31 +325,31 @@
      "ply": 35,
      "t": 458.897,
      "found": true,
-     "rise_db": 24.9,
-     "offset_ms": -2.0,
+     "rise_db": 10.9,
+     "offset_ms": -7.0,
      "in_sync": true
     },
     {
      "ply": 36,
      "t": 485.897,
      "found": true,
-     "rise_db": 30.3,
-     "offset_ms": -2.0,
+     "rise_db": 15.4,
+     "offset_ms": -7.0,
      "in_sync": true
     },
     {
      "ply": 39,
      "t": 541.087,
      "found": true,
-     "rise_db": 22.6,
-     "offset_ms": -2.0,
+     "rise_db": 9.8,
+     "offset_ms": -7.0,
      "in_sync": true
     },
     {
      "ply": 40,
      "t": 548.944,
      "found": true,
-     "rise_db": 22.7,
+     "rise_db": 8.8,
      "offset_ms": -4.0,
      "in_sync": true
     },
@@ -357,7 +357,7 @@
      "ply": 50,
      "t": 674.63,
      "found": true,
-     "rise_db": 25.7,
+     "rise_db": 8.7,
      "offset_ms": -5.0,
      "in_sync": true
     },
@@ -365,7 +365,7 @@
      "ply": 51,
      "t": 683.389,
      "found": true,
-     "rise_db": 24.1,
+     "rise_db": 11.4,
      "offset_ms": -4.0,
      "in_sync": true
     },
@@ -373,7 +373,7 @@
      "ply": 52,
      "t": 703.778,
      "found": true,
-     "rise_db": 23.9,
+     "rise_db": 12.2,
      "offset_ms": -3.0,
      "in_sync": true
     },
@@ -381,7 +381,7 @@
      "ply": 53,
      "t": 727.888,
      "found": true,
-     "rise_db": 22.1,
+     "rise_db": 17.4,
      "offset_ms": -3.0,
      "in_sync": true
     },
@@ -389,9 +389,9 @@
      "ply": 61,
      "t": 879.321,
      "found": true,
-     "rise_db": 27.7,
-     "offset_ms": -136.0,
-     "in_sync": false
+     "rise_db": 8.7,
+     "offset_ms": -6.0,
+     "in_sync": true
     }
    ]
   },
@@ -411,7 +411,7 @@
    "loudness": {
     "integrated_lufs": -14.3,
     "lra_lu": 2.5,
-    "true_peak_dbtp": -3.7,
+    "true_peak_dbtp": -3.5,
     "pass": true,
     "lra": 2.5
    },
@@ -420,31 +420,31 @@
      "ply": 35,
      "t": 458.897,
      "found": true,
-     "rise_db": 24.9,
-     "offset_ms": -2.0,
+     "rise_db": 10.9,
+     "offset_ms": -7.0,
      "in_sync": true
     },
     {
      "ply": 36,
      "t": 485.897,
      "found": true,
-     "rise_db": 30.3,
-     "offset_ms": -2.0,
+     "rise_db": 15.4,
+     "offset_ms": -7.0,
      "in_sync": true
     },
     {
      "ply": 39,
      "t": 541.087,
      "found": true,
-     "rise_db": 22.6,
-     "offset_ms": -2.0,
+     "rise_db": 9.8,
+     "offset_ms": -7.0,
      "in_sync": true
     },
     {
      "ply": 40,
      "t": 548.944,
      "found": true,
-     "rise_db": 22.7,
+     "rise_db": 8.8,
      "offset_ms": -4.0,
      "in_sync": true
     },
@@ -452,7 +452,7 @@
      "ply": 50,
      "t": 674.63,
      "found": true,
-     "rise_db": 25.7,
+     "rise_db": 8.7,
      "offset_ms": -5.0,
      "in_sync": true
     },
@@ -460,7 +460,7 @@
      "ply": 51,
      "t": 683.389,
      "found": true,
-     "rise_db": 24.1,
+     "rise_db": 11.4,
      "offset_ms": -4.0,
      "in_sync": true
     },
@@ -468,7 +468,7 @@
      "ply": 52,
      "t": 703.778,
      "found": true,
-     "rise_db": 23.9,
+     "rise_db": 12.2,
      "offset_ms": -3.0,
      "in_sync": true
     },
@@ -476,7 +476,7 @@
      "ply": 53,
      "t": 727.888,
      "found": true,
-     "rise_db": 22.1,
+     "rise_db": 17.4,
      "offset_ms": -3.0,
      "in_sync": true
     },
@@ -484,9 +484,9 @@
      "ply": 61,
      "t": 879.321,
      "found": true,
-     "rise_db": 27.7,
-     "offset_ms": -136.0,
-     "in_sync": false
+     "rise_db": 8.7,
+     "offset_ms": -6.0,
+     "in_sync": true
     }
    ],
    "clipped_samples": 0,
@@ -504,7 +504,7 @@
    "penalties": [],
    "gates": {
     "loudness": true,
-    "sfx_sync": false,
+    "sfx_sync": true,
     "no_clipping": true
    }
   },
@@ -1043,7 +1043,7 @@
      "t": 483.377,
      "ref": "Và đây, nước đi duy nhất giữ vững thế trận.",
      "rate": 4.31,
-     "asr": "Và đây, nước đi duy nhất giữ vững thế trận",
+     "asr": "Và đây, nước đi duy nhất giữ vững thế trận.",
      "accuracy": 1.0
     },
     {
@@ -1123,15 +1123,15 @@
      "t": 549.744,
      "ref": "Tốt a6 ăn lại ở b5. Cột a giờ mở toang cho Xe hai bên.",
      "rate": 3.91,
-     "asr": "Cốt A6 ăn lại ở B5, cột A giờ mở toan cho xe hai bên.",
-     "accuracy": 0.882
+     "asr": "Tốt A6 ăn lại ở B5, cột A giờ mở toan cho xe hai bên.",
+     "accuracy": 0.941
     },
     {
      "id": "L078",
      "t": 557.134,
      "ref": "Mã c3 lui về e2, chuẩn bị chuyển sang cánh Vua. Cơ hội thắng của Trắng là 55 phần trăm.",
      "rate": 3.57,
-     "asr": "Mã C3 lui về E2 chuẩn bị chuyển sang cánh vua, cơ hội thắng của trắng là 55%.",
+     "asr": "Mã C3 lui về E2, chuẩn bị chuyển sang cánh vua. Cơ hội thắng của trắng là 55%.",
      "accuracy": 0.909
     },
     {
@@ -1211,7 +1211,7 @@
      "t": 621.334,
      "ref": "Tốt c3, Trắng củng cố chuỗi Tốt. Lợi thế vẫn khoảng một tốt rưỡi.",
      "rate": 3.57,
-     "asr": "Ôt C3 trắng cùng ô chuỗi tốt, lợi thế vẫn khoảng 1 tốt rưỡi.",
+     "asr": "Ốc C3 trắng cùng ô chuỗi tốt, lợi thế vẫn khoảng 1 tốt rưỡi.",
      "accuracy": 0.8
     },
     {
@@ -1235,7 +1235,7 @@
      "t": 645.651,
      "ref": "Hậu d8 sang a8, nhân đôi lực lượng trên cột a. Nhưng engine coi đây là thiếu chính xác, Trắng giờ hơn khoảng hai tốt.",
      "rate": 3.81,
-     "asr": "Hậu D8 sang A8, nhân đôi lực lượng trên cột A. Nhưng engine coi đây là thiếu chính xác, trắng giờ hơn khoảng 2 tốt.",
+     "asr": "Hậu D-8 sang A-8, nhân đôi lực lượng trên cột A. Nhưng engine coi đây là thiếu chính xác, trắng giờ hơn khoảng 2 tốt.",
      "accuracy": 1.0
     },
     {
@@ -1291,8 +1291,8 @@
      "t": 696.089,
      "ref": "Hậu trắng đứng giữa đấu trường như một vị tướng cưỡi chiến mã, nhìn thẳng vào lều chỉ huy của Đen.",
      "rate": 4.38,
-     "asr": "Hậu trắng đứng giữa đấu trường như một vị tướng cưới chiến mã, nhìn thẳng vào lèo chỉ huy của đen.",
-     "accuracy": 0.905
+     "asr": "Hậu trắng đứng giữa đấu trường như một vị tướng cưới chiến mã, nhìn thẳng vào lều chỉ huy của đen.",
+     "accuracy": 0.952
     },
     {
      "id": "L099",
@@ -1307,7 +1307,7 @@
      "t": 712.058,
      "ref": "Đến lượt Trắng. Thế cờ căng như dây cung, và chỉ có một con đường giữ được ưu thế. Các bạn sẽ chọn nước nào?",
      "rate": 4.17,
-     "asr": "Đến lượt trắng, thế cờ căng như dây cung và chỉ có một con đường giữ được yêu thế, các bạn sẽ chọn nước nào?",
+     "asr": "Đến lượt trắng, thế cờ căng như dây cung và chỉ có một con đường giữ được yêu thế, các bạn sẽ chọn nước nào.",
      "accuracy": 0.96
     },
     {
@@ -1315,7 +1315,7 @@
      "t": 726.008,
      "ref": "Karpov tìm ra con đường duy nhất.",
      "rate": 4.76,
-     "asr": "Các gốc tìm ra con đường duy nhất",
+     "asr": "Các phốp tìm ra con đường duy nhất",
      "accuracy": 0.714
     },
     {
@@ -1323,8 +1323,8 @@
      "t": 728.688,
      "ref": "Tượng d3 ăn Tốt ở b5. Engine xác nhận đây là nước đi duy nhất giữ thế.",
      "rate": 3.6,
-     "asr": "Tượng D3 ăn tốt ở B5. Enjin xác nhận đây là nước đi duy nhất giữ thế.",
-     "accuracy": 0.947
+     "asr": "Hãy subscribe cho kênh Ghiền Mì Gõ Để không bỏ lỡ những video hấp dẫn",
+     "accuracy": 0.0
     },
     {
      "id": "L103",
@@ -1563,7 +1563,7 @@
      "t": 933.417,
      "ref": "Biến phân tích: Tốt h6, Xe trắng lên d2, Xe đen sang b7, Hậu trắng lui e3, Xe đen về d8, rồi Xe trắng đổi Xe ở d8.",
      "rate": 3.43,
-     "asr": "Biến phân tích tốt H6, xe trắng lên D2, xe đen sang B7, hậu trắng lui E3, xe đen về D8, rồi xe trắng đổi xe ở D8.",
+     "asr": "Biến phân tích tốt H6, xe trắng lên D2, xe đen sang B7, hậu trắng lui E3 xe đen về D8, rồi xe trắng đổi xe ở D8.",
      "accuracy": 1.0
     },
     {
@@ -1635,7 +1635,7 @@
      "t": 993.867,
      "ref": "Vua g7 tránh về h8, thoát khỏi đòn ghim. Engine chấm đây là nước tốt nhất, nhưng Trắng giờ hơn khoảng ba tốt rưỡi.",
      "rate": 3.66,
-     "asr": "Vua G7 tránh về H8, thoát khỏi đòn ghim, engine chấm đây là nước tốt nhất nhưng trắng giờ hơn khoảng 3 tốt rưỡi.",
+     "asr": "Vua G7 tránh về H8, thoát khỏi đòn ghim. Engine chấm đây là nước tốt nhất, nhưng trắng giờ hơn khoảng 3 tốt rưỡi.",
      "accuracy": 1.0
     },
     {
@@ -1643,8 +1643,8 @@
      "t": 1003.547,
      "ref": "Xe d1 lên d2. Một sai lầm nghiêm trọng, Trắng mất 16 phần trăm cơ hội thắng.",
      "rate": 3.48,
-     "asr": "Xe D1 lên D2, một sai lầm nghiêm trọng, trắng mất 16% cơ hội thắng.",
-     "accuracy": 0.895
+     "asr": "Xe D1 lên D2, một sai lầm nghiêm trọng, chắn mất 16% cơ hội thắng.",
+     "accuracy": 0.842
     },
     {
      "id": "L143",
@@ -1667,7 +1667,7 @@
      "t": 1016.757,
      "ref": "Biến phân tích: Mã e4, Mã đen lui g8, Hậu trắng về d2, Tượng đen lên d7, Mã trắng sang c3, rồi Xe đen sang b7.",
      "rate": 3.42,
-     "asr": "Biến phân tích, mã E4, mã đen lùi G8, hậu trắng về D2, tượng đen lên D7, mã trắng sang C3, rồi xe đen sang B7.",
+     "asr": "Biến phân tích mã E4, mã đen lùi G8, hậu trắng về D2, tượng đen lên D7, mã trắng sang C3, rồi xe đen sang B7.",
      "accuracy": 0.969
     },
     {
@@ -1691,8 +1691,8 @@
      "t": 1041.447,
      "ref": "Hậu g5 sang h6, tạo đòn ghim tuyệt đối: Tốt h7 bị ghim vào Vua h8. Lợi thế vẫn khoảng một tốt rưỡi.",
      "rate": 3.46,
-     "asr": "Hậu G5 sang H6, tạo đòn ghim tuyệt đối, tốt H7 bị ghim vào vua H8, lợi thế vẫn khoảng 1 tốt rưỡi.",
-     "accuracy": 1.0
+     "asr": "Hậu G5 sang H6, tạo đoàn ghim tuyệt đối, tốt H7 bị ghim vào vua H8, lợi thế vẫn khoảng một tốt rưỡi.",
+     "accuracy": 0.963
     },
     {
      "id": "L149",
@@ -1715,7 +1715,7 @@
      "t": 1063.237,
      "ref": "Nước máy đề xuất là Mã f6 lui về g8, đuổi Hậu trắng khỏi h6.",
      "rate": 3.61,
-     "asr": "Nước máy đề xuất là mã F6 lui về G8, đuổi hậu trắng khỏi H6.",
+     "asr": "Nước máy đề xuất là mã F6 lui về G8 đuổi hậu trắng khỏi H6.",
      "accuracy": 1.0
     },
     {
@@ -1779,8 +1779,8 @@
      "t": 1131.496,
      "ref": "Tượng e6 lui về d7. Lợi thế Trắng lên khoảng sáu tốt rưỡi.",
      "rate": 3.53,
-     "asr": "Tượng E6 lui về D7, lợi thế trắng lên khoảng 6 tốt rưỡi.",
-     "accuracy": 1.0
+     "asr": "Tượng E6 lui về D7, lời thế trắng lên khoảng 6 tốt rưỡi.",
+     "accuracy": 0.933
     },
     {
      "id": "L160",
@@ -1795,7 +1795,7 @@
      "t": 1144.162,
      "ref": "Engine chấm đây là nước tốt nhất. Cơ hội thắng của Trắng lên 93 phần trăm.",
      "rate": 3.77,
-     "asr": "Enzin chấm đây là nước tốt nhất, cơ hội thắng của trắng lên 93%.",
+     "asr": "Enzyn chấm đây là nước tốt nhất, cơ hội thắng của trắng lên 93%.",
      "accuracy": 0.812
     },
     {
@@ -1859,7 +1859,7 @@
      "t": 1199.616,
      "ref": "Kortschnoj đầu hàng. Anatoly Karpov thắng ván thứ 32 với quân Trắng.",
      "rate": 3.33,
-     "asr": "Cót SC nọt đầu hàng, Anatoly cắp góp thắng ván cứ 32 với quần trắng.",
+     "asr": "Cót SC nọt đầu hàng, Anatoly cắp góp thắng ván cứu 32 với quần trắng.",
      "accuracy": 0.417
     },
     {
@@ -1875,8 +1875,8 @@
      "t": 1210.476,
      "ref": "Tổng điểm của trận đấu: Karpov 16 điểm rưỡi, Kortschnoj 15 điểm rưỡi. Nắng chiều phủ vàng đấu trường, khán đài vang dậy.",
      "rate": 3.49,
-     "asr": "Tổng điểm của trận đấu, các bốp 16 điểm rưỡi, có St-Net 15 điểm rưỡi, nắng triều phủ vàng đấu trường, khán đài văng dậy.",
-     "accuracy": 0.696
+     "asr": "Tổng điểm của trận đấu, các bốp 16 điểm rưỡi, Cork Estenet 15 điểm rưỡi, nắng chiều phủ vàng đấu trường, khán đài văng dậy.",
+     "accuracy": 0.783
     },
     {
      "id": "L172",
@@ -1936,15 +1936,16 @@
    ],
    "overlaps": [],
    "asr_accuracy_median": 0.952,
-   "asr_accuracy_mean": 0.931,
+   "asr_accuracy_mean": 0.926,
    "lines_below_half": [
+    "L102",
     "L169"
    ],
    "voice_to_bed_db_median": 14.2,
    "voice_to_bed_db_p10": 1.7,
-   "score": 9.0,
+   "score": 8.5,
    "penalties": [
-    "1 line(s) under 0.5 accuracy: -0.5",
+    "2 line(s) under 0.5 accuracy: -1.0",
     "1 clipped TTS take(s): -0.5"
    ],
    "gates": {
@@ -1956,7 +1957,7 @@
  },
  "judge": {
   "summary": "Gói đồ họa 2D và bảng thông tin gọn, nội dung cờ chính xác, khung think không lộ nước đi. Tuy vậy, phần 3D kéo chất lượng xuống rõ rệt. Nhân vật đồ chơi thô, ánh sáng phẳng. Cảnh chiến đấu không cho thấy va chạm hay phản ứng, máy quay bị che hoặc cắt chủ thể. Dựng cảnh đơn điệu với gần như toàn bt_idle. Lời bình lạm dụng đọc biến phân tích và câu mẫu lặp lại, phụ đề ngắt giữa cụm nghĩa. Engine thiếu PV và độ sâu thấp. Chữ nhỏ ở cột phải khó đọc trên điện thoại. Chưa đạt mức phát hành 8.5.",
-  "cost_usd": 0.282914,
+  "cost_usd": 0.0,
   "model": "claude-opus-5-5",
   "frames": [
    {
@@ -2177,22 +2178,22 @@
    "score_source": "rubric_measured_audio",
    "gates": {
     "loudness": true,
-    "av_sync": false,
+    "av_sync": true,
     "no_clipping": true
    },
    "issues": [],
    "min": 7.0,
-   "pass": false
+   "pass": true
   },
   "voice": {
    "name": "Vietnamese Voice",
-   "score": 9.0,
+   "score": 8.5,
    "score_source": "rubric_measured_audio",
    "gates": {
     "voice_lines": true
    },
    "issues": [
-    "1 line(s) under 0.5 accuracy: -0.5",
+    "2 line(s) under 0.5 accuracy: -1.0",
     "1 clipped TTS take(s): -0.5"
    ],
    "min": 7.0,
@@ -2264,7 +2265,7 @@
    "pass": false
   }
  },
- "mean": 6.93,
+ "mean": 6.9,
  "failed": [
   "characters_3d",
   "combat",
@@ -2272,7 +2273,6 @@
   "lighting",
   "mobile",
   "commentary",
-  "sound",
   "subtitles",
   "editing",
   "mean"
@@ -2283,7 +2283,7 @@
   "basic": {
    "profile": "basic",
    "label": "V3 BASIC PRODUCTION (chủ repo duyệt 2026-12-17)",
-   "mean": 6.93,
+   "mean": 6.9,
    "mean_min": 7.5,
    "minimums": {
     "board_2d": 8.0,
@@ -2312,7 +2312,7 @@
     "composition": true,
     "mobile": false,
     "commentary": false,
-    "sound": false,
+    "sound": true,
     "voice": true,
     "subtitles": false,
     "history": true,
@@ -2326,7 +2326,6 @@
     "lighting",
     "mobile",
     "commentary",
-    "sound",
     "subtitles",
     "editing",
     "mean"
@@ -2337,7 +2336,7 @@
   "broadcast": {
    "profile": "broadcast",
    "label": "Mục tiêu phát sóng 8,5 (để dành cho V4)",
-   "mean": 6.93,
+   "mean": 6.9,
    "mean_min": null,
    "minimums": {
     "board_2d": 8.5,
@@ -2366,7 +2365,7 @@
     "composition": false,
     "mobile": false,
     "commentary": false,
-    "sound": false,
+    "sound": true,
     "voice": true,
     "subtitles": false,
     "history": true,
@@ -2383,7 +2382,6 @@
     "composition",
     "mobile",
     "commentary",
-    "sound",
     "subtitles",
     "engine",
     "editing"
@@ -2394,7 +2392,7 @@
   "production_season_01": {
    "profile": "production_season_01",
    "label": "PRODUCTION_SEASON_01 — Huyền Thoại Kỳ Đài Thế Giới (chủ repo đặt 2026-12-18)",
-   "mean": 6.93,
+   "mean": 6.9,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 8.0,
@@ -2423,7 +2421,7 @@
     "composition": true,
     "mobile": false,
     "commentary": false,
-    "sound": false,
+    "sound": true,
     "voice": true,
     "subtitles": false,
     "history": true,
@@ -2437,7 +2435,6 @@
     "lighting",
     "mobile",
     "commentary",
-    "sound",
     "subtitles",
     "editing",
     "mean"

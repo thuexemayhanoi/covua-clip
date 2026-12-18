@@ -180,8 +180,10 @@ trong `work/`; bản sao lời bình của tập đã giao nằm ở `out/WORLD_
 | Nhãn biến "BIẾN PHÂN TÍCH – KHÔNG PHẢI DIỄN BIẾN THỰC TẾ" | ✅ | `web/broadcast/js/broadcast.js` |
 | CVW1 | ⛔ chờ cấu hình | Máy này không có `copyright-owner.local.json`; bản giao là bản nháp chưa đóng dấu, `<EP>_COPYRIGHT.json` ghi PENDING_MARK và lệnh đóng dấu. Chưa tập nào được DELIVERY_READY |
 | WCL001 Steinitz–Zukertort 1886 ván 20 | 🟡 REVIEW (bản nháp đã giao) | 16:07, −14,3 LUFS, TP −3,0, av_sync PASS trên MP4 cuối; QA trượt combat 5,5, camera 5,5, editing 6,5, phụ đề 21,6 ký tự/s; giọng chưa chấm (thiếu ASR lúc QA). `evidence/qa/WCL001_v3.json` |
-| Kịch bản viết trước | ✅ WCL001–WCL015 (đang viết tiếp) | `work/episodes/<EP>/script.json` |
-| Chi API cộng dồn | $15,39 / trần $44,55 | `evidence/api_cost_ledger.jsonl` |
+| **Season 01: 20/20 tập đã dựng và giao bản nháp** (2026-12-18 22:45 UTC) | 🟡 cả 20 REVIEW | Tổng 491 phút (16:07–42:44 mỗi tập). QA `production_season_01` FAIL ở mọi tập, chủ yếu do 3D (combat/camera/characters_3d) và dựng phim; mean 6,77–7,6. Lịch sử 10 ở các tập hai nguồn. MP4 gửi trong cuộc trò chuyện của phiên dựng; SEO 20/20 trong Google Sheet; bảng tổng `WORLD_CHESS_LEGENDS_S01_MASTER_MATRIX.xlsx` |
+| Âm thanh còn trượt av_sync trên MP4 cuối | 🟡 WCL008, WCL013 (nhóm A), WCL015 (nhóm B) | Chạy `--remix-audio EP` rồi `--ep EP` trên máy có `work/` của tập đó (máy phiên phụ); máy khác cần dựng lại từ đầu |
+| Kịch bản viết trước | ✅ WCL003–WCL020 | `season01/scripts/` |
+| Chi API cộng dồn | $27,95 / trần $44,55 (gốc + ledgers A/B/C/D) | `evidence/api_cost_ledger.jsonl`, `evidence/season01/ledgers/` |
 | Đối chiếu nguồn thứ hai (Lichess masters) | ✅ 10 ván khớp 100%; 7 ván trước 1961 đã có hai nguồn trong hồ sơ; WCL004 (1927 ván 34), WCL009 (1966 ván 10), WCL010 (1969 ván 19) một nguồn — chủ kênh duyệt giữ nguyên, tiếp tục sản xuất (2026-12-18) | `evidence/season01/cross_checks/` |
 | V31EP001 av_sync | 🟡 | Mixer đã sửa từ phiên trước; phiên này kiểm chứng av_sync trên MP4 thật của các tập WCL (cùng mixer). Chưa render lại riêng V31EP001 |
 
