@@ -30,6 +30,8 @@ from pathlib import Path
 import chess
 import chess.pgn
 
+from cinematic_engine import pacing as PACE
+
 ROOT = Path(__file__).resolve().parents[1]
 SEL = json.loads((ROOT / "season01" / "selection.json").read_text())
 LEGENDS = {g["id"]: g for g in json.loads((ROOT / "chess_database" / "world_championship" / "legends.json").read_text())["games"]}
@@ -226,9 +228,20 @@ def script(ep: str) -> dict:
     from cinematic_engine import broadcast as B
     from cinematic_engine import produce as P
     c = config(ep)
-    info = P.produce(c["game"], ep_id=ep, target_words=0, env=c["env"], event=c["event"], title=c["title"],
-                     subtitle=c["subtitle"], style_note=c["style"], k_moments=10, pacing="season01",
-                     writer_opts={"intro_rule": INTRO_RULE, "outro_rule": OUTRO_RULE, "max_tokens": 64000})
+
+    def make():
+        return P.produce(c["game"], ep_id=ep, target_words=0, env=c["env"], event=c["event"], title=c["title"],
+                         subtitle=c["subtitle"], style_note=c["style"], k_moments=10, pacing="season01",
+                         writer_opts={"intro_rule": INTRO_RULE, "outro_rule": OUTRO_RULE, "max_tokens": 64000})
+    info = make()
+    ep_dir = P.WORK / ep
+    extended = []
+    for _ in range(2):      # length top-up (never silence): new analysis lines on the richest moves, then re-plan
+        lo_s = PACE.PROFILES["season01"]["target_s"][0]
+        if info["duration_s"] >= lo_s:
+            break
+        extended.append(extend(ep, c, lo_s + 40 - info["duration_s"]))
+        info = make()
     ep_dir = P.WORK / ep
     epj = ep_dir / "episode.json"
     e = json.loads(epj.read_text())
@@ -238,10 +251,39 @@ def script(ep: str) -> dict:
     (ep_dir / "v3" / "meta.json").write_text(json.dumps(c["meta"], ensure_ascii=False, indent=1))
     built = B.build(ep_dir, c["game"], c["meta"], theme="v31_sage", ui_version="3.1")
     sc = json.loads((ep_dir / "script.json").read_text())
-    return {"duration_s": info["duration_s"], "lines": info["lines"], "words": info["words"],
+    return {"duration_s": info["duration_s"], "lines": info["lines"], "words": info["words"], "extended": extended,
             "script_source": info["source"], "issues_final": info["issues_final"], "pacing": info.get("pacing"),
             "dropped_lines": len(sc.get("dropped", [])) if isinstance(sc.get("dropped"), list) else None,
             "built": {k: v for k, v in built.items() if k != "plans"} if isinstance(built, dict) else None}
+
+
+def extend(ep: str, c: dict, deficit_s: float) -> dict:
+    """Add commentary worth `deficit_s` seconds of speech to the moves with the most engine content."""
+    from commentary import writer
+    from cinematic_engine import episode as E
+    ep_dir = WORK / "episodes" / ep
+    sp = ep_dir / "script.json"
+    script_ = json.loads(sp.read_text())
+    an = json.loads((ROOT / "evidence" / "analysis" / f"{c['game']}.json").read_text())
+    sc = PACE.scores(an, 1, len(an["plies"]))
+    words = int(deficit_s * 4.1 * 1.15)
+    n = max(4, min(24, words // 45))
+    ranked = sorted(sc, key=lambda k: -sc[k]["rank"])
+    plies = sorted(ranked[:n])
+    meta = dict(an["meta"], setting=None)
+    out = writer.extend_paced(an, meta, script_, plies, words, style_note=c["style"], label=ep)
+    (ep_dir / f"script_before_extend_{len(out['extensions'])}.json").write_text(json.dumps(script_, ensure_ascii=False))
+    sp.write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    return {"deficit_s": round(deficit_s, 1), "asked_words": words, "plies": plies, **out["extensions"][-1]}
+
+
+def script_ahead(ep: str) -> dict:
+    """Commentary only (one Claude call + fact/spoiler checks), so it can be written while another episode renders."""
+    from cinematic_engine import produce as P
+    c = config(ep)
+    return P.produce(c["game"], ep_id=ep, target_words=0, env=c["env"], event=c["event"], title=c["title"],
+                     subtitle=c["subtitle"], style_note=c["style"], k_moments=10, pacing="season01",
+                     writer_opts={"intro_rule": INTRO_RULE, "outro_rule": OUTRO_RULE, "max_tokens": 64000}, script_only=True)
 
 
 # ------------------------------------------------------------------ stage: render
@@ -534,12 +576,24 @@ def main() -> None:
     ap.add_argument("--ep")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--status", action="store_true")
+    ap.add_argument("--scripts-ahead", action="store_true", help="write the commentary of every episode whose analysis is ready")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--vision", type=int, default=1)
     ap.add_argument("--until", default="deliver", help="stop after this stage (verify, script, render, qa, deliver)")
     a = ap.parse_args()
     if a.status:
         status()
+        return
+    if a.scripts_ahead:
+        for e in episodes():
+            if (WORK / "episodes" / e["ep"] / "script.json").exists():
+                continue
+            try:
+                verify(e["ep"])
+            except Exception as ex:
+                print(f"{e['ep']}: not ready ({ex})", flush=True)
+                continue
+            print(e["ep"], json.dumps(script_ahead(e["ep"]), ensure_ascii=False), flush=True)
         return
     eps = [e["ep"] for e in episodes()] if a.all else [a.ep]
     for ep in eps:

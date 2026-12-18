@@ -457,3 +457,49 @@ def write_paced(an: dict, meta: dict, key_plies: list[int], think: list[int], *,
     return {"lines": kept, "source": src, "issues_initial": issues, "repaired": repaired, "issues_final": final,
             "dropped": dropped, "beat_mix_pct": beat_mix(kept), "words": sum(len(l["text"].split()) for l in kept),
             "think": sorted(think), "paced": True}
+
+
+def extend_paced(an: dict, meta: dict, script: dict, plies: list[int], add_words: int, *, style_note: str = "",
+                 label: str = "", effort: str = "medium", max_tokens: int = 32000) -> dict:
+    """Season 01 length top-up: when a planned episode lands under its minimum length, ask for NEW commentary lines on
+    chosen moves (deeper engine variations, plans of both sides, lessons) instead of padding with silence. The new
+    lines pass the same fact and spoiler checks; a line that still fails is dropped. Existing lines (and their TTS)
+    are kept; new lines get ids X001... and sit after the existing lines of their move."""
+    think = script.get("think") or []
+    by = {p["ply"]: p for p in an["plies"]}
+    plies = [n for n in plies if n in by]
+    sheet = fact_sheet(an, meta, set(plies) | set(think))
+    have = {}
+    for l in script["lines"]:
+        if l["anchor"] in ("ply", "reveal") and l.get("ply") in plies:
+            have.setdefault(l["ply"], []).append(l["text"])
+    ask = (f"{sheet}\n\nVIDEO ĐÃ CÓ LỜI BÌNH nhưng còn ngắn. Viết THÊM khoảng {add_words} chữ tiếng Việt, chỉ cho các nước "
+           f"(ply) sau: {plies}. Mỗi nước 2 đến 5 câu MỚI (anchor \"ply\", đúng ply đó), không lặp lại ý đã có. Nội dung ưu tiên: "
+           "biến phân tích của máy đọc bằng lời (luôn nói rõ đó là biến phân tích, chưa xảy ra trên bàn cờ), vì sao nước thật "
+           "mạnh hay yếu so với phương án khác, kế hoạch của hai bên, cấu trúc Tốt, quân nào hoạt động, bài học rút ra. "
+           "Chỉ dựa vào dữ kiện của đúng nước đó hoặc nước liền trước trong bảng trên. Không nhắc trước bất kỳ nước nào "
+           "sau nước đang bình. Câu ngắn 6-18 chữ.\n"
+           "LỜI BÌNH ĐÃ CÓ CỦA CÁC NƯỚC NÀY:\n" + "\n".join(f"ply {n}: " + " ".join(have.get(n, [])) for n in plies) +
+           f"\n{style_note}")
+    data, res = cc.ask_json("commentary", SYSTEM, ask, SCHEMA_PACED, max_tokens=max_tokens, effort=effort,
+                            label=(label or "commentary") + ":extend")
+    new = [dict(l, anchor="ply") for l in data["lines"] if l.get("ply") in plies and l.get("text", "").strip()]
+    base = list(script["lines"])
+    check = lambda ls: (validate([dict(l, anchor="ply") if l["anchor"] in ("ask", "reveal") else l for l in ls], an)
+                        + spoiler_issues(ls, an, think))
+    bad = {x["i"] - len(base) for x in check(base + new) if x["i"] >= len(base)}
+    kept = [l for i, l in enumerate(new) if i not in bad]
+    n0 = sum(1 for l in base if str(l.get("id", "")).startswith("X"))
+    for j, l in enumerate(kept):
+        l["id"] = f"X{n0 + j + 1:03d}"
+        l["source"] = "extend"
+    order = {"intro": 0, "ask": 1, "reveal": 2, "ply": 3, "outro": 9}
+    lines = base + kept
+    lines.sort(key=lambda l: (0 if l["anchor"] == "intro" else 2 if l["anchor"] == "outro" else 1,
+                              l.get("ply", 0) if l["anchor"] not in ("intro", "outro") else 0, order[l["anchor"]]))
+    out = dict(script, lines=lines, words=sum(len(l["text"].split()) for l in lines), beat_mix_pct=beat_mix(lines))
+    out.setdefault("extensions", []).append({"plies": plies, "asked_words": add_words, "added_lines": len(kept),
+                                             "dropped_lines": len(new) - len(kept), "model": res.model,
+                                             "cost_usd": res.cost_usd, "cached": res.cached})
+    out["issues_final"] = check(lines)
+    return out

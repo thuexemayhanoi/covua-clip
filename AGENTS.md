@@ -16,6 +16,10 @@ English equivalent: "Copyright notice: Nguyễn Tuấn Tú claims rights in the 
 
 Đọc file này trước khi sửa bất cứ thứ gì. Trạng thái hiện tại nằm ở `CHECKPOINT.md`.
 
+**Season 01 (HUYỀN THOẠI KỲ ĐÀI THẾ GIỚI) đang sản xuất.** Tiếp quản bằng `python -m season01.run --status`, rồi chạy tiếp
+theo mục "Resume" trong `CHECKPOINT.md`. Không viết lại kịch bản của tập đã có `script.json`, không ghi đè MP4 đã giao
+(`out/WORLD_CHESS_LEGENDS_S01/`), không sửa điểm QA. Ưu tiên sản xuất đủ 20 tập trước khi nâng cấp đồ họa (V4).
+
 ## Không bao giờ được làm
 
 1. **Để LLM quyết định nước đi.** Trong ván chính thức, chỉ Stockfish được chọn nước qua UCI (`chess_engine/match.py`). Claude chỉ được viết lời bình, kiểm tra sự thật, viết SEO và chấm hình. Ván lịch sử phát lại đúng biên bản; engine chỉ phân tích.

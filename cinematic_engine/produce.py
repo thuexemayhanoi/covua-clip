@@ -422,7 +422,8 @@ def fit_duration(lines: list[dict], durations: dict, max_s: float, duration_of) 
 def produce(game_id: str, *, ep_id: str, aspect: str = "16:9", plies=None, target_words: int = 2600, voice: str = "Thiện Minh",
             env: str = "colosseum", event: str = "", title: str = "", subtitle: str = "", style_note: str = "", hook: str | None = None,
             k_moments: int = 8, effort: str = "medium", max_duration: float | None = None,
-            pacing: str | None = None, think: list[int] | None = None, writer_opts: dict | None = None) -> dict:
+            pacing: str | None = None, think: list[int] | None = None, writer_opts: dict | None = None,
+            script_only: bool = False) -> dict:
     """pacing: None keeps the V1/V2/V3 planner (plan_episode); "broadcast" or "short" uses the V3.1 adaptive
     planner (plan_episode_paced) with think moments chosen from the analysis (or given), and sizes the script
     from the planned length (target_words is then only used if the entry asks for a fixed count)."""
@@ -457,7 +458,8 @@ def produce(game_id: str, *, ep_id: str, aspect: str = "16:9", plies=None, targe
         target_s = PACE.target_seconds(hi - lo + 1, len(think), pacing)
         nonspeech = PACE.estimate_nonspeech(an, pre, lo, hi, think, dec, pacing)
         if not target_words:
-            target_words = PACE.words_for(target_s, nonspeech)
+            # words_factor: the voice reads faster than SPEECH_WPS and the writer tends to land short (Season 01)
+            target_words = int(PACE.words_for(target_s, nonspeech) * PACE.PROFILES[pacing].get("words_factor", 1.0))
         pace_info = {"profile": pacing, "think": think, "target_s": target_s, "nonspeech_s": nonspeech,
                      "target_words": target_words}
     if script_p.exists():
@@ -472,6 +474,8 @@ def produce(game_id: str, *, ep_id: str, aspect: str = "16:9", plies=None, targe
             script = writer.write(sub_an, meta, [m["ply"] for m in moments], target_words=target_words, style_note=style_note,
                                   label=ep_id, effort=effort)
         script_p.write_text(json.dumps(script, ensure_ascii=False, indent=1))
+    if script_only:                      # write the commentary ahead (API only, no CPU); TTS and plans come later
+        return {"script": str(script_p), "words": script.get("words"), "lines": len(script["lines"]), "pacing": pace_info}
     if pacing and script.get("think") is not None:
         think = script["think"]          # the script was written for these think moments: keep them
     lines = []

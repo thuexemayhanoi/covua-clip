@@ -144,6 +144,40 @@ Bản nháp V3.1 chưa đóng dấu CVW1 (chủ repo chọn: QA bản nháp trư
 Ngân sách API: chủ repo cấp thêm $20 ngày 2026-12-17, nên trần phiên này là `API_BUDGET_USD=25.00`, đặt bằng biến
 môi trường. Mặc định trong mã vẫn là $5,00. Đã chi $4,5475.
 
+## SEASON 01 — HUYỀN THOẠI KỲ ĐÀI THẾ GIỚI (WCL001–WCL020) · bắt đầu 2026-12-18
+
+Lệnh chủ: sản xuất 20 video dài 15–45 phút từ 20 ván lịch sử có thật. Nhánh làm việc `claude/hopeful-fermi-fghpd9`
+(dựng trên `claude/affectionate-turing-kvsaek` V3.1 + `main`). Trạng thái từng tập: `evidence/season01/WCLxxx.json`,
+bảng tổng: `WORLD_CHESS_LEGENDS_S01_MASTER_MATRIX.xlsx` (sinh bằng `python -m season01.matrix`, không sửa tay).
+
+**Resume (phiên sau):**
+```bash
+pip install -r requirements.txt && python -m chess_engine.install && (cd web && npm ci) && bash tts/setup_voice.sh
+export API_BUDGET_USD=44.55            # $4,55 đã chi trước S01 + $40 chủ repo cấp ngày 2026-12-18 (trần cộng dồn)
+bash season01/analyze_all.sh            # bỏ qua ván đã phân tích đủ ngân sách S01
+python -m season01.run --scripts-ahead  # viết trước lời bình (chỉ gọi API)
+python -m season01.run --all --workers 4
+python -m season01.run --status && python -m season01.matrix
+```
+`work/` và `out/` không nằm trong Git: phiên mới phải dựng lại TTS/render của tập chưa giao (kịch bản đã viết chỉ nằm
+trong `work/`; bản sao lời bình của tập đã giao nằm ở `out/WORLD_CHESS_LEGENDS_S01/<EP>/<EP>_COMMENTARY.txt`).
+
+| Hạng mục | Trạng thái | Bằng chứng |
+|---|---|---|
+| Tiếp quản: doctor, Stockfish 19 build lại, Three.js, VieNeu, pytest 101 PASS | ✅ | `evidence/engine_manifest.json`, `python studio.py doctor` |
+| Chọn 20 ván (20/20 phân thắng bại, 19 ván tranh ngôi 1886–2024 + 1 ván tranh hạng ba World Cup 2023) | ✅ | `season01/selection.json` |
+| Phân tích Stockfish S01: 2 triệu nút/nước MultiPV 3, 15 triệu nút thế quan trọng, 40 triệu nút thế quyết định, Syzygy 3–5 | 🟡 đang chạy | `evidence/analysis/<GAME>.json` (`settings.decisive_nodes = 40000000`) |
+| Hồ sơ nhịp `season01`: 900–2700 s, giữ suy nghĩ 5–8 s, 4–8 khoảnh khắc (hạ ngưỡng 0,45 khi ván ít chiến thuật) | ✅ | `cinematic_engine/pacing.py` |
+| Hồ sơ QA `production_season_01` (ngưỡng chủ repo đặt; báo cáo QA cũ giữ nguyên) | ✅ | `config/default.json` |
+| Từ điển phát âm tên nước ngoài (chỉ giọng đọc; phụ đề giữ chính tả gốc) | ✅ | `tts/pronunciation_vi.json` |
+| 3D giản lược ở cảnh tĩnh (`bt_idle`: 15 khung/s lặp khung; đi quân/va chạm 30 khung/s) | ✅ | `renderer/capture.mjs`, `cinematic_engine/broadcast.py` |
+| Nhãn biến "BIẾN PHÂN TÍCH – KHÔNG PHẢI DIỄN BIẾN THỰC TẾ" | ✅ | `web/broadcast/js/broadcast.js` |
+| CVW1 | ⛔ chờ cấu hình | Máy này không có `copyright-owner.local.json`; bản giao là bản nháp chưa đóng dấu, `<EP>_COPYRIGHT.json` ghi PENDING_MARK và lệnh đóng dấu. Chưa tập nào được DELIVERY_READY |
+| V31EP001 av_sync | 🟡 | Mixer đã sửa từ phiên trước; phiên này kiểm chứng av_sync trên MP4 thật của các tập WCL (cùng mixer). Chưa render lại riêng V31EP001 |
+
+Chưa làm (giới hạn ghi nhận, không giả PASS): phát lại biến phân tích trên bàn 2D (hiện là mũi tên + khối chữ biến);
+quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tablebase 6–7 quân trực tuyến (lichess bị proxy chặn ở phiên trước).
+
 ## V2 (trạng thái tóm tắt)
 
 | Hạng mục | Trạng thái | Ghi chú |

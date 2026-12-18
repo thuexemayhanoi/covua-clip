@@ -29,7 +29,7 @@ PROFILES = {
                  "rest": (1.3, 2.6), "think": (5.0, 8.0), "min_after_action": 0.4, "intro_start": 0.8,
                  "intro_pause": 1.2, "min_intro": 4.0, "outro_lead": 0.6, "outro_pad": 2.5, "min_outro": 6.0,
                  "mate_hold": 6.0, "think_spacing": 8, "max_think": 8, "min_think": 4, "plies_per_think": 14,
-                 "target_s": (900.0, 2700.0), "base_s": 420.0, "per_ply_s": 9.0, "per_think_s": 60.0},
+                 "target_s": (900.0, 2700.0), "words_factor": 1.25, "relaxed_score": 0.45, "base_s": 420.0, "per_ply_s": 9.0, "per_think_s": 60.0},
     # Shorts: one tactical situation, tighter pauses, a 3 s think hold, under 58 s
     "short": {"settle": 0.5, "line_gap": 0.25, "reveal_lead": 0.2, "reveal_gap": 0.35, "reveal_clear": 0.15, "pause": (0.6, 1.2),
               "rest": (0.8, 1.2), "think": (3.0, 3.0), "min_after_action": 0.3, "intro_start": 0.3,
@@ -81,7 +81,7 @@ def scores(an: dict, lo: int, hi: int) -> dict[int, dict]:
     return {n: complexity(by[n], by.get(n - 1), by.get(n - 2)) for n in range(lo, hi + 1) if n in by}
 
 
-def think_candidates(an: dict, sc: dict[int, dict], lo: int) -> list[int]:
+def think_candidates(an: dict, sc: dict[int, dict], lo: int, min_score: float = 0.6) -> list[int]:
     """Moves worth a "what would you play?" pause: the mover found the engine's best move (a puzzle has an answer),
     and it is a sacrifice/fork/deflection-type tactic, an only move, the start of a forced mate, or the punishment of
     a mistake. Moves that merely continue a mate already announced (the follow-up of a combination) are left out,
@@ -90,7 +90,7 @@ def think_candidates(an: dict, sc: dict[int, dict], lo: int) -> list[int]:
     out = []
     for n, c in sc.items():
         pa = by[n]
-        if n <= lo or c["combo_continues"] or c["score"] < 0.6:
+        if n <= lo or c["combo_continues"] or c["score"] < min_score:
             continue
         found_best = pa.get("label") in ("brilliant", "great", "best", "mate") or (pa.get("wp_loss") or 0) <= 1.0
         why = (c["label"] in ("brilliant", "great") or c["only_move"] or c["forced_mate"] or c["punishes_mistake"]
@@ -106,6 +106,8 @@ def select_think(an: dict, lo: int, hi: int, profile: str = "broadcast", forbid:
     P = PROFILES[profile]
     sc = scores(an, lo, hi)
     cands = [n for n in think_candidates(an, sc, lo) if n not in (forbid or set())]
+    if len(cands) < P.get("min_think", 0):      # Season 01: a positional game still gets its pauses, at a lower bar
+        cands = [n for n in think_candidates(an, sc, lo, P.get("relaxed_score", 0.45)) if n not in (forbid or set())]
     want = max(P.get("min_think", 1), min(P["max_think"], round((hi - lo + 1) / P["plies_per_think"])))
     picked: list[int] = []
     for n in sorted(cands, key=lambda n: (-sc[n]["rank"], -n)):
