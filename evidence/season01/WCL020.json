@@ -1,7 +1,7 @@
 {
  "ep": "WCL020",
  "game": "WC2023_3P_G2",
- "status": "RENDERED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-18T14:01:48Z",
@@ -104,16 +104,66 @@
   },
   "qa": {
    "started_utc": "2026-12-18T20:01:21Z",
-   "done": false
+   "finished_utc": "2026-12-18T20:34:30Z",
+   "wall_s": 1988.0,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.17,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "mobile",
+     "subtitles",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL020_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 5.5,
+     "combat": 4.5,
+     "camera": 5.5,
+     "lighting": 5,
+     "match_info": 8,
+     "composition": 7.5,
+     "mobile": 6.5,
+     "commentary": 7,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 7.5,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 5.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-18T20:34:30Z",
+   "finished_utc": "2026-12-18T20:40:48Z",
+   "wall_s": 378.2,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S01/WCL020",
+    "duration_s": 1931.7,
+    "files": 13,
+    "master_sha256": "d1e5af5cc396b55bc1ab7940d8c5f999ed715db54866cd8987dd01f03aa37059",
+    "chapters": 11,
+    "seo_title": "Caruana vs Abasov: Nước đi quyết định trong trận tranh hạng ba FIDE 2023 Baku"
+   }
   }
  },
  "created_utc": "2026-12-18T14:01:48Z",
- "updated_utc": "2026-12-18T20:01:21Z",
+ "updated_utc": "2026-12-18T20:40:48Z",
  "errors": [
   {
    "utc": "2026-12-18T14:01:48Z",
    "error": "KeyError: 'id'",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 141, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 236, in script\n    audit_outro(ep, c)          # existing script (written ahead): check it before any voice is made\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 308, in audit_outro\n    lines = [{\"id\": l[\"id\"], \"text\": l[\"text\"]} for l in sc[\"lines\"] if l[\"anchor\"] == \"outro\"]\n                    ~^^^^^^\nKeyError: 'id'\n"
   }
- ]
+ ],
+ "review_reason": "QA FAIL: characters_3d 5.5, combat 4.5, camera 5.5, lighting 5, mobile 6.5, subtitles 7.5, editing 5.5",
+ "copyright": "PENDING_MARK"
 }
