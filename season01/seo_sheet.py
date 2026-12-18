@@ -2,7 +2,8 @@
 
     python -m season01.seo_sheet          # writes WORLD_CHESS_LEGENDS_S01_SEO.xlsx
 
-Rows are built from out/WORLD_CHESS_LEGENDS_S01/<EP>/<EP>_SEO.json; an episode without a SEO pack yet gets a row with
+Rows are built from out/WORLD_CHESS_LEGENDS_S01/<EP>/<EP>_SEO.json (or the exported copy in
+evidence/season01/delivered/<EP>/ for episodes built in a parallel session); an episode without a SEO pack yet gets a row with
 its production status so the sheet always lists WCL001-WCL020.
 """
 from __future__ import annotations
@@ -30,8 +31,10 @@ def rows() -> list[list]:
         ep = e["ep"]
         stp = ROOT / "evidence" / "season01" / f"{ep}.json"
         st = json.loads(stp.read_text()) if stp.exists() else {}
-        seo_p = OUT / ep / f"{ep}_SEO.json"
-        man_p = OUT / ep / f"{ep}_MANIFEST.json"
+        # episodes built in a parallel session reach this machine as their exported small files only
+        src = OUT / ep if (OUT / ep / f"{ep}_SEO.json").exists() else ROOT / "evidence" / "season01" / "delivered" / ep
+        seo_p = src / f"{ep}_SEO.json"
+        man_p = src / f"{ep}_MANIFEST.json"
         dur = ""
         if man_p.exists():
             s = json.loads(man_p.read_text()).get("duration_s") or 0
