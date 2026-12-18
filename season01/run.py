@@ -648,6 +648,8 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--vision", type=int, default=1)
     ap.add_argument("--until", default="deliver", help="stop after this stage (verify, script, render, qa, deliver)")
+    ap.add_argument("--eps", help="comma list of episodes for --all (parallel sessions split the season)")
+    ap.add_argument("--export", help="copy the small deliverables (everything but MP4) of EP to evidence/season01/delivered/")
     a = ap.parse_args()
     if a.status:
         status()
@@ -663,7 +665,18 @@ def main() -> None:
                 continue
             print(e["ep"], json.dumps(script_ahead(e["ep"]), ensure_ascii=False), flush=True)
         return
+    if a.export:
+        src, dst = DELIV / a.export, ROOT / "evidence" / "season01" / "delivered" / a.export
+        dst.mkdir(parents=True, exist_ok=True)
+        for f in src.iterdir():
+            if f.suffix != ".mp4" and f.stat().st_size < 2_000_000:
+                shutil.copy2(f, dst / f.name)
+        print(dst)
+        return
     eps = [e["ep"] for e in episodes()] if a.all else [a.ep]
+    if a.eps:
+        want = set(a.eps.split(","))
+        eps = [x for x in eps if x in want]
     for ep in eps:
         st = load_state(ep)
         if st["stages"].get("deliver", {}).get("done"):
