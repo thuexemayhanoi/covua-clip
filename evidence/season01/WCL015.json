@@ -1,0 +1,101 @@
+{
+ "ep": "WCL015",
+ "game": "WCH2008_G3",
+ "status": "RENDERING",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-18T14:01:48Z",
+   "finished_utc": "2026-12-18T14:01:48Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "b0c02819f02e03c899c2b237c8d2a0465b59f0b751cb9809b158bd65bc818aa4",
+    "moves_sha256": "cda75621022533e4014363150f051fe3de3f42288a1a2f89f5a52b12d6246d09",
+    "plies": 82,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "pgnmentor:WorldChamp2008.pgn",
+    "cross_checks": [
+     {
+      "status": "identical",
+      "common_plies": 82,
+      "reference_plies": 82,
+      "other_plies": 82,
+      "first_divergence_ply": null,
+      "source": "wikipedia:World_Chess_Championship_2008"
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "8/P7/4pp1k/7p/5P2/R4P2/KP5P/1b3q2 w - - 5 42",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 971.3
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-18T14:03:30Z",
+   "finished_utc": "2026-12-18T14:14:03Z",
+   "wall_s": 633.1,
+   "done": true,
+   "result": {
+    "duration_s": 1345.591,
+    "lines": 212,
+    "words": 3718,
+    "extended": [],
+    "outro_audit_fixes": 4,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.7344,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season01",
+     "think": [
+      21,
+      40,
+      60,
+      68
+     ],
+     "target_s": 1398.0,
+     "nonspeech_s": 359.1,
+     "target_words": 4660,
+     "planned_s": 1345.591
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 82,
+     "duration": 1345.591,
+     "battle_shots": 438,
+     "arrows": 10
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-18T14:14:03Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-18T14:01:48Z",
+ "updated_utc": "2026-12-18T14:14:03Z",
+ "errors": [
+  {
+   "utc": "2026-12-18T14:01:48Z",
+   "error": "KeyError: 'id'",
+   "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 141, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 236, in script\n    audit_outro(ep, c)          # existing script (written ahead): check it before any voice is made\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 308, in audit_outro\n    lines = [{\"id\": l[\"id\"], \"text\": l[\"text\"]} for l in sc[\"lines\"] if l[\"anchor\"] == \"outro\"]\n                    ~^^^^^^\nKeyError: 'id'\n"
+  }
+ ]
+}

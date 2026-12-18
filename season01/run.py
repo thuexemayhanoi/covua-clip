@@ -293,6 +293,8 @@ def audit_outro(ep: str, c: dict) -> dict | None:
     sc = json.loads(sp.read_text())
     if sc.get("outro_audit"):
         return sc["outro_audit"]
+    for i, l in enumerate(sc["lines"]):     # scripts written ahead have no ids yet: same rule as produce.py
+        l["id"] = l.get("id") or f"L{i + 1:03d}"
     an = json.loads((ROOT / "evidence" / "analysis" / f"{c['game']}.json").read_text())
     marks = [p for p in an["plies"] if p["label"] in ("inaccuracy", "mistake", "blunder")]
     worst = {}
