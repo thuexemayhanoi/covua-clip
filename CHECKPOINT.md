@@ -179,6 +179,7 @@ trong `work/`; bản sao lời bình của tập đã giao nằm ở `out/WORLD_
 | WCL001 Steinitz–Zukertort 1886 ván 20 | 🟡 REVIEW (bản nháp đã giao) | 16:07, −14,3 LUFS, TP −3,0, av_sync PASS trên MP4 cuối; QA trượt combat 5,5, camera 5,5, editing 6,5, phụ đề 21,6 ký tự/s; giọng chưa chấm (thiếu ASR lúc QA). `evidence/qa/WCL001_v3.json` |
 | Kịch bản viết trước | ✅ WCL001–WCL015 (đang viết tiếp) | `work/episodes/<EP>/script.json` |
 | Chi API cộng dồn | $15,39 / trần $44,55 | `evidence/api_cost_ledger.jsonl` |
+| Đối chiếu nguồn thứ hai (Lichess masters) | ✅ 10 ván khớp 100%; 7 ván trước 1961 đã có hai nguồn trong hồ sơ; WCL004 (1927 ván 34), WCL009 (1966 ván 10), WCL010 (1969 ván 19) một nguồn — chủ kênh duyệt giữ nguyên, tiếp tục sản xuất (2026-12-18) | `evidence/season01/cross_checks/` |
 | V31EP001 av_sync | 🟡 | Mixer đã sửa từ phiên trước; phiên này kiểm chứng av_sync trên MP4 thật của các tập WCL (cùng mixer). Chưa render lại riêng V31EP001 |
 
 Chưa làm (giới hạn ghi nhận, không giả PASS): phát lại biến phân tích trên bàn 2D (hiện là mũi tên + khối chữ biến);
