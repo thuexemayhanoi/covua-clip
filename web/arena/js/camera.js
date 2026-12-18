@@ -203,9 +203,11 @@ export class CameraDirector {
       case 'bt_idle': {    // slow arc in front of a piece between moves
         const fp = ctx.piecePos(p.piece) || f;
         const h = p.h ?? 1.0;
-        pos = around(fp, V(0, 0, -side), (p.a0 ?? 0.6) + u * 0.32, 1.9 + 0.65 * h, 0.75 + 0.32 * h);
-        tgt = V(fp.x, 0.52 * h, fp.z);
-        fov = 44;
+        // Season 01: three shot sizes on long holds (dist/lift/ty/fov from the plan); defaults are the V3.1 framing
+        const dk = p.dist ?? 1.0, lk = p.lift ?? 1.0;
+        pos = around(fp, V(0, 0, -side), (p.a0 ?? 0.6) + u * 0.32, (1.9 + 0.65 * h) * dk, (0.75 + 0.32 * h) * lk);
+        tgt = V(fp.x, (p.ty ?? 0.52) * h, fp.z);
+        fov = p.fov ?? 44;
         break;
       }
       default:

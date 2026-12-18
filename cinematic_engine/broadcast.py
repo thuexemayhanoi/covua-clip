@@ -365,8 +365,11 @@ def battle_shots(ep: dict, events: list[dict]) -> list[dict]:
             pi = max(-1.3, min(1.3, pi))
             others_s = [_xz(q) for pid, q in after.items() if pid != spid]
             a_idle = _pick_angle([_xz(ssq)], sfront, 1.9 + 0.65 * sh, [pi, -pi, 0.3, -0.3, 0.75, -0.75, 1.1, -1.1], others_s, pi)
-            shots.append({"t0": tcur, "t1": seg_end, "shot": "bt_idle",
-                          "params": {"piece": spid, "focus": ssq, "h": sh, "side": sside, "a0": a_idle}})
+            prm = {"piece": spid, "focus": ssq, "h": sh, "side": sside, "a0": a_idle}
+            if ep.get("hold_sizes"):
+                # Season 01 (QA WCL001: "góc idle gần như lặp lại"): medium, low close-up, high three-quarter in turn
+                prm.update(({}, {"dist": 0.72, "lift": 0.72, "ty": 0.62, "fov": 38}, {"dist": 1.12, "lift": 1.65, "fov": 40})[(i + k) % 3])
+            shots.append({"t0": tcur, "t1": seg_end, "shot": "bt_idle", "params": prm})
             tcur = seg_end
             k += 1
     shots = [s for s in shots if s["t1"] - s["t0"] >= 0.05]
@@ -513,7 +516,7 @@ def battle_plan(ep: dict, events: list[dict], env: str | None = None) -> dict:
 
 # ------------------------------------------------------------------ UI plan
 def hold_captions(caps: list[dict], duration: float, *, gap_s: float = 1.2, join_chars: int = 60,
-                  max_cps: float | None = None) -> list[dict]:
+                  max_cps: float | None = None, lead_s: float = 0.0) -> list[dict]:
     """Captions as the viewer reads them: two cues of one sentence pair with no pause between them are shown as one
     (at most two lines), a cue stays on screen through a short pause until the next one starts, and the last cue
     stays until the end, so no sampled frame catches a caption fading out mid-scene. Times come from the TTS.
@@ -537,6 +540,8 @@ def hold_captions(caps: list[dict], duration: float, *, gap_s: float = 1.2, join
         need = chars / max_cps
         if any(len(c["text"]) / max(0.1, c["t1"] - c["t0"]) > max_cps for c in run):
             room = (out[j + 1]["t0"] - 0.3) if j + 1 < len(out) else duration - 0.2
+            if lead_s and a + need > room:      # Season 01: the caption may appear up to lead_s before the voice
+                a = max(a - lead_s, (out[i - 1]["t1"] + 0.1) if i > 0 else 0.0, 0.0)
             b2 = max(b, min(a + need, room))
             t = a
             for k, c in enumerate(run):
@@ -569,7 +574,8 @@ def ui_plan(ep: dict, events: list[dict], an: dict, meta: dict, theme: str, *, p
         "layout": LAYOUT, "meta": meta, "start_fen": first["fen_before"] if first else ep["start_fen"],
         "eval_start": first["eval_before"] if first else None, "start_info": start_info, "prior_evals": prior_evals,
         "events": events, "prior": prior or [],
-        "captions": hold_captions(ep["hud"].get("captions", []), ep["duration"], max_cps=20.5 if ep.get("pacing") else None),
+        "captions": hold_captions(ep["hud"].get("captions", []), ep["duration"], max_cps=(ep.get("caption_max_cps") or 20.5) if ep.get("pacing") else None,
+                                  lead_s=ep.get("caption_lead_s") or 0.0),
         "arrows": arrows or [], "pv_blocks": pv_blocks or [],
         "cards": [{"t0": t["t0"], "t1": t["t1"], "title": t["title"], "sub": t.get("sub", "")}
                   for t in ep["hud"].get("titles", []) if t["t0"] > (events[-1]["impact_time"] if events else 0)],

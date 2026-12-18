@@ -121,7 +121,8 @@ def impact_times(tl_p: Path) -> dict[int, float]:
     return {e["ply"]: e["impact_time"] for e in json.loads(tl_p.read_text())["events"] if e.get("captured_piece_id")}
 
 
-def run(ep_id: str, workers: int = 3, seg: int = 240, out: Path | None = None, draft: bool = False) -> dict:
+def run(ep_id: str, workers: int = 3, seg: int = 240, out: Path | None = None, draft: bool = False,
+        composite_preset: str = "medium") -> dict:
     if draft:
         out = out or (ROOT / "out" / "drafts" / f"{ep_id}.mp4")
         if out.exists():
@@ -150,7 +151,7 @@ def run(ep_id: str, workers: int = 3, seg: int = 240, out: Path | None = None, d
     srt = ep_dir / "subtitles.srt"
     report["composite"] = composite(Path(report["layers"]["ui"]["video"]), Path(report["layers"]["battle"]["video"]),
                                     ui["layout"]["hole"], audio, srt if srt.exists() else None, out, ui["duration"],
-                                    draft=draft)
+                                    preset=composite_preset, draft=draft)
     (v3 / "render_report.json").write_text(json.dumps(report, indent=1))
     # committed copy (paths made repo-relative): the benchmark tables are built from this file
     rel = json.loads(json.dumps(report).replace(str(ROOT) + "/", ""))

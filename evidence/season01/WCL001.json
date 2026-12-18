@@ -1,7 +1,7 @@
 {
  "ep": "WCL001",
  "game": "WCH1886_G20",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-18T09:36:13Z",
@@ -108,15 +108,79 @@
   },
   "render": {
    "started_utc": "2026-12-18T10:11:50Z",
-   "done": false
+   "finished_utc": "2026-12-18T11:08:10Z",
+   "wall_s": 3380.3,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S01/WCL001/WCL001_MASTER_1080p.mp4",
+    "battle_wall_s": 2014.9,
+    "ui_wall_s": 671.3,
+    "composite_wall_s": 610.8,
+    "bytes": 317294095,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-18T11:08:11Z",
+   "finished_utc": "2026-12-18T11:11:56Z",
+   "wall_s": 225.8,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": null,
+    "failed": [
+     "combat",
+     "camera",
+     "subtitles",
+     "editing"
+    ],
+    "unchecked": [
+     "voice",
+     "mean"
+    ],
+    "report": "evidence/qa/WCL001_v3.json",
+    "scores": {
+     "board_2d": 8.5,
+     "characters_3d": 6,
+     "combat": 5.5,
+     "camera": 5.5,
+     "lighting": 6.5,
+     "match_info": 8.5,
+     "composition": 8,
+     "mobile": 7,
+     "commentary": 7,
+     "sound": 10.0,
+     "voice": null,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 6.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-18T11:11:56Z",
+   "finished_utc": "2026-12-18T11:14:47Z",
+   "wall_s": 171.2,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S01/WCL001",
+    "duration_s": 967.33,
+    "files": 13,
+    "master_sha256": "334b98634ba0f9a904401f3e151420c8c9c86db50c148e0b75eb5dc21a60acde",
+    "chapters": 5,
+    "seo_title": "Steinitz vs Zukertort 1886: Ván Cuối Trận Tranh Ngôi Vô Địch Và Nước 17"
+   }
   }
  },
  "created_utc": "2026-12-18T09:36:13Z",
- "updated_utc": "2026-12-18T10:11:50Z",
+ "updated_utc": "2026-12-18T11:14:47Z",
  "notes": [
   {
    "utc": "2026-12-18",
    "note": "Render dừng: kế hoạch 807 s < 900 s. Bổ sung lời bình rồi dựng lại."
   }
- ]
+ ],
+ "copyright": "PENDING_MARK",
+ "review_reason": "QA production_season_01 FAIL: combat 5.5, camera 5.5, editing 6.5 (<6/7), subtitle cps 21.6>21, voice unscored (ASR missing at QA time). Round-1 fixes applied to later episodes; WCL001 re-render pending (round 2)."
 }

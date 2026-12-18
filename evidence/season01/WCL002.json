@@ -1,0 +1,55 @@
+{
+ "ep": "WCL002",
+ "game": "WCH1894_G19",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-18T11:14:49Z",
+   "finished_utc": "2026-12-18T11:14:49Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "b48a22111adc8134f433f66806bf3c32062c2a882ad73a6066f2a5f86e688707",
+    "moves_sha256": "4c4d0ec629961be476809d937ae2ea826f6f1fd5f17b56233c77a59aa571888c",
+    "plies": 103,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "pgnmentor:WorldChamp1894.pgn",
+    "cross_checks": [
+     {
+      "status": "identical",
+      "common_plies": 103,
+      "reference_plies": 103,
+      "other_plies": 103,
+      "first_divergence_ply": null,
+      "source": "wikipedia:World_Chess_Championship_1894"
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "8/8/2kn3R/1pn5/4P2p/P4P2/2K5/2B5 b - - 2 52",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 67.8
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-18T11:18:12Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-18T11:14:49Z",
+ "updated_utc": "2026-12-18T11:18:12Z"
+}

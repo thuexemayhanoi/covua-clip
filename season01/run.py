@@ -246,6 +246,9 @@ def script(ep: str) -> dict:
     epj = ep_dir / "episode.json"
     e = json.loads(epj.read_text())
     e["calm_stride"] = 2            # simplified 3D on quiet holds (Season 01 scope lock, section 10)
+    e["hold_sizes"] = True          # QA WCL001 round 1: three shot sizes on long holds
+    e["caption_max_cps"] = 19.8     # QA WCL001 round 1: subtitles 21.6 chars/s > 21
+    e["caption_lead_s"] = 0.25
     epj.write_text(json.dumps(e, ensure_ascii=False))
     (ep_dir / "v3").mkdir(parents=True, exist_ok=True)
     (ep_dir / "v3" / "meta.json").write_text(json.dumps(c["meta"], ensure_ascii=False, indent=1))
@@ -297,7 +300,7 @@ def render(ep: str, workers: int) -> dict:
     if out.exists():
         return {"out": str(out.relative_to(ROOT)), "reused": True}
     tmp = WORK / "season01" / "drafts" / f"{ep}_{int(time.time())}.mp4"
-    rep = R.run(ep, workers=workers, seg=240, out=tmp, draft=True)
+    rep = R.run(ep, workers=workers, seg=240, out=tmp, draft=True, composite_preset="faster")
     out.parent.mkdir(parents=True, exist_ok=True)
     shutil.move(str(tmp), out)
     lay = rep["layers"]
@@ -379,7 +382,7 @@ SEO_SYSTEM = (
     "thumbnail_text tối đa 4 từ, viết hoa, dễ đọc; mô tả 900-1600 ký tự gồm tóm tắt bối cảnh, những gì người xem sẽ học, ghi chú "
     "phương pháp (kỳ phổ lịch sử giữ nguyên, engine chỉ phân tích, đấu trường 3D là minh họa hư cấu), nguồn kỳ phổ; "
     "không chèn chương (hệ thống tự thêm); từ khóa chính 1 cụm, từ khóa liên quan 12-20 cụm; hashtag 3-6; bình luận ghim 1-3 câu; "
-    "câu hỏi tương tác 1 câu. Không emoji quá 2."
+    "câu hỏi tương tác 1 câu. Không emoji quá 2. score_note là tỉ số SAU ván này (không phải trước ván)."
 )
 SEO_SCHEMA = {
     "type": "object",
@@ -548,7 +551,11 @@ def run_ep(ep: str, workers: int = 4, vision: bool = True) -> dict:
         stage(st, "render", "RENDERED", lambda: render(ep, workers))
         q = stage(st, "qa", "QA_PASS", lambda: qa(ep, vision))
         if q["verdict"] != "PASS":
-            st["status"] = "REVIEW" if q["verdict"] == "INCOMPLETE" else "QA_FAILED"
+            # visual fixes are batched across the season (one re-render round per fix set), so a failed episode
+            # waits as REVIEW with the failing measurements instead of blocking the next episode
+            st["status"] = "REVIEW"
+            st["review_reason"] = f"QA {q['verdict']}: " + ", ".join(
+                f"{k} {v}" for k, v in (q.get("scores") or {}).items() if k in (q.get("failed") or []))
             save_state(st)
         stage(st, "deliver", st["status"], lambda: deliver(ep))
         # DELIVERY_READY needs a CVW1 mark; without the owner config the episode waits at its QA status
