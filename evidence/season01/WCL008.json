@@ -1,7 +1,7 @@
 {
  "ep": "WCL008",
  "game": "WCH1960_G6",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-18T14:01:00Z",
@@ -86,16 +86,81 @@
   },
   "render": {
    "started_utc": "2026-12-18T16:00:36Z",
-   "done": false
+   "finished_utc": "2026-12-18T17:03:14Z",
+   "wall_s": 3757.3,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S01/WCL008/WCL008_MASTER_1080p.mp4",
+    "battle_wall_s": 2608.5,
+    "ui_wall_s": 657.1,
+    "composite_wall_s": 392.9,
+    "bytes": 513624058,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-18T17:03:14Z",
+   "finished_utc": "2026-12-18T17:20:20Z",
+   "wall_s": 1026.7,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 6.97,
+    "failed": [
+     "combat",
+     "camera",
+     "mobile",
+     "commentary",
+     "sound",
+     "history",
+     "editing",
+     "mean"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL008_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 6,
+     "combat": 5,
+     "camera": 5.5,
+     "lighting": 6,
+     "match_info": 8,
+     "composition": 7.5,
+     "mobile": 6.5,
+     "commentary": 6.5,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 8,
+     "history": 5.0,
+     "engine": 7,
+     "editing": 6.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-18T17:20:20Z",
+   "finished_utc": "2026-12-18T17:24:12Z",
+   "wall_s": 231.7,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S01/WCL008",
+    "duration_s": 1287.0,
+    "files": 13,
+    "master_sha256": "86cf43d5275d853e3c79eea523cd7bac95cd0046351fb2d1fc06c3c0cb077a43",
+    "chapters": 7,
+    "seo_title": "Botvinnik vs Tal 1960: Ván 6 và nước thí Mã mạo hiểm ở nước 21"
+   }
   }
  },
  "created_utc": "2026-12-18T14:01:00Z",
- "updated_utc": "2026-12-18T16:00:36Z",
+ "updated_utc": "2026-12-18T17:24:12Z",
  "errors": [
   {
    "utc": "2026-12-18T14:01:00Z",
    "error": "KeyError: 'id'",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 141, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 236, in script\n    audit_outro(ep, c)          # existing script (written ahead): check it before any voice is made\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 308, in audit_outro\n    lines = [{\"id\": l[\"id\"], \"text\": l[\"text\"]} for l in sc[\"lines\"] if l[\"anchor\"] == \"outro\"]\n                    ~^^^^^^\nKeyError: 'id'\n"
   }
- ]
+ ],
+ "review_reason": "QA FAIL: combat 5, camera 5.5, mobile 6.5, commentary 6.5, sound 10.0, history 5.0, editing 6.5",
+ "copyright": "PENDING_MARK"
 }
