@@ -1,7 +1,7 @@
 {
  "ep": "WCL002",
  "game": "WCH1894_G19",
- "status": "REVIEW",
+ "status": "RENDERING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-18T11:14:49Z",
@@ -97,56 +97,12 @@
    }
   },
   "qa": {
-   "started_utc": "2026-12-18T13:43:51Z",
-   "finished_utc": "2026-12-18T14:00:45Z",
-   "wall_s": 1013.6,
-   "done": true,
-   "result": {
-    "verdict": "FAIL",
-    "mean": 7.6,
-    "failed": [
-     "combat",
-     "sound",
-     "editing"
-    ],
-    "unchecked": [],
-    "report": "evidence/qa/WCL002_v3.json",
-    "scores": {
-     "board_2d": 8.5,
-     "characters_3d": 6,
-     "combat": 5.5,
-     "camera": 6,
-     "lighting": 6.5,
-     "match_info": 8,
-     "composition": 7.5,
-     "mobile": 7,
-     "commentary": 7.5,
-     "sound": 10.0,
-     "voice": 9.5,
-     "subtitles": 8.5,
-     "history": 10.0,
-     "engine": 8,
-     "editing": 5.5
-    }
-   }
-  },
-  "deliver": {
-   "started_utc": "2026-12-18T14:00:45Z",
-   "finished_utc": "2026-12-18T14:04:33Z",
-   "wall_s": 227.9,
-   "done": true,
-   "result": {
-    "dir": "out/WORLD_CHESS_LEGENDS_S01/WCL002",
-    "duration_s": 1486.3,
-    "files": 13,
-    "master_sha256": "0c4ca6a6206caad30aafc4dac6fa8f69de448ecb88932f50590950578c4d3d1c",
-    "chapters": 6,
-    "seo_title": "Lasker vs Steinitz 1894: Ván 19 và nước cờ định đoạt ngôi vương"
-   }
+   "started_utc": "2026-12-18T18:51:27Z",
+   "done": false
   }
  },
  "created_utc": "2026-12-18T11:14:49Z",
- "updated_utc": "2026-12-18T14:04:33Z",
+ "updated_utc": "2026-12-18T18:51:27Z",
  "copyright": "PENDING_MARK",
  "revisions": [
   {
@@ -186,5 +142,25 @@
    "reason": "outro named 26...Rd7 as the losing move (engine: 27...Ke7 blunder); true peak -0.4 dBTP > -1"
   }
  ],
- "review_reason": "QA FAIL (r2): combat 5.5, editing 5.5 (3D/dựng dưới ngưỡng); sound: cổng sfx_sync trượt 1/21 lần ăn quân (ply 37: tiếng va chạm bị giọng + nhạc lấn sau limiter −2 dBTP; đo trên stem trước master lệch −5 ms, tức đúng thời điểm). Loudness −14,2 LUFS / TP −2,4 dBTP đạt; lời kết đã sửa theo engine (27...Ke7)."
+ "review_reason": "QA FAIL (r2): combat 5.5, editing 5.5 (3D/dựng dưới ngưỡng); sound: cổng sfx_sync trượt 1/21 lần ăn quân (ply 37: tiếng va chạm bị giọng + nhạc lấn sau limiter −2 dBTP; đo trên stem trước master lệch −5 ms, tức đúng thời điểm). Loudness −14,2 LUFS / TP −2,4 dBTP đạt; lời kết đã sửa theo engine (27...Ke7).",
+ "audio_fixes": [
+  {
+   "utc": "2026-12-18T18:51:27Z",
+   "remix": true,
+   "superseded": "out/WORLD_CHESS_LEGENDS_S01/_superseded/WCL002_r2_audio",
+   "mp4": {
+    "integrated_lufs": -14.3,
+    "lra": 2.2,
+    "true_peak_dbtp": -2.6
+   },
+   "passes": [
+    {
+     "limiter_tp": -2.0,
+     "wav_tp": -1.9,
+     "aac_tp": -2.6,
+     "lufs": -14.2
+    }
+   ]
+  }
+ ]
 }
