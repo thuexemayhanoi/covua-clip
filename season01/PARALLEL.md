@@ -28,7 +28,9 @@ python -m season01.run --all --eps <TẬP,CÁCH,NHAU,BẰNG,DẤU,PHẨY> --work
 
 Sau mỗi tập xong (thư mục `out/WORLD_CHESS_LEGENDS_S01/<EP>/` có MANIFEST):
 1. Gửi `<EP>_MASTER_1080p.mp4` cho chủ kênh bằng SendUserFile (chú thích: mã tập, ván, thời lượng, trạng thái QA, "bản nháp
-   chưa watermark CVW1").
+   chưa watermark CVW1"). Giới hạn gửi là 400 MiB: file lớn hơn thì cắt không nén lại (giữ nguyên chất lượng) rồi gửi các phần:
+   `ffmpeg -i <EP>_MASTER_1080p.mp4 -c copy -map 0 -f segment -segment_time 760 -reset_timestamps 1 -movflags +faststart <EP>_MASTER_1080p_part%d.mp4`
+   (tăng/giảm segment_time để mỗi phần < 400 MiB).
 2. `python -m season01.run --export <EP>` (chép file nhỏ: SEO, QA, SRT, thumbnail, manifest… vào `evidence/season01/delivered/`).
 3. `tail -n +$((N0+1)) evidence/api_cost_ledger.jsonl > evidence/season01/ledgers/<NHÓM>.jsonl` (sổ chi riêng của nhóm).
 4. Commit CHỈ: `evidence/season01/<EP>.json`, `evidence/season01/delivered/<EP>/`, `evidence/season01/ledgers/<NHÓM>.jsonl`,
