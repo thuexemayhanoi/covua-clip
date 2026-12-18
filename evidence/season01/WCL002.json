@@ -97,16 +97,15 @@
    }
   },
   "qa": {
-   "started_utc": "2026-12-18T13:43:51Z",
-   "finished_utc": "2026-12-18T14:00:45Z",
-   "wall_s": 1013.6,
+   "started_utc": "2026-12-18T18:51:27Z",
+   "finished_utc": "2026-12-18T19:07:53Z",
+   "wall_s": 985.3,
    "done": true,
    "result": {
     "verdict": "FAIL",
     "mean": 7.6,
     "failed": [
      "combat",
-     "sound",
      "editing"
     ],
     "unchecked": [],
@@ -131,22 +130,22 @@
    }
   },
   "deliver": {
-   "started_utc": "2026-12-18T14:00:45Z",
-   "finished_utc": "2026-12-18T14:04:33Z",
-   "wall_s": 227.9,
+   "started_utc": "2026-12-18T19:07:53Z",
+   "finished_utc": "2026-12-18T19:11:00Z",
+   "wall_s": 187.5,
    "done": true,
    "result": {
     "dir": "out/WORLD_CHESS_LEGENDS_S01/WCL002",
     "duration_s": 1486.3,
     "files": 13,
-    "master_sha256": "0c4ca6a6206caad30aafc4dac6fa8f69de448ecb88932f50590950578c4d3d1c",
+    "master_sha256": "34e23cdd48760fc6e42b9f6a5b3f54637118030ea15ae34da6cb1d854a6c5285",
     "chapters": 6,
     "seo_title": "Lasker vs Steinitz 1894: Ván 19 và nước cờ định đoạt ngôi vương"
    }
   }
  },
  "created_utc": "2026-12-18T11:14:49Z",
- "updated_utc": "2026-12-18T14:04:33Z",
+ "updated_utc": "2026-12-18T19:11:00Z",
  "copyright": "PENDING_MARK",
  "revisions": [
   {
@@ -186,5 +185,25 @@
    "reason": "outro named 26...Rd7 as the losing move (engine: 27...Ke7 blunder); true peak -0.4 dBTP > -1"
   }
  ],
- "review_reason": "QA FAIL (r2): combat 5.5, editing 5.5 (3D/dựng dưới ngưỡng); sound: cổng sfx_sync trượt 1/21 lần ăn quân (ply 37: tiếng va chạm bị giọng + nhạc lấn sau limiter −2 dBTP; đo trên stem trước master lệch −5 ms, tức đúng thời điểm). Loudness −14,2 LUFS / TP −2,4 dBTP đạt; lời kết đã sửa theo engine (27...Ke7)."
+ "review_reason": "QA FAIL: combat 5.5, editing 5.5",
+ "audio_fixes": [
+  {
+   "utc": "2026-12-18T18:51:27Z",
+   "remix": true,
+   "superseded": "out/WORLD_CHESS_LEGENDS_S01/_superseded/WCL002_r2_audio",
+   "mp4": {
+    "integrated_lufs": -14.3,
+    "lra": 2.2,
+    "true_peak_dbtp": -2.6
+   },
+   "passes": [
+    {
+     "limiter_tp": -2.0,
+     "wav_tp": -1.9,
+     "aac_tp": -2.6,
+     "lufs": -14.2
+    }
+   ]
+  }
+ ]
 }

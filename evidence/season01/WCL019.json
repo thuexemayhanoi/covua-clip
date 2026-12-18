@@ -1,7 +1,7 @@
 {
  "ep": "WCL019",
  "game": "WCH2024_G14",
- "status": "VERIFIED",
+ "status": "RENDERING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-18T14:00:58Z",
@@ -55,17 +55,94 @@
    }
   },
   "script": {
-   "started_utc": "2026-12-18T14:00:58Z",
+   "started_utc": "2026-12-18T19:13:13Z",
+   "finished_utc": "2026-12-18T19:21:53Z",
+   "wall_s": 519.9,
+   "done": true,
+   "result": {
+    "duration_s": 1477.492,
+    "lines": 234,
+    "words": 3739,
+    "extended": [],
+    "outro_audit_fixes": 3,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.738764,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season01",
+     "think": [
+      15,
+      39,
+      49,
+      60,
+      114
+     ],
+     "target_s": 1764.0,
+     "nonspeech_s": 477.2,
+     "target_words": 5772,
+     "planned_s": 1477.492
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 116,
+     "duration": 1477.492,
+     "battle_shots": 509,
+     "arrows": 13
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-18T19:37:07Z",
+   "finished_utc": "2026-12-18T20:21:05Z",
+   "wall_s": 2638.6,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S01/WCL019/WCL019_MASTER_1080p.mp4",
+    "battle_wall_s": 1603.4,
+    "ui_wall_s": 669.2,
+    "composite_wall_s": 358.3,
+    "bytes": 471864136,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-18T20:48:17Z",
    "done": false
   }
  },
  "created_utc": "2026-12-18T14:00:58Z",
- "updated_utc": "2026-12-18T14:00:58Z",
+ "updated_utc": "2026-12-18T20:48:17Z",
  "errors": [
   {
    "utc": "2026-12-18T14:00:58Z",
    "error": "KeyError: 'id'",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 141, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 236, in script\n    audit_outro(ep, c)          # existing script (written ahead): check it before any voice is made\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 308, in audit_outro\n    lines = [{\"id\": l[\"id\"], \"text\": l[\"text\"]} for l in sc[\"lines\"] if l[\"anchor\"] == \"outro\"]\n                    ~^^^^^^\nKeyError: 'id'\n"
+  }
+ ],
+ "review_reason": "QA FAIL: characters_3d 5.5, combat 4.5, camera 5, mobile 6.5, sound 10.0, subtitles 7.5, editing 6",
+ "copyright": "PENDING_MARK",
+ "audio_fixes": [
+  {
+   "utc": "2026-12-18T20:44:08Z",
+   "remix": false,
+   "superseded": "out/WORLD_CHESS_LEGENDS_S01/_superseded/WCL019_r1_audio",
+   "mp4": {
+    "integrated_lufs": -14.2,
+    "lra": 2.8,
+    "true_peak_dbtp": -1.4
+   },
+   "passes": [
+    {
+     "limiter_tp": -2.0,
+     "wav_tp": -2.1,
+     "aac_tp": -1.4,
+     "lufs": -14.2
+    }
+   ]
   }
  ]
 }
