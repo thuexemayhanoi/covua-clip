@@ -1,7 +1,7 @@
 {
  "ep": "WCL003",
  "game": "WCH1921_G10",
- "status": "VERIFIED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-18T12:43:22Z",
@@ -47,9 +47,134 @@
   },
   "script": {
    "started_utc": "2026-12-18T14:04:43Z",
-   "done": false
+   "finished_utc": "2026-12-18T14:12:09Z",
+   "wall_s": 445.8,
+   "done": true,
+   "result": {
+    "duration_s": 1596.183,
+    "lines": 238,
+    "words": 4094,
+    "extended": [],
+    "outro_audit_fixes": 5,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.5501735999999999,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season01",
+     "think": [
+      36,
+      67,
+      88
+     ],
+     "target_s": 1824.0,
+     "nonspeech_s": 515.0,
+     "target_words": 5872,
+     "planned_s": 1596.183
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 136,
+     "duration": 1596.183,
+     "battle_shots": 557,
+     "arrows": 11
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-18T14:12:09Z",
+   "finished_utc": "2026-12-18T15:21:02Z",
+   "wall_s": 4133.4,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S01/WCL003/WCL003_MASTER_1080p.mp4",
+    "battle_wall_s": 2905.5,
+    "ui_wall_s": 712.3,
+    "composite_wall_s": 411.4,
+    "bytes": 645764910,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-18T16:06:01Z",
+   "finished_utc": "2026-12-18T16:55:08Z",
+   "wall_s": 2946.8,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.53,
+    "failed": [
+     "combat",
+     "camera",
+     "commentary",
+     "sound",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL003_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 6.5,
+     "combat": 5,
+     "camera": 5.5,
+     "lighting": 6,
+     "match_info": 8.5,
+     "composition": 8,
+     "mobile": 7,
+     "commentary": 6.5,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": 8.5,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 6
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-18T16:55:08Z",
+   "finished_utc": "2026-12-18T17:00:45Z",
+   "wall_s": 337.1,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S01/WCL003",
+    "duration_s": 1596.2,
+    "files": 13,
+    "master_sha256": "74e984d60a9e87ec9c11ac571dec319aba1ae540d4430a9edf60422ccebb3563",
+    "chapters": 7,
+    "seo_title": "Lasker vs Capablanca 1921: Ván 10 và thế trận D61 quyết định"
+   }
   }
  },
  "created_utc": "2026-12-18T12:43:22Z",
- "updated_utc": "2026-12-18T14:04:43Z"
+ "updated_utc": "2026-12-18T17:00:45Z",
+ "review_reason": "QA FAIL: combat 5, camera 5.5, commentary 6.5, sound 10.0, editing 6",
+ "copyright": "PENDING_MARK",
+ "audio_fixes": [
+  {
+   "utc": "2026-12-18T16:06:01Z",
+   "superseded": "out/WORLD_CHESS_LEGENDS_S01/_superseded/WCL003_r1_audio",
+   "mp4": {
+    "integrated_lufs": -14.2,
+    "lra": 2.1,
+    "true_peak_dbtp": -2.3
+   },
+   "passes": [
+    {
+     "limiter_tp": -2.0,
+     "wav_tp": -2.0,
+     "aac_tp": -0.8,
+     "lufs": -14.1
+    },
+    {
+     "limiter_tp": -2.7,
+     "wav_tp": -2.7,
+     "aac_tp": -2.3,
+     "lufs": -14.2
+    }
+   ]
+  }
+ ]
 }

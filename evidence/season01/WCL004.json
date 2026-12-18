@@ -1,7 +1,7 @@
 {
  "ep": "WCL004",
  "game": "WCH1927_G34",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-18T14:00:57Z",
@@ -77,16 +77,108 @@
   },
   "render": {
    "started_utc": "2026-12-18T14:12:30Z",
-   "done": false
+   "finished_utc": "2026-12-18T15:32:53Z",
+   "wall_s": 4823.6,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S01/WCL004/WCL004_MASTER_1080p.mp4",
+    "battle_wall_s": 3342.8,
+    "ui_wall_s": 841.6,
+    "composite_wall_s": 517.4,
+    "bytes": 747708128,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-18T16:07:32Z",
+   "finished_utc": "2026-12-18T16:26:22Z",
+   "wall_s": 1129.1,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 6.8,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "mobile",
+     "sound",
+     "subtitles",
+     "history",
+     "editing",
+     "mean"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL004_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 5.5,
+     "combat": 4,
+     "camera": 5,
+     "lighting": 5.5,
+     "match_info": 8,
+     "composition": 7.5,
+     "mobile": 6.5,
+     "commentary": 7,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 7.5,
+     "history": 5.0,
+     "engine": 7.5,
+     "editing": 6
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-18T16:26:22Z",
+   "finished_utc": "2026-12-18T16:31:05Z",
+   "wall_s": 283.1,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S01/WCL004",
+    "duration_s": 1883.97,
+    "files": 13,
+    "master_sha256": "37479f4e17f072fd3c8d278733cfb27201db24cb3045a1e2e6e3edc8b13ada1a",
+    "chapters": 8,
+    "seo_title": "Ván cờ quyết định: Alekhine vs Capablanca 1927 và thế cờ bào mòn"
+   }
   }
  },
  "created_utc": "2026-12-18T14:00:57Z",
- "updated_utc": "2026-12-18T14:12:30Z",
+ "updated_utc": "2026-12-18T16:31:05Z",
  "errors": [
   {
    "utc": "2026-12-18T14:00:58Z",
    "error": "KeyError: 'id'",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 141, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 236, in script\n    audit_outro(ep, c)          # existing script (written ahead): check it before any voice is made\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 308, in audit_outro\n    lines = [{\"id\": l[\"id\"], \"text\": l[\"text\"]} for l in sc[\"lines\"] if l[\"anchor\"] == \"outro\"]\n                    ~^^^^^^\nKeyError: 'id'\n"
+  }
+ ],
+ "review_reason": "QA FAIL: characters_3d 5.5, combat 4, camera 5, lighting 5.5, mobile 6.5, sound 10.0, subtitles 7.5, history 5.0, editing 6",
+ "copyright": "PENDING_MARK",
+ "audio_fixes": [
+  {
+   "utc": "2026-12-18T16:07:17Z",
+   "superseded": "out/WORLD_CHESS_LEGENDS_S01/_superseded/WCL004_r1_audio",
+   "mp4": {
+    "integrated_lufs": -15.0,
+    "lra": 1.2,
+    "true_peak_dbtp": -3.5
+   },
+   "passes": [
+    {
+     "limiter_tp": -2.0,
+     "wav_tp": -2.1,
+     "aac_tp": 2.4,
+     "lufs": -14.2
+    },
+    {
+     "limiter_tp": -5.8999999999999995,
+     "wav_tp": -5.8,
+     "aac_tp": -3.5,
+     "lufs": -15.0
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,53 @@
+{
+ "ep": "WCL010",
+ "game": "WCH1969_G19",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-18T15:40:44Z",
+   "finished_utc": "2026-12-18T15:40:44Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "d520b83bb776d1c7b57d2691739a8639f915a32ae7adaca0fc7ef748d6fbd7ff",
+    "moves_sha256": "23823b70ca599c3830c68d2be4b06ccc459a2facbb26c1ee79e4ca976ae7f0b2",
+    "plies": 47,
+    "legal": true,
+    "verification_level": "single_source",
+    "primary_source": "pgnmentor:WorldChamp1969.pgn",
+    "cross_checks": [],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "r2qrb1k/1p1b2p1/p3p1Qp/6Nn/3p4/1B6/PPP4P/1K3RR1 b - - 1 24",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 43.5
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-18T17:13:16Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-18T15:40:44Z",
+ "updated_utc": "2026-12-18T17:13:16Z",
+ "errors": [
+  {
+   "utc": "2026-12-18T15:40:44Z",
+   "error": "KeyError: 'id'",
+   "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in run_ep\n    try:\n    \n  File \"/home/user/covua-clip/season01/run.py\", line 141, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in <lambda>\n    try:\n    \n  File \"/home/user/covua-clip/season01/run.py\", line 236, in script\n    audit_outro(ep, c)          # existing script (written ahead): check it before any voice is made\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 308, in audit_outro\n    for k, v in worst.items()},\n    \nKeyError: 'id'\n"
+  }
+ ]
+}
