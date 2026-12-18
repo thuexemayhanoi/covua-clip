@@ -162,6 +162,9 @@ python -m season01.run --status && python -m season01.matrix
 
 **Giao hàng (chủ kênh chốt 2026-12-18):** video gửi trực tiếp trong cuộc trò chuyện khi mỗi tập xong (không chép sang nơi khác); SEO cả 20 tập gom vào một bảng: `python -m season01.seo_sheet` → `WORLD_CHESS_LEGENDS_S01_SEO.xlsx`, bản trên Google Drive là Google Sheet `WORLD_CHESS_LEGENDS_S01_SEO` (id `1gcJXDk2x2pyOwe7k3lsjddMDAEGSTy0rTz6Rq_jwjk0`, thư mục `HUYỀN THOẠI KỲ ĐÀI THẾ GIỚI – Season 01`), cập nhật từng dòng sau mỗi tập.
 
+
+**Chạy song song (chủ kênh duyệt 2026-12-18):** 18 tập còn lại chia cho phiên gốc + 4 phiên phụ theo `season01/PARALLEL.md` (nhóm A WCL006/008/013/017, B WCL015/016/020, C WCL005/012/014/018, D WCL004/007/011/019; gốc WCL002/003/009/010). Mỗi phiên phụ gửi MP4 trong cuộc trò chuyện của nó, đẩy file nhỏ vào `evidence/season01/delivered/<EP>/` và sổ chi vào `evidence/season01/ledgers/<NHÓM>.jsonl`. Phiên gốc gom Matrix, Google Sheet SEO, CHECKPOINT. Trần API: gốc $28,5, mỗi phiên phụ $24,8 (cùng nền $20,76 đã chi) → tổng ≤ $44,55.
+
 `work/` và `out/` không nằm trong Git: phiên mới phải dựng lại TTS/render của tập chưa giao (kịch bản đã viết chỉ nằm
 trong `work/`; bản sao lời bình của tập đã giao nằm ở `out/WORLD_CHESS_LEGENDS_S01/<EP>/<EP>_COMMENTARY.txt`).
 
