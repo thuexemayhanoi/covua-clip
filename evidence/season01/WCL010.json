@@ -1,7 +1,7 @@
 {
  "ep": "WCL010",
  "game": "WCH1969_G19",
- "status": "RENDERED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-18T15:40:44Z",
@@ -115,17 +115,85 @@
    }
   },
   "qa": {
-   "started_utc": "2026-12-18T18:07:16Z",
-   "done": false
+   "started_utc": "2026-12-18T18:10:03Z",
+   "finished_utc": "2026-12-18T18:22:08Z",
+   "wall_s": 724.6,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.03,
+    "failed": [
+     "combat",
+     "camera",
+     "mobile",
+     "history",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL010_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 6,
+     "combat": 5.5,
+     "camera": 5.5,
+     "lighting": 6.5,
+     "match_info": 8,
+     "composition": 7.5,
+     "mobile": 6.5,
+     "commentary": 7,
+     "sound": 10.0,
+     "voice": 8.0,
+     "subtitles": 8,
+     "history": 5.0,
+     "engine": 7.5,
+     "editing": 6.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-18T18:22:08Z",
+   "finished_utc": "2026-12-18T18:24:31Z",
+   "wall_s": 143.1,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S01/WCL010",
+    "duration_s": 1014.6,
+    "files": 13,
+    "master_sha256": "40522fefd673f597c02475dc44df1d4db51f0412392dfb4a6d0bd4f1c7790ac6",
+    "chapters": 5,
+    "seo_title": "Spassky vs Petrosian 1969: Ván 19 Najdorf B94 và cuộc đua hai cánh"
+   }
   }
  },
  "created_utc": "2026-12-18T15:40:44Z",
- "updated_utc": "2026-12-18T18:07:16Z",
+ "updated_utc": "2026-12-18T18:24:31Z",
  "errors": [
   {
    "utc": "2026-12-18T15:40:44Z",
    "error": "KeyError: 'id'",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in run_ep\n    try:\n    \n  File \"/home/user/covua-clip/season01/run.py\", line 141, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in <lambda>\n    try:\n    \n  File \"/home/user/covua-clip/season01/run.py\", line 236, in script\n    audit_outro(ep, c)          # existing script (written ahead): check it before any voice is made\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 308, in audit_outro\n    for k, v in worst.items()},\n    \nKeyError: 'id'\n"
   }
- ]
+ ],
+ "audio_fixes": [
+  {
+   "utc": "2026-12-18T18:10:03Z",
+   "remix": true,
+   "superseded": "out/WORLD_CHESS_LEGENDS_S01/_superseded/WCL010_r1_audio",
+   "mp4": {
+    "integrated_lufs": -14.3,
+    "lra": 2.0,
+    "true_peak_dbtp": -4.1
+   },
+   "passes": [
+    {
+     "limiter_tp": -2.0,
+     "wav_tp": -1.8,
+     "aac_tp": -4.1,
+     "lufs": -14.3
+    }
+   ]
+  }
+ ],
+ "review_reason": "QA FAIL: combat 5.5, camera 5.5, mobile 6.5, history 5.0, editing 6.5",
+ "copyright": "PENDING_MARK"
 }
