@@ -30,6 +30,7 @@ def _place(buf: np.ndarray, x: np.ndarray, t: float, gain: float = 1.0) -> None:
     buf[s:e] += x[: e - s] * gain
 
 
+WHOOSH_LEAD_S, WHOOSH_GAIN = 0.56, 0.45   # Season 01 (paced): see sfx_stem
 BOOM_LAG_S = 0.06   # V3.1 paced episodes: the low boom of a decisive capture lands just after the clash
 
 
@@ -58,7 +59,10 @@ def sfx_stem(ep: dict, impact_at: dict[int, float] | None = None) -> np.ndarray:
             else:
                 for j in range(3):
                     _place(out, S.footstep(k + j, heavy), p["t0"] + D * (0.12 + j * 0.07), 0.6)
-            _place(out, S.whoosh(0.5, seed=k, up=True), t_imp - 0.45, 0.55)
+            # the whoosh ends ~60 ms before the clash and sits under it: after the master limiter a whoosh running
+            # into the hit flattened the clash attack (QA av_sync: 1-2 captures per episode at -55..-149 ms; WCL003
+            # remix test 5/21 off -> 0/21, offsets -7..-3 ms)
+            _place(out, S.whoosh(0.5, seed=k, up=True), t_imp - (WHOOSH_LEAD_S if paced else 0.45), WHOOSH_GAIN if paced else 0.55)
             _place(out, S.metal_clash(seed=k, bright=1.0), t_imp, 0.8)
             if p.get("decisive"):
                 _place(out, S.impact_boom(seed=k), t_imp + (BOOM_LAG_S if paced else 0.0), 0.9)

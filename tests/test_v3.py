@@ -253,7 +253,12 @@ def test_paced_decisive_boom_lands_after_the_clash_and_v3_mix_is_unchanged():
     base = {"duration": 5.0, "pieces": [{"id": "wB1", "type": "b"}], "plies": [ply], "shots": []}
     t_imp = 2.0
     v3 = M.sfx_stem(base, {3: t_imp})
-    paced = M.sfx_stem(dict(base, pacing={"think": [{"ply": 3}]}), {3: t_imp})
+    lead, gain = M.WHOOSH_LEAD_S, M.WHOOSH_GAIN
+    M.WHOOSH_LEAD_S, M.WHOOSH_GAIN = 0.45, 0.55     # the boom alone: the paced whoosh is tested below
+    try:
+        paced = M.sfx_stem(dict(base, pacing={"think": [{"ply": 3}]}), {3: t_imp})
+    finally:
+        M.WHOOSH_LEAD_S, M.WHOOSH_GAIN = lead, gain
     s = int(t_imp * M.SR)
     lag = int(M.BOOM_LAG_S * M.SR)
     # identical up to the clash; in the first BOOM_LAG_S after it only the old placement has the boom (the paced
@@ -264,3 +269,18 @@ def test_paced_decisive_boom_lands_after_the_clash_and_v3_mix_is_unchanged():
     np.testing.assert_allclose(v3[s:s + lag] - boom[:lag], paced[s:s + lag], atol=1e-5)
     # an episode without think moments (V1/V2/V3) gets exactly the old placement
     assert np.array_equal(v3, M.sfx_stem(dict(base, pacing={"think": []}), {3: t_imp}))
+
+
+def test_paced_whoosh_ends_before_the_clash():
+    import numpy as np
+    from audio import mixer as M
+    ply = {"ply": 3, "t0": 1.0, "t1": 3.0, "moves": [{"id": "wB1"}], "capture": True, "decisive": False, "color": "w",
+           "kind": "normal"}
+    base = {"duration": 5.0, "pieces": [{"id": "wB1", "type": "b"}], "plies": [ply], "shots": [],
+            "pacing": {"think": [{"ply": 3}]}}
+    stem = M.sfx_stem(base, {3: 2.0})
+    no_whoosh = M.sfx_stem(dict(base, plies=[]), {})
+    w = M.S.whoosh(0.5, seed=0, up=True)
+    end = 2.0 - M.WHOOSH_LEAD_S + len(w) / M.SR
+    assert end <= 2.0 - 0.05          # a clean gap before the clash attack
+    assert M.WHOOSH_GAIN < 0.8         # under the clash (placed at 0.8)
