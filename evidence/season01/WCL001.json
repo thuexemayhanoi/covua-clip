@@ -1,0 +1,55 @@
+{
+ "ep": "WCL001",
+ "game": "WCH1886_G20",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-18T09:36:13Z",
+   "finished_utc": "2026-12-18T09:36:13Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "68c92d45dee17425c976ed893d30c3f166668f57ebd177c0c25588a040abd398",
+    "moves_sha256": "534c5397aae53eca675aacaee27c3ac2550199566b87d972de71b25e0e8e0191",
+    "plies": 37,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "pgnmentor:WorldChamp1886.pgn",
+    "cross_checks": [
+     {
+      "status": "identical",
+      "common_plies": 37,
+      "reference_plies": 37,
+      "other_plies": 37,
+      "first_divergence_ply": null,
+      "source": "wikipedia:World_Chess_Championship_1886"
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "r6r/pppbbk1p/7p/3P4/6N1/3B1NP1/PPP3K1/R3Q3 b - - 0 19",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 90.5
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-18T09:36:13Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-18T09:36:13Z",
+ "updated_utc": "2026-12-18T09:36:13Z"
+}

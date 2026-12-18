@@ -24,6 +24,12 @@ PROFILES = {
                   "intro_pause": 1.2, "min_intro": 4.0, "outro_lead": 0.6, "outro_pad": 2.5, "min_outro": 6.0,
                   "mate_hold": 6.0, "think_spacing": 6, "max_think": 4, "plies_per_think": 12,
                   "target_s": (600.0, 1500.0)},
+    # Season 01 (World Chess Legends): 15-45 min. Every move on the board, 5-8 s think holds, 4-8 think moments
+    "season01": {"settle": 0.8, "line_gap": 0.35, "reveal_lead": 0.25, "reveal_gap": 0.5, "reveal_clear": 0.2, "pause": (1.0, 3.0),
+                 "rest": (1.3, 2.6), "think": (5.0, 8.0), "min_after_action": 0.4, "intro_start": 0.8,
+                 "intro_pause": 1.2, "min_intro": 4.0, "outro_lead": 0.6, "outro_pad": 2.5, "min_outro": 6.0,
+                 "mate_hold": 6.0, "think_spacing": 8, "max_think": 8, "min_think": 4, "plies_per_think": 14,
+                 "target_s": (900.0, 2700.0), "base_s": 420.0, "per_ply_s": 9.0, "per_think_s": 60.0},
     # Shorts: one tactical situation, tighter pauses, a 3 s think hold, under 58 s
     "short": {"settle": 0.5, "line_gap": 0.25, "reveal_lead": 0.2, "reveal_gap": 0.35, "reveal_clear": 0.15, "pause": (0.6, 1.2),
               "rest": (0.8, 1.2), "think": (3.0, 3.0), "min_after_action": 0.3, "intro_start": 0.3,
@@ -100,7 +106,7 @@ def select_think(an: dict, lo: int, hi: int, profile: str = "broadcast", forbid:
     P = PROFILES[profile]
     sc = scores(an, lo, hi)
     cands = [n for n in think_candidates(an, sc, lo) if n not in (forbid or set())]
-    want = max(1, min(P["max_think"], round((hi - lo + 1) / P["plies_per_think"])))
+    want = max(P.get("min_think", 1), min(P["max_think"], round((hi - lo + 1) / P["plies_per_think"])))
     picked: list[int] = []
     for n in sorted(cands, key=lambda n: (-sc[n]["rank"], -n)):
         if all(abs(n - m) >= P["think_spacing"] for m in picked):
@@ -116,7 +122,8 @@ def target_seconds(n_plies: int, n_think: int, profile: str = "broadcast") -> fl
     lo, hi = PROFILES[profile]["target_s"]
     if profile == "short":
         return hi
-    return max(lo, min(hi, 240.0 + 8.0 * n_plies + 45.0 * n_think))
+    P = PROFILES[profile]
+    return max(lo, min(hi, P.get("base_s", 240.0) + P.get("per_ply_s", 8.0) * n_plies + P.get("per_think_s", 45.0) * n_think))
 
 
 def pause_after(score: float, profile: str = "broadcast") -> float:

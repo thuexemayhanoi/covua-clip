@@ -86,10 +86,22 @@ async function main() {
         '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-movflags', '+faststart', tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
       const statsOut = opt.stats ? fs.createWriteStream(opt.stats) : null;
       let tRender = 0;
+      // simplified 3D on quiet holds (plan.calm, plan.calmStride): render every stride-th frame, repeat it between
+      const calm = ep.calm || [], stride = ep.calmStride || 1;
+      const isCalm = (t) => stride > 1 && calm.some(([a, b]) => t >= a && t <= b);
+      let lastUrl = null, lastSt = {}, reused = 0;
       for (let f = start; f <= end; f++) {
         const tf = Date.now();
+        if (lastUrl && isCalm(f / fps) && f % stride !== 0) {
+          reused++;
+          if (statsOut) statsOut.write(JSON.stringify({ f, ms: 0, ...lastSt, reused: true }) + '\n');
+          if (!ff.stdin.write(b64jpeg(lastUrl))) await new Promise((r) => ff.stdin.once('drain', r));
+          continue;
+        }
         const url = await page.evaluate((t) => window.renderAt(t, 0.93), f / fps);
+        lastUrl = url;
         const st = await page.evaluate(() => window.lastStats);
+        lastSt = st;
         const ms = Date.now() - tf; tRender += ms;
         if (!ff.stdin.write(b64jpeg(url))) await new Promise((r) => ff.stdin.once('drain', r));
         if (statsOut) statsOut.write(JSON.stringify({ f, ms, ...st }) + '\n');
@@ -101,7 +113,7 @@ async function main() {
       if (code !== 0) throw new Error('ffmpeg failed ' + code);
       fs.renameSync(tmp, opt.out);
       const n = end - start + 1;
-      console.log(JSON.stringify({ out: opt.out, frames: n, setup_s: tSetup, render_s: tRender / 1000, s_per_frame: tRender / 1000 / n, ...info }));
+      console.log(JSON.stringify({ out: opt.out, frames: n, setup_s: tSetup, render_s: tRender / 1000, s_per_frame: tRender / 1000 / Math.max(1, n - reused), reused_calm_frames: reused, ...info }));
     }
     await browser.close(); srv.close();
   } else if (cmd === 'probe') {

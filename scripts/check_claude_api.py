@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Kiểm tra nhanh Claude API: xác thực key và gửi một tin nhắn ngắn.
 
-Dùng:  python3 scripts/test_claude_api.py [model]
+Dùng:  python3 scripts/check_claude_api.py [model]
 Key lấy từ CLAUDE_API_KEY (hoặc ANTHROPIC_API_KEY). Chỉ dùng thư viện chuẩn.
 """
 import json

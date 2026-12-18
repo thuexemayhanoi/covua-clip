@@ -1,19 +1,93 @@
 {
-  "api_budget_usd_default": 5.0,
-  "models": {"commentary": "claude-opus-5-5", "vision_qa": "claude-opus-5-5", "fact_check": "claude-haiku-5-5", "seo": "claude-haiku-5-5"},
-  "voice": "Thiện Minh",
-  "render": {"width": 1920, "height": 1080, "fps": 30, "crf": 18, "preset": "faster", "segment_frames": 240},
-  "short": {"width": 1080, "height": 1920, "min_s": 40, "max_s": 60},
-  "audio": {"integrated_lufs": -14.0, "true_peak_dbtp": -1.5, "sample_rate": 48000, "codec": "aac", "bitrate": "192k"},
-  "qa": {"board_readable_pct_min": 85, "vision_score_min": 8, "lufs_tolerance": 1.0, "true_peak_max_dbtp": -1.0},
-  "qa_v3": {
-    "profile": "basic",
-    "profiles": {
-      "basic": {"label": "V3 BASIC PRODUCTION (chủ repo duyệt 2026-12-17)", "mean_min": 7.5, "default_min": 7.0,
-                "min": {"characters_3d": 6.0, "combat": 6.0, "camera": 6.0, "lighting": 6.5, "board_2d": 8.0, "subtitles": 8.0}},
-      "broadcast": {"label": "Mục tiêu phát sóng 8,5 (để dành cho V4)", "mean_min": null, "default_min": 8.5, "min": {}}
+ "api_budget_usd_default": 5.0,
+ "models": {
+  "commentary": "claude-opus-5-5",
+  "vision_qa": "claude-opus-5-5",
+  "fact_check": "claude-haiku-5-5",
+  "seo": "claude-haiku-5-5"
+ },
+ "voice": "Thiện Minh",
+ "render": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "crf": 18,
+  "preset": "faster",
+  "segment_frames": 240
+ },
+ "short": {
+  "width": 1080,
+  "height": 1920,
+  "min_s": 40,
+  "max_s": 60
+ },
+ "audio": {
+  "integrated_lufs": -14.0,
+  "true_peak_dbtp": -1.5,
+  "sample_rate": 48000,
+  "codec": "aac",
+  "bitrate": "192k"
+ },
+ "qa": {
+  "board_readable_pct_min": 85,
+  "vision_score_min": 8,
+  "lufs_tolerance": 1.0,
+  "true_peak_max_dbtp": -1.0
+ },
+ "qa_v3": {
+  "profile": "basic",
+  "profiles": {
+   "basic": {
+    "label": "V3 BASIC PRODUCTION (chủ repo duyệt 2026-12-17)",
+    "mean_min": 7.5,
+    "default_min": 7.0,
+    "min": {
+     "characters_3d": 6.0,
+     "combat": 6.0,
+     "camera": 6.0,
+     "lighting": 6.5,
+     "board_2d": 8.0,
+     "subtitles": 8.0
     }
-  },
-  "analysis": {"nodes": 1500000, "critical_nodes": 8000000, "multipv": 3},
-  "tournament": {"players": 16, "swiss_rounds": 7, "mode": "fast", "tiers_nodes": {"S": 2000000, "A": 800000, "B": 300000, "C": 100000}}
+   },
+   "broadcast": {
+    "label": "Mục tiêu phát sóng 8,5 (để dành cho V4)",
+    "mean_min": null,
+    "default_min": 8.5,
+    "min": {}
+   },
+   "production_season_01": {
+    "label": "PRODUCTION_SEASON_01 — Huyền Thoại Kỳ Đài Thế Giới (chủ repo đặt 2026-12-18)",
+    "mean_min": 7.0,
+    "default_min": 7.0,
+    "min": {
+     "board_2d": 8.0,
+     "match_info": 7.0,
+     "commentary": 7.0,
+     "voice": 7.0,
+     "subtitles": 8.0,
+     "characters_3d": 6.0,
+     "camera": 6.0,
+     "lighting": 6.0,
+     "combat": 6.0
+    }
+   }
+  }
+ },
+ "analysis": {
+  "nodes": 1500000,
+  "critical_nodes": 8000000,
+  "multipv": 3
+ },
+ "tournament": {
+  "players": 16,
+  "swiss_rounds": 7,
+  "mode": "fast",
+  "tiers_nodes": {
+   "S": 2000000,
+   "A": 800000,
+   "B": 300000,
+   "C": 100000
+  }
+ }
 }

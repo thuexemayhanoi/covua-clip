@@ -641,7 +641,7 @@ def run(ep_id: str, video: Path, game_id: str, vision: bool = True, profile_name
         cats[key] = {"name": name, "score": score, "score_source": src, "gates": gl, "issues": issues}
     tech_fail = [k for k, v in tech.items() if v.get("pass") is False]
     prof = profile(profile_name)
-    verdicts = {name: verdict_for(cats, profile(name), tech_fail) for name in ("basic", "broadcast")}
+    verdicts = {name: verdict_for(cats, profile(name), tech_fail) for name in ("basic", "broadcast", "production_season_01")}
     verdicts[prof["name"]] = verdict_for(cats, prof, tech_fail)
     acc = verdicts[prof["name"]]
     for k, c in cats.items():

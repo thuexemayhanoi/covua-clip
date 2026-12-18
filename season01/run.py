@@ -1,0 +1,559 @@
+"""HUYỀN THOẠI KỲ ĐÀI THẾ GIỚI — Season 01 production runner (WCL001-WCL020).
+
+    python -m season01.run --ep WCL001            # one episode, every stage (resumable)
+    python -m season01.run --all                  # every episode in order, skipping finished ones
+    python -m season01.run --status               # print the state table
+
+Stages (each writes to disk and is skipped when its output exists, so a rerun continues where it stopped):
+  verify   PGN SHA-256 and legality against chess_database/world_championship/legends.json, analysis present
+  script   Claude commentary from the Stockfish fact sheet (writer.validate + spoiler check), VieNeu TTS,
+           Season 01 pacing (15-45 min), V3.1 broadcast plans (theme v31_sage), simplified 3D on quiet holds
+  render   3D + UI layers, audio mix (-14 LUFS, <= -1 dBTP), composite. Unmarked draft: no CVW1 owner config here
+  qa       quality_control.qa_v3 with the PRODUCTION_SEASON_01 profile (measured gates + one vision pass)
+  deliver  out/WORLD_CHESS_LEGENDS_S01/<EP>/: master, 720p preview, thumbnail, SRT, commentary, PGN, Stockfish JSON,
+           SEO, QA, sources, copyright record, manifest with SHA-256 of every file
+
+Video and audio never go to Git. evidence/season01/<EP>.json (committed) records every stage with timings.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import shutil
+import subprocess
+import time
+import traceback
+from pathlib import Path
+
+import chess
+import chess.pgn
+
+ROOT = Path(__file__).resolve().parents[1]
+SEL = json.loads((ROOT / "season01" / "selection.json").read_text())
+LEGENDS = {g["id"]: g for g in json.loads((ROOT / "chess_database" / "world_championship" / "legends.json").read_text())["games"]}
+WORK = ROOT / "work"
+EVID = ROOT / "evidence" / "season01"
+DELIV = ROOT / "out" / "WORLD_CHESS_LEGENDS_S01"
+SERIES = SEL["series"]
+
+DISPLAY = {
+    "Steinitz, William": "William Steinitz", "Zukertort, Johannes Hermann": "Johannes Zukertort",
+    "Lasker, Emanuel": "Emanuel Lasker", "Capablanca, Jose Raul": "José Raúl Capablanca",
+    "Alekhine, Alexander": "Alexander Alekhine", "Euwe, Max": "Max Euwe", "Botvinnik, Mikhail": "Mikhail Botvinnik",
+    "Bronstein, David I": "David Bronstein", "Smyslov, Vassily": "Vasily Smyslov", "Tal, Mihail": "Mikhail Tal",
+    "Petrosian, Tigran V": "Tigran Petrosian", "Spassky, Boris V": "Boris Spassky", "Fischer, Robert James": "Bobby Fischer",
+    "Karpov, Anatoly": "Anatoly Karpov", "Kortschnoj, Viktor": "Viktor Korchnoi", "Kasparov, Gary": "Garry Kasparov",
+    "Kasparov,G": "Garry Kasparov", "Kramnik,V": "Vladimir Kramnik", "Anand,V": "Viswanathan Anand",
+    "Anand, Viswanathan": "Viswanathan Anand", "Carlsen, Magnus": "Magnus Carlsen", "Carlsen,M": "Magnus Carlsen",
+    "Nepomniachtchi,I": "Ian Nepomniachtchi", "Ding Liren": "Ding Liren", "Gukesh,D": "Gukesh D",
+    "Caruana,F": "Fabiano Caruana", "Abasov,N": "Nijat Abasov",
+}
+SITE_VI = {"New Orleans": "New Orleans", "Montreal": "Montreal", "Havana": "Havana", "Buenos Aires": "Buenos Aires",
+           "Netherlands": "Hà Lan", "Moscow": "Moscow", "Reykjavik": "Reykjavik", "Baguio": "Baguio", "London": "London",
+           "Bonn": "Bonn", "Chennai": "Chennai", "Dubai": "Dubai", "Astana": "Astana", "Singapore": "Singapore", "Baku": "Baku"}
+
+STYLE = (
+    "PHONG CÁCH SEASON 01 — BÌNH LUẬN CỜ VUA ĐIỆN ẢNH, SỬ THI, ĐẤU TRƯỜNG LA MÃ, ĐẤU TRÍ CHIẾN THUẬT. "
+    "Giọng dẫn nam trẻ, mạnh mẽ, hùng hồn nhưng có nhịp nghỉ và cao trào; kể chuyện có kiến thức cờ thật. "
+    "Tỉ lệ nội dung: khoảng 55 phần trăm phân tích chiến thuật và giải thích ý đồ nước đi, 25 phần trăm kể chuyện, "
+    "không khí và diễn biến, 15 phần trăm biến phân tích của máy (luôn nói rõ đó là biến phân tích, chưa xảy ra trên "
+    "bàn cờ), 5 phần trăm tương tác với khán giả. "
+    "Câu ngắn 6-18 chữ để giọng đọc tự nhiên. Không đọc ký hiệu cờ (không viết Nf3, exd5, O-O...): nói bằng lời "
+    "(Mã trắng nhảy lên f3, Tốt e ăn sang d5, nhập thành cánh Vua). Không số thập phân, không ký hiệu phần trăm. "
+    "Không lạm dụng lời sáo rỗng, không biến mọi nước thành tuyệt chiêu, không hét liên tục: chỉ dùng giọng cao trào "
+    "ở đúng nước then chốt mà số liệu máy xác nhận. "
+    "Không giới thiệu tên người dẫn, không tự xưng tên, không đọc tên phần mềm (gọi là 'máy phân tích' hoặc 'engine'), "
+    "không đọc mã nội bộ hay hướng dẫn sản xuất. Không nhắc Elo. "
+    "Đây là ván cờ lịch sử do hai người thật chơi: máy chỉ phân tích, không nói máy chơi hay điều khiển ván. "
+    "Không gán suy nghĩ, cảm xúc hay lời nói cho kỳ thủ nếu không có trong dữ kiện đã xác minh. "
+    "Khi ván chuyển giai đoạn, có một câu dẫn ngắn (khai cuộc khép lại, trung cuộc bùng nổ, bước vào tàn cuộc). "
+    "Tên kỳ thủ viết đúng chính tả gốc như trong FACTS (giọng đọc có từ điển phát âm riêng)."
+)
+INTRO_RULE = (
+    "- Mở đầu (anchor intro, ply 0): 12 đến 20 câu, gồm hai phần. HOOK (2 đến 3 câu đầu): một câu hỏi hoặc tình huống "
+    "gây tò mò về trận đấu, không tiết lộ ai thắng và không nói trước nước then chốt nào. BỐI CẢNH LỊCH SỬ (10 đến 16 câu): "
+    "hai kỳ thủ, giải đấu, năm, địa điểm, ván số mấy, tỉ số nếu có, ý nghĩa trận đấu, giới thiệu khai cuộc sắp diễn ra. "
+    "Chỉ dùng dữ kiện trong DỮ KIỆN LỊCH SỬ ĐÃ XÁC MINH và META; không thêm năm, địa danh, danh hiệu hay giai thoại nào khác. "
+    "Không hé lộ trước các nước then chốt phía sau (không nói trước quân nào bị thí, ở ô nào)."
+)
+OUTRO_RULE = (
+    "- Kết (anchor outro, ply 0): 10 đến 16 câu. Nói đúng kết quả thực tế của ván (theo biên bản: chiếu hết hay đầu hàng). "
+    "Sau đó BÀI HỌC: 3 đến 5 bài học chiến thuật, mở đầu bằng 'Bài học thứ nhất', 'Bài học thứ hai'..., mỗi bài 1 đến 2 câu "
+    "gắn với một nước đã thật sự xảy ra trong ván. Tiếp theo một câu hỏi mời khán giả bình luận về một thời điểm của ván. "
+    "Cuối cùng một câu ngắn mời theo dõi kênh."
+)
+
+
+def now() -> str:
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def sha256(p: Path) -> str:
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def episodes() -> list[dict]:
+    return SEL["episodes"]
+
+
+def by_ep(ep: str) -> dict:
+    return next(e for e in episodes() if e["ep"] == ep)
+
+
+def name(raw: str) -> str:
+    return DISPLAY.get(raw, raw)
+
+
+# ------------------------------------------------------------------ state
+def state_path(ep: str) -> Path:
+    return EVID / f"{ep}.json"
+
+
+def load_state(ep: str) -> dict:
+    p = state_path(ep)
+    if p.exists():
+        return json.loads(p.read_text())
+    e = by_ep(ep)
+    return {"ep": ep, "game": e["game"], "status": "RESEARCH", "stages": {}, "created_utc": now()}
+
+
+def save_state(st: dict) -> None:
+    EVID.mkdir(parents=True, exist_ok=True)
+    st["updated_utc"] = now()
+    state_path(st["ep"]).write_text(json.dumps(st, ensure_ascii=False, indent=1))
+
+
+def stage(st: dict, key: str, status: str, fn):
+    """Run one stage once; record its wall time and result. A stage already done is skipped."""
+    if st["stages"].get(key, {}).get("done"):
+        return st["stages"][key].get("result")
+    t0 = time.time()
+    st["stages"][key] = {"started_utc": now(), "done": False}
+    save_state(st)
+    res = fn()
+    st["stages"][key] = {"started_utc": st["stages"][key]["started_utc"], "finished_utc": now(),
+                         "wall_s": round(time.time() - t0, 1), "done": True, "result": res}
+    st["status"] = status
+    save_state(st)
+    return res
+
+
+# ------------------------------------------------------------------ stage: verify
+def verify(ep: str) -> dict:
+    e = by_ep(ep)
+    g = LEGENDS[e["game"]]
+    pgn_p = ROOT / g["pgn_path"]
+    if sha256(pgn_p) != g["pgn_sha256"]:
+        raise RuntimeError(f"{e['game']}: PGN SHA-256 differs from legends.json")
+    game = chess.pgn.read_game(open(pgn_p))
+    b = game.board()
+    ucis = []
+    for mv in game.mainline_moves():
+        if mv not in b.legal_moves:
+            raise RuntimeError(f"illegal move {mv} in {e['game']}")
+        ucis.append(mv.uci())
+        b.push(mv)
+    an_p = ROOT / "evidence" / "analysis" / f"{e['game']}.json"
+    if not an_p.exists():
+        raise RuntimeError(f"analysis missing: {an_p} (run season01/analyze_all.sh)")
+    an = json.loads(an_p.read_text())
+    if an["moves"] != ucis:
+        raise RuntimeError("analysis moves differ from the PGN")
+    if an["settings"].get("decisive_nodes") != 40_000_000:
+        raise RuntimeError("analysis was not run with the Season 01 budget")
+    final_ok = g["legality"]["result_consistent_with_final_position"]
+    return {"pgn_sha256": g["pgn_sha256"], "moves_sha256": g["moves_sha256"], "plies": len(ucis), "legal": True,
+            "verification_level": g["verification_level"], "primary_source": g["primary_source"],
+            "cross_checks": g["cross_checks"], "result": g["result"], "result_consistent": final_ok,
+            "final_fen": b.fen(), "analysis_settings": an["settings"], "analysis_seconds": an["seconds"]}
+
+
+# ------------------------------------------------------------------ episode config
+def config(ep: str) -> dict:
+    e = by_ep(ep)
+    g = LEGENDS[e["game"]]
+    w, bl = name(g["white"]), name(g["black"])
+    site = SITE_VI.get(g["site"], g["site"])
+    rnd = g.get("nature_vi", "")
+    n_moves = (g["plies"] + 1) // 2
+    facts = [f["vi"] for f in g.get("facts", []) if f.get("verified") and f.get("kind") != "site"]
+    ms = g.get("match_score_from_source") or {}
+    score = ""
+    if ms.get("after_this_game"):
+        score = "Tỉ số trận sau ván này theo dữ liệu nguồn: " + ", ".join(f"{name_last(k, w, bl)} {fmt_score(v)}"
+                                                                        for k, v in ms["after_this_game"].items())
+    fmt = "Cờ nhanh, ván tie-break" if "tie" in (g.get("phase") or "").lower() or "TB" in e["game"] else "Cờ tiêu chuẩn"
+    note = (f"Trắng: {w}. Đen: {bl}. {g['event_vi']}, {rnd}, {site} {g['year']}. Thể thức: {fmt}. "
+            f"Kết quả ván theo biên bản: {g['result']}. Khai cuộc mã ECO {g['eco']}. "
+            "Đấu trường 3D là bối cảnh hư cấu của kênh: không nói ván lịch sử diễn ra ở đó. "
+            "Quốc tịch kỳ thủ chưa được xác minh trong hồ sơ: không nhắc quốc tịch.")
+    style = [STYLE, "META:\n" + note]
+    if facts or score:
+        style.append("DỮ KIỆN LỊCH SỬ ĐÃ XÁC MINH (trích nguồn) - chỉ được dùng các câu này, không thêm dữ kiện, năm, "
+                     "địa danh hay giai thoại nào khác:\n" + "\n".join(f"- {f}" for f in facts + ([score] if score else [])))
+    else:
+        style.append("Không có dữ kiện lịch sử nào được phép dùng ngoài META, biên bản ván và số liệu engine.")
+    meta = {"kicker": SERIES, "event": g["event_vi"], "line2": f"{site} · {g['year']} · {rnd.split(', ')[-1] if rnd else ''}".strip(" ·"),
+            "line3": f"Toàn bộ ván đấu, {n_moves} nước", "white": {"name": w, "tag": "Trắng"}, "black": {"name": bl, "tag": "Đen"},
+            "engine_label": "STOCKFISH 19 · PHÂN TÍCH", "source_note": f"historical_archive/verification/{e['game']}.json",
+            "env3d": e["env3d"]}
+    return {"game": e["game"], "env": "night" if e["env3d"] == "night_hall" else "colosseum", "env3d": e["env3d"],
+            "title": f"{w} - {bl}", "subtitle": f"{g['event_vi']}, {rnd}", "event": f"{site} {g['year']}",
+            "style": "\n".join(style), "meta": meta, "white": w, "black": bl, "format": fmt, "site": site,
+            "year": g["year"], "round": rnd, "eco": g["eco"], "result": g["result"], "score_note": score}
+
+
+def name_last(k: str, w: str, b: str) -> str:
+    for full in (w, b):
+        if k.split(",")[0].strip().lower() in full.lower():
+            return full
+    return k
+
+
+def fmt_score(v) -> str:
+    v = float(v)
+    return f"{int(v)} rưỡi" if v % 1 else str(int(v))
+
+
+# ------------------------------------------------------------------ stage: script + voice + plans
+def script(ep: str) -> dict:
+    from cinematic_engine import broadcast as B
+    from cinematic_engine import produce as P
+    c = config(ep)
+    info = P.produce(c["game"], ep_id=ep, target_words=0, env=c["env"], event=c["event"], title=c["title"],
+                     subtitle=c["subtitle"], style_note=c["style"], k_moments=10, pacing="season01",
+                     writer_opts={"intro_rule": INTRO_RULE, "outro_rule": OUTRO_RULE, "max_tokens": 64000})
+    ep_dir = P.WORK / ep
+    epj = ep_dir / "episode.json"
+    e = json.loads(epj.read_text())
+    e["calm_stride"] = 2            # simplified 3D on quiet holds (Season 01 scope lock, section 10)
+    epj.write_text(json.dumps(e, ensure_ascii=False))
+    (ep_dir / "v3").mkdir(parents=True, exist_ok=True)
+    (ep_dir / "v3" / "meta.json").write_text(json.dumps(c["meta"], ensure_ascii=False, indent=1))
+    built = B.build(ep_dir, c["game"], c["meta"], theme="v31_sage", ui_version="3.1")
+    sc = json.loads((ep_dir / "script.json").read_text())
+    return {"duration_s": info["duration_s"], "lines": info["lines"], "words": info["words"],
+            "script_source": info["source"], "issues_final": info["issues_final"], "pacing": info.get("pacing"),
+            "dropped_lines": len(sc.get("dropped", [])) if isinstance(sc.get("dropped"), list) else None,
+            "built": {k: v for k, v in built.items() if k != "plans"} if isinstance(built, dict) else None}
+
+
+# ------------------------------------------------------------------ stage: render
+def master_path(ep: str) -> Path:
+    return DELIV / ep / f"{ep}_MASTER_1080p.mp4"
+
+
+def render(ep: str, workers: int) -> dict:
+    from cinematic_engine import v3_render as R
+    out = master_path(ep)
+    if out.exists():
+        return {"out": str(out.relative_to(ROOT)), "reused": True}
+    tmp = WORK / "season01" / "drafts" / f"{ep}_{int(time.time())}.mp4"
+    rep = R.run(ep, workers=workers, seg=240, out=tmp, draft=True)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(tmp), out)
+    lay = rep["layers"]
+    return {"out": str(out.relative_to(ROOT)), "battle_wall_s": lay["battle"].get("wall_s"),
+            "ui_wall_s": lay["ui"].get("wall_s"), "composite_wall_s": rep["composite"]["wall_s"],
+            "bytes": out.stat().st_size, "draft_unmarked": True}
+
+
+# ------------------------------------------------------------------ stage: qa
+def qa(ep: str, vision: bool) -> dict:
+    from quality_control import qa_v3
+    c = config(ep)
+    rep = qa_v3.run(ep, master_path(ep), c["game"], vision, "production_season_01", None, None)
+    v = rep["profiles"]["production_season_01"]
+    return {"verdict": v["verdict"], "mean": v["mean"], "failed": v["failed"], "unchecked": v["unchecked"],
+            "report": f"evidence/qa/{ep}_v3.json",
+            "scores": {k: c2["score"] for k, c2 in rep["categories"].items()}}
+
+
+# ------------------------------------------------------------------ stage: deliver
+def ffprobe(p: Path) -> dict:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_name,width,height,r_frame_rate,"
+                        "color_primaries,sample_rate", "-of", "json", str(p)], capture_output=True, text=True, check=True)
+    return json.loads(r.stdout)
+
+
+def chapters(ep: str) -> list[tuple[float, str]]:
+    """Chapters at the real structure of the episode: intro (hook + context), opening, middlegame, the think
+    moments, endgame (if any), finish and lessons. Times come from episode.json / narration placements."""
+    ep_dir = WORK / "episodes" / ep
+    e = json.loads((ep_dir / "episode.json").read_text())
+    plies = [p for p in e["plies"] if p.get("t0", -1) >= 0]
+    narr = {n["id"]: n for n in json.loads((ep_dir / "narration.json").read_text())}
+    sc = json.loads((ep_dir / "script.json").read_text())
+    out = [(0.0, "Mở đầu và bối cảnh lịch sử")]
+    first = plies[0]["t0"] if plies else 0
+
+    def add(t, label):
+        if t - out[-1][0] >= 20 and t < e["duration"] - 20:
+            out.append((t, label))
+    add(max(0.0, first - 1.0), "Khai cuộc")
+    n = len(plies)
+    if n > 30:
+        add(plies[min(n - 1, 24)]["t0"], "Trung cuộc")
+    think = (sc.get("think") or [])
+    for p in plies:
+        if p["ply"] in think:
+            mv = (p["ply"] + 1) // 2
+            add(p["t0"] - 12, f"Thời khắc quyết định: nước {mv}")
+    an = json.loads((ROOT / "evidence" / "analysis" / f"{e.get('game_id') or by_ep(ep)['game']}.json").read_text())
+    endg = next((pa["ply"] for pa in an["plies"] if _material(pa["fen_before"]) <= 26 and pa["ply"] > 30), None)
+    if endg:
+        p = next((x for x in plies if x["ply"] == endg), None)
+        if p:
+            add(p["t0"], "Tàn cuộc")
+    add(plies[-1]["t0"] if plies else e["duration"] - 60, "Kết thúc ván đấu")
+    outro = [narr[l["id"]]["t"] for l in sc["lines"] if l.get("anchor") == "outro" and l.get("id") in narr]
+    if outro:
+        add(min(outro), "Bài học và tổng kết")
+    out.sort()
+    return out
+
+
+def _material(fen: str) -> int:
+    v = {"q": 9, "r": 5, "b": 3, "n": 3}
+    return sum(v.get(ch.lower(), 0) for ch in fen.split()[0])
+
+
+def fmt_t(t: float) -> str:
+    t = int(round(t))
+    return f"{t // 3600}:{t // 60 % 60:02d}:{t % 60:02d}" if t >= 3600 else f"{t // 60}:{t % 60:02d}"
+
+
+SEO_SYSTEM = (
+    "Bạn viết bộ SEO YouTube tiếng Việt cho series 'HUYỀN THOẠI KỲ ĐÀI THẾ GIỚI': mỗi tập tái hiện một ván cờ vua lịch sử có "
+    "thật, bình luận tiếng Việt, phân tích bằng engine, dựng đấu trường 3D minh họa. Quy tắc: chỉ dùng dữ kiện trong FACTS; "
+    "không bịa danh hiệu, Elo, quốc tịch, lượng tìm kiếm hay giai thoại; không giật tít sai sự thật; tiêu đề nêu tên danh thủ, "
+    "ván đấu và tình huống chiến thuật, tối đa 95 ký tự; không tiết lộ người thắng trong tiêu đề và chữ thumbnail; "
+    "thumbnail_text tối đa 4 từ, viết hoa, dễ đọc; mô tả 900-1600 ký tự gồm tóm tắt bối cảnh, những gì người xem sẽ học, ghi chú "
+    "phương pháp (kỳ phổ lịch sử giữ nguyên, engine chỉ phân tích, đấu trường 3D là minh họa hư cấu), nguồn kỳ phổ; "
+    "không chèn chương (hệ thống tự thêm); từ khóa chính 1 cụm, từ khóa liên quan 12-20 cụm; hashtag 3-6; bình luận ghim 1-3 câu; "
+    "câu hỏi tương tác 1 câu. Không emoji quá 2."
+)
+SEO_SCHEMA = {
+    "type": "object",
+    "properties": {"titles": {"type": "array", "items": {"type": "string"}}, "main_title": {"type": "string"},
+                   "description": {"type": "string"}, "primary_keyword": {"type": "string"},
+                   "related_keywords": {"type": "array", "items": {"type": "string"}},
+                   "hashtags": {"type": "array", "items": {"type": "string"}}, "pinned_comment": {"type": "string"},
+                   "engagement_question": {"type": "string"}, "thumbnail_text": {"type": "string"}},
+    "required": ["titles", "main_title", "description", "primary_keyword", "related_keywords", "hashtags",
+                 "pinned_comment", "engagement_question", "thumbnail_text"],
+    "additionalProperties": False,
+}
+
+
+def seo(ep: str, ch: list[tuple[float, str]], duration: float) -> dict:
+    from commentary import claude_client as cc
+    c = config(ep)
+    g = LEGENDS[c["game"]]
+    sc = json.loads((WORK / "episodes" / ep / "script.json").read_text())
+    facts = {"series": SERIES, "episode": ep, "white": c["white"], "black": c["black"], "event": g["event_vi"],
+             "round": c["round"], "site": c["site"], "year": c["year"], "format": c["format"], "eco": c["eco"],
+             "result_do_not_reveal_in_title": c["result"], "score_note": c["score_note"],
+             "verified_facts": [f["vi"] for f in g.get("facts", []) if f.get("verified") and f.get("kind") != "site"],
+             "duration": fmt_t(duration), "chapters": [f"{fmt_t(t)} {n}" for t, n in ch],
+             "moves": (g["plies"] + 1) // 2, "pgn_source": g["primary_source"],
+             "intro_excerpt": " ".join(l["text"] for l in sc["lines"] if l.get("anchor") == "intro")[:1500]}
+    data, r = cc.ask_json("seo", SEO_SYSTEM, "FACTS:\n" + json.dumps(facts, ensure_ascii=False, indent=1), SEO_SCHEMA,
+                          max_tokens=6000, effort="low", label=f"seo:{ep}")
+    data["chapters"] = facts["chapters"]
+    data["description"] = data["description"].rstrip() + "\n\nChương:\n" + "\n".join(facts["chapters"])
+    for k in ("titles",):
+        data[k] = [t[:100] for t in data[k]][:3]
+    data["main_title"] = data["main_title"][:100]
+    data["model"], data["cost_usd"] = r.model, r.cost_usd
+    return data
+
+
+def thumbnail(ep: str, mp4: Path, text: str, out: Path) -> None:
+    """1280x720: a frame from the first think moment (before the answer is shown) with the episode text and the two
+    names. The result is never shown on the thumbnail."""
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    e = json.loads((WORK / "episodes" / ep / "episode.json").read_text())
+    sc = json.loads((WORK / "episodes" / ep / "script.json").read_text())
+    plies = [p for p in e["plies"] if p.get("t0", -1) >= 0]
+    think = sc.get("think") or []
+    tp = next((p for p in plies if p["ply"] in think), plies[len(plies) // 2])
+    t = max(1.0, tp["t0"] - 2.0)
+    frame = out.with_suffix(".frame.png")
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{t:.2f}", "-i", str(mp4), "-frames:v", "1",
+                    str(frame)], check=True)
+    im = Image.open(frame).convert("RGB").resize((1280, 720), Image.LANCZOS)
+    frame.unlink()
+    shade = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(shade)
+    for y in range(720):   # darker band at the bottom for the text
+        a = int(max(0, (y - 380) / 340) * 215)
+        d.line([(0, y), (1280, y)], fill=(8, 10, 14, a))
+    im = Image.alpha_composite(im.convert("RGBA"), shade)
+    d = ImageDraw.Draw(im)
+    bold = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
+    if not Path(bold).exists():
+        bold = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    c = config(ep)
+    big = text.upper()
+    size = 104
+    while size > 50:
+        f = ImageFont.truetype(bold, size)
+        if d.textlength(big, font=f) <= 1180:
+            break
+        size -= 4
+    f_big = ImageFont.truetype(bold, size)
+    f_mid = ImageFont.truetype(bold, 46)
+    f_small = ImageFont.truetype(bold, 30)
+    d.rectangle([0, 0, 1280, 64], fill=(10, 12, 18, 235))
+    d.text((24, 14), SERIES, font=f_small, fill=(232, 196, 92))
+    yr = f"{c['year']}"
+    d.text((1256 - d.textlength(yr, font=f_small), 14), yr, font=f_small, fill=(240, 240, 240))
+    vs = f"{c['white']}  vs  {c['black']}"
+    while d.textlength(vs, font=f_mid) > 1220 and f_mid.size > 28:
+        f_mid = ImageFont.truetype(bold, f_mid.size - 2)
+    d.text((40, 720 - 70 - size - 66), vs, font=f_mid, fill=(255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0))
+    d.text((40, 720 - 54 - size), big, font=f_big, fill=(255, 214, 74), stroke_width=5, stroke_fill=(0, 0, 0))
+    im.convert("RGB").save(out, "JPEG", quality=92)
+
+
+def deliver(ep: str) -> dict:
+    c = config(ep)
+    g = LEGENDS[c["game"]]
+    d = DELIV / ep
+    d.mkdir(parents=True, exist_ok=True)
+    ep_dir = WORK / "episodes" / ep
+    mp4 = master_path(ep)
+    probe = ffprobe(mp4)
+    dur = float(probe["format"]["duration"])
+    files = {}
+    prev = d / f"{ep}_PREVIEW_720p.mp4"
+    if not prev.exists():
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(mp4), "-map", "0:v:0", "-map", "0:a:0",
+                        "-vf", "scale=1280:720:flags=lanczos", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+                        "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+                        "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(prev)], check=True)
+    shutil.copy(ep_dir / "subtitles.srt", d / f"{ep}_SUBTITLE.srt")
+    sc = json.loads((ep_dir / "script.json").read_text())
+    narr = {n["id"]: n for n in json.loads((ep_dir / "narration.json").read_text())}
+    (d / f"{ep}_COMMENTARY.txt").write_text("\n".join(
+        f"[{fmt_t(narr[l['id']]['t'])}] {l['text']}" for l in sc["lines"] if l.get("id") in narr) + "\n")
+    shutil.copy(ROOT / g["pgn_path"], d / f"{ep}_GAME.pgn")
+    shutil.copy(ROOT / "evidence" / "analysis" / f"{c['game']}.json", d / f"{ep}_STOCKFISH.json")
+    ch = chapters(ep)
+    seo_p = d / f"{ep}_SEO.json"
+    if seo_p.exists():
+        s = json.loads(seo_p.read_text())
+    else:
+        s = seo(ep, ch, dur)
+        seo_p.write_text(json.dumps(s, ensure_ascii=False, indent=1))
+    (d / f"{ep}_SEO.txt").write_text(
+        "TIÊU ĐỀ CHÍNH ĐỀ XUẤT:\n" + s["main_title"] + "\n\n3 TIÊU ĐỀ:\n" + "\n".join(f"- {t}" for t in s["titles"]) +
+        "\n\nMÔ TẢ:\n" + s["description"] + "\n\nTỪ KHÓA CHÍNH: " + s["primary_keyword"] +
+        "\nTỪ KHÓA LIÊN QUAN: " + ", ".join(s["related_keywords"]) + "\nHASHTAG: " + " ".join(s["hashtags"]) +
+        "\n\nBÌNH LUẬN GHIM:\n" + s["pinned_comment"] + "\n\nCÂU HỎI TƯƠNG TÁC:\n" + s["engagement_question"] +
+        "\n\nCHỮ TRÊN THUMBNAIL: " + s["thumbnail_text"] + "\n")
+    thumb = d / f"{ep}_THUMBNAIL.jpg"
+    if not thumb.exists():
+        thumbnail(ep, mp4, s["thumbnail_text"], thumb)
+    qa_src = ROOT / "evidence" / "qa" / f"{ep}_v3.json"
+    if qa_src.exists():
+        shutil.copy(qa_src, d / f"{ep}_QA.json")
+    v = json.loads((ROOT / "historical_archive" / "verification" / f"{c['game']}.json").read_text())
+    src = [f"# {ep} — Nguồn dữ liệu\n", f"- Ván: {c['white']} – {c['black']}, {g['event']} ({g['event_vi']}), {c['round']}, "
+           f"{c['site']} {c['year']}", f"- Kết quả: {g['result']} · ECO {g['eco']} · {g['plies']} nước đơn · {c['format']}",
+           f"- Nguồn kỳ phổ chính: `{v['primary_source']}`", f"- Mức xác minh: `{v['verification_level']}`",
+           f"- PGN SHA-256: `{g['pgn_sha256']}` · nước đi SHA-256: `{g['moves_sha256']}`", "", "## Đối chiếu"]
+    src += [f"- {x['source']}: {x['status']}, trùng {x.get('common_plies')} nước đơn" for x in v.get("cross_checks", [])]
+    src += ["", "## Dữ kiện lịch sử dùng trong lời bình (trích dẫn nguyên văn)"]
+    src += [f"- {f['vi']} — _\"{f['evidence']}\"_ ({f['source']})" for f in v.get("facts", []) if f.get("verified")]
+    if c["score_note"]:
+        src.append(f"- {c['score_note']} (dữ liệu tỉ số trong tệp PGN nguồn)")
+    src += ["", "Chỉ dùng biên bản nước đi và dữ kiện; không dùng lời bình, hình ảnh, âm thanh hay đồ họa của bên thứ ba. "
+            "Lời bình, hình, nhạc và hiệu ứng do phim trường tự tạo. Đấu trường 3D là bối cảnh hư cấu minh họa."]
+    (d / f"{ep}_SOURCES.md").write_text("\n".join(src) + "\n")
+    (d / f"{ep}_COPYRIGHT.json").write_text(json.dumps({
+        "episode": ep, "watermark": "CVW1", "status": "PENDING_MARK",
+        "reason": "Máy dựng không có copyright-owner.local.json và registry bền vững; bản giao là bản nháp chưa đóng dấu.",
+        "mark_command": f"python -m copyright_guard mark {mp4.relative_to(ROOT)} out/WORLD_CHESS_LEGENDS_S01/{ep}/{ep}_MASTER_1080p_CVW1.mp4",
+        "draft_sha256": sha256(mp4), "copyright_video_id": None}, ensure_ascii=False, indent=1))
+    for p in sorted(d.iterdir()):
+        if p.name.endswith("_MANIFEST.json"):
+            continue
+        files[p.name] = {"bytes": p.stat().st_size, "sha256": sha256(p)}
+    v0 = next(s2 for s2 in probe["streams"] if s2.get("width"))
+    man = {"episode": ep, "series": SERIES, "game": c["game"], "white": c["white"], "black": c["black"],
+           "duration_s": round(dur, 2), "video": {k: v0.get(k) for k in ("codec_name", "width", "height", "r_frame_rate", "color_primaries")},
+           "files": files, "uploaded_to_youtube": False, "created_utc": now()}
+    (d / f"{ep}_MANIFEST.json").write_text(json.dumps(man, ensure_ascii=False, indent=1))
+    return {"dir": str(d.relative_to(ROOT)), "duration_s": round(dur, 2), "files": len(files) + 1,
+            "master_sha256": files[mp4.name]["sha256"], "chapters": len(ch), "seo_title": s["main_title"]}
+
+
+# ------------------------------------------------------------------ driver
+def run_ep(ep: str, workers: int = 4, vision: bool = True) -> dict:
+    st = load_state(ep)
+    try:
+        stage(st, "verify", "VERIFIED", lambda: verify(ep))
+        stage(st, "script", "VOICE_READY", lambda: script(ep))
+        st["status"] = "RENDERING"; save_state(st)
+        stage(st, "render", "RENDERED", lambda: render(ep, workers))
+        q = stage(st, "qa", "QA_PASS", lambda: qa(ep, vision))
+        if q["verdict"] != "PASS":
+            st["status"] = "REVIEW" if q["verdict"] == "INCOMPLETE" else "QA_FAILED"
+            save_state(st)
+        stage(st, "deliver", st["status"], lambda: deliver(ep))
+        # DELIVERY_READY needs a CVW1 mark; without the owner config the episode waits at its QA status
+        st["copyright"] = "PENDING_MARK"
+        save_state(st)
+    except Exception as ex:
+        st.setdefault("errors", []).append({"utc": now(), "error": f"{type(ex).__name__}: {ex}",
+                                            "trace": traceback.format_exc()[-2000:]})
+        st["status"] = "HOLD" if "illegal" in str(ex) or "PGN" in str(ex) else st["status"]
+        save_state(st)
+        raise
+    return st
+
+
+def status() -> None:
+    for e in episodes():
+        st = load_state(e["ep"])
+        sc = st["stages"].get("script", {}).get("result") or {}
+        q = st["stages"].get("qa", {}).get("result") or {}
+        print(f"{e['ep']} {e['game']:<14} {st['status']:<12} dur={sc.get('duration_s')} qa={q.get('verdict')} {q.get('mean')}")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ep")
+    ap.add_argument("--all", action="store_true")
+    ap.add_argument("--status", action="store_true")
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--vision", type=int, default=1)
+    ap.add_argument("--until", default="deliver", help="stop after this stage (verify, script, render, qa, deliver)")
+    a = ap.parse_args()
+    if a.status:
+        status()
+        return
+    eps = [e["ep"] for e in episodes()] if a.all else [a.ep]
+    for ep in eps:
+        st = load_state(ep)
+        if st["stages"].get("deliver", {}).get("done"):
+            continue
+        print(f"=== {ep} ===", flush=True)
+        try:
+            run_ep(ep, a.workers, bool(a.vision))
+        except Exception as ex:
+            print(f"{ep} stopped: {ex}", flush=True)
+            if not a.all:
+                raise
+
+
+if __name__ == "__main__":
+    main()

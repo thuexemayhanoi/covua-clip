@@ -678,9 +678,10 @@ function rightPanel(g, t) {
   if (think && !res) {
     thinkCard(g, t, think, x, w, bottom);
   } else if (pv && !res) {
-    const py = Math.max(y + 6, bottom - 104);
-    g.fillStyle = '#4aa8ff'; g.font = 'bold 20px Inter'; g.fillText('BIẾN PHÂN TÍCH (chưa xảy ra)', x, py);
-    g.fillStyle = '#9fd0ff'; fitText(g, pv.text, x, py + 32, w, 25, '"JetBrains Mono"', '');
+    const py = Math.max(y + 6, bottom - 128);
+    g.fillStyle = '#4aa8ff'; fitText(g, 'BIẾN PHÂN TÍCH –', x, py, w, 22, 'Inter', 'bold');
+    fitText(g, 'KHÔNG PHẢI DIỄN BIẾN THỰC TẾ', x, py + 26, w, 22, 'Inter', 'bold');
+    g.fillStyle = '#9fd0ff'; fitText(g, pv.text, x, py + 58, w, 25, '"JetBrains Mono"', '');
   } else if (res) {
     const a = clamp((t - res.t0) / 0.4) * clamp((res.t1 - t) / 0.4);
     const ry2 = bottom - 128;

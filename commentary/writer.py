@@ -369,7 +369,8 @@ def reveal_template(p: dict, prev: dict | None, prev2: dict | None) -> dict:
 
 
 def write_paced(an: dict, meta: dict, key_plies: list[int], think: list[int], *, target_words: int,
-                style_note: str = "", label: str = "", effort: str = "medium", max_tokens: int = 28000) -> dict:
+                style_note: str = "", label: str = "", effort: str = "medium", max_tokens: int = 28000,
+                intro_rule: str | None = None, outro_rule: str | None = None) -> dict:
     """Commentary for an adaptively paced episode (cinematic_engine.pacing): nearly every move gets a line or two,
     each think move gets an ask line (no square, piece or tactic), a short reveal line and its explanation. The
     usual fact check runs first, then the spoiler check; both get one repair pass with the cheap model, and a line
@@ -385,8 +386,8 @@ def write_paced(an: dict, meta: dict, key_plies: list[int], think: list[int], *,
     ask = (f"{sheet}\n\nYÊU CẦU: Viết lời bình cho toàn bộ video ván cờ này, khoảng {target_words} chữ tiếng Việt.\n"
            "Video có NHỊP CHẬM: sau mỗi nước bàn cờ đứng yên để người xem quan sát. Lời bình của một nước được đọc SAU "
            "khi quân đã đặt xuống và phải nói xong trước nước tiếp theo, nên chỉ bình nước đã đi.\n"
-           "- Mở đầu (anchor intro, ply 0): 4 đến 8 câu giới thiệu ván đấu, bối cảnh, hai bên. Không hé lộ trước "
-           "các nước then chốt phía sau (không nói trước quân nào bị thí, ở ô nào).\n"
+           + (intro_rule or "- Mở đầu (anchor intro, ply 0): 4 đến 8 câu giới thiệu ván đấu, bối cảnh, hai bên. Không hé lộ trước "
+           "các nước then chốt phía sau (không nói trước quân nào bị thí, ở ô nào).") + "\n"
            "- Gần như mọi nước (anchor ply) có 1 đến 3 câu: ý đồ, kế hoạch, đe dọa, quân nào hoạt động, vì sao engine "
            "chấm như vậy. Chỉ dựa vào mô tả, nhãn, đánh giá và motifs của đúng nước đó hoặc nước liền trước.\n"
            f"- TRỌNG ĐIỂM {sorted(focus)}: 4 đến 7 câu mỗi điểm: vì sao, chiến thuật, hậu quả, biến tốt nhất của engine "
@@ -400,7 +401,7 @@ def write_paced(an: dict, meta: dict, key_plies: list[int], think: list[int], *,
            "chính là nước đi khiến cả thế cờ đảo chiều!\". Chỉ dùng chữ \"đảo chiều\" khi đánh giá thực sự đổi bên.\n"
            "  * Sau đó 4 đến 7 dòng anchor \"ply\", ply m: giải thích ý đồ, chiến thuật, hậu quả và biến của engine.\n"
            "  * Các dòng của ba nước ngay trước m không được nhắc tới nước m hay tên chiến thuật của nó.\n"
-           "- Kết (anchor outro, ply 0): 2 đến 4 câu tổng kết bằng dữ kiện, mời khán giả theo dõi kênh.\n"
+           + (outro_rule or "- Kết (anchor outro, ply 0): 2 đến 4 câu tổng kết bằng dữ kiện, mời khán giả theo dõi kênh.") + "\n"
            "- Mỗi dòng 1 đến 2 câu. Thứ tự dòng theo thời gian: intro, rồi theo ply (ask trước reveal, reveal trước "
            f"ply của cùng nước), rồi outro.\n{style_note}")
     try:

@@ -499,6 +499,13 @@ def battle_plan(ep: dict, events: list[dict], env: str | None = None) -> dict:
              tune=battle_tune(env or BATTLE_ENV, ep.get("tune")))
     if BATTLE_ENV_TUNE.get(b["env"], {}).get("exposure"):
         b["exposure"] = BATTLE_ENV_TUNE[b["env"]]["exposure"]
+    # Season 01 "simplified 3D" on quiet holds: only slow idle arcs (bt_idle) are listed; capture.mjs renders every
+    # calmStride-th frame there and repeats it. Moves, strikes, checks and hero shots stay at the full 30 fps.
+    stride = int(ep.get("calm_stride") or 1)
+    if stride > 1:
+        b["calmStride"] = stride
+        b["calm"] = [[round(s["t0"] + 0.3, 3), round(s["t1"] - 0.3, 3)] for s in b["shots"]
+                     if s["shot"] == "bt_idle" and s["t1"] - s["t0"] > 1.0]
     b["overlays"] = []          # no board decals in the cinematic panel; the 2D board shows the chess
     b["hud"] = {"plates": False, "brand": False, "evalbar": False, "captions": [], "titles": [], "panels": [], "moves": []}
     return b

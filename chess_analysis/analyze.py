@@ -88,7 +88,9 @@ def classify(loss: float, best: bool, only_move: bool, motifs: list[dict], wp_be
 
 
 def analyze_moves(start_fen: str, ucis: list[str], *, nodes: int, multipv: int, critical_nodes: int, book_plies: int = 0,
-                  game_id: str = "", verbose: bool = True) -> dict:
+                  game_id: str = "", verbose: bool = True, decisive_nodes: int = 0) -> dict:
+    """decisive_nodes > critical_nodes: a critical position whose shallow search already shows a blunder-sized loss,
+    an only move or a forced mate is searched again at this budget (Season 01: 40 M nodes)."""
     mode = modes.get("deep_analysis")
     from chess_engine.match import syzygy_path
     opts = mode.uci_options(syzygy_path())
@@ -128,8 +130,11 @@ def analyze_moves(start_fen: str, ucis: list[str], *, nodes: int, multipv: int, 
             critical = loss >= THRESH["mistake"] or gap >= THRESH["only_move_gap"] or any(m["type"] in ("sacrifice", "fork", "skewer", "double_check", "deflection") for m in motifs)
             deep = None
             if critical and critical_nodes > nodes:
-                deep_lines = eng.search(board, chess.engine.Limit(nodes=critical_nodes), multipv=2)
-                deep = {"nodes": critical_nodes, "best_san": deep_lines[0]["pv_san"][:1], "cp": deep_lines[0].get("score_mover_cp"),
+                decisive = decisive_nodes > critical_nodes and (loss >= THRESH["blunder"] or gap >= THRESH["only_move_gap"]
+                                                                or best_mate is not None)
+                budget = decisive_nodes if decisive else critical_nodes
+                deep_lines = eng.search(board, chess.engine.Limit(nodes=budget), multipv=2)
+                deep = {"nodes": budget, "tier": "decisive" if decisive else "critical", "best_san": deep_lines[0]["pv_san"][:1], "cp": deep_lines[0].get("score_mover_cp"),
                         "mate": deep_lines[0].get("mate_mover"), "depth": deep_lines[0].get("depth"), "pv_san": deep_lines[0]["pv_san"][:10]}
                 # trust the deeper search for the reference value when it disagrees
                 wp_best_deep = win_pct(deep["cp"], deep["mate"])
@@ -164,7 +169,7 @@ def analyze_moves(start_fen: str, ucis: list[str], *, nodes: int, multipv: int, 
         eng.close()
     final = {"result_board": board.result(claim_draw=True), "is_checkmate": board.is_checkmate(), "final_fen": board.fen()}
     return {"plies": plies, "final": final, "seconds": round(time.time() - t_start, 1),
-            "engine": install.verify()["engine"], "settings": {"nodes": nodes, "multipv": multipv, "critical_nodes": critical_nodes,
+            "engine": install.verify()["engine"], "settings": {"nodes": nodes, "multipv": multipv, "critical_nodes": critical_nodes, "decisive_nodes": decisive_nodes,
                                                                  "syzygy": syzygy_path() is not None, "thresholds": THRESH}}
 
 
@@ -210,6 +215,7 @@ def main() -> None:
     ap.add_argument("--id")
     ap.add_argument("--nodes", type=int, default=1_500_000)
     ap.add_argument("--critical-nodes", type=int, default=8_000_000)
+    ap.add_argument("--decisive-nodes", type=int, default=0)
     ap.add_argument("--multipv", type=int, default=3)
     a = ap.parse_args()
     if a.game:
@@ -230,7 +236,8 @@ def main() -> None:
         meta = {"white": g.headers.get("White"), "black": g.headers.get("Black"), "result": g.headers.get("Result"), "event": g.headers.get("Event"),
                 "site": site, "year": year, "white_sub": g.headers.get("Event", ""), "black_sub": ", ".join(x for x in (site, year) if x),
                 "source": "PGN lịch sử (biên bản nước đi, phạm vi công cộng)"}
-    an = analyze_moves(start, ucis, nodes=a.nodes, multipv=a.multipv, critical_nodes=a.critical_nodes, book_plies=book, game_id=gid)
+    an = analyze_moves(start, ucis, nodes=a.nodes, multipv=a.multipv, critical_nodes=a.critical_nodes, book_plies=book, game_id=gid,
+                       decisive_nodes=a.decisive_nodes)
     an.update({"game_id": gid, "meta": meta, "start_fen": start, "moves": ucis, "date": dt.datetime.now().isoformat(timespec="seconds")})
     an["summary"] = summary(an)
     OUT.mkdir(parents=True, exist_ok=True)

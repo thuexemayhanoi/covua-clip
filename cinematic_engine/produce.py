@@ -29,8 +29,23 @@ TTS_PY = ROOT / ".cache" / "tts" / "venv" / "bin" / "python"
 GOLD, PURPLE, CYAN = "#ffd24a", "#c08cff", "#5ee0ff"
 
 
+PRON = ROOT / "tts" / "pronunciation_vi.json"
+
+
+def spoken_form(text: str) -> str:
+    """Foreign names read the Vietnamese way (tts/pronunciation_vi.json). Captions keep the written spelling."""
+    import re
+    if not PRON.exists():
+        return text
+    d = {k: v for k, v in json.loads(PRON.read_text()).items() if not k.startswith("_")}
+    for k in sorted(d, key=len, reverse=True):
+        text = re.sub(rf"(?<![\w]){re.escape(k)}(?![\w])", d[k], text)
+    return text
+
+
 def run_tts(lines: list[dict], out: Path, voice: str, threads: int = 3) -> dict:
     out.mkdir(parents=True, exist_ok=True)
+    lines = [dict(l, text=spoken_form(l["text"])) for l in lines]
     (out / "lines.json").write_text(json.dumps(lines, ensure_ascii=False))
     subprocess.run([str(TTS_PY), str(ROOT / "tts" / "vieneu_tts.py"), "--lines", str(out / "lines.json"), "--out", str(out),
                     "--voice", voice, "--threads", str(threads)], check=True)
@@ -407,7 +422,7 @@ def fit_duration(lines: list[dict], durations: dict, max_s: float, duration_of) 
 def produce(game_id: str, *, ep_id: str, aspect: str = "16:9", plies=None, target_words: int = 2600, voice: str = "Thiện Minh",
             env: str = "colosseum", event: str = "", title: str = "", subtitle: str = "", style_note: str = "", hook: str | None = None,
             k_moments: int = 8, effort: str = "medium", max_duration: float | None = None,
-            pacing: str | None = None, think: list[int] | None = None) -> dict:
+            pacing: str | None = None, think: list[int] | None = None, writer_opts: dict | None = None) -> dict:
     """pacing: None keeps the V1/V2/V3 planner (plan_episode); "broadcast" or "short" uses the V3.1 adaptive
     planner (plan_episode_paced) with think moments chosen from the analysis (or given), and sizes the script
     from the planned length (target_words is then only used if the entry asks for a fixed count)."""
@@ -452,7 +467,7 @@ def produce(game_id: str, *, ep_id: str, aspect: str = "16:9", plies=None, targe
         meta = dict(an["meta"], setting=E.ENV_SETTING_VI.get(full))
         if pacing:
             script = writer.write_paced(sub_an, meta, [m["ply"] for m in moments], think, target_words=target_words,
-                                        style_note=style_note, label=ep_id, effort=effort)
+                                        style_note=style_note, label=ep_id, effort=effort, **(writer_opts or {}))
         else:
             script = writer.write(sub_an, meta, [m["ply"] for m in moments], target_words=target_words, style_note=style_note,
                                   label=ep_id, effort=effort)
