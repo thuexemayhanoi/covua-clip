@@ -59,29 +59,37 @@ def check(gid: str) -> dict:
     game = chess.pgn.read_game(open(ROOT / g["pgn_path"]))
     ucis = [m.uci() for m in game.mainline_moves()]
     want = {surname(g["white"]), surname(g["black"])}
-    found = None
-    for k in range(1, min(len(ucis), 60) + 1):
+    # the same two players met many times in one match: collect every candidate game of that year met along the real
+    # moves, then keep the one that follows our score longest
+    cands: dict[str, dict] = {}
+    best = None
+    for k in range(1, min(len(ucis), 80) + 1):
         q = urllib.parse.urlencode({"play": ",".join(ucis[:k]), "topGames": 15, "moves": 0})
         d = json.loads(get(f"{API}?{q}"))
         time.sleep(1.1)
         for tg in d.get("topGames", []):
             names = {surname(tg["white"]["name"]), surname(tg["black"]["name"])}
-            if names == want and str(tg.get("year")) == str(g["year"]):
-                found = tg
-                break
-        if found or (d["white"] + d["draws"] + d["black"]) == 0:
+            if names == want and str(tg.get("year")) == str(g["year"]) and tg["id"] not in cands:
+                cands[tg["id"]] = tg
+        if (d["white"] + d["draws"] + d["black"]) <= 1:
             break
-    res = {"game": gid, "source": "lichess_masters", "ours_plies": len(ucis)}
-    if not found:
+    res = {"game": gid, "source": "lichess_masters", "ours_plies": len(ucis), "candidates": len(cands)}
+    for gid2, tg in cands.items():
+        pgn = get(f"{API}/pgn/{gid2}").decode()
+        time.sleep(1.1)
+        other = chess.pgn.read_game(io.StringIO(pgn))
+        ou = [m.uci() for m in other.mainline_moves()]
+        div = next((i + 1 for i, (a, b) in enumerate(zip(ucis, ou)) if a != b), None)
+        common = (div - 1) if div else min(len(ucis), len(ou))
+        if best is None or common > best[0]:
+            best = (common, tg, other, ou, div)
+    if not best:
         res["status"] = "not_found"
         return res
-    pgn = get(f"{API}/pgn/{found['id']}").decode()
-    other = chess.pgn.read_game(io.StringIO(pgn))
-    ou = [m.uci() for m in other.mainline_moves()]
-    div = next((i + 1 for i, (a, b) in enumerate(zip(ucis, ou)) if a != b), None)
+    common, found, other, ou, div = best
     res.update({"lichess_id": found["id"], "white": found["white"]["name"], "black": found["black"]["name"],
-                "year": found.get("year"), "other_plies": len(ou), "other_result": other.headers.get("Result"),
-                "ours_result": g["result"], "first_divergence_ply": div,
+                "year": found.get("year"), "other_plies": len(ou), "common_plies": common,
+                "other_result": other.headers.get("Result"), "ours_result": g["result"], "first_divergence_ply": div,
                 "status": ("identical" if div is None and len(ou) == len(ucis) else
                            "divergent" if div else "prefix_match")})
     return res

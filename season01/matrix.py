@@ -58,6 +58,10 @@ def build() -> Path:
             rows["03_HISTORICAL_SOURCES"].append([ep, gid, f.get("vi"), f.get("evidence"), f.get("source"), f.get("verified"),
                                                   v.get("wiki_revision", {}).get("revid")])
         cc = "; ".join(f"{x['source']}: {x['status']} ({x.get('common_plies')} ply)" for x in g.get("cross_checks", []))
+        lx = _j(ROOT / "evidence" / "season01" / "cross_checks" / f"{gid}.json")
+        if lx:
+            cc += ("; " if cc else "") + (f"lichess_masters {lx['lichess_id']}: {lx['status']} ({lx.get('common_plies')}/{lx['ours_plies']} ply)"
+                                          if lx.get("lichess_id") else f"lichess_masters: {lx['status']}")
         rows["04_PGN_VERIFICATION"].append([ep, gid, g["primary_source"], g["verification_level"], cc, g["pgn_sha256"],
                                             g["moves_sha256"], ver.get("legal"), ver.get("result_consistent"), g["result"],
                                             "nationality: không có nguồn trong hồ sơ, không dùng"])
