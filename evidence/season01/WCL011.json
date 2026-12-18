@@ -1,7 +1,7 @@
 {
  "ep": "WCL011",
  "game": "WCH1972_G6",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-18T14:00:58Z",
@@ -87,16 +87,79 @@
   },
   "render": {
    "started_utc": "2026-12-18T18:21:54Z",
-   "done": false
+   "finished_utc": "2026-12-18T19:14:34Z",
+   "wall_s": 3159.6,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S01/WCL011/WCL011_MASTER_1080p.mp4",
+    "battle_wall_s": 2137.3,
+    "ui_wall_s": 518.2,
+    "composite_wall_s": 283.4,
+    "bytes": 372488393,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-18T19:14:34Z",
+   "finished_utc": "2026-12-18T19:27:12Z",
+   "wall_s": 758.8,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.2,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "mobile",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL011_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 5,
+     "combat": 4.5,
+     "camera": 5.5,
+     "lighting": 5.5,
+     "match_info": 8,
+     "composition": 7.5,
+     "mobile": 6.5,
+     "commentary": 7,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 8,
+     "editing": 5.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-18T19:27:12Z",
+   "finished_utc": "2026-12-18T19:29:50Z",
+   "wall_s": 157.3,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S01/WCL011",
+    "duration_s": 1174.17,
+    "files": 13,
+    "master_sha256": "1bb361978424c59a7331deb30130c0e379a56e506a0e4dafdba285d5ad2a9daf",
+    "chapters": 7,
+    "seo_title": "Fischer – Spassky ván 6: Tartakower và những nước đi quyết định"
+   }
   }
  },
  "created_utc": "2026-12-18T14:00:58Z",
- "updated_utc": "2026-12-18T18:21:54Z",
+ "updated_utc": "2026-12-18T19:29:50Z",
  "errors": [
   {
    "utc": "2026-12-18T14:00:58Z",
    "error": "KeyError: 'id'",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 141, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 236, in script\n    audit_outro(ep, c)          # existing script (written ahead): check it before any voice is made\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 308, in audit_outro\n    lines = [{\"id\": l[\"id\"], \"text\": l[\"text\"]} for l in sc[\"lines\"] if l[\"anchor\"] == \"outro\"]\n                    ~^^^^^^\nKeyError: 'id'\n"
   }
- ]
+ ],
+ "review_reason": "QA FAIL: characters_3d 5, combat 4.5, camera 5.5, lighting 5.5, mobile 6.5, editing 5.5",
+ "copyright": "PENDING_MARK"
 }
