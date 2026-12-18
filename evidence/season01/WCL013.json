@@ -99,9 +99,9 @@
    }
   },
   "qa": {
-   "started_utc": "2026-12-18T18:26:12Z",
-   "finished_utc": "2026-12-18T18:42:21Z",
-   "wall_s": 969.2,
+   "started_utc": "2026-12-18T22:29:57Z",
+   "finished_utc": "2026-12-18T22:42:38Z",
+   "wall_s": 761.3,
    "done": true,
    "result": {
     "verdict": "FAIL",
@@ -109,7 +109,6 @@
     "failed": [
      "characters_3d",
      "combat",
-     "sound",
      "history",
      "editing"
     ],
@@ -135,22 +134,22 @@
    }
   },
   "deliver": {
-   "started_utc": "2026-12-18T18:42:21Z",
-   "finished_utc": "2026-12-18T18:45:31Z",
-   "wall_s": 189.7,
+   "started_utc": "2026-12-18T22:42:38Z",
+   "finished_utc": "2026-12-18T22:45:13Z",
+   "wall_s": 154.8,
    "done": true,
    "result": {
     "dir": "out/WORLD_CHESS_LEGENDS_S01/WCL013",
     "duration_s": 1139.73,
     "files": 13,
-    "master_sha256": "8e7e55b9c2eb88eb965c0d29d46b851f2a887c8337bc2b4dcbc4054bde09218c",
+    "master_sha256": "571232204a26e7dce167511c6a1b5a0f9f21ce5e897c1f992a47d6a1fab2bc8c",
     "chapters": 7,
     "seo_title": "Karpov rẽ hướng trước: ván 16 Kasparov vs Karpov 1985"
    }
   }
  },
  "created_utc": "2026-12-18T14:01:00Z",
- "updated_utc": "2026-12-18T18:45:31Z",
+ "updated_utc": "2026-12-18T22:45:13Z",
  "errors": [
   {
    "utc": "2026-12-18T14:01:00Z",
@@ -158,6 +157,26 @@
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 141, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 236, in script\n    audit_outro(ep, c)          # existing script (written ahead): check it before any voice is made\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 308, in audit_outro\n    lines = [{\"id\": l[\"id\"], \"text\": l[\"text\"]} for l in sc[\"lines\"] if l[\"anchor\"] == \"outro\"]\n                    ~^^^^^^\nKeyError: 'id'\n"
   }
  ],
- "review_reason": "QA FAIL: characters_3d 5.8, combat 5.5, sound 10.0, history 5.0, editing 6.3",
- "copyright": "PENDING_MARK"
+ "review_reason": "QA FAIL: characters_3d 5.8, combat 5.5, history 5.0, editing 6.3",
+ "copyright": "PENDING_MARK",
+ "audio_fixes": [
+  {
+   "utc": "2026-12-18T22:29:56Z",
+   "remix": true,
+   "superseded": "out/WORLD_CHESS_LEGENDS_S01/_superseded/WCL013_r1_audio",
+   "mp4": {
+    "integrated_lufs": -14.3,
+    "lra": 2.4,
+    "true_peak_dbtp": -4.0
+   },
+   "passes": [
+    {
+     "limiter_tp": -2.0,
+     "wav_tp": -1.8,
+     "aac_tp": -4.0,
+     "lufs": -14.2
+    }
+   ]
+  }
+ ]
 }
