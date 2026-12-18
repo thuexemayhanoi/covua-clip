@@ -1,7 +1,7 @@
 {
  "ep": "WCL010",
  "game": "WCH1969_G19",
- "status": "VERIFIED",
+ "status": "RENDERING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-18T15:40:44Z",
@@ -38,11 +38,75 @@
   },
   "script": {
    "started_utc": "2026-12-18T17:13:16Z",
+   "finished_utc": "2026-12-18T17:20:04Z",
+   "wall_s": 407.8,
+   "done": true,
+   "result": {
+    "duration_s": 1014.57,
+    "lines": 186,
+    "words": 2997,
+    "extended": [
+     {
+      "deficit_s": 144.2,
+      "asked_words": 679,
+      "plies": [
+       7,
+       14,
+       17,
+       18,
+       22,
+       28,
+       30,
+       32,
+       34,
+       38,
+       39,
+       41,
+       43,
+       46,
+       47
+      ],
+      "added_lines": 52,
+      "dropped_lines": 4,
+      "model": "claude-opus-5-5",
+      "cost_usd": 0.167892,
+      "cached": false
+     }
+    ],
+    "outro_audit_fixes": 2,
+    "fact_audit_fixes": 1,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.4291776,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season01",
+     "think": [
+      47
+     ],
+     "target_s": 903.0,
+     "nonspeech_s": 181.2,
+     "target_words": 3237,
+     "planned_s": 1014.57
+    },
+    "dropped_lines": 2,
+    "built": {
+     "events": 47,
+     "duration": 1014.57,
+     "battle_shots": 308,
+     "arrows": 6
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-18T17:20:04Z",
    "done": false
   }
  },
  "created_utc": "2026-12-18T15:40:44Z",
- "updated_utc": "2026-12-18T17:13:16Z",
+ "updated_utc": "2026-12-18T17:20:04Z",
  "errors": [
   {
    "utc": "2026-12-18T15:40:44Z",
