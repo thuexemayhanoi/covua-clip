@@ -159,6 +159,9 @@ python -m season01.run --scripts-ahead  # viết trước lời bình (chỉ g�
 python -m season01.run --all --workers 4
 python -m season01.run --status && python -m season01.matrix
 ```
+
+**Giao hàng (chủ kênh chốt 2026-12-18):** video gửi trực tiếp trong cuộc trò chuyện khi mỗi tập xong (không chép sang nơi khác); SEO cả 20 tập gom vào một bảng: `python -m season01.seo_sheet` → `WORLD_CHESS_LEGENDS_S01_SEO.xlsx`, bản trên Google Drive là Google Sheet `WORLD_CHESS_LEGENDS_S01_SEO` (id `1gcJXDk2x2pyOwe7k3lsjddMDAEGSTy0rTz6Rq_jwjk0`, thư mục `HUYỀN THOẠI KỲ ĐÀI THẾ GIỚI – Season 01`), cập nhật từng dòng sau mỗi tập.
+
 `work/` và `out/` không nằm trong Git: phiên mới phải dựng lại TTS/render của tập chưa giao (kịch bản đã viết chỉ nằm
 trong `work/`; bản sao lời bình của tập đã giao nằm ở `out/WORLD_CHESS_LEGENDS_S01/<EP>/<EP>_COMMENTARY.txt`).
 
