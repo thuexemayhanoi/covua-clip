@@ -233,10 +233,12 @@ def script(ep: str) -> dict:
         return P.produce(c["game"], ep_id=ep, target_words=0, env=c["env"], event=c["event"], title=c["title"],
                          subtitle=c["subtitle"], style_note=c["style"], k_moments=10, pacing="season01",
                          writer_opts={"intro_rule": INTRO_RULE, "outro_rule": OUTRO_RULE, "max_tokens": 64000})
-    audit_outro(ep, c)          # existing script (written ahead): check it before any voice is made
+    audit_facts(ep, c)          # existing script (written ahead): check it before any voice is made
+    audit_outro(ep, c)
     info = make()
-    audit = audit_outro(ep, c)  # script written just now: check, then re-plan so the voice uses the fixed lines
-    if audit and audit["fixes"]:
+    fa = audit_facts(ep, c)     # script written just now: check, then re-plan so the voice uses the fixed lines
+    audit = audit_outro(ep, c)
+    if (audit and audit["fixes"]) or (fa and fa.get("fixes")):
         info = make()
     ep_dir = P.WORK / ep
     extended = []
@@ -245,6 +247,7 @@ def script(ep: str) -> dict:
         if info["duration_s"] >= lo_s:
             break
         extended.append(extend(ep, c, lo_s + 40 - info["duration_s"]))
+        audit_facts(ep, c)      # the new lines are checked like the rest
         info = make()
     ep_dir = P.WORK / ep
     epj = ep_dir / "episode.json"
@@ -260,6 +263,7 @@ def script(ep: str) -> dict:
     sc = json.loads((ep_dir / "script.json").read_text())
     return {"duration_s": info["duration_s"], "lines": info["lines"], "words": info["words"], "extended": extended,
             "outro_audit_fixes": len((sc.get("outro_audit") or {}).get("fixes", [])),
+            "fact_audit_fixes": sum(len(x["fixes"]) for x in (sc.get("fact_audit") or {}).get("runs", [])),
             "script_source": info["source"], "issues_final": info["issues_final"], "pacing": info.get("pacing"),
             "dropped_lines": len(sc.get("dropped", [])) if isinstance(sc.get("dropped"), list) else None,
             "built": {k: v for k, v in built.items() if k != "plans"} if isinstance(built, dict) else None}
@@ -321,6 +325,88 @@ def audit_outro(ep: str, c: dict) -> dict | None:
     sc["outro_audit"] = {"model": r.model, "cost_usd": r.cost_usd, "fixes": applied, "utc": now()}
     sp.write_text(json.dumps(sc, ensure_ascii=False, indent=1))
     return sc["outro_audit"]
+
+
+FACT_SYSTEM = (
+    "Bạn kiểm tra sự thật cho lời bình tiếng Việt của một video cờ vua lịch sử. MOVES là dữ kiện máy tính tính được cho "
+    "từng nửa nước (ply): nước đi, bên đi, quân bị bắt, chiếu, cân bằng vật chất sau nước (điểm Trắng trừ Đen, Tốt=1 "
+    "Mã=Tượng=3 Xe=5 Hậu=9), nhãn và nước tốt nhất của Stockfish, đánh giá sau nước (centipawn theo phía Trắng), FEN "
+    "sau nước. "
+    "LINES là các câu bình, mỗi câu gắn với một ply (hoặc phần mở/kết). Tìm mọi câu khẳng định trái với MOVES: sai "
+    "quân, sai ô, sai bên; nói 'lần đầu tiên bắt quân/ăn quân' khi trước đó đã có nước bắt; gọi là thí quân khi vật chất "
+    "không bị mất (ví dụ ăn Tốt, đổi quân ngang giá, bắt lại ngay); nói chiếu khi không chiếu; nói một bên hơn/kém quân "
+    "trái với cân bằng vật chất; nói nước hay/sai lầm trái với nhãn engine; ghim, tấn công, quân đứng ở ô nào: kiểm tra "
+    "bằng FEN của ply đó. Cân bằng vật chất giữa một loạt đổi quân là tạm thời: chỉ xét sau khi loạt đổi kết thúc. Chỉ "
+    "báo lỗi khi dữ kiện chứng minh câu sai; nếu câu đúng hoặc không kiểm được thì bỏ qua, không đưa vào danh sách. "
+    "Không bắt lỗi văn phong, cảm xúc, kế hoạch hay nhận định chiến lược dài hạn. Với mỗi câu sai, viết lại câu cùng ý, độ dài tương đương, đúng với MOVES, giữ giọng văn, "
+    "không ký hiệu SAN, không số thập phân, không ký hiệu phần trăm, không thêm dữ kiện ngoài MOVES và câu gốc."
+)
+PIECE_VI = {1: "Tốt", 2: "Mã", 3: "Tượng", 4: "Xe", 5: "Hậu", 6: "Vua"}
+
+
+def ply_facts(an: dict) -> list[str]:
+    import chess
+    b = chess.Board()
+    val = {1: 1, 2: 3, 3: 3, 4: 5, 5: 9, 6: 0}
+    out = []
+    for p in an["plies"]:
+        mv = chess.Move.from_uci(p["uci"])
+        cap = b.piece_at(mv.to_square) if b.is_capture(mv) and not b.is_en_passant(mv) else (
+            chess.Piece(chess.PAWN, not b.turn) if b.is_en_passant(mv) else None)
+        mover = b.piece_at(mv.from_square)
+        b.push(mv)
+        mat = sum(val[pc.piece_type] * (1 if pc.color else -1) for pc in b.piece_map().values())
+        f = [f"ply {p['ply']}: {move_no(p['ply'])}{p['san']}", "Trắng" if p["side"] == "white" else "Đen",
+             PIECE_VI[mover.piece_type]]
+        if cap:
+            f.append(f"bắt {PIECE_VI[cap.piece_type]}")
+        if b.is_check():
+            f.append("chiếu" + (" hết" if b.is_checkmate() else ""))
+        f.append(f"vật chất {mat:+d}")
+        f.append(f"engine: {p['label']}" + (f", muốn {p['best_san']}" if p.get("best_san") and p["best_san"] != p["san"] else ""))
+        if p.get("white_mate_after") is not None:
+            f.append(f"chiếu hết trong {abs(p['white_mate_after'])} ({'Trắng' if p['white_mate_after'] > 0 else 'Đen'})")
+        elif p.get("white_cp_after") is not None:
+            f.append(f"cp {p['white_cp_after']:+d}")
+        f.append("FEN " + b.board_fen())
+        out.append(", ".join(f))
+    return out
+
+
+def audit_facts(ep: str, c: dict) -> dict | None:
+    """Fact check of every not-yet-checked commentary line against computed move facts, before the voice is made
+    (QA WCL005: 'lần đầu tiên ra tay cướp vật chất' at ply 41 after four captures; 'đòn thí quân' for a pawn grab).
+    Lines already checked carry fc=1, so lines added later (length top-up) are checked on the next call."""
+    from commentary import claude_client as cc
+    sp = WORK / "episodes" / ep / "script.json"
+    if not sp.exists():
+        return None
+    sc = json.loads(sp.read_text())
+    for i, l in enumerate(sc["lines"]):
+        l["id"] = l.get("id") or f"L{i + 1:03d}"
+    todo = [l for l in sc["lines"] if not l.get("fc")]
+    if not todo:
+        return sc.get("fact_audit")
+    an = json.loads((ROOT / "evidence" / "analysis" / f"{c['game']}.json").read_text())
+    lines = [{"id": l["id"], "at": f"ply {l['ply']}" if l["anchor"] == "ply" else l["anchor"], "text": l["text"]} for l in todo]
+    data, r = cc.ask_json("fact_check", FACT_SYSTEM, "MOVES:\n" + "\n".join(ply_facts(an)) +
+                          "\n\nLINES:\n" + json.dumps(lines, ensure_ascii=False), AUDIT_SCHEMA,
+                          model="claude-sonnet-5-5", max_tokens=32000, effort="high", label=f"fact_audit:{ep}")
+    by = {l["id"]: l for l in sc["lines"]}
+    ids = {l["id"] for l in todo}
+    applied = []
+    for f in data["fixes"]:
+        t = f["new_text"].strip()
+        if f["id"] in ids and t and "%" not in t and t != by[f["id"]]["text"].strip():
+            applied.append({"id": f["id"], "old": by[f["id"]]["text"], "new": t, "problem": f["problem"]})
+            by[f["id"]]["text"] = t
+    for l in todo:
+        l["fc"] = 1
+    fa = sc.get("fact_audit") or {"model": r.model, "runs": []}
+    fa["runs"].append({"cost_usd": r.cost_usd, "checked": len(todo), "fixes": applied, "utc": now()})
+    sc["fact_audit"] = fa
+    sp.write_text(json.dumps(sc, ensure_ascii=False, indent=1))
+    return {"checked": len(todo), "fixes": applied}
 
 
 def extend(ep: str, c: dict, deficit_s: float) -> dict:

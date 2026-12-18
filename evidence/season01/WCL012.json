@@ -1,7 +1,7 @@
 {
  "ep": "WCL012",
  "game": "WCH1978_G32",
- "status": "VERIFIED",
+ "status": "RENDERING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-18T14:01:36Z",
@@ -47,11 +47,49 @@
   },
   "script": {
    "started_utc": "2026-12-18T15:39:56Z",
+   "finished_utc": "2026-12-18T15:46:47Z",
+   "wall_s": 411.4,
+   "done": true,
+   "result": {
+    "duration_s": 1260.946,
+    "lines": 177,
+    "words": 3459,
+    "extended": [],
+    "outro_audit_fixes": 3,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.6485136,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season01",
+     "think": [
+      36,
+      53,
+      65
+     ],
+     "target_s": 1338.0,
+     "nonspeech_s": 332.4,
+     "target_words": 4511,
+     "planned_s": 1260.946
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 82,
+     "duration": 1260.946,
+     "battle_shots": 402,
+     "arrows": 11
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-18T16:03:47Z",
    "done": false
   }
  },
  "created_utc": "2026-12-18T14:01:36Z",
- "updated_utc": "2026-12-18T15:39:56Z",
+ "updated_utc": "2026-12-18T16:03:47Z",
  "errors": [
   {
    "utc": "2026-12-18T14:01:36Z",
