@@ -99,9 +99,9 @@
    }
   },
   "qa": {
-   "started_utc": "2026-12-18T15:27:35Z",
-   "finished_utc": "2026-12-18T15:51:57Z",
-   "wall_s": 1462.6,
+   "started_utc": "2026-12-18T22:50:29Z",
+   "finished_utc": "2026-12-18T23:06:12Z",
+   "wall_s": 943.6,
    "done": true,
    "result": {
     "verdict": "FAIL",
@@ -111,7 +111,6 @@
      "combat",
      "camera",
      "mobile",
-     "sound",
      "editing"
     ],
     "unchecked": [],
@@ -136,22 +135,22 @@
    }
   },
   "deliver": {
-   "started_utc": "2026-12-18T15:51:57Z",
-   "finished_utc": "2026-12-18T15:56:28Z",
-   "wall_s": 271.1,
+   "started_utc": "2026-12-18T23:06:12Z",
+   "finished_utc": "2026-12-18T23:09:19Z",
+   "wall_s": 186.8,
    "done": true,
    "result": {
     "dir": "out/WORLD_CHESS_LEGENDS_S01/WCL015",
     "duration_s": 1345.6,
     "files": 13,
-    "master_sha256": "d0704b6e585c6126c2b0b37896ad669cca16d86fa191f8b63a49a04168a331dd",
+    "master_sha256": "ae1f137b65a7956a7076b7efc78391407ca0130fa2ce66f3eff59315d457076b",
     "chapters": 8,
     "seo_title": "Kramnik vs Anand 2008 ván 3: biến Meran sắc bén trong Semi-Slav D49"
    }
   }
  },
  "created_utc": "2026-12-18T14:01:48Z",
- "updated_utc": "2026-12-18T15:56:28Z",
+ "updated_utc": "2026-12-18T23:09:19Z",
  "errors": [
   {
    "utc": "2026-12-18T14:01:48Z",
@@ -159,6 +158,26 @@
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 141, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 236, in script\n    audit_outro(ep, c)          # existing script (written ahead): check it before any voice is made\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 308, in audit_outro\n    lines = [{\"id\": l[\"id\"], \"text\": l[\"text\"]} for l in sc[\"lines\"] if l[\"anchor\"] == \"outro\"]\n                    ~^^^^^^\nKeyError: 'id'\n"
   }
  ],
- "review_reason": "QA FAIL: characters_3d 5.3, combat 4, camera 5, mobile 6.8, sound 10.0, editing 5.8",
- "copyright": "PENDING_MARK"
+ "review_reason": "QA FAIL: characters_3d 5.3, combat 4, camera 5, mobile 6.8, editing 5.8",
+ "copyright": "PENDING_MARK",
+ "audio_fixes": [
+  {
+   "utc": "2026-12-18T22:50:29Z",
+   "remix": true,
+   "superseded": "out/WORLD_CHESS_LEGENDS_S01/_superseded/WCL015_r1_audio",
+   "mp4": {
+    "integrated_lufs": -14.3,
+    "lra": 2.2,
+    "true_peak_dbtp": -3.9
+   },
+   "passes": [
+    {
+     "limiter_tp": -2.0,
+     "wav_tp": -1.9,
+     "aac_tp": -3.9,
+     "lufs": -14.3
+    }
+   ]
+  }
+ ]
 }
