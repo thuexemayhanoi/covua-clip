@@ -1,7 +1,7 @@
 {
  "ep": "WCL019",
  "game": "WCH2024_G14",
- "status": "RENDERED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-18T14:00:58Z",
@@ -111,16 +111,66 @@
   },
   "qa": {
    "started_utc": "2026-12-18T20:21:05Z",
-   "done": false
+   "finished_utc": "2026-12-18T20:36:22Z",
+   "wall_s": 917.3,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.2,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "mobile",
+     "sound",
+     "subtitles",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL019_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 5.5,
+     "combat": 4.5,
+     "camera": 5,
+     "lighting": 6.5,
+     "match_info": 7.5,
+     "composition": 7.5,
+     "mobile": 6.5,
+     "commentary": 7.5,
+     "sound": 10.0,
+     "voice": 8.5,
+     "subtitles": 7.5,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 6
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-18T20:36:22Z",
+   "finished_utc": "2026-12-18T20:39:46Z",
+   "wall_s": 203.6,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S01/WCL019",
+    "duration_s": 1477.5,
+    "files": 13,
+    "master_sha256": "45b59235117f070917f4373fb3d5eb8e33fed968cba9c47bc9a08bb48f9bbaa4",
+    "chapters": 9,
+    "seo_title": "Ding Liren vs Gukesh D ván 14: nước hiếm 6...Nge7 và thế cờ quyết định ngôi vương 2024"
+   }
   }
  },
  "created_utc": "2026-12-18T14:00:58Z",
- "updated_utc": "2026-12-18T20:21:05Z",
+ "updated_utc": "2026-12-18T20:39:46Z",
  "errors": [
   {
    "utc": "2026-12-18T14:00:58Z",
    "error": "KeyError: 'id'",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 141, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 236, in script\n    audit_outro(ep, c)          # existing script (written ahead): check it before any voice is made\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 308, in audit_outro\n    lines = [{\"id\": l[\"id\"], \"text\": l[\"text\"]} for l in sc[\"lines\"] if l[\"anchor\"] == \"outro\"]\n                    ~^^^^^^\nKeyError: 'id'\n"
   }
- ]
+ ],
+ "review_reason": "QA FAIL: characters_3d 5.5, combat 4.5, camera 5, mobile 6.5, sound 10.0, subtitles 7.5, editing 6",
+ "copyright": "PENDING_MARK"
 }
