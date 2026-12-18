@@ -1,7 +1,7 @@
 {
  "ep": "WCL020",
  "game": "WC2023_3P_G2",
- "status": "VERIFIED",
+ "status": "RENDERING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-18T14:01:48Z",
@@ -48,11 +48,53 @@
   },
   "script": {
    "started_utc": "2026-12-18T18:06:59Z",
+   "finished_utc": "2026-12-18T18:21:34Z",
+   "wall_s": 875.0,
+   "done": true,
+   "result": {
+    "duration_s": 1931.688,
+    "lines": 322,
+    "words": 5216,
+    "extended": [],
+    "outro_audit_fixes": 2,
+    "fact_audit_fixes": 2,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 1.2702816000000001,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season01",
+     "think": [
+      27,
+      45,
+      56,
+      64,
+      102,
+      111
+     ],
+     "target_s": 1833.0,
+     "nonspeech_s": 498.6,
+     "target_words": 5986,
+     "planned_s": 1931.688
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 117,
+     "duration": 1931.688,
+     "battle_shots": 622,
+     "arrows": 14
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-18T18:21:34Z",
    "done": false
   }
  },
  "created_utc": "2026-12-18T14:01:48Z",
- "updated_utc": "2026-12-18T18:06:59Z",
+ "updated_utc": "2026-12-18T18:21:34Z",
  "errors": [
   {
    "utc": "2026-12-18T14:01:48Z",
