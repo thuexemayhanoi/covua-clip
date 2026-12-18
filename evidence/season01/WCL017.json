@@ -1,7 +1,7 @@
 {
  "ep": "WCL017",
  "game": "WCH2021_G6",
- "status": "VERIFIED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-18T14:01:00Z",
@@ -56,16 +56,121 @@
   },
   "script": {
    "started_utc": "2026-12-18T18:46:01Z",
-   "done": false
+   "finished_utc": "2026-12-18T18:59:15Z",
+   "wall_s": 793.8,
+   "done": true,
+   "result": {
+    "duration_s": 2564.082,
+    "lines": 430,
+    "words": 5626,
+    "extended": [],
+    "outro_audit_fixes": 4,
+    "fact_audit_fixes": 3,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 1.2458296000000002,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season01",
+     "think": [
+      41,
+      53,
+      66,
+      105,
+      159,
+      181
+     ],
+     "target_s": 2700.0,
+     "nonspeech_s": 1024.5,
+     "target_words": 7516,
+     "planned_s": 2564.082
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 271,
+     "duration": 2564.082,
+     "battle_shots": 954,
+     "arrows": 12
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-18T18:59:15Z",
+   "finished_utc": "2026-12-18T20:52:38Z",
+   "wall_s": 6802.9,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S01/WCL017/WCL017_MASTER_1080p.mp4",
+    "battle_wall_s": 4297.1,
+    "ui_wall_s": 1301.8,
+    "composite_wall_s": 721.5,
+    "bytes": 831592996,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-18T20:52:38Z",
+   "finished_utc": "2026-12-18T21:25:40Z",
+   "wall_s": 1981.9,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.25,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "subtitles",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL017_v3.json",
+    "scores": {
+     "board_2d": 8.3,
+     "characters_3d": 5,
+     "combat": 5,
+     "camera": 5.5,
+     "lighting": 5.5,
+     "match_info": 7.8,
+     "composition": 7.8,
+     "mobile": 7,
+     "commentary": 7.3,
+     "sound": 10.0,
+     "voice": 8.5,
+     "subtitles": 7.5,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 6
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-18T21:25:40Z",
+   "finished_utc": "2026-12-18T21:32:51Z",
+   "wall_s": 431.3,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S01/WCL017",
+    "duration_s": 2564.1,
+    "files": 13,
+    "master_sha256": "d503a3680a3ccfa009bbc68ce2e446866fc9e915f343bd5f9752e1883903b06d",
+    "chapters": 10,
+    "seo_title": "Carlsen vs Nepomniachtchi 2021 ván 6: 136 nước và những thời khắc quyết định"
+   }
   }
  },
  "created_utc": "2026-12-18T14:01:00Z",
- "updated_utc": "2026-12-18T18:46:01Z",
+ "updated_utc": "2026-12-18T21:32:51Z",
  "errors": [
   {
    "utc": "2026-12-18T14:01:00Z",
    "error": "KeyError: 'id'",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 141, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 236, in script\n    audit_outro(ep, c)          # existing script (written ahead): check it before any voice is made\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 308, in audit_outro\n    lines = [{\"id\": l[\"id\"], \"text\": l[\"text\"]} for l in sc[\"lines\"] if l[\"anchor\"] == \"outro\"]\n                    ~^^^^^^\nKeyError: 'id'\n"
   }
- ]
+ ],
+ "review_reason": "QA FAIL: characters_3d 5, combat 5, camera 5.5, lighting 5.5, subtitles 7.5, editing 6",
+ "copyright": "PENDING_MARK"
 }
