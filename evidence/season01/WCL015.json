@@ -1,7 +1,7 @@
 {
  "ep": "WCL015",
  "game": "WCH2008_G3",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-18T14:01:48Z",
@@ -86,16 +86,79 @@
   },
   "render": {
    "started_utc": "2026-12-18T14:14:03Z",
-   "done": false
+   "finished_utc": "2026-12-18T15:27:35Z",
+   "wall_s": 4411.8,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S01/WCL015/WCL015_MASTER_1080p.mp4",
+    "battle_wall_s": 2902.2,
+    "ui_wall_s": 879.8,
+    "composite_wall_s": 526.9,
+    "bytes": 426414353,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-18T15:27:35Z",
+   "finished_utc": "2026-12-18T15:51:57Z",
+   "wall_s": 1462.6,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.31,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "mobile",
+     "sound",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL015_v3.json",
+    "scores": {
+     "board_2d": 8.3,
+     "characters_3d": 5.3,
+     "combat": 4,
+     "camera": 5,
+     "lighting": 6,
+     "match_info": 8,
+     "composition": 7.5,
+     "mobile": 6.8,
+     "commentary": 7,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 8,
+     "editing": 5.8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-18T15:51:57Z",
+   "finished_utc": "2026-12-18T15:56:28Z",
+   "wall_s": 271.1,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S01/WCL015",
+    "duration_s": 1345.6,
+    "files": 13,
+    "master_sha256": "d0704b6e585c6126c2b0b37896ad669cca16d86fa191f8b63a49a04168a331dd",
+    "chapters": 8,
+    "seo_title": "Kramnik vs Anand 2008 ván 3: biến Meran sắc bén trong Semi-Slav D49"
+   }
   }
  },
  "created_utc": "2026-12-18T14:01:48Z",
- "updated_utc": "2026-12-18T14:14:03Z",
+ "updated_utc": "2026-12-18T15:56:28Z",
  "errors": [
   {
    "utc": "2026-12-18T14:01:48Z",
    "error": "KeyError: 'id'",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 141, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 236, in script\n    audit_outro(ep, c)          # existing script (written ahead): check it before any voice is made\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 308, in audit_outro\n    lines = [{\"id\": l[\"id\"], \"text\": l[\"text\"]} for l in sc[\"lines\"] if l[\"anchor\"] == \"outro\"]\n                    ~^^^^^^\nKeyError: 'id'\n"
   }
- ]
+ ],
+ "review_reason": "QA FAIL: characters_3d 5.3, combat 4, camera 5, mobile 6.8, sound 10.0, editing 5.8",
+ "copyright": "PENDING_MARK"
 }
