@@ -52,3 +52,10 @@ QA của WCL003 đo MP4 ở +1,4 dBTP dù WAV chỉ −1,8 dBTP: bộ mã AAC đ
     API_BUDGET_USD=<trần nhóm> python -m season01.run --ep WCLxxx   # QA + bàn giao lại trên MP4 mới
 
 WAV đã dựng bằng bộ trộn cũ vẫn được dùng lại khi render, nên tập đang render cũng kiểm tra như trên sau QA.
+
+## Tiếng va chạm lệch (av_sync) — từ commit sau 50d8836
+
+Tiếng whoosh dâng vào sát cú chạm làm limiter bẹp phần tấn công của tiếng va chạm, nên bộ dò bắt whoosh (−55..−149 ms).
+Bộ trộn giờ cho whoosh kết thúc trước cú chạm khoảng 60 ms và nhỏ hơn (WCL003 dựng lại: 5/21 lệch → 0/21, lệch −7..−3 ms).
+Tập chưa dựng âm thanh (chưa có work/audio/EP.wav) tự dùng bản mới sau git pull và khởi động lại vòng --all.
+Tập đã render mà QA trượt av_sync: `python -m season01.run --remix-audio EP` rồi `--ep EP` (dựng lại mix từ stem, ghép lại âm, không render hình).

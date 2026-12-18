@@ -691,7 +691,7 @@ def deliver(ep: str) -> dict:
 
 
 # ------------------------------------------------------------------ driver
-def fix_audio(ep: str) -> dict:
+def fix_audio(ep: str, remix: bool = False) -> dict:
     """Re-master the audio of a rendered episode against the AAC-encoded true peak and re-mux it (video copied,
     no re-render). The old master, preview, QA and manifest move to _superseded/<EP>_r<n>_audio; QA and deliver
     run again on the new master with the next `--ep EP`."""
@@ -706,7 +706,14 @@ def fix_audio(ep: str) -> dict:
     bak.mkdir(parents=True, exist_ok=False)
     old_wav = wav.with_name(f"{ep}.r{n}.wav")
     shutil.copy(wav, old_wav)
-    stats = mixer.master_for_aac(old_wav, wav)
+    if remix:   # rebuild the mix from the stems with the current sound design (same voice, music and timings)
+        from cinematic_engine.v3_render import impact_times
+        ep_dir = WORK / "episodes" / ep
+        stats = mixer.build(json.loads((ep_dir / "episode.json").read_text()),
+                            json.loads((ep_dir / "narration.json").read_text()), wav,
+                            impact_at=impact_times(ep_dir / "v3" / "timeline.json"))
+    else:
+        stats = mixer.master_for_aac(old_wav, wav)
     for f in (DELIV / ep).iterdir():
         if f.suffix == ".mp4" or f.name.endswith(("_QA.json", "_MANIFEST.json")):
             shutil.move(str(f), bak / f.name)
@@ -717,7 +724,7 @@ def fix_audio(ep: str) -> dict:
     final = mixer.measure(mp4)
     if final["true_peak_dbtp"] > -1.0:
         raise RuntimeError(f"{ep}: MP4 true peak still {final['true_peak_dbtp']} dBTP")
-    st.setdefault("audio_fixes", []).append({"utc": now(), "superseded": str(bak.relative_to(ROOT)), "mp4": final,
+    st.setdefault("audio_fixes", []).append({"utc": now(), "remix": remix, "superseded": str(bak.relative_to(ROOT)), "mp4": final,
                                              "passes": stats.get("aac_passes")})
     for k in ("qa", "deliver"):
         st["stages"].pop(k, None)
@@ -774,9 +781,10 @@ def main() -> None:
     ap.add_argument("--eps", help="comma list of episodes for --all (parallel sessions split the season)")
     ap.add_argument("--export", help="copy the small deliverables (everything but MP4) of EP to evidence/season01/delivered/")
     ap.add_argument("--fix-audio", help="re-master EP's audio for the AAC true peak and re-mux (then run --ep EP)")
+    ap.add_argument("--remix-audio", help="rebuild EP's mix with the current sound design, re-master and re-mux (then --ep EP)")
     a = ap.parse_args()
-    if a.fix_audio:
-        print(json.dumps(fix_audio(a.fix_audio)))
+    if a.fix_audio or a.remix_audio:
+        print(json.dumps(fix_audio(a.fix_audio or a.remix_audio, remix=bool(a.remix_audio))))
         return
     if a.status:
         status()
