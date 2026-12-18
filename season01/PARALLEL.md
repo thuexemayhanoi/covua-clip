@@ -41,3 +41,14 @@ Sau mỗi tập xong (thư mục `out/WORLD_CHESS_LEGENDS_S01/<EP>/` có MANIFES
 
 Quy tắc giữ nguyên: AGENTS.md (không để LLM chọn nước, không ghi khóa API, không vượt trần ngân sách, không đăng YouTube,
 không sửa điểm QA, không commit MP4/WAV/work/out). Tập trượt QA để REVIEW kèm lý do rồi làm tập tiếp theo.
+
+## Sửa âm vượt đỉnh (từ commit sau 245c6d8)
+
+QA của WCL003 đo MP4 ở +1,4 dBTP dù WAV chỉ −1,8 dBTP: bộ mã AAC đẩy đỉnh của tiếng va chạm. Bộ trộn giờ master theo
+đỉnh sau mã AAC (`mixer.master_for_aac`). Tập nào QA báo `loudness` false vì true peak > −1 dBTP:
+
+    git pull --no-rebase origin claude/hopeful-fermi-fghpd9
+    python -m season01.run --fix-audio WCLxxx      # master lại WAV, ghép lại âm (chép hình, không render lại), bản cũ vào _superseded
+    API_BUDGET_USD=<trần nhóm> python -m season01.run --ep WCLxxx   # QA + bàn giao lại trên MP4 mới
+
+WAV đã dựng bằng bộ trộn cũ vẫn được dùng lại khi render, nên tập đang render cũng kiểm tra như trên sau QA.

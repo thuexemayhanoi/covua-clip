@@ -605,6 +605,41 @@ def deliver(ep: str) -> dict:
 
 
 # ------------------------------------------------------------------ driver
+def fix_audio(ep: str) -> dict:
+    """Re-master the audio of a rendered episode against the AAC-encoded true peak and re-mux it (video copied,
+    no re-render). The old master, preview, QA and manifest move to _superseded/<EP>_r<n>_audio; QA and deliver
+    run again on the new master with the next `--ep EP`."""
+    from audio import mixer
+    st = load_state(ep)
+    mp4 = master_path(ep)
+    wav = WORK / "audio" / f"{ep}.wav"
+    if not mp4.exists() or not wav.exists():
+        raise FileNotFoundError(f"{ep}: needs {mp4} and {wav}")
+    n = 1 + sum(1 for p in (DELIV / "_superseded").glob(f"{ep}_r*")) if (DELIV / "_superseded").exists() else 1
+    bak = DELIV / "_superseded" / f"{ep}_r{n}_audio"
+    bak.mkdir(parents=True, exist_ok=False)
+    old_wav = wav.with_name(f"{ep}.r{n}.wav")
+    shutil.copy(wav, old_wav)
+    stats = mixer.master_for_aac(old_wav, wav)
+    for f in (DELIV / ep).iterdir():
+        if f.suffix == ".mp4" or f.name.endswith(("_QA.json", "_MANIFEST.json")):
+            shutil.move(str(f), bak / f.name)
+    dur = float(ffprobe(bak / mp4.name)["format"]["duration"])
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(bak / mp4.name), "-i", str(wav),
+                    "-map", "0:v", "-map", "1:a", "-map", "0:s?", "-c:v", "copy", "-c:s", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-ar", "48000", "-ac", "2", "-t", f"{dur:.3f}", "-movflags", "+faststart", str(mp4)], check=True)
+    final = mixer.measure(mp4)
+    if final["true_peak_dbtp"] > -1.0:
+        raise RuntimeError(f"{ep}: MP4 true peak still {final['true_peak_dbtp']} dBTP")
+    st.setdefault("audio_fixes", []).append({"utc": now(), "superseded": str(bak.relative_to(ROOT)), "mp4": final,
+                                             "passes": stats.get("aac_passes")})
+    for k in ("qa", "deliver"):
+        st["stages"].pop(k, None)
+    st["status"] = "FIXING"
+    save_state(st)
+    return final
+
+
 def run_ep(ep: str, workers: int = 4, vision: bool = True) -> dict:
     st = load_state(ep)
     try:
@@ -652,7 +687,11 @@ def main() -> None:
     ap.add_argument("--until", default="deliver", help="stop after this stage (verify, script, render, qa, deliver)")
     ap.add_argument("--eps", help="comma list of episodes for --all (parallel sessions split the season)")
     ap.add_argument("--export", help="copy the small deliverables (everything but MP4) of EP to evidence/season01/delivered/")
+    ap.add_argument("--fix-audio", help="re-master EP's audio for the AAC true peak and re-mux (then run --ep EP)")
     a = ap.parse_args()
+    if a.fix_audio:
+        print(json.dumps(fix_audio(a.fix_audio)))
+        return
     if a.status:
         status()
         return

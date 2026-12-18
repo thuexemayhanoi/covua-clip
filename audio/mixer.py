@@ -179,7 +179,7 @@ def loudnorm(in_wav: Path, out_wav: Path, I: float = -14.0, TP: float = -2.0, LR
 
 
 def measure(wav: Path) -> dict:
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(wav), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True)
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(wav), "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True)
     tail = r.stderr[r.stderr.rfind("Summary:"):]
     I = float(re.search(r"I:\s+(-?[\d.]+) LUFS", tail).group(1))
     LRA = float(re.search(r"LRA:\s+(-?[\d.]+) LU", tail).group(1))
