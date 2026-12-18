@@ -1,7 +1,7 @@
 {
  "ep": "WCL014",
  "game": "WCH2000_G2",
- "status": "RENDERED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-18T14:01:36Z",
@@ -92,16 +92,64 @@
   },
   "qa": {
    "started_utc": "2026-12-18T18:45:04Z",
-   "done": false
+   "finished_utc": "2026-12-18T19:01:19Z",
+   "wall_s": 974.1,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.3,
+    "failed": [
+     "combat",
+     "camera",
+     "commentary",
+     "history",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL014_v3.json",
+    "scores": {
+     "board_2d": 8.5,
+     "characters_3d": 6,
+     "combat": 5.5,
+     "camera": 5.5,
+     "lighting": 6,
+     "match_info": 8.5,
+     "composition": 8,
+     "mobile": 7.5,
+     "commentary": 7,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8.5,
+     "history": 5.0,
+     "engine": 8,
+     "editing": 6
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-18T19:01:19Z",
+   "finished_utc": "2026-12-18T19:05:11Z",
+   "wall_s": 232.7,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S01/WCL014",
+    "duration_s": 1214.77,
+    "files": 13,
+    "master_sha256": "1f578d32193d75eb1b26233d8ce0b11ace358a3a7df97c070e132d472c0b3727",
+    "chapters": 7,
+    "seo_title": "Kramnik vs Kasparov 2000: Ý tưởng mới trong Grünfeld ván 2"
+   }
   }
  },
  "created_utc": "2026-12-18T14:01:36Z",
- "updated_utc": "2026-12-18T18:45:04Z",
+ "updated_utc": "2026-12-18T19:05:11Z",
  "errors": [
   {
    "utc": "2026-12-18T14:01:36Z",
    "error": "KeyError: 'id'",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 141, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 610, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 236, in script\n    audit_outro(ep, c)          # existing script (written ahead): check it before any voice is made\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 308, in audit_outro\n    lines = [{\"id\": l[\"id\"], \"text\": l[\"text\"]} for l in sc[\"lines\"] if l[\"anchor\"] == \"outro\"]\n                    ~^^^^^^\nKeyError: 'id'\n"
   }
- ]
+ ],
+ "review_reason": "QA FAIL: combat 5.5, camera 5.5, commentary 7, history 5.0, editing 6",
+ "copyright": "PENDING_MARK"
 }
