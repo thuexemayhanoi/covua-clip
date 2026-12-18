@@ -233,7 +233,11 @@ def script(ep: str) -> dict:
         return P.produce(c["game"], ep_id=ep, target_words=0, env=c["env"], event=c["event"], title=c["title"],
                          subtitle=c["subtitle"], style_note=c["style"], k_moments=10, pacing="season01",
                          writer_opts={"intro_rule": INTRO_RULE, "outro_rule": OUTRO_RULE, "max_tokens": 64000})
+    audit_outro(ep, c)          # existing script (written ahead): check it before any voice is made
     info = make()
+    audit = audit_outro(ep, c)  # script written just now: check, then re-plan so the voice uses the fixed lines
+    if audit and audit["fixes"]:
+        info = make()
     ep_dir = P.WORK / ep
     extended = []
     for _ in range(2):      # length top-up (never silence): new analysis lines on the richest moves, then re-plan
@@ -255,9 +259,66 @@ def script(ep: str) -> dict:
     built = B.build(ep_dir, c["game"], c["meta"], theme="v31_sage", ui_version="3.1")
     sc = json.loads((ep_dir / "script.json").read_text())
     return {"duration_s": info["duration_s"], "lines": info["lines"], "words": info["words"], "extended": extended,
+            "outro_audit_fixes": len((sc.get("outro_audit") or {}).get("fixes", [])),
             "script_source": info["source"], "issues_final": info["issues_final"], "pacing": info.get("pacing"),
             "dropped_lines": len(sc.get("dropped", [])) if isinstance(sc.get("dropped"), list) else None,
             "built": {k: v for k, v in built.items() if k != "plans"} if isinstance(built, dict) else None}
+
+
+AUDIT_SYSTEM = (
+    "Bạn kiểm tra sự thật cho lời bình tiếng Việt của một video cờ vua lịch sử. ENGINE là kết luận của Stockfish về ván "
+    "này (nhãn từng nước, nước thiệt nặng nhất của mỗi bên). LINES là phần kết và bài học. Tìm mọi câu khẳng định trái "
+    "với ENGINE: gọi một nước là sai lầm quyết định/nước thua/bước ngoặt khi ENGINE không gán nhãn đó cho nước ấy, nhầm "
+    "số nước, nhầm bên, nhầm quân. Với mỗi câu sai, viết lại câu cùng ý, cùng độ dài, đúng với ENGINE, giọng văn giữ "
+    "nguyên, không thêm số thập phân hay ký hiệu phần trăm, không thêm dữ kiện ngoài ENGINE và câu gốc. Câu đúng thì bỏ qua."
+)
+AUDIT_SCHEMA = {"type": "object", "properties": {"fixes": {"type": "array", "items": {
+    "type": "object", "properties": {"id": {"type": "string"}, "problem": {"type": "string"}, "new_text": {"type": "string"}},
+    "required": ["id", "problem", "new_text"], "additionalProperties": False}}},
+    "required": ["fixes"], "additionalProperties": False}
+
+
+def move_no(ply: int) -> str:
+    return f"{(ply + 1) // 2}{'.' if ply % 2 else '...'}"
+
+
+def audit_outro(ep: str, c: dict) -> dict | None:
+    """Engine check of the outro and lessons before the voice is made (QA WCL002: the outro named 26...Rd7 as the
+    losing move while the engine's blunder was 27...Ke7). Claims that contradict the analysis are rewritten; the
+    audit is stored in script.json["outro_audit"] and done once per script."""
+    from commentary import claude_client as cc
+    sp = WORK / "episodes" / ep / "script.json"
+    if not sp.exists():
+        return None
+    sc = json.loads(sp.read_text())
+    if sc.get("outro_audit"):
+        return sc["outro_audit"]
+    an = json.loads((ROOT / "evidence" / "analysis" / f"{c['game']}.json").read_text())
+    marks = [p for p in an["plies"] if p["label"] in ("inaccuracy", "mistake", "blunder")]
+    worst = {}
+    for p in an["plies"]:
+        if p.get("wp_loss") is not None and p["wp_loss"] > worst.get(p["side"], {}).get("wp_loss", -1):
+            worst[p["side"]] = p
+    engine = {"result": an["meta"].get("result") if isinstance(an.get("meta"), dict) else None,
+              "flagged_moves": [f"{move_no(p['ply'])}{p['san']} ({'Trắng' if p['side'] == 'white' else 'Đen'}): {p['label']}, "
+                                f"engine muốn {p['best_san']}" for p in marks],
+              "largest_loss": {("Trắng" if k == "white" else "Đen"): f"{move_no(v['ply'])}{v['san']} ({v['label']})"
+                               for k, v in worst.items()},
+              "every_move": " ".join(f"{move_no(p['ply'])}{p['san']}" for p in an["plies"])}
+    lines = [{"id": l["id"], "text": l["text"]} for l in sc["lines"] if l["anchor"] == "outro"]
+    data, r = cc.ask_json("fact_check", AUDIT_SYSTEM, "ENGINE:\n" + json.dumps(engine, ensure_ascii=False) +
+                          "\n\nLINES:\n" + json.dumps(lines, ensure_ascii=False), AUDIT_SCHEMA,
+                          model="claude-sonnet-5-5", max_tokens=4000, effort="medium", label=f"outro_audit:{ep}")
+    by = {l["id"]: l for l in sc["lines"]}
+    applied = []
+    for f in data["fixes"]:
+        t = f["new_text"].strip()
+        if f["id"] in by and by[f["id"]]["anchor"] == "outro" and t and "%" not in t:
+            applied.append({"id": f["id"], "old": by[f["id"]]["text"], "new": t, "problem": f["problem"]})
+            by[f["id"]]["text"] = t
+    sc["outro_audit"] = {"model": r.model, "cost_usd": r.cost_usd, "fixes": applied, "utc": now()}
+    sp.write_text(json.dumps(sc, ensure_ascii=False, indent=1))
+    return sc["outro_audit"]
 
 
 def extend(ep: str, c: dict, deficit_s: float) -> dict:

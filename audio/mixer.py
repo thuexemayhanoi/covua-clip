@@ -158,7 +158,7 @@ def duck(bed: np.ndarray, voice: np.ndarray, depth_db: float = 12.0, attack: flo
     return bed * gain
 
 
-def loudnorm(in_wav: Path, out_wav: Path, I: float = -14.0, TP: float = -1.5, LRA: float = 11.0, tol: float = 0.3) -> dict:
+def loudnorm(in_wav: Path, out_wav: Path, I: float = -14.0, TP: float = -2.0, LRA: float = 11.0, tol: float = 0.3) -> dict:
     """Loudness master: gain to the integrated target, then a 4x-oversampled peak limiter (true-peak safe),
     measured with ebur128 and corrected (limiting costs loudness) until |I - target| <= tol (max 4 passes)."""
     m0 = measure(in_wav)
@@ -172,7 +172,7 @@ def loudnorm(in_wav: Path, out_wav: Path, I: float = -14.0, TP: float = -1.5, LR
                         "-c:a", "pcm_s16le", str(out_wav)], check=True)
         m = measure(out_wav)
         passes.append({"gain_db": round(gain, 2), **m})
-        if abs(m["integrated_lufs"] - I) <= tol and m["true_peak_dbtp"] <= TP + 0.4:
+        if abs(m["integrated_lufs"] - I) <= tol and m["true_peak_dbtp"] <= TP + 0.2:   # AAC adds up to ~0.8 dB: final MP4 stays <= -1 dBTP (QA WCL002: -0.4)
             break
         gain += I - m["integrated_lufs"]
     return m | {"input": m0, "passes": passes}

@@ -1,7 +1,7 @@
 {
  "ep": "WCL002",
  "game": "WCH1894_G19",
- "status": "RENDERED",
+ "status": "RENDERING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-18T11:14:49Z",
@@ -46,15 +46,16 @@
    }
   },
   "script": {
-   "started_utc": "2026-12-18T11:18:12Z",
-   "finished_utc": "2026-12-18T11:24:35Z",
-   "wall_s": 382.8,
+   "started_utc": "2026-12-18T12:45:09Z",
+   "finished_utc": "2026-12-18T12:45:17Z",
+   "wall_s": 8.7,
    "done": true,
    "result": {
-    "duration_s": 1486.367,
+    "duration_s": 1486.287,
     "lines": 268,
     "words": 4026,
     "extended": [],
+    "outro_audit_fixes": 2,
     "script_source": {
      "model": "claude-opus-5-5",
      "cost_usd": 0.7705415999999999,
@@ -70,36 +71,61 @@
      "target_s": 1467.0,
      "nonspeech_s": 382.6,
      "target_words": 4863,
-     "planned_s": 1486.367
+     "planned_s": 1486.287
     },
     "dropped_lines": 0,
     "built": {
      "events": 103,
-     "duration": 1486.367,
+     "duration": 1486.287,
      "battle_shots": 499,
      "arrows": 11
     }
    }
   },
   "render": {
-   "started_utc": "2026-12-18T11:24:35Z",
-   "finished_utc": "2026-12-18T12:23:21Z",
-   "wall_s": 3525.8,
-   "done": true,
-   "result": {
-    "out": "out/WORLD_CHESS_LEGENDS_S01/WCL002/WCL002_MASTER_1080p.mp4",
-    "battle_wall_s": 2405.9,
-    "ui_wall_s": 665.8,
-    "composite_wall_s": 359.3,
-    "bytes": 484395976,
-    "draft_unmarked": true
-   }
-  },
-  "qa": {
-   "started_utc": "2026-12-18T12:23:21Z",
+   "started_utc": "2026-12-18T12:45:17Z",
    "done": false
   }
  },
  "created_utc": "2026-12-18T11:14:49Z",
- "updated_utc": "2026-12-18T12:23:21Z"
+ "updated_utc": "2026-12-18T12:45:17Z",
+ "copyright": "PENDING_MARK",
+ "revisions": [
+  {
+   "round": 1,
+   "superseded": "out/WORLD_CHESS_LEGENDS_S01/_superseded/WCL002_r1",
+   "qa": {
+    "verdict": "FAIL",
+    "mean": 7.43,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "commentary",
+     "sound",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL002_v3.json",
+    "scores": {
+     "board_2d": 8.5,
+     "characters_3d": 5.5,
+     "combat": 5,
+     "camera": 5.5,
+     "lighting": 6,
+     "match_info": 8.5,
+     "composition": 7.5,
+     "mobile": 7,
+     "commentary": 6,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8.5,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 6.5
+    }
+   },
+   "reason": "outro named 26...Rd7 as the losing move (engine: 27...Ke7 blunder); true peak -0.4 dBTP > -1"
+  }
+ ]
 }

@@ -1,0 +1,55 @@
+{
+ "ep": "WCL003",
+ "game": "WCH1921_G10",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-18T12:43:22Z",
+   "finished_utc": "2026-12-18T12:43:22Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "81f5e97b0cf63d55a6b551aa9cda1057fc822c64909c4b163dfbf7a9097c62e2",
+    "moves_sha256": "acf4bf0762ce2ba9c7ef572bdb8fa4896427fa29a322e993fac3b6cddd8e6a07",
+    "plies": 136,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "pgnmentor:WorldChamp1921.pgn",
+    "cross_checks": [
+     {
+      "status": "identical",
+      "common_plies": 136,
+      "reference_plies": 136,
+      "other_plies": 136,
+      "first_divergence_ply": null,
+      "source": "wikipedia:World_Chess_Championship_1921"
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "8/8/5p2/3k2p1/3pn1P1/7P/r7/2R2KN1 w - - 2 69",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 144.7
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-18T12:43:22Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-18T12:43:22Z",
+ "updated_utc": "2026-12-18T12:43:22Z"
+}
