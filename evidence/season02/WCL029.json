@@ -1,7 +1,7 @@
 {
  "ep": "WCL029",
  "game": "URS1960_SPABRO",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T08:15:02Z",
@@ -76,11 +76,68 @@
   },
   "render": {
    "started_utc": "2026-12-19T08:34:37Z",
-   "done": false
+   "finished_utc": "2026-12-19T09:33:11Z",
+   "wall_s": 3514.0,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL029/WCL029_MASTER_1080p.mp4",
+    "battle_wall_s": 2358.0,
+    "ui_wall_s": 583.7,
+    "composite_wall_s": 334.7,
+    "bytes": 507929641,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T09:33:11Z",
+   "finished_utc": "2026-12-19T09:48:33Z",
+   "wall_s": 921.8,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.3,
+    "failed": [
+     "history",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL029_v3.json",
+    "scores": {
+     "board_2d": 8.5,
+     "characters_3d": 6.5,
+     "combat": 6,
+     "camera": 6,
+     "lighting": 6,
+     "match_info": 8,
+     "composition": 7.5,
+     "mobile": 7,
+     "commentary": 7,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8.5,
+     "history": 5.0,
+     "engine": 7.5,
+     "editing": 6.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T09:48:33Z",
+   "finished_utc": "2026-12-19T09:56:41Z",
+   "wall_s": 487.5,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL029",
+    "duration_s": 1312.53,
+    "files": 14,
+    "master_sha256": "7340b9ddbad671647e9e3a7ad1ebac34f9dcc81a856314a6096c36c608b2e0c1",
+    "chapters": 6,
+    "seo_title": "Spassky vs Bronstein 1960: Gambit Vua và nước 16 quyết định trên đất Leningrad"
+   }
   }
  },
  "created_utc": "2026-12-19T08:15:02Z",
- "updated_utc": "2026-12-19T08:34:37Z",
+ "updated_utc": "2026-12-19T09:56:41Z",
  "errors": [
   {
    "utc": "2026-12-19T08:28:46Z",
@@ -92,5 +149,7 @@
    "error": "TypeError: '<' not supported between instances of 'NoneType' and 'str'",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 790, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 155, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 790, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 276, in script\n    built = B.build(ep_dir, c[\"game\"], c[\"meta\"], theme=\"v31_sage\", ui_version=\"3.1\")\n  File \"/home/user/covua-clip/cinematic_engine/broadcast.py\", line 683, in build\n    bp = battle_plan(ep, events, meta.get(\"env3d\"))\n  File \"/home/user/covua-clip/cinematic_engine/broadcast.py\", line 501, in battle_plan\n    b.update(width=w, height=h, aspect=\"battle\", noHud=True, coords=\"none\", shots=battle_shots(ep, events),\n                                                                                  ~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/home/user/covua-clip/cinematic_engine/broadcast.py\", line 231, in battle_shots\n    army = sorted((x for x in ep[\"pieces\"] if x[\"color\"] == side and x[\"type\"] != \"p\"),\n                  key=lambda x: (\"kqnbr\".index(x[\"type\"]), x[\"square\"]))\nTypeError: '<' not supported between instances of 'NoneType' and 'str'\n"
   }
- ]
+ ],
+ "review_reason": "QA FAIL: history 5.0, editing 6.5",
+ "copyright": "PENDING_MARK"
 }
