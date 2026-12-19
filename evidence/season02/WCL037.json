@@ -1,15 +1,57 @@
 {
  "ep": "WCL037",
  "game": "WCH1986_G16",
- "status": "RESEARCH",
+ "status": "VERIFIED",
  "stages": {
   "verify": {
-   "started_utc": "2026-12-19T08:25:56Z",
+   "started_utc": "2026-12-19T14:38:17Z",
+   "finished_utc": "2026-12-19T14:38:17Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "5d97131ffe30c8d92c7b7f48b2d0a03f16757681687c6f2e8249a6539f69224e",
+    "moves_sha256": "96246d2764aeb8f16444d829091c684c3388eca34b7697b4c158fd33fa2330d3",
+    "plies": 81,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "pgnmentor:WorldChamp1986.pgn",
+    "cross_checks": [
+     {
+      "status": "identical",
+      "common_plies": 81,
+      "reference_plies": 81,
+      "other_plies": 81,
+      "first_divergence_ply": null,
+      "source": "wikipedia:World_Chess_Championship_1986"
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "1r6/3P1N2/b7/3kn3/5Q2/3p3P/5PPK/8 b - - 0 41",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 266.3
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T14:38:26Z",
    "done": false
   }
  },
  "created_utc": "2026-12-19T08:25:56Z",
- "updated_utc": "2026-12-19T08:25:56Z",
+ "updated_utc": "2026-12-19T14:38:26Z",
  "errors": [
   {
    "utc": "2026-12-19T08:25:56Z",

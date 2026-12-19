@@ -1,7 +1,7 @@
 {
  "ep": "WCL028",
  "game": "URS1958_SPATAL",
- "status": "RENDERED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T12:28:18Z",
@@ -98,16 +98,70 @@
   },
   "qa": {
    "started_utc": "2026-12-19T14:05:48Z",
-   "done": false
+   "finished_utc": "2026-12-19T14:26:15Z",
+   "wall_s": 1226.8,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 6.77,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "mobile",
+     "commentary",
+     "subtitles",
+     "history",
+     "engine",
+     "editing",
+     "mean"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL028_v3.json",
+    "scores": {
+     "board_2d": 8.3,
+     "characters_3d": 5.5,
+     "combat": 5.0,
+     "camera": 4.8,
+     "lighting": 5.8,
+     "match_info": 7.8,
+     "composition": 7.3,
+     "mobile": 6.3,
+     "commentary": 6.6,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 7.6,
+     "history": 5.0,
+     "engine": 6.8,
+     "editing": 5.8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T14:26:15Z",
+   "finished_utc": "2026-12-19T14:38:17Z",
+   "wall_s": 722.6,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL028",
+    "duration_s": 2071.07,
+    "files": 14,
+    "master_sha256": "220464afb10cb135c33172244ec1f67062cdf6f384221a4f26bec28861b122e4",
+    "chapters": 14,
+    "seo_title": "Spassky vs Tal Riga 1958: Tượng Đen gây sức ép trong Nimzo-Ấn"
+   }
   }
  },
  "created_utc": "2026-12-19T08:25:56Z",
- "updated_utc": "2026-12-19T14:05:48Z",
+ "updated_utc": "2026-12-19T14:38:17Z",
  "errors": [
   {
    "utc": "2026-12-19T08:25:56Z",
    "error": "RuntimeError: analysis missing: /home/user/covua-clip/evidence/analysis/URS1958_SPATAL.json (run season01/analyze_all.sh)",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 789, in run_ep\n    stage(st, \"verify\", \"VERIFIED\", lambda: verify(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 155, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 789, in <lambda>\n    stage(st, \"verify\", \"VERIFIED\", lambda: verify(ep))\n                                            ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 180, in verify\n    raise RuntimeError(f\"analysis missing: {an_p} (run season01/analyze_all.sh)\")\nRuntimeError: analysis missing: /home/user/covua-clip/evidence/analysis/URS1958_SPATAL.json (run season01/analyze_all.sh)\n"
   }
- ]
+ ],
+ "review_reason": "QA FAIL: characters_3d 5.5, combat 5.0, camera 4.8, lighting 5.8, mobile 6.3, commentary 6.6, subtitles 7.6, history 5.0, engine 6.8, editing 5.8",
+ "copyright": "PENDING_MARK"
 }
