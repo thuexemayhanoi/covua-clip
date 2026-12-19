@@ -1,7 +1,7 @@
 {
  "ep": "WCL046",
  "game": "WCH2014_G6",
- "status": "RENDERED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T16:01:46Z",
@@ -101,9 +101,54 @@
   },
   "qa": {
    "started_utc": "2026-12-19T17:06:31Z",
-   "done": false
+   "finished_utc": "2026-12-19T17:18:56Z",
+   "wall_s": 744.9,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.87,
+    "failed": [
+     "combat",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL046_v3.json",
+    "scores": {
+     "board_2d": 8.8,
+     "characters_3d": 6.4,
+     "combat": 5.8,
+     "camera": 6.2,
+     "lighting": 6.3,
+     "match_info": 8.7,
+     "composition": 8.3,
+     "mobile": 7.9,
+     "commentary": 7.4,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 8.4,
+     "history": 10.0,
+     "engine": 8.4,
+     "editing": 6.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T17:18:56Z",
+   "finished_utc": "2026-12-19T17:21:45Z",
+   "wall_s": 168.5,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL046",
+    "duration_s": 1226.97,
+    "files": 14,
+    "master_sha256": "24390f1791fa8257f3fcf614bae96fc8c3c4502e3a07d8c78f16c183c1b4e075",
+    "chapters": 8,
+    "seo_title": "Carlsen vs Anand 2014 ván 6: Thế trận Sicilia B41 và thời khắc quyết định"
+   }
   }
  },
  "created_utc": "2026-12-19T16:01:46Z",
- "updated_utc": "2026-12-19T17:06:31Z"
+ "updated_utc": "2026-12-19T17:21:45Z",
+ "review_reason": "QA FAIL: combat 5.8, editing 6.5",
+ "copyright": "PENDING_MARK"
 }
