@@ -85,7 +85,11 @@ STYLE = (
     "Đây là ván cờ lịch sử do hai người thật chơi: máy chỉ phân tích, không nói máy chơi hay điều khiển ván. "
     "Không gán suy nghĩ, cảm xúc hay lời nói cho kỳ thủ nếu không có trong dữ kiện đã xác minh. "
     "Khi ván chuyển giai đoạn, có một câu dẫn ngắn (khai cuộc khép lại, trung cuộc bùng nổ, bước vào tàn cuộc). "
-    "Tên kỳ thủ viết đúng chính tả gốc như trong FACTS (giọng đọc có từ điển phát âm riêng)."
+    "Tên kỳ thủ viết đúng chính tả gốc như trong FACTS (giọng đọc có từ điển phát âm riêng). "
+    "Không lặp một câu khuôn mẫu quá hai lần trong cả tập (ví dụ 'máy chấm đây là nước tốt nhất'): đổi cách nói, "
+    "hoặc giải thích vì sao nước đó tốt thay vì chỉ nhắc điểm máy. "
+    "Không tả thời tiết, ánh nắng, giờ trong ngày hay cảnh vật của ván lịch sử nếu dữ kiện không nói. "
+    "Gọi một nước là thí quân chỉ khi bên đi chủ động để mất quân mà không lấy lại ngay; đã gọi thì nói nhất quán cả tập."
 )
 INTRO_RULE = (
     "- Mở đầu (anchor intro, ply 0): 12 đến 20 câu, gồm hai phần. HOOK (2 đến 3 câu đầu): một câu hỏi hoặc tình huống "
@@ -96,6 +100,7 @@ INTRO_RULE = (
 )
 OUTRO_RULE = (
     "- Kết (anchor outro, ply 0): 10 đến 16 câu. Nói đúng kết quả thực tế của ván (theo biên bản: chiếu hết hay đầu hàng). "
+    "Chỉ gọi MỘT nước là sai lầm lớn nhất của ván: nước làm mất nhiều lợi thế nhất theo số liệu máy; các nước khác gọi là sai lầm hay thiếu chính xác. "
     "Sau đó BÀI HỌC: 3 đến 5 bài học chiến thuật, mở đầu bằng 'Bài học thứ nhất', 'Bài học thứ hai'..., mỗi bài 1 đến 2 câu "
     "gắn với một nước đã thật sự xảy ra trong ván. Tiếp theo một câu hỏi mời khán giả bình luận về một thời điểm của ván. "
     "Cuối cùng một câu ngắn mời theo dõi kênh."
