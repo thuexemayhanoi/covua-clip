@@ -43,6 +43,7 @@ _S = {"S01": {"dir": "season01", "legends": "chess_database/world_championship/l
 SEL = json.loads((ROOT / _S["dir"] / "selection.json").read_text())
 LEGENDS = {g["id"]: g for g in json.loads((ROOT / _S["legends"]).read_text())["games"]}
 WORK = ROOT / "work"
+os.environ.setdefault("COVUA_REQUIRE_API", "1")   # WCL023 (S02) once shipped offline-template commentary after a budget stop
 EVID = ROOT / "evidence" / _S["dir"]
 DELIV = ROOT / "out" / f"WORLD_CHESS_LEGENDS_{SEASON}"
 PACING = _S["pacing"]
