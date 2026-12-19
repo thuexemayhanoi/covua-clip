@@ -1,7 +1,7 @@
 {
  "ep": "WCL025",
  "game": "WCH1954_G12",
- "status": "VERIFIED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T08:27:56Z",
@@ -38,16 +38,122 @@
   },
   "script": {
    "started_utc": "2026-12-19T08:27:56Z",
-   "done": false
+   "finished_utc": "2026-12-19T08:52:10Z",
+   "wall_s": 1454.2,
+   "done": true,
+   "result": {
+    "duration_s": 1392.565,
+    "lines": 266,
+    "words": 3915,
+    "extended": [],
+    "outro_audit_fixes": 1,
+    "fact_audit_fixes": 4,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.7135416,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      29,
+      42,
+      51,
+      65,
+      73
+     ],
+     "target_s": 1590.0,
+     "nonspeech_s": 343.2,
+     "target_words": 5592,
+     "planned_s": 1392.565
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 75,
+     "duration": 1392.565,
+     "battle_shots": 446,
+     "arrows": 11
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T08:52:10Z",
+   "finished_utc": "2026-12-19T09:52:15Z",
+   "wall_s": 3605.4,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL025/WCL025_MASTER_1080p.mp4",
+    "battle_wall_s": 2480.8,
+    "ui_wall_s": 624.2,
+    "composite_wall_s": 359.7,
+    "bytes": 546724867,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T09:52:15Z",
+   "finished_utc": "2026-12-19T10:08:57Z",
+   "wall_s": 1001.4,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 6.9,
+    "failed": [
+     "board_2d",
+     "combat",
+     "camera",
+     "mobile",
+     "subtitles",
+     "history",
+     "editing",
+     "mean"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL025_v3.json",
+    "scores": {
+     "board_2d": 7.8,
+     "characters_3d": 6,
+     "combat": 4.8,
+     "camera": 5.5,
+     "lighting": 6,
+     "match_info": 7.8,
+     "composition": 7.5,
+     "mobile": 6.8,
+     "commentary": 7,
+     "sound": 10.0,
+     "voice": 8.5,
+     "subtitles": 7.5,
+     "history": 5.0,
+     "engine": 7.3,
+     "editing": 6
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T10:08:57Z",
+   "finished_utc": "2026-12-19T10:17:44Z",
+   "wall_s": 527.0,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL025",
+    "duration_s": 1392.57,
+    "files": 14,
+    "master_sha256": "b637d71e6f499b935457a8cd54c41495e43ee5edf26361f52832293a89b86bda",
+    "chapters": 9,
+    "seo_title": "Botvinnik vs Smyslov 1954 ván 12: Thế Slav D18 và những thời khắc quyết định"
+   }
   }
  },
  "created_utc": "2026-12-19T08:25:56Z",
- "updated_utc": "2026-12-19T08:27:56Z",
+ "updated_utc": "2026-12-19T10:17:44Z",
  "errors": [
   {
    "utc": "2026-12-19T08:25:56Z",
    "error": "RuntimeError: analysis missing: /home/user/covua-clip/evidence/analysis/WCH1954_G12.json (run season01/analyze_all.sh)",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 789, in run_ep\n    stage(st, \"verify\", \"VERIFIED\", lambda: verify(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 155, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 789, in <lambda>\n    stage(st, \"verify\", \"VERIFIED\", lambda: verify(ep))\n                                            ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 180, in verify\n    raise RuntimeError(f\"analysis missing: {an_p} (run season01/analyze_all.sh)\")\nRuntimeError: analysis missing: /home/user/covua-clip/evidence/analysis/WCH1954_G12.json (run season01/analyze_all.sh)\n"
   }
- ]
+ ],
+ "review_reason": "QA FAIL: board_2d 7.8, combat 4.8, camera 5.5, mobile 6.8, subtitles 7.5, history 5.0, editing 6",
+ "copyright": "PENDING_MARK"
 }
