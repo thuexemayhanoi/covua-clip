@@ -8,6 +8,7 @@ once with the cheap model, and dropped (replaced by a template line) if still wr
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 
@@ -240,6 +241,8 @@ def write(an: dict, meta: dict, key_plies: list[int], *, target_words: int, styl
         lines = data["lines"]
         src = {"model": res.model, "cost_usd": res.cost_usd, "cached": res.cached}
     except (cc.ApiUnavailable, cc.BudgetExceeded) as e:
+        if os.environ.get("COVUA_REQUIRE_API") == "1":   # season production: stop, never ship template commentary
+            raise
         lines = [template_line(p) for p in an["plies"] if p["ply"] in focus or p["label"] in ("mate",)]
         src = {"model": "offline-template", "reason": str(e)}
     issues = validate(lines, an)
@@ -413,6 +416,8 @@ def write_paced(an: dict, meta: dict, key_plies: list[int], think: list[int], *,
         lines = data["lines"]
         src = {"model": res.model, "cost_usd": res.cost_usd, "cached": res.cached}
     except (cc.ApiUnavailable, cc.BudgetExceeded) as e:
+        if os.environ.get("COVUA_REQUIRE_API") == "1":   # season production: stop, never ship template commentary
+            raise
         lines = [template_line(p) for p in an["plies"] if p["ply"] in focus]
         src = {"model": "offline-template", "reason": str(e)}
     # ask and reveal lines are checked like commentary of their own move (squares and tactics near that move)
