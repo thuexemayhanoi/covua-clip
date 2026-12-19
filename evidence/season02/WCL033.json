@@ -1,7 +1,7 @@
 {
  "ep": "WCL033",
  "game": "URS1976_GULKAR",
- "status": "VERIFIED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T14:50:41Z",
@@ -38,9 +38,117 @@
   },
   "script": {
    "started_utc": "2026-12-19T14:50:41Z",
-   "done": false
+   "finished_utc": "2026-12-19T15:08:41Z",
+   "wall_s": 1079.4,
+   "done": true,
+   "result": {
+    "duration_s": 1873.552,
+    "lines": 282,
+    "words": 4938,
+    "extended": [],
+    "outro_audit_fixes": 6,
+    "fact_audit_fixes": 2,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.9936496,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      53,
+      62,
+      84,
+      94,
+      108,
+      130
+     ],
+     "target_s": 2220.0,
+     "nonspeech_s": 549.1,
+     "target_words": 7495,
+     "planned_s": 1873.552
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 132,
+     "duration": 1873.552,
+     "battle_shots": 623,
+     "arrows": 15
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T15:08:41Z",
+   "finished_utc": "2026-12-19T16:32:56Z",
+   "wall_s": 5055.3,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL033/WCL033_MASTER_1080p.mp4",
+    "battle_wall_s": 3383.7,
+    "ui_wall_s": 954.3,
+    "composite_wall_s": 526.2,
+    "bytes": 741908197,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T16:32:56Z",
+   "finished_utc": "2026-12-19T16:52:52Z",
+   "wall_s": 1196.5,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 6.7,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "mobile",
+     "commentary",
+     "history",
+     "editing",
+     "mean"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL033_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 5.5,
+     "combat": 4.5,
+     "camera": 5.5,
+     "lighting": 5.5,
+     "match_info": 7.5,
+     "composition": 7.5,
+     "mobile": 6.5,
+     "commentary": 5.5,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 8,
+     "history": 5.0,
+     "engine": 7,
+     "editing": 5.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T16:52:52Z",
+   "finished_utc": "2026-12-19T17:04:59Z",
+   "wall_s": 726.7,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL033",
+    "duration_s": 1873.57,
+    "files": 14,
+    "master_sha256": "dd62673e1f331dbfcde80f5630947266f0971763d1512463e8846879df83e929",
+    "chapters": 10,
+    "seo_title": "Gulko vs Karpov, Moscow 1976: Phòng thủ Sicilia B44 và các nước cờ quyết định"
+   }
   }
  },
  "created_utc": "2026-12-19T14:50:41Z",
- "updated_utc": "2026-12-19T14:50:41Z"
+ "updated_utc": "2026-12-19T17:04:59Z",
+ "review_reason": "QA FAIL: characters_3d 5.5, combat 4.5, camera 5.5, lighting 5.5, mobile 6.5, commentary 5.5, history 5.0, editing 5.5",
+ "copyright": "PENDING_MARK"
 }

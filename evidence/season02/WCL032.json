@@ -1,0 +1,145 @@
+{
+ "ep": "WCL032",
+ "game": "URS1973_SMYSPA",
+ "status": "REVIEW",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T15:46:49Z",
+   "finished_utc": "2026-12-19T15:46:49Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "6b073eea773c8d8fba921dbe061a2edd0a450716bf8b674bcf87b336a8bbe1eb",
+    "moves_sha256": "c6165f769b5c7191a3e8c50b7e7c13a2aa830c24378d1271e82052bd2145c5ca",
+    "plies": 66,
+    "legal": true,
+    "verification_level": "single_source",
+    "primary_source": "pgnmentor:SovietChamp1973.pgn",
+    "cross_checks": [],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "7k/1p1N4/2p2r1p/2P1p3/p3P3/2P5/P1r2PP1/6K1 w - - 0 34",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 558.2
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T15:46:49Z",
+   "finished_utc": "2026-12-19T16:00:16Z",
+   "wall_s": 807.6,
+   "done": true,
+   "result": {
+    "duration_s": 1238.161,
+    "lines": 209,
+    "words": 3562,
+    "extended": [],
+    "outro_audit_fixes": 3,
+    "fact_audit_fixes": 1,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.6849,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      48,
+      57,
+      66
+     ],
+     "target_s": 1380.0,
+     "nonspeech_s": 282.2,
+     "target_words": 4925,
+     "planned_s": 1238.161
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 66,
+     "duration": 1238.161,
+     "battle_shots": 388,
+     "arrows": 7
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T16:00:16Z",
+   "finished_utc": "2026-12-19T16:50:16Z",
+   "wall_s": 2999.8,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL032/WCL032_MASTER_1080p.mp4",
+    "battle_wall_s": 2025.6,
+    "ui_wall_s": 549.3,
+    "composite_wall_s": 295.7,
+    "bytes": 396769325,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T16:50:16Z",
+   "finished_utc": "2026-12-19T17:04:43Z",
+   "wall_s": 866.3,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.37,
+    "failed": [
+     "combat",
+     "history",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL032_v3.json",
+    "scores": {
+     "board_2d": 8.6,
+     "characters_3d": 6.5,
+     "combat": 5.5,
+     "camera": 6.0,
+     "lighting": 6.5,
+     "match_info": 8.2,
+     "composition": 7.8,
+     "mobile": 7.0,
+     "commentary": 7.8,
+     "sound": 10.0,
+     "voice": 8.5,
+     "subtitles": 8.5,
+     "history": 5.0,
+     "engine": 8.2,
+     "editing": 6.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T17:04:43Z",
+   "finished_utc": "2026-12-19T17:07:27Z",
+   "wall_s": 164.8,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL032",
+    "duration_s": 1238.17,
+    "files": 13,
+    "master_sha256": "b9414807b21f1cb8761f08dac15a5158492431c108eda46a65c8cc01be7dd9e2",
+    "chapters": 7,
+    "seo_title": "Smyslov vs Spassky 1973: Phòng thủ Sicilia và thời khắc quyết định nước 24"
+   }
+  }
+ },
+ "created_utc": "2026-12-19T15:46:49Z",
+ "updated_utc": "2026-12-19T17:07:27Z",
+ "review_reason": "QA FAIL: combat 5.5, history 5.0, editing 6.5",
+ "copyright": "PENDING_MARK"
+}

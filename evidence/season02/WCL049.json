@@ -1,0 +1,151 @@
+{
+ "ep": "WCL049",
+ "game": "URS1959_PETNEZ",
+ "status": "REVIEW",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T16:10:37Z",
+   "finished_utc": "2026-12-19T16:10:37Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "ce7a0adf6c6e6455eeff06d1b34817712b167ae2dfe282fd53f0b308b6251bfa",
+    "moves_sha256": "4f8ac32473e2ce0513a73bb4dfad1322eebcd5b29ec4960efede27c08d1a3bea",
+    "plies": 94,
+    "legal": true,
+    "verification_level": "single_source",
+    "primary_source": "pgnmentor:SovietChamp1959.pgn",
+    "cross_checks": [],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "8/8/4pnk1/7p/4P1pP/1p2RPB1/1P4PK/3r4 w - - 0 48",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 590.6
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T16:10:47Z",
+   "finished_utc": "2026-12-19T16:21:32Z",
+   "wall_s": 644.6,
+   "done": true,
+   "result": {
+    "duration_s": 1230.741,
+    "lines": 181,
+    "words": 3179,
+    "extended": [],
+    "outro_audit_fixes": 3,
+    "fact_audit_fixes": 1,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.639004,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      41,
+      65,
+      83
+     ],
+     "target_s": 1660.0,
+     "nonspeech_s": 372.1,
+     "target_words": 5777,
+     "planned_s": 1230.741
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 94,
+     "duration": 1230.741,
+     "battle_shots": 416,
+     "arrows": 9
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T16:21:32Z",
+   "finished_utc": "2026-12-19T17:15:46Z",
+   "wall_s": 3254.8,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL049/WCL049_MASTER_1080p.mp4",
+    "battle_wall_s": 2279.0,
+    "ui_wall_s": 535.1,
+    "composite_wall_s": 317.2,
+    "bytes": 497726655,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T17:15:46Z",
+   "finished_utc": "2026-12-19T17:28:17Z",
+   "wall_s": 750.2,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 6.7,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "mobile",
+     "subtitles",
+     "history",
+     "editing",
+     "mean"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL049_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 5.5,
+     "combat": 4,
+     "camera": 4.5,
+     "lighting": 5.5,
+     "match_info": 7.5,
+     "composition": 7,
+     "mobile": 6,
+     "commentary": 7,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": 7.5,
+     "history": 5.0,
+     "engine": 7,
+     "editing": 6
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T17:28:17Z",
+   "finished_utc": "2026-12-19T17:36:19Z",
+   "wall_s": 482.0,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL049",
+    "duration_s": 1230.77,
+    "files": 15,
+    "master_sha256": "4d3fb959ab22e768522958ef5032570e51b6335b3b9ce7b9f9db64b49a424cb1",
+    "chapters": 7,
+    "seo_title": "Petrosian vs Nezhmetdinov 1959: Ván cờ Tbilisi và thế Bán Slav D47"
+   }
+  }
+ },
+ "created_utc": "2026-12-19T16:10:37Z",
+ "updated_utc": "2026-12-19T17:36:19Z",
+ "review_reason": "QA FAIL: characters_3d 5.5, combat 4, camera 4.5, lighting 5.5, mobile 6, subtitles 7.5, history 5.0, editing 6",
+ "copyright": "PENDING_MARK"
+}

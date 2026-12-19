@@ -1,7 +1,7 @@
 {
  "ep": "WCL041",
  "game": "WCH2004_G14",
- "status": "VERIFIED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T15:02:18Z",
@@ -38,9 +38,108 @@
   },
   "script": {
    "started_utc": "2026-12-19T15:02:18Z",
-   "done": false
+   "finished_utc": "2026-12-19T15:15:08Z",
+   "wall_s": 769.7,
+   "done": true,
+   "result": {
+    "duration_s": 1264.526,
+    "lines": 189,
+    "words": 3458,
+    "extended": [],
+    "outro_audit_fixes": 4,
+    "fact_audit_fixes": 1,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.694252,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      18,
+      31,
+      53,
+      77
+     ],
+     "target_s": 1590.0,
+     "nonspeech_s": 340.2,
+     "target_words": 5606,
+     "planned_s": 1264.526
+    },
+    "dropped_lines": 1,
+    "built": {
+     "events": 81,
+     "duration": 1264.526,
+     "battle_shots": 415,
+     "arrows": 11
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T15:15:08Z",
+   "finished_utc": "2026-12-19T16:12:04Z",
+   "wall_s": 3416.6,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL041/WCL041_MASTER_1080p.mp4",
+    "battle_wall_s": 2330.1,
+    "ui_wall_s": 600.5,
+    "composite_wall_s": 348.1,
+    "bytes": 496348300,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T16:12:04Z",
+   "finished_utc": "2026-12-19T16:25:41Z",
+   "wall_s": 817.2,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.23,
+    "failed": [
+     "history",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL041_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 6.5,
+     "combat": 6,
+     "camera": 6,
+     "lighting": 6.5,
+     "match_info": 7.5,
+     "composition": 7.5,
+     "mobile": 7,
+     "commentary": 7,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8,
+     "history": 5.0,
+     "engine": 7.5,
+     "editing": 6.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T16:25:41Z",
+   "finished_utc": "2026-12-19T16:33:24Z",
+   "wall_s": 462.3,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL041",
+    "duration_s": 1264.53,
+    "files": 14,
+    "master_sha256": "a394fd93434b0953a576ef228a411df28142823f112a86fef129643c3714328c",
+    "chapters": 7,
+    "seo_title": "Kramnik vs Leko 2004: Ván 14 cuối cùng và nước cờ quyết định ngôi vô địch"
+   }
   }
  },
  "created_utc": "2026-12-19T15:02:18Z",
- "updated_utc": "2026-12-19T15:02:18Z"
+ "updated_utc": "2026-12-19T16:33:24Z",
+ "review_reason": "QA FAIL: history 5.0, editing 6.5",
+ "copyright": "PENDING_MARK"
 }
