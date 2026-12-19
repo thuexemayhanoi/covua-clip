@@ -1,0 +1,159 @@
+{
+ "ep": "WCL047",
+ "game": "WCH2016_G10",
+ "status": "REVIEW",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T15:34:10Z",
+   "finished_utc": "2026-12-19T15:34:10Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "773ddac5970fbbd41ec8d429b3e341bb568381e0ecb08e3bb90661f7ee2c7a13",
+    "moves_sha256": "e654e7e1b3a4c308531b71d9c925ead3cab758e47af88136d852936434dc7045",
+    "plies": 149,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "pgnmentor:WorldChamp2016.pgn",
+    "cross_checks": [
+     {
+      "status": "identical",
+      "common_plies": 149,
+      "reference_plies": 149,
+      "other_plies": 149,
+      "first_divergence_ply": null,
+      "source": "wikipedia:World_Chess_Championship_2016"
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "7r/kp6/5K2/P2R3p/7P/6P1/8/8 b - - 9 75",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 197.4
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T15:56:25Z",
+   "finished_utc": "2026-12-19T16:14:57Z",
+   "wall_s": 1112.1,
+   "done": true,
+   "result": {
+    "duration_s": 2004.789,
+    "lines": 318,
+    "words": 5322,
+    "extended": [],
+    "outro_audit_fixes": 4,
+    "fact_audit_fixes": 1,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 1.0585016,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      46,
+      81,
+      115,
+      125,
+      133
+     ],
+     "target_s": 2330.0,
+     "nonspeech_s": 592.5,
+     "target_words": 7793,
+     "planned_s": 2004.789
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 149,
+     "duration": 2004.789,
+     "battle_shots": 677,
+     "arrows": 13
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T16:14:57Z",
+   "finished_utc": "2026-12-19T17:42:28Z",
+   "wall_s": 5250.0,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL047/WCL047_MASTER_1080p.mp4",
+    "battle_wall_s": 3629.7,
+    "ui_wall_s": 886.6,
+    "composite_wall_s": 526.5,
+    "bytes": 810669567,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T17:42:28Z",
+   "finished_utc": "2026-12-19T18:03:56Z",
+   "wall_s": 1288.4,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.34,
+    "failed": [
+     "combat",
+     "camera",
+     "mobile",
+     "commentary",
+     "subtitles",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL047_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 6.3,
+     "combat": 5.3,
+     "camera": 5.8,
+     "lighting": 6,
+     "match_info": 7.5,
+     "composition": 7.4,
+     "mobile": 6.3,
+     "commentary": 7,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 7.6,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 6.4
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T18:03:56Z",
+   "finished_utc": "2026-12-19T18:15:44Z",
+   "wall_s": 708.0,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL047",
+    "duration_s": 2004.8,
+    "files": 14,
+    "master_sha256": "e6c9d914ae0d0d57da59a3cd67e06296c6827a4de8cd9cd4c871deca25d32f17",
+    "chapters": 9,
+    "seo_title": "Carlsen vs Karjakin 2016 ván 10: Khai cuộc Tây Ban Nha và những thời khắc quyết định"
+   }
+  }
+ },
+ "created_utc": "2026-12-19T15:34:10Z",
+ "updated_utc": "2026-12-19T18:15:44Z",
+ "review_reason": "QA FAIL: combat 5.3, camera 5.8, mobile 6.3, commentary 7, subtitles 7.6, editing 6.4",
+ "copyright": "PENDING_MARK"
+}
