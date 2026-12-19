@@ -1,22 +1,24 @@
 {
  "summary": {
-  "games": 30,
+  "games": 38,
   "by_category": {
-   "title_match": 25,
-   "national_championship": 5
+   "title_match": 29,
+   "national_championship": 8,
+   "title_tournament": 1
   },
-  "decisive": 30,
-  "legal": 30,
-  "result_consistent": 30,
+  "decisive": 38,
+  "legal": 38,
+  "result_consistent": 38,
   "verification_levels": {
-   "single_source": 16,
-   "two_sources_identical": 13,
-   "second_source_partial": 1
+   "single_source": 22,
+   "two_sources_identical": 14,
+   "second_source_partial": 1,
+   "second_source_longer": 1
   },
-  "facts_total": 87,
-  "facts_verified": 87,
+  "facts_total": 121,
+  "facts_verified": 121,
   "phases": {
-   "classical": 30
+   "classical": 38
   }
  },
  "games": [
@@ -2165,6 +2167,628 @@
    "wiki_revision": {
     "revid": 1391945599,
     "timestamp": "2026-12-16T22:33:13Z"
+   },
+   "license": "Game score (moves, players, result, event, round) is a factual record. Taken from a free PGN download; source annotations, comments and variations were removed. No commentary, images or audio from the source are used."
+  },
+  {
+   "id": "WCH1907_G1",
+   "category": "title_match",
+   "event": "World Chess Championship 1907",
+   "event_vi": "Trận tranh ngôi vô địch thế giới 1907",
+   "year": 1907,
+   "site": "United States",
+   "phase": "classical",
+   "game_no": 1,
+   "nature_vi": "Trận tranh ngôi vô địch thế giới 1907, ván 1",
+   "round": "1",
+   "date": "1907.??.??",
+   "white": "Marshall, Frank James",
+   "black": "Lasker, Emanuel",
+   "result": "0-1",
+   "eco": "C65",
+   "plies": 98,
+   "moves_sha256": "a1602b37692462e600dd87dc02163d2912ebd1c2f1126b320532464a93be80ee",
+   "pgn_path": "chess_database/season02/pgn/WCH1907_G1.pgn",
+   "pgn_sha256": "7a4c5e8dca38782fc9865d9fffacde916cd3b1d6346f21bc37818b9705b1ac29",
+   "primary_source": "pgnmentor:WorldChamp1907.pgn",
+   "cross_checks": [
+    {
+     "status": "longer_than_reference",
+     "common_plies": 98,
+     "reference_plies": 98,
+     "other_plies": 100,
+     "first_divergence_ply": null,
+     "source": "wikipedia:World_Chess_Championship_1907"
+    }
+   ],
+   "verification_level": "second_source_longer",
+   "legality": {
+    "legal": true,
+    "errors": [],
+    "final_fen": "8/8/p7/P1P4p/2N4P/1p1p1pk1/4b3/4K3 w - - 2 50",
+    "ending": "resignation_or_agreement",
+    "result_consistent_with_final_position": true
+   },
+   "match_score_from_source": {
+    "games_in_source": 15,
+    "after_this_game": {
+     "Marshall": 0.0,
+     "Lasker": 1.0
+    },
+    "final_in_source": {
+     "Marshall": 3.5,
+     "Lasker": 11.5
+    }
+   },
+   "facts": [
+    {
+     "vi": "Đây là trận tranh ngôi vô địch thế giới đầu tiên kể từ năm 1897.",
+     "evidence": "This was the first world championship since 1897",
+     "source": "wikipedia:World_Chess_Championship_1907",
+     "verified": true
+    },
+    {
+     "vi": "Ở ván 1, sau nước 35...a6, Trắng rơi vào thế zugzwang.",
+     "evidence": "Position after 35...a6. White is now in zugzwang",
+     "source": "wikipedia:World_Chess_Championship_1907",
+     "verified": true
+    },
+    {
+     "vi": "Marshall không thể cứu thế tàn cuộc và không ngăn được quân tốt phong cấp sau nước 50...b2.",
+     "evidence": "Marshall found it impossible to save the endgame, and was unable to prevent promotion after 50...b2",
+     "source": "wikipedia:World_Chess_Championship_1907",
+     "verified": true
+    },
+    {
+     "vi": "Lasker bảo vệ ngôi vô địch một cách áp đảo: thắng 8 ván, hòa 7 ván, Marshall không thắng ván nào.",
+     "evidence": "Lasker defended his title in dominant fashion, holding Marshall winless throughout the series, while winning eight games and drawing seven",
+     "source": "wikipedia:World_Chess_Championship_1907",
+     "verified": true
+    },
+    {
+     "vi": "Địa điểm: United States",
+     "evidence": "United States",
+     "source": "wikipedia:World_Chess_Championship_1907",
+     "verified": true,
+     "kind": "site"
+    }
+   ],
+   "wiki_revision": {
+    "revid": 1389554013,
+    "timestamp": "2026-12-04T11:08:37Z"
+   },
+   "license": "Game score (moves, players, result, event, round) is a factual record. Taken from a free PGN download; source annotations, comments and variations were removed. No commentary, images or audio from the source are used."
+  },
+  {
+   "id": "WCH1929_G8",
+   "category": "title_match",
+   "event": "World Chess Championship 1929",
+   "event_vi": "Trận tranh ngôi vô địch thế giới 1929",
+   "year": 1929,
+   "site": "Germany, Netherlands",
+   "phase": "classical",
+   "game_no": 8,
+   "nature_vi": "Trận tranh ngôi vô địch thế giới 1929, ván 8",
+   "round": "8",
+   "date": "1929.??.??",
+   "white": "Bogoljubow, Efim",
+   "black": "Alekhine, Alexander",
+   "result": "0-1",
+   "eco": "A50",
+   "plies": 60,
+   "moves_sha256": "04653318302c65a3be7766811a47c0bf4b6a67f4685974373f1199ca0b13e8f3",
+   "pgn_path": "chess_database/season02/pgn/WCH1929_G8.pgn",
+   "pgn_sha256": "ca033eb581aa45f2ad9180fe55ed59c9159b316d93b0bf25dd8c97a46674163e",
+   "primary_source": "pgnmentor:WorldChamp1929.pgn",
+   "cross_checks": [],
+   "verification_level": "single_source",
+   "legality": {
+    "legal": true,
+    "errors": [],
+    "final_fen": "1k6/2q2p2/pp4r1/2bPp3/2p1P3/2P2Qp1/P1B3Kr/2B1RR2 w - - 2 31",
+    "ending": "checkmate",
+    "result_consistent_with_final_position": true
+   },
+   "match_score_from_source": {
+    "games_in_source": 25,
+    "after_this_game": {
+     "Bogoljubow": 3.0,
+     "Alekhine": 5.0
+    },
+    "final_in_source": {
+     "Bogoljubow": 9.5,
+     "Alekhine": 15.5
+    }
+   },
+   "facts": [
+    {
+     "vi": "Ván 8 là ván duy nhất trong lịch sử các trận tranh ngôi vô địch thế giới kết thúc bằng một nước chiếu hết thật sự trên bàn cờ, thay vì xin thua trước đó.",
+     "evidence": "The eighth game of this series was the only game in the history of the World Chess Championship to end in an actual checkmate",
+     "source": "wikipedia:World_Chess_Championship_1929",
+     "verified": true
+    },
+    {
+     "vi": "Theo luật thời đó, nhà vô địch được quyền chọn người thách đấu.",
+     "evidence": "Under the rules at the time, the champion chose the challenger",
+     "source": "wikipedia:World_Chess_Championship_1929",
+     "verified": true
+    },
+    {
+     "vi": "Alekhine giữ được ngôi vô địch.",
+     "evidence": "Alekhine retained his title",
+     "source": "wikipedia:World_Chess_Championship_1929",
+     "verified": true
+    },
+    {
+     "vi": "Địa điểm: Germany, Netherlands",
+     "evidence": "Germany, Netherlands",
+     "source": "wikipedia:World_Chess_Championship_1929",
+     "verified": true,
+     "kind": "site"
+    }
+   ],
+   "wiki_revision": {
+    "revid": 1389133898,
+    "timestamp": "2026-12-02T00:12:46Z"
+   },
+   "license": "Game score (moves, players, result, event, round) is a factual record. Taken from a free PGN download; source annotations, comments and variations were removed. No commentary, images or audio from the source are used."
+  },
+  {
+   "id": "WCH1948_R2",
+   "category": "title_tournament",
+   "event": "World Chess Championship 1948",
+   "event_vi": "Giải đấu tranh ngôi vô địch thế giới 1948",
+   "year": 1948,
+   "site": "The Hague, Moscow",
+   "phase": "classical",
+   "game_no": 2,
+   "nature_vi": "Giải đấu vòng tròn tranh ngôi vô địch thế giới 1948, vòng 2",
+   "round": "2",
+   "date": "1948.??.??",
+   "white": "Botvinnik, Mikhail",
+   "black": "Euwe, Max",
+   "result": "1-0",
+   "eco": "D46",
+   "plies": 63,
+   "moves_sha256": "b43c8c3523934b0e4871de0b3d320dda4ba20e5bb959a9b1dd702c99bdfb44de",
+   "pgn_path": "chess_database/season02/pgn/WCH1948_R2.pgn",
+   "pgn_sha256": "32466fdbd0bf5cde2468e98d5e4404ed1c9054dc4f3e346795294ada3fdbef38",
+   "primary_source": "pgnmentor:WorldChamp1948.pgn",
+   "cross_checks": [],
+   "verification_level": "single_source",
+   "legality": {
+    "legal": true,
+    "errors": [],
+    "final_fen": "r5k1/4Prpp/2n2p2/p1pB4/4P3/P1B5/1P3RPP/6K1 b - - 2 32",
+    "ending": "resignation_or_agreement",
+    "result_consistent_with_final_position": true
+   },
+   "match_score_from_source": {
+    "games_in_source": 5,
+    "after_this_game": {
+     "Botvinnik": 1.0,
+     "Euwe": 0.0
+    },
+    "final_in_source": {
+     "Botvinnik": 3.5,
+     "Euwe": 1.5
+    }
+   },
+   "facts": [
+    {
+     "vi": "Giải đấu được tổ chức để tìm nhà vô địch thế giới mới sau khi nhà vô địch Alexander Alekhine qua đời năm 1946.",
+     "evidence": "following the death of the previous champion Alexander Alekhine in 1946",
+     "source": "wikipedia:World_Chess_Championship_1948",
+     "verified": true
+    },
+    {
+     "vi": "Giải đấu diễn ra một phần ở The Hague và một phần ở Moscow.",
+     "evidence": "The tournament was played partly in The Hague",
+     "source": "wikipedia:World_Chess_Championship_1948",
+     "verified": true
+    },
+    {
+     "vi": "Cựu vô địch Euwe thi đấu sa sút và xếp cuối với 4 điểm trên 20.",
+     "evidence": "Former champion Euwe was in bad form, and finished last with 4 out of 20",
+     "source": "wikipedia:World_Chess_Championship_1948",
+     "verified": true
+    },
+    {
+     "vi": "Botvinnik, 36 tuổi, trở thành nhà vô địch thế giới thứ sáu khi thắng giải một cách thuyết phục với 14 điểm trên 20.",
+     "evidence": "Botvinnik (36 years old) became the sixth World Chess Champion by winning the tournament convincingly with 14 points out of 20",
+     "source": "wikipedia:World_Chess_Championship_1948",
+     "verified": true
+    },
+    {
+     "vi": "Địa điểm: The Hague, Moscow",
+     "evidence": "The Hague, Moscow",
+     "source": "wikipedia:World_Chess_Championship_1948",
+     "verified": true,
+     "kind": "site"
+    }
+   ],
+   "wiki_revision": {
+    "revid": 1371066109,
+    "timestamp": "2026-08-24T11:15:41Z"
+   },
+   "license": "Game score (moves, players, result, event, round) is a factual record. Taken from a free PGN download; source annotations, comments and variations were removed. No commentary, images or audio from the source are used."
+  },
+  {
+   "id": "WCH1990_G2",
+   "category": "title_match",
+   "event": "World Chess Championship 1990",
+   "event_vi": "Trận tranh ngôi vô địch thế giới 1990",
+   "year": 1990,
+   "site": "New York City",
+   "phase": "classical",
+   "game_no": 2,
+   "nature_vi": "Trận tranh ngôi vô địch thế giới 1990, ván 2",
+   "round": "2",
+   "date": "1990.??.??",
+   "white": "Kasparov, Gary",
+   "black": "Karpov, Anatoly",
+   "result": "1-0",
+   "eco": "C92",
+   "plies": 87,
+   "moves_sha256": "bb19e04eeb10069624302d6a7489c2d04a15e515124e3944901d3655f154a63b",
+   "pgn_path": "chess_database/season02/pgn/WCH1990_G2.pgn",
+   "pgn_sha256": "af2efb8ab6c42a14051f2d22ea5dffe81fd8c174b28f3d56ab9d8a136dc04665",
+   "primary_source": "pgnmentor:WorldChamp1990.pgn",
+   "cross_checks": [
+    {
+     "status": "identical",
+     "common_plies": 87,
+     "reference_plies": 87,
+     "other_plies": 87,
+     "first_divergence_ply": null,
+     "source": "wikipedia:World_Chess_Championship_1990"
+    }
+   ],
+   "verification_level": "two_sources_identical",
+   "legality": {
+    "legal": true,
+    "errors": [],
+    "final_fen": "6n1/4n2k/R5p1/p3P3/8/7P/1P1q2P1/1B3Q1K b - - 4 44",
+    "ending": "resignation_or_agreement",
+    "result_consistent_with_final_position": true
+   },
+   "match_score_from_source": {
+    "games_in_source": 24,
+    "after_this_game": {
+     "Kasparov": 1.5,
+     "Karpov": 0.5
+    },
+    "final_in_source": {
+     "Kasparov": 12.5,
+     "Karpov": 11.5
+    }
+   },
+   "facts": [
+    {
+     "vi": "Đây là trận tranh ngôi thứ năm và cũng là trận cuối cùng giữa Kasparov và Karpov.",
+     "evidence": "It was the fifth and final Kasparov-Karpov championship match",
+     "source": "wikipedia:World_Chess_Championship_1990",
+     "verified": true
+    },
+    {
+     "vi": "Mười hai ván đầu được đấu ở thành phố New York.",
+     "evidence": "The first twelve games were played in New York City",
+     "source": "wikipedia:World_Chess_Championship_1990",
+     "verified": true
+    },
+    {
+     "vi": "Karpov chơi 9...Bb7, phương án ông từng dùng để thắng Timman ở trận chung kết vòng ứng viên.",
+     "evidence": "Karpov played 9.. Bb7 in this game, which he had used to defeat Timman in the candidates final",
+     "source": "wikipedia:World_Chess_Championship_1990",
+     "verified": true
+    },
+    {
+     "vi": "Karpov mắc một nước không chính xác ở nước 24...Ng8.",
+     "evidence": "However, he made an inaccuracy with 24.. Ng8",
+     "source": "wikipedia:World_Chess_Championship_1990",
+     "verified": true
+    },
+    {
+     "vi": "Địa điểm: New York City",
+     "evidence": "New York City",
+     "source": "wikipedia:World_Chess_Championship_1990",
+     "verified": true,
+     "kind": "site"
+    }
+   ],
+   "wiki_revision": {
+    "revid": 1375751735,
+    "timestamp": "2026-09-19T21:04:32Z"
+   },
+   "license": "Game score (moves, players, result, event, round) is a factual record. Taken from a free PGN download; source annotations, comments and variations were removed. No commentary, images or audio from the source are used."
+  },
+  {
+   "id": "URS1959_PETNEZ",
+   "category": "national_championship",
+   "event": "26th USSR Chess Championship",
+   "event_vi": "Giải vô địch cờ vua Liên Xô lần thứ 26",
+   "year": 1959,
+   "site": "Tbilisi",
+   "phase": "classical",
+   "game_no": 10,
+   "nature_vi": "Giải vô địch quốc gia Liên Xô 1959, vòng 10",
+   "round": "10",
+   "date": "1959.??.??",
+   "white": "Petrosian, Tigran V",
+   "black": "Nezhmetdinov, Rashid",
+   "result": "1-0",
+   "eco": "D47",
+   "plies": 94,
+   "moves_sha256": "4f8ac32473e2ce0513a73bb4dfad1322eebcd5b29ec4960efede27c08d1a3bea",
+   "pgn_path": "chess_database/season02/pgn/URS1959_PETNEZ.pgn",
+   "pgn_sha256": "ce7a0adf6c6e6455eeff06d1b34817712b167ae2dfe282fd53f0b308b6251bfa",
+   "primary_source": "pgnmentor:SovietChamp1959.pgn",
+   "cross_checks": [],
+   "verification_level": "single_source",
+   "legality": {
+    "legal": true,
+    "errors": [],
+    "final_fen": "8/8/4pnk1/7p/4P1pP/1p2RPB1/1P4PK/3r4 w - - 0 48",
+    "ending": "resignation_or_agreement",
+    "result_consistent_with_final_position": true
+   },
+   "match_score_from_source": {
+    "games_in_source": 1,
+    "after_this_game": {
+     "Petrosian": 1.0,
+     "Nezhmetdinov": 0.0
+    },
+    "final_in_source": {
+     "Petrosian": 1.0,
+     "Nezhmetdinov": 0.0
+    }
+   },
+   "facts": [
+    {
+     "vi": "Giải vô địch Liên Xô được coi là giải vô địch quốc gia mạnh nhất từng được tổ chức.",
+     "evidence": "it was the strongest national chess championship ever held",
+     "source": "wikipedia:USSR_Chess_Championship",
+     "verified": true
+    },
+    {
+     "vi": "Giải năm 1959 ở Tbilisi do Tigran Petrosian vô địch với 13,5 điểm trên 19, thắng 8, hòa 11, không thua ván nào.",
+     "evidence": "Tbilisi |Tigran Petrosian ||13½/19 (+8-0=11)",
+     "source": "wikipedia:USSR_Chess_Championship",
+     "verified": true
+    },
+    {
+     "vi": "Địa điểm: Tbilisi",
+     "evidence": "Tbilisi",
+     "source": "wikipedia:USSR_Chess_Championship",
+     "verified": true,
+     "kind": "site"
+    }
+   ],
+   "wiki_revision": {
+    "revid": 1360516639,
+    "timestamp": "2026-06-21T23:43:30Z"
+   },
+   "license": "Game score (moves, players, result, event, round) is a factual record. Taken from a free PGN download; source annotations, comments and variations were removed. No commentary, images or audio from the source are used."
+  },
+  {
+   "id": "URS1973_SMYSPA",
+   "category": "national_championship",
+   "event": "41st USSR Chess Championship",
+   "event_vi": "Giải vô địch cờ vua Liên Xô lần thứ 41",
+   "year": 1973,
+   "site": "Moscow",
+   "phase": "classical",
+   "game_no": 0,
+   "nature_vi": "Giải vô địch quốc gia Liên Xô 1973",
+   "round": "?",
+   "date": "1973.??.??",
+   "white": "Smyslov, Vassily",
+   "black": "Spassky, Boris V",
+   "result": "0-1",
+   "eco": "B40",
+   "plies": 66,
+   "moves_sha256": "c6165f769b5c7191a3e8c50b7e7c13a2aa830c24378d1271e82052bd2145c5ca",
+   "pgn_path": "chess_database/season02/pgn/URS1973_SMYSPA.pgn",
+   "pgn_sha256": "6b073eea773c8d8fba921dbe061a2edd0a450716bf8b674bcf87b336a8bbe1eb",
+   "primary_source": "pgnmentor:SovietChamp1973.pgn",
+   "cross_checks": [],
+   "verification_level": "single_source",
+   "legality": {
+    "legal": true,
+    "errors": [],
+    "final_fen": "7k/1p1N4/2p2r1p/2P1p3/p3P3/2P5/P1r2PP1/6K1 w - - 0 34",
+    "ending": "resignation_or_agreement",
+    "result_consistent_with_final_position": true
+   },
+   "match_score_from_source": {
+    "games_in_source": 1,
+    "after_this_game": {
+     "Smyslov": 0.0,
+     "Spassky": 1.0
+    },
+    "final_in_source": {
+     "Smyslov": 0.0,
+     "Spassky": 1.0
+    }
+   },
+   "facts": [
+    {
+     "vi": "Giải vô địch Liên Xô được coi là giải vô địch quốc gia mạnh nhất từng được tổ chức.",
+     "evidence": "it was the strongest national chess championship ever held",
+     "source": "wikipedia:USSR_Chess_Championship",
+     "verified": true
+    },
+    {
+     "vi": "Giải năm 1973 ở Moscow do Boris Spassky vô địch với 11,5 điểm trên 17, thắng 7, thua 1, hòa 9.",
+     "evidence": "1-27 Oct 1973 || Moscow | Boris Spassky ||11½/17 (+7-1=9)",
+     "source": "wikipedia:USSR_Chess_Championship",
+     "verified": true
+    },
+    {
+     "vi": "Địa điểm: Moscow",
+     "evidence": "Moscow",
+     "source": "wikipedia:USSR_Chess_Championship",
+     "verified": true,
+     "kind": "site"
+    }
+   ],
+   "wiki_revision": {
+    "revid": 1360516639,
+    "timestamp": "2026-06-21T23:43:30Z"
+   },
+   "license": "Game score (moves, players, result, event, round) is a factual record. Taken from a free PGN download; source annotations, comments and variations were removed. No commentary, images or audio from the source are used."
+  },
+  {
+   "id": "URS1976_GULKAR",
+   "category": "national_championship",
+   "event": "44th USSR Chess Championship",
+   "event_vi": "Giải vô địch cờ vua Liên Xô lần thứ 44",
+   "year": 1976,
+   "site": "Moscow",
+   "phase": "classical",
+   "game_no": 0,
+   "nature_vi": "Giải vô địch quốc gia Liên Xô 1976",
+   "round": "?",
+   "date": "1976.??.??",
+   "white": "Gulko, Boris F",
+   "black": "Karpov, Anatoly",
+   "result": "0-1",
+   "eco": "B44",
+   "plies": 132,
+   "moves_sha256": "0eeb4c91939b89427c91de11b6e3669e77f4ed9841dbba183f888efc6d82e5b9",
+   "pgn_path": "chess_database/season02/pgn/URS1976_GULKAR.pgn",
+   "pgn_sha256": "2d168935d435ea86487cbd9caf920a08f7eb028bc3e9ec49b6c8d0d9a7c14560",
+   "primary_source": "pgnmentor:SovietChamp1976.pgn",
+   "cross_checks": [],
+   "verification_level": "single_source",
+   "legality": {
+    "legal": true,
+    "errors": [],
+    "final_fen": "8/6pN/r7/5k1K/7P/8/8/8 w - - 11 67",
+    "ending": "resignation_or_agreement",
+    "result_consistent_with_final_position": true
+   },
+   "match_score_from_source": {
+    "games_in_source": 1,
+    "after_this_game": {
+     "Gulko": 0.0,
+     "Karpov": 1.0
+    },
+    "final_in_source": {
+     "Gulko": 0.0,
+     "Karpov": 1.0
+    }
+   },
+   "facts": [
+    {
+     "vi": "Giải vô địch Liên Xô được coi là giải vô địch quốc gia mạnh nhất từng được tổ chức.",
+     "evidence": "it was the strongest national chess championship ever held",
+     "source": "wikipedia:USSR_Chess_Championship",
+     "verified": true
+    },
+    {
+     "vi": "Giải năm 1976 ở Moscow do Anatoly Karpov vô địch với 12 điểm trên 17, thắng 8, thua 1, hòa 8.",
+     "evidence": "1976 || Moscow |Anatoly Karpov || 12/17 (+8-1=8)",
+     "source": "wikipedia:USSR_Chess_Championship",
+     "verified": true
+    },
+    {
+     "vi": "Địa điểm: Moscow",
+     "evidence": "Moscow",
+     "source": "wikipedia:USSR_Chess_Championship",
+     "verified": true,
+     "kind": "site"
+    }
+   ],
+   "wiki_revision": {
+    "revid": 1360516639,
+    "timestamp": "2026-06-21T23:43:30Z"
+   },
+   "license": "Game score (moves, players, result, event, round) is a factual record. Taken from a free PGN download; source annotations, comments and variations were removed. No commentary, images or audio from the source are used."
+  },
+  {
+   "id": "WCH1984_G32",
+   "category": "title_match",
+   "event": "World Chess Championship 1984-1985",
+   "event_vi": "Trận tranh ngôi vô địch thế giới 1984-1985",
+   "year": 1984,
+   "site": "Moscow",
+   "phase": "classical",
+   "game_no": 32,
+   "nature_vi": "Trận tranh ngôi vô địch thế giới 1984-1985, ván 32",
+   "round": "32",
+   "date": "1984.??.??",
+   "white": "Kasparov, Gary",
+   "black": "Karpov, Anatoly",
+   "result": "1-0",
+   "eco": "E12",
+   "plies": 81,
+   "moves_sha256": "8c9146633eb5630e7932c44193e2a65ee0b67775ca31e64a0909e263b8d1e5a5",
+   "pgn_path": "chess_database/season02/pgn/WCH1984_G32.pgn",
+   "pgn_sha256": "0528f900e803235e1696175bda61c516bbd81559ff1021a8c069be96b136143e",
+   "primary_source": "pgnmentor:WorldChamp1984.pgn",
+   "cross_checks": [],
+   "verification_level": "single_source",
+   "legality": {
+    "legal": true,
+    "errors": [],
+    "final_fen": "8/p7/2k5/6P1/1p1Q4/q4P2/4P1K1/8 b - - 0 41",
+    "ending": "resignation_or_agreement",
+    "result_consistent_with_final_position": true
+   },
+   "match_score_from_source": {
+    "games_in_source": 48,
+    "after_this_game": {
+     "Kasparov": 14.0,
+     "Karpov": 18.0
+    },
+    "final_in_source": {
+     "Kasparov": 23.0,
+     "Karpov": 25.0
+    }
+   },
+   "facts": [
+    {
+     "vi": "Thể thức trận đấu là ai thắng 6 ván trước sẽ giành chiến thắng.",
+     "evidence": "The format for the match was first to 6 wins",
+     "source": "wikipedia:World_Chess_Championship_1984–1985",
+     "verified": true
+    },
+    {
+     "vi": "Karpov đã dẫn 5-0 sau ván 27.",
+     "evidence": "leading the match 5-0 by game 27",
+     "source": "wikipedia:World_Chess_Championship_1984–1985",
+     "verified": true
+    },
+    {
+     "vi": "Sau ván 32 là một chuỗi dài mười bốn ván hòa.",
+     "evidence": "The long stretch of fourteen draws after game 32",
+     "source": "wikipedia:World_Chess_Championship_1984–1985",
+     "verified": true
+    },
+    {
+     "vi": "Kasparov thắng ván thứ hai của mình trước Karpov ở ván 47.",
+     "evidence": "Kasparov won his second game against Karpov in game 47",
+     "source": "wikipedia:World_Chess_Championship_1984–1985",
+     "verified": true
+    },
+    {
+     "vi": "Sau 5 tháng và 48 ván, trận đấu bị hủy khi Karpov dẫn 5-3 với 40 ván hòa, và được đấu lại ở giải vô địch thế giới 1985.",
+     "evidence": "after 5 months and 48 games, the match was called off, with Karpov leading 5 to 3, and 40 draws",
+     "source": "wikipedia:World_Chess_Championship_1984–1985",
+     "verified": true
+    },
+    {
+     "vi": "Địa điểm: Moscow",
+     "evidence": "Moscow",
+     "source": "wikipedia:World_Chess_Championship_1984–1985",
+     "verified": true,
+     "kind": "site"
+    }
+   ],
+   "wiki_revision": {
+    "revid": 1388945794,
+    "timestamp": "2026-12-01T01:42:04Z"
    },
    "license": "Game score (moves, players, result, event, round) is a factual record. Taken from a free PGN download; source annotations, comments and variations were removed. No commentary, images or audio from the source are used."
   }

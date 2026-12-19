@@ -1,0 +1,151 @@
+{
+ "ep": "WCL039",
+ "game": "URS1988_KASSAL",
+ "status": "REVIEW",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T12:35:17Z",
+   "finished_utc": "2026-12-19T12:35:17Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "ef7b927566f46b999fba128c09eb101bdb2586ec0b62ed6d03233da00c382cfd",
+    "moves_sha256": "57cf4b072d2dfa850457459bc31f0935540d78344b81f4d24e60487e2616af89",
+    "plies": 115,
+    "legal": true,
+    "verification_level": "single_source",
+    "primary_source": "pgnmentor:SovietChamp1988.pgn",
+    "cross_checks": [],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "8/8/1P4p1/3k3n/3B1p1P/5K2/7P/8 b - - 0 58",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": false,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 123.0
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T12:35:17Z",
+   "finished_utc": "2026-12-19T12:48:36Z",
+   "wall_s": 799.3,
+   "done": true,
+   "result": {
+    "duration_s": 1579.318,
+    "lines": 218,
+    "words": 4227,
+    "extended": [],
+    "outro_audit_fixes": 2,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.715096,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      10,
+      38,
+      62,
+      73,
+      83
+     ],
+     "target_s": 1990.0,
+     "nonspeech_s": 466.6,
+     "target_words": 6833,
+     "planned_s": 1579.318
+    },
+    "dropped_lines": 1,
+    "built": {
+     "events": 115,
+     "duration": 1579.318,
+     "battle_shots": 523,
+     "arrows": 11
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T12:48:36Z",
+   "finished_utc": "2026-12-19T13:58:31Z",
+   "wall_s": 4195.1,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL039/WCL039_MASTER_1080p.mp4",
+    "battle_wall_s": 2778.1,
+    "ui_wall_s": 715.6,
+    "composite_wall_s": 416.2,
+    "bytes": 612170205,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T13:58:31Z",
+   "finished_utc": "2026-12-19T14:14:12Z",
+   "wall_s": 940.6,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.11,
+    "failed": [
+     "combat",
+     "camera",
+     "mobile",
+     "sound",
+     "subtitles",
+     "history",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL039_v3.json",
+    "scores": {
+     "board_2d": 8.4,
+     "characters_3d": 6.3,
+     "combat": 5.8,
+     "camera": 5.5,
+     "lighting": 6,
+     "match_info": 7.8,
+     "composition": 7.4,
+     "mobile": 6.8,
+     "commentary": 7.4,
+     "sound": 9.25,
+     "voice": 9.5,
+     "subtitles": 7.9,
+     "history": 5.0,
+     "engine": 7.3,
+     "editing": 6.3
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T14:14:12Z",
+   "finished_utc": "2026-12-19T14:24:08Z",
+   "wall_s": 596.3,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL039",
+    "duration_s": 1579.33,
+    "files": 14,
+    "master_sha256": "6511abec75b214468435b44e2a660e78622180a22b7f09d2f6880e9f8cbc9a79",
+    "chapters": 8,
+    "seo_title": "Kasparov vs Salov 1988: Khai cuộc A29 và thời khắc quyết định nước 19"
+   }
+  }
+ },
+ "created_utc": "2026-12-19T12:35:17Z",
+ "updated_utc": "2026-12-19T14:24:08Z",
+ "review_reason": "QA FAIL: combat 5.8, camera 5.5, mobile 6.8, sound 9.25, subtitles 7.9, history 5.0, editing 6.3",
+ "copyright": "PENDING_MARK"
+}

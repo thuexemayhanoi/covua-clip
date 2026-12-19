@@ -1,24 +1,24 @@
 {
  "ep": "WCL023",
- "game": "WCH1927_G11",
- "status": "REVIEW",
+ "game": "WCH1929_G8",
+ "status": "RENDERING",
  "stages": {
   "verify": {
-   "started_utc": "2026-12-19T08:38:51Z",
-   "finished_utc": "2026-12-19T08:38:51Z",
+   "started_utc": "2026-12-19T14:28:11Z",
+   "finished_utc": "2026-12-19T14:28:11Z",
    "wall_s": 0.0,
    "done": true,
    "result": {
-    "pgn_sha256": "472df3015dce20f5ac8cd7e6310e63fd17c232fe9b7fc70da5c5c2c9c64b27eb",
-    "moves_sha256": "2ef76375f2a9790a8af1c574fa23cb4170e88ecd8c25ece4e6ca4b3494e1a952",
-    "plies": 132,
+    "pgn_sha256": "ca033eb581aa45f2ad9180fe55ed59c9159b316d93b0bf25dd8c97a46674163e",
+    "moves_sha256": "04653318302c65a3be7766811a47c0bf4b6a67f4685974373f1199ca0b13e8f3",
+    "plies": 60,
     "legal": true,
     "verification_level": "single_source",
-    "primary_source": "pgnmentor:WorldChamp1927.pgn",
+    "primary_source": "pgnmentor:WorldChamp1929.pgn",
     "cross_checks": [],
     "result": "0-1",
     "result_consistent": true,
-    "final_fen": "Q7/5p1k/6p1/7p/4Q2P/6PK/8/5qq1 w - - 3 67",
+    "final_fen": "1k6/2q2p2/pp4r1/2bPp3/2p1P3/2P2Qp1/P1B3Kr/2B1RR2 w - - 2 31",
     "analysis_settings": {
      "nodes": 2000000,
      "multipv": 3,
@@ -33,125 +33,130 @@
       "brilliant_max_loss": 2.0
      }
     },
-    "analysis_seconds": 268.4
+    "analysis_seconds": 265.6
    }
   },
   "script": {
-   "started_utc": "2026-12-19T08:38:51Z",
-   "finished_utc": "2026-12-19T08:59:41Z",
-   "wall_s": 1249.9,
+   "started_utc": "2026-12-19T14:37:48Z",
+   "finished_utc": "2026-12-19T14:51:05Z",
+   "wall_s": 796.7,
    "done": true,
    "result": {
-    "duration_s": 2170.801,
-    "lines": 283,
-    "words": 6046,
-    "extended": [],
-    "outro_audit_fixes": 5,
+    "duration_s": 965.426,
+    "lines": 109,
+    "words": 2676,
+    "extended": [
+     {
+      "deficit_s": 967.0,
+      "asked_words": 4559,
+      "plies": [
+       6,
+       10,
+       13,
+       15,
+       16,
+       23,
+       25,
+       31,
+       33,
+       34,
+       35,
+       38,
+       39,
+       43,
+       46,
+       50,
+       51,
+       52,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60
+      ],
+      "added_lines": 71,
+      "dropped_lines": 3,
+      "model": "claude-opus-5-5",
+      "cost_usd": 0.2491896,
+      "cached": false
+     },
+     {
+      "deficit_s": 504.8,
+      "asked_words": 2380,
+      "plies": [
+       6,
+       10,
+       13,
+       15,
+       16,
+       23,
+       25,
+       31,
+       33,
+       34,
+       35,
+       38,
+       39,
+       43,
+       46,
+       50,
+       51,
+       52,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60
+      ],
+      "added_lines": 21,
+      "dropped_lines": 10,
+      "model": "claude-opus-5-5",
+      "cost_usd": 0.271576,
+      "cached": false
+     }
+    ],
+    "outro_audit_fixes": 0,
     "fact_audit_fixes": 1,
     "script_source": {
-     "model": "claude-opus-5-5",
-     "cost_usd": 1.2438016,
-     "cached": false
+     "model": "offline-template",
+     "reason": "budget 5.00 USD, spent 23.9311, worst-case next call 1.3502"
     },
     "issues_final": 0,
     "pacing": {
      "profile": "season02",
      "think": [
-      45,
-      65,
-      77,
-      87,
-      96,
-      112,
-      122,
-      130
+      13,
+      31,
+      52
      ],
-     "target_s": 2340.0,
-     "nonspeech_s": 570.9,
-     "target_words": 7936,
-     "planned_s": 2170.801
+     "target_s": 1320.0,
+     "nonspeech_s": 256.2,
+     "target_words": 4771,
+     "planned_s": 965.426
     },
     "dropped_lines": 0,
     "built": {
-     "events": 132,
-     "duration": 2170.801,
-     "battle_shots": 693,
-     "arrows": 16
+     "events": 60,
+     "duration": 965.426,
+     "battle_shots": 286,
+     "arrows": 10
     }
    }
   },
   "render": {
-   "started_utc": "2026-12-19T08:59:41Z",
-   "finished_utc": "2026-12-19T10:32:27Z",
-   "wall_s": 5565.7,
-   "done": true,
-   "result": {
-    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL023/WCL023_MASTER_1080p.mp4",
-    "battle_wall_s": 3714.0,
-    "ui_wall_s": 1027.7,
-    "composite_wall_s": 583.2,
-    "bytes": 820648044,
-    "draft_unmarked": true
-   }
-  },
-  "qa": {
-   "started_utc": "2026-12-19T10:32:27Z",
-   "finished_utc": "2026-12-19T10:55:00Z",
-   "wall_s": 1353.9,
-   "done": true,
-   "result": {
-    "verdict": "FAIL",
-    "mean": 6.53,
-    "failed": [
-     "characters_3d",
-     "combat",
-     "camera",
-     "lighting",
-     "mobile",
-     "commentary",
-     "subtitles",
-     "history",
-     "editing",
-     "mean"
-    ],
-    "unchecked": [],
-    "report": "evidence/qa/WCL023_v3.json",
-    "scores": {
-     "board_2d": 8,
-     "characters_3d": 5,
-     "combat": 4,
-     "camera": 4.5,
-     "lighting": 5,
-     "match_info": 8,
-     "composition": 7,
-     "mobile": 6,
-     "commentary": 6.5,
-     "sound": 10.0,
-     "voice": 9.0,
-     "subtitles": 7.5,
-     "history": 5.0,
-     "engine": 7,
-     "editing": 5.5
-    }
-   }
-  },
-  "deliver": {
-   "started_utc": "2026-12-19T10:55:00Z",
-   "finished_utc": "2026-12-19T11:08:29Z",
-   "wall_s": 808.6,
-   "done": true,
-   "result": {
-    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL023",
-    "duration_s": 2170.83,
-    "files": 14,
-    "master_sha256": "5195529f8652ca4a27609a2ce4667380909473b0d0f56df6af7317c4e22731c7",
-    "chapters": 12,
-    "seo_title": "Capablanca vs Alekhine 1927 ván 11: Thời khắc quyết định trên bàn cờ"
-   }
+   "started_utc": "2026-12-19T14:51:05Z",
+   "done": false
   }
  },
- "created_utc": "2026-12-19T08:38:51Z",
- "updated_utc": "2026-12-19T11:08:29Z",
- "review_reason": "QA FAIL: characters_3d 5, combat 4, camera 4.5, lighting 5, mobile 6, commentary 6.5, subtitles 7.5, history 5.0, editing 5.5",
- "copyright": "PENDING_MARK"
+ "created_utc": "2026-12-19T14:28:11Z",
+ "updated_utc": "2026-12-19T14:51:05Z",
+ "errors": [
+  {
+   "utc": "2026-12-19T14:30:51Z",
+   "error": "BudgetExceeded: budget 5.00 USD, spent 23.9311, worst-case next call 0.3310",
+   "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 791, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 155, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 791, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 254, in script\n    fa = audit_facts(ep, c)     # script written just now: check, then re-plan so the voice uses the fixed lines\n  File \"/home/user/covua-clip/season01/run.py\", line 407, in audit_facts\n    data, r = cc.ask_json(\"fact_check\", FACT_SYSTEM, \"MOVES:\\n\" + \"\\n\".join(ply_facts(an)) +\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          \"\\n\\nLINES:\\n\" + json.dumps(lines, ensure_ascii=False), AUDIT_SCHEMA,\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          model=\"claude-sonnet-5-5\", max_tokens=32000, effort=\"high\", label=f\"fact_audit:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 242, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 188, in ask\n    raise BudgetExceeded(f\"budget {budget_usd():.2f} USD, spent {spent_usd():.4f}, \"\n                         f\"worst-case next call {worst:.4f}\")\ncommentary.claude_client.BudgetExceeded: budget 5.00 USD, spent 23.9311, worst-case next call 0.3310\n"
+  }
+ ]
 }

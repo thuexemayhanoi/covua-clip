@@ -201,7 +201,8 @@ def config(ep: str) -> dict:
     facts = [f["vi"] for f in g.get("facts", []) if f.get("verified") and f.get("kind") != "site"]
     ms = g.get("match_score_from_source") or {}
     score = ""
-    if ms.get("after_this_game") and g.get("category") != "national_championship":
+    if ms.get("after_this_game") and g.get("category") not in ("national_championship", "title_tournament") \
+            and e.get("match_score", True):
         score = "Tỉ số trận sau ván này theo dữ liệu nguồn: " + ", ".join(f"{name_last(k, w, bl)} {fmt_score(v)}"
                                                                         for k, v in ms["after_this_game"].items())
     fmt = "Cờ nhanh, ván tie-break" if "tie" in (g.get("phase") or "").lower() or "TB" in e["game"] else "Cờ tiêu chuẩn"

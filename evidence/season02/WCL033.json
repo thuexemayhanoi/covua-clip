@@ -1,39 +1,30 @@
 {
  "ep": "WCL033",
- "game": "WCH1972_G13",
- "status": "REVIEW",
+ "game": "URS1976_GULKAR",
+ "status": "VERIFIED",
  "stages": {
   "verify": {
-   "started_utc": "2026-12-19T08:32:28Z",
-   "finished_utc": "2026-12-19T08:32:28Z",
+   "started_utc": "2026-12-19T14:50:41Z",
+   "finished_utc": "2026-12-19T14:50:41Z",
    "wall_s": 0.0,
    "done": true,
    "result": {
-    "pgn_sha256": "37c9001aebb91543556fc7aa371fa32aa730b8fb41e8d26d6010387fabba8bfe",
-    "moves_sha256": "8ab2eeb36bc3545c6088dc790a1ec943b82398ba013f425c79cac7feac808efc",
-    "plies": 148,
+    "pgn_sha256": "2d168935d435ea86487cbd9caf920a08f7eb028bc3e9ec49b6c8d0d9a7c14560",
+    "moves_sha256": "0eeb4c91939b89427c91de11b6e3669e77f4ed9841dbba183f888efc6d82e5b9",
+    "plies": 132,
     "legal": true,
-    "verification_level": "two_sources_identical",
-    "primary_source": "pgnmentor:WorldChamp1972.pgn",
-    "cross_checks": [
-     {
-      "status": "identical",
-      "common_plies": 148,
-      "reference_plies": 148,
-      "other_plies": 148,
-      "first_divergence_ply": null,
-      "source": "wikipedia:World_Chess_Championship_1972"
-     }
-    ],
+    "verification_level": "single_source",
+    "primary_source": "pgnmentor:SovietChamp1976.pgn",
+    "cross_checks": [],
     "result": "0-1",
     "result_consistent": true,
-    "final_fen": "8/3r4/8/8/3BR3/1p6/pK3p2/5k2 w - - 0 75",
+    "final_fen": "8/6pN/r7/5k1K/7P/8/8/8 w - - 11 67",
     "analysis_settings": {
      "nodes": 2000000,
      "multipv": 3,
      "critical_nodes": 15000000,
      "decisive_nodes": 40000000,
-     "syzygy": false,
+     "syzygy": true,
      "thresholds": {
       "inaccuracy": 5.0,
       "mistake": 10.0,
@@ -42,132 +33,14 @@
       "brilliant_max_loss": 2.0
      }
     },
-    "analysis_seconds": 301.4
+    "analysis_seconds": 900.4
    }
   },
   "script": {
-   "started_utc": "2026-12-19T08:53:53Z",
-   "finished_utc": "2026-12-19T08:53:57Z",
-   "wall_s": 3.2,
-   "done": true,
-   "result": {
-    "duration_s": 2406.774,
-    "lines": 467,
-    "words": 6254,
-    "extended": [],
-    "outro_audit_fixes": 3,
-    "fact_audit_fixes": 6,
-    "script_source": {
-     "model": "claude-opus-5-5",
-     "cost_usd": 1.2801376,
-     "cached": false
-    },
-    "issues_final": 0,
-    "pacing": {
-     "profile": "season02",
-     "think": [
-      28,
-      58,
-      70,
-      85,
-      96,
-      115,
-      128,
-      140
-     ],
-     "target_s": 2500.0,
-     "nonspeech_s": 639.1,
-     "target_words": 8347,
-     "planned_s": 2406.774
-    },
-    "dropped_lines": 1,
-    "built": {
-     "events": 148,
-     "duration": 2406.774,
-     "battle_shots": 778,
-     "arrows": 15
-    }
-   }
-  },
-  "render": {
-   "started_utc": "2026-12-19T08:53:57Z",
-   "finished_utc": "2026-12-19T10:37:21Z",
-   "wall_s": 6204.8,
-   "done": true,
-   "result": {
-    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL033/WCL033_MASTER_1080p.mp4",
-    "battle_wall_s": 4104.4,
-    "ui_wall_s": 1054.4,
-    "composite_wall_s": 617.1,
-    "bytes": 910583692,
-    "draft_unmarked": true
-   }
-  },
-  "qa": {
-   "started_utc": "2026-12-19T10:37:21Z",
-   "finished_utc": "2026-12-19T11:05:32Z",
-   "wall_s": 1691.0,
-   "done": true,
-   "result": {
-    "verdict": "FAIL",
-    "mean": 6.8,
-    "failed": [
-     "characters_3d",
-     "combat",
-     "camera",
-     "lighting",
-     "mobile",
-     "commentary",
-     "voice",
-     "subtitles",
-     "editing",
-     "mean"
-    ],
-    "unchecked": [],
-    "report": "evidence/qa/WCL033_v3.json",
-    "scores": {
-     "board_2d": 8,
-     "characters_3d": 5,
-     "combat": 4.5,
-     "camera": 5,
-     "lighting": 5.5,
-     "match_info": 7.5,
-     "composition": 7,
-     "mobile": 6.5,
-     "commentary": 6.5,
-     "sound": 10.0,
-     "voice": 6.5,
-     "subtitles": 6.5,
-     "history": 10.0,
-     "engine": 7.5,
-     "editing": 6
-    }
-   }
-  },
-  "deliver": {
-   "started_utc": "2026-12-19T11:05:32Z",
-   "finished_utc": "2026-12-19T11:19:32Z",
-   "wall_s": 839.8,
-   "done": true,
-   "result": {
-    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL033",
-    "duration_s": 2406.8,
-    "files": 14,
-    "master_sha256": "9caf28e47ca108c97850bb32460b0e11967eff03077888f750813cd82f542f59",
-    "chapters": 12,
-    "seo_title": "Ván 13 Spassky vs Fischer 1972: Fischer đổi Sicilian lấy Alekhine và thế Tốt trung tâm"
-   }
+   "started_utc": "2026-12-19T14:50:41Z",
+   "done": false
   }
  },
- "created_utc": "2026-12-19T08:32:28Z",
- "updated_utc": "2026-12-19T11:19:32Z",
- "errors": [
-  {
-   "utc": "2026-12-19T08:53:44Z",
-   "error": "TypeError: unhashable type: 'dict'",
-   "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 790, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 155, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 790, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 276, in script\n    built = B.build(ep_dir, c[\"game\"], c[\"meta\"], theme=\"v31_sage\", ui_version=\"3.1\")\n  File \"/home/user/covua-clip/cinematic_engine/broadcast.py\", line 655, in build\n    script = json.loads((ep_dir / \"script.json\").read_text()) if (ep_dir / \"script.json\").exists() else {\"lines\": []}\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/cinematic_engine/broadcast.py\", line 151, in move_events\n    \"anim_t1\": round(imp, 3) if (p.get(\"capture\") or p.get(\"mate\")) else round(min(imp, p[\"t0\"] + anim_2d(p)), 3),\n                                                             ^^^^^^^^^^\n  File \"/home/user/covua-clip/cinematic_engine/broadcast.py\", line 84, in vi_move\n    pr = p[\"promotion\"]\n    \nTypeError: unhashable type: 'dict'\n"
-  }
- ],
- "review_reason": "QA FAIL: characters_3d 5, combat 4.5, camera 5, lighting 5.5, mobile 6.5, commentary 6.5, voice 6.5, subtitles 6.5, editing 6",
- "copyright": "PENDING_MARK"
+ "created_utc": "2026-12-19T14:50:41Z",
+ "updated_utc": "2026-12-19T14:50:41Z"
 }

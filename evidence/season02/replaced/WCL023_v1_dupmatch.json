@@ -1,0 +1,157 @@
+{
+ "ep": "WCL023",
+ "game": "WCH1927_G11",
+ "status": "REVIEW",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T08:38:51Z",
+   "finished_utc": "2026-12-19T08:38:51Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "472df3015dce20f5ac8cd7e6310e63fd17c232fe9b7fc70da5c5c2c9c64b27eb",
+    "moves_sha256": "2ef76375f2a9790a8af1c574fa23cb4170e88ecd8c25ece4e6ca4b3494e1a952",
+    "plies": 132,
+    "legal": true,
+    "verification_level": "single_source",
+    "primary_source": "pgnmentor:WorldChamp1927.pgn",
+    "cross_checks": [],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "Q7/5p1k/6p1/7p/4Q2P/6PK/8/5qq1 w - - 3 67",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 268.4
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T08:38:51Z",
+   "finished_utc": "2026-12-19T08:59:41Z",
+   "wall_s": 1249.9,
+   "done": true,
+   "result": {
+    "duration_s": 2170.801,
+    "lines": 283,
+    "words": 6046,
+    "extended": [],
+    "outro_audit_fixes": 5,
+    "fact_audit_fixes": 1,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 1.2438016,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      45,
+      65,
+      77,
+      87,
+      96,
+      112,
+      122,
+      130
+     ],
+     "target_s": 2340.0,
+     "nonspeech_s": 570.9,
+     "target_words": 7936,
+     "planned_s": 2170.801
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 132,
+     "duration": 2170.801,
+     "battle_shots": 693,
+     "arrows": 16
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T08:59:41Z",
+   "finished_utc": "2026-12-19T10:32:27Z",
+   "wall_s": 5565.7,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL023/WCL023_MASTER_1080p.mp4",
+    "battle_wall_s": 3714.0,
+    "ui_wall_s": 1027.7,
+    "composite_wall_s": 583.2,
+    "bytes": 820648044,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T10:32:27Z",
+   "finished_utc": "2026-12-19T10:55:00Z",
+   "wall_s": 1353.9,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 6.53,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "mobile",
+     "commentary",
+     "subtitles",
+     "history",
+     "editing",
+     "mean"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL023_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 5,
+     "combat": 4,
+     "camera": 4.5,
+     "lighting": 5,
+     "match_info": 8,
+     "composition": 7,
+     "mobile": 6,
+     "commentary": 6.5,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 7.5,
+     "history": 5.0,
+     "engine": 7,
+     "editing": 5.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T10:55:00Z",
+   "finished_utc": "2026-12-19T11:08:29Z",
+   "wall_s": 808.6,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL023",
+    "duration_s": 2170.83,
+    "files": 14,
+    "master_sha256": "5195529f8652ca4a27609a2ce4667380909473b0d0f56df6af7317c4e22731c7",
+    "chapters": 12,
+    "seo_title": "Capablanca vs Alekhine 1927 ván 11: Thời khắc quyết định trên bàn cờ"
+   }
+  }
+ },
+ "created_utc": "2026-12-19T08:38:51Z",
+ "updated_utc": "2026-12-19T11:08:29Z",
+ "review_reason": "QA FAIL: characters_3d 5, combat 4, camera 4.5, lighting 5, mobile 6, commentary 6.5, subtitles 7.5, history 5.0, editing 5.5",
+ "copyright": "PENDING_MARK"
+}
