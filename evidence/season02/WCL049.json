@@ -1,7 +1,7 @@
 {
  "ep": "WCL049",
  "game": "URS1959_PETNEZ",
- "status": "RENDERED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T16:10:37Z",
@@ -91,9 +91,61 @@
   },
   "qa": {
    "started_utc": "2026-12-19T17:15:46Z",
-   "done": false
+   "finished_utc": "2026-12-19T17:28:17Z",
+   "wall_s": 750.2,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 6.7,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "mobile",
+     "subtitles",
+     "history",
+     "editing",
+     "mean"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL049_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 5.5,
+     "combat": 4,
+     "camera": 4.5,
+     "lighting": 5.5,
+     "match_info": 7.5,
+     "composition": 7,
+     "mobile": 6,
+     "commentary": 7,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": 7.5,
+     "history": 5.0,
+     "engine": 7,
+     "editing": 6
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T17:28:17Z",
+   "finished_utc": "2026-12-19T17:36:19Z",
+   "wall_s": 482.0,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL049",
+    "duration_s": 1230.77,
+    "files": 15,
+    "master_sha256": "4d3fb959ab22e768522958ef5032570e51b6335b3b9ce7b9f9db64b49a424cb1",
+    "chapters": 7,
+    "seo_title": "Petrosian vs Nezhmetdinov 1959: Ván cờ Tbilisi và thế Bán Slav D47"
+   }
   }
  },
  "created_utc": "2026-12-19T16:10:37Z",
- "updated_utc": "2026-12-19T17:15:46Z"
+ "updated_utc": "2026-12-19T17:36:19Z",
+ "review_reason": "QA FAIL: characters_3d 5.5, combat 4, camera 4.5, lighting 5.5, mobile 6, subtitles 7.5, history 5.0, editing 6",
+ "copyright": "PENDING_MARK"
 }
