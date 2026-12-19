@@ -1,7 +1,7 @@
 {
  "ep": "WCL035",
  "game": "URS1981_KASBEL",
- "status": "VERIFIED",
+ "status": "RENDERING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T12:39:11Z",
@@ -38,9 +38,53 @@
   },
   "script": {
    "started_utc": "2026-12-19T12:39:11Z",
+   "finished_utc": "2026-12-19T12:59:11Z",
+   "wall_s": 1200.3,
+   "done": true,
+   "result": {
+    "duration_s": 2055.26,
+    "lines": 318,
+    "words": 5670,
+    "extended": [],
+    "outro_audit_fixes": 4,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 1.1241216,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      28,
+      49,
+      58,
+      70,
+      91,
+      99,
+      107,
+      123
+     ],
+     "target_s": 2330.0,
+     "nonspeech_s": 576.5,
+     "target_words": 7866,
+     "planned_s": 2055.26
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 131,
+     "duration": 2055.26,
+     "battle_shots": 664,
+     "arrows": 14
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T12:59:11Z",
    "done": false
   }
  },
  "created_utc": "2026-12-19T12:39:11Z",
- "updated_utc": "2026-12-19T12:39:11Z"
+ "updated_utc": "2026-12-19T12:59:11Z"
 }

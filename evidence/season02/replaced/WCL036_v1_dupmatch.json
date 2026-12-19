@@ -1,0 +1,152 @@
+{
+ "ep": "WCL036",
+ "game": "WCH1985_G24",
+ "status": "REVIEW",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T12:15:47Z",
+   "finished_utc": "2026-12-19T12:15:47Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "18e1d5a8a049f49314c436cbe41064e4e8f230d58c471ff5bc57cad33211d2fa",
+    "moves_sha256": "89e1e016b6507077a119ee13ceec55562110a513ecbf4e6c04957861d45b3b63",
+    "plies": 84,
+    "legal": true,
+    "verification_level": "single_source",
+    "primary_source": "pgnmentor:WorldChamp1985.pgn",
+    "cross_checks": [],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "4r2k/q5bp/4R3/4P1P1/P1Qn3R/2N5/1r4KP/8 w - - 1 43",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": false,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 117.5
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T12:15:47Z",
+   "finished_utc": "2026-12-19T12:29:28Z",
+   "wall_s": 821.1,
+   "done": true,
+   "result": {
+    "duration_s": 1358.109,
+    "lines": 207,
+    "words": 3857,
+    "extended": [],
+    "outro_audit_fixes": 3,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.791136,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      32,
+      64,
+      72,
+      82
+     ],
+     "target_s": 1620.0,
+     "nonspeech_s": 343.4,
+     "target_words": 5726,
+     "planned_s": 1358.109
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 84,
+     "duration": 1358.109,
+     "battle_shots": 439,
+     "arrows": 10
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T12:29:28Z",
+   "finished_utc": "2026-12-19T13:25:31Z",
+   "wall_s": 3363.1,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL036/WCL036_MASTER_1080p.mp4",
+    "battle_wall_s": 2272.6,
+    "ui_wall_s": 606.1,
+    "composite_wall_s": 339.7,
+    "bytes": 436268236,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T13:25:31Z",
+   "finished_utc": "2026-12-19T13:40:10Z",
+   "wall_s": 879.0,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 6.83,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "mobile",
+     "subtitles",
+     "history",
+     "editing",
+     "mean"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL036_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 5.5,
+     "combat": 4.5,
+     "camera": 5,
+     "lighting": 5.5,
+     "match_info": 8,
+     "composition": 7.5,
+     "mobile": 6.5,
+     "commentary": 7,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 7.5,
+     "history": 5.0,
+     "engine": 7.5,
+     "editing": 6
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T13:40:10Z",
+   "finished_utc": "2026-12-19T13:48:23Z",
+   "wall_s": 492.5,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL036",
+    "duration_s": 1358.13,
+    "files": 14,
+    "master_sha256": "19d4869f622eb6fdc1b283fc4166c40457628e43a0dc2431809b883bc6257af5",
+    "chapters": 8,
+    "seo_title": "Karpov vs Kasparov 1985 ván 24: Thời khắc quyết định ngai vàng"
+   }
+  }
+ },
+ "created_utc": "2026-12-19T12:15:47Z",
+ "updated_utc": "2026-12-19T13:48:23Z",
+ "review_reason": "QA FAIL: characters_3d 5.5, combat 4.5, camera 5, lighting 5.5, mobile 6.5, subtitles 7.5, history 5.0, editing 6",
+ "copyright": "PENDING_MARK"
+}
