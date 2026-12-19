@@ -81,7 +81,8 @@ def vi_move(p: dict) -> str:
     else:
         s = f"{pc} {m['from']} lên {m['to']}"
     if p.get("promotion"):
-        s += f", phong cấp thành {NAME_VI[p['promotion']]}"
+        pr = p["promotion"]
+        s += f", phong cấp thành {NAME_VI[pr['type'] if isinstance(pr, dict) else pr]}"
     if p.get("mate"):
         s += " — chiếu hết!"
     elif p.get("check"):
