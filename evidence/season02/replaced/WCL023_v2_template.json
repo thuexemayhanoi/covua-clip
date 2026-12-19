@@ -1,7 +1,7 @@
 {
  "ep": "WCL023",
  "game": "WCH1929_G8",
- "status": "RENDERED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T14:28:11Z",
@@ -161,16 +161,65 @@
   },
   "qa": {
    "started_utc": "2026-12-19T15:34:28Z",
-   "done": false
+   "finished_utc": "2026-12-19T15:44:04Z",
+   "wall_s": 576.3,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.0,
+    "failed": [
+     "combat",
+     "camera",
+     "mobile",
+     "commentary",
+     "history",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL023_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 6,
+     "combat": 5.5,
+     "camera": 5.5,
+     "lighting": 6.5,
+     "match_info": 7.5,
+     "composition": 7.5,
+     "mobile": 6.5,
+     "commentary": 6,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8,
+     "history": 5.0,
+     "engine": 7.5,
+     "editing": 6
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T15:44:04Z",
+   "finished_utc": "2026-12-19T15:46:17Z",
+   "wall_s": 133.5,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL023",
+    "duration_s": 965.43,
+    "files": 13,
+    "master_sha256": "2bb0399d9764da2d4c3cf11f813b2f8a9104571d240d2bb61f1e2dad27aaf52d",
+    "chapters": 5,
+    "seo_title": "Bogoljubow – Alekhine 1929: Ván 8 và nước chiếu hết duy nhất trong lịch sử"
+   }
   }
  },
  "created_utc": "2026-12-19T14:28:11Z",
- "updated_utc": "2026-12-19T15:34:28Z",
+ "updated_utc": "2026-12-19T15:46:17Z",
  "errors": [
   {
    "utc": "2026-12-19T14:30:51Z",
    "error": "BudgetExceeded: budget 5.00 USD, spent 23.9311, worst-case next call 0.3310",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 791, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 155, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 791, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 254, in script\n    fa = audit_facts(ep, c)     # script written just now: check, then re-plan so the voice uses the fixed lines\n  File \"/home/user/covua-clip/season01/run.py\", line 407, in audit_facts\n    data, r = cc.ask_json(\"fact_check\", FACT_SYSTEM, \"MOVES:\\n\" + \"\\n\".join(ply_facts(an)) +\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          \"\\n\\nLINES:\\n\" + json.dumps(lines, ensure_ascii=False), AUDIT_SCHEMA,\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          model=\"claude-sonnet-5-5\", max_tokens=32000, effort=\"high\", label=f\"fact_audit:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 242, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 188, in ask\n    raise BudgetExceeded(f\"budget {budget_usd():.2f} USD, spent {spent_usd():.4f}, \"\n                         f\"worst-case next call {worst:.4f}\")\ncommentary.claude_client.BudgetExceeded: budget 5.00 USD, spent 23.9311, worst-case next call 0.3310\n"
   }
- ]
+ ],
+ "review_reason": "QA FAIL: combat 5.5, camera 5.5, mobile 6.5, commentary 6, history 5.0, editing 6",
+ "copyright": "PENDING_MARK"
 }
