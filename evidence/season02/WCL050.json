@@ -1,0 +1,55 @@
+{
+ "ep": "WCL050",
+ "game": "WCH1990_G2",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T17:04:59Z",
+   "finished_utc": "2026-12-19T17:04:59Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "af2efb8ab6c42a14051f2d22ea5dffe81fd8c174b28f3d56ab9d8a136dc04665",
+    "moves_sha256": "bb19e04eeb10069624302d6a7489c2d04a15e515124e3944901d3655f154a63b",
+    "plies": 87,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "pgnmentor:WorldChamp1990.pgn",
+    "cross_checks": [
+     {
+      "status": "identical",
+      "common_plies": 87,
+      "reference_plies": 87,
+      "other_plies": 87,
+      "first_divergence_ply": null,
+      "source": "wikipedia:World_Chess_Championship_1990"
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "6n1/4n2k/R5p1/p3P3/8/7P/1P1q2P1/1B3Q1K b - - 4 44",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 673.1
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T17:05:04Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-19T17:04:59Z",
+ "updated_utc": "2026-12-19T17:05:04Z"
+}
