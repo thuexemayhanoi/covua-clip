@@ -1,0 +1,96 @@
+{
+ "ep": "WCL029",
+ "game": "URS1960_SPABRO",
+ "status": "RENDERING",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T08:15:02Z",
+   "finished_utc": "2026-12-19T08:15:02Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "941f4d48cb33b62279aa3c7fbac81d53653bc249165e42dd458c3aab3668e63e",
+    "moves_sha256": "a1d917d3a7d4c6371b5f57078b0e34a3d991780a97017bdc8fa9ca2c87a25da0",
+    "plies": 45,
+    "legal": true,
+    "verification_level": "single_source",
+    "primary_source": "pgnmentor:SovietChamp1960.pgn",
+    "cross_checks": [],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "r3rn2/ppp1q1pk/7p/2P1N3/3PQ3/1B6/PP4PP/5RK1 b - - 2 23",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 140.3
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T08:34:34Z",
+   "finished_utc": "2026-12-19T08:34:37Z",
+   "wall_s": 3.2,
+   "done": true,
+   "result": {
+    "duration_s": 1312.509,
+    "lines": 220,
+    "words": 4131,
+    "extended": [],
+    "outro_audit_fixes": 5,
+    "fact_audit_fixes": 6,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.441468,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      22,
+      31
+     ],
+     "target_s": 1200.0,
+     "nonspeech_s": 200.3,
+     "target_words": 4483,
+     "planned_s": 1312.509
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 45,
+     "duration": 1312.509,
+     "battle_shots": 380,
+     "arrows": 8
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T08:34:37Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-19T08:15:02Z",
+ "updated_utc": "2026-12-19T08:34:37Z",
+ "errors": [
+  {
+   "utc": "2026-12-19T08:28:46Z",
+   "error": "TypeError: unhashable type: 'dict'",
+   "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 790, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 155, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 790, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 276, in script\n    built = B.build(ep_dir, c[\"game\"], c[\"meta\"], theme=\"v31_sage\", ui_version=\"3.1\")\n  File \"/home/user/covua-clip/cinematic_engine/broadcast.py\", line 655, in build\n    events = move_events(ep, an, game_id, by_ply)\n  File \"/home/user/covua-clip/cinematic_engine/broadcast.py\", line 151, in move_events\n    \"highlight_t0\": round(p[\"t0\"], 3), \"anims\": anims, \"vi\": vi_move(p),\n                                                             ~~~~~~~^^^\n  File \"/home/user/covua-clip/cinematic_engine/broadcast.py\", line 84, in vi_move\n    s += f\", phong cấp thành {NAME_VI[p['promotion']]}\"\n                              ~~~~~~~^^^^^^^^^^^^^^^^\nTypeError: unhashable type: 'dict'\n"
+  },
+  {
+   "utc": "2026-12-19T08:30:18Z",
+   "error": "TypeError: '<' not supported between instances of 'NoneType' and 'str'",
+   "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 790, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 155, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 790, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 276, in script\n    built = B.build(ep_dir, c[\"game\"], c[\"meta\"], theme=\"v31_sage\", ui_version=\"3.1\")\n  File \"/home/user/covua-clip/cinematic_engine/broadcast.py\", line 683, in build\n    bp = battle_plan(ep, events, meta.get(\"env3d\"))\n  File \"/home/user/covua-clip/cinematic_engine/broadcast.py\", line 501, in battle_plan\n    b.update(width=w, height=h, aspect=\"battle\", noHud=True, coords=\"none\", shots=battle_shots(ep, events),\n                                                                                  ~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/home/user/covua-clip/cinematic_engine/broadcast.py\", line 231, in battle_shots\n    army = sorted((x for x in ep[\"pieces\"] if x[\"color\"] == side and x[\"type\"] != \"p\"),\n                  key=lambda x: (\"kqnbr\".index(x[\"type\"]), x[\"square\"]))\nTypeError: '<' not supported between instances of 'NoneType' and 'str'\n"
+  }
+ ]
+}
