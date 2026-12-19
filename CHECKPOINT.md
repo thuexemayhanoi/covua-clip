@@ -216,3 +216,9 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - Thêm cổng SHA-256/ledger trước QA Autopilot và CLI mark/decode/lookup/compare. Xem COPYRIGHT-GUARD.md.
 - Kiểm thử cục bộ 4/4 PASS: dọc/ngang + nén/scale; registry/không ghi đè; V2 mux segment cache; V3 composite + bảo toàn packet audio/phụ đề. Kiểm riêng config thật PASS.
 - Chưa chạy render tập V3.1 đầy đủ hoặc kiểm upload/download YouTube; không sửa điểm QA phim đã có. Doctor trên snapshot cục bộ thiếu engine/Chromium/TTS và một số thư viện; chỉ kiểm thử watermark/FFmpeg, không gọi API. Không đăng video.
+
+## SEO đủ 50 trận (2026-12-19)
+- `season02/seo50_pack.py` gom SRT + thumbnail JPG + SEO JSON cho WCL001–WCL050 vào `work/seo50/` (không commit). Mỗi trận là một video trọn vẹn: chapters, phụ đề và metadata tính trên toàn bộ video, không theo các phần đã cắt để gửi trong chat.
+- Đã xoá mã nội bộ WCLxxx khỏi tiêu đề, mô tả và hashtag. Metadata ghi `full_video: true`, trạng thái REVIEW, CVW1 PENDING_MARK.
+- Drive: thư mục "HUYỀN THOẠI KỲ ĐÀI THẾ GIỚI – SEO ĐỦ 50 TRẬN" (1IBZq1JyaOhKGxEiscZgNsJcUXH0TkOi5): SRT/THUMBNAIL/SEO_JSON mỗi thư mục 50 file. Sheet danh mục 1a3rB4A6-VO4ybfZ-C7HqE4gGz6c6onAmxsDHF_fmCYI gồm 2 tab: SEO_50_TRAN (có link file) và SEO_CHI_TIET.
+- Chạy lại: `python3 season02/seo50_pack.py`.
