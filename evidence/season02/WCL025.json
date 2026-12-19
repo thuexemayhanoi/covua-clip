@@ -1,15 +1,48 @@
 {
  "ep": "WCL025",
  "game": "WCH1954_G12",
- "status": "RESEARCH",
+ "status": "VERIFIED",
  "stages": {
   "verify": {
-   "started_utc": "2026-12-19T08:25:56Z",
+   "started_utc": "2026-12-19T08:27:56Z",
+   "finished_utc": "2026-12-19T08:27:56Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "cc749003d2affbf66ba85b1452442d953e8d7f9add121df1fc6a12e40dcd0a7d",
+    "moves_sha256": "361da204a42014b2e511595967d0cd0600659af50ec8d8b8c535672f30bef234",
+    "plies": 75,
+    "legal": true,
+    "verification_level": "single_source",
+    "primary_source": "pgnmentor:WorldChamp1954.pgn",
+    "cross_checks": [],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "8/pp4pk/8/8/P4rR1/5B2/1P3K1P/8 b - - 3 38",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 145.9
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T08:27:56Z",
    "done": false
   }
  },
  "created_utc": "2026-12-19T08:25:56Z",
- "updated_utc": "2026-12-19T08:25:56Z",
+ "updated_utc": "2026-12-19T08:27:56Z",
  "errors": [
   {
    "utc": "2026-12-19T08:25:56Z",
