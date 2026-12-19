@@ -1,15 +1,94 @@
 {
  "ep": "WCL028",
  "game": "URS1958_SPATAL",
- "status": "RESEARCH",
+ "status": "RENDERING",
  "stages": {
   "verify": {
-   "started_utc": "2026-12-19T08:25:56Z",
+   "started_utc": "2026-12-19T12:28:18Z",
+   "finished_utc": "2026-12-19T12:28:18Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "21dc2909263bcd641132401d4479c9f8600b63d2c937b635202c762e9bb74e2d",
+    "moves_sha256": "3d8796c83862077995221da35cef4bfe76d7ab5993a90de210d3069677d694ca",
+    "plies": 146,
+    "legal": true,
+    "verification_level": "single_source",
+    "primary_source": "pgnmentor:SovietChamp1958.pgn",
+    "cross_checks": [],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "2Q5/8/6p1/3p1p1p/3PqPkP/5RP1/6K1/7r w - - 0 74",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 465.9
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T12:29:36Z",
+   "finished_utc": "2026-12-19T12:45:22Z",
+   "wall_s": 946.7,
+   "done": true,
+   "result": {
+    "duration_s": 2071.06,
+    "lines": 324,
+    "words": 5109,
+    "extended": [],
+    "outro_audit_fixes": 2,
+    "fact_audit_fixes": 6,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.759208,
+     "cached": false
+    },
+    "issues_final": 1,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      9,
+      28,
+      40,
+      61,
+      71,
+      80,
+      90,
+      102,
+      122,
+      131
+     ],
+     "target_s": 2600.0,
+     "nonspeech_s": 658.0,
+     "target_words": 8711,
+     "planned_s": 2071.06
+    },
+    "dropped_lines": 2,
+    "built": {
+     "events": 146,
+     "duration": 2071.06,
+     "battle_shots": 695,
+     "arrows": 18
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T12:45:22Z",
    "done": false
   }
  },
  "created_utc": "2026-12-19T08:25:56Z",
- "updated_utc": "2026-12-19T08:25:56Z",
+ "updated_utc": "2026-12-19T12:45:22Z",
  "errors": [
   {
    "utc": "2026-12-19T08:25:56Z",

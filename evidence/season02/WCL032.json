@@ -1,0 +1,155 @@
+{
+ "ep": "WCL032",
+ "game": "WCH1972_G3",
+ "status": "REVIEW",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T10:23:22Z",
+   "finished_utc": "2026-12-19T10:23:22Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "bd83cc6a3b3f10a0bc93699db50024182fc6dfc26bac6b08626d24ca90a7a87b",
+    "moves_sha256": "329a64d582b644a11b90353f31ddbb0ca016e69e5d9049a49e8cfb451078f9b9",
+    "plies": 82,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "pgnmentor:WorldChamp1972.pgn",
+    "cross_checks": [
+     {
+      "status": "identical",
+      "common_plies": 82,
+      "reference_plies": 82,
+      "other_plies": 82,
+      "first_divergence_ply": null,
+      "source": "wikipedia:World_Chess_Championship_1972"
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "6k1/5p2/3p4/1p1P3p/1PpQ2p1/1q1b2P1/4KP1P/2B5 w - - 14 42",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 80.8
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T10:23:22Z",
+   "finished_utc": "2026-12-19T10:36:18Z",
+   "wall_s": 776.4,
+   "done": true,
+   "result": {
+    "duration_s": 1316.669,
+    "lines": 218,
+    "words": 3689,
+    "extended": [],
+    "outro_audit_fixes": 4,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.706884,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      24,
+      68
+     ],
+     "target_s": 1480.0,
+     "nonspeech_s": 319.2,
+     "target_words": 5207,
+     "planned_s": 1316.669
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 82,
+     "duration": 1316.669,
+     "battle_shots": 423,
+     "arrows": 10
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T11:11:14Z",
+   "finished_utc": "2026-12-19T11:29:44Z",
+   "wall_s": 1110.7,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL032/WCL032_MASTER_1080p.mp4",
+    "battle_wall_s": 192.8,
+    "ui_wall_s": 586.9,
+    "composite_wall_s": 326.4,
+    "bytes": 411193599,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T11:29:44Z",
+   "finished_utc": "2026-12-19T11:44:39Z",
+   "wall_s": 894.7,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.33,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "mobile",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL032_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 5.5,
+     "combat": 5,
+     "camera": 5.5,
+     "lighting": 6.5,
+     "match_info": 8.5,
+     "composition": 7.5,
+     "mobile": 6.5,
+     "commentary": 7,
+     "sound": 10.0,
+     "voice": 8.5,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 6
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T11:44:39Z",
+   "finished_utc": "2026-12-19T11:47:41Z",
+   "wall_s": 181.7,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL032",
+    "duration_s": 1316.7,
+    "files": 13,
+    "master_sha256": "bd60bf9c56fa341dc2f8e5e84585685e58a4ff606353fbc0fbec860c4957a409",
+    "chapters": 6,
+    "seo_title": "Spassky vs Fischer 1972 ván 3: Khai cuộc A77 và thời khắc nước 34"
+   }
+  }
+ },
+ "created_utc": "2026-12-19T10:23:22Z",
+ "updated_utc": "2026-12-19T11:47:41Z",
+ "review_reason": "QA FAIL: characters_3d 5.5, combat 5, camera 5.5, mobile 6.5, editing 6",
+ "copyright": "PENDING_MARK"
+}

@@ -1,7 +1,7 @@
 {
  "ep": "WCL024",
  "game": "WCH1937_G25",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T10:44:38Z",
@@ -78,9 +78,74 @@
   },
   "render": {
    "started_utc": "2026-12-19T11:11:22Z",
-   "done": false
+   "finished_utc": "2026-12-19T11:53:12Z",
+   "wall_s": 2509.5,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL024/WCL024_MASTER_1080p.mp4",
+    "battle_wall_s": 1553.5,
+    "ui_wall_s": 614.5,
+    "composite_wall_s": 336.7,
+    "bytes": 440189013,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T11:53:12Z",
+   "finished_utc": "2026-12-19T12:07:24Z",
+   "wall_s": 852.3,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.09,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "mobile",
+     "commentary",
+     "history",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL024_v3.json",
+    "scores": {
+     "board_2d": 8.4,
+     "characters_3d": 5.8,
+     "combat": 5.3,
+     "camera": 5.7,
+     "lighting": 5.6,
+     "match_info": 8.2,
+     "composition": 7.4,
+     "mobile": 6.8,
+     "commentary": 6.9,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8.0,
+     "history": 5.0,
+     "engine": 7.4,
+     "editing": 6.3
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T12:07:24Z",
+   "finished_utc": "2026-12-19T12:15:47Z",
+   "wall_s": 502.9,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL024",
+    "duration_s": 1362.3,
+    "files": 14,
+    "master_sha256": "8447ba7c4d76f2d3e8e3b8edf0f1e06b43babeeff64496baab548ca33aeebb18",
+    "chapters": 7,
+    "seo_title": "Euwe vs Alekhine 1937 ván 25: Phòng thủ Nimzo-Ấn và ba thời khắc quyết định"
+   }
   }
  },
  "created_utc": "2026-12-19T10:44:38Z",
- "updated_utc": "2026-12-19T11:11:22Z"
+ "updated_utc": "2026-12-19T12:15:47Z",
+ "review_reason": "QA FAIL: characters_3d 5.8, combat 5.3, camera 5.7, lighting 5.6, mobile 6.8, commentary 6.9, history 5.0, editing 6.3",
+ "copyright": "PENDING_MARK"
 }
