@@ -1,7 +1,7 @@
 {
  "ep": "WCL023",
  "game": "WCH1927_G11",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T08:38:51Z",
@@ -82,9 +82,65 @@
   },
   "render": {
    "started_utc": "2026-12-19T08:59:41Z",
+   "finished_utc": "2026-12-19T10:32:27Z",
+   "wall_s": 5565.7,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL023/WCL023_MASTER_1080p.mp4",
+    "battle_wall_s": 3714.0,
+    "ui_wall_s": 1027.7,
+    "composite_wall_s": 583.2,
+    "bytes": 820648044,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T10:32:27Z",
+   "finished_utc": "2026-12-19T10:55:00Z",
+   "wall_s": 1353.9,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 6.53,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "mobile",
+     "commentary",
+     "subtitles",
+     "history",
+     "editing",
+     "mean"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL023_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 5,
+     "combat": 4,
+     "camera": 4.5,
+     "lighting": 5,
+     "match_info": 8,
+     "composition": 7,
+     "mobile": 6,
+     "commentary": 6.5,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 7.5,
+     "history": 5.0,
+     "engine": 7,
+     "editing": 5.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T10:55:00Z",
    "done": false
   }
  },
  "created_utc": "2026-12-19T08:38:51Z",
- "updated_utc": "2026-12-19T08:59:41Z"
+ "updated_utc": "2026-12-19T10:55:00Z",
+ "review_reason": "QA FAIL: characters_3d 5, combat 4, camera 4.5, lighting 5, mobile 6, commentary 6.5, subtitles 7.5, history 5.0, editing 5.5"
 }
