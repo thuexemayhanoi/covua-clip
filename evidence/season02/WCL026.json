@@ -1,0 +1,152 @@
+{
+ "ep": "WCL026",
+ "game": "URS1957_TALPET",
+ "status": "REVIEW",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T11:19:39Z",
+   "finished_utc": "2026-12-19T11:19:39Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "f6a57dfe9b9e13c8b462f4b5face95a00e20dc799d4f60ed82ff16dc9773c6eb",
+    "moves_sha256": "d478c8101dd727a32043ac5f1412e82a56582da7b30cc1c1a05625e686bad1ba",
+    "plies": 101,
+    "legal": true,
+    "verification_level": "single_source",
+    "primary_source": "pgnmentor:SovietChamp1957.pgn",
+    "cross_checks": [],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "3Q2Bk/3K3P/6q1/4P3/1P6/8/5P1P/8 b - - 6 51",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 173.3
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T11:19:46Z",
+   "finished_utc": "2026-12-19T11:35:50Z",
+   "wall_s": 963.6,
+   "done": true,
+   "result": {
+    "duration_s": 1658.794,
+    "lines": 254,
+    "words": 4646,
+    "extended": [],
+    "outro_audit_fixes": 5,
+    "fact_audit_fixes": 1,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.9695895999999999,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      11,
+      26,
+      39,
+      57,
+      73,
+      85,
+      95
+     ],
+     "target_s": 1970.0,
+     "nonspeech_s": 450.1,
+     "target_words": 6817,
+     "planned_s": 1658.794
+    },
+    "dropped_lines": 1,
+    "built": {
+     "events": 101,
+     "duration": 1658.794,
+     "battle_shots": 532,
+     "arrows": 14
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T11:35:50Z",
+   "finished_utc": "2026-12-19T12:42:27Z",
+   "wall_s": 3996.9,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL026/WCL026_MASTER_1080p.mp4",
+    "battle_wall_s": 2633.1,
+    "ui_wall_s": 759.6,
+    "composite_wall_s": 437.0,
+    "bytes": 525895007,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T12:42:27Z",
+   "finished_utc": "2026-12-19T13:00:20Z",
+   "wall_s": 1073.4,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.12,
+    "failed": [
+     "camera",
+     "mobile",
+     "commentary",
+     "subtitles",
+     "history",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL026_v3.json",
+    "scores": {
+     "board_2d": 8.4,
+     "characters_3d": 6,
+     "combat": 6,
+     "camera": 5.2,
+     "lighting": 6.3,
+     "match_info": 8.3,
+     "composition": 7.4,
+     "mobile": 6.3,
+     "commentary": 6.8,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 7.6,
+     "history": 5.0,
+     "engine": 7.6,
+     "editing": 6.4
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T13:00:20Z",
+   "finished_utc": "2026-12-19T13:10:54Z",
+   "wall_s": 633.4,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL026",
+    "duration_s": 1658.8,
+    "files": 14,
+    "master_sha256": "50994b7b0482a24eba8d3281ecd9fcf114f06c899ceccf25865c88abdf93ded7",
+    "chapters": 9,
+    "seo_title": "Tal vs Petrosian Moscow 1957: Phòng thủ Pháp và lợi thế đổi tay"
+   }
+  }
+ },
+ "created_utc": "2026-12-19T11:19:39Z",
+ "updated_utc": "2026-12-19T13:10:54Z",
+ "review_reason": "QA FAIL: camera 5.2, mobile 6.3, commentary 6.8, subtitles 7.6, history 5.0, editing 6.4",
+ "copyright": "PENDING_MARK"
+}

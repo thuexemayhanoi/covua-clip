@@ -1,7 +1,7 @@
 {
  "ep": "WCL030",
  "game": "WCH1961_G1",
- "status": "VERIFIED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T11:08:29Z",
@@ -38,9 +38,115 @@
   },
   "script": {
    "started_utc": "2026-12-19T11:08:29Z",
-   "done": false
+   "finished_utc": "2026-12-19T11:21:45Z",
+   "wall_s": 795.7,
+   "done": true,
+   "result": {
+    "duration_s": 1279.534,
+    "lines": 204,
+    "words": 3573,
+    "extended": [],
+    "outro_audit_fixes": 4,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.642068,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      42,
+      59,
+      77
+     ],
+     "target_s": 1530.0,
+     "nonspeech_s": 332.2,
+     "target_words": 5372,
+     "planned_s": 1279.534
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 81,
+     "duration": 1279.534,
+     "battle_shots": 414,
+     "arrows": 10
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T11:21:59Z",
+   "finished_utc": "2026-12-19T12:15:47Z",
+   "wall_s": 3228.5,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL030/WCL030_MASTER_1080p.mp4",
+    "battle_wall_s": 2124.8,
+    "ui_wall_s": 628.2,
+    "composite_wall_s": 335.8,
+    "bytes": 416260644,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T12:15:47Z",
+   "finished_utc": "2026-12-19T12:31:37Z",
+   "wall_s": 950.1,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 6.7,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "mobile",
+     "commentary",
+     "subtitles",
+     "history",
+     "editing",
+     "mean"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL030_v3.json",
+    "scores": {
+     "board_2d": 8.0,
+     "characters_3d": 5.0,
+     "combat": 4.0,
+     "camera": 4.5,
+     "lighting": 5.5,
+     "match_info": 8.0,
+     "composition": 7.5,
+     "mobile": 6.5,
+     "commentary": 6.5,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 7.5,
+     "history": 5.0,
+     "engine": 7.0,
+     "editing": 6.0
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T12:31:37Z",
+   "finished_utc": "2026-12-19T12:39:11Z",
+   "wall_s": 453.4,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL030",
+    "duration_s": 1279.57,
+    "files": 14,
+    "master_sha256": "4a9b04c8d72fa23c7e43296f41f66d7e02ebc2f1ff510735d1ddea03af899751",
+    "chapters": 7,
+    "seo_title": "Botvinnik vs Tal 1961 ván 1: Thế trận Nimzo-Ấn E51 và cuộc tranh ngôi"
+   }
   }
  },
  "created_utc": "2026-12-19T11:08:29Z",
- "updated_utc": "2026-12-19T11:08:29Z"
+ "updated_utc": "2026-12-19T12:39:11Z",
+ "review_reason": "QA FAIL: characters_3d 5.0, combat 4.0, camera 4.5, lighting 5.5, mobile 6.5, commentary 6.5, subtitles 7.5, history 5.0, editing 6.0",
+ "copyright": "PENDING_MARK"
 }

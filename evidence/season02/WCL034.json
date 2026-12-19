@@ -1,0 +1,155 @@
+{
+ "ep": "WCL034",
+ "game": "WCH1981_G9",
+ "status": "REVIEW",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T08:53:44Z",
+   "finished_utc": "2026-12-19T08:53:44Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "bdc789f8c46494a6cd4a806de7e1b6566bc2f51faf99baca40a4f644a7f0bb83",
+    "moves_sha256": "e7a4082b109702eedee99bb1c97bf1cbdaea55951bb0aef7cea2da08a6902416",
+    "plies": 86,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "pgnmentor:WorldChamp1981.pgn",
+    "cross_checks": [
+     {
+      "status": "identical",
+      "common_plies": 86,
+      "reference_plies": 86,
+      "other_plies": 86,
+      "first_divergence_ply": null,
+      "source": "wikipedia:World_Chess_Championship_1981"
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "R7/5p1k/6pp/3qP3/8/6P1/1P1r3P/5Q1K w - - 4 44",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": false,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 86.5
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T11:19:40Z",
+   "finished_utc": "2026-12-19T11:31:38Z",
+   "wall_s": 717.7,
+   "done": true,
+   "result": {
+    "duration_s": 1227.792,
+    "lines": 190,
+    "words": 3233,
+    "extended": [],
+    "outro_audit_fixes": 4,
+    "fact_audit_fixes": 2,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.7111696,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      72,
+      80
+     ],
+     "target_s": 1520.0,
+     "nonspeech_s": 332.4,
+     "target_words": 5327,
+     "planned_s": 1227.792
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 86,
+     "duration": 1227.792,
+     "battle_shots": 405,
+     "arrows": 10
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T11:31:38Z",
+   "finished_utc": "2026-12-19T12:20:02Z",
+   "wall_s": 2903.8,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL034/WCL034_MASTER_1080p.mp4",
+    "battle_wall_s": 1954.7,
+    "ui_wall_s": 528.8,
+    "composite_wall_s": 297.0,
+    "bytes": 389122502,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T12:20:02Z",
+   "finished_utc": "2026-12-19T12:32:20Z",
+   "wall_s": 738.8,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.43,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "commentary",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL034_v3.json",
+    "scores": {
+     "board_2d": 8.4,
+     "characters_3d": 5.5,
+     "combat": 4.5,
+     "camera": 5.5,
+     "lighting": 6,
+     "match_info": 8,
+     "composition": 7.5,
+     "mobile": 7,
+     "commentary": 7,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 8,
+     "editing": 6
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T12:32:20Z",
+   "finished_utc": "2026-12-19T12:35:17Z",
+   "wall_s": 176.1,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL034",
+    "duration_s": 1227.8,
+    "files": 13,
+    "master_sha256": "615fff812d5164b8bd53f816858bbe2e200a65426efb6e8dc873d73fcfdbdea7",
+    "chapters": 6,
+    "seo_title": "Korchnoi vs Karpov Merano 1981 ván 9: Cuộc chiến cột c và d quanh Tốt trung tâm"
+   }
+  }
+ },
+ "created_utc": "2026-12-19T08:53:44Z",
+ "updated_utc": "2026-12-19T12:35:17Z",
+ "review_reason": "QA FAIL: characters_3d 5.5, combat 4.5, camera 5.5, commentary 7, editing 6",
+ "copyright": "PENDING_MARK"
+}
