@@ -1,0 +1,158 @@
+{
+ "ep": "WCL043",
+ "game": "WCH1907_G1",
+ "status": "REVIEW",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T15:56:27Z",
+   "finished_utc": "2026-12-19T15:56:27Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "7a4c5e8dca38782fc9865d9fffacde916cd3b1d6346f21bc37818b9705b1ac29",
+    "moves_sha256": "a1602b37692462e600dd87dc02163d2912ebd1c2f1126b320532464a93be80ee",
+    "plies": 98,
+    "legal": true,
+    "verification_level": "second_source_longer",
+    "primary_source": "pgnmentor:WorldChamp1907.pgn",
+    "cross_checks": [
+     {
+      "status": "longer_than_reference",
+      "common_plies": 98,
+      "reference_plies": 98,
+      "other_plies": 100,
+      "first_divergence_ply": null,
+      "source": "wikipedia:World_Chess_Championship_1907"
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "8/8/p7/P1P4p/2N4P/1p1p1pk1/4b3/4K3 w - - 2 50",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 546.8
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T15:56:27Z",
+   "finished_utc": "2026-12-19T16:10:04Z",
+   "wall_s": 817.0,
+   "done": true,
+   "result": {
+    "duration_s": 1452.985,
+    "lines": 230,
+    "words": 3900,
+    "extended": [],
+    "outro_audit_fixes": 3,
+    "fact_audit_fixes": 1,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.8052775999999999,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      20,
+      28,
+      36,
+      66
+     ],
+     "target_s": 1760.0,
+     "nonspeech_s": 401.2,
+     "target_words": 6095,
+     "planned_s": 1452.985
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 98,
+     "duration": 1452.985,
+     "battle_shots": 477,
+     "arrows": 10
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T16:10:04Z",
+   "finished_utc": "2026-12-19T17:12:34Z",
+   "wall_s": 3749.8,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL043/WCL043_MASTER_1080p.mp4",
+    "battle_wall_s": 2506.7,
+    "ui_wall_s": 617.1,
+    "composite_wall_s": 368.7,
+    "bytes": 561802333,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T17:12:34Z",
+   "finished_utc": "2026-12-19T17:27:09Z",
+   "wall_s": 874.7,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 6.97,
+    "failed": [
+     "combat",
+     "camera",
+     "mobile",
+     "history",
+     "editing",
+     "mean"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL043_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 6,
+     "combat": 5.5,
+     "camera": 5.5,
+     "lighting": 6,
+     "match_info": 7.5,
+     "composition": 7.5,
+     "mobile": 6.5,
+     "commentary": 7,
+     "sound": 10.0,
+     "voice": 8.5,
+     "subtitles": 8,
+     "history": 5.0,
+     "engine": 7.5,
+     "editing": 6
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T17:27:09Z",
+   "finished_utc": "2026-12-19T17:35:48Z",
+   "wall_s": 519.7,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL043",
+    "duration_s": 1453.0,
+    "files": 14,
+    "master_sha256": "d9a808125763dd2eb2e9ae5125988dad72bc7e10c4b2c2697b69017535c39418",
+    "chapters": 7,
+    "seo_title": "WCL043 | Marshall vs Lasker 1907, ván 1: Khai cuộc C65 và thế zugzwang"
+   }
+  }
+ },
+ "created_utc": "2026-12-19T15:56:27Z",
+ "updated_utc": "2026-12-19T17:35:48Z",
+ "review_reason": "QA FAIL: combat 5.5, camera 5.5, mobile 6.5, history 5.0, editing 6",
+ "copyright": "PENDING_MARK"
+}
