@@ -1,7 +1,7 @@
 {
  "ep": "WCL037",
  "game": "WCH1986_G16",
- "status": "RENDERED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T14:38:17Z",
@@ -102,16 +102,63 @@
   },
   "qa": {
    "started_utc": "2026-12-19T15:49:33Z",
-   "done": false
+   "finished_utc": "2026-12-19T16:02:39Z",
+   "wall_s": 786.1,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.5,
+    "failed": [
+     "combat",
+     "mobile",
+     "commentary",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL037_v3.json",
+    "scores": {
+     "board_2d": 8.3,
+     "characters_3d": 6,
+     "combat": 5.3,
+     "camera": 6.3,
+     "lighting": 6,
+     "match_info": 8.2,
+     "composition": 7.6,
+     "mobile": 6.8,
+     "commentary": 7.4,
+     "sound": 10.0,
+     "voice": 8.5,
+     "subtitles": 8.2,
+     "history": 10.0,
+     "engine": 7.7,
+     "editing": 6.2
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T16:02:39Z",
+   "finished_utc": "2026-12-19T16:10:37Z",
+   "wall_s": 477.9,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL037",
+    "duration_s": 1285.2,
+    "files": 14,
+    "master_sha256": "65cc012f985652ca6811f34e3e646e98515f335fe34a8573fd7b8d53875a97bf",
+    "chapters": 9,
+    "seo_title": "Kasparov vs Karpov 1986 ván 16: Thời khắc quyết định trong thế Tây Ban Nha C92"
+   }
   }
  },
  "created_utc": "2026-12-19T08:25:56Z",
- "updated_utc": "2026-12-19T15:49:33Z",
+ "updated_utc": "2026-12-19T16:10:37Z",
  "errors": [
   {
    "utc": "2026-12-19T08:25:56Z",
    "error": "RuntimeError: analysis missing: /home/user/covua-clip/evidence/analysis/WCH1986_G16.json (run season01/analyze_all.sh)",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 789, in run_ep\n    stage(st, \"verify\", \"VERIFIED\", lambda: verify(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 155, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 789, in <lambda>\n    stage(st, \"verify\", \"VERIFIED\", lambda: verify(ep))\n                                            ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 180, in verify\n    raise RuntimeError(f\"analysis missing: {an_p} (run season01/analyze_all.sh)\")\nRuntimeError: analysis missing: /home/user/covua-clip/evidence/analysis/WCH1986_G16.json (run season01/analyze_all.sh)\n"
   }
- ]
+ ],
+ "review_reason": "QA FAIL: combat 5.3, mobile 6.8, commentary 7.4, editing 6.2",
+ "copyright": "PENDING_MARK"
 }
