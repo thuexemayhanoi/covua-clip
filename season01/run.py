@@ -467,12 +467,26 @@ def master_path(ep: str) -> Path:
 def render(ep: str, workers: int) -> dict:
     from cinematic_engine import v3_render as R
     out = master_path(ep)
+    stamp_p = out.with_suffix(".stamp.json")
+    sp = WORK / "episodes" / ep / "script.json"
+    stamp = {"game": by_ep(ep)["game"], "script_sha256": hashlib.sha256(sp.read_bytes()).hexdigest() if sp.exists() else None}
     if out.exists():
-        return {"out": str(out.relative_to(ROOT)), "reused": True}
+        old = json.loads(stamp_p.read_text()) if stamp_p.exists() else None
+        if old == stamp:
+            return {"out": str(out.relative_to(ROOT)), "reused": True}
+        # A master from another game or script (WCL032 S02: the slot changed game, the old master was reused):
+        # set it and its render segments aside, never reuse them.
+        tag = f"stale_{int(time.time())}"
+        out.rename(out.with_name(f"{out.stem}_{tag}.mp4"))
+        if stamp_p.exists():
+            stamp_p.rename(stamp_p.with_name(f"{stamp_p.stem}_{tag}.json"))
+        for d in (WORK / "render").glob(f"{ep}_v3_*"):
+            d.rename(d.with_name(f"{d.name}_{tag}"))
     tmp = WORK / _S["dir"] / "drafts" / f"{ep}_{int(time.time())}.mp4"
     rep = R.run(ep, workers=workers, seg=240, out=tmp, draft=True, composite_preset="faster")
     out.parent.mkdir(parents=True, exist_ok=True)
     shutil.move(str(tmp), out)
+    stamp_p.write_text(json.dumps(stamp))
     lay = rep["layers"]
     return {"out": str(out.relative_to(ROOT)), "battle_wall_s": lay["battle"].get("wall_s"),
             "ui_wall_s": lay["ui"].get("wall_s"), "composite_wall_s": rep["composite"]["wall_s"],
