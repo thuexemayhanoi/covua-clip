@@ -1,0 +1,20 @@
+{
+ "ep": "WCL028",
+ "game": "URS1958_SPATAL",
+ "status": "RESEARCH",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T08:25:56Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-19T08:25:56Z",
+ "updated_utc": "2026-12-19T08:25:56Z",
+ "errors": [
+  {
+   "utc": "2026-12-19T08:25:56Z",
+   "error": "RuntimeError: analysis missing: /home/user/covua-clip/evidence/analysis/URS1958_SPATAL.json (run season01/analyze_all.sh)",
+   "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 789, in run_ep\n    stage(st, \"verify\", \"VERIFIED\", lambda: verify(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 155, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 789, in <lambda>\n    stage(st, \"verify\", \"VERIFIED\", lambda: verify(ep))\n                                            ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 180, in verify\n    raise RuntimeError(f\"analysis missing: {an_p} (run season01/analyze_all.sh)\")\nRuntimeError: analysis missing: /home/user/covua-clip/evidence/analysis/URS1958_SPATAL.json (run season01/analyze_all.sh)\n"
+  }
+ ]
+}
