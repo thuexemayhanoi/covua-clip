@@ -1,7 +1,7 @@
 {
  "ep": "WCL021",
  "game": "WCH1910LS_G10",
- "status": "VERIFIED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T08:34:06Z",
@@ -38,9 +38,115 @@
   },
   "script": {
    "started_utc": "2026-12-19T08:34:06Z",
-   "done": false
+   "finished_utc": "2026-12-19T08:51:05Z",
+   "wall_s": 1018.9,
+   "done": true,
+   "result": {
+    "duration_s": 1949.243,
+    "lines": 278,
+    "words": 5123,
+    "extended": [],
+    "outro_audit_fixes": 1,
+    "fact_audit_fixes": 2,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.8221336,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      34,
+      51,
+      72,
+      84,
+      108,
+      131
+     ],
+     "target_s": 2310.0,
+     "nonspeech_s": 604.0,
+     "target_words": 7652,
+     "planned_s": 1949.243
+    },
+    "dropped_lines": 4,
+    "built": {
+     "events": 141,
+     "duration": 1949.243,
+     "battle_shots": 663,
+     "arrows": 9
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T08:51:05Z",
+   "finished_utc": "2026-12-19T10:12:58Z",
+   "wall_s": 4913.0,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL021/WCL021_MASTER_1080p.mp4",
+    "battle_wall_s": 3323.5,
+    "ui_wall_s": 867.1,
+    "composite_wall_s": 521.2,
+    "bytes": 751814157,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T10:12:58Z",
+   "finished_utc": "2026-12-19T10:32:46Z",
+   "wall_s": 1187.9,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.09,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "mobile",
+     "subtitles",
+     "history",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL021_v3.json",
+    "scores": {
+     "board_2d": 8.3,
+     "characters_3d": 5.8,
+     "combat": 5.8,
+     "camera": 5.8,
+     "lighting": 6,
+     "match_info": 8,
+     "composition": 7.6,
+     "mobile": 6.4,
+     "commentary": 7,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 7.6,
+     "history": 5.0,
+     "engine": 7,
+     "editing": 6.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T10:32:46Z",
+   "finished_utc": "2026-12-19T10:44:38Z",
+   "wall_s": 712.2,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL021",
+    "duration_s": 1949.27,
+    "files": 14,
+    "master_sha256": "7319c3a7e166d20574f37f302f95824a90635d355937f4d71e4d30f555a69b61",
+    "chapters": 10,
+    "seo_title": "Lasker - Schlechter 1910: Ván cuối và những nước đi quyết định"
+   }
   }
  },
  "created_utc": "2026-12-19T08:34:06Z",
- "updated_utc": "2026-12-19T08:34:06Z"
+ "updated_utc": "2026-12-19T10:44:38Z",
+ "review_reason": "QA FAIL: characters_3d 5.8, combat 5.8, camera 5.8, mobile 6.4, subtitles 7.6, history 5.0, editing 6.5",
+ "copyright": "PENDING_MARK"
 }

@@ -1,15 +1,57 @@
 {
  "ep": "WCL027",
  "game": "WCH1958_G1",
- "status": "RESEARCH",
+ "status": "VERIFIED",
  "stages": {
   "verify": {
-   "started_utc": "2026-12-19T08:25:56Z",
+   "started_utc": "2026-12-19T10:17:44Z",
+   "finished_utc": "2026-12-19T10:17:44Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "830ef1f2204c2f77c869fb7cbd72519082707f6c242ee273dcf5757da0f94a81",
+    "moves_sha256": "6a386812cfa78492b28e25cfaacccf9f8734b1ccd125bdec95c520750f604fe6",
+    "plies": 124,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "pgnmentor:WorldChamp1958.pgn",
+    "cross_checks": [
+     {
+      "status": "identical",
+      "common_plies": 124,
+      "reference_plies": 124,
+      "other_plies": 124,
+      "first_divergence_ply": null,
+      "source": "wikipedia:World_Chess_Championship_1958"
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "8/7Q/4pk2/2p1q3/8/7P/1p4P1/7K w - - 0 63",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 128.0
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T10:17:44Z",
    "done": false
   }
  },
  "created_utc": "2026-12-19T08:25:56Z",
- "updated_utc": "2026-12-19T08:25:56Z",
+ "updated_utc": "2026-12-19T10:17:44Z",
  "errors": [
   {
    "utc": "2026-12-19T08:25:56Z",

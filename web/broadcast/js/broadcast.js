@@ -508,7 +508,7 @@ function evalText(ev) {
   if (!ev) return { txt: '—', frac: 0.5 };
   if (ev.mated) return { txt: ev.mated === 'w' ? '# 1-0' : '# 0-1', frac: ev.mated === 'w' ? 1 : 0, mate: 0 };   // mated = side that delivered mate
   if (ev.mate != null) return { txt: (ev.mate > 0 ? '+M' : '−M') + Math.abs(ev.mate), frac: ev.mate > 0 ? 0.985 : 0.015, mate: ev.mate };
-  const cp = ev.cp || 0;
+  const cp = Math.abs(ev.cp || 0) < 5 ? 0 : ev.cp;   // |cp| < 0.05 prints 0.0, never −0.0
   // logarithmic in pawns up to 20: +1 and +3 are clearly apart, and so are +5.7 and +12.5 (a logistic curve
   // squeezes everything above +4 against the end of the bar)
   const p = Math.min(20, Math.abs(cp) / 100);
