@@ -106,6 +106,9 @@ def fact_sheet(an: dict, meta: dict, focus_plies: set[int], max_plain: int = 400
             ev = f"chiếu hết, {'Trắng' if mated == 'w' else 'Đen'} thắng"
         elif wm:
             ev = f"{'Trắng' if wm > 0 else 'Đen'} chiếu hết sau {abs(wm)} nước nữa"
+        elif wcp is not None and abs(wcp) >= 1000:
+            # tablebase and near-mate scores (e.g. -88 pawns) mean nothing read aloud: name the side that is winning
+            ev = f"{'Trắng' if wcp > 0 else 'Đen'} thắng quyết định (không đọc con số)"
         else:
             ev = f"{pawns(wcp):+} tốt (dương = Trắng hơn)" if wcp is not None else "?"
         line = {"ply": p["ply"], "nước": f"{(p['ply'] + 1) // 2}{'.' if p['side'] == 'white' else '...'} {p['san']}", "bên": side,
