@@ -13,6 +13,6 @@
 - Trận đấu nhằm thống nhất hai danh hiệu vô địch thế giới sau 13 năm bị chia tách. — _"The title of World Chess Champion had been split for 13 years"_ (wikipedia:World_Chess_Championship_2006)
 - Topalov thắng các ván 8 và 9 để lần đầu dẫn trước, nhưng Kramnik đáp trả bằng chiến thắng ở ván 10. — _"Topalov won games 8 and 9, taking the lead for the first time, but Kramnik struck back with a win in game 10"_ (wikipedia:World_Chess_Championship_2006)
 - Địa điểm: Elista — _"Elista"_ (wikipedia:World_Chess_Championship_2006)
-- Tỉ số trận sau ván này theo dữ liệu nguồn: Vladimir Kramnik 7 rưỡi, Veselin Topalov 6 rưỡi (dữ liệu tỉ số trong tệp PGN nguồn)
+- Tỉ số trận sau ván này theo dữ liệu nguồn: Vladimir Kramnik 5, Veselin Topalov 5 (dữ liệu tỉ số trong tệp PGN nguồn)
 
 Chỉ dùng biên bản nước đi và dữ kiện; không dùng lời bình, hình ảnh, âm thanh hay đồ họa của bên thứ ba. Lời bình, hình, nhạc và hiệu ứng do phim trường tự tạo. Đấu trường 3D là bối cảnh hư cấu minh họa.

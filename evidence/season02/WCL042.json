@@ -46,20 +46,20 @@
    }
   },
   "script": {
-   "started_utc": "2026-12-19T11:47:41Z",
-   "finished_utc": "2026-12-19T12:01:54Z",
-   "wall_s": 853.0,
+   "started_utc": "2026-12-19T18:17:20Z",
+   "finished_utc": "2026-12-19T18:30:57Z",
+   "wall_s": 817.7,
    "done": true,
    "result": {
-    "duration_s": 1485.125,
-    "lines": 239,
-    "words": 4284,
+    "duration_s": 1373.635,
+    "lines": 216,
+    "words": 3832,
     "extended": [],
-    "outro_audit_fixes": 4,
-    "fact_audit_fixes": 1,
+    "outro_audit_fixes": 2,
+    "fact_audit_fixes": 2,
     "script_source": {
      "model": "claude-opus-5-5",
-     "cost_usd": 0.790568,
+     "cost_usd": 0.803008,
      "cached": false
     },
     "issues_final": 0,
@@ -74,89 +74,83 @@
      "target_s": 1630.0,
      "nonspeech_s": 356.0,
      "target_words": 5715,
-     "planned_s": 1485.125
+     "planned_s": 1373.635
     },
     "dropped_lines": 1,
     "built": {
      "events": 85,
-     "duration": 1485.125,
-     "battle_shots": 470,
+     "duration": 1373.635,
+     "battle_shots": 438,
      "arrows": 8
     }
    }
   },
   "render": {
-   "started_utc": "2026-12-19T12:01:54Z",
-   "finished_utc": "2026-12-19T13:01:46Z",
-   "wall_s": 3592.5,
+   "started_utc": "2026-12-19T18:30:57Z",
+   "finished_utc": "2026-12-19T19:26:24Z",
+   "wall_s": 3326.8,
    "done": true,
    "result": {
     "out": "out/WORLD_CHESS_LEGENDS_S02/WCL042/WCL042_MASTER_1080p.mp4",
-    "battle_wall_s": 2400.5,
-    "ui_wall_s": 669.0,
-    "composite_wall_s": 368.1,
-    "bytes": 474957415,
+    "battle_wall_s": 2253.8,
+    "ui_wall_s": 595.3,
+    "composite_wall_s": 332.1,
+    "bytes": 443992269,
     "draft_unmarked": true
    }
   },
   "qa": {
-   "started_utc": "2026-12-19T13:01:46Z",
-   "finished_utc": "2026-12-19T13:18:29Z",
-   "wall_s": 1003.3,
+   "started_utc": "2026-12-19T19:26:24Z",
+   "finished_utc": "2026-12-19T19:40:58Z",
+   "wall_s": 873.5,
    "done": true,
    "result": {
     "verdict": "FAIL",
-    "mean": 6.55,
+    "mean": 7.17,
     "failed": [
-     "characters_3d",
      "combat",
      "camera",
-     "mobile",
-     "commentary",
-     "sound",
-     "subtitles",
      "history",
-     "editing",
-     "mean"
+     "editing"
     ],
     "unchecked": [],
     "report": "evidence/qa/WCL042_v3.json",
     "scores": {
      "board_2d": 8,
-     "characters_3d": 5,
-     "combat": 4.5,
-     "camera": 4.5,
+     "characters_3d": 6,
+     "combat": 5.5,
+     "camera": 5.5,
      "lighting": 6,
      "match_info": 8,
      "composition": 7.5,
-     "mobile": 6.5,
-     "commentary": 5,
-     "sound": 9.25,
-     "voice": 9.0,
-     "subtitles": 6.5,
+     "mobile": 7,
+     "commentary": 7.5,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8,
      "history": 5.0,
-     "engine": 7.5,
+     "engine": 8,
      "editing": 6
     }
    }
   },
   "deliver": {
-   "started_utc": "2026-12-19T13:18:29Z",
-   "finished_utc": "2026-12-19T13:27:13Z",
-   "wall_s": 523.2,
+   "started_utc": "2026-12-19T19:40:58Z",
+   "finished_utc": "2026-12-19T19:48:59Z",
+   "wall_s": 481.6,
    "done": true,
    "result": {
     "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL042",
-    "duration_s": 1485.13,
-    "files": 14,
-    "master_sha256": "25409377f2e264cb9da22811922b192988a2f0bfc0d7d8abcdd8318ea6b8c1a7",
+    "duration_s": 1373.67,
+    "files": 15,
+    "master_sha256": "683a6f1418f3dc41479b9c6f6924c6a14a4bd12fa62eeb5f0b8458ce9f29c8e2",
     "chapters": 7,
-    "seo_title": "Kramnik đối đầu Topalov ván 10 năm 2006: thế Catalan E08 và thời khắc quyết định"
+    "seo_title": "Kramnik vs Topalov 2006 Ván 10: Thời Khắc Quyết Định Trong Trận Thống Nhất"
    }
   }
  },
  "created_utc": "2026-12-19T11:47:41Z",
- "updated_utc": "2026-12-19T13:27:13Z",
- "review_reason": "QA FAIL: characters_3d 5, combat 4.5, camera 4.5, mobile 6.5, commentary 5, sound 9.25, subtitles 6.5, history 5.0, editing 6",
- "copyright": "PENDING_MARK"
+ "updated_utc": "2026-12-19T19:48:59Z",
+ "copyright": "PENDING_MARK",
+ "review_reason": "QA FAIL: combat 5.5, camera 5.5, history 5.0, editing 6"
 }
