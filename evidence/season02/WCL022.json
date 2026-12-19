@@ -1,7 +1,7 @@
 {
  "ep": "WCL022",
  "game": "WCH1910LJ_G8",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T08:30:47Z",
@@ -84,9 +84,76 @@
   },
   "render": {
    "started_utc": "2026-12-19T08:55:32Z",
-   "done": false
+   "finished_utc": "2026-12-19T10:36:20Z",
+   "wall_s": 6047.9,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL022/WCL022_MASTER_1080p.mp4",
+    "battle_wall_s": 3911.9,
+    "ui_wall_s": 1239.6,
+    "composite_wall_s": 629.9,
+    "bytes": 799347116,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T10:36:20Z",
+   "finished_utc": "2026-12-19T11:05:27Z",
+   "wall_s": 1747.4,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 6.63,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "mobile",
+     "commentary",
+     "subtitles",
+     "history",
+     "editing",
+     "mean"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL022_v3.json",
+    "scores": {
+     "board_2d": 8.2,
+     "characters_3d": 4.8,
+     "combat": 4.3,
+     "camera": 5.2,
+     "lighting": 5.4,
+     "match_info": 7.6,
+     "composition": 7.4,
+     "mobile": 6.3,
+     "commentary": 6.8,
+     "sound": 10.0,
+     "voice": 7.5,
+     "subtitles": 7.9,
+     "history": 5.0,
+     "engine": 7.5,
+     "editing": 5.6
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T11:05:27Z",
+   "finished_utc": "2026-12-19T11:19:39Z",
+   "wall_s": 851.6,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL022",
+    "duration_s": 2495.73,
+    "files": 14,
+    "master_sha256": "dc1f7195708dbadf3bd6bf78817a12463c74aea779892f565b77316cf6e47ebd",
+    "chapters": 13,
+    "seo_title": "Lasker vs Janowski 1910: Ván 8 và thế trận cột d"
+   }
   }
  },
  "created_utc": "2026-12-19T08:30:47Z",
- "updated_utc": "2026-12-19T08:55:32Z"
+ "updated_utc": "2026-12-19T11:19:39Z",
+ "review_reason": "QA FAIL: characters_3d 4.8, combat 4.3, camera 5.2, lighting 5.4, mobile 6.3, commentary 6.8, subtitles 7.9, history 5.0, editing 5.6",
+ "copyright": "PENDING_MARK"
 }

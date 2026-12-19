@@ -1,0 +1,154 @@
+{
+ "ep": "WCL031",
+ "game": "WCH1963_G5",
+ "status": "REVIEW",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T08:36:56Z",
+   "finished_utc": "2026-12-19T08:36:56Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "c6df29d56e7886b33e7752b533d5b7835637f1198d0832510a6a1c821e994a83",
+    "moves_sha256": "877459de46315d5d952c80d01ca5ba5e212a6a046e441b307aefc88e74b6be88",
+    "plies": 95,
+    "legal": true,
+    "verification_level": "single_source",
+    "primary_source": "pgnmentor:WorldChamp1963.pgn",
+    "cross_checks": [],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "2k3K1/p1br3p/1pR3p1/1P2p1N1/P7/4P1P1/5P2/8 b - - 17 48",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 101.9
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T08:36:56Z",
+   "finished_utc": "2026-12-19T08:51:44Z",
+   "wall_s": 888.0,
+   "done": true,
+   "result": {
+    "duration_s": 1529.138,
+    "lines": 232,
+    "words": 4297,
+    "extended": [],
+    "outro_audit_fixes": 3,
+    "fact_audit_fixes": 1,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.8886575999999999,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      33,
+      54,
+      75,
+      89
+     ],
+     "target_s": 1730.0,
+     "nonspeech_s": 378.3,
+     "target_words": 6063,
+     "planned_s": 1529.138
+    },
+    "dropped_lines": 2,
+    "built": {
+     "events": 95,
+     "duration": 1529.138,
+     "battle_shots": 494,
+     "arrows": 11
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T08:51:44Z",
+   "finished_utc": "2026-12-19T09:56:57Z",
+   "wall_s": 3913.3,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL031/WCL031_MASTER_1080p.mp4",
+    "battle_wall_s": 2684.4,
+    "ui_wall_s": 671.1,
+    "composite_wall_s": 396.1,
+    "bytes": 593588134,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T09:56:57Z",
+   "finished_utc": "2026-12-19T10:13:41Z",
+   "wall_s": 1003.4,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 6.45,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "mobile",
+     "commentary",
+     "subtitles",
+     "history",
+     "engine",
+     "editing",
+     "mean"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL031_v3.json",
+    "scores": {
+     "board_2d": 8.2,
+     "characters_3d": 4.5,
+     "combat": 3.5,
+     "camera": 4.5,
+     "lighting": 5,
+     "match_info": 8,
+     "composition": 7.3,
+     "mobile": 6.3,
+     "commentary": 6.8,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 7.6,
+     "history": 5.0,
+     "engine": 5,
+     "editing": 5.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T10:13:41Z",
+   "finished_utc": "2026-12-19T10:23:22Z",
+   "wall_s": 580.8,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL031",
+    "duration_s": 1529.17,
+    "files": 14,
+    "master_sha256": "4ec425d3dd137af304ff333d6d8bf3e348d74eccd336c74c1b15773f2e1de9d6",
+    "chapters": 8,
+    "seo_title": "Petrosian đấu Botvinnik 1963 ván 5: Thời khắc quyết định trong khai cuộc D94"
+   }
+  }
+ },
+ "created_utc": "2026-12-19T08:36:56Z",
+ "updated_utc": "2026-12-19T10:23:22Z",
+ "review_reason": "QA FAIL: characters_3d 4.5, combat 3.5, camera 4.5, lighting 5, mobile 6.3, commentary 6.8, subtitles 7.6, history 5.0, engine 5, editing 5.5",
+ "copyright": "PENDING_MARK"
+}

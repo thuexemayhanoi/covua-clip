@@ -1,0 +1,85 @@
+{
+ "ep": "WCL030",
+ "game": "WCH1961_G1",
+ "status": "RENDERING",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T11:08:29Z",
+   "finished_utc": "2026-12-19T11:08:29Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "b9bdf505fc54805e7bfd4b18e0d055b9c9a103c5c93aef06052dd17df56d7129",
+    "moves_sha256": "a5eccf0ccb41832fc1b6318f37116e77953ad0baf805741e73b3817aa915e1a0",
+    "plies": 81,
+    "legal": true,
+    "verification_level": "single_source",
+    "primary_source": "pgnmentor:WorldChamp1961.pgn",
+    "cross_checks": [],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "8/5p1p/p7/2p1kN2/4P2P/P4PP1/3K4/5b2 b - - 2 41",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 108.8
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T11:08:29Z",
+   "finished_utc": "2026-12-19T11:21:45Z",
+   "wall_s": 795.7,
+   "done": true,
+   "result": {
+    "duration_s": 1279.534,
+    "lines": 204,
+    "words": 3573,
+    "extended": [],
+    "outro_audit_fixes": 4,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.642068,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      42,
+      59,
+      77
+     ],
+     "target_s": 1530.0,
+     "nonspeech_s": 332.2,
+     "target_words": 5372,
+     "planned_s": 1279.534
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 81,
+     "duration": 1279.534,
+     "battle_shots": 414,
+     "arrows": 10
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T11:21:59Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-19T11:08:29Z",
+ "updated_utc": "2026-12-19T11:21:59Z"
+}
