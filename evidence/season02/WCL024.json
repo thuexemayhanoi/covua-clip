@@ -1,7 +1,7 @@
 {
  "ep": "WCL024",
  "game": "WCH1937_G25",
- "status": "VERIFIED",
+ "status": "RENDERING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T10:44:38Z",
@@ -38,9 +38,49 @@
   },
   "script": {
    "started_utc": "2026-12-19T10:44:38Z",
+   "finished_utc": "2026-12-19T10:57:28Z",
+   "wall_s": 770.4,
+   "done": true,
+   "result": {
+    "duration_s": 1362.272,
+    "lines": 193,
+    "words": 3679,
+    "extended": [],
+    "outro_audit_fixes": 4,
+    "fact_audit_fixes": 6,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.749844,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      22,
+      37,
+      50,
+      74
+     ],
+     "target_s": 1640.0,
+     "nonspeech_s": 376.4,
+     "target_words": 5668,
+     "planned_s": 1362.272
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 86,
+     "duration": 1362.272,
+     "battle_shots": 442,
+     "arrows": 7
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T11:11:22Z",
    "done": false
   }
  },
  "created_utc": "2026-12-19T10:44:38Z",
- "updated_utc": "2026-12-19T10:44:38Z"
+ "updated_utc": "2026-12-19T11:11:22Z"
 }
