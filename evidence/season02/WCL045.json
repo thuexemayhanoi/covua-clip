@@ -1,0 +1,174 @@
+{
+ "ep": "WCL045",
+ "game": "WCH2012_G7",
+ "status": "REVIEW",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T14:24:15Z",
+   "finished_utc": "2026-12-19T14:24:15Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "95ffdd4568e5d8f780863a349fff81966fdf149c4d24f6ec3d2e54b809f23e8c",
+    "moves_sha256": "f0a433b10afc3a7c8b55a16dc137553a5db60b4af103ab63547c8b19ede11cc8",
+    "plies": 75,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "pgnmentor:WorldChamp2012.pgn",
+    "cross_checks": [
+     {
+      "status": "identical",
+      "common_plies": 75,
+      "reference_plies": 75,
+      "other_plies": 75,
+      "first_divergence_ply": null,
+      "source": "wikipedia:World_Chess_Championship_2012"
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "7k/2R5/p3N2p/4Npp1/3P4/6P1/P1n1pPPK/1r6 b - - 0 38",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": false,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 90.4
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T14:24:15Z",
+   "finished_utc": "2026-12-19T14:35:44Z",
+   "wall_s": 689.1,
+   "done": true,
+   "result": {
+    "duration_s": 1246.999,
+    "lines": 199,
+    "words": 3582,
+    "extended": [
+     {
+      "deficit_s": 60.7,
+      "asked_words": 286,
+      "plies": [
+       49,
+       50,
+       53,
+       57,
+       63,
+       64
+      ],
+      "added_lines": 17,
+      "dropped_lines": 2,
+      "model": "claude-opus-5-5",
+      "cost_usd": 0.119188,
+      "cached": false
+     }
+    ],
+    "outro_audit_fixes": 4,
+    "fact_audit_fixes": 3,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.4803456,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      49,
+      64
+     ],
+     "target_s": 1410.0,
+     "nonspeech_s": 295.6,
+     "target_words": 4998,
+     "planned_s": 1246.999
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 75,
+     "duration": 1246.999,
+     "battle_shots": 400,
+     "arrows": 10
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T14:35:44Z",
+   "finished_utc": "2026-12-19T15:31:16Z",
+   "wall_s": 3332.1,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL045/WCL045_MASTER_1080p.mp4",
+    "battle_wall_s": 2308.8,
+    "ui_wall_s": 569.3,
+    "composite_wall_s": 327.6,
+    "bytes": 490936807,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T15:31:16Z",
+   "finished_utc": "2026-12-19T15:44:57Z",
+   "wall_s": 820.6,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.49,
+    "failed": [
+     "combat",
+     "camera",
+     "mobile",
+     "commentary",
+     "subtitles",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL045_v3.json",
+    "scores": {
+     "board_2d": 8.2,
+     "characters_3d": 6.3,
+     "combat": 5.4,
+     "camera": 5.9,
+     "lighting": 6.3,
+     "match_info": 8.2,
+     "composition": 7.7,
+     "mobile": 6.6,
+     "commentary": 6.9,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": 6.8,
+     "history": 10.0,
+     "engine": 7.7,
+     "editing": 6.4
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T15:44:57Z",
+   "finished_utc": "2026-12-19T15:53:00Z",
+   "wall_s": 483.2,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL045",
+    "duration_s": 1247.0,
+    "files": 14,
+    "master_sha256": "43f28c8ea48bef45058c0c7af171bea4ab9dc0f3cc15eace9dd7a1f56285f7cc",
+    "chapters": 6,
+    "seo_title": "Gelfand đấu Anand ván 7 WC 2012: thế trận D45 và hai nước quyết định"
+   }
+  }
+ },
+ "created_utc": "2026-12-19T14:24:15Z",
+ "updated_utc": "2026-12-19T15:53:00Z",
+ "review_reason": "QA FAIL: combat 5.4, camera 5.9, mobile 6.6, commentary 6.9, subtitles 6.8, editing 6.4",
+ "copyright": "PENDING_MARK"
+}
