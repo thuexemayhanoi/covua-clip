@@ -1,7 +1,7 @@
 {
  "ep": "WCL038",
  "game": "WCH1987_G24",
- "status": "RENDERED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T13:48:23Z",
@@ -92,9 +92,45 @@
   },
   "qa": {
    "started_utc": "2026-12-19T15:25:51Z",
+   "finished_utc": "2026-12-19T15:49:54Z",
+   "wall_s": 1443.0,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.17,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "history",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL038_v3.json",
+    "scores": {
+     "board_2d": 8.3,
+     "characters_3d": 5.8,
+     "combat": 5.5,
+     "camera": 6.0,
+     "lighting": 6.5,
+     "match_info": 8.3,
+     "composition": 7.8,
+     "mobile": 7.0,
+     "commentary": 7.0,
+     "sound": 10.0,
+     "voice": 8.5,
+     "subtitles": 8.3,
+     "history": 5.0,
+     "engine": 7.6,
+     "editing": 6.0
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T15:49:54Z",
    "done": false
   }
  },
  "created_utc": "2026-12-19T13:48:23Z",
- "updated_utc": "2026-12-19T15:25:51Z"
+ "updated_utc": "2026-12-19T15:49:54Z",
+ "review_reason": "QA FAIL: characters_3d 5.8, combat 5.5, history 5.0, editing 6.0"
 }
