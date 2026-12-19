@@ -117,8 +117,8 @@ def move_events(ep: dict, an: dict, game_id: str, commentary_by_ply: dict | None
             ch = next(x for x in ep["pieces"] if x["id"] == mv["id"])
             anims.append({"from": mv["from"], "to": mv["to"], "piece": ch["type"], "color": ch["color"]})
         ev_after = _eval(pa)
-        motifs = [writer.MOTIF_VI.get(x["type"], x["type"]).split(" (")[0] for x in (pa or {}).get("motifs", [])
-                  if x["type"] not in ("castling", "checkmate")]
+        motifs = list(dict.fromkeys(writer.MOTIF_VI.get(x["type"], x["type"]).split(" (")[0] for x in (pa or {}).get("motifs", [])
+                                    if x["type"] not in ("castling", "checkmate")))   # two pins showed "đòn ghim, đòn ghim" (WCL041)
         end = live[i + 1]["t0"] if i + 1 < len(live) else ep["duration"]
         out.append({
             "game_id": game_id, "move_id": f"{game_id}:{p['ply']}", "ply": p["ply"], "san": p["san"], "uci": p["uci"],
