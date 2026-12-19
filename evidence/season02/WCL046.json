@@ -1,0 +1,55 @@
+{
+ "ep": "WCL046",
+ "game": "WCH2014_G6",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T16:01:46Z",
+   "finished_utc": "2026-12-19T16:01:46Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "d70f5c1ac7153ea9e3964b201b8ca65ff4166038ba4b863fec657cfd4c7ee45e",
+    "moves_sha256": "f5f1236d54f02db467c5dd131d557131b2c3ee361839d9f60135ac1db21b1e5d",
+    "plies": 75,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "pgnmentor:WorldChamp2014.pgn",
+    "cross_checks": [
+     {
+      "status": "identical",
+      "common_plies": 75,
+      "reference_plies": 75,
+      "other_plies": 75,
+      "first_divergence_ply": null,
+      "source": "wikipedia:World_Chess_Championship_2014"
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "r7/1k2R3/1p5p/2p1P2R/2P5/B1P1KP2/P1b3P1/r7 b - - 4 38",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": false,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 107.0
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T16:01:46Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-19T16:01:46Z",
+ "updated_utc": "2026-12-19T16:01:46Z"
+}
