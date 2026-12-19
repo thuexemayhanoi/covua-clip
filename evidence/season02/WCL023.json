@@ -1,0 +1,90 @@
+{
+ "ep": "WCL023",
+ "game": "WCH1927_G11",
+ "status": "RENDERING",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T08:38:51Z",
+   "finished_utc": "2026-12-19T08:38:51Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "472df3015dce20f5ac8cd7e6310e63fd17c232fe9b7fc70da5c5c2c9c64b27eb",
+    "moves_sha256": "2ef76375f2a9790a8af1c574fa23cb4170e88ecd8c25ece4e6ca4b3494e1a952",
+    "plies": 132,
+    "legal": true,
+    "verification_level": "single_source",
+    "primary_source": "pgnmentor:WorldChamp1927.pgn",
+    "cross_checks": [],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "Q7/5p1k/6p1/7p/4Q2P/6PK/8/5qq1 w - - 3 67",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 268.4
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T08:38:51Z",
+   "finished_utc": "2026-12-19T08:59:41Z",
+   "wall_s": 1249.9,
+   "done": true,
+   "result": {
+    "duration_s": 2170.801,
+    "lines": 283,
+    "words": 6046,
+    "extended": [],
+    "outro_audit_fixes": 5,
+    "fact_audit_fixes": 1,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 1.2438016,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      45,
+      65,
+      77,
+      87,
+      96,
+      112,
+      122,
+      130
+     ],
+     "target_s": 2340.0,
+     "nonspeech_s": 570.9,
+     "target_words": 7936,
+     "planned_s": 2170.801
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 132,
+     "duration": 2170.801,
+     "battle_shots": 693,
+     "arrows": 16
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T08:59:41Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-19T08:38:51Z",
+ "updated_utc": "2026-12-19T08:59:41Z"
+}
