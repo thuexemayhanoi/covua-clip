@@ -1,0 +1,162 @@
+{
+ "ep": "WCL042",
+ "game": "WCH2006_G10",
+ "status": "REVIEW",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T11:47:41Z",
+   "finished_utc": "2026-12-19T11:47:41Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "db216488a9d06eeec2a7d7010d5a55dffdd352e6f096e2e385ca673e73d9253a",
+    "moves_sha256": "18494a45038caec48b08b198548dbe42a6f593a3552d8bfa92b4f2df0c56c88f",
+    "plies": 85,
+    "legal": true,
+    "verification_level": "second_source_partial",
+    "primary_source": "pgnmentor:WorldChamp2006.pgn",
+    "cross_checks": [
+     {
+      "status": "prefix_of_reference",
+      "common_plies": 48,
+      "reference_plies": 85,
+      "other_plies": 48,
+      "first_divergence_ply": null,
+      "source": "wikipedia:World_Chess_Championship_2006"
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "6k1/8/7p/B4p2/2b2Pp1/Rn4P1/1P5P/6K1 b - - 0 43",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 120.8
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T11:47:41Z",
+   "finished_utc": "2026-12-19T12:01:54Z",
+   "wall_s": 853.0,
+   "done": true,
+   "result": {
+    "duration_s": 1485.125,
+    "lines": 239,
+    "words": 4284,
+    "extended": [],
+    "outro_audit_fixes": 4,
+    "fact_audit_fixes": 1,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.790568,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      24,
+      41,
+      51,
+      75
+     ],
+     "target_s": 1630.0,
+     "nonspeech_s": 356.0,
+     "target_words": 5715,
+     "planned_s": 1485.125
+    },
+    "dropped_lines": 1,
+    "built": {
+     "events": 85,
+     "duration": 1485.125,
+     "battle_shots": 470,
+     "arrows": 8
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T12:01:54Z",
+   "finished_utc": "2026-12-19T13:01:46Z",
+   "wall_s": 3592.5,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL042/WCL042_MASTER_1080p.mp4",
+    "battle_wall_s": 2400.5,
+    "ui_wall_s": 669.0,
+    "composite_wall_s": 368.1,
+    "bytes": 474957415,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T13:01:46Z",
+   "finished_utc": "2026-12-19T13:18:29Z",
+   "wall_s": 1003.3,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 6.55,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "mobile",
+     "commentary",
+     "sound",
+     "subtitles",
+     "history",
+     "editing",
+     "mean"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL042_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 5,
+     "combat": 4.5,
+     "camera": 4.5,
+     "lighting": 6,
+     "match_info": 8,
+     "composition": 7.5,
+     "mobile": 6.5,
+     "commentary": 5,
+     "sound": 9.25,
+     "voice": 9.0,
+     "subtitles": 6.5,
+     "history": 5.0,
+     "engine": 7.5,
+     "editing": 6
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T13:18:29Z",
+   "finished_utc": "2026-12-19T13:27:13Z",
+   "wall_s": 523.2,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL042",
+    "duration_s": 1485.13,
+    "files": 14,
+    "master_sha256": "25409377f2e264cb9da22811922b192988a2f0bfc0d7d8abcdd8318ea6b8c1a7",
+    "chapters": 7,
+    "seo_title": "Kramnik đối đầu Topalov ván 10 năm 2006: thế Catalan E08 và thời khắc quyết định"
+   }
+  }
+ },
+ "created_utc": "2026-12-19T11:47:41Z",
+ "updated_utc": "2026-12-19T13:27:13Z",
+ "review_reason": "QA FAIL: characters_3d 5, combat 4.5, camera 4.5, mobile 6.5, commentary 5, sound 9.25, subtitles 6.5, history 5.0, editing 6",
+ "copyright": "PENDING_MARK"
+}
