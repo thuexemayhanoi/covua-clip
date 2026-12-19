@@ -303,6 +303,21 @@ AUDIT_SCHEMA = {"type": "object", "properties": {"fixes": {"type": "array", "ite
     "required": ["fixes"], "additionalProperties": False}
 
 
+_PIECE_VI = {"K": "Vua", "Q": "Hậu", "R": "Xe", "B": "Tượng", "N": "Mã"}
+
+
+def speakable(t: str) -> str:
+    """Rewrite raw SAN left in model text (e.g. 'Bxd3', 'exd5', 'Nf3') into spoken Vietnamese."""
+    import re
+    t = re.sub(r"\b([KQRBN])[a-h1-8]?x([a-h][1-8])[+#]?",
+               lambda m: f"{_PIECE_VI[m.group(1)]} ăn {m.group(2)}", t)
+    t = re.sub(r"\b([KQRBN])[a-h1-8]?([a-h][1-8])[+#]?(?![a-z0-9])",
+               lambda m: f"{_PIECE_VI[m.group(1)]} {m.group(2)}", t)
+    t = re.sub(r"\b([a-h])x([a-h][1-8])(=[QRBN])?[+#]?",
+               lambda m: f"Tốt {m.group(1)} ăn {m.group(2)}", t)
+    return t
+
+
 def move_no(ply: int) -> str:
     return f"{(ply + 1) // 2}{'.' if ply % 2 else '...'}"
 
@@ -339,7 +354,7 @@ def audit_outro(ep: str, c: dict) -> dict | None:
     by = {l["id"]: l for l in sc["lines"]}
     applied = []
     for f in data["fixes"]:
-        t = f["new_text"].strip()
+        t = speakable(f["new_text"].strip())
         if f["id"] in by and by[f["id"]]["anchor"] == "outro" and t and "%" not in t:
             applied.append({"id": f["id"], "old": by[f["id"]]["text"], "new": t, "problem": f["problem"]})
             by[f["id"]]["text"] = t
@@ -417,7 +432,7 @@ def audit_facts(ep: str, c: dict) -> dict | None:
     ids = {l["id"] for l in todo}
     applied = []
     for f in data["fixes"]:
-        t = f["new_text"].strip()
+        t = speakable(f["new_text"].strip())
         if f["id"] in ids and t and "%" not in t and t != by[f["id"]]["text"].strip():
             applied.append({"id": f["id"], "old": by[f["id"]]["text"], "new": t, "problem": f["problem"]})
             by[f["id"]]["text"] = t
