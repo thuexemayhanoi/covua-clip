@@ -1,0 +1,161 @@
+{
+ "ep": "WCL044",
+ "game": "WCH2010_G12",
+ "status": "REVIEW",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T13:27:13Z",
+   "finished_utc": "2026-12-19T13:27:13Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "7174c356ab67f6b52821498997b0f3de00cc4d6b234ba8fa3c255e27b5d486b0",
+    "moves_sha256": "9e8b936546e4c76d5085fb699ce69f5ae0b779e1bd884ee618e44643ad468d10",
+    "plies": 112,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "pgnmentor:WorldChamp2010.pgn",
+    "cross_checks": [
+     {
+      "status": "identical",
+      "common_plies": 112,
+      "reference_plies": 112,
+      "other_plies": 112,
+      "first_divergence_ply": null,
+      "source": "wikipedia:World_Chess_Championship_2010"
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "8/5Nqk/3R4/p6p/P1p5/6PK/8/8 w - - 2 57",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 191.9
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T13:30:59Z",
+   "finished_utc": "2026-12-19T13:46:49Z",
+   "wall_s": 950.1,
+   "done": true,
+   "result": {
+    "duration_s": 1880.064,
+    "lines": 309,
+    "words": 5167,
+    "extended": [],
+    "outro_audit_fixes": 4,
+    "fact_audit_fixes": 2,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.7730815999999999,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      16,
+      35,
+      64,
+      76,
+      84,
+      92
+     ],
+     "target_s": 2020.0,
+     "nonspeech_s": 485.0,
+     "target_words": 6886,
+     "planned_s": 1880.064
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 112,
+     "duration": 1880.064,
+     "battle_shots": 607,
+     "arrows": 13
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T13:46:49Z",
+   "finished_utc": "2026-12-19T15:02:46Z",
+   "wall_s": 4556.7,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL044/WCL044_MASTER_1080p.mp4",
+    "battle_wall_s": 3003.4,
+    "ui_wall_s": 882.5,
+    "composite_wall_s": 478.1,
+    "bytes": 596454585,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T15:02:46Z",
+   "finished_utc": "2026-12-19T15:23:01Z",
+   "wall_s": 1214.9,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.0,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "mobile",
+     "commentary",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL044_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 4.5,
+     "combat": 3.5,
+     "camera": 5,
+     "lighting": 5.5,
+     "match_info": 8,
+     "composition": 7.5,
+     "mobile": 6.5,
+     "commentary": 6.5,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 5.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T15:23:01Z",
+   "finished_utc": "2026-12-19T15:34:10Z",
+   "wall_s": 669.4,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL044",
+    "duration_s": 1880.07,
+    "files": 14,
+    "master_sha256": "b83270267d70adb9ea4f66bf564331db3955f5cd8ff14c528efad57aeeac868d",
+    "chapters": 10,
+    "seo_title": "Topalov vs Anand 2010 ván 12: Phòng thủ Lasker và thế cờ quyết định ngôi vô địch"
+   }
+  }
+ },
+ "created_utc": "2026-12-19T13:27:13Z",
+ "updated_utc": "2026-12-19T15:34:10Z",
+ "review_reason": "QA FAIL: characters_3d 4.5, combat 3.5, camera 5, lighting 5.5, mobile 6.5, commentary 6.5, editing 5.5",
+ "copyright": "PENDING_MARK"
+}
