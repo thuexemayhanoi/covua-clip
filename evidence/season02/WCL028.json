@@ -1,7 +1,7 @@
 {
  "ep": "WCL028",
  "game": "URS1958_SPATAL",
- "status": "VERIFIED",
+ "status": "RENDERING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T12:28:18Z",
@@ -38,11 +38,57 @@
   },
   "script": {
    "started_utc": "2026-12-19T12:29:36Z",
+   "finished_utc": "2026-12-19T12:45:22Z",
+   "wall_s": 946.7,
+   "done": true,
+   "result": {
+    "duration_s": 2071.06,
+    "lines": 324,
+    "words": 5109,
+    "extended": [],
+    "outro_audit_fixes": 2,
+    "fact_audit_fixes": 6,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.759208,
+     "cached": false
+    },
+    "issues_final": 1,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      9,
+      28,
+      40,
+      61,
+      71,
+      80,
+      90,
+      102,
+      122,
+      131
+     ],
+     "target_s": 2600.0,
+     "nonspeech_s": 658.0,
+     "target_words": 8711,
+     "planned_s": 2071.06
+    },
+    "dropped_lines": 2,
+    "built": {
+     "events": 146,
+     "duration": 2071.06,
+     "battle_shots": 695,
+     "arrows": 18
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T12:45:22Z",
    "done": false
   }
  },
  "created_utc": "2026-12-19T08:25:56Z",
- "updated_utc": "2026-12-19T12:29:36Z",
+ "updated_utc": "2026-12-19T12:45:22Z",
  "errors": [
   {
    "utc": "2026-12-19T08:25:56Z",
