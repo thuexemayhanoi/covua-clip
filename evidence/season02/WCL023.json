@@ -1,7 +1,7 @@
 {
  "ep": "WCL023",
  "game": "WCH1929_G8",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T17:07:50Z",
@@ -103,9 +103,76 @@
   },
   "render": {
    "started_utc": "2026-12-19T17:23:44Z",
-   "done": false
+   "finished_utc": "2026-12-19T18:22:42Z",
+   "wall_s": 3538.2,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL023/WCL023_MASTER_1080p.mp4",
+    "battle_wall_s": 2463.8,
+    "ui_wall_s": 575.2,
+    "composite_wall_s": 364.6,
+    "bytes": 508848565,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T18:22:42Z",
+   "finished_utc": "2026-12-19T18:39:04Z",
+   "wall_s": 982.3,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 6.69,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "mobile",
+     "commentary",
+     "subtitles",
+     "history",
+     "editing",
+     "mean"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL023_v3.json",
+    "scores": {
+     "board_2d": 8.2,
+     "characters_3d": 5.8,
+     "combat": 4.8,
+     "camera": 5.2,
+     "lighting": 5.8,
+     "match_info": 7.3,
+     "composition": 7.4,
+     "mobile": 6.2,
+     "commentary": 6.6,
+     "sound": 10.0,
+     "voice": 8.5,
+     "subtitles": 6.3,
+     "history": 5.0,
+     "engine": 7.4,
+     "editing": 5.8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T18:39:04Z",
+   "finished_utc": "2026-12-19T18:47:03Z",
+   "wall_s": 479.0,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL023",
+    "duration_s": 1309.97,
+    "files": 15,
+    "master_sha256": "d0eb347fccc13358f34f4554a8c8ef88175735f4568534436e5d831acfc11f6f",
+    "chapters": 7,
+    "seo_title": "Bogoljubow vs Alekhine 1929: Ván 8 và nước cờ quyết định ở thế Vua bị dồn"
+   }
   }
  },
  "created_utc": "2026-12-19T17:07:50Z",
- "updated_utc": "2026-12-19T17:23:44Z"
+ "updated_utc": "2026-12-19T18:47:03Z",
+ "review_reason": "QA FAIL: characters_3d 5.8, combat 4.8, camera 5.2, lighting 5.8, mobile 6.2, commentary 6.6, subtitles 6.3, history 5.0, editing 5.8",
+ "copyright": "PENDING_MARK"
 }
