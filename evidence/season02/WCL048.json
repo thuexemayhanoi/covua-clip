@@ -1,0 +1,119 @@
+{
+ "ep": "WCL048",
+ "game": "WCH2021_G8",
+ "status": "RENDERING",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-19T16:33:24Z",
+   "finished_utc": "2026-12-19T16:33:24Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "16a2f1b16d28697ba9efd60b4ba22eee06335076602ca5cd1c421a7192fc01ca",
+    "moves_sha256": "949746ab40bebf100be8e89ba0bd7a921af158e788947c13432c49d941d74e11",
+    "plies": 91,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "pgnmentor:WorldChamp2021.pgn",
+    "cross_checks": [
+     {
+      "status": "identical",
+      "common_plies": 91,
+      "reference_plies": 91,
+      "other_plies": 91,
+      "first_divergence_ply": null,
+      "source": "wikipedia:World_Chess_Championship_2021"
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "8/7k/8/3P4/6P1/1P2qQ1p/6P1/7K b - - 1 46",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 91.4
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-19T16:33:26Z",
+   "finished_utc": "2026-12-19T16:47:17Z",
+   "wall_s": 831.1,
+   "done": true,
+   "result": {
+    "duration_s": 1279.923,
+    "lines": 228,
+    "words": 3690,
+    "extended": [
+     {
+      "deficit_s": 131.2,
+      "asked_words": 618,
+      "plies": [
+       12,
+       25,
+       27,
+       35,
+       36,
+       40,
+       41,
+       42,
+       43,
+       59,
+       61,
+       62,
+       63
+      ],
+      "added_lines": 35,
+      "dropped_lines": 0,
+      "model": "claude-opus-5-5",
+      "cost_usd": 0.162044,
+      "cached": false
+     }
+    ],
+    "outro_audit_fixes": 3,
+    "fact_audit_fixes": 2,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.647004,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      27,
+      42,
+      59
+     ],
+     "target_s": 1350.0,
+     "nonspeech_s": 273.4,
+     "target_words": 4828,
+     "planned_s": 1279.923
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 63,
+     "duration": 1279.923,
+     "battle_shots": 401,
+     "arrows": 10
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T16:47:17Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-19T16:33:24Z",
+ "updated_utc": "2026-12-19T16:47:17Z"
+}

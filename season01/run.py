@@ -303,6 +303,21 @@ AUDIT_SCHEMA = {"type": "object", "properties": {"fixes": {"type": "array", "ite
     "required": ["fixes"], "additionalProperties": False}
 
 
+_PIECE_VI = {"K": "Vua", "Q": "Hậu", "R": "Xe", "B": "Tượng", "N": "Mã"}
+
+
+def speakable(t: str) -> str:
+    """Rewrite raw SAN left in model text (e.g. 'Bxd3', 'exd5', 'Nf3') into spoken Vietnamese."""
+    import re
+    t = re.sub(r"\b([KQRBN])[a-h1-8]?x([a-h][1-8])[+#]?",
+               lambda m: f"{_PIECE_VI[m.group(1)]} ăn {m.group(2)}", t)
+    t = re.sub(r"\b([KQRBN])[a-h1-8]?([a-h][1-8])[+#]?(?![a-z0-9])",
+               lambda m: f"{_PIECE_VI[m.group(1)]} {m.group(2)}", t)
+    t = re.sub(r"\b([a-h])x([a-h][1-8])(=[QRBN])?[+#]?",
+               lambda m: f"Tốt {m.group(1)} ăn {m.group(2)}", t)
+    return t
+
+
 def move_no(ply: int) -> str:
     return f"{(ply + 1) // 2}{'.' if ply % 2 else '...'}"
 
@@ -339,7 +354,7 @@ def audit_outro(ep: str, c: dict) -> dict | None:
     by = {l["id"]: l for l in sc["lines"]}
     applied = []
     for f in data["fixes"]:
-        t = f["new_text"].strip()
+        t = speakable(f["new_text"].strip())
         if f["id"] in by and by[f["id"]]["anchor"] == "outro" and t and "%" not in t:
             applied.append({"id": f["id"], "old": by[f["id"]]["text"], "new": t, "problem": f["problem"]})
             by[f["id"]]["text"] = t
@@ -417,7 +432,7 @@ def audit_facts(ep: str, c: dict) -> dict | None:
     ids = {l["id"] for l in todo}
     applied = []
     for f in data["fixes"]:
-        t = f["new_text"].strip()
+        t = speakable(f["new_text"].strip())
         if f["id"] in ids and t and "%" not in t and t != by[f["id"]]["text"].strip():
             applied.append({"id": f["id"], "old": by[f["id"]]["text"], "new": t, "problem": f["problem"]})
             by[f["id"]]["text"] = t
@@ -467,12 +482,26 @@ def master_path(ep: str) -> Path:
 def render(ep: str, workers: int) -> dict:
     from cinematic_engine import v3_render as R
     out = master_path(ep)
+    stamp_p = out.with_suffix(".stamp.json")
+    sp = WORK / "episodes" / ep / "script.json"
+    stamp = {"game": by_ep(ep)["game"], "script_sha256": hashlib.sha256(sp.read_bytes()).hexdigest() if sp.exists() else None}
     if out.exists():
-        return {"out": str(out.relative_to(ROOT)), "reused": True}
+        old = json.loads(stamp_p.read_text()) if stamp_p.exists() else None
+        if old == stamp:
+            return {"out": str(out.relative_to(ROOT)), "reused": True}
+        # A master from another game or script (WCL032 S02: the slot changed game, the old master was reused):
+        # set it and its render segments aside, never reuse them.
+        tag = f"stale_{int(time.time())}"
+        out.rename(out.with_name(f"{out.stem}_{tag}.mp4"))
+        if stamp_p.exists():
+            stamp_p.rename(stamp_p.with_name(f"{stamp_p.stem}_{tag}.json"))
+        for d in (WORK / "render").glob(f"{ep}_v3_*"):
+            d.rename(d.with_name(f"{d.name}_{tag}"))
     tmp = WORK / _S["dir"] / "drafts" / f"{ep}_{int(time.time())}.mp4"
     rep = R.run(ep, workers=workers, seg=240, out=tmp, draft=True, composite_preset="faster")
     out.parent.mkdir(parents=True, exist_ok=True)
     shutil.move(str(tmp), out)
+    stamp_p.write_text(json.dumps(stamp))
     lay = rep["layers"]
     return {"out": str(out.relative_to(ROOT)), "battle_wall_s": lay["battle"].get("wall_s"),
             "ui_wall_s": lay["ui"].get("wall_s"), "composite_wall_s": rep["composite"]["wall_s"],
