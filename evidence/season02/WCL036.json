@@ -1,7 +1,7 @@
 {
  "ep": "WCL036",
  "game": "WCH1984_G32",
- "status": "VERIFIED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T17:21:45Z",
@@ -38,9 +38,115 @@
   },
   "script": {
    "started_utc": "2026-12-19T17:21:45Z",
-   "done": false
+   "finished_utc": "2026-12-19T17:33:39Z",
+   "wall_s": 713.7,
+   "done": true,
+   "result": {
+    "duration_s": 1300.142,
+    "lines": 205,
+    "words": 3636,
+    "extended": [],
+    "outro_audit_fixes": 2,
+    "fact_audit_fixes": 1,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.7046696,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      37,
+      53,
+      61
+     ],
+     "target_s": 1530.0,
+     "nonspeech_s": 341.2,
+     "target_words": 5332,
+     "planned_s": 1300.142
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 81,
+     "duration": 1300.142,
+     "battle_shots": 422,
+     "arrows": 9
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T17:33:39Z",
+   "finished_utc": "2026-12-19T18:25:37Z",
+   "wall_s": 3118.4,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL036/WCL036_MASTER_1080p.mp4",
+    "battle_wall_s": 2086.3,
+    "ui_wall_s": 578.5,
+    "composite_wall_s": 322.5,
+    "bytes": 414854245,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T18:25:37Z",
+   "finished_utc": "2026-12-19T18:39:14Z",
+   "wall_s": 816.9,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 6.82,
+    "failed": [
+     "board_2d",
+     "characters_3d",
+     "combat",
+     "camera",
+     "mobile",
+     "subtitles",
+     "history",
+     "engine",
+     "editing",
+     "mean"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL036_v3.json",
+    "scores": {
+     "board_2d": 7.8,
+     "characters_3d": 5.8,
+     "combat": 4.8,
+     "camera": 5.2,
+     "lighting": 6,
+     "match_info": 8,
+     "composition": 7.4,
+     "mobile": 6.3,
+     "commentary": 7,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 7.3,
+     "history": 5.0,
+     "engine": 6.4,
+     "editing": 5.8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T18:39:14Z",
+   "finished_utc": "2026-12-19T18:47:09Z",
+   "wall_s": 474.6,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL036",
+    "duration_s": 1300.17,
+    "files": 15,
+    "master_sha256": "eec60c4502ea5974fc8e0bcffcad814d69e5985652f66516fa5e472580a981a0",
+    "chapters": 8,
+    "seo_title": "Kasparov vs Karpov 1984, ván 32: Phòng thủ Ấn Độ Hậu và thời khắc quyết định"
+   }
   }
  },
  "created_utc": "2026-12-19T17:21:45Z",
- "updated_utc": "2026-12-19T17:21:45Z"
+ "updated_utc": "2026-12-19T18:47:09Z",
+ "review_reason": "QA FAIL: board_2d 7.8, characters_3d 5.8, combat 4.8, camera 5.2, mobile 6.3, subtitles 7.3, history 5.0, engine 6.4, editing 5.8",
+ "copyright": "PENDING_MARK"
 }
