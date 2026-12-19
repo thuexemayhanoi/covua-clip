@@ -42,5 +42,12 @@
   }
  },
  "created_utc": "2026-12-19T14:28:11Z",
- "updated_utc": "2026-12-19T14:28:11Z"
+ "updated_utc": "2026-12-19T14:30:51Z",
+ "errors": [
+  {
+   "utc": "2026-12-19T14:30:51Z",
+   "error": "BudgetExceeded: budget 5.00 USD, spent 23.9311, worst-case next call 0.3310",
+   "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 791, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 155, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 791, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 254, in script\n    fa = audit_facts(ep, c)     # script written just now: check, then re-plan so the voice uses the fixed lines\n  File \"/home/user/covua-clip/season01/run.py\", line 407, in audit_facts\n    data, r = cc.ask_json(\"fact_check\", FACT_SYSTEM, \"MOVES:\\n\" + \"\\n\".join(ply_facts(an)) +\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          \"\\n\\nLINES:\\n\" + json.dumps(lines, ensure_ascii=False), AUDIT_SCHEMA,\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          model=\"claude-sonnet-5-5\", max_tokens=32000, effort=\"high\", label=f\"fact_audit:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 242, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 188, in ask\n    raise BudgetExceeded(f\"budget {budget_usd():.2f} USD, spent {spent_usd():.4f}, \"\n                         f\"worst-case next call {worst:.4f}\")\ncommentary.claude_client.BudgetExceeded: budget 5.00 USD, spent 23.9311, worst-case next call 0.3310\n"
+  }
+ ]
 }
