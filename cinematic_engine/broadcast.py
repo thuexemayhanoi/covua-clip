@@ -81,7 +81,8 @@ def vi_move(p: dict) -> str:
     else:
         s = f"{pc} {m['from']} lên {m['to']}"
     if p.get("promotion"):
-        s += f", phong cấp thành {NAME_VI[p['promotion']]}"
+        pr = p["promotion"]
+        s += f", phong cấp thành {NAME_VI[pr['type'] if isinstance(pr, dict) else pr]}"
     if p.get("mate"):
         s += " — chiếu hết!"
     elif p.get("check"):
@@ -227,7 +228,7 @@ def battle_shots(ep: dict, events: list[dict]) -> list[dict]:
             # V3.1: a 30 s+ intro walks each side's army (king, queen, knight, bishop, rook) at <= 4 s an arc instead
             # of five arcs on one king (QA V31EP001)
             for side, ta, tb, sg in (("w", 2.4, midi, 1), ("b", midi, intro - 0.2, -1)):
-                army = sorted((x for x in ep["pieces"] if x["color"] == side and x["type"] != "p"),
+                army = sorted((x for x in ep["pieces"] if x["color"] == side and x["type"] != "p" and x["square"]),
                               key=lambda x: ("kqnbr".index(x["type"]), x["square"]))
                 n_seg = max(1, math.ceil((tb - ta) / 4.0))
                 for j in range(n_seg):
@@ -470,7 +471,7 @@ def _hold_subjects(e: dict, after: dict, pieces: dict, skip: str | None) -> list
 
 
 def _squares_after(ep: dict, ply: int) -> dict:
-    sq = {p["id"]: p["square"] for p in ep["pieces"]}
+    sq = {p["id"]: p["square"] for p in ep["pieces"] if p["square"]}   # promoted pieces start off the board
     for p in ep["plies"]:
         if p["ply"] > ply:
             break
@@ -478,6 +479,10 @@ def _squares_after(ep: dict, ply: int) -> dict:
             sq.pop(p["capture"]["id"], None)
         for m in p["moves"]:
             sq[m["id"]] = m["to"]
+        pr = p.get("promotion")
+        if isinstance(pr, dict):   # the pawn leaves, the new piece stands on the promotion square
+            sq.pop(pr["fromId"], None)
+            sq[pr["toId"]] = pr["square"]
     return sq
 
 
