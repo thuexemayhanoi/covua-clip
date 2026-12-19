@@ -1,7 +1,7 @@
 {
  "ep": "WCL040",
  "game": "WCH1995_G10",
- "status": "RENDERED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T13:10:54Z",
@@ -93,9 +93,58 @@
   },
   "qa": {
    "started_utc": "2026-12-19T14:22:09Z",
-   "done": false
+   "finished_utc": "2026-12-19T14:40:59Z",
+   "wall_s": 1129.8,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.23,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "commentary",
+     "history",
+     "editing"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL040_v3.json",
+    "scores": {
+     "board_2d": 8.2,
+     "characters_3d": 5.8,
+     "combat": 5.3,
+     "camera": 5.6,
+     "lighting": 6.4,
+     "match_info": 8.3,
+     "composition": 7.6,
+     "mobile": 7.1,
+     "commentary": 6.9,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": 8.2,
+     "history": 5.0,
+     "engine": 7.7,
+     "editing": 6.3
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T14:40:59Z",
+   "finished_utc": "2026-12-19T14:50:32Z",
+   "wall_s": 573.7,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL040",
+    "duration_s": 1346.7,
+    "files": 14,
+    "master_sha256": "982e3593dc57bd2fe8b688c685115139fb9e350d446225fcd26aaaca810977a9",
+    "chapters": 8,
+    "seo_title": "Kasparov vs Anand PCA 1995 ván 10: nước đi mới trong phòng thủ Mở Tây Ban Nha"
+   }
   }
  },
  "created_utc": "2026-12-19T13:10:54Z",
- "updated_utc": "2026-12-19T14:22:09Z"
+ "updated_utc": "2026-12-19T14:50:32Z",
+ "review_reason": "QA FAIL: characters_3d 5.8, combat 5.3, camera 5.6, commentary 6.9, history 5.0, editing 6.3",
+ "copyright": "PENDING_MARK"
 }

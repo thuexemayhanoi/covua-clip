@@ -1,7 +1,7 @@
 {
  "ep": "WCL023",
  "game": "WCH1929_G8",
- "status": "VERIFIED",
+ "status": "RENDERING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T14:28:11Z",
@@ -38,11 +38,120 @@
   },
   "script": {
    "started_utc": "2026-12-19T14:37:48Z",
+   "finished_utc": "2026-12-19T14:51:05Z",
+   "wall_s": 796.7,
+   "done": true,
+   "result": {
+    "duration_s": 965.426,
+    "lines": 109,
+    "words": 2676,
+    "extended": [
+     {
+      "deficit_s": 967.0,
+      "asked_words": 4559,
+      "plies": [
+       6,
+       10,
+       13,
+       15,
+       16,
+       23,
+       25,
+       31,
+       33,
+       34,
+       35,
+       38,
+       39,
+       43,
+       46,
+       50,
+       51,
+       52,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60
+      ],
+      "added_lines": 71,
+      "dropped_lines": 3,
+      "model": "claude-opus-5-5",
+      "cost_usd": 0.2491896,
+      "cached": false
+     },
+     {
+      "deficit_s": 504.8,
+      "asked_words": 2380,
+      "plies": [
+       6,
+       10,
+       13,
+       15,
+       16,
+       23,
+       25,
+       31,
+       33,
+       34,
+       35,
+       38,
+       39,
+       43,
+       46,
+       50,
+       51,
+       52,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60
+      ],
+      "added_lines": 21,
+      "dropped_lines": 10,
+      "model": "claude-opus-5-5",
+      "cost_usd": 0.271576,
+      "cached": false
+     }
+    ],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 1,
+    "script_source": {
+     "model": "offline-template",
+     "reason": "budget 5.00 USD, spent 23.9311, worst-case next call 1.3502"
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season02",
+     "think": [
+      13,
+      31,
+      52
+     ],
+     "target_s": 1320.0,
+     "nonspeech_s": 256.2,
+     "target_words": 4771,
+     "planned_s": 965.426
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 60,
+     "duration": 965.426,
+     "battle_shots": 286,
+     "arrows": 10
+    }
+   }
+  },
+  "render": {
+   "started_utc": "2026-12-19T14:51:05Z",
    "done": false
   }
  },
  "created_utc": "2026-12-19T14:28:11Z",
- "updated_utc": "2026-12-19T14:37:48Z",
+ "updated_utc": "2026-12-19T14:51:05Z",
  "errors": [
   {
    "utc": "2026-12-19T14:30:51Z",
