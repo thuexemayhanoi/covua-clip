@@ -171,7 +171,10 @@ def match_score(headers_list, spec, category: str) -> dict:
         if rnd_prefix and not (h.get("Round") or "").startswith(rnd_prefix):
             continue
         games.append(h)
-    games.sort(key=key)
+    # Tiebreak games restart their round numbers at 1 (2006, 2012, 2016): when every game has a full date, order by
+    # date first so rapid games sort after the classical ones instead of before round 5.
+    dated = all("?" not in (h.get("Date") or "?") for h in games)
+    games.sort(key=(lambda h: (h.get("Date"), key(h))) if dated else key)
     pts = {spec["white"]: 0.0, spec["black"]: 0.0}
     after = None
     for h in games:
@@ -185,7 +188,8 @@ def match_score(headers_list, spec, category: str) -> dict:
         elif res == "1/2-1/2":
             pts[w] += 0.5
             pts[bl] += 0.5
-        if (h.get("Round") or "").strip() == spec["round"]:
+        if after is None and (h.get("Round") or "").strip() == spec["round"] and \
+                (not spec.get("date") or "?" in spec["date"] or h.get("Date") in (None, spec["date"])):
             after = dict(pts)
     return {"games_in_source": len(games), "after_this_game": after, "final_in_source": pts}
 
