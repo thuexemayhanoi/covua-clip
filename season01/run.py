@@ -21,6 +21,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import time
@@ -33,11 +34,20 @@ import chess.pgn
 from cinematic_engine import pacing as PACE
 
 ROOT = Path(__file__).resolve().parents[1]
-SEL = json.loads((ROOT / "season01" / "selection.json").read_text())
-LEGENDS = {g["id"]: g for g in json.loads((ROOT / "chess_database" / "world_championship" / "legends.json").read_text())["games"]}
+# COVUA_SEASON=S02 runs Season 02 (WCL021-WCL050) with the same stages; S01 stays the default.
+SEASON = os.environ.get("COVUA_SEASON", "S01")
+_S = {"S01": {"dir": "season01", "legends": "chess_database/world_championship/legends.json", "pacing": "season01",
+              "qa": "production_season_01"},
+      "S02": {"dir": "season02", "legends": "chess_database/season02/legends.json", "pacing": "season02",
+              "qa": "production_season_02"}}[SEASON]
+SEL = json.loads((ROOT / _S["dir"] / "selection.json").read_text())
+LEGENDS = {g["id"]: g for g in json.loads((ROOT / _S["legends"]).read_text())["games"]}
 WORK = ROOT / "work"
-EVID = ROOT / "evidence" / "season01"
-DELIV = ROOT / "out" / "WORLD_CHESS_LEGENDS_S01"
+EVID = ROOT / "evidence" / _S["dir"]
+DELIV = ROOT / "out" / f"WORLD_CHESS_LEGENDS_{SEASON}"
+PACING = _S["pacing"]
+QA_PROFILE = _S["qa"]
+SEND_MAX = 395 * 1024 * 1024     # chat delivery limit is 400 MiB: one file per game, never split
 SERIES = SEL["series"]
 
 DISPLAY = {
@@ -51,10 +61,14 @@ DISPLAY = {
     "Anand, Viswanathan": "Viswanathan Anand", "Carlsen, Magnus": "Magnus Carlsen", "Carlsen,M": "Magnus Carlsen",
     "Nepomniachtchi,I": "Ian Nepomniachtchi", "Ding Liren": "Ding Liren", "Gukesh,D": "Gukesh D",
     "Caruana,F": "Fabiano Caruana", "Abasov,N": "Nijat Abasov",
+    "Schlechter, Carl": "Carl Schlechter", "Janowsky, Dawid Markelowicz": "Dawid Janowski",
+    "Beliavsky, Alexander G": "Alexander Beliavsky", "Salov, Valery": "Valery Salov", "Leko,P": "Peter Leko",
+    "Topalov,V": "Veselin Topalov", "Gelfand,B": "Boris Gelfand", "Karjakin, Sergey": "Sergey Karjakin",
 }
 SITE_VI = {"New Orleans": "New Orleans", "Montreal": "Montreal", "Havana": "Havana", "Buenos Aires": "Buenos Aires",
            "Netherlands": "Hà Lan", "Moscow": "Moscow", "Reykjavik": "Reykjavik", "Baguio": "Baguio", "London": "London",
-           "Bonn": "Bonn", "Chennai": "Chennai", "Dubai": "Dubai", "Astana": "Astana", "Singapore": "Singapore", "Baku": "Baku"}
+           "Bonn": "Bonn", "Chennai": "Chennai", "Dubai": "Dubai", "Astana": "Astana", "Singapore": "Singapore", "Baku": "Baku",
+           "New York City": "New York", "Seville": "Seville"}
 
 STYLE = (
     "PHONG CÁCH SEASON 01 — BÌNH LUẬN CỜ VUA ĐIỆN ẢNH, SỬ THI, ĐẤU TRƯỜNG LA MÃ, ĐẤU TRÍ CHIẾN THUẬT. "
@@ -187,7 +201,7 @@ def config(ep: str) -> dict:
     facts = [f["vi"] for f in g.get("facts", []) if f.get("verified") and f.get("kind") != "site"]
     ms = g.get("match_score_from_source") or {}
     score = ""
-    if ms.get("after_this_game"):
+    if ms.get("after_this_game") and g.get("category") != "national_championship":
         score = "Tỉ số trận sau ván này theo dữ liệu nguồn: " + ", ".join(f"{name_last(k, w, bl)} {fmt_score(v)}"
                                                                         for k, v in ms["after_this_game"].items())
     fmt = "Cờ nhanh, ván tie-break" if "tie" in (g.get("phase") or "").lower() or "TB" in e["game"] else "Cờ tiêu chuẩn"
@@ -231,7 +245,7 @@ def script(ep: str) -> dict:
 
     def make():
         return P.produce(c["game"], ep_id=ep, target_words=0, env=c["env"], event=c["event"], title=c["title"],
-                         subtitle=c["subtitle"], style_note=c["style"], k_moments=10, pacing="season01",
+                         subtitle=c["subtitle"], style_note=c["style"], k_moments=10, pacing=PACING,
                          writer_opts={"intro_rule": INTRO_RULE, "outro_rule": OUTRO_RULE, "max_tokens": 64000})
     audit_facts(ep, c)          # existing script (written ahead): check it before any voice is made
     audit_outro(ep, c)
@@ -243,7 +257,7 @@ def script(ep: str) -> dict:
     ep_dir = P.WORK / ep
     extended = []
     for _ in range(2):      # length top-up (never silence): new analysis lines on the richest moves, then re-plan
-        lo_s = PACE.PROFILES["season01"]["target_s"][0]
+        lo_s = PACE.PROFILES[PACING]["target_s"][0]
         if info["duration_s"] >= lo_s:
             break
         extended.append(extend(ep, c, lo_s + 40 - info["duration_s"]))
@@ -434,7 +448,7 @@ def script_ahead(ep: str) -> dict:
     from cinematic_engine import produce as P
     c = config(ep)
     return P.produce(c["game"], ep_id=ep, target_words=0, env=c["env"], event=c["event"], title=c["title"],
-                     subtitle=c["subtitle"], style_note=c["style"], k_moments=10, pacing="season01",
+                     subtitle=c["subtitle"], style_note=c["style"], k_moments=10, pacing=PACING,
                      writer_opts={"intro_rule": INTRO_RULE, "outro_rule": OUTRO_RULE, "max_tokens": 64000}, script_only=True)
 
 
@@ -448,7 +462,7 @@ def render(ep: str, workers: int) -> dict:
     out = master_path(ep)
     if out.exists():
         return {"out": str(out.relative_to(ROOT)), "reused": True}
-    tmp = WORK / "season01" / "drafts" / f"{ep}_{int(time.time())}.mp4"
+    tmp = WORK / _S["dir"] / "drafts" / f"{ep}_{int(time.time())}.mp4"
     rep = R.run(ep, workers=workers, seg=240, out=tmp, draft=True, composite_preset="faster")
     out.parent.mkdir(parents=True, exist_ok=True)
     shutil.move(str(tmp), out)
@@ -462,8 +476,8 @@ def render(ep: str, workers: int) -> dict:
 def qa(ep: str, vision: bool) -> dict:
     from quality_control import qa_v3
     c = config(ep)
-    rep = qa_v3.run(ep, master_path(ep), c["game"], vision, "production_season_01", None, None)
-    v = rep["profiles"]["production_season_01"]
+    rep = qa_v3.run(ep, master_path(ep), c["game"], vision, QA_PROFILE, None, None)
+    v = rep["profiles"][QA_PROFILE]
     return {"verdict": v["verdict"], "mean": v["mean"], "failed": v["failed"], "unchecked": v["unchecked"],
             "report": f"evidence/qa/{ep}_v3.json",
             "scores": {k: c2["score"] for k, c2 in rep["categories"].items()}}
@@ -471,7 +485,7 @@ def qa(ep: str, vision: bool) -> dict:
 
 # ------------------------------------------------------------------ stage: deliver
 def ffprobe(p: Path) -> dict:
-    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_name,width,height,r_frame_rate,"
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration,bit_rate:stream=codec_type,bit_rate,codec_name,width,height,r_frame_rate,"
                         "color_primaries,sample_rate", "-of", "json", str(p)], capture_output=True, text=True, check=True)
     return json.loads(r.stdout)
 
@@ -672,22 +686,58 @@ def deliver(ep: str) -> dict:
     src += ["", "Chỉ dùng biên bản nước đi và dữ kiện; không dùng lời bình, hình ảnh, âm thanh hay đồ họa của bên thứ ba. "
             "Lời bình, hình, nhạc và hiệu ứng do phim trường tự tạo. Đấu trường 3D là bối cảnh hư cấu minh họa."]
     (d / f"{ep}_SOURCES.md").write_text("\n".join(src) + "\n")
+    if SEASON != "S01":
+        files["_send"] = send_copy(ep)
     (d / f"{ep}_COPYRIGHT.json").write_text(json.dumps({
         "episode": ep, "watermark": "CVW1", "status": "PENDING_MARK",
         "reason": "Máy dựng không có copyright-owner.local.json và registry bền vững; bản giao là bản nháp chưa đóng dấu.",
-        "mark_command": f"python -m copyright_guard mark {mp4.relative_to(ROOT)} out/WORLD_CHESS_LEGENDS_S01/{ep}/{ep}_MASTER_1080p_CVW1.mp4",
+        "mark_command": f"python -m copyright_guard mark {mp4.relative_to(ROOT)} out/WORLD_CHESS_LEGENDS_{SEASON}/{ep}/{ep}_MASTER_1080p_CVW1.mp4",
         "draft_sha256": sha256(mp4), "copyright_video_id": None}, ensure_ascii=False, indent=1))
+    send = files.pop("_send", None)
     for p in sorted(d.iterdir()):
-        if p.name.endswith("_MANIFEST.json"):
+        if p.name.endswith("_MANIFEST.json") or ".tmp." in p.name:
             continue
         files[p.name] = {"bytes": p.stat().st_size, "sha256": sha256(p)}
     v0 = next(s2 for s2 in probe["streams"] if s2.get("width"))
     man = {"episode": ep, "series": SERIES, "game": c["game"], "white": c["white"], "black": c["black"],
            "duration_s": round(dur, 2), "video": {k: v0.get(k) for k in ("codec_name", "width", "height", "r_frame_rate", "color_primaries")},
-           "files": files, "uploaded_to_youtube": False, "created_utc": now()}
+           "files": files, "send_file": send, "uploaded_to_youtube": False, "created_utc": now()}
     (d / f"{ep}_MANIFEST.json").write_text(json.dumps(man, ensure_ascii=False, indent=1))
     return {"dir": str(d.relative_to(ROOT)), "duration_s": round(dur, 2), "files": len(files) + 1,
             "master_sha256": files[mp4.name]["sha256"], "chapters": len(ch), "seo_title": s["main_title"]}
+
+
+def send_copy(ep: str) -> dict:
+    """One file per game for chat delivery (limit 400 MiB): the master itself when it fits, else a 1080p30 re-encode
+    of the whole game at the bitrate that fits (audio copied, BT.709 tags kept). Never split into parts."""
+    d = DELIV / ep
+    mp4 = master_path(ep)
+    out = d / f"{ep}_SEND_1080p.mp4"
+    pr = ffprobe(mp4)
+    dur = float(pr["format"]["duration"])
+    if mp4.stat().st_size <= SEND_MAX:
+        return {"file": mp4.name, "bytes": mp4.stat().st_size, "reencoded": False}
+    a_br = next((int(x.get("bit_rate") or 0) for x in pr["streams"] if x.get("codec_type") == "audio"), 0) or 192_000
+    factor = 0.94
+    for _ in range(3):
+        if out.exists() and out.stat().st_size <= SEND_MAX:
+            break
+        v_br = int(SEND_MAX * 8 / dur * factor - a_br - 20_000)
+        tmp = out.with_suffix(".tmp.mp4")
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(mp4), "-map", "0:v:0", "-map", "0:a:0", "-map", "0:s?",
+                        "-c:v", "libx264", "-preset", "faster", "-b:v", str(v_br), "-maxrate", str(int(v_br * 1.6)),
+                        "-bufsize", str(int(v_br * 3)), "-pix_fmt", "yuv420p", "-r", "30", "-color_primaries", "bt709",
+                        "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "copy", "-c:s", "copy", "-movflags", "+faststart",
+                        str(tmp)],
+                       check=True)
+        tmp.replace(out)
+        factor *= 0.9
+    p2 = ffprobe(out)
+    d2 = float(p2["format"]["duration"])
+    if out.stat().st_size > SEND_MAX or abs(d2 - dur) > 0.5:
+        raise RuntimeError(f"send copy {out.name}: {out.stat().st_size} bytes, {d2:.1f}s vs master {dur:.1f}s")
+    return {"file": out.name, "bytes": out.stat().st_size, "reencoded": True, "duration_s": round(d2, 2),
+            "video_kbps": round(int(p2["format"]["bit_rate"]) / 1000)}
 
 
 # ------------------------------------------------------------------ driver
@@ -801,7 +851,7 @@ def main() -> None:
             print(e["ep"], json.dumps(script_ahead(e["ep"]), ensure_ascii=False), flush=True)
         return
     if a.export:
-        src, dst = DELIV / a.export, ROOT / "evidence" / "season01" / "delivered" / a.export
+        src, dst = DELIV / a.export, EVID / "delivered" / a.export
         dst.mkdir(parents=True, exist_ok=True)
         for f in src.iterdir():
             if f.suffix != ".mp4" and f.stat().st_size < 2_000_000:

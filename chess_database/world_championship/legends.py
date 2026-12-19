@@ -383,7 +383,7 @@ def build(write: bool = True) -> dict:
             "white": game.headers.get("White"), "black": game.headers.get("Black"),
             "result": game.headers.get("Result"), "eco": game.headers.get("ECO"),
             "plies": len(moves), "moves_sha256": sha256_bytes(" ".join(moves).encode()),
-            "pgn_path": f"chess_database/world_championship/pgn/{meta['id']}.pgn",
+            "pgn_path": f"{PGN_DIR.relative_to(ROOT).as_posix()}/{meta['id']}.pgn",
             "pgn_sha256": sha256_bytes(pgn.encode()),
             "primary_source": ref, "cross_checks": checks, "verification_level": level,
             "legality": leg, "match_score_from_source": score, "facts": facts,
@@ -527,9 +527,22 @@ def write_reports(out: dict) -> None:
     wb.save(ROOT / "WORLD_CHESS_LEGENDS_MATRIX.xlsx")
 
 
+def use_set(name: str) -> None:
+    """Point the builder at another hand-curated set (e.g. season02) without touching the Season 01 files."""
+    global SELECTION, PGN_DIR, OUT_JSON, ALL_PGN, MANIFEST
+    base = ROOT / "chess_database" / name
+    SELECTION, PGN_DIR, OUT_JSON, ALL_PGN = (base / "legends_selection.json", base / "pgn", base / "legends.json",
+                                             base / "legends_all.pgn")
+    MANIFEST = base / "sources_manifest.json"
+
+
 if __name__ == "__main__":
+    import sys
+    if len(sys.argv) > 2 and sys.argv[1] == "--set":
+        use_set(sys.argv[2])
     o = build()
-    write_reports(o)
+    if OUT_JSON.parent == HERE:
+        write_reports(o)
     print(json.dumps(o["summary"], ensure_ascii=False, indent=1))
     for r in o["games"]:
         cc = ", ".join(f"{c['source'].split(':')[0]}={c['status']}({c['common_plies']}/{c['reference_plies']})" for c in r["cross_checks"])

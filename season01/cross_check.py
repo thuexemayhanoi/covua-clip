@@ -22,7 +22,11 @@ import chess
 import chess.pgn
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "evidence" / "season01" / "cross_checks"
+import os
+SEASON_DIR = "season02" if os.environ.get("COVUA_SEASON") == "S02" else "season01"
+LEGENDS_JSON = ("chess_database/season02/legends.json" if SEASON_DIR == "season02"
+                else "chess_database/world_championship/legends.json")
+OUT = ROOT / "evidence" / SEASON_DIR / "cross_checks"
 API = "https://explorer.lichess.ovh/masters"
 UA = {"User-Agent": "covua-clip-season01-crosscheck"}
 
@@ -48,7 +52,7 @@ def surname(n: str) -> str:
 
 
 def legend(gid: str) -> dict:
-    L = json.loads((ROOT / "chess_database" / "world_championship" / "legends.json").read_text())
+    L = json.loads((ROOT / LEGENDS_JSON).read_text())
     L = L.get("games", L) if isinstance(L, dict) else L
     games = L if isinstance(L, list) else list(L.values())
     return next(g for g in games if g["id"] == gid)
@@ -96,7 +100,7 @@ def check(gid: str) -> dict:
 
 
 def main() -> None:
-    sel = json.loads((ROOT / "season01" / "selection.json").read_text())["episodes"]
+    sel = json.loads((ROOT / SEASON_DIR / "selection.json").read_text())["episodes"]
     ids = sys.argv[1:] or [e["game"] for e in sel]
     OUT.mkdir(parents=True, exist_ok=True)
     for gid in ids:
