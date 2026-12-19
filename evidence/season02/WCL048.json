@@ -1,7 +1,7 @@
 {
  "ep": "WCL048",
  "game": "WCH2021_G8",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T16:33:24Z",
@@ -111,9 +111,75 @@
   },
   "render": {
    "started_utc": "2026-12-19T16:47:17Z",
-   "done": false
+   "finished_utc": "2026-12-19T17:39:58Z",
+   "wall_s": 3160.7,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S02/WCL048/WCL048_MASTER_1080p.mp4",
+    "battle_wall_s": 2129.3,
+    "ui_wall_s": 584.3,
+    "composite_wall_s": 312.7,
+    "bytes": 411936821,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-19T17:39:58Z",
+   "finished_utc": "2026-12-19T17:55:56Z",
+   "wall_s": 957.6,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 6.77,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "mobile",
+     "commentary",
+     "subtitles",
+     "history",
+     "editing",
+     "mean"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL048_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 5.5,
+     "combat": 4.5,
+     "camera": 4.5,
+     "lighting": 6,
+     "match_info": 8,
+     "composition": 7.5,
+     "mobile": 6,
+     "commentary": 6.5,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": 7.5,
+     "history": 5.0,
+     "engine": 7.5,
+     "editing": 5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T17:55:56Z",
+   "finished_utc": "2026-12-19T17:58:53Z",
+   "wall_s": 177.3,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S02/WCL048",
+    "duration_s": 1279.93,
+    "files": 14,
+    "master_sha256": "308d081ef35fcce6e45cd587de1a811d3bc3517ecd36f524b1edc804781937af",
+    "chapters": 9,
+    "seo_title": "Botvinnik vs Euwe 1948: Thời khắc quyết định ở nước 14, 21 và 30 | WCL048"
+   }
   }
  },
  "created_utc": "2026-12-19T16:33:24Z",
- "updated_utc": "2026-12-19T16:47:17Z"
+ "updated_utc": "2026-12-19T17:58:53Z",
+ "review_reason": "QA FAIL: characters_3d 5.5, combat 4.5, camera 4.5, mobile 6, commentary 6.5, subtitles 7.5, history 5.0, editing 5",
+ "copyright": "PENDING_MARK"
 }
