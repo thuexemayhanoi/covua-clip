@@ -1,7 +1,7 @@
 {
  "ep": "WCL022",
  "game": "WCH1910LJ_G8",
- "status": "RENDERED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-19T08:30:47Z",
@@ -98,9 +98,51 @@
   },
   "qa": {
    "started_utc": "2026-12-19T10:36:20Z",
+   "finished_utc": "2026-12-19T11:05:27Z",
+   "wall_s": 1747.4,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 6.63,
+    "failed": [
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "mobile",
+     "commentary",
+     "subtitles",
+     "history",
+     "editing",
+     "mean"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL022_v3.json",
+    "scores": {
+     "board_2d": 8.2,
+     "characters_3d": 4.8,
+     "combat": 4.3,
+     "camera": 5.2,
+     "lighting": 5.4,
+     "match_info": 7.6,
+     "composition": 7.4,
+     "mobile": 6.3,
+     "commentary": 6.8,
+     "sound": 10.0,
+     "voice": 7.5,
+     "subtitles": 7.9,
+     "history": 5.0,
+     "engine": 7.5,
+     "editing": 5.6
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-19T11:05:27Z",
    "done": false
   }
  },
  "created_utc": "2026-12-19T08:30:47Z",
- "updated_utc": "2026-12-19T10:36:20Z"
+ "updated_utc": "2026-12-19T11:05:27Z",
+ "review_reason": "QA FAIL: characters_3d 4.8, combat 4.3, camera 5.2, lighting 5.4, mobile 6.3, commentary 6.8, subtitles 7.9, history 5.0, editing 5.6"
 }
