@@ -1,3 +1,4 @@
+import { measureCaption } from '../../shared/text-safe.mjs';
 // 2D broadcast overlay drawn over the WebGL frame: player plates, eval bar (toggleable),
 // move banner, subtitles, title cards and analysis panels. Pure function of (hud data, t).
 import { clamp, smooth, seg } from './util.js';
@@ -73,6 +74,7 @@ export class HUD {
     if (panel) this.panel(panel, t);
     if (title) this.title(title, t);
     const cap = (hud.captions || []).find(e => t >= e.t0 && t <= e.t1);
+    this.captionQa = null;
     if (cap) this.caption(cap.text, t, cap);
     if (hud.brand !== false) {
       // bottom-right corner: never collides with the player plates (top) or the move banner (bottom-left)
@@ -323,6 +325,10 @@ export class HUD {
     // 9:16: captions sit in the lower third, below the white plate (the space QA vision called empty)
     const yBase = this.portrait ? H * 0.79 : H - 60 * s - (lines.length - 1) * size * 1.2;
     g.textAlign = 'center'; g.textBaseline = 'middle';
+    this.captionQa = measureCaption(g, {
+      lines, text, width: W, height: H, x: W / 2, y: yBase,
+      lineHeight: size * 1.2, pad: 7 * s / 2,
+    });
     lines.forEach((ln, i) => {
       const y = yBase + i * size * 1.2;
       g.lineWidth = 7 * s; g.strokeStyle = 'rgba(0,0,0,0.9)'; g.lineJoin = 'round'; g.strokeText(ln, W / 2, y);

@@ -1,3 +1,4 @@
+import { measureCaption } from '../../shared/text-safe.mjs';
 // V3 broadcast layer: 2D board (centre), match information centre (right), subtitle bar (bottom) and the frame
 // around the 3D battle panel (left). Deterministic: window.setup(bc) then window.renderAt(t) -> JPEG data URL.
 // Every value shown comes from the plan built by cinematic_engine/broadcast.py (engine analysis, game record,
@@ -791,6 +792,7 @@ function subtitle(g, t) {
   g.globalAlpha = 0.6; g.fillStyle = th.dim; g.font = '600 18px Inter'; g.textAlign = 'right'; g.textBaseline = 'bottom';
   g.fillText(bc.meta.brand || 'ĐẤU TRƯỜNG CỜ VUA 3D', W - 22, H - 12); g.globalAlpha = 1;
   S.subStat = null;
+  S.captionQa = null;
   if (cap) {
     const a = clamp((t - cap.t0) / 0.08) * clamp((cap.t1 - t) / 0.08);
     g.globalAlpha = a; g.fillStyle = th.text; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -803,6 +805,10 @@ function subtitle(g, t) {
     const lh = fs * 1.18, y0 = sy + L.sub_h / 2 - (ls.length - 1) * lh / 2;
     // a plate of its own behind the words, then a dark outline: readable on any background
     const tw = Math.max(...ls.map(l => g.measureText(l).width));
+    if (a > 0) S.captionQa = measureCaption(g, {
+      lines: ls, text: cap.text, width: W, height: H,
+      x: W / 2, y: y0, lineHeight: lh, pad: 9,
+    });
     g.fillStyle = 'rgba(0,0,0,0.42)'; roundRect(g, W / 2 - tw / 2 - 26, y0 - lh / 2 - 6, tw + 52, ls.length * lh + 12, 12); g.fill();
     g.fillStyle = th.text;
     // dark outline + soft shadow: readable on any frame, not only on the dark bar
@@ -878,7 +884,7 @@ window.renderAt = function (t, quality = 0.92) {
   rightPanel(g, t);
   subtitle(g, t);
   holeCaption(g, t);
-  window.lastStats = { t, hole: [hx, hy, hw, hh], board: [S.bx, S.by, S.bs], sub: S.subStat };
+  window.lastStats = { t, hole: [hx, hy, hw, hh], board: [S.bx, S.by, S.bs], sub: S.subStat, captionQa: S.captionQa };
   return quality === 'png' ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', quality);
 };
 window.THEMES = Object.keys(THEMES);

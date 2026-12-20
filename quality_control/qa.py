@@ -236,6 +236,14 @@ def run_qa(video: Path, episode_path: Path | None, kind: str = "long", record_pa
     seg_dir = ROOT / "work" / "render" / label
     stats = sorted(seg_dir.glob("seg_*.jsonl")) if seg_dir.exists() else []
     rep["board"] = check_board(stats) if stats else {"pass": None, "note": "no render stats"}
+    from quality_control.text_safe import summarize_caption_frames
+    def caption_rows():
+        for path in stats:
+            with path.open() as fh:
+                for line in fh:
+                    if line.strip():
+                        yield json.loads(line)
+    rep["caption_safe_area_diagnostic"] = summarize_caption_frames(caption_rows())
     if ep:
         rec = record or (json.loads(record_path.read_text()) if record_path and record_path.exists() else None)
         rep["moves"] = check_moves(ep, rec)

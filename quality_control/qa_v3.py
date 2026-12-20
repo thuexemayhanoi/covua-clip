@@ -150,7 +150,9 @@ def _layer_stats(ep_id: str, layer: str) -> list[dict]:
 
 
 def gate_subtitles(ep_id: str, ui: dict) -> dict:
-    st = [r for r in _layer_stats(ep_id, "ui") if r.get("sub")]
+    from quality_control.text_safe import summarize_caption_frames
+    rows = _layer_stats(ep_id, "ui")
+    st = [r for r in rows if r.get("sub")]
     caps = ui.get("captions", [])
     cps = [len(c["text"]) / max(0.1, c["t1"] - c["t0"]) for c in caps]
     sizes = sorted({r["sub"]["size"] for r in st})
@@ -158,6 +160,7 @@ def gate_subtitles(ep_id: str, ui: dict) -> dict:
     ok = bool(st) and lines <= 2 and all(42 <= s <= 54 for s in sizes) and max(cps or [0]) <= 21
     return {"frames_with_caption": len(st), "font_px": sizes, "max_lines": lines, "captions": len(caps),
             "max_chars_per_s": round(max(cps or [0]), 1), "limits": "2 lines, 42-54 px, <= 21 chars/s",
+            "safe_area_diagnostic": summarize_caption_frames(rows),
             "pass": ok if st else None}
 
 
