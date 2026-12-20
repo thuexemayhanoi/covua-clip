@@ -170,3 +170,8 @@ môi trường. Mặc định trong mã vẫn là $5,00. Đã chi $4,5475.
 - Thêm cổng SHA-256/ledger trước QA Autopilot và CLI mark/decode/lookup/compare. Xem COPYRIGHT-GUARD.md.
 - Kiểm thử cục bộ 4/4 PASS: dọc/ngang + nén/scale; registry/không ghi đè; V2 mux segment cache; V3 composite + bảo toàn packet audio/phụ đề. Kiểm riêng config thật PASS.
 - Chưa chạy render tập V3.1 đầy đủ hoặc kiểm upload/download YouTube; không sửa điểm QA phim đã có. Doctor trên snapshot cục bộ thiếu engine/Chromium/TTS và một số thư viện; chỉ kiểm thử watermark/FFmpeg, không gọi API. Không đăng video.
+
+## Nhánh thử vùng an toàn phụ đề: chặn PASS sai (2026-12-21)
+
+- Sửa P1 khi ghép log cũ/mới hoặc mất số đo: kết quả chưa đủ chứng cứ không còn báo đạt; lỗi đã đo vẫn được giữ. Chỉ cập nhật nhánh `pilot-caption-safe-area`, không đổi cổng release hay bố cục.
+- Hồi quy Python 7/7, kiểm cú pháp JS ba tệp, và kiểm thử Canvas bằng fixture Node đều qua. Xem [báo cáo thử phụ đề](quality_control/CAPTION_SAFE_AREA_PILOT.md). Chưa dựng lại mẫu Chromium sau thay đổi này.

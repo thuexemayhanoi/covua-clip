@@ -100,6 +100,7 @@ window.renderAt = function (t, quality = 0.9) {
   const out = S.ep.noHud ? renderer.domElement : hud.compose(renderer.domElement, t);
   const cov = director.boardCoverage();
   window.lastStats = { t, shot: s.shot, boardInside: cov.inside, boardArea: cov.area, triangles: renderer.info.render.triangles, calls: renderer.info.render.calls,
+    captionExpected: !S.ep.noHud && hud.captionExpected,
     captionQa: S.ep.noHud ? null : hud.captionQa,
     cam: camera.position.toArray().map(v => +v.toFixed(2)), ghosts,
     subj: [s.params?.piece, s.params?.victim].filter(Boolean).map(id => S.chars[id]?.object.position.toArray().map(v => +v.toFixed(2))) };

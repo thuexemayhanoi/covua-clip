@@ -793,8 +793,10 @@ function subtitle(g, t) {
   g.fillText(bc.meta.brand || 'ĐẤU TRƯỜNG CỜ VUA 3D', W - 22, H - 12); g.globalAlpha = 1;
   S.subStat = null;
   S.captionQa = null;
+  S.captionExpected = false;
   if (cap) {
     const a = clamp((t - cap.t0) / 0.08) * clamp((cap.t1 - t) / 0.08);
+    S.captionExpected = a > 0;
     g.globalAlpha = a; g.fillStyle = th.text; g.textAlign = 'center'; g.textBaseline = 'middle';
     const maxW = W - 2 * 290;
     let fs = 50; const lines = wrap(g, cap.text, maxW, fs);
@@ -884,7 +886,7 @@ window.renderAt = function (t, quality = 0.92) {
   rightPanel(g, t);
   subtitle(g, t);
   holeCaption(g, t);
-  window.lastStats = { t, hole: [hx, hy, hw, hh], board: [S.bx, S.by, S.bs], sub: S.subStat, captionQa: S.captionQa };
+  window.lastStats = { t, hole: [hx, hy, hw, hh], board: [S.bx, S.by, S.bs], sub: S.subStat, captionExpected: S.captionExpected, captionQa: S.captionQa };
   return quality === 'png' ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', quality);
 };
 window.THEMES = Object.keys(THEMES);

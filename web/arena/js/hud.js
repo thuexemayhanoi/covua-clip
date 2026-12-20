@@ -75,6 +75,7 @@ export class HUD {
     if (title) this.title(title, t);
     const cap = (hud.captions || []).find(e => t >= e.t0 && t <= e.t1);
     this.captionQa = null;
+    this.captionExpected = Boolean(cap);
     if (cap) this.caption(cap.text, t, cap);
     if (hud.brand !== false) {
       // bottom-right corner: never collides with the player plates (top) or the move banner (bottom-left)
