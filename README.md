@@ -8,3 +8,7 @@
 Đấu trưởng cờ vua 3D
 
 Nhánh phát triển phim trường: [hướng dẫn dành cho AI/agent](https://github.com/thuexemayhanoi/covua-clip/blob/claude/affectionate-turing-kvsaek/AGENTS.md).
+
+## Xem các ván đã phát hành
+
+Bàn cờ tương tác, thư viện video đang công khai và bài phân tích tiếng Việt dành cho người xem có tại [Cờ Vua 3D · Chessgunner](https://covuavn.github.io/video/). Kho này giữ phần mã dựng; website là nơi bắt đầu nếu bạn chỉ muốn học và xem cờ.
