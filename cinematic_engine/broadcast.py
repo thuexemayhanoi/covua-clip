@@ -14,6 +14,7 @@ from __future__ import annotations
 import copy
 import json
 import math
+import os
 from pathlib import Path
 
 import chess
@@ -495,26 +496,59 @@ BATTLE_TUNE = {"envIntensity": 0.9, "keyScale": 1.0, "rimScale": 1.0, "hemiScale
 BATTLE_ENV_TUNE = {"colosseum": {"tune": {"envIntensity": 0.25}, "exposure": 0.72}}
 
 
+# The left panel of a long video shows the whole board from one steady high camera (web/arena/js/boardView.js), the
+# view the channel owner approved for cotuong-clip as well: close shots cut every few seconds and hid the position.
+# COVUA_LEFT3D=can brings the V3 close shots back (needed only to rebuild a video delivered before this change).
+# The night hall is lit warm for close-ups; from above that turned the whole board red.
+BOARD_ENV_TUNE = {"night_hall": {"keyScale": 2.2, "rimScale": 0.35, "brazier": 60, "hemiScale": 1.2}}
+
+
+def left3d_view() -> str:
+    v = os.environ.get("COVUA_LEFT3D", "ban")
+    if v not in ("ban", "can"):
+        raise ValueError(f"COVUA_LEFT3D must be 'ban' (whole board) or 'can' (close shots), got {v!r}")
+    return v
+
+
+def board_calm(ep: dict) -> list[list[float]]:
+    """Quiet stretches of the board view (nothing moves but breathing): from the end of a move, or from the camera's
+    return after a capture (boardView.js: impact + 2.4 s), to the next move."""
+    out, a = [], 0.3
+    for p in ep["plies"]:
+        if p["t0"] >= 0:
+            if p["t0"] - 0.3 - a > 0.4:
+                out.append([round(a, 3), round(p["t0"] - 0.3, 3)])
+            a = (max(p["t1"] + 0.6, impact_time(p) + 2.5) if p.get("capture") else p["t1"] + 0.6)
+    if ep["duration"] - a > 0.4:
+        out.append([round(a, 3), round(ep["duration"], 3)])
+    return out
+
+
 def battle_tune(env: str, base: dict | None = None) -> dict:
     return {**(base or {}), **BATTLE_TUNE, **BATTLE_ENV_TUNE.get(env, {}).get("tune", {})}
 
 
-def battle_plan(ep: dict, events: list[dict], env: str | None = None) -> dict:
+def battle_plan(ep: dict, events: list[dict], env: str | None = None, view: str | None = None) -> dict:
     b = copy.deepcopy(ep)
     w, h = LAYOUT["hole"][2], LAYOUT["hole"][3]
-    b.update(width=w, height=h, aspect="battle", noHud=True, coords="none", shots=battle_shots(ep, events),
-             ghostOccluders=True, env=env or BATTLE_ENV,
-             tune=battle_tune(env or BATTLE_ENV, ep.get("tune")))
+    env, board = env or BATTLE_ENV, (view or left3d_view()) == "ban"
+    b.update(width=w, height=h, aspect="battle", noHud=True, coords="none", env=env, tune=battle_tune(env, ep.get("tune")))
+    if board:
+        b.update(boardView=True, shots=[{"t0": 0, "t1": ep["duration"], "shot": "bt_board", "params": {}}],
+                 tune={**b["tune"], **BOARD_ENV_TUNE.get(env, {})})
+    else:
+        b.update(ghostOccluders=True, shots=battle_shots(ep, events))
     if BATTLE_ENV_TUNE.get(b["env"], {}).get("exposure"):
         b["exposure"] = BATTLE_ENV_TUNE[b["env"]]["exposure"]
-    # Season 01 "simplified 3D" on quiet holds: only slow idle arcs (bt_idle) are listed; capture.mjs renders every
-    # calmStride-th frame there and repeats it. Moves, strikes, checks and hero shots stay at the full 30 fps.
+    # Season 01 "simplified 3D" on quiet holds: only slow idle arcs (bt_idle), or the still stretches of the board
+    # view, are listed; capture.mjs renders every calmStride-th frame there and repeats it. Moves, strikes, checks and
+    # hero shots stay at the full 30 fps.
     stride = int(ep.get("calm_stride") or 1)
     if stride > 1:
         b["calmStride"] = stride
-        b["calm"] = [[round(s["t0"] + 0.3, 3), round(s["t1"] - 0.3, 3)] for s in b["shots"]
-                     if s["shot"] == "bt_idle" and s["t1"] - s["t0"] > 1.0]
-    b["overlays"] = []          # no board decals in the cinematic panel; the 2D board shows the chess
+        b["calm"] = board_calm(ep) if board else [[round(s["t0"] + 0.3, 3), round(s["t1"] - 0.3, 3)] for s in b["shots"]
+                                                  if s["shot"] == "bt_idle" and s["t1"] - s["t0"] > 1.0]
+    b["overlays"] = []          # the board view draws its own move marks; the 2D board carries the analysis
     b["hud"] = {"plates": False, "brand": False, "evalbar": False, "captions": [], "titles": [], "panels": [], "moves": []}
     return b
 

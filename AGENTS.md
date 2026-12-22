@@ -43,6 +43,7 @@ theo mục "Resume" trong `CHECKPOINT.md`. Không viết lại kịch bản củ
 - Dựng mẫu nhỏ trước khi render cả tập: `node renderer/capture.mjs still --episode <episode.json> --t 12.5 --out x.jpg`.
 - Trang dựng hình là tất định: `setup(ep)` / `renderAt(t)`. Không dùng `requestAnimationFrame` hay `Math.random` không có seed.
 - Sau khi đổi `web/arena/js/*.js`, chạy `node --check` rồi chụp vài khung, cả 16:9 lẫn 9:16, và nhìn bằng mắt.
+- Ô 3D bên trái của video dài dùng góc bàn cờ đứng yên, thấy trọn 8×8 (`boardView.js`, xem `CAMERA_BIBLE.md`). Không quay lại kiểu quay cận cắt cảnh liên tục, trừ khi chủ repo yêu cầu.
 - Lời bình phải qua `commentary/writer.validate()`: ô cờ, quân, mô-típ chỉ được nhắc khi có trong fact sheet của engine. Số không dùng phần thập phân hay ký hiệu "%" (vì TTS đọc sai).
 - Commit nhỏ, thông điệp rõ ràng. Cập nhật `CHECKPOINT.md` khi xong một checkpoint.
 

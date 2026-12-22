@@ -90,6 +90,19 @@ Lần QA đầu của SH001 đo được độ phủ bàn cờ 64,5% và Vision 
   - Bỏ mép xa giải quyết được cả hai.
 - Đã kiểm tra bằng ảnh tĩnh ở bốn góc: `broadcast`, `side_h`, `orbit` và 9:16.
 
+## Ô 3D bên trái của video dài: góc bàn cờ (`bt_board`)
+
+Mã: `web/arena/js/boardView.js`, kế hoạch: `broadcast.battle_plan`. Đây là góc mặc định, cùng kiểu với `cotuong-clip`.
+
+- Một máy cao (57°), đứng yên cả ván, luôn thấy trọn bàn 8×8, Trắng ở dưới. Không cắt cảnh, không quay sát mặt.
+- Chỉ khi ăn quân máy mới tiến nhẹ vào chỗ đánh rồi lùi về trước nước sau. Ô đi, ô đến và Vua bị chiếu luôn còn trong khung.
+- Chiến binh, 36 cặp giao chiến và thời điểm va chạm giữ nguyên. Mỗi quân có đế màu phe và biển vẽ đúng hình quân của bàn 2D ở giữa.
+- Vệt vàng chỉ đường đi, chấm ở ô đi, vòng ở ô đến từ lúc va chạm; vòng đỏ quanh Vua bị chiếu.
+- Bàn gỗ kem và nâu, có chữ a–h và số 1–8. Phía sau bàn: màn nhung (nhà hát), thảm đỏ và lửa (đấu trường, đại sảnh đêm).
+- Khung lặp (`calmStride`) chỉ dùng lúc không có gì di chuyển: `broadcast.board_calm`.
+- Góc cận cũ (`bt_track`, `bt_duel`, `bt_hero`, `bt_king`, `bt_idle`) chỉ để dựng lại video đã giao: `COVUA_LEFT3D=can`.
+- Kiểm: `node --test web/tests/*.test.mjs` và `tests/test_v3.py`.
+
 ## Đo độ phủ bàn cờ (mục tiêu 85–90% thời lượng)
 
 Mỗi khung, `boardCoverage()` chiếu lưới 9×9 điểm của bàn cờ lên màn hình và trả về:
