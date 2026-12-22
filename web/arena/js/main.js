@@ -10,6 +10,7 @@ import { Choreographer } from './choreo.js';
 import { CameraDirector, SHOT_TYPES } from './camera.js';
 import { HUD } from './hud.js';
 import { FX } from './fx.js';
+import { BoardView } from './boardView.js';
 import { CLIPS, toAnimationClip, samplePose, applyPose, clipFor } from './clips.js';
 import { sqToVec, seg, smooth, clamp } from './util.js';
 
@@ -37,9 +38,9 @@ window.setup = async function (ep) {
   renderer.shadowMap.enabled = ep.shadows !== false;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene();
-  const env = buildEnvironment(scene, renderer, ep.env || 'colosseum', ep.tune || {});
+  const env = buildEnvironment(scene, renderer, ep.env || 'colosseum', { ...(ep.tune || {}), boardStage: !!ep.boardView });
   renderer.toneMappingExposure = ep.exposure || env.def.exposure;
-  const board = buildBoard();
+  const board = buildBoard(ep.boardView ? 'wood' : 'marble');
   scene.add(board.group);
   const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 6000);
   const director = new CameraDirector(camera, W / H);
@@ -56,7 +57,10 @@ window.setup = async function (ep) {
   }
   const choreo = new Choreographer(ep, chars, fx, PALETTES);
   const hud = new HUD(W, H, ep.hud || {});
-  S = { ep, W, H, renderer, scene, env, board, camera, director, fx, chars, choreo, hud, canvas };
+  // board view (left panel of the long video): one steady high camera that always shows the whole board
+  const view = ep.boardView ? new BoardView(ep, chars, scene, fx, ep.boardView === true ? {} : ep.boardView) : null;
+  if (view) fx.setScale(H, view.fov);
+  S = { ep, W, H, renderer, scene, env, board, camera, director, fx, chars, choreo, hud, canvas, view };
   // warm-up: compile every shader once so the first captured frame is not special
   renderer.compile(scene, camera);
   window.ready = true;
@@ -89,10 +93,12 @@ window.renderAt = function (t, quality = 0.9) {
   const s = shotAt(t);
   const u = (t - s.t0) / Math.max(1e-6, s.t1 - s.t0);
   const ctx = { piecePos: (id) => (id && S.chars[id] && S.chars[id].object.visible) ? S.chars[id].object.position.clone() : null };
-  director.apply(s.shot, u, s.t1 - s.t0, s.params || {}, ctx);
-  const hidden = S.ep.ghostOccluders ? ghostOccluders(s.params || {}) : [];
+  if (S.view) S.view.frame(camera, t, choreo);
+  else director.apply(s.shot, u, s.t1 - s.t0, s.params || {}, ctx);
+  const hidden = S.ep.ghostOccluders && !S.view ? ghostOccluders(s.params || {}) : [];
   const ghosts = hidden.length;
-  if (S.ep.coords === 'near') board.nearCoords(camera.position);
+  if (S.view) board.viewCoords();
+  else if (S.ep.coords === 'near') board.nearCoords(camera.position);
   else if (S.ep.coords === 'none') board.hideCoords();
   renderer.render(scene, camera);
   for (const o of hidden) o.visible = true;     // hidden for this frame only

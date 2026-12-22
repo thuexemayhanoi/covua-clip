@@ -42,6 +42,7 @@ async function openPage(width, height, pageName = 'arena') {
   const srv = await serve();
   const port = srv.address().port;
   const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM || undefined,   // máy không có Chromium của Playwright: trỏ tới Chrome có sẵn
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-gpu-vsync',
       '--enable-webgl', `--js-flags=--max-old-space-size=4096`],
   });
