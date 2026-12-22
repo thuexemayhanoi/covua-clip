@@ -228,3 +228,8 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - Đã đo: 12/12 nước ăn quân ván Opera khớp thời điểm va chạm (lệch dưới 1 ms); góc cũ (`COVUA_LEFT3D=can`) cho ảnh giống hệt từng byte so với trước khi sửa. Dựng một khung khoảng 0,69 s (góc cũ 0,56 s) trên máy 2 nhân.
 - Đã nhìn bằng mắt 6 bối cảnh, nước thường, ăn quân, chiếu, nhập thành, chiếu hết và mẫu 11,5 s. Chưa dựng lại tập nào, chưa chạy lại QA; MP4 đã giao giữ nguyên.
 - Shorts 9:16 không đổi: vốn đã dùng `broadcast_white` thấy trọn bàn.
+
+## Quân và bàn dễ nhìn hơn cho ô 3D bên trái (2026-12-23)
+- Chủ repo báo: bàn trái nhỏ, quân trùng màu bàn, khó nhận ra quân. Đã đổi sang quân tượng cổ điển to (`web/arena/js/statues.js`), bàn xanh, ô cờ vuông và to hơn, bỏ sương làm bạc màu.
+- Đã nhìn bằng mắt: thế ban đầu, hai nước ăn quân, chiếu, chiếu hết ở nhà hát; một thế ở đấu trường và đại sảnh đêm; mẫu 15 s có tiếng. Chưa dựng lại tập nào, chưa chạy lại QA; MP4 đã giao giữ nguyên.
+- Còn tồn: ở nước không ăn quân, bàn 2D tới ô đến trước quân 3D (luật `anim_t0`/`anim_t1` có từ trước), chờ chủ repo quyết.

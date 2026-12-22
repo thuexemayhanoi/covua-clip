@@ -3,8 +3,9 @@ import * as THREE from 'three';
 import { FILES, sqToXZ, mulberry32 } from './util.js';
 
 const MARBLE = { light: ['#d9c49c', '#d4bf96', '#dcc8a2'], dark: ['#2e4a3b', '#2a4536', '#33503f'] };   // travertine, verde antico
-// board view of the left panel: cream and brown wood, both army colours stand out on both squares (grain runs along the files)
-const WOOD = { light: ['#ecd9b0', '#e8d3a8', '#efddb8'], dark: ['#8a5a36', '#855533', '#90603b'], grain: true };
+// Board view of the left panel: two greens of the 2D board's family, both between the ivory and the charcoal army in
+// brightness, so neither army sinks into any square (cream and brown wood hid the gold and ivory pieces).
+const BOARD_VIEW = { light: ['#a2bf92', '#9fbc8f', '#a5c295'], dark: ['#4f8048', '#4c7d45', '#52834b'], plain: true };
 
 function boardSquares(kind = MARBLE, size = 2048, seed = 7) {
   const c = document.createElement('canvas');
@@ -22,13 +23,7 @@ function boardSquares(kind = MARBLE, size = 2048, seed = 7) {
     // veins
     g.save();
     g.beginPath(); g.rect(f * s, (7 - r) * s, s, s); g.clip();
-    for (let v = 0; kind.grain && v < 34; v++) {
-      g.strokeStyle = isLight ? `rgba(150,105,55,${0.05 + rnd() * 0.12})` : `rgba(45,22,8,${0.06 + rnd() * 0.18})`;
-      g.lineWidth = 0.8 + rnd() * 2.6;
-      const x = f * s + rnd() * s, y = (7 - r) * s, k = (rnd() - 0.5) * s * 0.12;
-      g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + k, y + s * 0.33, x - k, y + s * 0.66, x + k * 0.5, y + s); g.stroke();
-    }
-    for (let v = 0; !kind.grain && v < 5; v++) {
+    for (let v = 0; !kind.plain && v < 5; v++) {
       g.strokeStyle = isLight ? `rgba(150,135,110,${0.10 + rnd() * 0.18})` : `rgba(200,225,205,${0.06 + rnd() * 0.12})`;
       g.lineWidth = 0.6 + rnd() * 2.2;
       g.beginPath();
@@ -111,7 +106,7 @@ export function buildBoard(kind = 'marble') {
   frame.receiveShadow = true;
   group.add(frame);
   const squares = new THREE.Mesh(new THREE.PlaneGeometry(8, 8),
-    new THREE.MeshStandardMaterial({ map: boardSquares(kind === 'wood' ? WOOD : MARBLE), roughness: 0.5, metalness: 0.0, envMapIntensity: 0.18 }));
+    new THREE.MeshStandardMaterial({ map: boardSquares(kind === 'view' ? BOARD_VIEW : MARBLE), roughness: 0.5, metalness: 0.0, envMapIntensity: 0.18 }));
   squares.rotation.x = -Math.PI / 2;
   squares.position.y = 0.002;
   squares.receiveShadow = true;

@@ -40,7 +40,7 @@ window.setup = async function (ep) {
   const scene = new THREE.Scene();
   const env = buildEnvironment(scene, renderer, ep.env || 'colosseum', { ...(ep.tune || {}), boardStage: !!ep.boardView });
   renderer.toneMappingExposure = ep.exposure || env.def.exposure;
-  const board = buildBoard(ep.boardView ? 'wood' : 'marble');
+  const board = buildBoard(ep.boardView ? 'view' : 'marble');
   scene.add(board.group);
   const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 6000);
   const director = new CameraDirector(camera, W / H);

@@ -1,104 +1,56 @@
 // Góc "bàn cờ" cho ô 3D bên trái: máy đặt cao, đứng yên, thấy trọn bàn 8x8 trong mọi nước (docs: CAMERA_BIBLE.md).
-// Chiến binh, biên đạo và nhịp va chạm giữ nguyên; mô-đun này chỉ đặt máy quay, đế quân, biển hình quân và vệt nước đi.
+// Quân là tượng cổ điển to, ít chi tiết (statues.js); vị trí, nhịp va chạm và hiệu ứng vẫn của biên đạo (choreo.js).
 // Hàm thuần của t: không đọc đồng hồ, không Math.random.
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { sqToVec, smooth, seg, clamp } from './util.js';
-import { pieceImage31 } from '../../broadcast/js/pieces31.js';
+import { buildStatue } from './statues.js';
 
 const VANG = 0xffd83a, DO = 0xff2a1a;
-export const DE_CAO = 0.13;
-// quay ngang so với hướng địch (độ) để lộ dáng: Trắng quay lưng về máy nên quay nhiều hơn, Mã luôn nghiêng hẳn
-const XOAY = { w: { p: 74, n: 76, b: 74, r: 70, q: 74, k: 74 }, b: { p: 32, n: 66, b: 24, r: 24, q: 24, k: 20 } };
-// to hơn bản quay cận: quân nhỏ trong ô 528 px vẫn nhận ra; đầu to để thấy mũ, vương miện
-const TO = { p: 1.24, n: 1.16, b: 1.2, r: 1.2, q: 1.18, k: 1.16 };
-const DAU = 1.32;
-// sáng hơn và ít kim loại hơn: nhìn từ xa giáp kim loại chỉ phản chiếu khán phòng tối nên quân bị sạm
-const SON = {
-  w: { primary: 0xf0c04e, secondary: 0xc4ccda, cloth: 0xfff4d8, cape: 0xd22a24, hide: 0xf6f0e4, dark: 0x6b4a30 },
-  b: { primary: 0x2a2e3a, secondary: 0x8d97ad, cloth: 0x5a2f8f, cape: 0x35205c, hide: 0x2c2a30, dark: 0x17161c },
-};
-const MAU = {
-  w: { de: 0xf3ead6, vien: 0xe0a93a, bang: '#c9862b', khung: 0xfff1c9 },
-  b: { de: 0x20222b, vien: 0xaab6cc, bang: '#d6dce8', khung: 0x20222b },
-};
-const HINH = {
-  id: 'boardview', scale: 1.0,
-  white: { top: '#ffffff', bottom: '#f1ead9', outline: '#1a1008', line: '#1a1008', outline_w: 8, line_w: 2.6 },
-  black: { top: '#2b2b2f', bottom: '#050507', outline: '#ffffff', line: '#c8ccd6', outline_w: 6, line_w: 1.8, detail_k: 0.9 },
+// Trắng ngà điểm vàng, Đen than điểm bạc. Mặt bàn (board.js) có độ sáng nằm giữa hai màu ấy nên phe nào, đứng ô nào cũng nổi;
+// nét viền ngược màu tách quân đứng sát nhau. `sang` bù cho quân trắng khỏi xám trong bối cảnh tối.
+const TUONG = {
+  w: { than: 0xfffaf0, diem: 0xe9a01c, net: 0x3a2814, sang: 0.2 },
+  b: { than: 0x18191f, diem: 0xc3cad6, net: 0xd5dbe6, sang: 0 },
 };
 const phang = (color, opacity = 1) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, toneMapped: false, fog: false });
 
-const KHOI = {};
-function deQuan(color) {
-  const g = (KHOI.de ||= {
-    than: new THREE.LatheGeometry([[0, 0], [0.43, 0], [0.43, 0.05], [0.405, 0.066], [0.375, 0.07], [0.36, 0.118], [0.34, DE_CAO], [0, DE_CAO]].map(([r, y]) => new THREE.Vector2(r, y)), 40),
-    vien: mergeGeometries([[0.417, 0.058, 0.022], [0.35, 0.126, 0.018]].map(([r, y, k]) => new THREE.TorusGeometry(r, k, 6, 40).rotateX(Math.PI / 2).translate(0, y, 0))),
-  });
-  const mat = (c, metalness) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.45, metalness });
-  const than = new THREE.Mesh(g.than, mat(MAU[color].de, 0)), vien = new THREE.Mesh(g.vien, mat(MAU[color].vien, 0.3));
-  than.castShadow = true; than.receiveShadow = vien.receiveShadow = true;
-  return [than, vien];
-}
-
-const ANH = {};
-function anhQuan(type, color) {
-  if (ANH[color + type]) return ANH[color + type];
-  const c = document.createElement('canvas'); c.width = c.height = 192; const g = c.getContext('2d');
-  g.fillStyle = MAU[color].bang; g.fillRect(0, 0, 192, 192);
-  g.drawImage(pieceImage31(type, color, 184, HINH), 4, 4);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  return (ANH[color + type] = t);
-}
-
-// Biển trước đế vẽ đúng hình quân của bàn 2D ở giữa, luôn ngửa mặt về máy quay kể cả lúc quân đi.
-function bienQuan(type, color, nghieng) {
-  const nhom = new THREE.Group(), dat = new THREE.Group(); nhom.add(dat);
-  dat.position.set(0, 0.17, 0.4); dat.rotation.x = -nghieng;
-  const khung = new THREE.Mesh((KHOI.khung ||= new THREE.BoxGeometry(0.47, 0.47, 0.05)), new THREE.MeshStandardMaterial({ color: MAU[color].khung, roughness: 0.5 }));
-  const hinh = new THREE.Mesh((KHOI.hinh ||= new THREE.PlaneGeometry(0.41, 0.41).translate(0, 0, 0.03)), new THREE.MeshBasicMaterial({ map: anhQuan(type, color), toneMapped: false, fog: false }));
-  khung.castShadow = true; dat.add(khung, hinh);
-  for (const m of [khung, hinh]) { m.material.depthTest = false; m.material.transparent = true; m.renderOrder = 8; }
-  nhom.userData.mat = [khung, hinh];
-  return nhom;
-}
+const TREN = new THREE.Vector3(0, 1, 0);
 
 export class BoardView {
   constructor(ep, chars, scene, fx, opts = {}) {
     this.ep = ep; this.chars = chars;
-    this.elev = opts.elev ?? 57; this.fov = opts.fov ?? 38; this.push = opts.push ?? 0.65; this.day = opts.day ?? 0.86;
+    scene.fog = null;                                             // máy đứng xa: sương của bối cảnh làm bạc màu bàn cờ
+    this.elev = opts.elev ?? 52; this.fov = opts.fov ?? 11; this.push = opts.push ?? 0.4; this.day = opts.day ?? 0.86;
+    this.gian = opts.gian ?? 1 / Math.sin(this.elev * Math.PI / 180);
     for (const p of ep.pieces) {
       const ch = chars[p.id], cot = 'abcdefgh'.indexOf((p.square || ep.plies.find(q => q.promotion?.toId === p.id)?.promotion.square || 'a1')[0]);
-      ch.holder.position.y = DE_CAO; ch.holder.scale.multiplyScalar(TO[p.type]);
-      if (ch.bones.head) ch.bones.head.scale.setScalar(DAU);
-      const m = ch.materials;
-      for (const [k, c] of Object.entries(SON[p.color])) m[k].color.set(c);
-      for (const k of ['primary', 'secondary']) { m[k].metalness = 0.3; m[k].roughness = p.color === 'w' ? 0.45 : 0.68; }
-      ch.deBan = deQuan(p.color); ch.object.add(...ch.deBan);
-      ch.bien = bienQuan(p.type, p.color, (90 - this.elev + 12) * Math.PI / 180); ch.object.add(ch.bien); ch.deBan.push(...ch.bien.userData.mat);
-      // quay về phía giữa bàn, tính theo cột xuất phát nên cả ván không đổi bên
-      ch.xoay = (p.color === 'w' ? -1 : 1) * (cot > 3 ? -1 : 1) * XOAY[p.color][p.type] * Math.PI / 180;
+      ch.holder.visible = false;                                  // chiến binh quá nhiều chi tiết cho ô 528 px
+      ch.tuong = buildStatue(p.type, TUONG[p.color], scene.environment); ch.object.add(ch.tuong.object);
+      // Mã đứng nghiêng, mặt quay về giữa bàn, tính theo cột xuất phát nên cả ván không đổi bên
+      ch.xoay = p.type === 'n' ? (cot > 3 ? -1 : 1) * (p.color === 'w' ? -1 : 1) * Math.PI / 2 : 0;
     }
     this.plies = ep.plies.map((P, i) => ({
       ...P, het: ep.plies[i + 1] ? ep.plies[i + 1].t0 : Infinity,
       doan: P.moves.map(m => [sqToVec(m.from), sqToVec(m.to)]),
     }));
-    const o = (r0, r1, c, y, thu) => { const m = new THREE.Mesh(new THREE.RingGeometry(r0, r1, 56), phang(c)); m.rotation.x = -Math.PI / 2; m.position.y = y; m.renderOrder = thu; m.visible = false; scene.add(m); return m; };
+    const oVuong = (c, op, thu) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), phang(c, op)); m.renderOrder = thu; m.visible = false; scene.add(m); return m; };
     this.vet = [0, 1].map(() => {                                // nhập thành có hai quân cùng đi
       const hop = new THREE.Group(); hop.visible = false; scene.add(hop);
       const nen = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 1).rotateX(-Math.PI / 2).translate(0, 0, 0.5), phang(0x3a2400, 0.55));
       const lop = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 1).rotateX(-Math.PI / 2).translate(0, 0.004, 0.5), phang(VANG, 0.95));
       nen.renderOrder = 4; lop.renderOrder = 5; hop.add(nen, lop);
-      return { hop, goc: o(0, 0.17, VANG, 0.036, 6), dich: o(0.45, 0.56, VANG, 0.04, 6) };
+      return { hop, goc: oVuong(VANG, 0.62, 2), dich: oVuong(VANG, 0.9, 3) };
     });
-    this.chieu = o(0.47, 0.62, DO, 0.045, 7);
+    this.chieu = oVuong(DO, 0.85, 3);
   }
 
   // Lùi máy tới khi trọn bàn cùng quân ở hàng xa nằm trong khung; mép gần đặt ở độ cao `day` của khung.
   canh(camera, dir) {
     camera.fov = this.fov; camera.near = 1; camera.updateProjectionMatrix();
+    // kéo dọc khung hình đúng phần bị góc nghiêng ép dẹt: ô cờ hiện vuông như bàn 2D, quân vẫn thấy dáng đứng
+    camera.projectionMatrix.elements[5] *= this.gian; camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
     const goc = [[-4.42, 0, 4.42], [4.42, 0, 4.42], [-4.42, 1.6, -3.5], [4.42, 1.6, -3.5]].map(q => new THREE.Vector3(...q));
-    let d = 16, cz = 0;
+    let d = 70, cz = 0;
     for (let i = 0; i < 90; i++) {
       const tg = new THREE.Vector3(0, 0, cz);
       camera.position.copy(tg).addScaledVector(dir, d); camera.lookAt(tg); camera.updateMatrixWorld(true);
@@ -120,7 +72,7 @@ export class BoardView {
     return tg;
   }
 
-  // 1 = đứng thế tượng (quay nghiêng), 0 = đang đi, đánh hoặc bị đánh
+  // 1 = đứng yên (Mã quay nghiêng), 0 = đang đi, đánh hoặc bị đánh (quay mặt theo hướng của biên đạo)
   dungYen(id, t, acts) {
     let w = 1;
     for (const a of acts || []) {
@@ -129,6 +81,43 @@ export class BoardView {
       w = Math.min(w, Math.max(1 - smooth(seg(t, a.t0 - 0.1, a.t0 + 0.2)), smooth(seg(t, a.t1 - 0.05, a.t1 + 0.45))));
     }
     return w;
+  }
+
+  // Vua bị chiếu hết đổ về phía còn trống nhất quanh nó (Vua dài gần hai ô), để không đè lên quân khác.
+  huongDo(P, choreo) {
+    const co = new Set(this.ep.pieces.filter(p => choreo.lifetimes[p.id].gone > P.t1 && choreo.lifetimes[p.id].born <= P.t1).map(p => choreo.squareAt(p.id, P.t1 + 0.01)));
+    const c = P.kingSq.charCodeAt(0), h = +P.kingSq[1]; let tot = null, it = 9;
+    const o = (dx, dz, n) => { const x = c + dx * n, y = h - dz * n; return x < 97 || x > 104 || y < 1 || y > 8 ? 0.6 : co.has(String.fromCharCode(x) + y) ? 2 / n : 0; };
+    for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [1, 1], [-1, 1], [0, -1], [1, -1], [-1, -1]]) {
+      const d = o(dx, dz, 1) + o(dx, dz, 2); if (d < it - 1e-9) { it = d; tot = new THREE.Vector3(dx, 0, dz).normalize(); }
+    }
+    return tot;
+  }
+
+  // Quân tượng không có tay chân: lấy đà, bổ tới đúng lúc va chạm; quân bị ăn đổ ngửa ra sau; Vua bị chiếu hết đổ xuống.
+  // Vị trí, hướng, thời điểm và độ mờ vẫn là của biên đạo; ở đây chỉ thêm nghiêng, nhích và nhấc quân.
+  dangTuong(ch, xoay, t, choreo) {
+    let nga = 0, toi = 0, cao = 0, huong = null;
+    for (const a of choreo.actions[ch.id] || []) {
+      if (a.kind === 'attack') {
+        const ti = a.tImpact, da = smooth(seg(t, ti - 0.5, ti - 0.16)) * (1 - smooth(seg(t, ti - 0.16, ti))), bo = smooth(seg(t, ti - 0.16, ti)) * (1 - smooth(seg(t, ti + 0.1, ti + 0.5)));
+        nga += -0.3 * da + 0.5 * bo; toi += -0.12 * da + Math.max(0.1, a.pair.reach - 0.66) * bo;
+        cao += 0.16 * da + 0.1 * Math.sin(Math.PI * seg(t, a.t0, ti - 0.5));
+      } else if (a.kind === 'victim') {
+        const u = seg(t, a.tImpact, a.tImpact + 0.42), s = Math.max(0, t - a.tImpact - 0.42);
+        nga -= 1.42 * (u * u - 0.1 * Math.abs(Math.sin(s * 12)) * Math.exp(-5 * s));
+      } else if (a.kind === 'walk' || a.kind === 'castle_rook') cao += 0.1 * Math.sin(Math.PI * seg(t, a.t0, a.t1));
+      else if (a.kind === 'hold' && a.clip === 'yield') {
+        const P = this.plies.find(q => q.mate && q.kingId === ch.id);
+        P.do ||= this.huongDo(P, choreo); huong = P.do; nga = 1.45 * smooth(seg(t, a.t0 + 0.5, a.t0 + 1.3));
+      }
+    }
+    // nghiêng quanh mép đế chạm bàn, không quanh tâm, để đế không chìm xuống mặt bàn
+    const h = huong ? huong.clone().applyAxisAngle(TREN, -ch.object.rotation.y) : new THREE.Vector3(0, 0, Math.sign(nga) || 1);
+    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(h.z, 0, -h.x), Math.abs(nga)), mep = h.clone().multiplyScalar(0.4);
+    const g = ch.tuong.object;
+    g.position.copy(mep).sub(mep.clone().applyQuaternion(q)); g.position.y += cao; g.position.z += toi;
+    g.quaternion.copy(q).multiply(new THREE.Quaternion().setFromAxisAngle(TREN, xoay));
   }
 
   frame(camera, t, choreo) {
@@ -146,12 +135,11 @@ export class BoardView {
         const L = q[0].distanceTo(q[1]), l = L * smooth(seg(t, P.t0, den));
         v.hop.position.copy(q[0]).setY(0.03); v.hop.rotation.y = Math.atan2(q[1].x - q[0].x, q[1].z - q[0].z);
         v.hop.scale.z = Math.max(l, 0.01); v.hop.visible = l > 0.01;
-        v.goc.position.set(q[0].x, 0.036, q[0].z); v.dich.position.set(q[1].x, 0.04, q[1].z); v.dich.visible = t >= den;
-        v.dich.scale.setScalar(1 + 0.16 * Math.exp(-3 * Math.max(0, t - den)));
+        v.goc.position.set(q[0].x, 0.02, q[0].z); v.dich.position.set(q[1].x, 0.022, q[1].z); v.dich.visible = t >= den;
       });
       const vua = P.check && P.kingSq ? sqToVec(P.kingSq) : null;
       this.chieu.visible = !!vua && t >= den;
-      if (vua) { this.chieu.position.set(vua.x, 0.045, vua.z); this.chieu.scale.setScalar(1 + 0.07 * Math.sin((t - den) * Math.PI * 3)); }
+      if (vua) { this.chieu.position.set(vua.x, 0.024, vua.z); this.chieu.material.opacity = 0.8 + 0.15 * Math.sin((t - den) * Math.PI * 3); }
       if (P.capture) {                                           // ăn quân: tiến nhẹ vào chỗ giao chiến rồi lùi về, không cắt cảnh
         if (P.muc === undefined) {                               // tiến tới đâu ô đi, ô đến và Vua bị chiếu vẫn còn trong khung
           P.muc = 0; const can = [...P.doan[0], ...(vua ? [vua] : [])];
@@ -168,9 +156,8 @@ export class BoardView {
     for (const [id, ch] of Object.entries(this.chars)) {
       if (!ch.object.visible) continue;
       const op = ch.materials.primary.opacity;
-      for (const m of ch.deBan) { m.material.opacity = op; m.material.transparent = op < 1 || !m.material.depthTest; }
-      ch.bien.rotation.y = -ch.object.rotation.y;
-      ch.holder.rotation.y = ch.xoay * this.dungYen(id, t, choreo.actions[id]);
+      for (const m of ch.tuong.materials) { m.opacity = op; m.transparent = op < 1; }
+      this.dangTuong(ch, ch.xoay * this.dungYen(id, t, choreo.actions[id]), t, choreo);
     }
     return k;
   }

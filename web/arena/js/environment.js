@@ -511,7 +511,8 @@ export function buildEnvironment(scene, renderer, name = 'colosseum', tune = {})
     // chandelier glow over the board plus a low warm bounce from the parquet; the auditorium itself stays dark
     const chand = new THREE.PointLight(0xffd29a, tune.chandelier ?? 60, 0, 2);
     chand.position.set(0, 10.5, 0); scene.add(chand);
-    const bounce = new THREE.DirectionalLight(0xff9a5a, 0.35); bounce.position.set(0, -6, 4); scene.add(bounce);
+    const bounce = new THREE.DirectionalLight(0xff9a5a, 0.35); bounce.position.set(0, -6, 4);
+    if (!tune.boardStage) scene.add(bounce);   // from the high camera it is a mirror glare on every flat side (brown knights)
   }
   if (E.kind === 'night') {
     // warm brazier light hanging over the board: the arena stays dark, the pieces read in their team colours

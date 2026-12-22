@@ -94,11 +94,13 @@ Lần QA đầu của SH001 đo được độ phủ bàn cờ 64,5% và Vision 
 
 Mã: `web/arena/js/boardView.js`, kế hoạch: `broadcast.battle_plan`. Đây là góc mặc định, cùng kiểu với `cotuong-clip`.
 
-- Một máy cao (57°), đứng yên cả ván, luôn thấy trọn bàn 8×8, Trắng ở dưới. Không cắt cảnh, không quay sát mặt.
+- Một máy cao (52°), đứng yên cả ván, luôn thấy trọn bàn 8×8, Trắng ở dưới. Không cắt cảnh, không quay sát mặt.
+- Khung hình được kéo dọc đúng phần bị góc nghiêng ép dẹt nên ô cờ hiện vuông như bàn 2D, bàn chiếm nhiều chỗ hơn.
 - Chỉ khi ăn quân máy mới tiến nhẹ vào chỗ đánh rồi lùi về trước nước sau. Ô đi, ô đến và Vua bị chiếu luôn còn trong khung.
-- Chiến binh, 36 cặp giao chiến và thời điểm va chạm giữ nguyên. Mỗi quân có đế màu phe và biển vẽ đúng hình quân của bàn 2D ở giữa.
-- Vệt vàng chỉ đường đi, chấm ở ô đi, vòng ở ô đến từ lúc va chạm; vòng đỏ quanh Vua bị chiếu.
-- Bàn gỗ kem và nâu, có chữ a–h và số 1–8. Phía sau bàn: màn nhung (nhà hát), thảm đỏ và lửa (đấu trường, đại sảnh đêm).
+- Quân là tượng cổ điển to (`statues.js`): Trắng ngà điểm vàng, Đen than điểm bạc, có nét viền ngược màu. Chiến binh quá nhiều chi tiết cho ô 528 px, xem trên điện thoại không nhận ra (chủ repo góp ý 23/12/2026); chiến binh vẫn dùng ở các góc quay khác.
+- Thời điểm va chạm vẫn của `choreo.js`: quân ăn lấy đà rồi bổ tới, quân bị ăn đổ ngửa ra sau, Vua bị chiếu hết đổ về phía ô trống.
+- Vệt vàng chỉ đường đi, ô đi và ô đến tô vàng (ô đến từ lúc va chạm), ô Vua bị chiếu tô đỏ, giống bàn 2D.
+- Bàn hai màu xanh cùng họ với bàn 2D, độ sáng nằm giữa quân Trắng và quân Đen. Không dùng màu kem, vàng, nâu cho ô cờ vì trùng màu quân. Có chữ a–h và số 1–8. Phía sau bàn: màn nhung (nhà hát), thảm đỏ và lửa (đấu trường, đại sảnh đêm).
 - Khung lặp (`calmStride`) chỉ dùng lúc không có gì di chuyển: `broadcast.board_calm`.
 - Góc cận cũ (`bt_track`, `bt_duel`, `bt_hero`, `bt_king`, `bt_idle`) chỉ để dựng lại video đã giao: `COVUA_LEFT3D=can`.
 - Kiểm: `node --test web/tests/*.test.mjs` và `tests/test_v3.py`.

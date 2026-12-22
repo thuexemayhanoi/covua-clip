@@ -499,8 +499,10 @@ BATTLE_ENV_TUNE = {"colosseum": {"tune": {"envIntensity": 0.25}, "exposure": 0.7
 # The left panel of a long video shows the whole board from one steady high camera (web/arena/js/boardView.js), the
 # view the channel owner approved for cotuong-clip as well: close shots cut every few seconds and hid the position.
 # COVUA_LEFT3D=can brings the V3 close shots back (needed only to rebuild a video delivered before this change).
-# The night hall is lit warm for close-ups; from above that turned the whole board red.
-BOARD_ENV_TUNE = {"night_hall": {"keyScale": 2.2, "rimScale": 0.35, "brazier": 60, "hemiScale": 1.2}}
+# The night hall is lit warm for close-ups; from above that turned the whole board red. The opera house gets more even
+# light and less orange rim, so the pieces keep their colour and the curtain behind the board stays dark.
+BOARD_ENV_TUNE = {"opera_house": {"hemiScale": 1.1, "rimScale": 0.25},
+                  "night_hall": {"keyScale": 2.2, "rimScale": 0.35, "brazier": 60, "hemiScale": 1.2}}
 
 
 def left3d_view() -> str:

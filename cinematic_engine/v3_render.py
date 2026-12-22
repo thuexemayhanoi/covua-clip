@@ -51,8 +51,6 @@ def _render_key(plan: Path, page: str, seg: int, crf: int, preset: str) -> str:
     for f in sorted(web.rglob("*")):
         if f.is_file() and f.suffix in (".js", ".html", ".css", ".json"):   # themes*.json set colours and sizes
             h.update(f.name.encode()); h.update(f.read_bytes())
-    if page == "arena":   # the board view paints the 2D piece shapes on its signs (boardView.js)
-        h.update((ROOT / "web/broadcast/js/pieces31.js").read_bytes())
     h.update(f"{page}|{seg}|{crf}|{preset}".encode())
     return h.hexdigest()[:16]
 
