@@ -501,8 +501,12 @@ BATTLE_ENV_TUNE = {"colosseum": {"tune": {"envIntensity": 0.25}, "exposure": 0.7
 # COVUA_LEFT3D=can brings the V3 close shots back (needed only to rebuild a video delivered before this change).
 # The night hall is lit warm for close-ups; from above that turned the whole board red. The opera house gets more even
 # light and less orange rim, so the pieces keep their colour and the curtain behind the board stays dark.
+# Open-air arenas: the blue sky light turned the yellow board greenish or washed it out: less sky, more sun.
 BOARD_ENV_TUNE = {"opera_house": {"hemiScale": 1.1, "rimScale": 0.25},
-                  "night_hall": {"keyScale": 2.2, "rimScale": 0.35, "brazier": 60, "hemiScale": 1.2}}
+                  "night_hall": {"keyScale": 2.2, "rimScale": 0.35, "brazier": 60, "hemiScale": 1.2},
+                  "colosseum": {"envIntensity": 0.07, "hemiScale": 0.4, "keyScale": 1.9},
+                  "mountain_fortress": {"envIntensity": 0.3, "hemiScale": 0.4, "keyScale": 1.3},
+                  "desert_ruins": {"envIntensity": 0.07, "hemiScale": 0.3, "keyScale": 0.65}}
 
 
 def left3d_view() -> str:
@@ -513,14 +517,14 @@ def left3d_view() -> str:
 
 
 def board_calm(ep: dict) -> list[list[float]]:
-    """Quiet stretches of the board view (nothing moves but breathing): from the end of a move, or from the camera's
-    return after a capture (boardView.js: impact + 2.4 s), to the next move."""
+    """Quiet stretches of the board view (nothing moves; the camera never does): from the end of a move, or from the
+    end of the mated king's fall (boardView.js: 1.3 s after the mate), to the next move."""
     out, a = [], 0.3
     for p in ep["plies"]:
         if p["t0"] >= 0:
             if p["t0"] - 0.3 - a > 0.4:
                 out.append([round(a, 3), round(p["t0"] - 0.3, 3)])
-            a = (max(p["t1"] + 0.6, impact_time(p) + 2.5) if p.get("capture") else p["t1"] + 0.6)
+            a = p["t1"] + (1.5 if p.get("mate") else 0.6)
     if ep["duration"] - a > 0.4:
         out.append([round(a, 3), round(ep["duration"], 3)])
     return out

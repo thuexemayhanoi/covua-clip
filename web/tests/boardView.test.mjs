@@ -35,35 +35,22 @@ for (const p of ep.pieces) {
 }
 const choreo = new Choreographer(ep, chars, fx, { w: glow, b: glow });
 const view = new BoardView(ep, chars, canh, fx), cam = new THREE.PerspectiveCamera(38, W / H, 0.1, 6000);
-const ve = (t) => { choreo.apply(t); const k = view.frame(cam, t, choreo); return { k, pos: cam.position.clone(), trong: (sq, y = 0) => { const n = sqToVec(sq, y).project(cam); return Math.abs(n.x) < 1 && Math.abs(n.y) < 1; } }; };
+const ve = (t) => { choreo.apply(t); view.frame(cam, t, choreo); return { pos: cam.position.clone(), trong: (sq, y = 0) => { const n = sqToVec(sq, y).project(cam); return Math.abs(n.x) < 1 && Math.abs(n.y) < 1; } }; };
 const va = (i) => choreo.actions[ep.plies[i].moves[0].id].find((a) => a.kind === 'attack').tImpact;
 
-test('the whole board and every standing piece are in the frame while nothing is being captured', () => {
+test('the whole board and every standing piece are in the frame', () => {
   const s = ve(0);
   for (const sq of ['a1', 'h1', 'a8', 'h8']) assert.ok(s.trong(sq) && s.trong(sq, 1.6), sq);
   const goc = [[-4.42, 4.42], [4.42, 4.42]].map(([x, z]) => new THREE.Vector3(x, 0, z).project(cam));
   for (const n of goc) assert.ok(Math.abs(n.x) <= 1.001 && Math.abs(n.x) > 0.95, `the near edge fills the panel width (${n.x})`);
 });
 
-test('the camera stands still outside captures and never cuts', () => {
-  const nen = ve(0).pos; let truoc = nen, dong = 0;
-  for (let f = 0; f <= ep.duration * FPS; f++) {
-    const t = f / FPS, s = ve(t);
-    assert.ok(s.pos.distanceTo(truoc) < 0.02 * nen.length(), `jump at ${t}`); truoc = s.pos;
-    if (s.k === 0) assert.ok(s.pos.distanceTo(nen) < 1e-6, `moved at ${t}`); else dong++;
-    const P = ep.plies.find((p) => t >= p.t0 - 0.4 && t < p.t0);
-    if (P) assert.equal(ve(P.t0).k, 0, 'back to the whole board before the next move');
-  }
-  assert.ok(dong > 30, 'captures get a push-in');
+test('the camera never moves: no zoom, no cut, the whole board in every frame', () => {
+  const nen = ve(0).pos;
+  for (let f = 0; f <= ep.duration * FPS; f++) assert.ok(ve(f / FPS).pos.distanceTo(nen) < 1e-9, `moved at ${f / FPS}`);
 });
 
-test('a push-in keeps the from square, the to square and the checked king in the frame', () => {
-  const s = ve(va(1) + 0.2);
-  assert.ok(s.k > 0.05);
-  for (const sq of ['a1', 'a8', 'g8']) assert.ok(s.trong(sq), sq);
-});
-
-test('move marks follow the impact: path from the start square, yellow square on arrival, red square under check', () => {
+test('move marks follow the impact: path from the start square, blue square on arrival, red square under check', () => {
   const den = va(1); ve(den - 0.05);
   assert.ok(view.vet[0].hop.visible && view.vet[0].goc.visible && !view.vet[0].dich.visible && !view.chieu.visible);
   ve(den + 0.01);

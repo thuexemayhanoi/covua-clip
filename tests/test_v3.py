@@ -295,12 +295,12 @@ def test_left_panel_shows_the_whole_board_by_default(monkeypatch):
         assert b["boardView"] is True and b["env"] == env and (b["width"], b["height"]) == (528, 902)
         assert [(s["shot"], s["t0"], s["t1"]) for s in b["shots"]] == [("bt_board", 0, ep["duration"])]
         assert not b.get("ghostOccluders") and Q3.gate_camera(b)["pass"]
-    # repeated frames only while nothing moves: never during a move, a blow or the camera's way back after a capture
+    # repeated frames only while nothing moves: never during a move, a blow or the fall of a mated king
     assert b["calmStride"] == 2 and b["calm"]
     for a, z in b["calm"]:
         assert z - a > 0.4
         for p in ep["plies"]:
-            busy = B.impact_time(p) + 2.45 if p.get("capture") else p["t1"]
+            busy = p["t1"] + (1.3 if p.get("mate") else 0.55)
             assert z <= p["t0"] or a >= busy, (a, z, p["san"])
 
 

@@ -230,6 +230,6 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - Shorts 9:16 không đổi: vốn đã dùng `broadcast_white` thấy trọn bàn.
 
 ## Quân và bàn dễ nhìn hơn cho ô 3D bên trái (2026-12-23)
-- Chủ repo báo: bàn trái nhỏ, quân trùng màu bàn, khó nhận ra quân. Đã đổi sang quân tượng cổ điển to (`web/arena/js/statues.js`), bàn xanh, ô cờ vuông và to hơn, bỏ sương làm bạc màu.
-- Đã nhìn bằng mắt: thế ban đầu, hai nước ăn quân, chiếu, chiếu hết ở nhà hát; một thế ở đấu trường và đại sảnh đêm; mẫu 15 s có tiếng. Chưa dựng lại tập nào, chưa chạy lại QA; MP4 đã giao giữ nguyên.
+- Chủ repo báo: bàn trái nhỏ, quân trùng màu bàn, khó nhận ra quân. Đã đổi sang quân tượng cổ điển to (`web/arena/js/statues.js`), bàn gỗ vàng mật ong, vệt nước đi màu lam, ô cờ vuông và to hơn, bỏ sương làm bạc màu, máy quay đứng yên cả ván (không zoom khi ăn quân).
+- Đã nhìn bằng mắt: thế ban đầu, hai nước ăn quân, chiếu, chiếu hết ở nhà hát; một thế ở mỗi sân còn lại (đấu trường, đại sảnh đêm, đền hoàng hôn, pháo đài núi tuyết, tàn tích sa mạc); mẫu 15 s có tiếng. Chưa dựng lại tập nào, chưa chạy lại QA; MP4 đã giao giữ nguyên.
 - Còn tồn: ở nước không ăn quân, bàn 2D tới ô đến trước quân 3D (luật `anim_t0`/`anim_t1` có từ trước), chờ chủ repo quyết.
