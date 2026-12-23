@@ -10,6 +10,8 @@ globalThis.Path2D = class {};
 const { BoardView } = await import('../arena/js/boardView.js');
 const { Choreographer } = await import('../arena/js/choreo.js');
 const { sqToVec } = await import('../arena/js/util.js');
+const { buildMedieval } = await import('../arena/js/medieval.js');
+const { CLIPS, clipOf } = await import('../arena/js/clips.js');
 
 const W = 528, H = 902, FPS = 30;
 const quan = (id, square) => ({ id, type: id[1].toLowerCase(), color: id[0], square });
@@ -27,12 +29,7 @@ const ep = {
 };
 const canh = new THREE.Scene(), fx = { events: [], add() {} };
 const glow = { glow: 0xffffff }, chars = {};
-for (const p of ep.pieces) {
-  const materials = Object.fromEntries(['primary', 'secondary', 'cloth', 'cape', 'dark', 'glow', 'skin', 'hair', 'hide', 'eye'].map((k) => {
-    const m = new THREE.MeshStandardMaterial(); m.userData.baseEmissive = m.emissive.clone(); return [k, m];
-  }));
-  chars[p.id] = { id: p.id, type: p.type, color: p.color, height: 1.2, scale: 1, object: new THREE.Group(), holder: new THREE.Group(), bones: {}, rest: {}, materials };
-}
+for (const p of ep.pieces) chars[p.id] = Object.assign(buildMedieval(p.type, p.color), { id: p.id });
 const choreo = new Choreographer(ep, chars, fx, { w: glow, b: glow });
 const view = new BoardView(ep, chars, canh, fx), cam = new THREE.PerspectiveCamera(38, W / H, 0.1, 6000);
 const ve = (t) => { choreo.apply(t); view.frame(cam, t, choreo); return { pos: cam.position.clone(), trong: (sq, y = 0) => { const n = sqToVec(sq, y).project(cam); return Math.abs(n.x) < 1 && Math.abs(n.y) < 1; } }; };
@@ -61,18 +58,23 @@ test('move marks follow the impact: path from the start square, blue square on a
   ve(1); assert.ok(!view.vet[0].hop.visible);
 });
 
-test('the statue strikes on the impact, the victim falls away from it, everything else stands upright', () => {
-  const truc = (id) => new THREE.Vector3(0, 1, 0).applyQuaternion(chars[id].tuong.object.quaternion);
-  const ti = va(1); ve(0);
-  for (const p of ep.pieces) if (p.square) { assert.ok(!chars[p.id].holder.visible); assert.ok(truc(p.id).y > 0.9999, p.id); }
-  ve(ti); assert.ok(truc('wRa').z > 0.4, 'the attacker leans into the blow'); assert.ok(truc('bRa').y > 0.999, 'the victim stands until it is hit');
+test('standing warriors face the viewer, a fighter faces its enemy, the victim falls away from the blow', () => {
+  const huong = (id, v) => { const o = chars[id].object; o.updateMatrixWorld(true); return new THREE.Vector3(...v).transformDirection(chars[id].holder.matrixWorld); };
+  const mat = (id) => huong(id, [0, 0, 1]), truc = (id) => huong(id, [0, 1, 0]), ti = va(1);
+  ve(0); for (const p of ep.pieces) if (p.square) { assert.ok(truc(p.id).y > 0.9999, p.id); assert.ok(mat(p.id).z > (p.type === 'n' ? 0.1 : 0.9), `${p.id} shows its face`); }
+  ve(ti); assert.ok(mat('wRa').z < -0.9, 'the white rook looks up the file at its enemy'); assert.ok(truc('wRa').y > 0.9999 && truc('bRa').y > 0.999);
   ve(ti + 0.45); assert.ok(truc('bRa').y < 0.3 && truc('bRa').z < 0, 'the victim is down, away from the attacker');
-  ve(7.5); assert.ok(truc('wRa').y > 0.9999);
-  ve(14.95); assert.ok(chars.wQ2.object.visible && chars.wQ2.tuong);
-  // no statue sinks into the board while it tilts
-  for (let t = ti - 0.6; t < ti + 0.6; t += 0.05) for (const id of ['wRa', 'bRa']) {
-    ve(t); const g = chars[id].tuong.object; g.updateMatrix();
-    for (let a = 0; a < 6.28; a += 0.2) assert.ok(new THREE.Vector3(0.4 * Math.cos(a), 0, 0.4 * Math.sin(a)).applyMatrix4(g.matrix).y > -0.02, `${id} ${t}`);
+  ve(7.5); assert.ok(mat('wRa').z > 0.9, 'after the fight it turns back to the viewer');
+  ve(14.95); assert.ok(chars.wQ2.object.visible);
+  // the pedestal never sinks into the board while a warrior falls
+  for (let t = ti; t < ti + 0.6; t += 0.05) { ve(t); const g = chars.bRa.holder; g.updateMatrix(); for (let a = 0; a < 6.28; a += 0.2) assert.ok(new THREE.Vector3(0.39 * Math.cos(a), 0, 0.39 * Math.sin(a)).applyMatrix4(g.matrix).y > -0.02, `${t}`); }
+});
+
+test('medieval blows keep the library timing, so sound and picture stay in sync, and the weapon reaches forward', () => {
+  for (const type of 'prnbqk') {
+    const ch = buildMedieval(type, 'w'), a = clipOf(ch, 'attack'), goc = CLIPS.attack[type];
+    assert.equal(a.impact, goc.impact, type); assert.equal(a.duration, goc.duration, type);
+    for (const k of a.keys) for (const b of Object.keys(k[1])) assert.ok(ch.bones[b], `${type}: ${b}`);
   }
 });
 

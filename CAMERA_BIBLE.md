@@ -96,13 +96,20 @@ Mã: `web/arena/js/boardView.js`, kế hoạch: `broadcast.battle_plan`. Đây l
 
 - Một máy cao (52°), đứng yên cả ván, luôn thấy trọn bàn 8×8, Trắng ở dưới. Không cắt cảnh, không quay sát mặt, không tiến lùi, kể cả lúc ăn quân và chiếu hết (chủ repo chọn 23/12/2026).
 - Khung hình được kéo dọc đúng phần bị góc nghiêng ép dẹt nên ô cờ hiện vuông như bàn 2D, bàn chiếm nhiều chỗ hơn.
-- Quân là tượng cổ điển to (`statues.js`): Trắng ngà điểm vàng, Đen than điểm bạc, có nét viền ngược màu. Chiến binh quá nhiều chi tiết cho ô 528 px, xem trên điện thoại không nhận ra (chủ repo góp ý 23/12/2026); chiến binh vẫn dùng ở các góc quay khác.
-- Thời điểm va chạm vẫn của `choreo.js`: quân ăn lấy đà rồi bổ tới, quân bị ăn đổ ngửa ra sau, Vua bị chiếu hết đổ về phía ô trống.
+- Quân là đạo quân trung cổ (`medieval.js`, chủ repo chọn 23/12/2026): Tốt lính mũ vành cầm giáo và khiên, Xe tháp thành có lính gác cầm búa, Mã kỵ sĩ cầm thương, Tượng giám mục cầm gậy móc, Hậu nữ hoàng cầm kiếm, Vua râu dài cầm đại kiếm. Trắng ngà điểm vàng, Đen than điểm bạc, có nét viền ngược màu. Đứng yên thì cả hai phe quay mặt về người xem, Mã đứng nghiêng; khi đi và đánh thì quay về hướng đi. Mỗi loại phải giữ một dấu nhận ra khi nhìn từ trên cao ở cỡ 60 px: mũ vành, răng thành, đầu ngựa, mũ nhọn, vương miện tám ngọc, chữ thập trên mũ.
+- Thời điểm va chạm vẫn của `choreo.js`: mỗi loại quân đánh bằng vũ khí của mình, `impact` của đòn phải bằng thư viện gốc để tiếng và hình khớp nhau; quân bị ăn đổ ngửa ra sau, Vua bị chiếu hết đổ về phía ô trống.
 - Vệt lam chỉ đường đi, ô đi và ô đến tô lam (ô đến từ lúc va chạm), ô Vua bị chiếu tô đỏ. Không dùng vệt vàng: chìm vào bàn vàng.
 - Bàn gỗ vàng mật ong (chủ repo chọn 23/12/2026), cả hai màu ô đậm hơn quân Trắng và sáng hơn quân Đen. Không dùng ô màu kem nhạt vì quân Trắng chìm vào bàn. Ánh sáng từng sân chỉnh ở `BOARD_ENV_TUNE` để bàn giữ màu vàng. Có chữ a–h và số 1–8. Phía sau bàn: màn nhung (nhà hát), thảm đỏ và lửa (đấu trường, đại sảnh đêm).
 - Khung lặp (`calmStride`) chỉ dùng lúc không có gì di chuyển: `broadcast.board_calm`.
 - Góc cận cũ (`bt_track`, `bt_duel`, `bt_hero`, `bt_king`, `bt_idle`) chỉ để dựng lại video đã giao: `COVUA_LEFT3D=can`.
 - Kiểm: `node --test web/tests/*.test.mjs` và `tests/test_v3.py`.
+
+## Mở màn 10 giây của kênh (`web/intro/`)
+
+Cùng kiểu với mở màn kênh cờ tướng: hai đạo quân dàn trận, xông trận, đấu tay đôi, thành bàn cờ rồi hiện tên kênh **CỜ VUA 3D**.
+- Mốc cắt cảnh và nhát đánh nằm ở `NHAC` trong `web/intro/intro.js`, bám nhạc 10 giây chủ kênh giao. Đổi nhạc thì đo lại các mốc này.
+- Dựng hình: `node renderer/capture.mjs frames --page intro --episode ep.json --start 0 --end 299 --out intro.mp4` với `ep.json` = `{"width":1920,"height":1080,"fps":30,"duration":10}`, rồi ghép nhạc bằng FFmpeg. Nhạc và MP4 không nằm trong Git.
+- Phim dài chưa tự gắn mở màn này; chờ chủ repo quyết.
 
 ## Đo độ phủ bàn cờ (mục tiêu 85–90% thời lượng)
 

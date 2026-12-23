@@ -1,17 +1,10 @@
 // Góc "bàn cờ" cho ô 3D bên trái: máy đặt cao, đứng yên, thấy trọn bàn 8x8 trong mọi nước (docs: CAMERA_BIBLE.md).
-// Quân là tượng cổ điển to, ít chi tiết (statues.js); vị trí, nhịp va chạm và hiệu ứng vẫn của biên đạo (choreo.js).
+// Quân là chiến binh trung cổ (medieval.js); đi, đánh, trúng đòn và nhịp va chạm vẫn của biên đạo (choreo.js).
 // Hàm thuần của t: không đọc đồng hồ, không Math.random.
 import * as THREE from 'three';
 import { sqToVec, smooth, seg } from './util.js';
-import { buildStatue } from './statues.js';
 
 const LAM = 0x1f6fe0, DO = 0xff2a1a;                              // bàn vàng: vệt nước đi màu lam mới nổi
-// Trắng ngà điểm vàng, Đen than điểm bạc, mặt bàn vàng mật ong (board.js) đậm hơn quân Trắng và sáng hơn quân Đen;
-// nét viền ngược màu tách quân đứng sát nhau. `sang` bù cho quân trắng khỏi xám trong bối cảnh tối.
-const TUONG = {
-  w: { than: 0xfffaf0, diem: 0xe9a01c, net: 0x3a2814, sang: 0.34 },
-  b: { than: 0x18191f, diem: 0xc3cad6, net: 0xd5dbe6, sang: 0 },
-};
 const phang = (color, opacity = 1) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, toneMapped: false, fog: false });
 
 const TREN = new THREE.Vector3(0, 1, 0);
@@ -24,10 +17,9 @@ export class BoardView {
     this.gian = opts.gian ?? 1 / Math.sin(this.elev * Math.PI / 180);
     for (const p of ep.pieces) {
       const ch = chars[p.id], cot = 'abcdefgh'.indexOf((p.square || ep.plies.find(q => q.promotion?.toId === p.id)?.promotion.square || 'a1')[0]);
-      ch.holder.visible = false;                                  // chiến binh quá nhiều chi tiết cho ô 528 px
-      ch.tuong = buildStatue(p.type, TUONG[p.color], scene.environment); ch.object.add(ch.tuong.object);
-      // Mã đứng nghiêng, mặt quay về giữa bàn, tính theo cột xuất phát nên cả ván không đổi bên
-      ch.xoay = p.type === 'n' ? (cot > 3 ? -1 : 1) * (p.color === 'w' ? -1 : 1) * Math.PI / 2 : 0;
+      // Đứng yên thì cả hai phe quay mặt về người xem, Mã đứng nghiêng quay vào giữa bàn, để nhìn nhỏ vẫn nhận ra quân;
+      // tính theo cột xuất phát nên cả ván không đổi bên.
+      ch.xoay = (p.color === 'w' ? Math.PI : 0) + (p.type === 'n' ? (cot > 3 ? -1 : 1) * 1.35 : 0.28);
     }
     this.plies = ep.plies.map((P) => ({
       ...P,
@@ -84,30 +76,23 @@ export class BoardView {
     return tot;
   }
 
-  // Quân tượng không có tay chân: lấy đà, bổ tới đúng lúc va chạm; quân bị ăn đổ ngửa ra sau; Vua bị chiếu hết đổ xuống.
-  // Vị trí, hướng, thời điểm và độ mờ vẫn là của biên đạo; ở đây chỉ thêm nghiêng, nhích và nhấc quân.
-  dangTuong(ch, xoay, t, choreo) {
-    let nga = 0, toi = 0, cao = 0, huong = null;
+  // Quân bị ăn ngã ngửa, Vua bị chiếu hết đổ xuống: nghiêng cả quân lẫn đế quanh mép đế chạm bàn để đế không chìm xuống mặt bàn.
+  // Đi, đánh, thời điểm và độ mờ là của biên đạo.
+  nga(ch, xoay, t, choreo) {
+    let nga = 0, huong = null;
     for (const a of choreo.actions[ch.id] || []) {
-      if (a.kind === 'attack') {
-        const ti = a.tImpact, da = smooth(seg(t, ti - 0.5, ti - 0.16)) * (1 - smooth(seg(t, ti - 0.16, ti))), bo = smooth(seg(t, ti - 0.16, ti)) * (1 - smooth(seg(t, ti + 0.1, ti + 0.5)));
-        nga += -0.3 * da + 0.5 * bo; toi += -0.12 * da + Math.max(0.1, a.pair.reach - 0.66) * bo;
-        cao += 0.16 * da + 0.1 * Math.sin(Math.PI * seg(t, a.t0, ti - 0.5));
-      } else if (a.kind === 'victim') {
+      if (a.kind === 'victim') {
         const u = seg(t, a.tImpact, a.tImpact + 0.42), s = Math.max(0, t - a.tImpact - 0.42);
         nga -= 1.42 * (u * u - 0.1 * Math.abs(Math.sin(s * 12)) * Math.exp(-5 * s));
-      } else if (a.kind === 'walk' || a.kind === 'castle_rook') cao += 0.1 * Math.sin(Math.PI * seg(t, a.t0, a.t1));
-      else if (a.kind === 'hold' && a.clip === 'yield') {
+      } else if (a.kind === 'hold' && a.clip === 'yield') {
         const P = this.plies.find(q => q.mate && q.kingId === ch.id);
         P.do ||= this.huongDo(P, choreo); huong = P.do; nga = 1.45 * smooth(seg(t, a.t0 + 0.5, a.t0 + 1.3));
       }
     }
-    // nghiêng quanh mép đế chạm bàn, không quanh tâm, để đế không chìm xuống mặt bàn
     const h = huong ? huong.clone().applyAxisAngle(TREN, -ch.object.rotation.y) : new THREE.Vector3(0, 0, Math.sign(nga) || 1);
     const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(h.z, 0, -h.x), Math.abs(nga)), mep = h.clone().multiplyScalar(0.4);
-    const g = ch.tuong.object;
-    g.position.copy(mep).sub(mep.clone().applyQuaternion(q)); g.position.y += cao; g.position.z += toi;
-    g.quaternion.copy(q).multiply(new THREE.Quaternion().setFromAxisAngle(TREN, xoay));
+    ch.holder.position.copy(mep).sub(mep.clone().applyQuaternion(q));
+    ch.holder.quaternion.copy(q).multiply(new THREE.Quaternion().setFromAxisAngle(TREN, xoay));
   }
 
   frame(camera, t, choreo) {
@@ -132,9 +117,10 @@ export class BoardView {
     for (const [id, ch] of Object.entries(this.chars)) {
       if (!ch.object.visible) continue;
       const op = ch.materials.primary.opacity;
-      for (const m of ch.tuong.materials) { m.opacity = op; m.transparent = op < 1; }
-      ch.tuong.object.children.slice(0, 2).forEach(o => { o.castShadow = op > 0.5; });   // quân tan đi thì bóng cũng đi
-      this.dangTuong(ch, ch.xoay * this.dungYen(id, t, choreo.actions[id]), t, choreo);
+      if (ch.net) ch.net.opacity = op;
+      for (const m of [...Object.values(ch.materials), ch.net]) if (m) m.transparent = op < 1;
+      for (const m of ch.meshes || []) if (m.material !== ch.net && !(ch.net && m.material[0] === ch.net)) m.castShadow = op > 0.5;   // quân tan đi thì bóng cũng đi
+      this.nga(ch, ch.xoay * this.dungYen(id, t, choreo.actions[id]), t, choreo);
     }
   }
 }

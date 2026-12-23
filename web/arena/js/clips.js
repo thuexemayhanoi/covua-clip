@@ -204,6 +204,9 @@ export function clipFor(type, name) {
   return CLIPS.human[name] || CLIPS.human.idle;
 }
 
+// a character may carry its own clips (medieval.js: long weapons); everything else comes from the shared library
+export const clipOf = (ch, name) => ch.clips?.[name] || clipFor(ch.type, name);
+
 // ---- sampling ----
 function sampleKeys(clip, t) {
   const keys = clip.keys;
@@ -249,14 +252,14 @@ export function blendPose(p, q, w) {
 
 const _eu = new THREE.Euler();
 export function applyPose(ch, pose) {
-  const stance = STANCE[ch.type] || {};
+  const stance = ch.stance || STANCE[ch.type] || {}, k = ch.offK ?? 1;   // offK: short legs bob and kneel less
   for (const [name, bone] of Object.entries(ch.bones)) {
     const s = stance[name] || ZERO, r = pose.rot[name] || ZERO;
     _eu.set(s[0] + r[0], s[1] + r[1], s[2] + r[2]);
     bone.quaternion.setFromEuler(_eu);
     const o = pose.off[name];
     const rest = ch.rest[name];
-    if (o) bone.position.set(rest.x + o[0], rest.y + o[1], rest.z + o[2]);
+    if (o) bone.position.set(rest.x + o[0] * k, rest.y + o[1] * k, rest.z + o[2] * k);
     else bone.position.copy(rest);
   }
 }

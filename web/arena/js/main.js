@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { buildEnvironment, ENVIRONMENTS } from './environment.js';
 import { buildBoard } from './board.js';
 import { buildCharacter, PALETTES, PIECE_NAMES } from './characters.js';
+import { buildMedieval } from './medieval.js';
 import { Choreographer } from './choreo.js';
 import { CameraDirector, SHOT_TYPES } from './camera.js';
 import { HUD } from './hud.js';
@@ -49,7 +50,7 @@ window.setup = async function (ep) {
 
   const chars = {};
   for (const p of ep.pieces || []) {
-    const ch = buildCharacter(p.type, p.color, { lods: ep.lods !== false });
+    const ch = ep.boardView ? buildMedieval(p.type, p.color) : buildCharacter(p.type, p.color, { lods: ep.lods !== false });
     ch.id = p.id;
     chars[p.id] = ch;
     scene.add(ch.object);

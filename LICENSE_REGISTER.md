@@ -39,6 +39,10 @@ Tác giả là repo này, không lấy từ nguồn ngoài.
 | 7 ván lịch sử trong `chess_database/data/historical_games.pgn` | biên bản nước đi là dữ kiện, không được bảo hộ bản quyền; 6/7 ván diễn ra trước 1930 | chỉ dùng nước đi và tiêu đề sự kiện; **không** chép lời bình hay chú giải từ sách hay cơ sở dữ liệu thương mại |
 | Opening book (`chess_database/openings.py`) | tên khai cuộc và mã ECO là kiến thức phổ thông; chuỗi nước do repo tự soạn | có phiên bản và rollback |
 
+## Nhạc mở màn
+
+- Nhạc 10 giây của mở màn kênh (`web/intro/`) do chủ kênh giao tệp ngày 23/12/2026, không nằm trong Git. Chủ kênh chịu trách nhiệm về quyền dùng tệp này.
+
 ## Giọng đọc
 
 - Giọng mặc định là preset **"Thiện Minh"** của VieNeu-TTS (Apache-2.0). Giọng được chọn theo phép đo F0 ghi ở `evidence/voice_selection.json`.

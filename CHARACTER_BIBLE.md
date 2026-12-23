@@ -2,6 +2,8 @@
 
 Bộ nhân vật gồm 12 mẫu, mỗi phe 6 mẫu. Tất cả được dựng thủ tục bằng mã trong `web/arena/js/characters.js` trên rig ở `web/arena/js/rig.js`. Không dùng mô hình, texture hay âm thanh lấy từ game hoặc thương hiệu nào; chất liệu là các khối hình học tham số do repo này tự tạo (xem LICENSE_REGISTER.md).
 
+> Ô 3D bên trái của phim dài và mở màn 10 giây dùng đạo quân trung cổ riêng trong `web/arena/js/medieval.js` (cùng bộ xương, có vũ khí và đòn đánh riêng). Bảng dưới đây là bộ nhân vật của Shorts và các góc quay cận cũ.
+
 ## Phe và bảng màu
 
 | Phe | Tên bảng màu | primary | secondary | cloth | cape | glow |

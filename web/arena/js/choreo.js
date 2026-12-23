@@ -3,7 +3,7 @@
 // The board result is never altered: pieces only ever end on the squares the game record says.
 import * as THREE from 'three';
 import { sqToVec, sqToXZ, clamp, smooth, seg, lerp, lerpAngle, hashStr, easeOut } from './util.js';
-import { clipFor, samplePose, blendPose, applyPose } from './clips.js';
+import { clipFor, clipOf, samplePose, blendPose, applyPose } from './clips.js';
 
 const FORWARD = { w: Math.PI, b: 0 };
 // strike distance: pedestals are 0.31-0.41 m in radius, so these keep a ~0.25 m gap between the two bases
@@ -75,7 +75,7 @@ export class Choreographer {
           const victim = this.chars[P.capture.id];
           const a = { kind: 'attack', t0: P.t0, t1: P.t0 + D * capWindow, from: mv.from, to: mv.to, victimSq: P.capture.square, type, decisive: !!P.decisive, pair: pairParams(type, victim.type) };
           this._push(mv.id, a);
-          const tImpact = a.t0 + (a.t1 - a.t0) * (ATTACK_WIN[0] + (ATTACK_WIN[1] - ATTACK_WIN[0]) * clipFor(type, 'attack').impact);
+          const tImpact = a.t0 + (a.t1 - a.t0) * (ATTACK_WIN[0] + (ATTACK_WIN[1] - ATTACK_WIN[0]) * clipOf(this.chars[mv.id], 'attack').impact);
           a.tImpact = tImpact;
           this._push(P.capture.id, { kind: 'victim', t0: P.t0, t1: a.t1, tImpact, attackerFrom: mv.from, sq: P.capture.square, decisive: !!P.decisive, pair: a.pair });
           this.lifetimes[P.capture.id].gone = a.t0 + (a.t1 - a.t0) * 0.9;
@@ -92,7 +92,8 @@ export class Choreographer {
             // staff orb (right hand, raised in the strike) to the victim's chest: the augur's blow is a beam of light
             const A0 = sqToVec(mv.from), dirB = vpos.clone().sub(A0).setY(0); const dB = dirB.length(); dirB.normalize();
             const Ab = dB > a.pair.reach ? vpos.clone().addScaledVector(dirB, -a.pair.reach) : A0;
-            const orb = Ab.clone().addScaledVector(dirB, 0.15).setY(1.0 * this.chars[mv.id].height);
+            const bv = this.chars[mv.id], orb = Ab.clone().addScaledVector(dirB, bv.clips ? 0.62 : 0.15).setY((bv.clips ? 0.55 : 1.0) * bv.height);
+            if (bv.clips) orb.add(new THREE.Vector3(-dirB.z, 0, dirB.x).multiplyScalar(0.24));   // medieval bishop: the crook is out in front, on his right
             this.fx.add('beam', tImpact - 0.12, orb, 0xfff0b0, hashStr(mv.id) + 5 * i, hit);
           }
           this.fx.add('flash', tImpact, hit, 0xfff4d6, hashStr(mv.id) + 31 * i);
@@ -141,7 +142,7 @@ export class Choreographer {
     if (!sq) { st.visible = false; return st; }
     st.pos = sqToVec(sq);
     const phase = (hashStr(id) % 1000) / 1000 * 2.4;
-    let pose = samplePose(clipFor(ch.type, 'idle'), t + phase);
+    let pose = samplePose(clipOf(ch, 'idle'), t + phase);
     let act = null;
     for (const a of this.actions[id]) if (t >= a.t0 && t <= a.t1) act = a;
     // lingering hold actions (alert / yield / victory) are active across their window
@@ -164,9 +165,9 @@ export class Choreographer {
     else st.yaw = yMove;
     const speed = dist / Math.max(0.05, t0dur * (1 - 2 * tu));
     const clipName = speed > 2.4 ? 'run' : 'walk';
-    const clip = clipFor(ch.type, clipName);
+    const clip = clipOf(ch, clipName);
     const travelled = dist * k;
-    const cycles = travelled / (STRIDE * ch.scale * (clipName === 'run' ? 1.6 : 1));
+    const cycles = travelled / ((ch.stride ?? STRIDE) * ch.scale * (clipName === 'run' ? 1.6 : 1));
     const moving = clamp(Math.min(seg(u, tu * 0.5, tu * 1.3), 1 - seg(u, 1 - tu * 1.3, 1 - tu * 0.5)));
     return { clip, ct: cycles * clip.duration, w: moving };
   }
@@ -193,9 +194,9 @@ export class Choreographer {
         st.pos = p;
         const yMove = yawTo(dir.x, dir.z);
         st.yaw = u < 0.1 ? lerpAngle(base, yMove, smooth(u / 0.1)) : u > 0.9 ? lerpAngle(yMove, base, smooth((u - 0.9) / 0.1)) : yMove;
-        const clip = clipFor(ch.type, 'walk');
+        const clip = clipOf(ch, 'walk');
         const moving = clamp(Math.min(seg(u, 0.05, 0.14), 1 - seg(u, 0.86, 0.95)));
-        return blendPose(idlePose, samplePose(clip, k / (STRIDE * ch.scale) * clip.duration), moving);
+        return blendPose(idlePose, samplePose(clip, k / ((ch.stride ?? STRIDE) * ch.scale) * clip.duration), moving);
       }
       const w = this._walkTo(ch, st, a.from, to, u, D, base);
       return blendPose(idlePose, samplePose(w.clip, w.ct), w.w);
@@ -218,7 +219,7 @@ export class Choreographer {
       const reach = a.pair.reach;
       const P = dist > reach ? V.clone().addScaledVector(dir, -reach) : A.clone();
       const faceV = yawTo(V.x - A.x, V.z - A.z);
-      const atk = clipFor(ch.type, 'attack');
+      const atk = clipOf(ch, 'attack');
       if (u < 0.1) {             // 1 anticipation: face the target
         st.pos = A; st.yaw = lerpAngle(base, faceV, smooth(u / 0.1));
         return idlePose;
@@ -232,8 +233,8 @@ export class Choreographer {
         }
         st.pos = A.clone().lerp(P, smooth(v)); st.yaw = faceV;
         const d = A.distanceTo(P);
-        const clip = clipFor(ch.type, d > 2.2 ? 'run' : 'walk');
-        const cyc = d * smooth(v) / (STRIDE * ch.scale * (d > 2.2 ? 1.6 : 1));
+        const clip = clipOf(ch, d > 2.2 ? 'run' : 'walk');
+        const cyc = d * smooth(v) / ((ch.stride ?? STRIDE) * ch.scale * (d > 2.2 ? 1.6 : 1));
         return blendPose(idlePose, samplePose(clip, cyc * clip.duration), clamp(Math.min(v * 5, (1 - v) * 5)));
       }
       if (u < ATTACK_WIN[1]) {   // 3-5 windup, strike, impact
@@ -247,8 +248,8 @@ export class Choreographer {
       st.pos = P.clone().lerp(Tt, smooth(seg(v, 0, 0.75)));
       const yMove = P.distanceTo(Tt) > 1e-3 ? yawTo(Tt.x - P.x, Tt.z - P.z) : faceV;
       st.yaw = v < 0.75 ? yMove : lerpAngle(yMove, base, smooth((v - 0.75) / 0.25));
-      const walk = clipFor(ch.type, 'walk');
-      return blendPose(idlePose, samplePose(walk, P.distanceTo(Tt) * smooth(seg(v, 0, 0.75)) / (STRIDE * ch.scale) * walk.duration), clamp(Math.min(v * 6, (0.8 - v) * 6)));
+      const walk = clipOf(ch, 'walk');
+      return blendPose(idlePose, samplePose(walk, P.distanceTo(Tt) * smooth(seg(v, 0, 0.75)) / ((ch.stride ?? STRIDE) * ch.scale) * walk.duration), clamp(Math.min(v * 6, (0.8 - v) * 6)));
     }
     if (a.kind === 'victim') {
       const A = sqToVec(a.attackerFrom), V = sqToVec(a.sq);
@@ -256,8 +257,8 @@ export class Choreographer {
       const faceA = yawTo(A.x - V.x, A.z - V.z);
       st.yaw = lerpAngle(base, faceA, smooth(u / 0.12));
       const tI = a.tImpact;
-      if (t < tI) return blendPose(idlePose, samplePose(clipFor(ch.type, 'alert'), (t - a.t0)), smooth(u / 0.15));
-      const react = clipFor(ch.type, 'react'), defeat = clipFor(ch.type, 'defeat');
+      if (t < tI) return blendPose(idlePose, samplePose(clipOf(ch, 'alert'), (t - a.t0)), smooth(u / 0.15));
+      const react = clipOf(ch, 'react'), defeat = clipOf(ch, 'defeat');
       const rEnd = tI + D * 0.1;
       const away = V.clone().sub(A).setY(0); if (away.lengthSq() > 1e-6) away.normalize();
       // the hit reads on screen within a few frames: snapped back from the blow (lean in 0.06 s), thrown back and
@@ -289,10 +290,10 @@ export class Choreographer {
       st.scale = easeOut(seg(u, 0.35, 0.8)) * (1 + 0.15 * Math.sin(Math.PI * seg(u, 0.35, 0.9)));
       st.glow = Math.sin(Math.PI * seg(u, 0.3, 1));
       if (st.scale <= 0.001) st.visible = false;
-      return blendPose(idlePose, samplePose(clipFor(ch.type, 'victory'), seg(u, 0.5, 1) * 1.2), seg(u, 0.5, 0.8));
+      return blendPose(idlePose, samplePose(clipOf(ch, 'victory'), seg(u, 0.5, 1) * 1.2), seg(u, 0.5, 0.8));
     }
     if (a.kind === 'hold') {
-      const clip = clipFor(ch.type, a.clip);
+      const clip = clipOf(ch, a.clip);
       if (a.faceKing) {
         const K = sqToVec(a.faceKing), me = st.pos;
         st.yaw = lerpAngle(base, yawTo(K.x - me.x, K.z - me.z), smooth(seg(t, a.t0, a.t0 + 0.6)));
