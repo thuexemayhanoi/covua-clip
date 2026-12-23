@@ -58,10 +58,14 @@ def check() -> list[str]:
     picked = [e["game"] for e in sel["episodes"]]
     if [e["ep"] for e in sel["episodes"]] != [f"WCL{n:03d}" for n in range(51, 101)]:
         err.append("mã tập phải liền từ WCL051 đến WCL100")
-    if len(set(picked + sel["reserve"])) != len(picked) + len(sel["reserve"]):
+    kept = sel["reserve"] + [r["old_game"] for r in sel["replaced"]]
+    if len(set(picked + kept)) != len(picked) + len(kept):
         err.append("một ván được chọn hai lần")
-    if set(picked + sel["reserve"]) != set(games):
+    if set(picked + kept) != set(games):
         err.append("selection.json và games.json không khớp")
+    for g in picked:
+        if games.get(g, {}).get("same_match_as"):
+            err.append(f"{g}: cùng trận tranh ngôi với {games[g]['same_match_as']}")
     old = old_episodes()
     old_ids = {o["game"]: o["ep"] for o in old}
     # 24 ply đầu giống nhau có thể chỉ là cùng lý thuyết khai cuộc; 40 ply giống nhau là cùng một ván
@@ -85,5 +89,5 @@ def check() -> list[str]:
 
 if __name__ == "__main__":
     e = check()
-    print("\n".join(e) or "ĐẠT: 50 tập + 8 dự phòng, không trùng ván cũ")
+    print("\n".join(e) or "ĐẠT: 50 tập không trùng ván cũ, không cùng trận tranh ngôi với tập cũ")
     raise SystemExit(bool(e))

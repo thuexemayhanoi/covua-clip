@@ -62,19 +62,13 @@ def build():
     ws.title = "50 video mới"
     rows = []
     for e in sel["episodes"]:
-        r = _row(e["ep"], vi.get(e["status"], e["status"]), games[e["game"]])
-        if e.get("needs_owner_decision"):
-            r[18] = "Chờ chốt"
-            sub = games[e["suggested_replacement"]]
-            r[17] = "; ".join(x for x in (r[17], f"Nếu muốn khác hẳn trận cũ, thay bằng {sub['white']} - {sub['black']} {sub['year']}") if x)
-        rows.append(r)
+        rows.append(_row(e["ep"], vi.get(e["status"], e["status"]), games[e["game"]]))
     _sheet(ws, HEAD, rows)
-    for row in ws.iter_rows(min_row=2):
-        if row[18].value == "Chờ chốt":
-            for c in row[:20]:
-                c.fill = PatternFill("solid", fgColor="FFF2CC")
-    _sheet(wb.create_sheet("8 ván dự phòng"), HEAD,
+    _sheet(wb.create_sheet("Dự phòng"), HEAD,
            [_row(f"DP{i}", "Dự phòng", games[g]) for i, g in enumerate(sel["reserve"], 1)])
+    name = lambda g: f"{games[g]['white']} - {games[g]['black']}, {games[g]['event_vi']} ({games[g]['year']})"
+    _sheet(wb.create_sheet("Đã thay"), [("Tập", 10), ("Ván bỏ", 60), ("Ván mới", 60), ("Lý do", 60)],
+           [[r["ep"], name(r["old_game"]), name(r["new_game"]), r["reason"]] for r in sel["replaced"]])
     _sheet(wb.create_sheet("Video cũ đã loại"),
            [("Tập cũ", 10), ("Trắng", 28), ("Đen", 28), ("Sự kiện", 34), ("Kết quả", 9), ("Số nước", 9), ("Mã ván", 22)],
            [[o["ep"], o["white"], o["black"], o["event"], o["result"], (len(o["uci"]) + 1) // 2, o["game"]]
@@ -84,7 +78,7 @@ def build():
         ["Một ván, một video", "Không ghép ván, không chia phần. Mỗi video 10-40 phút."],
         ["Phút dự kiến", "Tính từ 50 tập đã làm: 11,07 + 0,139 x số nước đi của cả hai bên. Đây là ước tính, chưa phải số đo."],
         ["Chống trùng", "python -m season03.check so từng nước đi với WCL001-WCL050 và ván Opera."],
-        ["Chờ chốt", "4 tập là ván khác nhưng cùng trận tranh ngôi với tập cũ. Mùa 2 từng thay những ván như vậy."],
+        ["Cùng trận tranh ngôi", "Không dùng, kể cả khi khác ván. 4 tập đã được thay ngày 23/12/2026, xem sheet Đã thay."],
         ["Khớp ở nhiều kho PGN", "Nước đi giống hệt ở từ hai kho trở lên. Các kho có thể chép lẫn nhau, nên chưa chắc là hai nguồn độc lập."],
         ["Góc kể và tiêu đề", "Chưa có trích dẫn nguồn. Kiểm dữ kiện trước khi đưa vào lời bình."]])
     wb.save(OUT)

@@ -3,7 +3,7 @@
  "season": "S03",
  "status": "PLANNED",
  "selected_from": "chess_database/season03/games.json",
- "criteria": "Mỗi ván một video 10-40 phút, không ghép ván, không chia phần, không trùng ván của WCL001-WCL050.",
+ "criteria": "Mỗi ván một video 10-40 phút, không ghép ván, không chia phần, không trùng ván của WCL001-WCL050, không lấy ván cùng trận tranh ngôi với WCL001-WCL050.",
  "episodes": [
   {
    "ep": "WCL051",
@@ -55,11 +55,9 @@
   },
   {
    "ep": "WCL059",
-   "game": "WCH2016_TB4",
+   "game": "HAST1932_KHAMEN",
    "env3d": "colosseum",
-   "status": "PLANNED",
-   "needs_owner_decision": "khác ván nhưng cùng trận tranh ngôi với WCL047",
-   "suggested_replacement": "HAST1932_KHAMEN"
+   "status": "PLANNED"
   },
   {
    "ep": "WCL060",
@@ -177,19 +175,15 @@
   },
   {
    "ep": "WCL079",
-   "game": "WCH1972_G3",
+   "game": "GIB2017_IDEHOU",
    "env3d": "colosseum",
-   "status": "PLANNED",
-   "needs_owner_decision": "khác ván nhưng cùng trận tranh ngôi với WCL011",
-   "suggested_replacement": "GIB2017_IDEHOU"
+   "status": "PLANNED"
   },
   {
    "ep": "WCL080",
-   "game": "WCH1985_G24",
+   "game": "ZUR1953_EUWGEL",
    "env3d": "night_hall",
-   "status": "PLANNED",
-   "needs_owner_decision": "khác ván nhưng cùng trận tranh ngôi với WCL013",
-   "suggested_replacement": "ZUR1953_EUWGEL"
+   "status": "PLANNED"
   },
   {
    "ep": "WCL081",
@@ -307,21 +301,41 @@
   },
   {
    "ep": "WCL100",
-   "game": "WCH2024_G3",
+   "game": "STP1895_LASPIL",
    "env3d": "night_hall",
-   "status": "PLANNED",
-   "needs_owner_decision": "khác ván nhưng cùng trận tranh ngôi với WCL019",
-   "suggested_replacement": "STP1895_LASPIL"
+   "status": "PLANNED"
   }
  ],
  "reserve": [
   "MM1997_G2",
   "WCH1972_G13",
-  "STP1895_LASPIL",
-  "ZUR1953_EUWGEL",
   "WCH2024_G11",
-  "WCH2024_G12",
-  "HAST1932_KHAMEN",
-  "GIB2017_IDEHOU"
+  "WCH2024_G12"
+ ],
+ "replaced": [
+  {
+   "ep": "WCL059",
+   "old_game": "WCH2016_TB4",
+   "new_game": "HAST1932_KHAMEN",
+   "reason": "khác ván nhưng cùng trận tranh ngôi với WCL047; chủ kênh yêu cầu thay 2026-12-23"
+  },
+  {
+   "ep": "WCL079",
+   "old_game": "WCH1972_G3",
+   "new_game": "GIB2017_IDEHOU",
+   "reason": "khác ván nhưng cùng trận tranh ngôi với WCL011; chủ kênh yêu cầu thay 2026-12-23"
+  },
+  {
+   "ep": "WCL080",
+   "old_game": "WCH1985_G24",
+   "new_game": "ZUR1953_EUWGEL",
+   "reason": "khác ván nhưng cùng trận tranh ngôi với WCL013; chủ kênh yêu cầu thay 2026-12-23"
+  },
+  {
+   "ep": "WCL100",
+   "old_game": "WCH2024_G3",
+   "new_game": "STP1895_LASPIL",
+   "reason": "khác ván nhưng cùng trận tranh ngôi với WCL019; chủ kênh yêu cầu thay 2026-12-23"
+  }
  ]
 }
