@@ -1,26 +1,35 @@
 """Review sample of the "3D in the middle" layout: steel pieces on the walnut board, the green 2D board small on the left,
-sounds from the 3D board only (audio/steel.py). No narration, no CVW1 mark: a draft for the channel owner, not a release.
+sounds from the 3D board only (audio/steel.py). No CVW1 mark: a draft for the channel owner, not a release.
 
     python -m cinematic_engine.steel_sample --out <draft.mp4> [--plan-only]
+    python -m cinematic_engine.steel_sample --short <dir of voiced lines> --out <draft.mp4>     15 s, narrated (NARRATION)
 The game is Morphy's Opera game (1858) with the evaluations already stored in evidence/analysis/HIST_OPERA.json.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import chess
+import numpy as np
 import soundfile as sf
 
 from audio import mixer, steel
 from audio import synth as S
 from cinematic_engine import broadcast as B
-from cinematic_engine.v3_render import composite, render_layer
+from cinematic_engine.v3_render import _render_key, _segment, composite, render_layer
 
 ROOT = Path(__file__).resolve().parents[1]
 QUIET, CAPTURE, CASTLE, GAP, GAP_CAPTURE = 1.05, 2.5, 1.5, 0.15, 0.3
 INTRO, END = 1.2, 4.0
+# 15 s cut: 10.Nxb5 to 13.Rxd7 (neigh, elephant trumpet, ram). Lines voiced with tts/vieneu_tts.py ("Thiện Minh"), placed
+# between the animal cries and the blows; (id, seconds into the cut, subtitle)
+SHORT = (872 / 30, 1328 / 30)
+NARRATION = [("L1", 1.75, "Mã trắng thí thân, xé toang cánh Hậu!"), ("L2", 4.5, "Đen ăn Mã."), ("L3", 7.5, "Tượng lao tới, chiếu Vua!"),
+             ("L4", 9.6, "Morphy nhập thành, đưa Xe vào trận."), ("L5", 11.95, "Và Xe húc văng Mã che Vua!")]
 MUSIC = 0.09                                    # a faint bed: the piece sounds are what the owner judges here
 
 
@@ -79,18 +88,56 @@ def soundtrack(ep: dict, wav: Path) -> dict:
     return mixer.master_for_aac(raw, wav)
 
 
+def short_soundtrack(ep: dict, voices: Path, wav: Path) -> dict:
+    a, b = (int(t * S.SR) for t in SHORT)
+    x, bed = steel.sfx(ep)[a:b] * 0.5, S.music_bed(ep["duration"] + 1, [(0, 0.4), (ep["duration"], 0.4)], seed=42)
+    bed = (bed.mean(axis=1) if bed.ndim > 1 else bed)[a:b] * 0.12
+    voice = mixer.narration_stem({"duration": SHORT[1] - SHORT[0]}, [{"wav": voices / f"{i}.wav", "t": t} for i, t, _ in NARRATION])[:b - a]
+    mix = voice * 0.9 + mixer.duck(x, voice, depth_db=7.0) + mixer.duck(bed, voice, depth_db=11.0)
+    fade = min(len(mix), int(0.35 * S.SR))
+    mix[-fade:] *= np.linspace(1, 0, fade)
+    raw = wav.with_suffix(".raw.wav")
+    sf.write(raw, mix, S.SR, subtype="FLOAT")
+    return mixer.master_for_aac(raw, wav)
+
+
+def layer(plan: Path, page: str, seg_dir: Path, workers: int) -> Path:
+    """The cut's frames of one layer, rendered in parallel slices of the same plan (the pages are pure functions of t)."""
+    seg_dir.mkdir(parents=True, exist_ok=True)
+    a, b = (round(t * 30) for t in SHORT)
+    edges = np.linspace(a, b, workers + 1).round().astype(int)
+    key = _render_key(plan, page, b - a, 14, "faster")
+    with ThreadPoolExecutor(workers) as ex:
+        list(ex.map(lambda i: _segment(plan, page, seg_dir, i, int(edges[i]), int(edges[i + 1]) - 1, 14, "faster", key), range(workers)))
+    lst, video = seg_dir / "concat.txt", seg_dir / "layer.mp4"
+    lst.write_text("".join(f"file '{seg_dir / f'seg_{i:05d}.mp4'}'\n" for i in range(workers)))
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(video)], check=True)
+    return video
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--work", type=Path, default=ROOT / "work" / "steel_sample")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--short", type=Path, help="folder with L1.wav ... L5.wav")
     ap.add_argument("--plan-only", action="store_true")
     a = ap.parse_args()
     an = json.loads((ROOT / "evidence/analysis/HIST_OPERA.json").read_text())
     battle, ui = plans(an)
     a.work.mkdir(parents=True, exist_ok=True)
+    if a.short:
+        secs = {i: sf.info(a.short / f"{i}.wav").duration for i, _, _ in NARRATION}
+        ui["captions"] = [{"t0": round(SHORT[0] + t - 0.05, 3), "t1": round(SHORT[0] + t + secs[i] + 0.25, 3), "text": x} for i, t, x in NARRATION]
     for name, plan in (("battle", battle), ("ui", ui)):
         (a.work / f"{name}.json").write_text(json.dumps(plan, ensure_ascii=False))
+    if a.short:
+        audio = short_soundtrack(battle, a.short, a.work / "short.wav")
+        if not a.plan_only:
+            video = {n: layer(a.work / f"{n}.json", page, a.work / f"short_{n}", a.workers) for n, page in (("ui", "broadcast"), ("battle", "arena"))}
+            print(composite(video["ui"], video["battle"], ui["layout"]["hole"], a.work / "short.wav", None, a.out, SHORT[1] - SHORT[0], draft=True))
+        print(json.dumps(audio))
+        return
     info = {"duration": battle["duration"], "audio": soundtrack(battle, a.work / "mix.wav")}
     if not a.plan_only:
         info["battle"] = render_layer(a.work / "battle.json", "arena", a.work / "battle", a.workers, 120, 14)
