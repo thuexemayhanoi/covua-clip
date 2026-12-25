@@ -520,6 +520,14 @@ function evalText(ev) {
   return { txt: (cp >= 0 ? '+' : '−') + (Math.abs(cp) / 100).toFixed(1), frac: 0.5 + Math.sign(cp) * half };
 }
 
+function eventBlock(g, x, y, w) {
+  const { th, bc } = S;
+  g.textAlign = 'left'; g.textBaseline = 'top';
+  g.fillStyle = th.accent; g.font = 'bold 22px Inter'; g.fillText(bc.meta.kicker || 'THÔNG TIN TRẬN ĐẤU', x, y); y += 30;
+  g.fillStyle = th.text; fitText(g, bc.meta.event, x, y, w, 38, 'Inter', '800'); y += 46;
+  g.fillStyle = th.dim; fitText(g, bc.meta.line2 || '', x, y, w, 28, 'Inter', '600');
+  return y + 36;
+}
 // L.right_zoom: chữ của cả bảng bên phải to lên cùng tỷ lệ
 function rightPanel(g, t) {
   const k = S.L.right_zoom || 1;
@@ -536,12 +544,9 @@ function rightPanelBody(g, t, k) {
   const cur = activeEvent(t);
   const mvNo = (e) => `${Math.ceil(e.ply / 2)}${e.color === 'w' ? '.' : '...'}`;
   const mvNum = (e) => `${mvNo(e)} ${e.san}`;
-  // A. event
+  // A. event (L.event: drawn above the small 2D board in the left column instead)
   g.textAlign = 'left'; g.textBaseline = 'top';
-  g.fillStyle = th.accent; g.font = 'bold 22px Inter'; g.fillText(bc.meta.kicker || 'THÔNG TIN TRẬN ĐẤU', x, y); y += 30;
-  g.fillStyle = th.text; fitText(g, bc.meta.event, x, y, w, 38, 'Inter', '800'); y += 46;
-  g.fillStyle = th.dim; fitText(g, bc.meta.line2 || '', x, y, w, 28, 'Inter', '600'); y += 36;
-  y += 2; hr(g, x, y, w, th); y += 14;
+  if (!L.event) { y = eventBlock(g, x, y, w); y += 2; hr(g, x, y, w, th); y += 14; }
   // B. players (V3.1: named in the strips beside the board instead)
   for (const side of (S.v31 ? [] : ['white', 'black'])) {
     const m = bc.meta[side];
@@ -888,6 +893,7 @@ window.renderAt = function (t, quality = 0.92) {
   }
   rightPanel(g, t);
   if (S.L.graph) evalGraph(g, t, ...S.L.graph);
+  if (S.L.event) eventBlock(g, ...S.L.event);
   subtitle(g, t);
   holeCaption(g, t);
   window.lastStats = { t, hole: [hx, hy, hw, hh], board: [S.bx, S.by, S.bs], sub: S.subStat };
