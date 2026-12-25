@@ -40,6 +40,26 @@ export function hitStop(t, ti) {
   return t;
 }
 
+// Steel set (camera high and still): on the straight line attacker and victim cover each other on screen. The attacker
+// swings out to the side instead, where neither it nor the falling victim meets another piece, and where the two stand
+// side by side for the camera. Pure function of the position, so every render of a move is the same.
+const GOC_DANH = [0, 12, -12, 24, -24, 36, -36, 48, -48, 60, -60, 72, -72].map((g) => g * Math.PI / 180);
+export function theDanh(A, V, reach, khac, nhay = false) {
+  const d = V.clone().sub(A).setY(0).normalize(), P0 = V.clone().addScaledVector(d, -Math.min(reach, V.distanceTo(A)));
+  const cham = (x, z, r) => khac.reduce((s, q) => s + Math.max(0, r - Math.hypot(x - q.x, z - q.z)), 0);
+  let tot = null;
+  for (const g of GOC_DANH) {
+    const h = d.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), g), P = V.clone().addScaledVector(h, -reach);
+    let c = 14 * cham(P.x, P.z, 0.84) + 0.25 * Math.abs(g) - 0.9 * Math.abs(h.x) - 0.25 * h.z;   // and rather with its face to the camera
+    for (const s of [0.5, 0.9, 1.3]) c += 1.1 * cham(V.x + h.x * s, V.z + h.z * s, 0.8);           // where the victim falls
+    if (!nhay) for (const s of [0.6, 0.75, 0.9]) { const q = duongDanh(A, P0, P, s); c += 2 * cham(q.x, q.z, 0.8); }
+    if (!tot || c < tot.c - 1e-9) tot = { c, P, P0, dir: h };
+  }
+  return tot;
+}
+// along the move's own line first, then out to the side
+const duongDanh = (A, P0, P, s) => A.clone().lerp(P0, s).addScaledVector(P.clone().sub(P0), smooth(seg(s, 0.4, 1)));
+
 export class Choreographer {
   constructor(episode, chars, fx, palettes) {
     this.ep = episode;
@@ -75,14 +95,18 @@ export class Choreographer {
           const victim = this.chars[P.capture.id];
           const a = { kind: 'attack', t0: P.t0, t1: P.t0 + D * capWindow, from: mv.from, to: mv.to, victimSq: P.capture.square, type, decisive: !!P.decisive, pair: pairParams(type, victim.type) };
           this._push(mv.id, a);
+          if (this.chars[mv.id].thep) {
+            const khac = ep.pieces.filter((p) => p.id !== mv.id && p.id !== P.capture.id && this.lifetimes[p.id].gone > P.t0 && this.lifetimes[p.id].born <= P.t0).map((p) => sqToVec(this.squareAt(p.id, P.t0)));
+            a.the = theDanh(sqToVec(mv.from), sqToVec(P.capture.square), a.pair.reach, khac, type === 'n');
+          }
           const tImpact = a.t0 + (a.t1 - a.t0) * (ATTACK_WIN[0] + (ATTACK_WIN[1] - ATTACK_WIN[0]) * clipOf(this.chars[mv.id], 'attack').impact);
           a.tImpact = tImpact;
-          this._push(P.capture.id, { kind: 'victim', t0: P.t0, t1: a.t1, tImpact, attackerFrom: mv.from, sq: P.capture.square, decisive: !!P.decisive, pair: a.pair });
+          this._push(P.capture.id, { kind: 'victim', t0: P.t0, t1: a.t1, tImpact, attackerFrom: mv.from, sq: P.capture.square, decisive: !!P.decisive, pair: a.pair, the: a.the });
           this.lifetimes[P.capture.id].gone = a.t0 + (a.t1 - a.t0) * 0.9;
           const col = this.palettes[victim.color].glow;
           const vpos = sqToVec(P.capture.square);
           // contact point: between the two warriors, at chest height of the victim
-          const toA = sqToVec(mv.from).sub(vpos).setY(0); if (toA.lengthSq() > 1e-6) toA.normalize();
+          const toA = sqToVec(mv.from).sub(vpos).setY(0); if (toA.lengthSq() > 1e-6) toA.normalize(); if (a.the) toA.copy(a.the.dir).negate();
           const hit = vpos.clone().addScaledVector(toA, 0.22).setY(0.62 * (victim.height ?? 1));
           this.fx.add('sparks', tImpact, hit, 0xfff6d0, hashStr(P.capture.id + i));
           this.fx.add('ring', tImpact, hit, 0xffe8b0, hashStr(P.capture.id) + 3 * i);
@@ -90,7 +114,7 @@ export class Choreographer {
           if (type === 'b') {
             this.fx.add('blast', tImpact, vpos.clone().setY(0.5), this.palettes[this.chars[mv.id].color].glow, hashStr(mv.id) + i);
             // staff orb (right hand, raised in the strike) to the victim's chest: the augur's blow is a beam of light
-            const A0 = sqToVec(mv.from), dirB = vpos.clone().sub(A0).setY(0); const dB = dirB.length(); dirB.normalize();
+            const A0 = a.the ? a.the.P.clone() : sqToVec(mv.from), dirB = vpos.clone().sub(A0).setY(0); const dB = dirB.length(); dirB.normalize();
             const Ab = dB > a.pair.reach ? vpos.clone().addScaledVector(dirB, -a.pair.reach) : A0;
             const bv = this.chars[mv.id], orb = Ab.clone().addScaledVector(dirB, bv.clips ? 0.62 : 0.15).setY((bv.clips ? 0.55 : 1.0) * bv.height);
             if (bv.clips) orb.add(new THREE.Vector3(-dirB.z, 0, dirB.x).multiplyScalar(0.24));   // medieval bishop: the crook is out in front, on his right
@@ -217,21 +241,21 @@ export class Choreographer {
       const A = sqToVec(a.from), V = sqToVec(a.victimSq), Tt = sqToVec(a.to);
       const dir = V.clone().sub(A); const dist = dir.length(); dir.normalize();
       const reach = a.pair.reach;
-      const P = dist > reach ? V.clone().addScaledVector(dir, -reach) : A.clone();
-      const faceV = yawTo(V.x - A.x, V.z - A.z);
+      const P = a.the ? a.the.P : dist > reach ? V.clone().addScaledVector(dir, -reach) : A.clone();
+      const face0 = yawTo(V.x - A.x, V.z - A.z), faceV = a.the ? yawTo(a.the.dir.x, a.the.dir.z) : face0;
       const atk = clipOf(ch, 'attack');
       if (u < 0.1) {             // 1 anticipation: face the target
-        st.pos = A; st.yaw = lerpAngle(base, faceV, smooth(u / 0.1));
+        st.pos = A; st.yaw = lerpAngle(base, face0, smooth(u / 0.1));
         return idlePose;
       }
       if (u < ATTACK_WIN[0]) {   // 2 approach
         const v = seg(u, 0.1, ATTACK_WIN[0]);
         if (ch.type === 'n') {
-          st.pos = A.clone().lerp(P, smooth(v)); st.pos.y = Math.sin(Math.PI * v) * 0.9; st.yaw = yawTo(P.x - A.x, P.z - A.z) || faceV;
+          st.pos = A.clone().lerp(P, smooth(v)); st.pos.y = Math.sin(Math.PI * v) * 0.9; st.yaw = yawTo(P.x - A.x, P.z - A.z) || faceV; if (a.the) st.yaw = lerpAngle(face0, faceV, smooth(seg(v, 0.3, 1)));
           const leap = clipOf(ch, 'leap');
           return samplePose(leap, v * leap.duration);
         }
-        st.pos = A.clone().lerp(P, smooth(v)); st.yaw = faceV;
+        st.pos = a.the ? duongDanh(A, a.the.P0, P, smooth(v)) : A.clone().lerp(P, smooth(v)); st.yaw = a.the ? lerpAngle(face0, faceV, smooth(seg(v, 0.35, 0.95))) : faceV;
         const d = A.distanceTo(P);
         const clip = clipOf(ch, d > 2.2 ? 'run' : 'walk');
         const cyc = d * smooth(v) / ((ch.stride ?? STRIDE) * ch.scale * (d > 2.2 ? 1.6 : 1));
@@ -254,17 +278,17 @@ export class Choreographer {
     if (a.kind === 'victim') {
       const A = sqToVec(a.attackerFrom), V = sqToVec(a.sq);
       st.pos = V;
-      const faceA = yawTo(A.x - V.x, A.z - V.z);
+      const faceA = a.the ? yawTo(-a.the.dir.x, -a.the.dir.z) : yawTo(A.x - V.x, A.z - V.z);
       st.yaw = lerpAngle(base, faceA, smooth(u / 0.12));
       const tI = a.tImpact;
       if (t < tI) return blendPose(idlePose, samplePose(clipOf(ch, 'alert'), (t - a.t0)), smooth(u / 0.15));
       const react = clipOf(ch, 'react'), defeat = clipOf(ch, 'defeat');
       const rEnd = tI + D * 0.1;
-      const away = V.clone().sub(A).setY(0); if (away.lengthSq() > 1e-6) away.normalize();
+      const away = V.clone().sub(A).setY(0); if (away.lengthSq() > 1e-6) away.normalize(); if (a.the) away.copy(a.the.dir);
       // the hit reads on screen within a few frames: snapped back from the blow (lean in 0.06 s), thrown back and
       // lifted off its feet a little, arms flung (react clip at full weight), then the defeat (QA V3 lần 7: "không
       // thấy nạn nhân phản ứng" at impact + 0.15 s)
-      const kb = 2.6 * a.pair.knock * easeOut(seg(t, tI, tI + 0.32));
+      const kb = (a.the ? 1.3 : 2.6) * a.pair.knock * easeOut(seg(t, tI, tI + 0.32));
       const leanMax = 0.58 * a.pair.react;
       st.lean = leanMax * easeOut(seg(t, tI, tI + 0.06));
       if (t < rEnd) {
@@ -276,6 +300,7 @@ export class Choreographer {
       st.opacity = 1 - smooth(seg(dv, 0.3, 1));
       st.glow = Math.sin(Math.PI * clamp(dv * 1.2));
       st.pos = V.clone().addScaledVector(away, kb); st.pos.y = -0.12 * smooth(seg(dv, 0.5, 1));
+      if (a.the) { st.glow = 0; st.opacity = 1 - smooth(seg(dv, 0.5, 0.85)); st.pos.y = 0; }   // steel lies there as steel, then is gone: no glowing ghost
       st.lean = leanMax * (1 - 0.5 * smooth(seg(dv, 0, 0.6)));
       return samplePose(defeat, dv * defeat.duration);
     }

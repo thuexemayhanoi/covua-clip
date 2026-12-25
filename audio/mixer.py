@@ -215,7 +215,12 @@ def stems(ep: dict, narr: list[dict], music_seed: int = 42, impact_at: dict[int,
     """The three mixed stems before the master: voice, ducked bed (music + ambience), ducked SFX.
     Deterministic (seeded), so QA can rebuild them to measure ducking and voice-to-bed balance."""
     voice = narration_stem(ep, narr)
-    sfx = sfx_stem(ep, impact_at)
+    thep = ep.get("piece_set") == "steel"          # V3.2: steel pieces, each with its own sound (audio/steel.py)
+    if thep:
+        from audio import steel
+        sfx = steel.sfx(ep, impact_at).astype(np.float32)
+    else:
+        sfx = sfx_stem(ep, impact_at)
     amb = ambience_stem(ep)
     mus = music_stem(ep, music_seed)
     n = len(voice)
@@ -225,7 +230,7 @@ def stems(ep: dict, narr: list[dict], music_seed: int = 42, impact_at: dict[int,
     if tg is not None:
         bed = bed * tg
     return {"voice": voice, "bed": bed,
-            "bed_dry": mus * 0.42 + amb * 0.8, "music": mus * 0.42, "sfx": duck(sfx * 0.9, voice, depth_db=5.0)}
+            "bed_dry": mus * 0.42 + amb * 0.8, "music": mus * 0.42, "sfx": duck(sfx * 0.55, voice, depth_db=7.0) if thep else duck(sfx * 0.9, voice, depth_db=5.0)}
 
 
 def build(ep: dict, narr: list[dict], out: Path, music_seed: int = 42, impact_at: dict[int, float] | None = None) -> dict:

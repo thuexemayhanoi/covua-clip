@@ -37,9 +37,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # COVUA_SEASON=S02 runs Season 02 (WCL021-WCL050) with the same stages; S01 stays the default.
 SEASON = os.environ.get("COVUA_SEASON", "S01")
 _S = {"S01": {"dir": "season01", "legends": "chess_database/world_championship/legends.json", "pacing": "season01",
-              "qa": "production_season_01"},
+              "qa": "production_season_01", "ui": "3.1"},
       "S02": {"dir": "season02", "legends": "chess_database/season02/legends.json", "pacing": "season02",
-              "qa": "production_season_02"}}[SEASON]
+              "qa": "production_season_02", "ui": "3.1"}}[SEASON]
 SEL = json.loads((ROOT / _S["dir"] / "selection.json").read_text())
 LEGENDS = {g["id"]: g for g in json.loads((ROOT / _S["legends"]).read_text())["games"]}
 WORK = ROOT / "work"
@@ -48,6 +48,7 @@ EVID = ROOT / "evidence" / _S["dir"]
 DELIV = ROOT / "out" / f"WORLD_CHESS_LEGENDS_{SEASON}"
 PACING = _S["pacing"]
 QA_PROFILE = _S["qa"]
+UI_VERSION = _S.get("ui", "3.2")   # steel 3D board in the middle (channel owner, 25/12/2026); delivered seasons keep 3.1
 SEND_MAX = 395 * 1024 * 1024     # chat delivery limit is 400 MiB: one file per game, never split
 SERIES = SEL["series"]
 
@@ -280,7 +281,7 @@ def script(ep: str) -> dict:
     epj.write_text(json.dumps(e, ensure_ascii=False))
     (ep_dir / "v3").mkdir(parents=True, exist_ok=True)
     (ep_dir / "v3" / "meta.json").write_text(json.dumps(c["meta"], ensure_ascii=False, indent=1))
-    built = B.build(ep_dir, c["game"], c["meta"], theme="v31_sage", ui_version="3.1")
+    built = B.build(ep_dir, c["game"], c["meta"], theme="v31_jade" if UI_VERSION == "3.2" else "v31_sage", ui_version=UI_VERSION)
     sc = json.loads((ep_dir / "script.json").read_text())
     return {"duration_s": info["duration_s"], "lines": info["lines"], "words": info["words"], "extended": extended,
             "outro_audit_fixes": len((sc.get("outro_audit") or {}).get("fixes", [])),

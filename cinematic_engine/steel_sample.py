@@ -28,8 +28,8 @@ INTRO, END = 1.2, 4.0
 # 15 s cut: 10.Nxb5 to 13.Rxd7 (neigh, elephant trumpet, ram). Lines voiced with tts/vieneu_tts.py ("Thiện Minh"), placed
 # between the animal cries and the blows; (id, seconds into the cut, subtitle)
 SHORT = (872 / 30, 1328 / 30)
-NARRATION = [("L1", 1.75, "Mã trắng thí thân, xé toang cánh Hậu!"), ("L2", 4.5, "Đen ăn Mã."), ("L3", 7.5, "Tượng lao tới, chiếu Vua!"),
-             ("L4", 9.6, "Morphy nhập thành, đưa Xe vào trận."), ("L5", 11.95, "Và Xe húc văng Mã che Vua!")]
+NARRATION = [("L1", 1.75, "Mã trắng thí thân, xé toang cánh Hậu!"), ("L2", 4.5, "Đen tham Mã, Vua vẫn kẹt giữa bàn!"), ("L3", 7.35, "Tượng chiếu! Đen phải đưa Mã ra đỡ."),
+             ("L4", 9.6, "Morphy nhập thành, Xe nhắm Mã bị ghim."), ("L5", 12.12, "Rồi thí luôn Xe, phá lá chắn của Vua!")]
 MUSIC = 0.09                                    # a faint bed: the piece sounds are what the owner judges here
 
 
@@ -72,9 +72,9 @@ def plans(an: dict) -> tuple[dict, dict]:
     events = B.move_events(ep, an, "HIST_OPERA")
     meta = {"kicker": "VÁN ĐẤU LỊCH SỬ", "event": "Nhà hát Opera Paris", "line2": "Paris · 1858", "engine_label": "STOCKFISH",
             "white": {"name": "Paul Morphy"}, "black": {"name": "Karl & Isouard"}, "waiting": "Trắng đi trước"}
-    ui = dict(B.ui_plan(ep, events, an, meta, "v31_jade"), ui_version="3.1", layout=B.LAYOUT32)
+    ui = B.with_ui_version(B.ui_plan(ep, events, an, meta, "v31_jade"), "3.2", "v31_jade")
     _, _, w, h = B.LAYOUT32["hole"]
-    battle = dict(ep, width=w, height=h, noHud=True, shots=[], overlays=[], boardView={"set": "steel", "elev": 50, "fov": 2.5, "day": 0.93},
+    battle = dict(ep, width=w, height=h, noHud=True, shots=[], overlays=[], boardView=dict(B.STEEL_VIEW),
                   hud={"plates": False, "brand": False})
     return battle, ui
 
@@ -128,7 +128,9 @@ def main() -> None:
     a.work.mkdir(parents=True, exist_ok=True)
     if a.short:
         secs = {i: sf.info(a.short / f"{i}.wav").duration for i, _, _ in NARRATION}
-        ui["captions"] = [{"t0": round(SHORT[0] + t - 0.05, 3), "t1": round(SHORT[0] + t + secs[i] + 0.25, 3), "text": x} for i, t, x in NARRATION]
+        blows = [e["impact_time"] - SHORT[0] for e in ui["events"] if e.get("captured_piece_id")]
+        nxt = [n[1] for n in NARRATION[1:]] + [SHORT[1]]        # a subtitle stays until the next line or the next capture
+        ui["captions"] = [{"t0": round(SHORT[0] + t - 0.05, 3), "t1": round(SHORT[0] + min([t + secs[i] + 1.2, e - 0.06] + [b for b in blows if b > t + secs[i]]), 3), "text": x} for (i, t, x), e in zip(NARRATION, nxt)]
     for name, plan in (("battle", battle), ("ui", ui)):
         (a.work / f"{name}.json").write_text(json.dumps(plan, ensure_ascii=False))
     if a.short:

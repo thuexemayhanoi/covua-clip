@@ -79,6 +79,15 @@ class Tuong extends RigBuilder {
       for (let i = 0; i < 3; i++) if (y < lop[i + 1][1]) { const k = THREE.MathUtils.smoothstep(y, lop[i][1], lop[i + 1][1]); return [[lop[i][0], 1 - k], [lop[i + 1][0], k]]; }
       return [['chest', 1]];
     });
+    // đai lưng và các gân vàng chạy dọc tà giáp: chia thân trơn thành từng tấm giáp
+    const duong = mem(ho, 22), bk = (y) => { for (let i = 1; i < duong.length; i++) if (duong[i][1] >= y) { const [a, b] = [duong[i - 1], duong[i]]; return THREE.MathUtils.lerp(a[0], b[0], (y - a[1]) / Math.max(1e-6, b[1] - a[1])); } return duong.at(-1)[0]; };
+    const yDai = { k: 0.47, q: 0.42, b: 0.42, n: 0.36, p: 0.34, r: 0.36 }[this.type];
+    this.torus('trim', 'spine', [0, yDai, 0], bk(yDai) + 0.004, 0.0125, { seg: 34, rot: [PI / 2, 0, 0] });
+    if (this.type === 'r') this.torus('trim', 'chest', [0, 0.68, 0], bk(0.68) + 0.003, 0.011, { seg: 34, rot: [PI / 2, 0, 0] });
+    for (let i = 0; i < 8; i++) {
+      const a = (i + 0.5) / 8 * 2 * PI, pts = Array.from({ length: 7 }, (_, j) => { const y = 0.165 + (yDai - 0.165) * j / 6, q = bk(y) + 0.003; return V(Math.sin(a) * q, y, Math.cos(a) * q); });
+      this.addWeighted('trim', ong(pts, 0.0075, 14), (x, y) => { const k = THREE.MathUtils.smoothstep(y, 0.14, 0.24); return [['root', 1 - k], ['hips', k]]; });
+    }
   }
   tay(r = 0.052, vaiGiap = 0) {
     const { vai, khuyu, ban } = this.K.tay;
@@ -131,9 +140,9 @@ const DUNG = {
     for (let i = 0; i < 9; i++) { const u = (i - 4) / 4, L = 0.115 - 0.045 * Math.abs(u); R.ball('primary', 'head', [u * 0.118, 0.8 - L * 0.55, 0.128 - 0.055 * u * u], 0.036, { scale: [0.9, L / 0.05, 0.95], rot: [-0.12, 0, -0.3 * u], seg: 12 }); }
     for (const a of [-1, 1]) R.ball('primary', 'head', [0.045 * a, 0.822, 0.15], 0.034, { scale: [1.5, 0.62, 0.8], rot: [0, 0, -0.35 * a] });   // ria
     const vien = new THREE.OctahedronGeometry(0.05).scale(0.9, 1.15, 0.6).translate(0, 0.6, 0.235); R.dat('trim', vien, 'chest');
-    R.vanh(0.935, 0.178, 0.17, 6); R.torus('trim', 'head', [0, 0.948, 0], 0.163, 0.0095, { seg: 32, rot: [PI / 2, 0, 0] });
+    R.vanh(0.935, 0.178, 0.17, 6); R.torus('trim', 'head', [0, 0.952, 0], 0.166, 0.02, { seg: 32, rot: [PI / 2, 0, 0] });
     R.ball('primary', 'head', [0, 0.99, 0], 0.12, { scale: [1, 0.55, 1] });
-    R.box('trim', 'head', [0, 1.155, 0], [0.042, 0.21, 0.04]); R.box('trim', 'head', [0, 1.18, 0], [0.14, 0.042, 0.04]);
+    R.box('trim', 'head', [0, 1.165, 0], [0.056, 0.23, 0.05]); R.box('trim', 'head', [0, 1.19, 0], [0.18, 0.056, 0.05]);
   },
   q(R) {
     R.de(); R.than([[0.31, 0.14], [0.3, 0.17], [0.23, 0.27], [0.15, 0.42], [0.125, 0.52], [0.15, 0.6], [0.11, 0.67], [0.055, 0.71]]);
@@ -146,7 +155,7 @@ const DUNG = {
     for (const a of [-1, 1]) R.limb('primary', 'head', [0.108 * a, 0.9, 0.0], [0.15 * a, 0.7, -0.03], 0.036, 0.04, 9);
     const n = 5, y = 0.905, r0 = 0.12, r1 = 0.162, cao = (a) => 0.075 + 0.085 * Math.pow(Math.abs(Math.cos(a * n / 2)), 1.5);
     const mat = (k) => luoi(60, 6, (u, v) => { const a = u * 2 * PI, r = THREE.MathUtils.lerp(r0, r1, Math.pow(v, 1.3)) - k; return [Math.sin(a) * r, y + v * cao(a), Math.cos(a) * r]; }, true);
-    R.dat('primary', mat(0), 'head'); R.dat('primary', lat(mat(0.014)), 'head');
+    R.dat('trim', mat(0), 'head'); R.dat('trim', lat(mat(0.014)), 'head');
     R.torus('trim', 'head', [0, y + 0.006, 0], r0 + 0.006, 0.013, { seg: 30, rot: [PI / 2, 0, 0] });
     for (let i = 0; i < n; i++) { const a = i / n * 2 * PI; R.ball('trim', 'head', [Math.sin(a) * r1, y + 0.178, Math.cos(a) * r1], 0.026, { seg: 11 }); }
     R.ball('primary', 'head', [0, 0.93, 0], 0.105, { scale: [1, 0.6, 1] });
@@ -161,8 +170,8 @@ const DUNG = {
     const ho = new THREE.CatmullRomCurve3([[0.118, 0], [0.142, 0.05], [0.152, 0.12], [0.13, 0.22], [0.072, 0.31], [0.012, 0.36]].map(([r, h]) => V(r, h, 0)));
     const mu = (a, v, phong = 0) => { const p = ho.getPoint(v), r = p.x + phong; return V(Math.sin(a) * r, 0.848 + p.y, Math.cos(a) * r * 0.92 - 0.05 * v * v); };
     R.dat('primary', luoi(30, 18, (u, v) => mu(u * 2 * PI, v).toArray(), true), 'head');
-    R.dat('trim', ong(Array.from({ length: 12 }, (_, i) => mu(-1.75 + 2.35 * Math.sin(i / 11 * PI / 2), 0.03 + 0.95 * i / 11, 0.003)), 0.0115, 40), 'head');
-    R.dat('trim', ong(Array.from({ length: 25 }, (_, i) => mu(i / 24 * 2 * PI, 0.012, 0.002)), 0.009, 48), 'head');
+    R.dat('trim', ong(Array.from({ length: 12 }, (_, i) => mu(-1.75 + 2.35 * Math.sin(i / 11 * PI / 2), 0.03 + 0.95 * i / 11, 0.003)), 0.018, 40), 'head');
+    R.dat('trim', ong(Array.from({ length: 25 }, (_, i) => mu(i / 24 * 2 * PI, 0.012, 0.002)), 0.017, 48), 'head');
   },
   n(R) {
     R.de(); R.than([[0.31, 0.14], [0.3, 0.17], [0.23, 0.25], [0.165, 0.34], [0.15, 0.42], [0.158, 0.5], [0.125, 0.57], [0.1, 0.6]]);
@@ -220,10 +229,14 @@ function kiem(dai, rong, canCo, thep, vang) {
   g.add(luoi3, can, chuoi, nam); return g;
 }
 const VU_KHI = {
+  r: (t, v) => {                                                 // đầu húc: thân gỗ bọc đồng, mũi thép nhọn chĩa tới trước
+    const g = new THREE.Group(), th = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.3, 14).rotateX(PI / 2).translate(0, 0, 0.25), v), mui = new THREE.Mesh(new THREE.ConeGeometry(0.095, 0.17, 14).rotateX(PI / 2).translate(0, 0, 0.475), t);
+    g.add(th, mui); for (const z of [0.2, 0.37]) g.add(new THREE.Mesh(new THREE.TorusGeometry(0.066, 0.014, 8, 20).translate(0, 0, z), t)); return g;
+  },
   p: (t, v) => kiem(0.34, 0.026, 0.13, t, v), q: (t, v) => kiem(0.46, 0.02, 0.13, t, v), k: (t, v) => kiem(0.62, 0.038, 0.2, t, v),
   n: (t, v) => kiem(0.46, 0.028, 0.15, t, v),
   b: (t, v) => {                                                 // gậy phép đầu thép
-    const g = new THREE.Group(), can = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.72, 9).translate(0, 0.17, 0), v), dau = new THREE.Mesh(new THREE.SphereGeometry(0.052, 14, 10).translate(0, 0.56, 0), t); g.add(can, dau);
+    const g = new THREE.Group(), can = new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.021, 0.72, 9).translate(0, 0.17, 0), v), dau = new THREE.Mesh(new THREE.SphereGeometry(0.062, 14, 10).translate(0, 0.56, 0), t); g.add(can, dau);
     for (let i = 0; i < 6; i++) { const a = i / 6 * 2 * PI; g.add(new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.05, 6).rotateX(PI / 2).translate(0, 0, 0.065).rotateY(a).translate(0, 0.56, 0), t)); }
     return g;
   },
@@ -261,19 +274,29 @@ const dongTac = (type) => ({
 
 // ---------------------------------------------------------------- màu và vật liệu
 const MAU = {
-  w: { primary: 0xe8d8b8, cape: 0xe0cca4, mane: 0xdcc59a, trim: 0xf2bd52, slit: 0x080504, glow: 0xffe2a0, blade: 0xe6ecf4 },
-  b: { primary: 0x664e40, cape: 0x563f33, mane: 0x4c382c, trim: 0xe0a24a, slit: 0x030202, glow: 0xffc060, blade: 0xd4dce8 },
+  w: { primary: 0xe2d6bf, cape: 0xcdbd9e, mane: 0xd2bf98, trim: 0xf2bd52, slit: 0x080504, glow: 0xffe2a0, blade: 0xe6ecf4 },
+  b: { primary: 0x6c5648, cape: 0x5c463a, mane: 0x544034, trim: 0xe0a24a, slit: 0x030202, glow: 0xffc060, blade: 0xd4dce8 },
 };
 const SLOTS = ['primary', 'cape', 'mane', 'trim', 'slit', 'glow'];
+// thép rèn: vết búa nhỏ trên mặt giáp, tính từ toạ độ gốc của quân nên không trôi khi quân cử động
+function ren(m) {
+  m.onBeforeCompile = (s) => {
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vGoc;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvGoc = position;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vGoc;')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n{ vec3 q = vGoc * 74.0; q += 1.3 * sin(q.yzx * 0.43); normal = normalize(normal + 0.034 * vec3(sin(q.x + 1.7 * cos(q.y)), sin(q.y + 1.9 * cos(q.z)), sin(q.z + 1.5 * cos(q.x)))); }');
+  };
+  m.customProgramCacheKey = () => 'thep-ren';
+}
 function vatLieu(color) {
   const m = {};
   for (const s of [...SLOTS, 'blade']) {
     const kim = s === 'trim' || s === 'blade', toi = s === 'slit' || s === 'glow';
-    m[s] = new THREE.MeshStandardMaterial({ color: MAU[color][s], metalness: toi ? 0 : kim ? 0.62 : color === 'w' ? 0.35 : 0.62, roughness: toi ? 0.9 : kim ? 0.3 : color === 'w' ? 0.4 : 0.36,
-      envMapIntensity: toi ? 0 : kim ? 1.6 : color === 'w' ? 1.0 : 2.4, side: s === 'cape' || s === 'trim' ? THREE.DoubleSide : THREE.FrontSide });
+    m[s] = new THREE.MeshStandardMaterial({ color: MAU[color][s], metalness: toi ? 0 : kim ? 0.75 : color === 'w' ? 0.5 : 0.8, roughness: toi ? 0.9 : kim ? 0.26 : color === 'w' ? 0.27 : 0.32,
+      envMapIntensity: toi ? 0 : kim ? 1.8 : color === 'w' ? 1.7 : 3.6, side: s === 'cape' || s === 'trim' ? THREE.DoubleSide : THREE.FrontSide });
     if (s === 'blade') { m[s].emissive.set(MAU[color].blade); m[s].emissiveIntensity = 0.35; }
     if (s === 'trim') { m[s].emissive.set(MAU[color].trim); m[s].emissiveIntensity = 0.16; }   // mặt phẳng của thập tự không tối đen khi phản chiếu nền
     m[s].userData.baseEmissive = m[s].emissive.clone();
+    if (!toi && !kim) ren(m[s]);
   }
   m.glow.emissive.set(MAU[color].glow); m.glow.emissiveIntensity = 1.6; m.glow.userData.baseEmissive = m.glow.emissive.clone();
   m.cloth = m.primary;
@@ -283,20 +306,23 @@ function vatLieu(color) {
 export const CAO = { k: 1.26, q: 1.12, b: 1.21, n: 1.15, r: 1.06, p: 0.86 };
 // ngả người ra sau một chút: nhìn từ máy đặt cao vẫn thấy khe mắt dưới vành mũ
 const NGA = { k: { chest: [-0.1, 0, 0], head: [-0.2, 0, 0] }, q: { chest: [-0.08, 0, 0], head: [-0.22, 0, 0] }, b: { chest: [-0.08, 0, 0], head: [-0.2, 0, 0] }, n: { chest: [-0.05, 0, 0] }, r: { chest: [-0.16, 0, 0] }, p: { chest: [-0.08, 0, 0], head: [-0.2, 0, 0] } };
+// nhìn từ trên cao vẫn nhận ra vai: Tốt nhỏ hơn hẳn, đầu và mũ của các quân lớn to hơn thân
+const CO_LOAI = { p: 0.86, n: 1.02, b: 1.02, r: 1.03, q: 1.05, k: 1.09 }, DAU = { p: 1.05, n: 1.2, b: 1.2, r: 1, q: 1.3, k: 1.24 };
 const CO = 1.1;                                                  // cỡ quân trên ô cờ: đế rộng khoảng 0,81 ô
 const KHO = {};
 export function buildSteel(type, color) {
   const kho = (KHO[type] ||= (() => { const R = new Tuong(type); DUNG[type](R); return R; })());
   const materials = vatLieu(color), skeleton = kho.buildSkeleton(), mesh = kho.buildMesh(skeleton, materials, SLOTS), meshes = [mesh];
   const object = new THREE.Group(), holder = new THREE.Group(); object.name = color + type; object.add(holder);
-  const khung = new THREE.Group(); khung.scale.setScalar(CO); khung.add(skeleton.bones[0], mesh); holder.add(khung);
+  const khung = new THREE.Group(); khung.scale.setScalar(CO * CO_LOAI[type]); khung.add(skeleton.bones[0], mesh); holder.add(khung);
   const bones = Object.fromEntries(skeleton.bones.map((b) => [b.name, b])), rest = Object.fromEntries(skeleton.bones.map((b) => [b.name, b.position.clone()]));
+  bones.head.scale.setScalar(DAU[type]);
   let vuKhi = null;
-  if (VU_KHI[type]) { vuKhi = VU_KHI[type](materials.blade, materials.trim); vuKhi.visible = false; vuKhi.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; meshes.push(o); } }); bones['hand.R'].add(vuKhi); }
-  return { object, holder, skeleton, bones, rest, meshes, materials, net: null, scale: CO, type, color, height: CAO[type] * CO, stance: NGA[type], clips: dongTac(type), offK: 1, stride: 1, vuKhi, sangTan: 0.22,   // tan đi mà vẫn giữ màu thép
+  if (VU_KHI[type]) { vuKhi = VU_KHI[type](materials.blade, materials.trim); vuKhi.visible = false; vuKhi.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; meshes.push(o); } }); (type === 'r' ? bones.chest : bones['hand.R']).add(vuKhi); }
+  return { object, holder, skeleton, bones, rest, meshes, materials, net: null, scale: CO, type, color, thep: true, height: CAO[type] * CO * CO_LOAI[type], stance: NGA[type], clips: dongTac(type), offK: 1, stride: 1, vuKhi, sangTan: 0.22,   // tan đi mà vẫn giữ màu thép
    
     stats: [{ triangles: Math.round(kho.tris), vertices: mesh.geometry.attributes.position.count }] };
 }
 
 // k: 0 = cất, 1 = rút hẳn ra khỏi tay áo
-export function rutVuKhi(ch, k) { if (!ch.vuKhi) return; ch.vuKhi.visible = k > 0.02; ch.vuKhi.scale.setScalar(Math.max(0.02, 1.35 * k)); }
+export function rutVuKhi(ch, k) { if (!ch.vuKhi) return; ch.vuKhi.visible = k > 0.02; ch.vuKhi.scale.setScalar(Math.max(0.02, 1.9 * k)); }

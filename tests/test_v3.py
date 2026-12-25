@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import chess
+import numpy as np
 
 from cinematic_engine import broadcast as B
 from cinematic_engine import episode as E
@@ -317,3 +318,57 @@ def test_left_panel_close_shots_stay_available_for_old_videos(monkeypatch):
         assert "COVUA_LEFT3D" in str(e)
     else:
         raise AssertionError("a typo must not silently pick a view")
+
+
+def test_v32_puts_the_steel_board_in_the_middle(monkeypatch):
+    monkeypatch.delenv("COVUA_LEFT3D", raising=False)
+    ep, an, ev = _setup()
+    ui = B.with_ui_version(B.ui_plan(ep, ev, an, {"white": {"name": "A"}, "black": {"name": "B"}}, "v31_jade"), "3.2", "v31_jade")
+    L = ui["layout"]
+    g = Q3.gate_layout(ui)
+    assert g["pass"], g
+    assert L["left_w"] <= L["hole"][0] and L["hole"][0] + L["hole"][2] <= L["left_w"] + L["center_w"]
+    x, y, n = *L["board_xy"], L["board_px"]
+    assert x >= 0 and x + n <= L["left_w"] and abs((y + n / 2) - (1080 - L["sub_h"]) / 2) <= 1     # centred on the left
+    assert not Q3.gate_layout({"layout": dict(L, hole=[500, 14, 852, 922])})["pass"]                # over the 2D board
+    b = B.battle_plan(ep, ev, "colosseum", ui_version="3.2")
+    assert b["boardView"]["set"] == "steel" and [b["width"], b["height"]] == L["hole"][2:] and "exposure" not in b
+    assert Q3.gate_camera(b)["pass"]
+    monkeypatch.setenv("COVUA_LEFT3D", "can")               # the old close shots never reach the steel board
+    assert B.battle_plan(ep, ev, "colosseum", ui_version="3.2")["boardView"]["set"] == "steel"
+
+
+def test_v32_mix_uses_the_steel_sounds_on_the_blow():
+    from audio import mixer as M, steel
+    from quality_control import audio_v3 as A
+    ep, an, ev = _setup()
+    old = M.stems(ep, [])["sfx"]
+    st = M.stems(dict(ep, piece_set="steel"), [], impact_at={e["ply"]: e["impact_time"] for e in ev if e["captured_piece_id"]})
+    assert np.isfinite(st["sfx"]).all() and not np.allclose(old, st["sfx"])
+    for p in ep["plies"]:
+        if p["capture"]:
+            assert abs(steel.impact_time(p, B.ATTACK_IMPACT[p["piece"]]) - B.impact_time(p)) < 0.002
+    hits = [{"t": e["impact_time"]} for e in ev if e["captured_piece_id"]]
+    assert hits and all(r["in_sync"] for r in A.sfx_sync(st["sfx"], hits)), A.sfx_sync(st["sfx"], hits)
+    # every piece as the attacker, under a full mix: the animal cries must not cover the steel
+    from cinematic_engine import steel_sample as T
+    an = json.loads((ROOT / "evidence" / "analysis" / "HIST_OPERA.json").read_text())
+    op = T.episode(an)
+    sync = A.sfx_sync(M.stems(dict(op, piece_set="steel"), [])["sfx"], [{"san": p["san"], "t": B.impact_time(p)} for p in op["plies"] if p["capture"]])
+    assert len(sync) == 12 and all(r["in_sync"] for r in sync), [r for r in sync if not r["in_sync"]]
+    promo = {"t0": 1.0, "t1": 5.0, "piece": "p", "capture": {"id": "x"}, "promotion": {"piece": "q"}}
+    assert abs(steel.impact_time(promo, 0.5) - B.impact_time(promo)) < 0.002
+
+
+def test_build_marks_the_episode_for_the_steel_sounds(tmp_path):
+    import json
+    ep = json.loads((ROOT / "evidence" / "analysis" / "HIST_OPERA.json").read_text())
+    from cinematic_engine import steel_sample as T
+    (tmp_path / "episode.json").write_text(json.dumps(T.episode(ep)))
+    meta = {"white": {"name": "Paul Morphy"}, "black": {"name": "Karl & Isouard"}, "event": "Opera"}
+    read = lambda n: json.loads((tmp_path / n).read_text())
+    B.build(tmp_path, "HIST_OPERA", meta, theme="v31_jade", ui_version="3.2")
+    assert read("episode.json")["piece_set"] == "steel" and read("v3/ui.json")["ui_version"] == "3.2"
+    assert read("v3/battle.json")["boardView"]["set"] == "steel"
+    B.build(tmp_path, "HIST_OPERA", meta, theme="v31_sage", ui_version="3.1")
+    assert "piece_set" not in read("episode.json") and read("v3/battle.json")["boardView"] is True

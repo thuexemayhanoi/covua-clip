@@ -163,6 +163,15 @@ HEAVY = {"p": 0.8, "n": 1.0, "b": 1.25, "r": 1.6, "q": 0.95, "k": 1.5}
 STEP_GAIN = {"p": 0.34, "n": 0.5, "b": 0.5, "q": 0.36, "k": 0.6}
 
 
+def _before_blow(cry: np.ndarray, start: float, hit: float) -> np.ndarray:
+    """An animal's cry that leaves room for the steel: its top (over 2.8 kHz) is held 10 dB down and the voice falls away
+    over the last quarter second before the blow. Otherwise the cry covered the clash (QA sfx_sync: rise 2-4 dB, needs 6)."""
+    low = S.lowpass(cry, 2800)
+    x = low + 0.32 * (cry - low)
+    t = start + np.arange(len(x)) / SR
+    return x * np.clip(1 - (t - (hit - 0.3)) / 0.25, 0.12, 1)
+
+
 def _put(out: np.ndarray, x: np.ndarray, t: float, gain: float) -> None:
     i = int(round(t * SR))
     if i < 0:
@@ -185,29 +194,34 @@ def footfalls(dist: float, t0: float, t1: float, run: bool) -> list[float]:
 
 
 def impact_time(p: dict, impact: float = 0.5) -> float:
-    D = p["t1"] - p["t0"]
+    D = (p["t1"] - p["t0"]) * (0.72 if p.get("promotion") else 1.0)   # capture-promotion: the capture comes first (choreo.js)
     return p["t0"] + D * (ATTACK_WIN[0] + (ATTACK_WIN[1] - ATTACK_WIN[0]) * impact)
 
 
-def sfx(ep: dict) -> np.ndarray:
-    """Effects of the whole episode, timed on the 3D board's own choreography."""
+def sfx(ep: dict, impact_at: dict[int, float] | None = None) -> np.ndarray:
+    """Effects of the whole episode, timed on the 3D board's own choreography (impact_at: ply -> measured blow)."""
     out = np.zeros(int((ep["duration"] + 1.5) * SR))
     types = {p["id"]: p["type"] for p in ep["pieces"]}
     sq = lambda s: np.array(["abcdefgh".index(s[0]), int(s[1])], float)
     for i, p in enumerate(ep["plies"]):
+        if p["t0"] < 0:                          # played before the excerpt
+            continue
         t0, D, seed = p["t0"], p["t1"] - p["t0"], 101 + 17 * i
+        if p.get("promotion"):                   # the pawn walks (or strikes) first, then turns into the new piece
+            _put(out, S.shimmer(1.6, seed=seed, base=1046), t0 + 0.6 * D if not p.get("capture") else t0 + 0.72 * D, 0.45)
+            D *= 0.72 if p.get("capture") else 0.6
         for j, m in enumerate(p["moves"]):
             k, dist = types[m["id"]], float(np.linalg.norm(sq(m["to"]) - sq(m["from"])))
             if j == 0 and p.get("capture"):
-                hit, vic = impact_time(p, ATTACK_IMPACT[k]), types[p["capture"]["id"]]
+                hit, vic = (impact_at or {}).get(p.get("ply"), impact_time(p, ATTACK_IMPACT[k])), types[p["capture"]["id"]]
                 a, b = t0 + 0.1 * D, t0 + 0.35 * D
                 if k == "n":
-                    _put(out, neigh(seed), hit - 1.05, 0.62)
+                    _put(out, _before_blow(neigh(seed), hit - 1.15, hit), hit - 1.15, 0.66)
                     for q, g in ((a, 0.4), (a + 0.07, 0.35), (b, 0.6), (b + 0.06, 0.5)):
                         _put(out, S.hoof(seed + int(q * 100)), q, g)
                     _put(out, sword(seed), hit, 0.8)
                 elif k == "b":
-                    _put(out, trumpet(seed), hit - 1.1, 0.72)
+                    _put(out, _before_blow(trumpet(seed), hit - 1.2, hit), hit - 1.2, 0.78)
                     _put(out, sword(seed, 1.2), hit, 0.75)
                 elif k == "r":
                     _put(out, wheels(b - a + 0.25, seed), a, 0.6)

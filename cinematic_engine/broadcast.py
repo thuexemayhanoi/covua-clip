@@ -38,18 +38,21 @@ LAYOUT = {   # 1920x1080: left 30 %, centre 45 %, right 25 %, subtitle bar 12 % 
 # coordinates move inside the squares and the frame around the board shrinks to a 4 px edge
 LAYOUT31 = dict(LAYOUT, board_px=840)
 # Layout "3D in the middle" (channel owner, 25/12/2026): the steel 3D board takes the place of the green board, straight,
-# White at the bottom; the green 2D board follows every move, small, on the left with the evaluation graph under it.
-LAYOUT32 = {"left_w": 490, "center_w": 990, "right_w": 440, "sub_h": 130, "board_px": 464, "board_xy": [13, 78],
-            "hole": [500, 20, 970, 908], "graph": [18, 616, 454, 310]}
-UI_VERSIONS = {"3": LAYOUT, "3.1": LAYOUT31}
+# White at the bottom; the green 2D board follows every move, small, on the left.
+# In the left column only that board, centred, with the two players above and below it (names); the graph sits under the
+# engine figures on the right. The steel board has a thin frame (boardView.vien 0.28), so all three parts are larger.
+LAYOUT32 = {"left_w": 574, "center_w": 868, "right_w": 478, "sub_h": 130, "board_px": 548, "board_xy": [14, 201],
+            "hole": [582, 14, 852, 922], "graph": [1472, 778, 418, 152], "names": True}
+STEEL_VIEW = {"set": "steel", "elev": 57, "fov": 2.5, "day": 0.965, "vien": 0.28}   # boardView of the 3D panel in V3.2
+UI_VERSIONS = {"3": LAYOUT, "3.1": LAYOUT31, "3.2": LAYOUT32}   # 3.2: Season 03 on; Seasons 01-02 stay on 3.1
 V31_THEMES = ("v31_jade", "v31_sage", "v31_walnut")
 
 
 def with_ui_version(ui: dict, version: str, theme: str) -> dict:
     """The same UI plan drawn by another UI version (V3 stays available for rollback). Only the layout, the
     version and the theme differ: events, captions and arrows carry no pixel geometry."""
-    if version == "3.1" and theme not in V31_THEMES:
-        raise ValueError(f"V3.1 needs one of {V31_THEMES}, got {theme}")
+    if version in ("3.1", "3.2") and theme not in V31_THEMES:
+        raise ValueError(f"V{version} needs one of {V31_THEMES}, got {theme}")
     return dict(ui, ui_version=version, theme=theme, layout=UI_VERSIONS[version])
 
 
@@ -538,17 +541,19 @@ def battle_tune(env: str, base: dict | None = None) -> dict:
     return {**(base or {}), **BATTLE_TUNE, **BATTLE_ENV_TUNE.get(env, {}).get("tune", {})}
 
 
-def battle_plan(ep: dict, events: list[dict], env: str | None = None, view: str | None = None) -> dict:
+def battle_plan(ep: dict, events: list[dict], env: str | None = None, view: str | None = None, ui_version: str = "3") -> dict:
     b = copy.deepcopy(ep)
-    w, h = LAYOUT["hole"][2], LAYOUT["hole"][3]
+    w, h = UI_VERSIONS[ui_version]["hole"][2:]
+    if ui_version == "3.2":     # the steel board has its own stage and light (steelStage.js): no arena, no close shots
+        view = "ban"
     env, board = env or BATTLE_ENV, (view or left3d_view()) == "ban"
     b.update(width=w, height=h, aspect="battle", noHud=True, coords="none", env=env, tune=battle_tune(env, ep.get("tune")))
     if board:
-        b.update(boardView=True, shots=[{"t0": 0, "t1": ep["duration"], "shot": "bt_board", "params": {}}],
+        b.update(boardView=dict(STEEL_VIEW) if ui_version == "3.2" else True, shots=[{"t0": 0, "t1": ep["duration"], "shot": "bt_board", "params": {}}],
                  tune={**b["tune"], **BOARD_ENV_TUNE.get(env, {})})
     else:
         b.update(ghostOccluders=True, shots=battle_shots(ep, events))
-    if BATTLE_ENV_TUNE.get(b["env"], {}).get("exposure"):
+    if ui_version != "3.2" and BATTLE_ENV_TUNE.get(b["env"], {}).get("exposure"):
         b["exposure"] = BATTLE_ENV_TUNE[b["env"]]["exposure"]
     # Season 01 "simplified 3D" on quiet holds: only slow idle arcs (bt_idle), or the still stretches of the board
     # view, are listed; capture.mjs renders every calmStride-th frame there and repeats it. Moves, strikes, checks and
@@ -728,6 +733,12 @@ def build(ep_dir: Path, game_id: str, meta: dict, theme: str = "imperial_gold", 
     if ui_version != "3":
         ui = with_ui_version(ui, ui_version, theme)
     (out / "ui.json").write_text(json.dumps(ui, ensure_ascii=False))
-    bp = battle_plan(ep, events, meta.get("env3d"))
+    bp = battle_plan(ep, events, meta.get("env3d"), ui_version=ui_version)
+    # the mixer reads the piece set from the episode: V3.2 has the sounds of the steel board (audio/steel.py)
+    if (ui_version == "3.2") != (ep.get("piece_set") == "steel"):
+        ep.pop("piece_set", None)
+        if ui_version == "3.2":
+            ep["piece_set"] = "steel"
+        (ep_dir / "episode.json").write_text(json.dumps(ep, ensure_ascii=False))
     (out / "battle.json").write_text(json.dumps(bp, ensure_ascii=False))
     return {"events": len(events), "duration": ep["duration"], "battle_shots": len(bp["shots"]), "arrows": len(arrows)}

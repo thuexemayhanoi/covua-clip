@@ -10,6 +10,31 @@ const phang = (color, opacity = 1) => new THREE.MeshBasicMaterial({ color, trans
 
 const TREN = new THREE.Vector3(0, 1, 0);
 
+// Vệt chém của bộ quân thép: dải lưỡi liềm quét từ trên đầu xuống nạn nhân, sáng nhất ở mũi, tắt dần về đuôi.
+function vetChem() {
+  const n = 28, pos = [], mau = [], idx = [];
+  for (let i = 0; i <= n; i++) {
+    const v = i / n, g = (118 - 128 * v) * Math.PI / 180, day = 0.2 * Math.sin(Math.PI * Math.min(1, 0.08 + v * 0.86));
+    for (const r of [0.86, 0.86 - day]) { pos.push(0, 0.62 + r * Math.sin(g), 0.05 + r * Math.cos(g)); const s = v * v * (r === 0.86 ? 1 : 0.45); mau.push(s, s * 0.93, s * 0.74); }
+    if (i < n) idx.push(2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(mau, 3)); g.setIndex(idx);
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false }));
+  m.visible = false; m.frustumCulled = false; m.renderOrder = 8; m.rotation.order = 'YXZ'; m.userData.n = idx.length; return m;
+}
+
+function tiaSao() {
+  const n = 11, pos = [], mau = [];
+  for (let i = 0; i < n; i++) {
+    const a = i / n * 2 * Math.PI + 0.2, L = [0.62, 0.36, 0.5][i % 3], w = 0.1;
+    pos.push(Math.cos(a) * L, Math.sin(a) * L, 0, Math.cos(a - w * 2.2) * 0.07, Math.sin(a - w * 2.2) * 0.07, 0, Math.cos(a + w * 2.2) * 0.07, Math.sin(a + w * 2.2) * 0.07, 0);
+    mau.push(1, 0.6, 0.2, 1, 0.95, 0.8, 1, 0.95, 0.8);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(mau, 3));
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false }));
+  m.visible = false; m.frustumCulled = false; m.renderOrder = 9; return m;
+}
+
 export class BoardView {
   constructor(ep, chars, scene, fx, opts = {}) {
     this.ep = ep; this.chars = chars; this.thep = opts.set === 'steel';
@@ -35,6 +60,11 @@ export class BoardView {
       return { hop, goc: oVuong(LAM, 0.62, 2), dich: oVuong(LAM, 0.85, 3) };
     });
     this.chieu = oVuong(DO, 0.85, 3);
+    if (this.thep) { this.chem = vetChem(); this.sao = tiaSao(); scene.add(this.chem, this.sao);
+      // đèn rọi cặp đang đánh, phần còn lại của bàn dịu xuống
+      this.canhNen = scene; this.nenEnv = scene.environmentIntensity; this.dens = []; scene.traverse((o) => { if (o.isLight) this.dens.push([o, o.intensity]); });
+      this.roi = new THREE.SpotLight(0xfff0d6, 0, 0, 0.17, 0.75, 0); scene.add(this.roi, this.roi.target);
+    }
   }
 
   // Lùi máy tới khi trọn bàn cùng quân ở hàng xa nằm trong khung; mép gần đặt ở độ cao `day` của khung. Đặt một lần rồi đứng
@@ -91,7 +121,7 @@ export class BoardView {
     for (const a of choreo.actions[ch.id] || []) {
       if (a.kind === 'victim') {
         const u = seg(t, a.tImpact, a.tImpact + 0.42), s = Math.max(0, t - a.tImpact - 0.42);
-        nga -= 1.42 * (u * u - 0.1 * Math.abs(Math.sin(s * 12)) * Math.exp(-5 * s));
+        nga -= 1.42 * ((this.thep ? 0.55 * u + 0.45 * u * u : u * u) - 0.1 * Math.abs(Math.sin(s * 12)) * Math.exp(-5 * s));
       } else if (a.kind === 'hold' && a.clip === 'yield') {
         const P = this.plies.find(q => q.mate && q.kingId === ch.id);
         P.do ||= this.huongDo(P, choreo); huong = P.do; nga = 1.45 * smooth(seg(t, a.t0 + 0.5, a.t0 + 1.3));
@@ -101,6 +131,46 @@ export class BoardView {
     const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(h.z, 0, -h.x), Math.abs(nga)), mep = h.clone().multiplyScalar(0.4);
     ch.holder.position.copy(mep).sub(mep.clone().applyQuaternion(q));
     ch.holder.quaternion.copy(q).multiply(new THREE.Quaternion().setFromAxisAngle(TREN, xoay));
+  }
+
+  roiDen(t, choreo) {
+    let k = 0;
+    for (const P of this.plies) {
+      if (!P.capture || t < P.t0 || t > P.t1) continue;
+      const a = choreo.actions[P.moves[0].id].find(q => q.kind === 'attack' && q.t0 === P.t0), D = a.t1 - a.t0, V = sqToVec(P.capture.square).lerp(a.the.P, 0.4);
+      k = smooth(seg(t, a.t0 + 0.12 * D, a.t0 + 0.34 * D)) * (1 - smooth(seg(t, a.t0 + 0.74 * D, a.t0 + 0.97 * D)));
+      this.roi.position.set(V.x - 1.5, 11, V.z + 5); this.roi.target.position.copy(V); this.roi.target.updateMatrixWorld();
+    }
+    for (const [d, i] of this.dens) d.intensity = i * (1 - 0.3 * k);
+    this.canhNen.environmentIntensity = this.nenEnv * (1 - 0.1 * k); this.roi.intensity = 2.3 * k;
+  }
+
+  // Tia thép toé hình sao ở đúng điểm chạm, luôn quay mặt về máy; đòn của Xe to nhất.
+  toeLua(camera, t, choreo) {
+    this.sao.visible = false;
+    for (const P of this.plies) {
+      if (!P.capture || t < P.t0 || t > P.t1) continue;
+      const a = choreo.actions[P.moves[0].id].find(q => q.kind === 'attack' && q.t0 === P.t0), s = t - a.tImpact;
+      if (s < 0 || s > 0.36) return;
+      const V = sqToVec(P.capture.square), xe = this.chars[P.moves[0].id].type === 'r';
+      this.sao.visible = true; this.sao.position.copy(V).addScaledVector(a.the.dir, -0.3).setY(0.5 * this.chars[P.capture.id].height + 0.12);
+      this.sao.quaternion.copy(camera.quaternion); this.sao.scale.setScalar((xe ? 1.35 : 1) * (0.45 + 0.55 * smooth(seg(s, 0, 0.12)))); this.sao.material.opacity = 1 - smooth(seg(s, 0.12, 0.36));
+      return;
+    }
+  }
+
+  // Xe húc bằng đầu húc nên không có vệt chém
+  quetChem(t, choreo) {
+    this.chem.visible = false;
+    for (const P of this.plies) {
+      if (!P.capture || t < P.t0 || t > P.t1 || this.chars[P.moves[0].id].type === 'r') continue;
+      const a = choreo.actions[P.moves[0].id].find(q => q.kind === 'attack' && q.t0 === P.t0), k = seg(t, a.tImpact - 0.1, a.tImpact + 0.03), mo = 1 - smooth(seg(t, a.tImpact + 0.16, a.tImpact + 0.42));
+      if (k <= 0 || mo <= 0) return;
+      this.chem.visible = true; this.chem.material.opacity = mo;
+      this.chem.position.set(a.the.P.x, 0, a.the.P.z).addScaledVector(a.the.dir, 0.12); this.chem.rotation.set(0, Math.atan2(a.the.dir.x, a.the.dir.z), -0.5);
+      this.chem.geometry.setDrawRange(0, Math.ceil(this.chem.userData.n / 6 * k) * 6);
+      return;
+    }
   }
 
   frame(camera, t, choreo) {
@@ -122,6 +192,7 @@ export class BoardView {
       this.chieu.visible = !!vua && t >= den;
       if (vua) { this.chieu.position.set(vua.x, 0.024, vua.z); this.chieu.material.opacity = 0.8 + 0.15 * Math.sin((t - den) * Math.PI * 3); }
     } else { this.vet.forEach(v => { v.hop.visible = v.goc.visible = v.dich.visible = false; }); this.chieu.visible = false; }
+    if (this.chem) { this.roiDen(t, choreo); this.quetChem(t, choreo); this.toeLua(camera, t, choreo); }
     for (const [id, ch] of Object.entries(this.chars)) {
       if (!ch.object.visible) continue;
       const op = ch.materials.primary.opacity;

@@ -1,0 +1,948 @@
+{
+ "id": "STEEL15_r5",
+ "episode": "STEEL15",
+ "game_id": "HIST_OPERA",
+ "video": "out/drafts/STEEL15_r5.mp4",
+ "profile": {
+  "name": "production_season_02",
+  "label": "PRODUCTION_SEASON_02 — Huyền Thoại Kỳ Đài Thế Giới, 1 ván 1 video 20-60 phút (chủ kênh đặt 2026-12-19)",
+  "mean_min": 7.0,
+  "default_min": 7.0,
+  "min": {
+   "board_2d": 8.0,
+   "match_info": 7.0,
+   "commentary": 7.0,
+   "voice": 7.0,
+   "subtitles": 8.0,
+   "characters_3d": 6.0,
+   "camera": 6.0,
+   "lighting": 6.0,
+   "combat": 6.0
+  }
+ },
+ "technical": {
+  "container": {
+   "codec": "h264",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "color_primaries": "bt709",
+   "color_transfer": "bt709",
+   "color_space": "bt709",
+   "audio_codec": "aac",
+   "audio_rate": 48000,
+   "audio_channels": 2,
+   "duration_s": 15.2,
+   "size_mb": 7.5,
+   "faststart": true,
+   "problems": [],
+   "pass": true
+  },
+  "black_freeze": {
+   "black_segments": [],
+   "freeze_segments_s": [],
+   "pass": true
+  }
+ },
+ "gates": {
+  "moves": {
+   "plies": 33,
+   "illegal_or_mismatch": [],
+   "chain_breaks": [],
+   "pass": true
+  },
+  "record": {
+   "source": {
+    "plies": 33,
+    "final_fen": "1n1Rkb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2K5 b k - 1 17",
+    "result": "1-0",
+    "kind": "historical",
+    "record": "historical_archive/verification/HIST_OPERA.json",
+    "level": "two_sources_identical",
+    "sha_matches": true,
+    "legal": true,
+    "pass": true
+   },
+   "episode_plies": [
+    1,
+    33
+   ],
+   "full_game": true,
+   "contiguous": true,
+   "moves_differing_from_record": [],
+   "pass": true
+  },
+  "sync": {
+   "captures": [
+    {
+     "ply": 7,
+     "san": "dxe5",
+     "timeline_impact": 9.662,
+     "measured_3d_impact": 9.6625,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 8,
+     "san": "Bxf3",
+     "timeline_impact": 12.462,
+     "measured_3d_impact": 12.462499999999999,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 9,
+     "san": "Qxf3",
+     "timeline_impact": 15.262,
+     "measured_3d_impact": 15.2625,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 10,
+     "san": "dxe5",
+     "timeline_impact": 18.062,
+     "measured_3d_impact": 18.0625,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 19,
+     "san": "Nxb5",
+     "timeline_impact": 30.501,
+     "measured_3d_impact": 30.50125,
+     "delta_ms": 0.2
+    },
+    {
+     "ply": 20,
+     "san": "cxb5",
+     "timeline_impact": 33.263,
+     "measured_3d_impact": 33.2625,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 21,
+     "san": "Bxb5+",
+     "timeline_impact": 36.062,
+     "measured_3d_impact": 36.0625,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 25,
+     "san": "Rxd7",
+     "timeline_impact": 42.928,
+     "measured_3d_impact": 42.928,
+     "delta_ms": 0.0
+    },
+    {
+     "ply": 26,
+     "san": "Rxd7",
+     "timeline_impact": 45.728,
+     "measured_3d_impact": 45.728,
+     "delta_ms": 0.0
+    },
+    {
+     "ply": 29,
+     "san": "Bxd7+",
+     "timeline_impact": 50.913,
+     "measured_3d_impact": 50.9125,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 30,
+     "san": "Nxd7",
+     "timeline_impact": 53.751,
+     "measured_3d_impact": 53.751250000000006,
+     "delta_ms": 0.3
+    },
+    {
+     "ply": 32,
+     "san": "Nxb8",
+     "timeline_impact": 57.751,
+     "measured_3d_impact": 57.751250000000006,
+     "delta_ms": 0.3
+    }
+   ],
+   "worst_3d_ms": 0.5,
+   "worst_2d_ms": 0.0,
+   "tolerance_ms": 33.3,
+   "pass": true
+  },
+  "subtitles": {
+   "frames_with_caption": 385,
+   "font_px": [
+    54
+   ],
+   "max_lines": 1,
+   "captions": 5,
+   "max_chars_per_s": 15.6,
+   "limits": "2 lines, 42-54 px, <= 21 chars/s",
+   "pass": true
+  },
+  "commentary": {
+   "lines": 5,
+   "words": 41,
+   "validation_issues": [],
+   "decimals_or_percent": [],
+   "line_outside_its_move": [],
+   "source": "sample",
+   "edits": [],
+   "pass": true
+  },
+  "layout": {
+   "columns_pct": [
+    29.9,
+    45.2,
+    24.9
+   ],
+   "subtitle_bar_pct": 12.0,
+   "battle_panel": [
+    582,
+    14,
+    852,
+    922
+   ],
+   "board_px": 548,
+   "square_px": 68.5,
+   "square_px_at": {
+    "1080p": 68.5,
+    "720p": 45.7,
+    "480p": 30.4
+   },
+   "white_at_bottom": true,
+   "pass": true
+  },
+  "contrast": {
+   "theme": "v31_jade",
+   "worst_piece_vs_square": {
+    "white": 5.55,
+    "black": 4.93
+   },
+   "min_required": 3.0,
+   "pass": true
+  },
+  "spoilers": {
+   "result_cards_before_final_move": [],
+   "pv_label": "BIẾN PHÂN TÍCH (chưa xảy ra)",
+   "eval_graph": "only plies already played (axis grows with the game)",
+   "pass": true
+  },
+  "camera": {
+   "shots": 1,
+   "kinds": [
+    "bt_board"
+   ],
+   "longest_s": 15.2,
+   "longest_idle_s": 0,
+   "mean_s": 15.2,
+   "pass": true
+  },
+  "engine": {
+   "engine": "Stockfish 19",
+   "settings": {
+    "nodes": 20000000,
+    "multipv": 3,
+    "critical_nodes": 100000000,
+    "syzygy": true,
+    "thresholds": {
+     "inaccuracy": 5.0,
+     "mistake": 10.0,
+     "blunder": 15.0,
+     "only_move_gap": 15.0,
+     "brilliant_max_loss": 2.0
+    }
+   },
+   "min_nodes": 1470,
+   "depth_range": [
+    12,
+    245
+   ],
+   "labels_from_engine": [
+    "best",
+    "brilliant",
+    "good",
+    "great",
+    "inaccuracy",
+    "mate",
+    "mistake"
+   ],
+   "panel_matches_analysis": true,
+   "pass": true
+  },
+  "history": {
+   "level": "two_sources_identical",
+   "facts_verified": "7/7",
+   "record": "historical_archive/verification/HIST_OPERA.json",
+   "pass": true
+  },
+  "pacing": {
+   "pass": null,
+   "reason": "not a paced episode"
+  },
+  "loudness": {
+   "pass": true,
+   "integrated_lufs": -14.2,
+   "lra_lu": 1.5,
+   "true_peak_dbtp": -5.0,
+   "lra": 1.5
+  },
+  "av_sync": {
+   "pass": true,
+   "lead_ms_max": 40,
+   "lag_ms_max": 60,
+   "rule": "EBU R37",
+   "captures": [
+    {
+     "ply": 19,
+     "t": 1.4343330000000023,
+     "found": true,
+     "rise_db": 12.5,
+     "offset_ms": -4.3,
+     "in_sync": true
+    },
+    {
+     "ply": 20,
+     "t": 4.196332999999999,
+     "found": true,
+     "rise_db": 43.3,
+     "offset_ms": -6.3,
+     "in_sync": true
+    },
+    {
+     "ply": 21,
+     "t": 6.995332999999999,
+     "found": true,
+     "rise_db": 14.7,
+     "offset_ms": -5.3,
+     "in_sync": true
+    },
+    {
+     "ply": 25,
+     "t": 13.861332999999998,
+     "found": true,
+     "rise_db": 17.5,
+     "offset_ms": -6.3,
+     "in_sync": true
+    }
+   ]
+  },
+  "no_clipping": {
+   "pass": true,
+   "clipped_samples": 0
+  },
+  "voice_lines": {
+   "pass": true,
+   "no_overlap": true,
+   "every_line_heard": true,
+   "overlaps": []
+  }
+ },
+ "audio": {
+  "sound": {
+   "loudness": {
+    "integrated_lufs": -14.2,
+    "lra_lu": 1.5,
+    "true_peak_dbtp": -5.0,
+    "pass": true,
+    "lra": 1.5
+   },
+   "sfx": [
+    {
+     "ply": 19,
+     "t": 1.4343330000000023,
+     "found": true,
+     "rise_db": 12.5,
+     "offset_ms": -4.3,
+     "in_sync": true
+    },
+    {
+     "ply": 20,
+     "t": 4.196332999999999,
+     "found": true,
+     "rise_db": 43.3,
+     "offset_ms": -6.3,
+     "in_sync": true
+    },
+    {
+     "ply": 21,
+     "t": 6.995332999999999,
+     "found": true,
+     "rise_db": 14.7,
+     "offset_ms": -5.3,
+     "in_sync": true
+    },
+    {
+     "ply": 25,
+     "t": 13.861332999999998,
+     "found": true,
+     "rise_db": 17.5,
+     "offset_ms": -6.3,
+     "in_sync": true
+    }
+   ],
+   "clipped_samples": 0,
+   "silence_gaps": [],
+   "music_audible_pct": 100.0,
+   "ducking_db": 10.9,
+   "stems": {
+    "voice_frames": 172,
+    "voice_to_bed_db_median": 10.4,
+    "voice_to_bed_db_p10": -2.5,
+    "ducking_db": 10.9,
+    "music_audible_pct": 100.0
+   },
+   "score": 10.0,
+   "penalties": [],
+   "gates": {
+    "loudness": true,
+    "sfx_sync": true,
+    "no_clipping": true
+   }
+  },
+  "voice": {
+   "lines": [
+    {
+     "id": "L1",
+     "t": 1.75,
+     "ref": "Mã trắng thí thân, xé toang cánh Hậu!",
+     "rate": 3.85,
+     "asr": "Trắng khí thân sẽ toàn cánh hậu",
+     "accuracy": 0.5
+    },
+    {
+     "id": "L2",
+     "t": 4.5,
+     "ref": "Đen tham Mã, Vua vẫn kẹt giữa bàn!",
+     "rate": 3.7,
+     "asr": "Đèn tham mã, vua vẫn kẹt giữa bàn.",
+     "accuracy": 0.875
+    },
+    {
+     "id": "L3",
+     "t": 7.35,
+     "ref": "Tượng chiếu! Đen phải đưa Mã ra đỡ.",
+     "rate": 4.0,
+     "asr": "Tượng chiếu, đen phải đưa mã ra đỡ",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L4",
+     "t": 9.6,
+     "ref": "Morphy nhập thành, Xe nhắm Mã bị ghim.",
+     "rate": 3.88,
+     "asr": "Murphy nhập thành, xe nhắm mã bị ghim.",
+     "accuracy": 0.875
+    },
+    {
+     "id": "L5",
+     "t": 12.12,
+     "ref": "Rồi thí luôn Xe, phá lá chắn của Vua!",
+     "rate": 3.88,
+     "asr": "Rồi khí luân xe, phá lá chém của vua",
+     "accuracy": 0.667
+    }
+   ],
+   "asr_model": "faster-whisper large-v3-turbo",
+   "asr_revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+   "asr_skipped": null,
+   "rate_outside": [],
+   "clipped_lines": [],
+   "overlaps": [],
+   "asr_accuracy_median": 0.875,
+   "asr_accuracy_mean": 0.783,
+   "lines_below_half": [],
+   "voice_to_bed_db_median": 10.4,
+   "voice_to_bed_db_p10": -2.5,
+   "score": 10.0,
+   "penalties": [],
+   "gates": {
+    "no_overlap": true,
+    "every_line_heard": true
+   },
+   "tts": "VieNeu-TTS v3 Turbo (Apache-2.0), preset 'Thiện Minh'"
+  }
+ },
+ "judge": {
+  "summary": "The broadcast is fairly professional. The layout is clear, the chess content is accurate (Opera Game, correct material counters, accurate engine labels), and the 2D and 3D boards stay in sync. The main weaknesses are:\n- The 3D pieces are too small and the black pieces too dark, so the armour detail is lost.\n- Combat effects are weak (small spark, victim simply topples) and are occluded on rank 7/8 because of the camera tilt.\n- The evaluation chart is unreadable and the evaluation bar is confusing.\n- Subtitles lag the moves.\n- Readability at 480p is limited on the 2D board and small labels.\nOverall it is close to release quality but not yet at the level of top broadcast channels.",
+  "window_note": "video is the episode from 29.07 s to 44.27 s; frame times are clip times",
+  "cost_usd": 0.14285520000000002,
+  "model": "claude-opus-5-5",
+  "frames": [
+   {
+    "kind": "impact",
+    "t": 1.58,
+    "file": "work/qa/STEEL15_v3_w29_44/imp_0.jpg"
+   },
+   {
+    "kind": "impact",
+    "t": 4.35,
+    "file": "work/qa/STEEL15_v3_w29_44/imp_1.jpg"
+   },
+   {
+    "kind": "impact",
+    "t": 7.15,
+    "file": "work/qa/STEEL15_v3_w29_44/imp_2.jpg"
+   },
+   {
+    "kind": "impact",
+    "t": 14.01,
+    "file": "work/qa/STEEL15_v3_w29_44/imp_3.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 1.9,
+    "file": "work/qa/STEEL15_v3_w29_44/even_0.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 5.7,
+    "file": "work/qa/STEEL15_v3_w29_44/even_1.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 9.5,
+    "file": "work/qa/STEEL15_v3_w29_44/even_2.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 13.3,
+    "file": "work/qa/STEEL15_v3_w29_44/even_3.jpg"
+   },
+   {
+    "kind": "480p",
+    "t": 5.7,
+    "file": "work/qa/STEEL15_v3_w29_44/m480_0.jpg"
+   },
+   {
+    "kind": "480p",
+    "t": 9.5,
+    "file": "work/qa/STEEL15_v3_w29_44/m480_1.jpg"
+   }
+  ]
+ },
+ "categories": {
+  "board_2d": {
+   "name": "2D Board Readability",
+   "score": 8.5,
+   "score_source": "claude_vision",
+   "gates": {
+    "moves": true,
+    "contrast": true,
+    "layout": true
+   },
+   "issues": [
+    "At 854x480 the 2D pieces are very small (~25px per square). The c/d/f/g coordinates in the bottom corners of the squares are faint and the 'a' label is almost hidden behind the rook on a1.",
+    "The from-square is a dashed yellow outline or a faint olive fill (b8 in Frame 6, c3 in Frame 0). It is much weaker than the to-square, so the direction is hard to read at a glance.",
+    "The move-quality badge (purple/gold circle) sits on the square boundary and covers part of the adjacent square and piece (c6/b5 in Frame 1).",
+    "Strong point: the king in check is marked with a red square and a red arrow from b5 to e8 (Frame 2). The captured-material counters (+1/+2) are correct."
+   ],
+   "min": 8.0,
+   "pass": true
+  },
+  "characters_3d": {
+   "name": "3D Character Quality",
+   "score": 7.8,
+   "score_source": "claude_vision",
+   "gates": {},
+   "issues": [
+    "Pieces are only ~40-50px tall in the 3D frame. The medieval armour detail (helmet, visor) is visible only on the pawns. Faces, cross-guards and armour textures blur into gold strokes.",
+    "The black pieces are very dark with gold trim. The black knights on c8/f6 and the bishop are hard to tell apart as silhouettes on the back ranks; the knight-head shape is lost against the dark background.",
+    "The white bishops (c4, g5, b5) look like plain smooth domes. They read more like standard Staunton pieces than the 'medieval steel figures' described, which is inconsistent with the pawns and king.",
+    "The white king on e1/c1 has only a small gold cross and is barely taller than the queen. Its role is not clear at first glance."
+   ],
+   "min": 6.0,
+   "pass": true
+  },
+  "combat": {
+   "name": "Combat Animation",
+   "score": 7,
+   "score_source": "claude_vision",
+   "gates": {
+    "sync": true
+   },
+   "issues": [
+    "The impact is only a small spark (~20px) at the contact point. There is no clear attacking pose: in Frame 0 the white knight just stands next to the pawn, with no strike or lunge.",
+    "The victim reaction is a single knock-back where the piece falls toward the a-file (black pawn in Frame 0/4, white knight in Frame 1). It sticks out over the board edge (a5) and covers the frame and the coordinates.",
+    "In Frame 3 (13.Rxd7) the rook and the victim knight are crammed into the d7/e8 cluster. Tall pieces on rank 8 occlude them and the attack is almost unreadable.",
+    "Frame 4 shows the falling pawn at a5 at an odd angle, with no dust or smoke effect after impact. The combat does not feel weighty."
+   ],
+   "min": 6.0,
+   "pass": true
+  },
+  "camera": {
+   "name": "Cinematic Camera",
+   "score": 7.8,
+   "score_source": "claude_vision",
+   "gates": {
+    "camera": true
+   },
+   "issues": [
+    "The camera is static, the full 8x8 board is visible and White is at the bottom, as required.",
+    "The camera is tilted, so rank 8 pieces are tall and spill onto rank 7. The cross on the black king (e8) nearly touches the top frame edge.",
+    "The black pieces on f6 and f7 overlap, and the black knight on f6 looks like it is standing on f7. The e8/d8/d7 cluster in Frame 3 and Frame 7 is cramped, making the position hard to read in the upper area.",
+    "Rows at the top are compressed by the perspective while rows at the bottom are wide, so square sizes are uneven."
+   ],
+   "min": 6.0,
+   "pass": true
+  },
+  "lighting": {
+   "name": "Lighting / Materials",
+   "score": 8,
+   "score_source": "claude_vision",
+   "gates": {},
+   "issues": [
+    "Warm lighting with metallic highlights on the pieces looks good, but the shadows are very weak and the pieces seem to float above the board.",
+    "The black pieces are under-lit: their front faces are almost black and the shape relies only on the gold trim.",
+    "The wooden board is flat with no reflection or variation in light, so the 3D area lacks depth.",
+    "The blue highlight squares are a flat, overly saturated blue that does not blend with the warm palette."
+   ],
+   "min": 6.0,
+   "pass": true
+  },
+  "match_info": {
+   "name": "Match Info UI",
+   "score": 8.6,
+   "score_source": "claude_vision",
+   "gates": {
+    "spoilers": true
+   },
+   "issues": [
+    "Tournament, venue, year and current move are clear, and the description ('Mã c3 ăn Tốt b5') is natural.",
+    "'Paris · 1858' is small and low-contrast. The players' names are not repeated in the right panel.",
+    "Frame 7 shows the heading 'ĐANG ĐI ▸ 13. Rxd7' while the Stockfish line reads 'SAU 12... Rd8', which is confusing.",
+    "Only the last 3 moves are shown in the move list, with no game history from the start."
+   ],
+   "min": 7.0,
+   "pass": true
+  },
+  "composition": {
+   "name": "Visual Composition",
+   "score": 8.4,
+   "score_source": "claude_vision",
+   "gates": {
+    "layout": true
+   },
+   "issues": [
+    "The 3 columns are balanced and the visual hierarchy is clear. The 3D board has a dark frame with a gold border that blends well.",
+    "The middle column looks narrower than 45%, and the right column has a large empty strip between the tactic badge and the evaluation chart (Frame 6/7).",
+    "The top and bottom player-name boxes in the left column alternate their gold border depending on whose turn it is. The effect is subtle and easy to miss.",
+    "The 'ĐẤU TRƯỜNG CỜ VUA 3D' watermark is too small and has no clear position."
+   ],
+   "min": 7.0,
+   "pass": true
+  },
+  "mobile": {
+   "name": "Mobile Readability",
+   "score": 7.2,
+   "score_source": "claude_vision",
+   "gates": {
+    "layout": true
+   },
+   "issues": [
+    "At 480p the 2D board is very small. Coordinates are unreadable and pieces like the bishop/pawn and queen/king are hard to tell apart.",
+    "The labels 'Paris · 1858', 'nước 5 10', '▲ Trắng ▼ Đen' and 'độ sâu' are around 9-10px tall, too small for a phone.",
+    "Pieces in the 3D board are tiny, so the role of each piece is very hard to recognise on a phone.",
+    "The subtitles, the large move notation and the '+8.7' figure are still readable."
+   ],
+   "min": 7.0,
+   "pass": true
+  },
+  "commentary": {
+   "name": "Chess Commentary",
+   "score": 8,
+   "score_source": "claude_vision",
+   "gates": {
+    "commentary": true
+   },
+   "issues": [
+    "The chess content is correct (Nxb5 is a sacrifice, Black stays greedy, Bxb5+ forces Nbd7, Rxd7 is a sacrifice), and the language is short and lively.",
+    "Ply 22 (Nbd7) and ply 24 (Rd8) have no lines of their own. The ply 23 line about castling and the pin does not appear in the sampled frames, so the commentary may have been overwritten or shown too briefly.",
+    "The lines are only 1 short sentence each. There is no historical context (Duke Karl and Count Isouard in the opera box), which wastes a strong storytelling opportunity.",
+    "'Mã trắng thí thân' is slightly awkward; 'Mã trắng lao vào thí' would sound more natural."
+   ],
+   "min": 7.0,
+   "pass": true
+  },
+  "sound": {
+   "name": "Sound Design",
+   "score": 10.0,
+   "score_source": "rubric_measured_audio",
+   "gates": {
+    "loudness": true,
+    "av_sync": true,
+    "no_clipping": true
+   },
+   "issues": [],
+   "min": 7.0,
+   "pass": true
+  },
+  "voice": {
+   "name": "Vietnamese Voice",
+   "score": 10.0,
+   "score_source": "rubric_measured_audio",
+   "gates": {
+    "voice_lines": true
+   },
+   "issues": [],
+   "min": 7.0,
+   "pass": true
+  },
+  "subtitles": {
+   "name": "Subtitle Quality",
+   "score": 8,
+   "score_source": "claude_vision",
+   "gates": {
+    "subtitles": true
+   },
+   "issues": [
+    "Font size is good, text fits on 1 line, there is a rounded border box, and the subtitles do not cover the boards.",
+    "In Frame 6 the subtitle is faded and greyed out (mid-transition), giving low contrast at the sampled moment.",
+    "The commentary lags the moves: 'Tượng chiếu!' is still on screen while 11... Nbd7 is being played (Frame 6). 'Rồi thí luôn Xe' appears before Rxd7 hits (Frame 7).",
+    "At impact moments the subtitle switches to dry notation ('10. Nxb5 Mã c3 ăn Tốt b5'), which repeats the right panel."
+   ],
+   "min": 8.0,
+   "pass": true
+  },
+  "history": {
+   "name": "Historical Accuracy",
+   "score": 10.0,
+   "score_source": "rubric",
+   "gates": {
+    "record": true,
+    "history": true
+   },
+   "issues": [],
+   "min": 7.0,
+   "pass": true
+  },
+  "engine": {
+   "name": "Engine Analysis",
+   "score": 8,
+   "score_source": "claude_vision",
+   "gates": {
+    "engine": true
+   },
+   "issues": [
+    "The score, depth, win %, preferred engine move and move labels (!!, ?!, !) are all present.",
+    "The evaluation bar has a vertical marker in the middle that confuses its meaning. At +5.8 vs +8.7 the white fill barely changes and the 'ĐEN' label disappears (Frame 1 vs 0).",
+    "The evaluation chart is squashed, has only a '0' on the y-axis, and the line hugs the top. It is unreadable and wastes space.",
+    "Search depth jumps between 15 and 28, which reveals that the analysis is not uniform. There is no principal variation (PV) line, only a single move."
+   ],
+   "min": 7.0,
+   "pass": true
+  },
+  "editing": {
+   "name": "Video Editing",
+   "score": 8,
+   "score_source": "claude_vision",
+   "gates": {
+    "sync": true,
+    "camera": true
+   },
+   "issues": [
+    "There is a single 0-15.2s shot (bt_board) with no cuts, which suits the static-camera design. The 2D and 3D boards stay in sync (the 2D shows the move while the 3D animates).",
+    "With no close-ups or emphasis on the Rxd7 sacrifice, the climax has the same rhythm as the ordinary moves.",
+    "Each move's highlight trail stays on screen for too long (blue line in Frame 7) and overlaps the next move's effect.",
+    "The subtitle transitions are not aligned with the move rhythm (see Subtitles)."
+   ],
+   "min": 7.0,
+   "pass": true
+  }
+ },
+ "mean": 8.35,
+ "failed": [],
+ "unchecked": [],
+ "verdict": "PASS",
+ "profiles": {
+  "basic": {
+   "profile": "basic",
+   "label": "V3 BASIC PRODUCTION (chủ repo duyệt 2026-12-17)",
+   "mean": 8.35,
+   "mean_min": 7.5,
+   "minimums": {
+    "board_2d": 8.0,
+    "characters_3d": 6.0,
+    "combat": 6.0,
+    "camera": 6.0,
+    "lighting": 6.5,
+    "match_info": 7.0,
+    "composition": 7.0,
+    "mobile": 7.0,
+    "commentary": 7.0,
+    "sound": 7.0,
+    "voice": 7.0,
+    "subtitles": 8.0,
+    "history": 7.0,
+    "engine": 7.0,
+    "editing": 7.0
+   },
+   "category_pass": {
+    "board_2d": true,
+    "characters_3d": true,
+    "combat": true,
+    "camera": true,
+    "lighting": true,
+    "match_info": true,
+    "composition": true,
+    "mobile": true,
+    "commentary": true,
+    "sound": true,
+    "voice": true,
+    "subtitles": true,
+    "history": true,
+    "engine": true,
+    "editing": true
+   },
+   "failed": [],
+   "unchecked": [],
+   "verdict": "PASS"
+  },
+  "broadcast": {
+   "profile": "broadcast",
+   "label": "Mục tiêu phát sóng 8,5 (để dành cho V4)",
+   "mean": 8.35,
+   "mean_min": null,
+   "minimums": {
+    "board_2d": 8.5,
+    "characters_3d": 8.5,
+    "combat": 8.5,
+    "camera": 8.5,
+    "lighting": 8.5,
+    "match_info": 8.5,
+    "composition": 8.5,
+    "mobile": 8.5,
+    "commentary": 8.5,
+    "sound": 8.5,
+    "voice": 8.5,
+    "subtitles": 8.5,
+    "history": 8.5,
+    "engine": 8.5,
+    "editing": 8.5
+   },
+   "category_pass": {
+    "board_2d": true,
+    "characters_3d": false,
+    "combat": false,
+    "camera": false,
+    "lighting": false,
+    "match_info": true,
+    "composition": false,
+    "mobile": false,
+    "commentary": false,
+    "sound": true,
+    "voice": true,
+    "subtitles": false,
+    "history": true,
+    "engine": false,
+    "editing": false
+   },
+   "failed": [
+    "characters_3d",
+    "combat",
+    "camera",
+    "lighting",
+    "composition",
+    "mobile",
+    "commentary",
+    "subtitles",
+    "engine",
+    "editing"
+   ],
+   "unchecked": [],
+   "verdict": "FAIL"
+  },
+  "production_season_01": {
+   "profile": "production_season_01",
+   "label": "PRODUCTION_SEASON_01 — Huyền Thoại Kỳ Đài Thế Giới (chủ repo đặt 2026-12-18)",
+   "mean": 8.35,
+   "mean_min": 7.0,
+   "minimums": {
+    "board_2d": 8.0,
+    "characters_3d": 6.0,
+    "combat": 6.0,
+    "camera": 6.0,
+    "lighting": 6.0,
+    "match_info": 7.0,
+    "composition": 7.0,
+    "mobile": 7.0,
+    "commentary": 7.0,
+    "sound": 7.0,
+    "voice": 7.0,
+    "subtitles": 8.0,
+    "history": 7.0,
+    "engine": 7.0,
+    "editing": 7.0
+   },
+   "category_pass": {
+    "board_2d": true,
+    "characters_3d": true,
+    "combat": true,
+    "camera": true,
+    "lighting": true,
+    "match_info": true,
+    "composition": true,
+    "mobile": true,
+    "commentary": true,
+    "sound": true,
+    "voice": true,
+    "subtitles": true,
+    "history": true,
+    "engine": true,
+    "editing": true
+   },
+   "failed": [],
+   "unchecked": [],
+   "verdict": "PASS"
+  },
+  "production_season_02": {
+   "profile": "production_season_02",
+   "label": "PRODUCTION_SEASON_02 — Huyền Thoại Kỳ Đài Thế Giới, 1 ván 1 video 20-60 phút (chủ kênh đặt 2026-12-19)",
+   "mean": 8.35,
+   "mean_min": 7.0,
+   "minimums": {
+    "board_2d": 8.0,
+    "characters_3d": 6.0,
+    "combat": 6.0,
+    "camera": 6.0,
+    "lighting": 6.0,
+    "match_info": 7.0,
+    "composition": 7.0,
+    "mobile": 7.0,
+    "commentary": 7.0,
+    "sound": 7.0,
+    "voice": 7.0,
+    "subtitles": 8.0,
+    "history": 7.0,
+    "engine": 7.0,
+    "editing": 7.0
+   },
+   "category_pass": {
+    "board_2d": true,
+    "characters_3d": true,
+    "combat": true,
+    "camera": true,
+    "lighting": true,
+    "match_info": true,
+    "composition": true,
+    "mobile": true,
+    "commentary": true,
+    "sound": true,
+    "voice": true,
+    "subtitles": true,
+    "history": true,
+    "engine": true,
+    "editing": true
+   },
+   "failed": [],
+   "unchecked": [],
+   "verdict": "PASS"
+  }
+ },
+ "copyright": {
+  "marked": false,
+  "note": "no CVW1 sidecar: this file is unmarked; mark a copy to a new MP4 before release"
+ },
+ "window": {
+  "t0": 29.066667,
+  "t1": 44.266667,
+  "note": "sample cut: plan gates cover the whole episode plan; container, sound, voice and the judge cover only the sample"
+ }
+}

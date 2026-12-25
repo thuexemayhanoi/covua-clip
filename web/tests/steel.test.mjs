@@ -37,3 +37,13 @@ test('the weapon shows only during the blow', () => {
   const thay = (t) => { c.apply(t); view.frame(cam, t, c); return chars.wQ.vuKhi.visible; };
   assert.equal(thay(1), false); assert.equal(thay(3.2), true); assert.equal(thay(5), false);
 });
+
+test('a blow is struck side by side for the camera, clear of the neighbours', async () => {
+  const { theDanh } = await import('../arena/js/choreo.js'), { sqToVec } = await import('../arena/js/util.js');
+  // Opera game, 13.Rxd7: queen e7, king e8, rook d8 stand around the victim
+  const khac = ['e7', 'e8', 'd8', 'f7', 'f6', 'e5', 'b5'].map(sqToVec), V = sqToVec('d7'), k = theDanh(sqToVec('d1'), V, 1.0, khac);
+  assert.ok(Math.abs(k.P.x - V.x) > 0.4, 'attacker still hides the victim');
+  assert.ok(Math.abs(k.P.distanceTo(V) - 1.0) < 1e-6);
+  for (const q of khac) assert.ok(k.P.distanceTo(q) > 0.8, 'bases overlap');
+  assert.deepEqual(theDanh(sqToVec('d1'), V, 1.0, khac).P, k.P);
+});

@@ -77,7 +77,7 @@ window.setup = async function (bc) {
   const W = bc.width || 1920, H = bc.height || 1080;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   document.body.appendChild(c);
-  const v31 = bc.ui_version === '3.1';
+  const v31 = bc.ui_version === '3.1' || bc.ui_version === '3.2';   // 3.2: the same drawing, 3D board in the middle
   let th = THEMES[bc.theme] || THEMES.imperial_gold;
   if (v31) {
     // V3.1 (mobile readability): flat squares from themes31.json, shared with the QA contrast gate
@@ -191,7 +191,7 @@ function drawStatic31() {
 // coordinates in the corners of the edge squares (files bottom-right, ranks top-left), in the other square colour
 function coords31(g) {
   const { th, bx, by, sq } = S;
-  g.save(); g.font = `bold ${th.coordPx}px Inter`;
+  g.save(); g.font = `bold ${S.L.names ? 27 : th.coordPx}px Inter`;
   for (let i = 0; i < 8; i++) {
     const fileLight = (7 + i) % 2 === 0, rankLight = i % 2 === 0;
     g.fillStyle = fileLight ? th.dark : th.light; g.textAlign = 'right'; g.textBaseline = 'bottom';
@@ -475,7 +475,36 @@ function playerStrip(g, t, side, y) {
 
 // V3.1: as wide as the board, colour named by a tag (TRẮNG/ĐEN) as well as the disc; the right panel no longer
 // repeats the names
+// L.names: the left column holds only the small 2D board and the two players, so each name gets a tall block:
+// the name on one row, the captured pieces and the material lead on the other (the name row is the one away from the board)
+function playerBlock(g, side, meta, toMove, lost, pos) {
+  const { th, bx, by, bs } = S;
+  const h = 112, x = bx - 4, w = bs + 8, y = side === 'b' ? by - 10 - h : by + bs + 10;
+  g.save();
+  g.fillStyle = 'rgba(0,0,0,0.38)'; roundRect(g, x, y, w, h, 9); g.fill();
+  if (toMove) { g.strokeStyle = th.accent; g.lineWidth = 3; roundRect(g, x, y, w, h, 9); g.stroke(); }
+  const r1 = y + (side === 'b' ? 33 : h - 33), r2 = y + (side === 'b' ? h - 28 : 28);
+  const tag = side === 'w' ? 'TRẮNG' : 'ĐEN';
+  g.font = 'bold 23px Inter'; const tw = g.measureText(tag).width + 24;
+  g.fillStyle = side === 'w' ? '#f4ecd8' : '#141014'; roundRect(g, x + 14, r1 - 20, tw, 40, 7); g.fill();
+  g.strokeStyle = th.accent; g.lineWidth = 1.5; roundRect(g, x + 14, r1 - 20, tw, 40, 7); g.stroke();
+  g.fillStyle = side === 'w' ? '#1a140c' : '#f4ecd8'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(tag, x + 14 + tw / 2, r1 + 1);
+  const room = w - tw - 44;
+  let px = 40; g.font = `800 ${px}px Inter`;
+  while (px > 24 && g.measureText(meta.name).width > room) g.font = `800 ${--px}px Inter`;
+  let name = meta.name;
+  while (name.length > 4 && g.measureText(name).width > room) name = name.slice(0, -2).trimEnd() + '…';
+  g.fillStyle = th.text; g.textAlign = 'left'; g.fillText(name, x + 28 + tw, r1 + 1);
+  const opp = side === 'w' ? 'b' : 'w', capt = lost[opp], sz = 52, m = material(pos), lead = m[side] - m[opp];
+  const step = Math.min(sz * 0.66, (w - 130) / Math.max(1, capt.length));
+  capt.forEach((p, i) => g.drawImage(pieceImage31(p, opp, sz, th.P31), x + 10 + i * step, r2 - sz / 2));
+  if (lead > 0) { g.fillStyle = th.accent; g.font = 'bold 34px Inter'; g.textAlign = 'right'; g.fillText(`+${lead}`, x + w - 16, r2 + 1); }
+  g.restore();
+}
+
 function playerStrip31(g, side, y, meta, toMove, lost, pos) {
+  if (S.L.names) return playerBlock(g, side, meta, toMove, lost, pos);
   const { th, bx, bs } = S;
   const x = bx - 4, w = bs + 8, h = STRIP31;
   g.save();
@@ -624,7 +653,7 @@ function rightPanelBody(g, t, k) {
   const engLabel = (bc.meta.engine_label || 'STOCKFISH').split('·')[0].trim();
   g.fillStyle = th.accent; g.font = 'bold 22px Inter';
   const first = bc.events[0];
-  fitText(g, ref ? `${engLabel} · SAU ${mvNum(ref)}` : `${engLabel} · TRƯỚC NƯỚC ${first ? Math.ceil(first.ply / 2) : 1}`, x, y, w, 22, 'Inter', 'bold'); y += 32;
+  fitText(g, ref ? `${engLabel} · SAU ${mvNum(ref)}` : `${engLabel} · TRƯỚC NƯỚC ${first ? Math.ceil(first.ply / 2) : 1}`, x, y, w, S.L.names ? 28 : 22, 'Inter', 'bold'); y += 32;
   const et = evalText(evNow);
   const barH = 46;
   g.fillStyle = '#16121a'; roundRect(g, x, y, w, barH, 8); g.fill();
@@ -680,16 +709,18 @@ function rightPanelBody(g, t, k) {
       g.fillStyle = '#ffffff'; g.fillText(txt, x + 14, y + 4); y += fs + 22;
       // the evidence behind "only move": the engine's second choice in the same position (QA V3 BASIC: "+8.6 and
       // only move?" looked implausible without a number)
-      if (ref.label === 'great' && ref.second_gap != null) {
+      if (ref.label === 'great' && ref.second_gap != null && !S.L.names) {
         g.fillStyle = th.dim; fitText(g, `Nước tốt thứ hai kém ${ref.second_gap} điểm % thắng`, x, y - 8, w, 26, 'Inter', 'bold'); y += 30;
       }
     }
   }
+  S.panelEnd = y * k;
   const bottom = (H - L.sub_h - 22) / k;
   // analysis line (clearly a variation) takes the graph's place while it is shown
   const think = thinkAt(t);
   const pv = think ? null : (bc.pv_blocks || []).find(b => t >= b.t0 && t <= b.t1);
   const res = (bc.cards || []).find(cd => t >= cd.t0 && t <= cd.t1);
+  S.panelCard = !!(think || pv || res) && !!L.graph && L.graph[0] >= L.left_w;   // the card takes the graph's place
   if (think && !res) {
     thinkCard(g, t, think, x, w, bottom);
   } else if (pv && !res) {
@@ -744,9 +775,10 @@ function evalGraph(g, t, x, y, w, h) {
   const prior = (bc.prior_evals || []).map(p => ({ ply: p.ply, f: evalText(p.eval).frac }));
   const pts = [...prior, ...played.map(e => ({ ply: e.ply, f: evalText(e.eval_after).frac }))];
   if (!pts.length) pts.push({ ply: (bc.events[0] ? bc.events[0].ply - 1 : 0), f: evalText(bc.eval_start).frac });
-  g.fillStyle = th.accent; g.font = 'bold 22px Inter'; g.textAlign = 'left'; g.textBaseline = 'top';
-  g.fillText('DIỄN BIẾN ĐÁNH GIÁ', x, y);
-  g.font = 'bold 22px Inter'; g.textAlign = 'right'; g.fillStyle = '#f2eadb'; g.fillText('▲ Trắng  ▼ Đen', x + w, y);
+  const to = S.L.names;                // V3.2: labels large enough for a phone
+  g.fillStyle = th.accent; g.font = `bold ${to ? 27 : 22}px Inter`; g.textAlign = 'left'; g.textBaseline = 'top';
+  g.fillText(to ? 'ĐÁNH GIÁ' : 'DIỄN BIẾN ĐÁNH GIÁ', x, y);
+  g.font = `bold ${to ? 27 : 22}px Inter`; g.textAlign = 'right'; g.fillStyle = '#f2eadb'; g.fillText('▲ Trắng  ▼ Đen', x + w, y);
   const ax = 50;                       // room for the axis labels
   const gx = x + ax, gw = w - ax, gy = y + 32, gh = h - 32 - (S.v31 ? 30 : 26);
   g.fillStyle = 'rgba(0,0,0,0.28)'; roundRect(g, gx, gy, gw, gh, 6); g.fill();
@@ -811,7 +843,7 @@ function subtitle(g, t) {
     const a = clamp((t - cap.t0) / 0.08) * clamp((cap.t1 - t) / 0.08);
     g.globalAlpha = a; g.fillStyle = th.text; g.textAlign = 'center'; g.textBaseline = 'middle';
     const maxW = W - 2 * 290;
-    let fs = 50; const lines = wrap(g, cap.text, maxW, fs);
+    let fs = L.names ? 54 : 50; const lines = wrap(g, cap.text, maxW, fs);
     let ls = lines;
     while (ls.length > 2 && fs > 44) { fs -= 2; ls = wrap(g, cap.text, maxW, fs); }   // V3 spec: 42-54 px, max 2 lines
     S.subStat = { size: fs, lines: ls.length, chars: cap.text.length };
@@ -820,6 +852,7 @@ function subtitle(g, t) {
     // a plate of its own behind the words, then a dark outline: readable on any background
     const tw = Math.max(...ls.map(l => g.measureText(l).width));
     g.fillStyle = 'rgba(0,0,0,0.42)'; roundRect(g, W / 2 - tw / 2 - 26, y0 - lh / 2 - 6, tw + 52, ls.length * lh + 12, 12); g.fill();
+    if (L.names) { g.strokeStyle = th.panelEdge; g.lineWidth = 1.5; g.stroke(); }   // V3.2: the same plate as the move caption
     g.fillStyle = th.text;
     // dark outline + soft shadow: readable on any frame, not only on the dark bar
     g.lineJoin = 'round'; g.strokeStyle = 'rgba(0,0,0,0.9)'; g.lineWidth = 6;
@@ -892,11 +925,15 @@ window.renderAt = function (t, quality = 0.92) {
     playerStrip(g, t, 'w', S.by + S.bs + 34 + 4);
   }
   rightPanel(g, t);
-  if (S.L.graph) evalGraph(g, t, ...S.L.graph);
+  if (S.L.graph && !S.panelCard) {
+    // the graph keeps its place; under a long panel text it starts lower, and it gives way when no room is left
+    const [ex, ey, ew, eh] = S.L.graph, y0 = Math.max(ey, S.panelEnd + 10), left = ey + eh - y0;
+    if (ex < S.L.left_w || left >= 110) evalGraph(g, t, ex, ex < S.L.left_w ? ey : y0, ew, ex < S.L.left_w ? eh : left);
+  }
   if (S.L.event) eventBlock(g, ...S.L.event);
   subtitle(g, t);
   holeCaption(g, t);
-  window.lastStats = { t, hole: [hx, hy, hw, hh], board: [S.bx, S.by, S.bs], sub: S.subStat };
+  window.lastStats = { t, hole: [hx, hy, hw, hh], board: [S.bx, S.by, S.bs], sub: S.subStat, panelEnd: S.panelEnd };
   return quality === 'png' ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', quality);
 };
 window.THEMES = Object.keys(THEMES);

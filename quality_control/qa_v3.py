@@ -195,8 +195,11 @@ def gate_layout(ui: dict) -> dict:
     centre_ok = abs(L["center_w"] / W - 0.45) <= 0.01
     right_ok = abs(L["right_w"] / W - 0.25) <= 0.01
     sub_ok = L["sub_h"] / H <= 0.125
-    board_fits = L["board_px"] <= L["center_w"] and L["board_px"] <= H - L["sub_h"]
-    hole_ok = hole[0] + hole[2] <= L["left_w"] and hole[2] % 2 == 0 and hole[3] % 2 == 0
+    # V3.2: the 3D panel stands in the centre column and the 2D board in the left one (V3/V3.1: the other way round)
+    mid = hole[0] >= L["left_w"]
+    x0, x1 = (L["left_w"], L["left_w"] + L["center_w"]) if mid else (0, L["left_w"])
+    board_fits = L["board_px"] <= L["left_w" if mid else "center_w"] and L["board_px"] <= H - L["sub_h"]
+    hole_ok = x0 <= hole[0] and hole[0] + hole[2] <= x1 and hole[2] % 2 == 0 and hole[3] % 2 == 0
     return {"columns_pct": [round(100 * L[k] / W, 1) for k in ("left_w", "center_w", "right_w")],
             "subtitle_bar_pct": round(100 * L["sub_h"] / H, 1), "battle_panel": hole, **b,
             "square_px_at": {"1080p": round(b["square_px"], 1), "720p": round(b["square_px"] * 2 / 3, 1),
@@ -484,6 +487,12 @@ JUDGE_SYSTEM = (
     "được cung cấp. 10 = ngang các kênh phát sóng cờ chuyên nghiệp hàng đầu; 8.5 = đủ chất lượng phát hành; "
     "dưới 7 = lỗi rõ. Nêu lỗi cụ thể cho mọi hạng mục dưới 9. Không khen chung chung."
 )
+# V3.2 is laid out differently, so the judge is told what it looks at; the scale and the strictness stay the same
+JUDGE_LAYOUT_32 = (JUDGE_SYSTEM[JUDGE_SYSTEM.index("Bố cục: "):JUDGE_SYSTEM.index("Chấm 0-10")],
+                   "Bố cục: trái 30% bàn cờ 2D nhỏ đi theo từng nước, tên hai kỳ thủ ở trên và dưới; giữa 45% bàn cờ 3D với quân "
+                   "tượng thép trung cổ, máy đặt cao đứng yên, luôn thấy trọn 8x8 (Trắng ở dưới); phải 25% thông tin trận và phân "
+                   "tích Stockfish; dưới 12% phụ đề. ")
+CAT_HELP_32 = {"camera": "máy quay 3D: góc bàn cờ đứng yên, thấy rõ thế cờ, quân có bị che không"}
 JUDGE_SCHEMA = {
     "type": "object",
     "properties": {
@@ -544,7 +553,10 @@ def judge(video: Path, ep_id: str, tl: dict, battle: dict, window: tuple[float, 
     text = "\n".join(f"- [{l['anchor']} {l.get('ply') or ''}] {l['text']}" for l in script["lines"] if l["id"] in narr_ids)
     shots = ", ".join(f"{s['t0'] - w0:.1f}-{s['t1'] - w0:.1f}s {s['shot']}" for s in battle["shots"]
                       if s["t1"] > w0 and s["t0"] < w1)
-    content: list = [{"type": "text", "text": "Hạng mục cần chấm:\n" + "\n".join(f"- {k}: {v}" for k, v in CAT_HELP.items())}]
+    steel = isinstance(battle.get("boardView"), dict)
+    system = JUDGE_SYSTEM.replace(*JUDGE_LAYOUT_32) if steel else JUDGE_SYSTEM
+    cats = {**CAT_HELP, **CAT_HELP_32} if steel else CAT_HELP
+    content: list = [{"type": "text", "text": "Hạng mục cần chấm:\n" + "\n".join(f"- {k}: {v}" for k, v in cats.items())}]
     for i, (kind, t, f) in enumerate(frames):
         content.append({"type": "text", "text": f"Khung {i} ({kind}, t={t:.2f}s):"})
         content.append(cc.image_block(f))
@@ -556,7 +568,7 @@ def judge(video: Path, ep_id: str, tl: dict, battle: dict, window: tuple[float, 
     content.append({"type": "text", "text": f"Lời bình tiếng Việt (đọc bằng TTS, hiện làm phụ đề):\n{text}\n\n"
                                             f"Danh sách cảnh máy quay 3D:\n{shots}\n\n{pacing}Chấm từng hạng mục."})
     try:
-        data, r = cc.ask_json("vision_qa_v3", JUDGE_SYSTEM, content, JUDGE_SCHEMA, max_tokens=16000, effort="medium",
+        data, r = cc.ask_json("vision_qa_v3", system, content, JUDGE_SCHEMA, max_tokens=16000, effort="medium",
                               label=f"vision_qa_v3:{ep_id}" + (f":w{round(w0)}" if window else ""))
     except (cc.ApiUnavailable, cc.BudgetExceeded, cc.Truncated) as e:
         return {"skipped": str(e)[:200]}
