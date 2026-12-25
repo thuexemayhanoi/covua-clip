@@ -56,16 +56,20 @@ function boardSquares(kind = MARBLE, size = 2048, seed = 7) {
   return t;
 }
 
-function frameTexture(kind, size = 2304) {
+function frameTexture(kind, vien = 0.5, size = 2304) {
   // 9x9 units: 0.5 border around the 8x8 board
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const g = c.getContext('2d');
-  const u = size / 9;
+  const u = size / (8 + 2 * vien);
   const grad = g.createLinearGradient(0, 0, size, size);
   for (const [k, c1] of kind === 'steel' ? [[0, '#54271a'], [0.5, '#6a3222'], [1, '#451f15']] : [[0, '#3b2414'], [0.5, '#4a2e19'], [1, '#2e1b10']]) grad.addColorStop(k, c1);
   g.fillStyle = grad; g.fillRect(0, 0, size, size);
   g.strokeStyle = '#c9a046'; g.lineWidth = u * 0.06;
+  if (vien < 0.5) {                                               // viền mỏng: một đường vàng ôm sát mép, không hoa góc
+    g.lineWidth = u * 0.035; g.strokeRect(u * 0.05, u * 0.05, size - u * 0.1, size - u * 0.1);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  }
   g.strokeRect(u * 0.12, u * 0.12, size - u * 0.24, size - u * 0.24);
   g.lineWidth = u * 0.03;
   g.strokeRect(u * 0.46, u * 0.46, size - u * 0.92, size - u * 0.92);
@@ -99,7 +103,8 @@ function labelSprite(ch) {
 }
 
 // a-h along both file edges, 1-8 along both rank edges; sprites always face the camera and stay upright
-function coordLabels() {
+// viền mỏng hơn 0,2 ô thì chữ nằm phẳng trong góc ô cờ như bàn 2D; mỏng vừa thì chữ nhỏ lại cho lọt viền
+function coordLabels(vien = 0.5) {
   const grp = new THREE.Group();
   grp.name = 'coords';
   const y = 0.2, e = 4.26;
@@ -109,20 +114,28 @@ function coordLabels() {
     const z = 3.5 - i;                        // rank 1..8 (rank 1 at z=+3.5, nearest the white camera)
     for (const xx of [-e, e]) { const s = labelSprite(String(i + 1)); s.position.set(xx, y, z); s.userData.rankEdge = Math.sign(xx); grp.add(s); }
   }
+  if (vien < 0.5) for (const s of [...grp.children]) {
+    const { fileEdge: fe, rankEdge: re } = s.userData;
+    if (vien >= 0.2) { s.scale.multiplyScalar(vien * 2.7); s.position.y = 0.02; if (fe) s.position.z = fe * (4 + vien * 0.52); else s.position.x = re * (4 + vien * 0.52); continue; }
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.3).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: s.material.map, transparent: true, depthWrite: false, depthTest: false, toneMapped: false }));
+    m.renderOrder = 20; m.userData = s.userData;
+    if (fe) m.position.set(s.position.x + 0.38, 0.026, fe * 3.86); else m.position.set(re * 3.86, 0.026, s.position.z - 0.38);
+    grp.remove(s); grp.add(m);
+  }
   return grp;
 }
 
-export function buildBoard(kind = 'marble') {
+export function buildBoard(kind = 'marble', vien = 0.5) {
   const group = new THREE.Group();
   group.name = 'board';
-  const frame = new THREE.Mesh(new THREE.BoxGeometry(9, 0.16, 9),
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(8 + 2 * vien, 0.16, 8 + 2 * vien),
     [new THREE.MeshStandardMaterial({ color: 0x3a2414, roughness: 0.6, metalness: 0.2 }),
      new THREE.MeshStandardMaterial({ color: 0x3a2414, roughness: 0.6, metalness: 0.2 }),
-     new THREE.MeshStandardMaterial({ map: frameTexture(kind), roughness: 0.45, metalness: 0.25 }),
+     new THREE.MeshStandardMaterial({ map: frameTexture(kind, vien), roughness: 0.45, metalness: 0.25 }),
      new THREE.MeshStandardMaterial({ color: 0x2a190e }),
      new THREE.MeshStandardMaterial({ color: 0x3a2414, roughness: 0.6, metalness: 0.2 }),
      new THREE.MeshStandardMaterial({ color: 0x3a2414, roughness: 0.6, metalness: 0.2 })]);
-  frame.position.y = -0.08 - 0.001;
+  frame.position.y = -0.08 - (vien < 0.5 ? 0.03 : 0.001);       // viền mỏng: khung thấp hẳn dưới mặt ô, máy ở xa không bị sọc
   frame.receiveShadow = true;
   group.add(frame);
   const squares = new THREE.Mesh(new THREE.PlaneGeometry(8, 8),
@@ -131,7 +144,7 @@ export function buildBoard(kind = 'marble') {
   squares.position.y = 0.002;
   squares.receiveShadow = true;
   group.add(squares);
-  const coords = coordLabels();
+  const coords = coordLabels(vien);
   group.add(coords);
 
   // highlight tiles (pool) and arrows (created on demand, cached by key)

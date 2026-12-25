@@ -14,7 +14,7 @@ export class BoardView {
   constructor(ep, chars, scene, fx, opts = {}) {
     this.ep = ep; this.chars = chars; this.thep = opts.set === 'steel';
     scene.fog = null;                                             // máy đứng xa: sương của bối cảnh làm bạc màu bàn cờ
-    this.elev = opts.elev ?? 52; this.fov = opts.fov ?? 11; this.day = opts.day ?? 0.86;
+    this.elev = opts.elev ?? 52; this.fov = opts.fov ?? 11; this.day = opts.day ?? 0.86; this.mep = opts.vien ? 4 + opts.vien : 4.42;
     this.gian = opts.gian ?? 1 / Math.sin(this.elev * Math.PI / 180);
     for (const p of ep.pieces) {
       const ch = chars[p.id], cot = 'abcdefgh'.indexOf((p.square || ep.plies.find(q => q.promotion?.toId === p.id)?.promotion.square || 'a1')[0]);
@@ -43,7 +43,7 @@ export class BoardView {
     camera.fov = this.fov; camera.near = 1; camera.updateProjectionMatrix();
     // kéo dọc khung hình đúng phần bị góc nghiêng ép dẹt: ô cờ hiện vuông như bàn 2D, quân vẫn thấy dáng đứng
     camera.projectionMatrix.elements[5] *= this.gian; camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
-    const goc = [[-4.42, 0, 4.42], [4.42, 0, 4.42], [-4.42, 1.6, -3.5], [4.42, 1.6, -3.5]].map(q => new THREE.Vector3(...q));
+    const goc = [[-this.mep, 0, this.mep], [this.mep, 0, this.mep], [-this.mep, 1.6, -3.5], [this.mep, 1.6, -3.5]].map(q => new THREE.Vector3(...q));
     let d = 70, cz = 0;
     for (let i = 0; i < 90; i++) {
       const tg = new THREE.Vector3(0, 0, cz);

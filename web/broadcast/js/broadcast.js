@@ -520,11 +520,17 @@ function evalText(ev) {
   return { txt: (cp >= 0 ? '+' : '−') + (Math.abs(cp) / 100).toFixed(1), frac: 0.5 + Math.sign(cp) * half };
 }
 
+// L.right_zoom: chữ của cả bảng bên phải to lên cùng tỷ lệ
 function rightPanel(g, t) {
+  const k = S.L.right_zoom || 1;
+  if (k === 1) return rightPanelBody(g, t, 1);
+  g.save(); g.scale(k, k); rightPanelBody(g, t, k); g.restore();
+}
+function rightPanelBody(g, t, k) {
   // phone-first sizes (QA V3 at 480p): body text >= 24 px at 1080p, key numbers 48-52 px
   const { th, L, H, bc } = S;
-  const x = L.left_w + L.center_w + 30, w = L.right_w - 60;
-  let y = 28;
+  const x = (L.left_w + L.center_w + 30) / k, w = (L.right_w - 60) / k;
+  let y = 28 / k;
   // the panel follows the 2D board: a move counts as played once it has landed on the 2D board
   const done = lastLanded(t);
   const cur = activeEvent(t);
@@ -674,7 +680,7 @@ function rightPanel(g, t) {
       }
     }
   }
-  const bottom = H - L.sub_h - 22;
+  const bottom = (H - L.sub_h - 22) / k;
   // analysis line (clearly a variation) takes the graph's place while it is shown
   const think = thinkAt(t);
   const pv = think ? null : (bc.pv_blocks || []).find(b => t >= b.t0 && t <= b.t1);
