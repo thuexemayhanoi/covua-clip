@@ -234,3 +234,9 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - Đã nhìn bằng mắt ở nhà hát: thế ban đầu, đòn đánh của cả sáu loại quân, chiếu, chiếu hết; mẫu 15 s có tiếng. Đã xem một thế ở năm sân còn lại. Góc quay cũ (Shorts, `COVUA_LEFT3D=can`) cho khung giống hệt từng byte so với trước.
 - Thêm mở màn 10 giây `web/intro/` (xem `CAMERA_BIBLE.md`), chưa gắn vào quy trình phim dài. Chưa dựng lại tập nào, chưa chạy lại QA; MP4 đã giao giữ nguyên.
 - Còn tồn: ở nước không ăn quân, bàn 2D tới ô đến trước quân 3D (luật `anim_t0`/`anim_t1` có từ trước), chờ chủ repo quyết.
+
+## Mẫu bàn thép: tối ưu bố cục điện thoại (25/12/2026)
+- Nhánh thử riêng, dựa trên `a936ce1`; không tác động sản xuất, video đã giao hoặc lịch YouTube.
+- `LAYOUT32`: cột trái 490→540, giữa 990→860, phải 440→520 px; bàn 2D 464→512 px và biểu đồ đưa trên cùng. Viewport 3D 970×908→844×908; camera tự căn trọn bàn, không crop. Cả hai lớp vẫn cùng timeline.
+- QA trực tiếp 3 khung Opera ở 29,25 / 30,8 / 60,4 s (nước đi, bắt quân, chiếu hết): `boardInside=1.0` cả ba; `boardArea=0.71149` vùng dựng 3D (trước: 0.61907 ở 30,8 s). Diện tích chiếu bàn tính theo pixel toàn frame gần như giữ nguyên. Đã mở ảnh ghép 1080p và 480p, đồ thị không lấn bàn, bên phải không chồng chữ ở các khung này.
+- Kiểm thử `tests/test_layout32_mobile.py` và `tests/test_v3.py`: 25 PASS. Chưa render toàn clip và chưa kiểm toàn bộ QA của phim; đây là bản thử bố cục, không phải quyết định phát hành. Không chỉnh tài sản, engine, lời bình, âm thanh, watermark hay lịch đăng.

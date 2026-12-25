@@ -38,9 +38,10 @@ LAYOUT = {   # 1920x1080: left 30 %, centre 45 %, right 25 %, subtitle bar 12 % 
 # coordinates move inside the squares and the frame around the board shrinks to a 4 px edge
 LAYOUT31 = dict(LAYOUT, board_px=840)
 # Layout "3D in the middle" (channel owner, 25/12/2026): the steel 3D board takes the place of the green board, straight,
-# White at the bottom; the green 2D board follows every move, small, on the left with the evaluation graph under it.
-LAYOUT32 = {"left_w": 490, "center_w": 990, "right_w": 440, "sub_h": 130, "board_px": 464, "board_xy": [13, 78],
-            "hole": [500, 20, 970, 908], "graph": [18, 616, 454, 310]}
+# White at the bottom; give the 2D board and match data more room on a phone. The graph sits above the 2D board.
+# Narrow the central viewport instead of cropping the 3D render: the fixed camera still frames the entire 8x8 board.
+LAYOUT32 = {"left_w": 540, "center_w": 860, "right_w": 520, "sub_h": 130, "board_px": 512, "board_xy": [14, 328],
+            "hole": [548, 20, 844, 908], "graph": [14, 16, 512, 240]}
 UI_VERSIONS = {"3": LAYOUT, "3.1": LAYOUT31}
 V31_THEMES = ("v31_jade", "v31_sage", "v31_walnut")
 

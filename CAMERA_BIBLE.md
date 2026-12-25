@@ -121,7 +121,7 @@ Một khung được tính là *đọc được* khi `inside ≥ 0.5` và `area 
 
 ## Bàn thép ở giữa khung hình (mẫu, 25/12/2026, chờ chủ repo duyệt)
 
-- Bố cục `LAYOUT32` (`cinematic_engine/broadcast.py`): bàn 3D thay chỗ bàn xanh ở giữa, nằm thẳng, Trắng ở dưới; bàn xanh 2D thu nhỏ bên trái vẫn đi từng nước, dưới nó là biểu đồ đánh giá; bên phải là tên trận, nước đi, Stockfish.
+- Bố cục `LAYOUT32` (`cinematic_engine/broadcast.py`): bàn 3D thay chỗ bàn xanh ở giữa, nằm thẳng, Trắng ở dưới; bàn xanh 2D bên trái vẫn đi từng nước, biểu đồ đánh giá ở trên cùng; bên phải là tên trận, nước đi, Stockfish. Bố cục ưu tiên xem trên điện thoại: 540/860/520 px, bàn xanh 512 px, viewport 3D 844×908; không cắt 8×8.
 - Quân `web/arena/js/steel.js` (dựng bằng mã theo ảnh mẫu của chủ repo), đèn `steelStage.js`, bàn `buildBoard('steel')`; bật bằng `boardView: {set: 'steel', elev: 50, fov: 2.5, day: 0.93}`. Không khai `set` thì quân và bàn cũ giữ nguyên.
 - Tiếng riêng từng quân ở `audio/steel.py`, chỉ theo bàn 3D; bàn 2D không có tiếng.
 - Dựng lại đoạn mẫu: `python -m cinematic_engine.steel_sample --out <nháp.mp4>` (bản nháp, chưa có dấu CVW1, không phải bản phát hành).
