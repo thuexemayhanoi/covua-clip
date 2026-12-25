@@ -37,6 +37,10 @@ LAYOUT = {   # 1920x1080: left 30 %, centre 45 %, right 25 %, subtitle bar 12 % 
 # V3.1 (mobile readability): same three columns and 3D panel; the board grows from 784 to 840 px (area +14.8 %),
 # coordinates move inside the squares and the frame around the board shrinks to a 4 px edge
 LAYOUT31 = dict(LAYOUT, board_px=840)
+# Layout "3D in the middle" (channel owner, 25/12/2026): the steel 3D board takes the place of the green board, straight,
+# White at the bottom; the green 2D board follows every move, small, on the left with the evaluation graph under it.
+LAYOUT32 = {"left_w": 490, "center_w": 990, "right_w": 440, "sub_h": 130, "board_px": 464, "board_xy": [13, 78],
+            "hole": [500, 20, 970, 908], "graph": [18, 616, 454, 310]}
 UI_VERSIONS = {"3": LAYOUT, "3.1": LAYOUT31}
 V31_THEMES = ("v31_jade", "v31_sage", "v31_walnut")
 

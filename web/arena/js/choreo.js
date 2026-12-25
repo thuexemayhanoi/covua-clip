@@ -3,7 +3,7 @@
 // The board result is never altered: pieces only ever end on the squares the game record says.
 import * as THREE from 'three';
 import { sqToVec, sqToXZ, clamp, smooth, seg, lerp, lerpAngle, hashStr, easeOut } from './util.js';
-import { clipFor, clipOf, samplePose, blendPose, applyPose } from './clips.js';
+import { clipOf, samplePose, blendPose, applyPose } from './clips.js';
 
 const FORWARD = { w: Math.PI, b: 0 };
 // strike distance: pedestals are 0.31-0.41 m in radius, so these keep a ~0.25 m gap between the two bases
@@ -209,7 +209,7 @@ export class Choreographer {
       st.pos.y = Math.sin(Math.PI * seg(u, 0.18, 0.82)) * 1.05;
       const yMove = yawTo(B.x - A.x, B.z - A.z);
       st.yaw = u < 0.12 ? lerpAngle(base, yMove, smooth(u / 0.12)) : u > 0.88 ? lerpAngle(yMove, base, smooth((u - 0.88) / 0.12)) : yMove;
-      const leap = clipFor('n', 'leap');
+      const leap = clipOf(ch, 'leap');
       const w = clamp(Math.min(seg(u, 0.05, 0.15), 1 - seg(u, 0.9, 1)));
       return blendPose(idlePose, samplePose(leap, seg(u, 0.12, 0.92) * leap.duration), w);
     }
@@ -228,7 +228,7 @@ export class Choreographer {
         const v = seg(u, 0.1, ATTACK_WIN[0]);
         if (ch.type === 'n') {
           st.pos = A.clone().lerp(P, smooth(v)); st.pos.y = Math.sin(Math.PI * v) * 0.9; st.yaw = yawTo(P.x - A.x, P.z - A.z) || faceV;
-          const leap = clipFor('n', 'leap');
+          const leap = clipOf(ch, 'leap');
           return samplePose(leap, v * leap.duration);
         }
         st.pos = A.clone().lerp(P, smooth(v)); st.yaw = faceV;
@@ -318,7 +318,7 @@ export class Choreographer {
       const glowCol = ch.materials.glow.color;
       for (const m of Object.values(ch.materials)) {
         m.opacity = st.opacity;
-        if (st.glow > 0) { m.emissive.copy(glowCol).multiplyScalar(st.glow * 0.9).add(m.userData.baseEmissive); }
+        if (st.glow > 0) { m.emissive.copy(glowCol).multiplyScalar(st.glow * (ch.sangTan ?? 0.9)).add(m.userData.baseEmissive); }
         else m.emissive.copy(m.userData.baseEmissive);
       }
       ch.materials.glow.emissive.copy(glowCol);

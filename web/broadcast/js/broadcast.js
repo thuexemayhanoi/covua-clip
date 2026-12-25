@@ -97,6 +97,8 @@ window.setup = async function (bc) {
     // the board fills the centre column; the two player strips sit directly above and below it
     bx = cx0 + Math.round((cw - bs) / 2);
     by = Math.round((topH - (bs + 2 * (STRIP31 + 4))) / 2) + STRIP31 + 4;
+    // 3D board in the middle (LAYOUT32): the green 2D board is a small follower on the left, placed by the layout
+    if (L.board_xy) [bx, by] = L.board_xy;
   }
   for (const e of bc.events) { e._before = parseFen(e.fen_before); e._after = parseFen(e.fen_after); }
   // fonts must be loaded before the first frame (deterministic text metrics)
@@ -494,10 +496,12 @@ function playerStrip31(g, side, y, meta, toMove, lost, pos) {
   if (lead > 0) { g.fillStyle = th.accent; g.font = 'bold 32px Inter'; g.fillText(`+${lead}`, cx, y + h / 2 + 1); cx -= g.measureText(`+${lead}`).width + 8; }
   const sz = 38;
   for (let i = capt.length - 1; i >= 0; i--) { cx -= sz * 0.62; g.drawImage(pieceImage31(capt[i], opp, sz, th.P31), cx - sz * 0.2, y + 3); }
-  if (toMove) { g.fillStyle = th.accent; g.font = 'bold 22px Inter'; g.fillText('ĐẾN LƯỢT', cx - 14, y + h / 2 + 1); cx -= 14 + g.measureText('ĐẾN LƯỢT').width; }
+  // a narrow strip (small 2D board) marks the turn by its gold outline alone, so the name keeps its room
+  if (toMove && bs >= 600) { g.fillStyle = th.accent; g.font = 'bold 22px Inter'; g.fillText('ĐẾN LƯỢT', cx - 14, y + h / 2 + 1); cx -= 14 + g.measureText('ĐẾN LƯỢT').width; }
   g.fillStyle = th.text; g.font = 'bold 26px Inter'; g.textAlign = 'left';
   const nx = x + 22 + tw, room = cx - 24 - nx;
   let name = meta.name;
+  for (let px = 26; bs < 600 && px > 19 && g.measureText(name).width > room;) g.font = `bold ${--px}px Inter`;   // narrow strip: smaller before shorter
   while (name.length > 4 && g.measureText(name).width > room) name = name.slice(0, -2).trimEnd() + '…';
   g.fillText(name, nx, y + h / 2 + 1);
   g.restore();
@@ -690,7 +694,7 @@ function rightPanel(g, t) {
     g.fillStyle = th.accent; fitText(g, res.title, x + w / 2, ry2 + 14, w, 40, th.titleFont, 'bold', 'center');
     g.fillStyle = th.text; fitText(g, res.sub || '', x + w / 2, ry2 + 74, w, 25, 'Inter', '', 'center');
     g.restore();
-  } else if (bottom - (y + 8) >= 110) {
+  } else if (!L.graph && bottom - (y + 8) >= 110) {
     // eval history of the moves already played fills the rest of the panel (nothing about later moves is shown)
     evalGraph(g, t, x, y + 8, w, Math.min(230, bottom - (y + 8)));
   }
@@ -877,6 +881,7 @@ window.renderAt = function (t, quality = 0.92) {
     playerStrip(g, t, 'w', S.by + S.bs + 34 + 4);
   }
   rightPanel(g, t);
+  if (S.L.graph) evalGraph(g, t, ...S.L.graph);
   subtitle(g, t);
   holeCaption(g, t);
   window.lastStats = { t, hole: [hx, hy, hw, hh], board: [S.bx, S.by, S.bs], sub: S.subStat };

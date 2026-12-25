@@ -118,3 +118,11 @@ Mỗi khung, `boardCoverage()` chiếu lưới 9×9 điểm của bàn cờ lên
 - **area:** diện tích bàn trên màn hình.
 
 Một khung được tính là *đọc được* khi `inside ≥ 0.5` và `area ≥ 0.08`. Renderer ghi chỉ số này cho mọi khung vào `work/render/<EP>/seg_*.jsonl`. QA (`quality_control/qa.py::check_board`) tính tỉ lệ trên toàn video và FAIL nếu dưới 85%. Kết quả đo thật của từng video nằm trong QA_REPORT.md.
+
+## Bàn thép ở giữa khung hình (mẫu, 25/12/2026, chờ chủ repo duyệt)
+
+- Bố cục `LAYOUT32` (`cinematic_engine/broadcast.py`): bàn 3D thay chỗ bàn xanh ở giữa, nằm thẳng, Trắng ở dưới; bàn xanh 2D thu nhỏ bên trái vẫn đi từng nước, dưới nó là biểu đồ đánh giá; bên phải là tên trận, nước đi, Stockfish.
+- Quân `web/arena/js/steel.js` (dựng bằng mã theo ảnh mẫu của chủ repo), đèn `steelStage.js`, bàn `buildBoard('steel')`; bật bằng `boardView: {set: 'steel', elev: 50, fov: 2.5, day: 0.93}`. Không khai `set` thì quân và bàn cũ giữ nguyên.
+- Tiếng riêng từng quân ở `audio/steel.py`, chỉ theo bàn 3D; bàn 2D không có tiếng.
+- Dựng lại đoạn mẫu: `python -m cinematic_engine.steel_sample --out <nháp.mp4>` (bản nháp, chưa có dấu CVW1, không phải bản phát hành).
+- Chưa làm: chưa nối vào dây chuyền sản xuất tập phim, chưa đổi quân trong đoạn mở màn 10 giây, chưa có bản dọc 9:16.

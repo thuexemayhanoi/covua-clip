@@ -3,6 +3,7 @@
 // Hàm thuần của t: không đọc đồng hồ, không Math.random.
 import * as THREE from 'three';
 import { sqToVec, smooth, seg } from './util.js';
+import { rutVuKhi } from './steel.js';
 
 const LAM = 0x1f6fe0, DO = 0xff2a1a;                              // bàn vàng: vệt nước đi màu lam mới nổi
 const phang = (color, opacity = 1) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, toneMapped: false, fog: false });
@@ -11,7 +12,7 @@ const TREN = new THREE.Vector3(0, 1, 0);
 
 export class BoardView {
   constructor(ep, chars, scene, fx, opts = {}) {
-    this.ep = ep; this.chars = chars;
+    this.ep = ep; this.chars = chars; this.thep = opts.set === 'steel';
     scene.fog = null;                                             // máy đứng xa: sương của bối cảnh làm bạc màu bàn cờ
     this.elev = opts.elev ?? 52; this.fov = opts.fov ?? 11; this.day = opts.day ?? 0.86;
     this.gian = opts.gian ?? 1 / Math.sin(this.elev * Math.PI / 180);
@@ -65,13 +66,20 @@ export class BoardView {
     return w;
   }
 
+  // bộ quân thép: vũ khí rút ra khi bắt đầu xông tới, cất đi trước khi bước vào ô (0..1)
+  rut(t, acts) {
+    let k = 0;
+    for (const a of acts || []) if (a.kind === 'attack') { const D = a.t1 - a.t0; k = Math.max(k, smooth(seg(t, a.t0 + 0.08 * D, a.t0 + 0.2 * D)) * (1 - smooth(seg(t, a.t0 + 0.74 * D, a.t0 + 0.86 * D)))); }
+    return k;
+  }
+
   // Vua bị chiếu hết đổ về phía còn trống nhất quanh nó (Vua dài gần hai ô), để không đè lên quân khác.
   huongDo(P, choreo) {
     const co = new Set(this.ep.pieces.filter(p => choreo.lifetimes[p.id].gone > P.t1 && choreo.lifetimes[p.id].born <= P.t1).map(p => choreo.squareAt(p.id, P.t1 + 0.01)));
     const c = P.kingSq.charCodeAt(0), h = +P.kingSq[1]; let tot = null, it = 9;
     const o = (dx, dz, n) => { const x = c + dx * n, y = h - dz * n; return x < 97 || x > 104 || y < 1 || y > 8 ? 0.6 : co.has(String.fromCharCode(x) + y) ? 2 / n : 0; };
     for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [1, 1], [-1, 1], [0, -1], [1, -1], [-1, -1]]) {
-      const d = o(dx, dz, 1) + o(dx, dz, 2); if (d < it - 1e-9) { it = d; tot = new THREE.Vector3(dx, 0, dz).normalize(); }
+      const d = o(dx, dz, 1) + o(dx, dz, 2); if (d < it - 1e-9) { it = d; tot = new THREE.Vector3(this.thep && dz && dx && o(dx, 0, 1) > 1 ? dx * 0.42 : dx, 0, dz).normalize(); }   // quân thép to đế: chếch bớt để không quẹt quân đứng cạnh
     }
     return tot;
   }
@@ -120,6 +128,7 @@ export class BoardView {
       if (ch.net) ch.net.opacity = op;
       for (const m of [...Object.values(ch.materials), ch.net]) if (m) m.transparent = op < 1;
       for (const m of ch.meshes || []) if (m.material !== ch.net && !(ch.net && m.material[0] === ch.net)) m.castShadow = op > 0.5;   // quân tan đi thì bóng cũng đi
+      if (ch.vuKhi) rutVuKhi(ch, this.rut(t, choreo.actions[id]));
       this.nga(ch, ch.xoay * this.dungYen(id, t, choreo.actions[id]), t, choreo);
     }
   }

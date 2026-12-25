@@ -7,6 +7,10 @@ const MARBLE = { light: ['#d9c49c', '#d4bf96', '#dcc8a2'], dark: ['#2e4a3b', '#2
 // lighter than the charcoal one; pale cream squares hid the white pieces.
 const BOARD_VIEW = { light: ['#edca6c', '#e9c668', '#f1ce70'], dark: ['#bd8430', '#b9802c', '#c18834'], grain: true };
 
+// Bàn của bộ quân thép: gỗ óc chó sẫm và kem, viền gỗ nâu đỏ có chỉ vàng, bốn sao vàng ở góc.
+const STEEL = { light: ['#cfad78', '#c9a671', '#d5b480'], dark: ['#5a3620', '#54321d', '#603a23'], grain: true, chi: true };
+const O_CO = { marble: MARBLE, view: BOARD_VIEW, steel: STEEL };
+
 function boardSquares(kind = MARBLE, size = 2048, seed = 7) {
   const c = document.createElement('canvas');
   c.width = c.height = size;
@@ -43,24 +47,34 @@ function boardSquares(kind = MARBLE, size = 2048, seed = 7) {
     g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 2;
     g.strokeRect(f * s + 1, (7 - r) * s + 1, s - 2, s - 2);
   }
+  if (kind.chi) {                                                // chỉ vàng mảnh giữa các ô
+    g.strokeStyle = 'rgba(214,160,72,0.55)'; g.lineWidth = 3;
+    for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo(i * s, 0); g.lineTo(i * s, size); g.moveTo(0, i * s); g.lineTo(size, i * s); g.stroke(); }
+  }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   return t;
 }
 
-function frameTexture(size = 2304) {
+function frameTexture(kind, size = 2304) {
   // 9x9 units: 0.5 border around the 8x8 board
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const g = c.getContext('2d');
   const u = size / 9;
   const grad = g.createLinearGradient(0, 0, size, size);
-  grad.addColorStop(0, '#3b2414'); grad.addColorStop(0.5, '#4a2e19'); grad.addColorStop(1, '#2e1b10');
+  for (const [k, c1] of kind === 'steel' ? [[0, '#54271a'], [0.5, '#6a3222'], [1, '#451f15']] : [[0, '#3b2414'], [0.5, '#4a2e19'], [1, '#2e1b10']]) grad.addColorStop(k, c1);
   g.fillStyle = grad; g.fillRect(0, 0, size, size);
   g.strokeStyle = '#c9a046'; g.lineWidth = u * 0.06;
   g.strokeRect(u * 0.12, u * 0.12, size - u * 0.24, size - u * 0.24);
   g.lineWidth = u * 0.03;
   g.strokeRect(u * 0.46, u * 0.46, size - u * 0.92, size - u * 0.92);
+  if (kind === 'steel') {
+    g.fillStyle = '#d8a544';
+    for (const [x, y] of [[0.29, 0.29], [8.71, 0.29], [0.29, 8.71], [8.71, 8.71]]) {
+      g.beginPath(); for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, r = u * (i % 2 ? 0.045 : i % 4 ? 0.09 : 0.15); g.lineTo(x * u + Math.sin(a) * r, y * u - Math.cos(a) * r); } g.closePath(); g.fill();
+    }
+  }
   // coordinates are not painted on the frame (they would read upside down or sideways from most
   // camera angles); coordLabels() adds upright camera-facing sprites instead
   const t = new THREE.CanvasTexture(c);
@@ -104,7 +118,7 @@ export function buildBoard(kind = 'marble') {
   const frame = new THREE.Mesh(new THREE.BoxGeometry(9, 0.16, 9),
     [new THREE.MeshStandardMaterial({ color: 0x3a2414, roughness: 0.6, metalness: 0.2 }),
      new THREE.MeshStandardMaterial({ color: 0x3a2414, roughness: 0.6, metalness: 0.2 }),
-     new THREE.MeshStandardMaterial({ map: frameTexture(), roughness: 0.45, metalness: 0.25 }),
+     new THREE.MeshStandardMaterial({ map: frameTexture(kind), roughness: 0.45, metalness: 0.25 }),
      new THREE.MeshStandardMaterial({ color: 0x2a190e }),
      new THREE.MeshStandardMaterial({ color: 0x3a2414, roughness: 0.6, metalness: 0.2 }),
      new THREE.MeshStandardMaterial({ color: 0x3a2414, roughness: 0.6, metalness: 0.2 })]);
@@ -112,7 +126,7 @@ export function buildBoard(kind = 'marble') {
   frame.receiveShadow = true;
   group.add(frame);
   const squares = new THREE.Mesh(new THREE.PlaneGeometry(8, 8),
-    new THREE.MeshStandardMaterial({ map: boardSquares(kind === 'view' ? BOARD_VIEW : MARBLE), roughness: 0.5, metalness: 0.0, envMapIntensity: 0.18 }));
+    new THREE.MeshStandardMaterial({ map: boardSquares(O_CO[kind]), roughness: 0.5, metalness: 0.0, envMapIntensity: 0.18 }));
   squares.rotation.x = -Math.PI / 2;
   squares.position.y = 0.002;
   squares.receiveShadow = true;

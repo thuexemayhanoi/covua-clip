@@ -12,6 +12,8 @@ import { CameraDirector, SHOT_TYPES } from './camera.js';
 import { HUD } from './hud.js';
 import { FX } from './fx.js';
 import { BoardView } from './boardView.js';
+import { buildSteel } from './steel.js';
+import { buildSteelStage } from './steelStage.js';
 import { CLIPS, toAnimationClip, samplePose, applyPose, clipFor } from './clips.js';
 import { sqToVec, seg, smooth, clamp } from './util.js';
 
@@ -39,9 +41,11 @@ window.setup = async function (ep) {
   renderer.shadowMap.enabled = ep.shadows !== false;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene();
-  const env = buildEnvironment(scene, renderer, ep.env || 'colosseum', { ...(ep.tune || {}), boardStage: !!ep.boardView });
+  // boardView.set === 'steel': bộ quân thép trên bàn gỗ sẫm (bàn 3D ở giữa khung hình); còn lại giữ nguyên quân và bối cảnh cũ
+  const thep = ep.boardView?.set === 'steel';
+  const env = thep ? buildSteelStage(scene, renderer) : buildEnvironment(scene, renderer, ep.env || 'colosseum', { ...(ep.tune || {}), boardStage: !!ep.boardView });
   renderer.toneMappingExposure = ep.exposure || env.def.exposure;
-  const board = buildBoard(ep.boardView ? 'view' : 'marble');
+  const board = buildBoard(thep ? 'steel' : ep.boardView ? 'view' : 'marble');
   scene.add(board.group);
   const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 6000);
   const director = new CameraDirector(camera, W / H);
@@ -50,7 +54,7 @@ window.setup = async function (ep) {
 
   const chars = {};
   for (const p of ep.pieces || []) {
-    const ch = ep.boardView ? buildMedieval(p.type, p.color) : buildCharacter(p.type, p.color, { lods: ep.lods !== false });
+    const ch = thep ? buildSteel(p.type, p.color) : ep.boardView ? buildMedieval(p.type, p.color) : buildCharacter(p.type, p.color, { lods: ep.lods !== false });
     ch.id = p.id;
     chars[p.id] = ch;
     scene.add(ch.object);
