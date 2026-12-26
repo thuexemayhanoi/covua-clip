@@ -1,0 +1,57 @@
+{
+ "ep": "WCL076",
+ "game": "CAND1991_IVAYUS",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T09:35:21Z",
+   "finished_utc": "2026-12-26T09:35:21Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "fec37c459415b7cead5637e014f3f1ad4e5b518fd7ff8c773de55a748947d2bf",
+    "moves_sha256": "0a3a89d957c3cba71d7cb7838b4facf3f177f9325349442c5d27f55e2edd86e4",
+    "plies": 78,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/events/Candidates1990.pgn",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/ChessNostalgia.com/1991-1993.pgn",
+      "status": "identical",
+      "common_plies": 78
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Chessopolis.com/WCHAMP.pgn",
+      "status": "identical",
+      "common_plies": 78
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "6k1/p7/4N1pp/8/2PP4/4p1qB/P3P3/R4K2 w - - 1 40",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 406.9
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T09:35:21Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-26T09:35:21Z",
+ "updated_utc": "2026-12-26T09:35:21Z"
+}
