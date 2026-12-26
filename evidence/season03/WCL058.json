@@ -1,7 +1,7 @@
 {
  "ep": "WCL058",
  "game": "CHN2017_BAIDIN",
- "status": "RENDERED",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T08:55:43Z",
@@ -99,9 +99,50 @@
   },
   "qa": {
    "started_utc": "2026-12-26T12:41:59Z",
-   "done": false
+   "finished_utc": "2026-12-26T12:58:06Z",
+   "wall_s": 967.1,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.03,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL058_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 7,
+     "combat": 7,
+     "camera": 7.5,
+     "lighting": 7.5,
+     "match_info": 7.5,
+     "composition": 8,
+     "mobile": 7,
+     "commentary": 7.5,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": 8.5,
+     "history": 10.0,
+     "engine": 7,
+     "editing": 8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-26T12:58:06Z",
+   "finished_utc": "2026-12-26T13:12:54Z",
+   "wall_s": 888.4,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL058",
+    "duration_s": 911.4,
+    "files": 15,
+    "master_sha256": "9a20908bbd13d2f926bcca596cc01660a4ce05a9bc25788a09c252993c96a6ab",
+    "chapters": 7,
+    "seo_title": "Ding Liren vs Bai Jinshi: Thí Hậu và cuộc săn Vua tại Giải Đồng đội Trung Quốc 2017"
+   }
   }
  },
  "created_utc": "2026-12-26T08:55:43Z",
- "updated_utc": "2026-12-26T12:41:59Z"
+ "updated_utc": "2026-12-26T13:12:54Z",
+ "copyright": "PENDING_MARK"
 }
