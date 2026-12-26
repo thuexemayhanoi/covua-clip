@@ -1,7 +1,7 @@
 {
  "ep": "WCL066",
  "game": "AVRO1938_BOTCAP",
- "status": "VERIFIED",
+ "status": "VOICE_READY",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:01:31Z",
@@ -48,10 +48,48 @@
    }
   },
   "script": {
-   "started_utc": "2026-12-26T09:01:31Z",
-   "done": false
+   "started_utc": "2026-12-26T09:11:32Z",
+   "finished_utc": "2026-12-26T09:12:00Z",
+   "wall_s": 28.1,
+   "done": true,
+   "result": {
+    "duration_s": 1097.723,
+    "lines": 201,
+    "words": 2743,
+    "extended": [],
+    "outro_audit_fixes": 2,
+    "fact_audit_fixes": 1,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.3355468,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      11,
+      22,
+      44,
+      53,
+      61,
+      69
+     ],
+     "target_s": 1408.0,
+     "nonspeech_s": 373.7,
+     "target_words": 4640,
+     "planned_s": 1097.723
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 81,
+     "duration": 1097.723,
+     "battle_shots": 1,
+     "arrows": 12
+    }
+   }
   }
  },
  "created_utc": "2026-12-26T09:01:31Z",
- "updated_utc": "2026-12-26T09:01:31Z"
+ "updated_utc": "2026-12-26T09:12:00Z"
 }
