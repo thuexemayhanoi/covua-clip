@@ -560,7 +560,10 @@ function eventBlock(g, x, y, w) {
   if (S.L.names) {   // V3.2: tên giải to, tối đa hai dòng, thay cho dòng tên loạt phim nhỏ
     g.fillStyle = th.text; const ds = wrapWords(g, bc.meta.event, w, '800 36px Inter', 2);
     for (const d of ds) { fitText(g, d, x, y, w, 36, 'Inter', '800'); y += 43; }
-    g.fillStyle = th.accent; fitText(g, bc.meta.line2 || "", x, y + 2, w, 36, "Inter", "700"); return y + 47;
+    // tên giải dài: hai dòng 30 px thay vì co một dòng xuống cỡ không đọc được (WCL052: còn 14 px)
+    const l2 = bc.meta.line2 || ""; g.fillStyle = th.accent; g.font = "700 36px Inter";
+    if (g.measureText(l2).width > w * 1.4) { for (const d of wrapWords(g, l2, w, "700 30px Inter", 2)) { fitText(g, d, x, y + 2, w, 30, "Inter", "700"); y += 36; } return y + 9; }
+    fitText(g, l2, x, y + 2, w, 36, "Inter", "700"); return y + 47;
   }
   g.fillStyle = th.accent; g.font = 'bold 22px Inter'; g.fillText(bc.meta.kicker || 'THÔNG TIN TRẬN ĐẤU', x, y); y += 30;
   g.fillStyle = th.text; fitText(g, bc.meta.event, x, y, w, 38, 'Inter', '800'); y += 46;
@@ -676,8 +679,8 @@ function rightPanelBody(g, t, k) {
   g.fillStyle = th.accent; g.fillRect(x + w / 2 - 2, y - 7, 4, barH + 14);
   // V3.1: the side labels in the bar are 24 px (18 px read as 8 px on a 480p phone: QA V31EP001)
   g.font = S.v31 ? 'bold 24px Inter' : 'bold 18px Inter'; g.textBaseline = 'middle';
-  g.fillStyle = '#2a2224'; g.textAlign = 'left'; if (et.frac > 0.2) g.fillText('TRẮNG', x + 10, y + barH / 2 + 1);
-  g.fillStyle = '#e9e2d4'; g.textAlign = 'right'; if (et.frac < 0.8) g.fillText('ĐEN', x + w - 10, y + barH / 2 + 1);
+  g.fillStyle = '#2a2224'; g.textAlign = 'left'; if (et.frac > 0.27) g.fillText('TRẮNG', x + 10, y + barH / 2 + 1);
+  g.fillStyle = '#e9e2d4'; g.textAlign = 'right'; if (et.frac < 0.83) g.fillText('ĐEN', x + w - 10, y + barH / 2 + 1);
   g.textAlign = 'left'; g.textBaseline = 'top';
   y += barH + 10;
   g.fillStyle = et.mate != null ? th.accent : th.text; g.font = 'bold 50px Inter'; g.fillText(et.txt, x, y);
@@ -702,7 +705,8 @@ function rightPanelBody(g, t, k) {
     // the engine's choice in the same position, written with its own move number so it never reads as the next move
     if (ref.best_san && ref.best_san !== ref.san) { g.fillStyle = '#a6f0bb'; fitText(g, `Engine thích hơn: ${mvNo(ref)} ${ref.best_san}`, x, y, w, L.names ? 37 : S.v31 ? 32 : 29, 'Inter', 'bold'); y += L.names ? 45 : S.v31 ? 41 : 38; }
     else if (ref.best_san && !(LABEL[ref.label] && ref.label !== 'book')) { g.fillStyle = '#7fd69a'; fitText(g, 'Engine: nước tốt nhất ✓', x, y, w, 26, 'Inter', 'bold'); y += 36; }
-    if (ref.motifs_vi && ref.motifs_vi.length && S.v31) {
+    if (thinkAt(t)) { /* đang đố người xem: tên đòn của nước trước dễ bị hiểu là gợi ý (QA WCL059) */ }
+    else if (ref.motifs_vi && ref.motifs_vi.length && S.v31) {
       // V3.1: 30 px on up to two lines instead of one line shrunk to fit (it fell to ~8 px at 480p: QA V31EP001)
       g.fillStyle = th.accent;
       const cc = L.names ? 36 : 30, noi = L.names ? ref.motifs_vi.join(', ').replace(/^./, m => m.toUpperCase()) : 'Chiến thuật: ' + ref.motifs_vi.join(', ');   // V3.2: bỏ chữ "Chiến thuật:" để tên đòn to hơn
