@@ -1,0 +1,57 @@
+{
+ "ep": "WCL068",
+ "game": "HAST1931_MENEUW",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T09:27:09Z",
+   "finished_utc": "2026-12-26T09:27:09Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "4cf418a6566029efabf635ee0a19f9820f5504f749133b7577eec57f1e221ebc",
+    "moves_sha256": "0bef8b4b63682cf3edf3cc3045e6354106f7964d54523a0d35c9f9a9dfe69153",
+    "plies": 111,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/events/Hastings1931.pgn",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Britbase/pghast30.pgn",
+      "status": "identical",
+      "common_plies": 111
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/GrandNf.pgn",
+      "status": "identical",
+      "common_plies": 111
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "8/4b3/6R1/4N3/3pB2k/p1nK4/7P/8 b - - 2 56",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 198.9
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T09:27:09Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-26T09:27:09Z",
+ "updated_utc": "2026-12-26T09:27:09Z"
+}
