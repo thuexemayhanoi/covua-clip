@@ -9,7 +9,7 @@ import { clipOf, samplePose, blendPose, applyPose } from '../arena/js/clips.js';
 import { mulberry32, hashStr, clamp, smooth, seg, easeOut, noiseCanvas } from '../arena/js/util.js';
 
 // giây trong nhạc: đầu các ô nhịp 0 · 1,6 · 3,2 · 4,8 · 6,4; ngưng 7,8–8,3; cú nổ 8,35; nhịp 8,60 và 8,92; nốt chốt 9,37
-export const NHAC = { cat: [0, 1.6, 3.2, 4.8, 6.4, 7.05, 7.8, 8.4], thuong: 6.8, guom: 7.37, vua: 8.33, chu: [8.6, 8.92, 9.37] };
+export const NHAC = { cat: [0, 1.6, 3.2, 4.8, 6.4, 7.05, 7.8, 8.52], thuong: 6.8, guom: 7.37, vua: 8.33, chu: [8.6, 8.92, 9.37] };
 const TRONG = [0, 0.32, 1.6, 2.4, 3.2, 3.86, 4.8, 5.42, 5.69, 6.4, 6.8, 7.05, 7.37, 7.54, 8.33, 8.6, 8.92, 9.37];
 const TEN = 'CỜ VUA 3D', CHU = ['CỜ', 'VUA', '3D'], PHONG = '"Noto Serif Display","Noto Serif","DejaVu Serif",serif';
 const PI = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z), lerp = (a, b, u) => a + (b - a) * u;
@@ -114,36 +114,51 @@ function quanDong(scene, uT) {   // hàng trăm lính đứng sau hai cánh quâ
   return nhom;
 }
 
+// quay gần nên thép phải ra thép: phản chiếu rõ, nhám ít hơn ô 3D nhìn từ xa
+const thepBong = (u) => { for (const k of ['primary', 'cape', 'mane']) { const m = u.materials[k], w = u.color === 'w'; m.metalness = w ? 0.8 : 0.92; m.roughness = w ? 0.24 : 0.27; m.envMapIntensity = w ? 1.5 : 2.6; m.color.set(w ? 0xf4e4c2 : 0x6a5a52); } return u; };
+// bụi đất: hạt mờ đục (không cộng sáng) bốc lên sau chân quân lúc xông trận
+function bui(scene, n = 420) {
+  const g = new THREE.BufferGeometry(), a = { position: new Float32Array(n * 3), co: new Float32Array(n), mo: new Float32Array(n) }; g.setAttribute('position', new THREE.BufferAttribute(a.position, 3)); g.setAttribute('co', new THREE.BufferAttribute(a.co, 1)); g.setAttribute('mo', new THREE.BufferAttribute(a.mo, 1));
+  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { k: { value: 1 } }, vertexShader: 'attribute float co; attribute float mo; uniform float k; varying float vM; void main(){ vM = mo; vec4 p = modelViewMatrix * vec4(position, 1.0); gl_PointSize = co * k / max(0.2, -p.z); gl_Position = projectionMatrix * p; }',
+    fragmentShader: 'varying float vM; void main(){ float d = length(gl_PointCoord - 0.5) * 2.0, a = vM * pow(max(0.0, 1.0 - d), 1.4); if (a < 0.004) discard; gl_FragColor = vec4(mix(vec3(0.62, 0.45, 0.29), vec3(0.86, 0.68, 0.46), gl_PointCoord.y < 0.5 ? 1.0 : 0.6), a); }' });
+  const P = new THREE.Points(g, m); P.frustumCulled = false; P.renderOrder = 4; scene.add(P);
+  return { P, n, dat(ds, k) { ds.slice(0, n).forEach(([x, y, z, c, o], i) => { a.position.set([x, y, z], i * 3); a.co[i] = c; a.mo[i] = o; }); for (const t of Object.values(g.attributes)) t.needsUpdate = true; g.setDrawRange(0, Math.min(n, ds.length)); m.uniforms.k.value = k; } };
+}
+
 window.setup = async function ({ width: W = 1920, height: H = 1080 } = {}) {
   await document.fonts.ready;
   const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
-  const scene = new THREE.Scene(), uT = { value: 0 }, co = []; scene.fog = new THREE.FogExp2(0xe0a070, 0.011);
-  const bau = new THREE.Scene(); troi(bau); { const d = new THREE.Mesh(new THREE.CircleGeometry(280, 24).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ color: 0x5a4630 })); d.position.y = -4; bau.add(d); }
-  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(bau, 0.02).texture; scene.environmentIntensity = 0.55;
+  const scene = new THREE.Scene(), uT = { value: 0 }, co = []; scene.fog = new THREE.FogExp2(0xe0a070, 0.015);
+  const bau = new THREE.Scene(); troi(bau); { const d = new THREE.Mesh(new THREE.CircleGeometry(280, 24).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ color: 0x5a4630 })); d.position.y = -4; bau.add(d);
+    const tam = (w, h, mau, k, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(mau).multiplyScalar(k), side: THREE.DoubleSide, fog: false })); m.position.set(x, y, z); m.lookAt(0, 0, 0); bau.add(m); };   // dải sáng hẹp cho thép có vệt phản chiếu sắc
+    tam(22, 90, 0xfff4e0, 9, -90, 40, 50); tam(14, 90, 0xcfe0ff, 7, 95, 35, 20); tam(120, 10, 0xffffff, 8, 0, 90, 30); tam(14, 80, 0xffd9a0, 8, -70, 30, -80); tam(14, 80, 0xffd9a0, 7, 75, 30, -75); }
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(bau, 0.02).texture; scene.environmentIntensity = 0.62;
   troi(scene); dat(scene); nui(scene); thanh(scene, -31, false, co); thanh(scene, 31, true, co); cay(scene); leu(scene);
   for (const [s, sang] of [[1, true], [-1, false]]) for (let i = 0; i < 7; i++) co.push([(i - 3) * 3.3 + 0.5, 0, s * (6.9 + (i % 2) * 2.4), sang, 1.5]);
   const [coTrang] = coPhuon(scene, co, uT), dong = quanDong(scene, uT);
   const nang = new THREE.DirectionalLight(0xffc98a, 3.4); nang.castShadow = true; nang.shadow.mapSize.set(2048, 2048); nang.shadow.bias = -0.0005; nang.shadow.normalBias = 0.025; Object.assign(nang.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 60 }); scene.add(nang, nang.target);
-  const phu = new THREE.DirectionalLight(0xc4d0ff, 1.0); phu.position.set(-9, 7, 6); scene.add(phu, new THREE.HemisphereLight(0xffe2c0, 0x6a5236, 0.75));
+  const phu = new THREE.DirectionalLight(0xdfe4ff, 1.9); phu.position.set(-9, 7, 6); scene.add(phu, new THREE.HemisphereLight(0xffe2c0, 0x6a5236, 0.75));
   const camera = new THREE.PerspectiveCamera(38, W / H, 0.05, 600), fx = new FX(scene, 2600), quan = [];
   for (const [c, s] of [['w', 1], ['b', -1]]) for (let i = 0; i < 16; i++) {
-    const type = i < 8 ? 'p' : HANG[i - 8], u = buildSteel(type, c); u.s = s; u.i = i; u.x = ((i % 8) - 3.5) * 1.15; u.d = i < 8 ? 2.3 : 3.7; u.ph = (hashStr(c + i) % 1000) / 1000; u.object.traverse((o) => { o.frustumCulled = false; }); quan.push(u); scene.add(u.object);
+    const type = i < 8 ? 'p' : HANG[i - 8], u = thepBong(buildSteel(type, c)); u.s = s; u.i = i; u.x = ((i % 8) - 3.5) * 1.15; u.d = i < 8 ? 2.3 : 3.7; u.ph = (hashStr(c + i) % 1000) / 1000; u.object.traverse((o) => { o.frustumCulled = false; }); quan.push(u); scene.add(u.object);
   }
   // mưa tên lúc xông trận
-  const ten = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.02, 0.02, 0.95, 5).rotateX(PI / 2), new THREE.MeshStandardMaterial({ color: 0x3b2515, roughness: 0.7 }), 90); ten.frustumCulled = false; scene.add(ten);
+  const ten = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.02, 0.02, 0.95, 5).rotateX(PI / 2), new THREE.MeshStandardMaterial({ color: 0x3b2515, roughness: 0.7 }), 46); ten.frustumCulled = false; scene.add(ten);
   // bàn cờ khung kết: đúng bàn và quân thép của ô 3D ở giữa khung hình
   const ban = new THREE.Group(), b = buildBoard('steel', 0.28); b.hideCoords(); ban.add(b.group); const boc = new THREE.Mesh(new THREE.BoxGeometry(9.5, 0.5, 9.5), new THREE.MeshStandardMaterial({ color: 0x4a2c16, roughness: 0.55 })); boc.position.y = -0.34; boc.castShadow = boc.receiveShadow = true; ban.add(boc); ban.position.y = 0.62; ban.visible = false; scene.add(ban);
-  const co2 = []; for (const c of ['w', 'b']) for (let i = 0; i < 16; i++) { const type = i < 8 ? 'p' : HANG[i - 8], u = buildSteel(type, c), f = i % 8; u.dat = V(f - 3.5, 0.004, (c === 'w' ? 1 : -1) * (i < 8 ? 2.5 : 3.5)); u.cho = 0.03 + Math.abs(f - 3.5) * 0.035 + (i < 8 ? 0.1 : 0) + (c === 'b' ? 0.06 : 0); applyPose(u, samplePose(clipOf(u, 'idle'), 0)); u.holder.rotation.y = type === 'n' ? (f > 3 ? -1 : 1) * 1.25 : 0.2 * (f > 3 ? -1 : 1); u.object.traverse((o) => { o.frustumCulled = false; }); ban.add(u.object); co2.push(u); }
+  const co2 = []; for (const c of ['w', 'b']) for (let i = 0; i < 16; i++) { const type = i < 8 ? 'p' : HANG[i - 8], u = thepBong(buildSteel(type, c)), f = i % 8; u.dat = V(f - 3.5, 0.004, (c === 'w' ? 1 : -1) * (i < 8 ? 2.5 : 3.5)); u.cho = 0.03 + Math.abs(f - 3.5) * 0.035 + (i < 8 ? 0.1 : 0) + (c === 'b' ? 0.06 : 0); applyPose(u, samplePose(clipOf(u, 'idle'), 0)); u.holder.rotation.y = type === 'n' ? (f > 3 ? -1 : 1) * 1.25 : 0.2 * (f > 3 ? -1 : 1); u.object.traverse((o) => { o.frustumCulled = false; }); ban.add(u.object); co2.push(u); }
   // tia lửa, vòng sáng, bụi: mọi mốc trùng tiếng nhạc
   const no = (t, p, to = 1) => { fx.add('flash', t, p, 0xfff1c8, 7 + t * 100 | 0); fx.add('sparks', t, p, 0xffc060, 11 + t * 90 | 0); fx.add('sparks', t + 0.02, p, 0xffe6b0, 5 + t * 70 | 0); if (to) { fx.add('ring', t, p, 0xffe6a8, 3); fx.add('shock', t, p.clone().setY(0.05), 0xd8c39a, 9); } };
+  for (let k = 0; k < 6; k++) no(6.08 + k * 0.045, V(((k * 5) % 8 - 3.5) * 1.15, 0.62, 0), 0);
   no(NHAC.thuong, V(0, 0.92, 0)); no(NHAC.guom, V(0, 0.8, 0)); no(7.62, V(0.05, 0.9, 0), 0); no(NHAC.vua, V(0, 1.12, 0));
   for (let k = 0; k < 30; k++) fx.add('shock', 4.85 + k * 0.05, V(((k * 37) % 90) / 10 - 4.5, 0.05, (k % 2 ? 1 : -1) * (3.6 - k * 0.1)), 0xb8946a, 40 + k);
   for (let k = 0; k < 8; k++) fx.add('shock', 6.42 + k * 0.05, V(0, 0.05, (k % 2 ? 1 : -1) * (2.6 - k * 0.22)), 0xb8946a, 90 + k);
   const giay = document.createElement('canvas'); giay.width = W; giay.height = H;
-  S = { W, H, renderer, scene, camera, fx, quan, dong, coTrang, ten, ban, co2, uT, nang, giay, g: giay.getContext('2d', { willReadFrequently: false }) };
+  const loe = new THREE.PointLight(0xffc46a, 0, 5, 1.6); scene.add(loe); const dam = bui(scene);   // đèn chớp ở điểm chạm thép
+  S = { phu, loe, dam, W, H, renderer, scene, camera, fx, quan, dong, coTrang, ten, ban, co2, uT, nang, giay, g: giay.getContext('2d', { willReadFrequently: false }) };
   renderer.compile(scene, camera); return { quan: quan.length + co2.length };
 };
 
@@ -153,7 +168,7 @@ const tuThe = (u, clip, ct, sang = null, w = 0) => { let p = samplePose(clipOf(u
 const nghiem = (u, t) => { dung(u, u.x, u.s * u.d); tuThe(u, 'idle', t + u.ph * 2.4); };
 const danh = (u, t, cham) => { const a = clipOf(u, 'attack'); applyPose(u, samplePose(a, clamp(a.impact + (t - cham), 0, a.duration))); };
 // đánh nhau ở hậu cảnh: từng cặp lính thay phiên đâm và đỡ
-const loan = (t, k = 1) => S.quan.filter((u) => u.type === 'p' || (u.type === 'n' && k > 1)).forEach((u) => { const x = 1.7 + Math.abs(u.x) * 0.95 + (u.x > 0 ? 0.55 : 0), pha = (t * 1.15 + ((u.i * 0.31) % 1)) % 1.7, a = u.s > 0 ? pha : (pha + 0.85) % 1.7; dung(u, x, u.s * 0.62); if (a < 1) danh(u, a, 0.5); else tuThe(u, 'react', (a - 1) * 0.9); });
+const loan = (t, k = 1, ben = 1) => S.quan.filter((u) => u.type === 'p' || (u.type === 'n' && k > 1)).forEach((u) => { const x = 1.7 + Math.abs(u.x) * 0.95 + (u.x > 0 ? 0.55 : 0), pha = (t * 1.15 + ((u.i * 0.31) % 1)) % 1.7, a = u.s > 0 ? pha : (pha + 0.85) % 1.7; dung(u, ben * x, u.s * 0.62); if (a < 1) danh(u, a, 0.5); else tuThe(u, 'react', (a - 1) * 0.9); });
 
 function chuVang(g, chu, cx, cy, co, k, mo, quet) {   // chữ vàng kim viền sẫm, đóng từ to về cỡ thật, có vệt sáng quét qua
   g.save(); g.translate(cx, cy); g.scale(k, k); g.globalAlpha = mo; g.font = `900 ${co}px ${PHONG}`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
@@ -169,10 +184,10 @@ function nhan(g, W, H) {   // hai dải đen điện ảnh và tên kênh nhỏ 
   for (const s of [-1, 1]) { const cx = W / 2 + s * (L / 2 + 70); g.fillStyle = '#8a6a35'; g.fillRect(cx - 44, y - 1, 88, 2); g.fillStyle = '#f4cf86'; g.save(); g.translate(cx, y); g.rotate(PI / 4); g.fillRect(-5, -5, 10, 10); g.restore(); }
 }
 
-window.renderAt = function (t, quality = 0.93) {
-  const { W, H, renderer, scene, camera, fx, quan, dong, coTrang, ten, ban, co2, uT, nang, giay, g } = S, N = NHAC;
-  uT.value = t; quan.forEach((u) => { u.object.visible = false; }); ten.visible = ban.visible = false; dong.w.visible = dong.b.visible = true;
-  const truoc = t < 1.6 || t >= 8.4 - 1e-6; coTrang.forEach((m) => { m.visible = !truoc; }); if (truoc) dong.w.visible = false;   // máy đứng phía Trắng: cờ và hàng quân sau lưng che khung
+function dungCanh(t) {
+  const { H, renderer, scene, camera, fx, quan, dong, coTrang, ten, ban, co2, uT, nang } = S, N = NHAC;
+  uT.value = t; quan.forEach((u) => { u.object.visible = false; u.holder.rotation.x = 0; }); ten.visible = ban.visible = S.dam.P.visible = false; dong.w.visible = dong.b.visible = true;
+  const truoc = t < 1.6 || t >= N.cat[7] - 1e-6; coTrang.forEach((m) => { m.visible = !truoc; }); if (truoc) dong.w.visible = false;   // máy đứng phía Trắng: cờ và hàng quân sau lưng che khung
   const c = N.cat.findLastIndex((x) => t >= x - 1e-6), u0 = N.cat[c], u1 = N.cat[c + 1] ?? 10, k = clamp((t - u0) / (u1 - u0)), e = smooth(k);
   let pos, tgt, fov = 38, roll = 0;
   if (c === 0) {                                                   // sau lưng Vua Trắng, máy bay lên: hai đạo quân, tòa thành bên kia
@@ -181,46 +196,64 @@ window.renderAt = function (t, quality = 0.93) {
   } else if (c === 1 || c === 2) {                                 // lia dọc hàng quân: Trắng rồi Đen, hai chiều ngược nhau
     const s = c === 1 ? 1 : -1; quan.filter((u) => u.s === s).forEach((u) => nghiem(u, t)); const x = s * lerp(-4.6, 0.4, k);
     pos = V(x, lerp(0.8, 1.05, e), s * -0.35); tgt = V(x + s * 1.55, lerp(0.72, 0.92, e), s * 2.75); fov = 44; roll = s * 0.025;
+    if (c === 2) { pos = V(lerp(2.6, 1.1, e), lerp(0.34, 0.5, e), lerp(0.1, -0.75, e)); tgt = V(lerp(0.5, 0.35, e), lerp(0.95, 1.0, e), -3.4); fov = lerp(48, 40, e); roll = -0.04; }
   } else if (c === 3) {                                            // xông trận, tên bay rợp đầu
-    const q = t - 4.8;
+    const q = t - 4.8, ds = [];
+    const cho = (u, q) => { const nhanh = { p: 2.35, n: 3.2, r: 1.5, b: 1.9, q: 2.2, k: 2.0 }[u.type], r = Math.max(0, q + 0.12 - 0.1 * u.ph), di = nhanh * (r < 0.24 ? r * r / 0.48 : r - 0.12); return [di, Math.max(u.type === 'p' ? 0.5 : u.type === 'n' ? 0.66 : 1.5, u.d + 0.95 - di)]; };
     quan.forEach((u) => {
-      const nhanh = { p: 2.1, n: 3.5, r: 0.9, b: 1.5, q: 1.9, k: 1.8 }[u.type], r = Math.max(0, q - 0.1 * u.ph), di = nhanh * (r < 0.3 ? r * r / 0.6 : r - 0.15);
-      dung(u, u.x, u.s * Math.max(0.62, u.d + 1.1 - di)); const chay = clipOf(u, 'xong'); tuThe(u, 'idle', t, [chay, (di / (u.type === 'n' ? 1.5 : 0.95)) * chay.duration + u.ph], clamp(q * 5));
+      const [di, z] = cho(u, q), x = u.x + (u.type === 'n' ? 0.575 : 0), chay = clipOf(u, 'xong'), nhip = di / 0.8 + u.ph, k = clamp(q * 6), cham = z < 0.7 ? smooth(seg(q, 1.1, 1.3)) : 0;
+      dung(u, x, u.s * z); tuThe(u, 'idle', t, [chay, nhip * chay.duration], k); if (cham && u.type !== 'r') applyPose(u, blendPose(samplePose(chay, nhip * chay.duration), samplePose(clipOf(u, 'giao'), 0.5), cham));
+      u.object.position.y = 0.16 * k * (1 - cham) * Math.abs(Math.sin(nhip * PI)); u.holder.rotation.x = 0.26 * k * (1 - cham);   // chồm tới, nhún theo từng nhịp phi
+      for (let e = Math.floor(q / 0.07) * 0.07; e > q - 0.75 && e > 0; e -= 0.07) { const [d0, z0] = cho(u, e), g = q - e, h = ((u.i * 13 + Math.round(e / 0.07) * 7) % 11) / 11; if (d0 > 0.05) ds.push([x + (h - 0.5) * 0.5, 0.1 + 0.55 * g + 0.15 * h, u.s * (z0 + 0.35 + 0.3 * h), 0.7 + 1.9 * g, 0.62 * (1 - g / 0.75) * Math.min(1, g * 9)]); }
     });
-    ten.visible = true; const m = new THREE.Matrix4(), o = new THREE.Object3D(), rnd = mulberry32(55); for (let i = 0; i < 90; i++) { const x = rnd() * 8.5 - 2.6, s = i % 2 ? 1 : -1, v = (q + 0.45 - rnd() * 1.1) / 1.15, z0 = s * (6 + rnd() * 3), z1 = -s * (2 + rnd() * 3), h = 4.2 + rnd() * 1.6; if (v < 0 || v > 1) { ten.setMatrixAt(i, m.makeScale(0, 0, 0)); continue; } o.position.set(x, 0.9 + 4 * h * v * (1 - v), lerp(z0, z1, v)); o.lookAt(x, o.position.y + 4 * h * (1 - 2 * v), o.position.z + (z1 - z0)); o.updateMatrix(); ten.setMatrixAt(i, o.matrix); } ten.instanceMatrix.needsUpdate = true;
-    pos = V(lerp(-6.4, -5.3, e), lerp(3.3, 1.55, e), lerp(2.0, 0.5, e)); tgt = V(lerp(0.2, 0, e), lerp(0.4, 0.75, e), lerp(-0.3, 0, e)); fov = lerp(50, 44, e); roll = -0.025;
+    S.dam.P.visible = true; ds.sort((a, b) => (b[4] - a[4])); S.dam.dat(ds, H / (2 * Math.tan(0.4)));
+    ten.visible = true; const m = new THREE.Matrix4(), o = new THREE.Object3D(), rnd = mulberry32(55); for (let i = 0; i < 46; i++) { const x = rnd() * 8.5 - 2.6, s = i % 2 ? 1 : -1, v = (q + 0.45 - rnd() * 1.1) / 1.15, z0 = s * (6 + rnd() * 3), z1 = -s * (2 + rnd() * 3), h = 4.2 + rnd() * 1.6; if (v < 0 || v > 1) { ten.setMatrixAt(i, m.makeScale(0, 0, 0)); continue; } o.position.set(x, 0.9 + 4 * h * v * (1 - v), lerp(z0, z1, v)); o.lookAt(x, o.position.y + 4 * h * (1 - 2 * v), o.position.z + (z1 - z0)); o.updateMatrix(); ten.setMatrixAt(i, o.matrix); } ten.instanceMatrix.needsUpdate = true;
+    pos = V(lerp(-6.3, -5.0, k), lerp(1.7, 0.75, e), lerp(0.9, 0.12, e)); tgt = V(0, lerp(0.35, 0.72, e), 0); fov = lerp(56, 46, e); roll = -0.03;
   } else if (c === 4) {                                            // hai kỵ sĩ đấu thương
     const h = N.thuong, q = t - h, xa = Math.max(0, -q) * 6.4; loan(t);
     for (const u of [tim('w', 'n'), tim('b', 'n')]) { dung(u, u.s * -0.34, u.s * (1.04 + xa + (q > 0 ? -0.1 * smooth(q * 4) : 0))); const cl = clipOf(u, 'xong'); const p = samplePose(cl, xa / 1.5 * cl.duration); applyPose(u, blendPose(p, samplePose(clipOf(u, 'giao'), clamp(q * 3)), smooth(seg(q, -0.14, -0.01)))); }
     pos = V(lerp(-3.5, -2.9, k), lerp(0.62, 0.86, k), lerp(-0.9, 0.35, k)); tgt = V(0, 0.82, 0); fov = 44; roll = 0.035;
-  } else if (c === 5) {                                            // hai Hậu đọ kiếm, Xe và Tượng giao chiến phía sau
-    const h = t < 7.5 ? N.guom : 7.62, q = t - h; loan(t);
+  } else if (c === 5) {                                            // hai Hậu đọ kiếm, quay từ phía đối diện cảnh hai kỵ sĩ
+    const h = t < 7.5 ? N.guom : 7.62, q = t - h; loan(t, 1, -1);
     for (const u of [tim('w', 'q'), tim('b', 'q')]) { dung(u, u.s * 0.05, u.s * (0.8 + Math.max(0, N.guom - t) * 1.7 - 0.05 * smooth(q * 8))); const a = clipOf(u, 'attack'), lay = samplePose(a, a.impact - 0.18), ra = t < 7.5 ? 0 : 0.45 * smooth(seg(t, 7.47, 7.54)) * (1 - smooth(seg(t, 7.55, 7.62))); applyPose(u, blendPose(blendPose(lay, samplePose(clipOf(u, 'giao'), clamp(q * 2)), smooth(seg(t, N.guom - 0.14, N.guom))), lay, ra)); }
-    for (const [u, x] of [[tim('w', 'r'), 3.1], [tim('b', 'r'), 3.1]]) { dung(u, x, u.s * 0.95); danh(u, (t * 0.9 + (u.s > 0 ? 0 : 0.5)) % 1.05, 0.52); }
-    pos = V(lerp(-2.35, -2.1, k), lerp(0.78, 0.92, k), lerp(0.75, -0.35, k)); tgt = V(0, 0.76, 0); fov = 42; roll = -0.045;
+    pos = V(lerp(2.25, 1.85, k), lerp(0.62, 0.8, k), lerp(0.95, 0.35, k)); tgt = V(0, lerp(0.84, 0.92, k), 0); fov = lerp(44, 42, k); roll = 0.06;
   } else if (c === 6) {                                            // nhạc ngưng: hai Vua giơ kiếm nhìn nhau, rồi chém đúng cú nổ
     const q = t - N.vua; loan(7.8 + (t - 7.8) * 0.25);
-    for (const u of [tim('w', 'k'), tim('b', 'k')]) { dung(u, u.s * 0.04, u.s * lerp(1.08, 0.88, smooth(seg(q, -0.16, 0)))); applyPose(u, q < -0.12 ? blendPose(samplePose(clipOf(u, 'idle'), t), samplePose(clipOf(u, 'gio'), t - 7.8), smooth(seg(t, 7.72, 7.98))) : blendPose(samplePose(clipOf(u, 'gio'), 0.5), samplePose(clipOf(u, 'giao'), 0), smooth(seg(q, -0.12, 0)))); }
-    pos = V(lerp(-3.3, -2.75, e), lerp(0.42, 0.6, e), lerp(0.55, 0.05, e)); tgt = V(0, lerp(1.2, 1.22, e), 0); fov = lerp(50, 46, e); roll = 0.02;
+    for (const u of [tim('w', 'k'), tim('b', 'k')]) {
+      dung(u, u.s * 0.05, u.s * lerp(1.5, 0.97, smooth(seg(q, -0.53, -0.04))) - u.s * 0.05 * smooth(seg(q, 0, 0.16))); u.object.position.y = 0.1 * Math.abs(Math.sin(seg(q, -0.53, -0.05) * PI * 2)); u.holder.rotation.x = 0.16 * smooth(seg(q, -0.5, -0.1));
+      const gio = samplePose(clipOf(u, 'gio'), clamp(q + 0.53)); applyPose(u, blendPose(gio, samplePose(clipOf(u, 'giao'), clamp(q * 6)), smooth(seg(q, -0.2, 0))));
+    }
+    pos = V(lerp(-3.0, -2.3, e), lerp(0.5, 0.78, e), lerp(0.5, 0.1, e)); tgt = V(0, lerp(1.0, 1.1, e), 0); fov = lerp(52, 48, e); roll = lerp(0.05, -0.02, e);
   } else {                                                         // thành bàn cờ: quân rơi xuống ô, tên kênh đóng theo ba nhịp
-    ban.visible = true; dong.b.visible = false; const q = t - 8.4;
+    ban.visible = true; dong.b.visible = false; const q = t - N.cat[7];
     for (const u of co2) { const v = clamp((q - u.cho + 0.12) / 0.2), r = Math.max(0, q - u.cho - 0.08); u.object.visible = v > 0; u.object.position.copy(u.dat); u.object.position.y += 2.6 * (1 - v * v) + 0.12 * Math.abs(Math.sin(r * 16)) * Math.exp(-9 * r); }
-    const a = lerp(-0.34, 0.1, easeOut(clamp(q / 1.7))), d = lerp(8.6, 10.7, easeOut(clamp(q / 0.5))) + 0.2 * q; pos = V(Math.sin(a) * d, 6.1 + 0.1 * q, Math.cos(a) * d); tgt = V(0, -0.5, 0.75); fov = 40;
+    const a = lerp(-0.34, 0.1, easeOut(clamp(q / 1.7))), d = lerp(8.6, 10.7, easeOut(clamp(q / 0.5))) + 0.2 * q; pos = V(Math.sin(a) * d * 0.86, 8.6 + 0.1 * q, Math.cos(a) * d * 0.86); tgt = V(0, -0.5, 0.95); fov = 47;
   }
   let r = 0; for (const b of TRONG) if (t >= b) r = Math.max(r, Math.exp(-(t - b) * 11) * (t < 4.8 ? 0.35 : t >= 8.3 ? 1.2 : 0.8));
   const a = 0.03 * r; pos.x += a * Math.sin(t * 97); pos.y += a * Math.cos(t * 83);
   camera.position.copy(pos); camera.fov = fov; camera.updateProjectionMatrix(); camera.lookAt(tgt); camera.rotateZ(roll + 0.15 * a * Math.sin(t * 71));
+  S.phu.intensity = c === 0 ? 3.4 : 1.9; S.phu.position.set(c === 5 ? 9 : -9, 7, c === 0 ? 14 : 6);
   nang.target.position.set(c === 1 || c === 2 ? tgt.x : 0, 0, c === 1 ? 2.8 : c === 2 ? -2.8 : 0); nang.position.copy(nang.target.position).add(c === 2 ? V(-11, 11, 13) : c === 7 ? V(-12, 15, 9) : V(-14, 11, -9 + (c === 1 ? -4 : 0)));
+  let l = 0; for (const [b, y] of [[6.1, 0.6], [N.thuong, 0.92], [N.guom, 0.95], [7.62, 0.95], [N.vua, 1.1]]) if (t >= b && c < 7) { l = Math.max(l * 0.2, 9 * Math.exp(-(t - b) * 9)); S.loe.position.set(c === 5 ? 0.45 : -0.45, y, 0); } S.loe.intensity = l;
   fx.setScale(H, fov); fx.update(t); renderer.toneMappingExposure = (c === 7 ? 1.12 : 1.3) * (1 + 0.08 * r); renderer.render(scene, camera);
+  return c;
+}
+
+window.renderAt = function (t, quality = 0.93) {
+  const { W, H, renderer, giay, g } = S, N = NHAC, i0 = N.cat.findLastIndex((x) => t >= x - 1e-6), nhanh = i0 === 3 || (i0 === 4 && t < N.thuong) || (i0 === 6 && t < N.vua), n = nhanh ? 5 : 1; let c = 0;
+  for (let i = 0; i < n; i++) {                                    // nhoè chuyển động: 5 lát trong nửa khung (màn trập 180 độ)
+    c = dungCanh(Math.min(t + i / n / 110, (N.cat[i0 + 1] ?? 10) - 1e-4)); g.globalAlpha = 1 / (i + 1); g.drawImage(renderer.domElement, 0, 0);
+  }
   // lớp chữ, tối góc và chớp sáng
-  g.globalAlpha = 1; g.drawImage(renderer.domElement, 0, 0); const v = g.createRadialGradient(W / 2, H / 2, H * 0.42, W / 2, H / 2, H * 1.05); v.addColorStop(0, 'rgba(10,5,0,0)'); v.addColorStop(1, 'rgba(10,5,0,.62)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+  g.globalAlpha = 1; const v = g.createRadialGradient(W / 2, H / 2, H * 0.42, W / 2, H / 2, H * 1.05); v.addColorStop(0, 'rgba(10,5,0,0)'); v.addColorStop(1, 'rgba(10,5,0,.62)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
   if (c < 7) { if (t < 0.3) { g.fillStyle = `rgba(0,0,0,${1 - t / 0.3})`; g.fillRect(0, 0, W, H); } nhan(g, W, H); } else {
+    const b = BAR * (1 - easeOut(clamp((t - N.cat[7]) / 0.3))); if (b > 0.5) { g.fillStyle = '#000'; g.fillRect(0, 0, W, b); g.fillRect(0, H - b, W, b); }
     const n = g.createLinearGradient(0, H * 0.62, 0, H); n.addColorStop(0, 'rgba(12,6,2,0)'); n.addColorStop(0.5, 'rgba(12,6,2,.6)'); n.addColorStop(1, 'rgba(12,6,2,.88)'); g.fillStyle = n; g.fillRect(0, H * 0.62, W, H * 0.38);
     const cs = 214; g.font = `900 ${cs}px ${PHONG}`; const w = CHU.map((x) => g.measureText(x).width), kc = cs * 0.3, L = w.reduce((p, q) => p + q, kc * 2); let x = (W - L) / 2; const y = H - 78;
     CHU.forEach((chu, i) => { const q = t - N.chu[i]; if (q >= -1e-6) { const p = easeOut(clamp(q / 0.13)); chuVang(g, chu, x + w[i] / 2, y, cs, lerp(1.9, 1, p) * (1 + 0.012 * Math.max(0, q)), clamp(0.35 + q * 9), t > 9.45 ? lerp(-150, W + 250, (t - 9.45) / 0.55) : null); } x += w[i] + kc; });
     if (t >= N.chu[2]) { const p = easeOut(clamp((t - N.chu[2]) / 0.22)); for (const s of [-1, 1]) { const x0 = W / 2 + s * (L / 2 + 60), d = 210 * p; g.fillStyle = '#f4cf86'; g.beginPath(); g.moveTo(x0, y - cs * 0.36); g.lineTo(x0 + s * d * 0.5, y - cs * 0.36 - 5); g.lineTo(x0 + s * d, y - cs * 0.36); g.lineTo(x0 + s * d * 0.5, y - cs * 0.36 + 5); g.fill(); g.save(); g.translate(x0 + s * d * 0.5, y - cs * 0.36); g.rotate(PI / 4); g.fillRect(-13 * p, -13 * p, 26 * p, 26 * p); g.restore(); } }
   }
-  const chop = t >= N.vua && t < 8.62 ? (t < 8.4 ? 0.95 : 0.9 * Math.exp(-(t - 8.4) * 14)) : t >= N.chu[2] ? 0.32 * Math.exp(-(t - N.chu[2]) * 16) : 0; if (chop > 0.01) { g.fillStyle = `rgba(255,240,205,${chop})`; g.fillRect(0, 0, W, H); }
+  const chop = t >= N.vua && t < N.cat[7] + 0.22 ? (t < N.cat[7] ? 0.45 * Math.exp(-(t - N.vua) * 30) : 0.9 * Math.exp(-(t - N.cat[7]) * 14)) : t >= N.chu[2] ? 0.32 * Math.exp(-(t - N.chu[2]) * 16) : 0; if (chop > 0.01) { g.fillStyle = `rgba(255,240,205,${chop})`; g.fillRect(0, 0, W, H); }
   window.lastStats = { t, canh: c, triangles: renderer.info.render.triangles, calls: renderer.info.render.calls };
   return giay.toDataURL('image/jpeg', quality);
 };

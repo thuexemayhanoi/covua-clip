@@ -389,3 +389,19 @@ def test_opening_sound_hits_on_the_picture():
     for k in ("knights", "queens", "queens2", "kings"):
         a = lambda d: int((I.MARKS[k] + d) * I.S.SR)
         assert 10 * np.log10(e[a(0.005):a(0.06)].max() / e[a(-0.08):a(-0.015)].mean()) > 6, k
+
+
+def test_render_key_follows_the_code_of_its_own_page(tmp_path, monkeypatch):
+    """A changed page must never be served from old segments; the opening is drawn by web/intro and web/arena."""
+    from cinematic_engine import v3_render as R
+    monkeypatch.setattr(R, "ROOT", tmp_path)
+    for d in ("arena", "intro", "broadcast"):
+        (tmp_path / "web" / d).mkdir(parents=True)
+        (tmp_path / "web" / d / "a.js").write_text("1")
+    plan = tmp_path / "p.json"
+    plan.write_text("{}")
+    keys = lambda: {p: R._render_key(plan, p, 1, 14, "faster") for p in ("arena", "intro", "broadcast")}
+    for d, changed in (("intro", {"intro"}), ("arena", {"arena", "intro"}), ("broadcast", {"broadcast"})):
+        k = keys()
+        (tmp_path / "web" / d / "a.js").write_text(d)
+        assert {p for p, v in keys().items() if v != k[p]} == changed

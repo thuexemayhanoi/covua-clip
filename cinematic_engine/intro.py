@@ -20,7 +20,7 @@ from cinematic_engine.v3_render import layer_slices
 
 ROOT = Path(__file__).resolve().parents[1]
 SECONDS, FPS, BEAT = 10, 30, 0.4
-MARKS = {"cuts": [0, 1.6, 3.2, 4.8, 6.4, 7.05, 7.8, 8.4], "knights": 6.8, "queens": 7.37, "queens2": 7.62, "kings": 8.33, "title": [8.6, 8.92, 9.37]}
+MARKS = {"cuts": [0, 1.6, 3.2, 4.8, 6.4, 7.05, 7.8, 8.52], "knights": 6.8, "queens": 7.37, "queens2": 7.62, "kings": 8.33, "title": [8.6, 8.92, 9.37]}
 TAIL = 1.4                                      # the last chord rings on over whatever follows
 
 
@@ -67,6 +67,8 @@ def effects() -> np.ndarray:
     for k in range(7):
         _put(out, steel.plate_step(340 + k, 1.2), 4.9 + 0.21 * k, 0.32)
         _put(out, S.whoosh(0.35, seed=50 + k), 4.95 + 0.17 * k, 0.16)
+    for k in range(4):                          # the front ranks meet
+        _put(out, steel.sword(80 + k, 0.85 + 0.08 * k), 6.08 + 0.075 * k, 0.42)
     _put(out, steel._before_blow(steel.neigh(7), MARKS["knights"] - 1.0, MARKS["knights"]), MARKS["knights"] - 1.0, 0.5)
     _put(out, steel.sword(11, 1.15), MARKS["knights"], 1.0)
     _put(out, steel.draw(12, 0.3), 7.07, 0.35)
@@ -76,7 +78,7 @@ def effects() -> np.ndarray:
     _put(out, steel.sword(16, 1.5), MARKS["kings"], 1.4)
     _put(out, S.impact_boom(17), MARKS["kings"], 0.9)
     for k in range(8):                          # sixteen bases land on the board
-        _put(out, steel.plate_step(360 + k, 1.6), 8.5 + 0.022 * k, 0.3)
+        _put(out, steel.plate_step(360 + k, 1.6), 8.6 + 0.022 * k, 0.3)
     return out
 
 

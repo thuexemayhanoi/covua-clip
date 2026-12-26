@@ -271,7 +271,7 @@ const dongTac = (type) => ({
   alert: { name: 'canh_giac', duration: 1, keys: [[0, {}], [0.4, { chest: [-0.08, 0, 0], 'upperarm.L': [-0.5, 0, 0.15], 'upperarm.R': [-0.5, 0, -0.15] }], [1, { chest: [-0.06, 0, 0], 'upperarm.L': [-0.45, 0, 0.1], 'upperarm.R': [-0.45, 0, -0.1] }]] },
   // ba thế cho mở màn 10 giây: xông trận chĩa vũ khí tới, giơ vũ khí lên cao, hai lưỡi thép khoá vào nhau
   xong: { ...buoc(type, 1.5), name: 'xong', keys: buoc(type, 1.5).keys.map(([t, r, o]) => [t, type === 'r' ? r : { ...r, ...tayP(-1.0, 0.1, 0.95, 0.05), spine: [0.16, 0, 0] }, o]) },
-  gio: { name: 'gio', duration: 1, keys: [0, 1].map((t) => [t, type === 'r' ? {} : { ...tayP(-2.35, -0.1, -0.12 - 0.08 * t, -0.2), chest: [-0.06, 0, 0] }]) },
+  gio: { name: 'gio', duration: 1, keys: [0, 1].map((t) => [t, type === 'r' ? {} : { ...tayP(-2.2, -0.15, -0.25 - 0.08 * t, -0.8), chest: [-0.06, 0, 0] }]) },
   giao: { name: 'giao', duration: 1, keys: [0, 1].map((t) => [t, type === 'r' ? {} : { ...tayP(-1.35, 0.2, 0.62 + 0.06 * t, 0.12), spine: [0.2, 0.2, 0] }, { root: [0, 0, 0.12 + 0.04 * t] }]) },
   yield: { name: 'thua', duration: 1, keys: [[0, {}], [1, { head: [0.35, 0, 0], chest: [0.12, 0, 0] }]] },
   victory: { name: 'thang', duration: 1.2, keys: [[0, {}], [0.6, type === 'r' ? { chest: [-0.08, 0, 0] } : tayP(-2.5, -0.1, 0.1, -0.2)], [1.2, type === 'r' ? { chest: [-0.05, 0, 0] } : tayP(-2.4, -0.1, 0.05, -0.2)]] },
