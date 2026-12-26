@@ -37,7 +37,8 @@ python3 -c "from commentary.claude_client import spent_usd as s;print('export CO
 5. Dựng, chấm, đóng gói: `python -m season01.run --ep <TẬP> --workers 4` (chạy nền, ghi log vào `work/season03/`). Mỗi lúc một tập.
 6. Đạt QA (mọi mục từ 7 trở lên): xem bằng mắt thumbnail và vài khung phim, rồi gửi phim trong chính phiên của nhóm bằng SendUserFile (tệp gửi ghi trong
    manifest, một tệp cho cả ván). Không đạt: để `REVIEW`, không gửi, báo phiên gốc điểm và lý do, làm tập kế.
-7. Commit CHỈ: `seo/season03/<TẬP>/`, `evidence/season03/<TẬP>.json`, `evidence/analysis/<VÁN>.json`, `evidence/qa/<TẬP>_v3.json`,
+7. Soát xong kịch bản nào thì chép `work/episodes/<TẬP>/script.json` vào `evidence/season03/scripts/<TẬP>.json` và đẩy ngay (đã tốn tiền API, máy có thể bị thu hồi).
+   Commit CHỈ: `evidence/season03/scripts/<TẬP>.json`, `seo/season03/<TẬP>/`, `evidence/season03/<TẬP>.json`, `evidence/analysis/<VÁN>.json`, `evidence/qa/<TẬP>_v3.json`,
    `evidence/benchmarks/<TẬP>_v3_render.json`, và `evidence/season03/ledgers/<NHÓM>.jsonl`
    (`tail -n +$(( $(cat work/season03/n0) + 1 )) evidence/api_cost_ledger.jsonl`). Đẩy lên nhánh của nhóm; phiên gốc gộp.
    Không commit `evidence/api_cost_ledger.jsonl`, mã nguồn, AGENTS.md, CHECKPOINT.md, MP4, WAV.
