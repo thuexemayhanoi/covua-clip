@@ -298,7 +298,7 @@ function vatLieu(color) {
     const kim = s === 'trim' || s === 'blade', toi = s === 'slit' || s === 'glow';
     m[s] = new THREE.MeshStandardMaterial({ color: MAU[color][s], metalness: toi ? 0 : kim ? 0.75 : color === 'w' ? 0.5 : 0.8, roughness: toi ? 0.9 : kim ? 0.26 : color === 'w' ? 0.27 : 0.32,
       envMapIntensity: toi ? 0 : kim ? 1.8 : color === 'w' ? 1.7 : 3.6, side: s === 'cape' || s === 'trim' ? THREE.DoubleSide : THREE.FrontSide });
-    if (s === 'blade') { m[s].emissive.set(MAU[color].blade); m[s].emissiveIntensity = 0.35; }
+    if (s === 'blade') { m[s].emissive.set(MAU[color].blade); m[s].emissiveIntensity = 0.7; }
     if (s === 'trim') { m[s].emissive.set(MAU[color].trim); m[s].emissiveIntensity = 0.16; }   // mặt phẳng của thập tự không tối đen khi phản chiếu nền
     m[s].userData.baseEmissive = m[s].emissive.clone();
     if (!toi && !kim) ren(m[s]);
@@ -330,7 +330,7 @@ export function buildSteel(type, color) {
 }
 
 // k: 0 = cất, 1 = rút hẳn ra khỏi tay áo
-export function rutVuKhi(ch, k) { if (!ch.vuKhi) return; ch.vuKhi.visible = k > 0.02; ch.vuKhi.scale.setScalar(Math.max(0.02, 1.9 * k)); }
+export function rutVuKhi(ch, k) { if (!ch.vuKhi) return; ch.vuKhi.visible = k > 0.02; ch.vuKhi.scale.setScalar(Math.max(0.02, ({ r: 1.7, b: 2 }[ch.type] ?? 2.5) * k)); }   // đầu húc của Xe giữ nhỏ để không che nạn nhân
 
 // Một quân đứng yên gộp thành một khối tô màu theo đỉnh, để nhân bản thành cả đạo quân ở xa (InstancedMesh). gian: gộp đỉnh theo ô lưới cho nhẹ.
 export function khoiThep(type, color, gian = 0.03) {

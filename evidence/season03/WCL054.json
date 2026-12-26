@@ -1,0 +1,57 @@
+{
+ "ep": "WCL054",
+ "game": "RSFSR1958_POLNEZ",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T13:01:07Z",
+   "finished_utc": "2026-12-26T13:01:07Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "22a07b2adea58f3862cf9aca32e9b6ca15a9519ebdfb0536e10544e6c5bfc4ec",
+    "moves_sha256": "95dbfd8ab2394d016645bc859d44bb2e7587fe7c6d1be1bebec11dcc10dc9dac",
+    "plies": 66,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/players/Polugaevsky.zip",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/GrandNf.pgn",
+      "status": "identical",
+      "common_plies": 66
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/gm1931_part1.pgn",
+      "status": "identical",
+      "common_plies": 66
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "1r4k1/p5bp/2n5/K2p4/P5p1/1P1n1rP1/1B2N2R/R2Q4 w - - 4 34",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 200.2
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T13:01:07Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-26T13:01:07Z",
+ "updated_utc": "2026-12-26T13:01:07Z"
+}

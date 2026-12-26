@@ -161,3 +161,9 @@ def test_old_layout_is_planned_again_only_before_the_render(monkeypatch):
     assert not R.reopen_edited_script(st(R.plan_sig()))
     assert R.reopen_edited_script(st("old"))
     assert not R.reopen_edited_script(st("old", render={"done": True}))
+
+
+def test_reuse_keeps_only_segments_without_captures():
+    from cinematic_engine.reuse_segments import keep
+    plan = {"fps": 30, "plies": [{"t0": 20.0, "t1": 24.0, "capture": {"id": "x"}}, {"t0": 40.0, "t1": 43.0}]}
+    assert [keep(plan, i, 240) for i in range(6)] == [True, True, False, False, True, True]   # đoạn 8 giây; đoạn 3 còn 0,9 giây sau cú ăn
