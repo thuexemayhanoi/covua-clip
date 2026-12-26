@@ -1,7 +1,7 @@
 {
  "ep": "WCL063",
  "game": "NOR2025_GUKCAR",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:02:28Z",
@@ -89,10 +89,65 @@
   },
   "render": {
    "started_utc": "2026-12-26T17:54:52Z",
-   "done": false
+   "finished_utc": "2026-12-26T20:02:41Z",
+   "wall_s": 7669.0,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL063/WCL063_MASTER_1080p.mp4",
+    "battle_wall_s": 5911.0,
+    "ui_wall_s": 1020.7,
+    "composite_wall_s": 553.4,
+    "bytes": 400677903,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-26T20:02:41Z",
+   "finished_utc": "2026-12-26T20:28:37Z",
+   "wall_s": 1555.4,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 7.83,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL063_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 7,
+     "combat": 7,
+     "camera": 7.5,
+     "lighting": 7.5,
+     "match_info": 7.5,
+     "composition": 8,
+     "mobile": 7,
+     "commentary": 7.5,
+     "sound": 10.0,
+     "voice": 8.0,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 7,
+     "editing": 7.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-26T20:28:37Z",
+   "finished_utc": "2026-12-26T20:49:28Z",
+   "wall_s": 1251.7,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL063",
+    "duration_s": 1549.93,
+    "files": 18,
+    "master_sha256": "1dd0be7e19ce3db2b985a9c57751329a597d837b6afccf470542205b04538a35",
+    "chapters": 11,
+    "seo_title": "Gukesh vs Carlsen Norway Chess 2025: Khai cuộc Tây Ban Nha và thời khắc quyết định"
+   }
   }
  },
  "created_utc": "2026-12-26T09:02:28Z",
- "updated_utc": "2026-12-26T17:54:52Z",
- "review_reason": "QA FAIL: combat 6.5, sound 9.25"
+ "updated_utc": "2026-12-26T20:49:28Z",
+ "review_reason": "QA FAIL: combat 6.5, sound 9.25",
+ "copyright": "PENDING_MARK"
 }
