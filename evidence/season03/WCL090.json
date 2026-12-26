@@ -1,0 +1,57 @@
+{
+ "ep": "WCL090",
+ "game": "STP1914_LASCAP",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T20:15:13Z",
+   "finished_utc": "2026-12-26T20:15:13Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "16d1e78fe255a7d013cf3ae70bb5914e6c7ce519d492f7eb8154c4e0578ed7a9",
+    "moves_sha256": "8772abb0ac4ff86538fcc1f7eb3042bd45e36e5a1eac24bf440cd744b375a829",
+    "plies": 83,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/events/StPetersburg1914.pgn",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/ChessNostalgia.com/1901-1920.pgn",
+      "status": "identical",
+      "common_plies": 83
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/gm1834.pgn",
+      "status": "identical",
+      "common_plies": 83
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "R1bk1r2/7R/2p2p2/1pNnpPp1/1P4P1/6K1/2P5/8 b - - 7 42",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 125.9
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T20:15:13Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-26T20:15:13Z",
+ "updated_utc": "2026-12-26T20:15:13Z"
+}
