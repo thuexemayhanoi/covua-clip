@@ -1,0 +1,57 @@
+{
+ "ep": "WCL100",
+ "game": "STP1895_LASPIL",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T20:52:07Z",
+   "finished_utc": "2026-12-26T20:52:07Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "f66b4fd9fb4bf941f4f173144e2ca8640cb4c1abc8ece3c81253fbe8d0cf7120",
+    "moves_sha256": "674854b8a6fb2fe9922409e8389caa489cf29f25bf2831f889be76d9dcb1143c",
+    "plies": 66,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/events/StPetersburg1895.pgn",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/GrandMb.pgn",
+      "status": "identical",
+      "common_plies": 66
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/gm1834.pgn",
+      "status": "identical",
+      "common_plies": 66
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "4r1k1/ppp3p1/8/7p/2P2p2/5P1P/PB1K1bnN/R7 w - - 0 34",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 131.5
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T20:52:07Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-26T20:52:07Z",
+ "updated_utc": "2026-12-26T20:52:07Z"
+}

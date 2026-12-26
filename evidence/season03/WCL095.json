@@ -1,0 +1,125 @@
+{
+ "ep": "WCL095",
+ "game": "SANR1930_ALENIM",
+ "status": "VOICE_READY",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T20:31:37Z",
+   "finished_utc": "2026-12-26T20:31:37Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "3bed37d7d1ca4b52423f1892646083300f6884d4bf90ce36babd6ef18961f858",
+    "moves_sha256": "2c31f2f5a30e1bdb45d96ac13124250c661ce3430a169342e9fafed4cd36eb70",
+    "plies": 63,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/events/SanRemo1930.pgn",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/ChessNostalgia.com/1921-1940.pgn",
+      "status": "identical",
+      "common_plies": 63
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/GrandMb.pgn",
+      "status": "identical",
+      "common_plies": 63
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "2rk4/p1rqn3/P1n1p1p1/3pPp1p/BP1P1P1P/2R2NP1/2R4K/2Q5 b - - 0 32",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 136.0
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T20:31:37Z",
+   "finished_utc": "2026-12-26T20:52:06Z",
+   "wall_s": 1228.4,
+   "done": true,
+   "result": {
+    "duration_s": 1001.36,
+    "lines": 156,
+    "words": 2786,
+    "extended": [
+     {
+      "deficit_s": 185.7,
+      "asked_words": 875,
+      "plies": [
+       6,
+       11,
+       12,
+       13,
+       16,
+       20,
+       26,
+       28,
+       29,
+       30,
+       31,
+       33,
+       37,
+       38,
+       41,
+       47,
+       53,
+       55,
+       57
+      ],
+      "added_lines": 26,
+      "dropped_lines": 0,
+      "model": "claude-opus-5-5",
+      "cost_usd": 0.235802,
+      "cached": false
+     }
+    ],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.2305668,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      13,
+      33,
+      55
+     ],
+     "target_s": 1114.0,
+     "nonspeech_s": 258.0,
+     "target_words": 3840,
+     "planned_s": 1001.36
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 63,
+     "duration": 1001.36,
+     "battle_shots": 1,
+     "arrows": 9
+    }
+   },
+   "lines_sha": "15e46898a9414e65",
+   "plan_sig": "a3b4158292f1af38"
+  }
+ },
+ "created_utc": "2026-12-26T20:31:37Z",
+ "updated_utc": "2026-12-26T20:52:06Z"
+}
