@@ -8,8 +8,7 @@
   "legal": 50,
   "result_consistent": 50,
   "verification_levels": {
-   "two_sources_identical": 43,
-   "single_source": 7
+   "two_sources_identical": 50
   },
   "facts_total": 284,
   "facts_verified": 284,
@@ -130,8 +129,14 @@
    "pgn_path": "chess_database/season03/pgn/HIST_IMMORTAL.pgn",
    "pgn_sha256": "a6a1e4d0c42d52a3276322a625b4947cbefe13836949f2f02633858bbe6b8575",
    "primary_source": "https://www.pgnmentor.com/events/London1851.pgn",
-   "cross_checks": [],
-   "verification_level": "single_source",
+   "cross_checks": [
+    {
+     "source": "https://en.wikipedia.org/w/index.php?title=Immortal_Game&oldid=1392549332",
+     "status": "identical",
+     "common_plies": 45
+    }
+   ],
+   "verification_level": "two_sources_identical",
    "legality": {
     "legal": true,
     "errors": [],
@@ -899,8 +904,14 @@
    "pgn_path": "chess_database/season03/pgn/DORT2010_LEPON.pgn",
    "pgn_sha256": "fe701eacb0ae83a42b170719e232a22e9c0285058fcc0aa128633739035a02ce",
    "primary_source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/gm1981_part6.pgn",
-   "cross_checks": [],
-   "verification_level": "single_source",
+   "cross_checks": [
+    {
+     "source": "http://en.chessbase.com/portals/4/files/news/2010/events/games/dort10.pgn",
+     "status": "identical",
+     "common_plies": 104
+    }
+   ],
+   "verification_level": "two_sources_identical",
    "legality": {
     "legal": true,
     "errors": [],
@@ -978,8 +989,14 @@
    "pgn_path": "chess_database/season03/pgn/HAST1895_STEBAR.pgn",
    "pgn_sha256": "2514abbb0b68c17b4772107bc96ab2ed24f8c71727cd49533f1e1e92c42b541b",
    "primary_source": "https://www.pgnmentor.com/events/Hastings1895.pgn",
-   "cross_checks": [],
-   "verification_level": "single_source",
+   "cross_checks": [
+    {
+     "source": "https://www.chesshistory.com/winter/extra/steinitzvonbardeleben.html",
+     "status": "identical",
+     "common_plies": 49
+    }
+   ],
+   "verification_level": "two_sources_identical",
    "legality": {
     "legal": true,
     "errors": [],
@@ -1584,8 +1601,14 @@
    "pgn_path": "chess_database/season03/pgn/LODZ1907_ROTRUB.pgn",
    "pgn_sha256": "80e8088723577af944e5f98b25b8b9b6f4519888738ae0d0ab8c2e17f6101101",
    "primary_source": "https://www.pgnmentor.com/events/Lodz1907.pgn",
-   "cross_checks": [],
-   "verification_level": "single_source",
+   "cross_checks": [
+    {
+     "source": "https://en.wikipedia.org/w/index.php?title=Rotlewi_versus_Rubinstein&oldid=1356335921",
+     "status": "identical",
+     "common_plies": 50
+    }
+   ],
+   "verification_level": "two_sources_identical",
    "legality": {
     "legal": true,
     "errors": [],
@@ -1663,14 +1686,20 @@
    "white": "Stepan Levitsky",
    "black": "Frank Marshall",
    "result": "0-1",
-   "eco": "B40",
+   "eco": "C10",
    "plies": 46,
-   "moves_sha256": "b80b1d5043e3836f1e06d0832b733983450d255787306e32a93d95d6a00d4ea1",
+   "moves_sha256": "bbbdba5ad5e3a492fe1af3afe01ed5c3ed5d9c5313957020c3c921626973f898",
    "pgn_path": "chess_database/season03/pgn/BRES1912_LEVMAR.pgn",
-   "pgn_sha256": "f02054d2a9dcce53e5e865f5283f3ce99c6fc7c9ca9b37f48fcc15f77824dca3",
-   "primary_source": "https://www.pgnmentor.com/events/Breslau1912.pgn",
-   "cross_checks": [],
-   "verification_level": "single_source",
+   "pgn_sha256": "1fbe544eda0fc4e56afa59c4bf825879f9aa713e3acb7a86adba9f2a08d7c03a",
+   "primary_source": "https://en.wikipedia.org/w/index.php?title=Levitsky_versus_Marshall&oldid=1387494301",
+   "cross_checks": [
+    {
+     "source": "http://www.chessage.com/books/chess-swindles/levitsky-vs-marshall-1912",
+     "status": "identical",
+     "common_plies": 46
+    }
+   ],
+   "verification_level": "two_sources_identical",
    "legality": {
     "legal": true,
     "errors": [],
@@ -1724,12 +1753,12 @@
     },
     {
      "vi": "Có nguồn ghi thêm hai nước nữa sau nước Hậu của Marshall; video dùng bản dừng ở nước Hậu ấy.",
-     "evidence": "Có nguồn ghi thêm 2 ply sau 23...Qg3.",
+     "evidence": "Có nguồn ghi thêm 2 ply sau 23...Qg3; pgnmentor ghi thứ tự 1.e4 e6 2.d4. Dùng thứ tự 1.d4 e6 2.e4 trong sách của Marshall.",
      "verified": true,
      "source": "chess_database/season03/games.json"
     }
    ],
-   "record_note": "Có nguồn ghi thêm 2 ply sau 23...Qg3.",
+   "record_note": "Có nguồn ghi thêm 2 ply sau 23...Qg3; pgnmentor ghi thứ tự 1.e4 e6 2.d4. Dùng thứ tự 1.d4 e6 2.e4 trong sách của Marshall.",
    "license": "Game score (moves, players, result, event, round) is a factual record. Taken from a free PGN download; source annotations, comments and variations were removed. No commentary, images or audio from the source are used."
   },
   {
@@ -2010,8 +2039,14 @@
    "pgn_path": "chess_database/season03/pgn/DORT2010_LEKLE.pgn",
    "pgn_sha256": "5d9a781159b747aa4e06a8cf6b9b80c96ff0297d8bf3ebbedc183309beee4277",
    "primary_source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/gm1981_part2.pgn",
-   "cross_checks": [],
-   "verification_level": "single_source",
+   "cross_checks": [
+    {
+     "source": "http://en.chessbase.com/portals/4/files/news/2010/events/games/dort10.pgn",
+     "status": "identical",
+     "common_plies": 118
+    }
+   ],
+   "verification_level": "two_sources_identical",
    "legality": {
     "legal": true,
     "errors": [],
@@ -3255,8 +3290,14 @@
    "pgn_path": "chess_database/season03/pgn/HIST_LASKER_THOMAS.pgn",
    "pgn_sha256": "25c5ae40a39cb318861f59524fde1c473f51437dcda282d46ed6ba64302848ea",
    "primary_source": "https://en.wikipedia.org/wiki/Edward_Lasker",
-   "cross_checks": [],
-   "verification_level": "single_source",
+   "cross_checks": [
+    {
+     "source": "https://www.chesshistory.com/winter/extra/laskerthomas.html",
+     "status": "identical",
+     "common_plies": 35
+    }
+   ],
+   "verification_level": "two_sources_identical",
    "legality": {
     "legal": true,
     "errors": [],

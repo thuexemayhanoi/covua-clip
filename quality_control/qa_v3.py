@@ -492,6 +492,8 @@ JUDGE_LAYOUT_32 = (JUDGE_SYSTEM[JUDGE_SYSTEM.index("Bố cục: "):JUDGE_SYSTEM.
                    "Bố cục: trái 30% bàn cờ 2D nhỏ đi theo từng nước, tên hai kỳ thủ ở trên và dưới; giữa 45% bàn cờ 3D với quân "
                    "tượng thép trung cổ, máy đặt cao đứng yên, luôn thấy trọn 8x8 (Trắng ở dưới); phải 25% thông tin trận và phân "
                    "tích Stockfish; dưới 12% phụ đề. ")
+# the same factual description for plans with the capture close-up; scale and frame sampling are unchanged
+JUDGE_CLOSE_UP = ("dưới 12% phụ đề. ", "dưới 12% phụ đề. Lúc ăn quân, góc dưới cột phải có một ô cận cảnh chiếu chính pha đánh đó, thay chỗ biểu đồ. ")
 CAT_HELP_32 = {"camera": "máy quay 3D: góc bàn cờ đứng yên, thấy rõ thế cờ, quân có bị che không"}
 JUDGE_SCHEMA = {
     "type": "object",
@@ -555,6 +557,8 @@ def judge(video: Path, ep_id: str, tl: dict, battle: dict, window: tuple[float, 
                       if s["t1"] > w0 and s["t0"] < w1)
     steel = isinstance(battle.get("boardView"), dict)
     system = JUDGE_SYSTEM.replace(*JUDGE_LAYOUT_32) if steel else JUDGE_SYSTEM
+    if steel and (battle.get("canCanh") or {}).get("cua"):
+        system = system.replace(*JUDGE_CLOSE_UP)
     cats = {**CAT_HELP, **CAT_HELP_32} if steel else CAT_HELP
     content: list = [{"type": "text", "text": "Hạng mục cần chấm:\n" + "\n".join(f"- {k}: {v}" for k, v in cats.items())}]
     for i, (kind, t, f) in enumerate(frames):
@@ -568,7 +572,7 @@ def judge(video: Path, ep_id: str, tl: dict, battle: dict, window: tuple[float, 
     content.append({"type": "text", "text": f"Lời bình tiếng Việt (đọc bằng TTS, hiện làm phụ đề):\n{text}\n\n"
                                             f"Danh sách cảnh máy quay 3D:\n{shots}\n\n{pacing}Chấm từng hạng mục."})
     try:
-        data, r = cc.ask_json("vision_qa_v3", system, content, JUDGE_SCHEMA, max_tokens=16000, effort="medium",
+        data, r = cc.ask_json("vision_qa_v3", system, content, JUDGE_SCHEMA, max_tokens=26000, effort="medium",
                               label=f"vision_qa_v3:{ep_id}" + (f":w{round(w0)}" if window else ""))
     except (cc.ApiUnavailable, cc.BudgetExceeded, cc.Truncated) as e:
         return {"skipped": str(e)[:200]}

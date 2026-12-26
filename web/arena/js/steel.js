@@ -222,6 +222,45 @@ const DUNG = {
   },
 };
 
+// Bàn đấu (không phải mở màn): thêm dấu nhận quân đọc được ở cỡ 45 điểm ảnh. QA WCL059: Vua và Hậu khó phân biệt, Tốt hai bên cùng hình.
+const THEM = {
+  k(R) {                                                         // thập tự to và dày, hai đầu loe
+    R.box('trim', 'head', [0, 1.175, 0], [0.08, 0.26, 0.07]); R.box('trim', 'head', [0, 1.2, 0], [0.25, 0.078, 0.07]);
+    for (const a of [-1, 1]) R.box('trim', 'head', [0.128 * a, 1.2, 0], [0.036, 0.12, 0.075]);
+    R.box('trim', 'head', [0, 1.305, 0], [0.12, 0.036, 0.075]);
+  },
+  q(R) {                                                         // vương miện xoè rộng: bảy tia dài, đầu tia là ngọc
+    const y = 0.93; R.torus('trim', 'head', [0, y, 0], 0.152, 0.024, { seg: 34, rot: [PI / 2, 0, 0] });
+    for (let i = 0; i < 7; i++) {
+      const a = i / 7 * 2 * PI, d = V(Math.sin(a) * 0.5, 1, Math.cos(a) * 0.5).normalize(), q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d);
+      R.dat('trim', new THREE.ConeGeometry(0.05, 0.2, 8).applyQuaternion(q).translate(Math.sin(a) * 0.185, y + 0.085, Math.cos(a) * 0.185), 'head');
+      R.ball('ngoc', 'head', [Math.sin(a) * 0.228, y + 0.178, Math.cos(a) * 0.228], 0.024, { seg: 10 });
+    }
+    R.khan(0.7, 0.1, 0.575, 0.235, 0.04);
+  },
+  r(R, color) {                                                  // tháp canh: hai vòng đai dày và răng thành bọc vàng, đọc ngay ra Xe từ trên cao
+    R.torus('trim', 'chest', [0, 0.885, 0], 0.246, 0.024, { seg: 38, rot: [PI / 2, 0, 0] });
+    for (let i = 0; i < 7; i++) { const a = PI / 2 + i / 7 * 2 * PI, w = PI / 7 * 0.62; R.dat('trim', khoiCung(0.2, 0.268, 0.045, a - w, a + w).translate(0, 1.062, 0), 'chest'); }
+    if (color === 'b') R.lathe('slit', 'chest', [[0.205, 0.972], [0, 0.972]], [0, 0, 0], { seg: 28 });   // lòng tháp tối: thấy rõ là tháp rỗng
+  },
+  b(R) {                                                         // mũ giám mục: chóp ngọc và thập tự nổi trước mũ
+    R.ball('trim', 'head', [0, 1.215, -0.05], 0.036, { seg: 12 });
+    R.box('trim', 'head', [0, 0.985, 0.142], [0.034, 0.17, 0.03]); R.box('trim', 'head', [0, 1.0, 0.142], [0.115, 0.034, 0.03]);
+  },
+  p(R, color) {
+    // khiên tròn trên tay trái, viền vàng, núm giữa
+    const M = new THREE.Matrix4().compose(V(0.2, 0.36, 0.2), new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.55, 0.55, 0)), V(1, 1, 1));
+    R.dat('primary', new THREE.SphereGeometry(0.2, 22, 8, 0, 2 * PI, 0, 0.75).rotateX(PI / 2).translate(0, 0, -0.146).applyMatrix4(M), 'forearm.L');
+    R.dat('trim', new THREE.TorusGeometry(0.136, 0.0165, 8, 26).applyMatrix4(M), 'forearm.L'); R.dat('trim', new THREE.SphereGeometry(0.034, 12, 8).translate(0, 0, 0.05).applyMatrix4(M), 'forearm.L');
+    if (color === 'w') {                                         // Trắng: mào lông chạy dọc đỉnh mũ
+      for (let i = 0; i < 9; i++) { const a = -0.75 + i / 8 * 2.35; R.ball('mane', 'head', [0, 0.665 + Math.cos(a) * 0.185, -Math.sin(a) * 0.185], 0.05, { scale: [0.62, 1.15, 1.15], seg: 9 }); }
+    } else {                                                     // Đen: mũ có hai sừng cong và chóp nhọn
+      for (const a of [-1, 1]) for (let i = 0; i < 7; i++) { const u = i / 6; R.ball('trim', 'head', [(0.135 + 0.115 * Math.sin(u * 1.5)) * a, 0.72 + 0.2 * u * u + 0.03 * u, 0], 0.04 * (1 - 0.72 * u), { seg: 9 }); }
+      R.dat('trim', new THREE.ConeGeometry(0.036, 0.16, 9).translate(0, 0.875, 0), 'head');
+    }
+  },
+};
+
 // ---------------------------------------------------------------- vũ khí trong tay phải: gốc ở nắm tay, lưỡi hướng lên +y
 function kiem(dai, rong, canCo, thep, vang) {
   const g = new THREE.Group(), L = new THREE.Shape(); L.moveTo(-rong, 0); L.lineTo(-rong * 0.8, dai * 0.84); L.lineTo(0, dai); L.lineTo(rong * 0.8, dai * 0.84); L.lineTo(rong, 0); L.closePath();
@@ -248,23 +287,29 @@ const VU_KHI = {
 const tayP = (tren, duoi, phi, z = 0) => ({ 'upperarm.R': [tren, 0, z], 'forearm.R': [duoi, 0, 0], 'hand.R': [phi - tren - duoi, 0, 0] });
 // thời điểm chạm (phần của cú đánh) khớp ATTACK_IMPACT trong cinematic_engine/broadcast.py: bàn 2D và tiếng động dùng số đó
 const CHAM = { p: 0.5, r: 0.52, b: 0.5, q: 0.5, k: 0.52, n: 0.55 };
-const danh = (type) => { const c = donGoc(type), I = CHAM[type]; return { ...c, impact: I, keys: c.keys.map(([t, ...k]) => [t <= 0.5 ? t * I / 0.5 : 1 - (1 - t) * (1 - I) / 0.5, ...k]) }; };
-const donGoc = (type) => {
+const danh = (type, moi) => { const c = donGoc(type, moi), I = CHAM[type]; return { ...c, impact: I, keys: c.keys.map(([t, ...k]) => [t <= 0.5 ? t * I / 0.5 : 1 - (1 - t) * (1 - I) / 0.5, ...k]) }; };
+// moi: thế đánh của bàn đấu (người đổ tới, lưỡi kiếm nằm ngang chĩa vào nạn nhân); mở màn 10 giây giữ thế đã duyệt
+const donGoc = (type, moi) => {
   if (type === 'r') return { name: 'huc', duration: 1, impact: 0.5, keys: [[0, {}], [0.3, { root: [-0.2, 0, 0] }, { root: [0, 0, -0.16] }], [0.5, { root: [0.2, 0, 0], chest: [0.06, 0, 0] }, { root: [0, 0, 0.3] }], [0.62, { root: [0.1, 0, 0] }, { root: [0, 0, 0.2] }], [1, {}, { root: [0, 0, 0] }]] };
   const manh = { p: 0.8, n: 1, b: 0.9, q: 0.8, k: 1.15 }[type];
-  const len = [0.28, { ...tayP(-2.1, -0.1, -0.75, -0.25), spine: [-0.14 * manh, -0.35, 0], root: [-0.06, 0, 0], 'upperarm.L': [-0.5, 0, 0.3], 'cape.1': [0.12, 0, 0] }, { root: [0, 0, -0.06] }];
-  const bo = [0.5, { ...tayP(-1.05, 0.55, 1.5, 0.1), spine: [0.3 * manh, 0.3, 0], root: [0.1, 0, 0], 'upperarm.L': [0.4, 0, 0.3], 'cape.1': [-0.3, 0, 0], head: [-0.1, 0, 0] }, { root: [0, 0, 0.24] }];
-  const giu = [0.66, { ...tayP(-0.85, 0.5, 1.75, 0.1), spine: [0.26 * manh, 0.25, 0], root: [0.07, 0, 0] }, { root: [0, 0, 0.2] }];
-  if (type !== 'q') return { name: 'bo_kiem', duration: 1, impact: 0.5, keys: [[0, {}], len, bo, giu, [1, {}, { root: [0, 0, 0] }]] };
+  const NGANG = 1.5 - 0.26 - 0.42 * manh;                          // người đổ tới bao nhiêu thì bàn tay ngửa lại bấy nhiêu: lưỡi kiếm luôn nằm ngang, chĩa vào nạn nhân
+  const len = moi ? [0.28, { ...tayP(-2.1, -0.1, -0.75, -0.25), spine: [-0.24 * manh, -0.45, 0], root: [-0.14, 0, 0], 'upperarm.L': [-0.5, 0, 0.3], 'cape.1': [0.12, 0, 0] }, { root: [0, 0, -0.06] }]
+    : [0.28, { ...tayP(-2.1, -0.1, -0.75, -0.25), spine: [-0.14 * manh, -0.35, 0], root: [-0.06, 0, 0], 'upperarm.L': [-0.5, 0, 0.3], 'cape.1': [0.12, 0, 0] }, { root: [0, 0, -0.06] }];
+  const bo = moi ? [0.5, { ...tayP(-1.8, 0.25, NGANG - 0.06, 0.1), spine: [0.42 * manh, 0.35, 0], root: [0.26, 0, 0], 'upperarm.L': [0.4, 0, 0.3], 'cape.1': [-0.3, 0, 0], head: [-0.1, 0, 0] }, { root: [0, 0, 0.24] }]
+    : [0.5, { ...tayP(-1.05, 0.55, 1.5, 0.1), spine: [0.3 * manh, 0.3, 0], root: [0.1, 0, 0], 'upperarm.L': [0.4, 0, 0.3], 'cape.1': [-0.3, 0, 0], head: [-0.1, 0, 0] }, { root: [0, 0, 0.24] }];
+  // bàn đấu: lưỡi kiếm quét hẳn qua phía bên kia rồi giữ lại, từ trên nhìn xuống thấy trọn thanh kiếm bên cạnh người, không khuất trong khối hai quân (QA WCL052 6,8)
+  const giu = moi ? [0.6, { ...tayP(-1.75, 0.25, NGANG + 0.02, 0.1), spine: [0.4 * manh, 0.62, 0], root: [0.22, 0, 0], head: [-0.1, -0.3, 0], 'upperarm.L': [0.5, 0, 0.5], 'cape.1': [-0.35, 0, 0] }, { root: [0, 0, 0.2] }]
+    : [0.66, { ...tayP(-0.85, 0.5, 1.75, 0.1), spine: [0.26 * manh, 0.25, 0], root: [0.07, 0, 0] }, { root: [0, 0, 0.2] }];
+  if (type !== 'q') return { name: 'bo_kiem', duration: 1, impact: 0.5, keys: [[0, {}], len, bo, giu, ...(moi ? [[0.84, giu[1], giu[2]]] : []), [1, {}, { root: [0, 0, 0] }]] };
   // Hậu: hai nhát nhanh, nhát sau quật ngược lên
   return { name: 'hai_nhat', duration: 1, impact: 0.5, keys: [[0, {}], len, bo, [0.6, { ...tayP(-0.6, 0.4, 2.0, 0.5), spine: [0.1, 0.5, 0] }, { root: [0, 0, 0.16] }], [0.72, { ...tayP(-1.5, 0.3, 1.1, -0.5), spine: [0.16, -0.45, 0] }, { root: [0, 0, 0.26] }], [1, {}, { root: [0, 0, 0] }]] };
 };
 const buoc = (type, k) => type === 'r'
   ? { name: 'lan', duration: 1, loop: true, keys: [0, 0.25, 0.5, 0.75, 1].map((t, i) => [t, { root: [0.012 * (i % 2 ? 1 : -1), 0, 0] }, { root: [0, i % 2 ? 0.008 : 0, 0] }]) }
   : { name: 'buoc_tuong', duration: 1, loop: true, keys: [[0, {}, {}], [0.25, { root: [0.05 * k, 0, 0.085 * k], chest: [0, 0, -0.05 * k], 'upperarm.L': [-0.25, 0, 0], 'upperarm.R': [0.2, 0, 0], 'cape.1': [0.1 * k, 0, 0] }, { root: [0, 0.045 * k, 0] }], [0.5, {}, {}], [0.75, { root: [0.05 * k, 0, -0.085 * k], chest: [0, 0, 0.05 * k], 'upperarm.L': [0.2, 0, 0], 'upperarm.R': [-0.25, 0, 0], 'cape.1': [0.1 * k, 0, 0] }, { root: [0, 0.045 * k, 0] }], [1, {}, {}]] };
-const dongTac = (type) => ({
+const dongTac = (type, moi) => ({
   idle: { name: 'dung', duration: 4, loop: true, keys: [[0, {}], [1.3, { chest: [0.018, 0, 0], head: [0, 0.06, 0], 'cape.1': [0.03, 0, 0] }], [2.7, { chest: [-0.006, 0, 0], head: [0.02, -0.06, 0] }], [4, {}]] },
-  walk: buoc(type, 1), run: buoc(type, 1.25), attack: danh(type),
+  walk: buoc(type, 1), run: buoc(type, 1.25), attack: danh(type, moi),
   leap: { name: 'chom', duration: 1, keys: [[0, {}], [0.22, { root: [-0.42, 0, 0], head: [-0.12, 0, 0], 'upperarm.R': [-0.8, 0, 0], 'upperarm.L': [-0.8, 0, 0] }], [0.5, { root: [-0.05, 0, 0], head: [0.1, 0, 0] }], [0.8, { root: [0.26, 0, 0], head: [0.12, 0, 0] }], [1, {}]] },
   react: { name: 'trung_don', duration: 0.6, keys: [[0, {}], [0.15, { chest: [-0.35, 0, 0], head: [-0.3, 0, 0], 'upperarm.L': [-1.3, 0, 0.7], 'upperarm.R': [-1.3, 0, -0.7] }], [0.6, { chest: [-0.25, 0, 0], 'upperarm.L': [-1.0, 0, 0.6], 'upperarm.R': [-1.0, 0, -0.6] }]] },
   defeat: { name: 'nga', duration: 1, keys: [[0, { chest: [-0.25, 0, 0], 'upperarm.L': [-1.0, 0, 0.6], 'upperarm.R': [-1.0, 0, -0.6] }], [1, { chest: [-0.1, 0, 0], head: [-0.2, 0, 0] }]] },
@@ -282,12 +327,21 @@ const MAU = {
   w: { primary: 0xe2d6bf, cape: 0xcdbd9e, mane: 0xd2bf98, trim: 0xf2bd52, slit: 0x080504, glow: 0xffe2a0, blade: 0xe6ecf4 },
   b: { primary: 0x6c5648, cape: 0x5c463a, mane: 0x544034, trim: 0xe0a24a, slit: 0x030202, glow: 0xffc060, blade: 0xd4dce8 },
 };
+// bàn đấu: Trắng là thép sáng lạnh, Đen là gang xanh đen; khăn vai của Vua đỏ thẫm, của Hậu tím, để nhận ra ngay trên bàn gỗ ấm
+const MAU2 = {
+  w: { primary: 0xe4e8ee, cape: 0xc3c9d3, mane: 0xb9c4d6, trim: 0xf5bb3c, blade: 0xf2f7ff, ngoc: 0xffffff },
+  b: { primary: 0x474c59, cape: 0x343945, mane: 0x2f3440, trim: 0xe58f3a, blade: 0xe4ecf8, ngoc: 0xffd27a },
+}, KHAN = { k: 0xb3152c, q: 0x7a35c4 };
+const SLOTS2 = ['primary', 'cape', 'mane', 'trim', 'slit', 'glow', 'ngoc'];
 const SLOTS = ['primary', 'cape', 'mane', 'trim', 'slit', 'glow'];
 // thép rèn: vết búa nhỏ trên mặt giáp, tính từ toạ độ gốc của quân nên không trôi khi quân cử động
 function ren(m) {
+  m.userData.nong = { value: new THREE.Vector4(0, 0.5, 0.2, 0) };   // chỗ trúng đòn nóng đỏ: x, y, z gốc và độ nóng (0 = nguội)
   m.onBeforeCompile = (s) => {
+    s.uniforms.uNong = m.userData.nong; s.uniforms.uVien = (m.userData.vien ||= { value: new THREE.Color(0, 0, 0) });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vGoc;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvGoc = position;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vGoc;')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vGoc; uniform vec4 uNong; uniform vec3 uVien;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 d = vGoc - uNong.xyz; float h = uNong.w * min(1.0, 1.35 * exp(-dot(d, d) * 48.0)); diffuseColor.rgb *= 1.0 - 0.92 * min(1.0, h); totalEmissiveRadiance += vec3(1.25, 0.24, 0.02) * h + vec3(0.6, 0.55, 0.2) * h * h * h * h; float w = 1.0 - abs(dot(normalize(normal), normalize(vViewPosition))); totalEmissiveRadiance += uVien * w * w * w; }')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n{ vec3 q = vGoc * 74.0; q += 1.3 * sin(q.yzx * 0.43); normal = normalize(normal + 0.034 * vec3(sin(q.x + 1.7 * cos(q.y)), sin(q.y + 1.9 * cos(q.z)), sin(q.z + 1.5 * cos(q.x)))); }');
   };
   m.customProgramCacheKey = () => 'thep-ren';
@@ -308,6 +362,17 @@ function vatLieu(color) {
   return m;
 }
 
+function vatLieu2(type, color) {
+  const m = vatLieu(color), M = MAU2[color];
+  m.ngoc = m.trim.clone(); m.ngoc.userData = { baseEmissive: new THREE.Color(M.ngoc) }; m.ngoc.emissive.set(M.ngoc); m.ngoc.emissiveIntensity = 0.35;
+  for (const s of ['primary', 'cape', 'mane', 'trim', 'blade', 'ngoc']) m[s].color.set(M[s]);
+  for (const s of ['primary', 'mane', 'cape']) m[s].userData.vien = { value: color === 'w' ? new THREE.Color(0.1, 0.12, 0.16) : new THREE.Color(0.62, 0.78, 1.1) };   // viền sáng lạnh tách quân đen khỏi ô gỗ tối
+  for (const s of ['primary', 'mane']) Object.assign(m[s], color === 'w' ? { metalness: 0.9, roughness: 0.2, envMapIntensity: 2.3 } : { metalness: 0.9, roughness: 0.24, envMapIntensity: 3.4 });
+  if (KHAN[type]) { m.cape.color.set(KHAN[type]); Object.assign(m.cape, { metalness: 0.1, roughness: 0.55, envMapIntensity: 0.8 }); m.cape.emissive.set(KHAN[type]); m.cape.emissiveIntensity = 0.22; m.cape.userData.baseEmissive = m.cape.emissive.clone(); }
+  m.trim.emissive.set(M.trim); m.trim.userData.baseEmissive = m.trim.emissive.clone();
+  m.cloth = m.primary; return m;
+}
+
 export const CAO = { k: 1.26, q: 1.12, b: 1.21, n: 1.15, r: 1.06, p: 0.86 };
 // ngả người ra sau một chút: nhìn từ máy đặt cao vẫn thấy khe mắt dưới vành mũ
 const NGA = { k: { chest: [-0.1, 0, 0], head: [-0.2, 0, 0] }, q: { chest: [-0.08, 0, 0], head: [-0.22, 0, 0] }, b: { chest: [-0.08, 0, 0], head: [-0.2, 0, 0] }, n: { chest: [-0.05, 0, 0] }, r: { chest: [-0.16, 0, 0] }, p: { chest: [-0.08, 0, 0], head: [-0.2, 0, 0] } };
@@ -315,22 +380,25 @@ const NGA = { k: { chest: [-0.1, 0, 0], head: [-0.2, 0, 0] }, q: { chest: [-0.08
 const CO_LOAI = { p: 0.86, n: 1.02, b: 1.02, r: 1.03, q: 1.05, k: 1.09 }, DAU = { p: 1.05, n: 1.2, b: 1.2, r: 1, q: 1.3, k: 1.24 };
 const CO = 1.1;                                                  // cỡ quân trên ô cờ: đế rộng khoảng 0,81 ô
 const KHO = {};
-export function buildSteel(type, color) {
-  const kho = (KHO[type] ||= (() => { const R = new Tuong(type); DUNG[type](R); return R; })());
-  const materials = vatLieu(color), skeleton = kho.buildSkeleton(), mesh = kho.buildMesh(skeleton, materials, SLOTS), meshes = [mesh];
+// moi: bộ dấu nhận quân và màu thép của bàn đấu; mở màn 10 giây vẫn dùng bản đã duyệt
+export function buildSteel(type, color, moi = false) {
+  const kho = (KHO[moi ? type + color : type] ||= (() => { const R = new Tuong(type); DUNG[type](R); if (moi) THEM[type]?.(R, color); return R; })());
+  const materials = moi ? vatLieu2(type, color) : vatLieu(color), skeleton = kho.buildSkeleton(), mesh = kho.buildMesh(skeleton, materials, moi ? SLOTS2 : SLOTS), meshes = [mesh];
   const object = new THREE.Group(), holder = new THREE.Group(); object.name = color + type; object.add(holder);
   const khung = new THREE.Group(); khung.scale.setScalar(CO * CO_LOAI[type]); khung.add(skeleton.bones[0], mesh); holder.add(khung);
   const bones = Object.fromEntries(skeleton.bones.map((b) => [b.name, b])), rest = Object.fromEntries(skeleton.bones.map((b) => [b.name, b.position.clone()]));
   bones.head.scale.setScalar(DAU[type]);
   let vuKhi = null;
   if (VU_KHI[type]) { vuKhi = VU_KHI[type](materials.blade, materials.trim); vuKhi.visible = false; vuKhi.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; meshes.push(o); } }); (type === 'r' ? bones.chest : bones['hand.R']).add(vuKhi); }
-  return { object, holder, skeleton, bones, rest, meshes, materials, net: null, scale: CO, type, color, thep: true, height: CAO[type] * CO * CO_LOAI[type], stance: NGA[type], clips: dongTac(type), offK: 1, stride: 1, vuKhi, sangTan: 0.22,   // tan đi mà vẫn giữ màu thép
+  return { object, holder, skeleton, bones, rest, meshes, materials, net: null, scale: CO, type, color, thep: true, height: CAO[type] * CO * CO_LOAI[type], stance: NGA[type], clips: dongTac(type, moi), offK: 1, stride: 1, vuKhi, sangTan: 0.22,   // tan đi mà vẫn giữ màu thép
    
     stats: [{ triangles: Math.round(kho.tris), vertices: mesh.geometry.attributes.position.count }] };
 }
 
 // k: 0 = cất, 1 = rút hẳn ra khỏi tay áo
-export function rutVuKhi(ch, k) { if (!ch.vuKhi) return; ch.vuKhi.visible = k > 0.02; ch.vuKhi.scale.setScalar(Math.max(0.02, ({ r: 1.7, b: 2 }[ch.type] ?? 2.5) * k)); }   // đầu húc của Xe giữ nhỏ để không che nạn nhân
+// co: độ lớn riêng của bàn đấu (quân đã to lên lúc đánh); mở màn 10 giây giữ cỡ đã duyệt
+export const CO_VU_KHI = { r: 1.4, b: 1.45, p: 2.5, n: 1.9, q: 1.9, k: 1.9 };
+export function rutVuKhi(ch, k, co = { r: 1.7, b: 2 }[ch.type] ?? 2.5) { if (!ch.vuKhi) return; ch.vuKhi.visible = k > 0.02; ch.vuKhi.scale.setScalar(Math.max(0.02, co * k)); }   // đầu húc của Xe giữ nhỏ để không che nạn nhân
 
 // Một quân đứng yên gộp thành một khối tô màu theo đỉnh, để nhân bản thành cả đạo quân ở xa (InstancedMesh). gian: gộp đỉnh theo ô lưới cho nhẹ.
 export function khoiThep(type, color, gian = 0.03) {

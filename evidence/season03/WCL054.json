@@ -1,7 +1,7 @@
 {
  "ep": "WCL054",
  "game": "RSFSR1958_POLNEZ",
- "status": "VERIFIED",
+ "status": "VOICE_READY",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T13:01:07Z",
@@ -49,9 +49,46 @@
   },
   "script": {
    "started_utc": "2026-12-26T13:01:07Z",
-   "done": false
+   "finished_utc": "2026-12-26T13:35:19Z",
+   "wall_s": 2052.1,
+   "done": true,
+   "result": {
+    "duration_s": 1106.675,
+    "lines": 201,
+    "words": 3034,
+    "extended": [],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.393813,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      33,
+      42,
+      50
+     ],
+     "target_s": 1138.0,
+     "nonspeech_s": 297.1,
+     "target_words": 3771,
+     "planned_s": 1106.675
+    },
+    "dropped_lines": 1,
+    "built": {
+     "events": 66,
+     "duration": 1106.675,
+     "battle_shots": 1,
+     "arrows": 10
+    }
+   },
+   "lines_sha": "afd52a2a892c0409",
+   "plan_sig": "06ae8f932bdcf464"
   }
  },
  "created_utc": "2026-12-26T13:01:07Z",
- "updated_utc": "2026-12-26T13:01:07Z"
+ "updated_utc": "2026-12-26T13:35:19Z"
 }

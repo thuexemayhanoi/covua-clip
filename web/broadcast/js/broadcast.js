@@ -562,7 +562,10 @@ function eventBlock(g, x, y, w) {
   if (S.L.names) {   // V3.2: tên giải to, tối đa hai dòng, thay cho dòng tên loạt phim nhỏ
     g.fillStyle = th.text; const ds = wrapWords(g, bc.meta.event, w, '800 36px Inter', 2);
     for (const d of ds) { fitText(g, d, x, y, w, 36, 'Inter', '800'); y += 43; }
-    g.fillStyle = th.accent; fitText(g, bc.meta.line2 || "", x, y + 2, w, 36, "Inter", "700"); return y + 47;
+    // tên giải dài: hai dòng 30 px thay vì co một dòng xuống cỡ không đọc được (WCL052: còn 14 px)
+    const l2 = bc.meta.line2 || ""; g.fillStyle = th.accent; g.font = "700 36px Inter";
+    if (g.measureText(l2).width > w * 1.4) { const cd = l2.lastIndexOf(' · '), hai = cd > 0 ? [l2.slice(0, cd), l2.slice(cd + 3)] : wrapWords(g, l2, w, "700 30px Inter", 2); for (const d of hai) { fitText(g, d, x, y + 2, w, 30, "Inter", "700"); y += 36; } return y + 9; }
+    fitText(g, l2, x, y + 2, w, 36, "Inter", "700"); return y + 47;
   }
   g.fillStyle = th.accent; g.font = 'bold 22px Inter'; g.fillText(bc.meta.kicker || 'THÔNG TIN TRẬN ĐẤU', x, y); y += 30;
   g.fillStyle = th.text; fitText(g, bc.meta.event, x, y, w, 38, 'Inter', '800'); y += 46;
@@ -673,9 +676,11 @@ function rightPanelBody(g, t, k) {
   g.fillStyle = '#16121a'; roundRect(g, x, y, w, barH, 8); g.fill();
   g.fillStyle = '#f2eadb'; roundRect(g, x, y, Math.max(8, w * et.frac), barH, 8); g.fill();
   g.strokeStyle = th.panelEdge; g.lineWidth = 1.5; roundRect(g, x, y, w, barH, 8); g.stroke();
-  g.fillStyle = th.accent; g.fillRect(x + w / 2 - 1, y - 3, 2, barH + 6);
+  if (!L.names) { g.fillStyle = th.accent; g.fillRect(x + w / 2 - 1, y - 3, 2, barH + 6); }
   // a strong centre line marks equality (scale ticks read as clutter: QA lần 8); the bar is logarithmic in pawns
-  g.fillStyle = th.accent; g.fillRect(x + w / 2 - 2, y - 7, 4, barH + 14);
+  if (!L.names) { g.fillStyle = th.accent; g.fillRect(x + w / 2 - 2, y - 7, 4, barH + 14); }
+  // V3.2: hai khấc nhỏ ở mép trên và dưới; vạch vàng cắt ngang thanh bị đọc nhầm là ranh giới Trắng/Đen (chấm thử WCL053)
+  else { g.fillStyle = '#8f8a7c'; g.fillRect(x + w / 2 - 1.5, y, 3, 9); g.fillRect(x + w / 2 - 1.5, y + barH - 9, 3, 9); }
   // V3.1: the side labels in the bar are 24 px (18 px read as 8 px on a 480p phone: QA V31EP001)
   g.font = S.v31 ? 'bold 24px Inter' : 'bold 18px Inter'; g.textBaseline = 'middle';
   g.fillStyle = '#2a2224'; g.textAlign = 'left'; if (et.frac > 0.27) g.fillText('TRẮNG', x + 10, y + barH / 2 + 1);
@@ -692,7 +697,7 @@ function rightPanelBody(g, t, k) {
   // a forced mate is the information itself; a mate-in-1 search reports a meaningless max depth
   // depth beside the evaluation; the win chance on its own line under them, so a long "+12.5" never touches it
   if (info.depth && !isMate) g.fillText(`độ sâu ${info.depth}`, x + w, y + 10);
-  if (info.win != null && !isMate) { g.textAlign = 'left'; g.fillText(et.tb ? 'Tàn cuộc đã rõ kết quả' : `Trắng thắng ${info.win}%`, x, y + 60); g.textAlign = 'right'; }
+  if (info.win != null && !isMate) { g.textAlign = 'left'; g.fillText(et.tb ? 'Tàn cuộc đã rõ kết quả' : `Trắng thắng ${info.win}%`, x, y + (L.names ? 53 : 60)); g.textAlign = 'right'; }
   if (isMate) {
     g.fillStyle = th.accent; g.font = 'bold 31px Inter';
     if (evNow.mated) g.fillText('Chiếu hết!', x + w, y + 14);
@@ -700,7 +705,7 @@ function rightPanelBody(g, t, k) {
   }
   y = yb; }
   g.textAlign = 'left'; y += (info.win != null && !isMate) ? 108 : 70;
-  if (ref) {
+  if (ref && !canCanhAt(t)) {   // đang chiếu ô cận cảnh thì nhãn đánh giá chờ hết pha đánh mới hiện, không bị che nửa dòng (QA WCL052)
     // the engine's choice in the same position, written with its own move number so it never reads as the next move
     if (ref.best_san && ref.best_san !== ref.san) { g.fillStyle = '#a6f0bb'; fitText(g, `Engine thích hơn: ${mvNo(ref)} ${ref.best_san}`, x, y, w, L.names ? 37 : S.v31 ? 32 : 29, 'Inter', 'bold'); y += L.names ? 45 : S.v31 ? 41 : 38; }
     else if (ref.best_san && !(LABEL[ref.label] && ref.label !== 'book')) { g.fillStyle = '#7fd69a'; fitText(g, 'Engine: nước tốt nhất ✓', x, y, w, 26, 'Inter', 'bold'); y += 36; }
@@ -784,6 +789,7 @@ function thinkCard(g, t, w0, x, w, bottom) {
   }
   g.restore();
 }
+const canCanhAt = (t) => !!S.bc.can_canh && S.bc.can_canh.cua.some(([a, b]) => t >= a && t <= b);
 function evalGraph(g, t, x, y, w, h) {
   const { th, bc } = S;
   const played = bc.events.filter(e => e.impact_time <= t);
@@ -948,7 +954,10 @@ window.renderAt = function (t, quality = 0.92) {
     playerStrip(g, t, 'w', S.by + S.bs + 34 + 4);
   }
   rightPanel(g, t);
-  if (S.L.graph && !S.panelCard) {
+  if (canCanhAt(t)) {                                                     // khung của ô cận cảnh; hình do bước ghép đặt vào
+    const [cx, cy, cw, ch] = S.bc.can_canh.rect; g.save(); g.fillStyle = '#000'; g.fillRect(cx, cy, cw, ch);
+    g.strokeStyle = S.th.accent; g.lineWidth = 5; roundRect(g, cx - 2.5, cy - 2.5, cw + 5, ch + 5, 4); g.stroke(); g.restore();
+  } else if (S.L.graph && !S.panelCard) {
     // the graph keeps its place; under a long panel text it starts lower, and it gives way when no room is left
     const [ex, ey, ew, eh] = S.L.graph, y0 = Math.max(ey, S.panelEnd + 10), left = ey + eh - y0;
     if (ex < S.L.left_w || left >= 110) evalGraph(g, t, ex, ex < S.L.left_w ? ey : y0, ew, ex < S.L.left_w ? eh : left);
