@@ -1,7 +1,7 @@
 {
  "ep": "WCL057",
  "game": "NY1857_PAUMOR",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T08:51:34Z",
@@ -91,9 +91,64 @@
   },
   "render": {
    "started_utc": "2026-12-26T11:30:29Z",
-   "done": false
+   "finished_utc": "2026-12-26T13:27:55Z",
+   "wall_s": 7045.3,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL057/WCL057_MASTER_1080p.mp4",
+    "battle_wall_s": 5779.8,
+    "ui_wall_s": 769.7,
+    "composite_wall_s": 323.4,
+    "bytes": 214434097,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-26T13:27:55Z",
+   "finished_utc": "2026-12-26T13:53:15Z",
+   "wall_s": 1520.4,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.13,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL057_v3.json",
+    "scores": {
+     "board_2d": 8.4,
+     "characters_3d": 7.0,
+     "combat": 7.0,
+     "camera": 7.5,
+     "lighting": 7.5,
+     "match_info": 8.2,
+     "composition": 8.0,
+     "mobile": 7.0,
+     "commentary": 8.0,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": 7.8,
+     "history": 10.0,
+     "engine": 7.6,
+     "editing": 8.0
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-26T13:53:15Z",
+   "finished_utc": "2026-12-26T14:19:20Z",
+   "wall_s": 1564.7,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL057",
+    "duration_s": 951.55,
+    "files": 15,
+    "master_sha256": "6be2ff4be08691a0c336b15420139cc3c816453e3add86a316affe26ad1ef025",
+    "chapters": 8,
+    "seo_title": "HUYỀN THOẠI KỲ ĐÀI THẾ GIỚI | Paulsen - Morphy 1857: Ván 6 Chung Kết Thế Bốn Mã"
+   }
   }
  },
  "created_utc": "2026-12-26T08:51:34Z",
- "updated_utc": "2026-12-26T11:30:29Z"
+ "updated_utc": "2026-12-26T14:19:20Z",
+ "copyright": "PENDING_MARK"
 }
