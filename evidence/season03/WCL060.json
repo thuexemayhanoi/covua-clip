@@ -1,0 +1,52 @@
+{
+ "ep": "WCL060",
+ "game": "MM2006_G2",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T08:51:43Z",
+   "finished_utc": "2026-12-26T08:51:43Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "c7acf96b419daf7d8967237d22940278931f34651ef92d143e871098befd504c",
+    "moves_sha256": "d981b37077bed5fc309f058c2a491ca2571f2f098dbabec56e5733f1264afc31",
+    "plies": 69,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/players/Kramnik.zip",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/ChessNostalgia.com/2006_part_03.pgn",
+      "status": "identical",
+      "common_plies": 69
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "5N1k/6pQ/7p/4P3/pp6/4q3/1P4PP/2b4K b - - 2 35",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 234.0
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T08:54:00Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-26T08:51:43Z",
+ "updated_utc": "2026-12-26T08:54:00Z"
+}
