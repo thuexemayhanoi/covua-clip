@@ -13,7 +13,9 @@ Phiên gốc: `session_011a4uftqitS6AijGQ4emAri`, nhánh `claude/upbeat-einstein
 ## Tiền API
 
 Trần cộng dồn của chủ repo là 68,93 USD cho **tất cả** các phiên (nâng từ 43,93 ngày 26/12/2026). Nhóm A–D được tổng cộng **7,75 USD** mỗi nhóm,
-nhóm E **6,90 USD**, đủ làm hết danh sách (khoảng 0,86 USD mỗi tập, đã gồm chấm lại). Hết phần của nhóm thì dừng gọi API và báo
+nhóm E **6,90 USD**, đủ làm hết danh sách (khoảng 0,86 USD mỗi tập, đã gồm chấm lại).
+Chủ repo cho thêm **20 USD dự phòng, chỉ dùng khi thiếu**. Nhóm sắp hết phần của mình thì nhắn phiên gốc: đã dùng bao nhiêu, còn tập nào, vì sao thiếu.
+Phiên gốc cấp từng đợt và ghi vào đây; nhóm không tự nâng. Đã cấp: 0 USD. Hết phần của nhóm thì dừng gọi API và báo
 phiên gốc; không tự nâng trần. Đặt một lần ngay sau khi lấy mã về, ghi ra tệp và dùng lại đúng số đó:
 
 ```bash
@@ -40,6 +42,8 @@ Lệnh trên đặt mức đầu 2,60 USD. Nâng lên mức mới, **chạy đú
      ngoài hồ sơ, đọc chuỗi nước khô, hai câu trùng ý. Sửa tối thiểu, giữ anchor/ply/beat, không thêm bớt dòng, ghi `{index, old, new, why}` vào `edits`.
    - Lỗi hay gặp: lẫn điểm của máy với quân số ("hơn một tốt" khi quân số bằng nhau thì viết "thế cờ tốt hơn"); câu hỏi gợi ý ở nước
      không nằm trong `think` (được đọc sau khi quân đã đi); chữ tiếng Anh như "blunder" (máy đọc sai).
+   - Câu tự thêm (id `X…`) phải soát như câu thường (WCL062: 9/69 câu sai), nhất là câu đứng ngay trước nước trong `think` mà gợi ra đáp án:
+     `spoiler_issues` không bắt hết. Sửa xong chạy lại `--until script`: câu nào đổi thì được đọc lại, phần dựng hình và QA cũ của tập bị bỏ.
    - Trước khi phân tích ván chưa có trong `evidence/analysis/` (từ tập 72): chạy `bash chess_engine/syzygy.sh` (khoảng 1 GB), rồi `python studio.py doctor`.
    - Soát xong thì thêm `"reviewed": true` ở cấp ngoài cùng của `script.json`: bước kiểm tự động (Sonnet) sẽ không viết đè lên câu đã soát.
      Kịch bản đã qua bước đó trước khi có dấu này thì xem lại `fact_audit` và `outro_audit`, trả lại câu bị sửa sai.

@@ -896,6 +896,31 @@ def fix_audio(ep: str, remix: bool = False) -> dict:
     return final
 
 
+def lines_sha(ep: str) -> str | None:
+    sp = WORK / "episodes" / ep / "script.json"
+    if not sp.exists():
+        return None
+    return hashlib.sha256(json.dumps([[l.get("id"), l["text"]] for l in json.loads(sp.read_text())["lines"]], ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def reopen_edited_script(st: dict) -> bool:
+    """A line edited after the voice was made must be read again: reopen the script stage and everything built on it."""
+    rec = st["stages"].get("script", {})
+    if not rec.get("done") or st["stages"].get("deliver", {}).get("done"):
+        return False
+    sha = lines_sha(st["ep"])
+    if rec.get("lines_sha"):
+        changed = sha is not None and sha != rec["lines_sha"]
+    else:       # voiced before the hash was kept: the file's time tells
+        t = dt.datetime.fromisoformat(rec["finished_utc"].replace("Z", "+00:00")).timestamp()
+        changed = sha is not None and (WORK / "episodes" / st["ep"] / "script.json").stat().st_mtime > t + 2
+    if changed:
+        for k in ("script", "render", "qa"):
+            st["stages"].pop(k, None)
+        save_state(st)
+    return changed
+
+
 STAGES = ("verify", "script", "render", "qa", "deliver")
 
 
@@ -906,7 +931,12 @@ def run_ep(ep: str, workers: int = 4, vision: bool = True, until: str = "deliver
         stage(st, "verify", "VERIFIED", lambda: verify(ep))
         if last < 1:
             return st
+        reopen_edited_script(st)
         stage(st, "script", "VOICE_READY", lambda: script(ep))
+        rec = st["stages"].get("script")
+        if rec and not rec.get("lines_sha"):
+            rec["lines_sha"] = lines_sha(ep)
+            save_state(st)
         if last < 2:
             return st
         st["status"] = "RENDERING"; save_state(st)
