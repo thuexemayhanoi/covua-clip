@@ -25,7 +25,7 @@
    "audio_rate": 48000,
    "audio_channels": 2,
    "duration_s": 1219.4,
-   "size_mb": 361.7,
+   "size_mb": 359.0,
    "faststart": true,
    "problems": [],
    "pass": true
@@ -2802,8 +2802,8 @@
   }
  },
  "judge": {
-  "summary": "Gói phát sóng đã có đủ thành phần (2D, 3D, thông tin trận, Stockfish, câu đố, ô cận cảnh), nhưng chưa đạt chuẩn phát hành. Điểm mạnh là lời bình chính xác về cờ và khung câu đố không lộ nước. Điểm yếu chính:\n- Độ đọc ở 480p kém.\n- Thanh đánh giá phân biệt yếu và độ sâu engine thấp.\n- Hiệu ứng chiến đấu lặp một mẫu, không thấy phản ứng nạn nhân.\n- Phối cảnh 3D khiến quân hàng biên lấn ô.\n- Bố cục cột trái nhảy chiều cao.\n- Phụ đề lúc ăn quân trùng lặp ký hiệu.",
-  "cost_usd": 0.281132,
+  "summary": "Bản phát sóng đạt gần ngưỡng phát hành. Thế mạnh là thông tin trận và lời bình chính xác theo ván Torre–Lasker 1925, cùng giao diện think không lộ nước. Điểm yếu chính: pha chiến đấu 3D nhòe và lặp, phối cảnh làm quân che ô, Tốt và Tượng 3D khó phân biệt, chữ quá nhỏ ở 480p, phụ đề lúc ăn quân lệch với lời TTS, thanh đánh giá mất nhãn, phần mở đầu chậm và lời bình lặp khuôn \"máy chấm sai lầm\".",
+  "cost_usd": 0.2520344,
   "model": "claude-opus-5-5",
   "frames": [
    {
@@ -2871,7 +2871,7 @@
  "categories": {
   "board_2d": {
    "name": "2D Board Readability",
-   "score": 8.4,
+   "score": 8.5,
    "score_source": "claude_vision",
    "gates": {
     "moves": true,
@@ -2879,56 +2879,56 @@
     "layout": true
    },
    "issues": [
-    "Ô xuất phát của nước vừa đi chỉ được tô viền đứt nét hoặc màu ô liu nhạt (e2 ở khung 4, c1 ở khung 5, g5 ở khung 6). Trên nền xanh lá, ô này khó thấy hơn hẳn ô đích màu vàng.",
-    "Quân Trắng đặt trên ô kem có tương phản thấp, chỉ tách được nhờ viền mảnh; ở 480p (khung 8, 9) Tốt Trắng trên ô sáng gần như hòa vào nền.",
-    "Tọa độ a–h và 1–8 nhỏ, màu trắng xám, sát mép bàn; ở 480p chỉ còn khoảng 6–7px.",
-    "Badge chú thích (?, !, ★) đặt đè lên góc ô có quân, che một phần quân (Tượng g5 khung 5, Tốt b4 khung 2).",
-    "Dải quân bị bắt nằm trong ô tên kỳ thủ, rất nhỏ. Chiều cao ô tên thay đổi giữa các khung (ô Trắng trống to ở khung 0, ô Đen trống to ở khung 4), gây nhảy bố cục."
+    "Ô xuất phát của nước vừa đi có màu ô liu, tương phản yếu khi rơi vào ô xanh đậm (c5 ở khung 0, g5 ở khung 6, c1 ở khung 5), khó nhận ra đường đi.",
+    "Huy hiệu ★/? đặt ở góc ô đích lấn sang ô bên cạnh (b5 ở khung 2–3, h5 ở khung 5).",
+    "Hàng quân bị bắt cạnh tên kỳ thủ dùng icon rất nhỏ, chữ số 2 và 5 sát nhau, khó đếm.",
+    "Ô Vua bị chiếu có viền đỏ và mũi tên từ f3 (khung 7), nhưng màu đỏ trùng với tông viền và huy hiệu khác, nên không nổi bật hẳn."
    ],
    "min": 7.0,
    "pass": true
   },
   "characters_3d": {
    "name": "3D Character Quality",
-   "score": 7.4,
+   "score": 7.5,
    "score_source": "claude_vision",
    "gates": {},
    "issues": [
-    "Máy đặt cao nhìn xuống nên chỉ thấy đỉnh mũ và vai. Không nhìn ra mặt, và chi tiết giáp trên Tốt gần như không đọc được.",
-    "Hậu hai bên cùng điểm nhấn tím, Vua hai bên cùng điểm nhấn đỏ. Phân biệt phe chỉ dựa vào thân thép đen hay bạc, và bạc dưới ánh vàng ấm đôi khi ngả kem gần giống viền vàng của quân Đen.",
-    "Tốt quá nhỏ so với các quân khác: ở khung 2 và 3 Tốt b2, b4 chỉ là khối tròn nhỏ, khó nhận ra là bộ binh.",
-    "Tượng và Xe Trắng ở hàng 1 trông khá giống nhau từ góc này, chỉ khác mũ tròn với mũ răng cưa."
+    "Ở góc máy cao, Tốt và Tượng có cùng khối mũ giáp, chỉ khác chiều cao. Tượng trắng f6 (khung 6) và các Tốt hàng 2 dễ bị nhầm.",
+    "Hậu Trắng và Hậu Đen cùng có ngọc tím trên vương miện, chỉ phân biệt qua màu thân. Ở khung 6, Hậu h5 và Hậu b5 khó tách bạch nhanh.",
+    "Không thấy mặt hay chi tiết khuôn mặt nào. Chi tiết giáp chỉ là các vòng viền vàng lặp lại, không có hoa văn hay trang phục riêng cho từng vai trò.",
+    "Vật liệu thép đen gần như phẳng, độ phản chiếu đồng nhất, thiếu vết mòn hay độ nhám khác nhau giữa giáp và vải."
    ],
    "min": 7.0,
    "pass": true
   },
   "combat": {
    "name": "Combat Animation",
-   "score": 7.3,
+   "score": 7,
    "score_source": "claude_vision",
    "gates": {
     "sync": true
    },
    "issues": [
-    "Mọi pha ăn quân dùng cùng một công thức: vệt chém trắng hình vòng cung cộng chớp tia lửa cam. Khung 0, 1, 2, 3 gần như giống nhau, không phân biệt Tốt chém với Mã chém.",
-    "Kẻ tấn công lơ lửng giữa hai ô (Tốt c5→d4 ở khung 0, Mã d5→b4 ở khung 3), không có tư thế bước chân hay trụ lực rõ ràng.",
-    "Không có khung nào ngay sau va chạm, nên không thấy phản ứng của nạn nhân (ngã, vỡ, văng). Từ ảnh tĩnh chỉ thấy nạn nhân sáng lóa.",
-    "Vệt chém và tia lửa che mất ô đích và quân bên cạnh trên bàn 3D (khung 2 che vùng b3–c3)."
+    "Ở bàn chính, pha va chạm chỉ là một cụm nhòe mờ, tia lửa và vệt kiếm (khung 2 ô b4, khung 3). Không đọc được tư thế đòn đánh.",
+    "Kiếm phóng to quá khổ so với quân, xuyên qua thân nạn nhân (khung 0, khung 2), tạo cảm giác clipping thay vì chạm.",
+    "Phản ứng nạn nhân chỉ là xoay ngã kèm hiệu ứng sáng. Cả 4 pha ăn Tốt dùng cùng một kiểu, không có biến thể theo loại quân tấn công (Mã ở khung 3 vẫn chém kiếm như Tốt).",
+    "Ô cận cảnh có góc tốt hơn nhưng nhỏ (~220x130px), hiệu ứng lửa che mất điểm chạm."
    ],
    "min": 7.0,
    "pass": true
   },
   "camera": {
    "name": "Cinematic Camera",
-   "score": 8.2,
+   "score": 7.5,
    "score_source": "claude_vision",
    "gates": {
     "camera": true
    },
    "issues": [
-    "Phối cảnh nghiêng khiến quân hàng 1 và hàng 8 cao vượt lên ô hàng 2 và hàng 7. Ví dụ Vua và Hậu Trắng ở khung 4 phủ gần nửa ô d2, e2; ở khung 5 Xe d1 lấn lên d2.",
-    "Quân cao như Vua, Hậu che một phần quân đứng phía sau (Vua đen f7 che Mã g8 ở khung 7).",
-    "Viền khung gỗ dày chiếm diện tích, làm bàn 8x8 nhỏ đi trong cột 45%."
+    "Góc nghiêng phối cảnh khiến quân hàng gần che phần dưới ô hàng phía sau. Ở khung 0 và khung 4, quân hàng 1 che chân quân hàng 2, quân hàng 2 lấn sang hàng 3.",
+    "Ở khung 0, Mã f6 và Tốt e6/f7 chồng lên nhau, khó xác định quân nào đứng ô nào.",
+    "Hàng 8 bị nén lại và quân cao vượt khỏi mép bàn trên, nên các quân Đen ở hậu phương khó đọc hơn quân Trắng.",
+    "Máy đứng yên, thấy trọn 8x8, Trắng ở dưới: đạt đúng yêu cầu."
    ],
    "min": 7.0,
    "pass": true
@@ -2939,74 +2939,76 @@
    "score_source": "claude_vision",
    "gates": {},
    "issues": [
-    "Ánh vàng ấm phủ đều, thiếu ánh sáng ven để tách quân khỏi nền gỗ. Quân Đen trên ô nâu sẫm bị chìm (Tốt đen d6, e6 ở khung 6).",
-    "Ô sáng của bàn 3D gần như cháy sáng, vân gỗ mất chi tiết.",
-    "Phản xạ kim loại khá đồng nhất, thép đen và thép bạc chưa có khác biệt về độ nhám vật liệu."
+    "Ánh sáng ấm, đều nhưng phẳng. Bóng đổ ngắn, mờ, không giúp tách quân khỏi ô.",
+    "Quân thép đen trên ô gỗ nâu đậm bị chìm (khung 6, quân d6/e6), thiếu ánh sáng viền.",
+    "Hiệu ứng lửa và tia sáng lúc va chạm cháy trắng, làm mất chi tiết vật liệu."
    ],
    "min": 7.0,
    "pass": true
   },
   "match_info": {
    "name": "Match Info UI",
-   "score": 7.9,
+   "score": 8.5,
    "score_source": "claude_vision",
    "gates": {
     "spoilers": true
    },
    "issues": [
-    "Dòng 'Moskva, Liên Xô · 1925 · Vòng 12' nhỏ khoảng 9px và lặp năm 1925 đã có trong tên giải.",
-    "Không hiển thị mã khai cuộc A46 hay tên khai cuộc dù lời bình có nhắc. Không có kết quả hay trạng thái ván.",
-    "Danh sách nước chỉ có 3 nước, và khoảng cách giữa số thứ tự với nước đi không đều (ví dụ '15.Ng5' so với '2. Nf3').",
-    "Mô tả nước 'Tốt c3 ăn Tốt b4' lặp lại nguyên văn với phụ đề bên dưới."
+    "Cột phải không có tên kỳ thủ, Elo hay mã khai cuộc A46, dù lời bình có nhắc tới mã khai cuộc.",
+    "Danh sách nước đi chỉ hiện 3 nước gần nhất, với hai cỡ chữ và hai font khác nhau (nước chính serif, danh sách monospace), thiếu thống nhất.",
+    "Dòng mô tả \"Tượng c1 ăn Tượng g5\" nhỏ, mỏng so với tiêu đề nước."
    ],
    "min": 7.0,
    "pass": true
   },
   "composition": {
    "name": "Visual Composition",
-   "score": 7.9,
+   "score": 8,
    "score_source": "claude_vision",
    "gates": {
     "layout": true
    },
    "issues": [
-    "Cột trái có khoảng trống lớn vô ích: ô tên Trắng hoặc Đen phình to tùy khung (khung 0, 4), làm hai đầu bàn 2D mất đối xứng.",
-    "Cột phải dày chữ ở nửa trên, còn nửa dưới đổi qua lại giữa biểu đồ, ô cận cảnh và hộp câu đố, khiến trọng tâm thị giác nhảy.",
-    "Tiêu đề 'ĐẤU TRƯỜNG CỜ VUA 3D' màu vàng cạnh tranh với tên kỳ thủ.",
-    "Dải phụ đề chiếm 12% nhưng hộp chữ nhỏ ở giữa, hai bên trống nhiều."
+    "Cột trái có hai hộp tên chiếm nhiều diện tích nhưng phần lớn trống (khung 4: hộp Trắng/Đen gần như rỗng).",
+    "Ở khung 4–7, cột phải có khoảng trống lớn giữa nhãn Stockfish và biểu đồ, còn biểu đồ không có trục hay nhãn.",
+    "Dải phụ đề 12% gần như trống khi câu ngắn. Hộp phụ đề nhỏ nằm giữa, để thừa hai bên.",
+    "Tiêu đề kênh \"ĐẤU TRƯỜNG CỜ VUA 3D\" cùng cỡ với tên kỳ thủ, làm phân cấp thị giác không rõ."
    ],
    "min": 7.0,
    "pass": true
   },
   "mobile": {
    "name": "Mobile Readability",
-   "score": 6.9,
+   "score": 7,
    "score_source": "claude_vision",
    "gates": {
     "layout": true
    },
    "issues": [
-    "Ở 854x480, các dòng 'Moskva, Liên Xô · 1925 · Vòng 12' và 'STOCKFISH 19 · SAU 19. Bxg5' chỉ khoảng 6–7px, không đọc được.",
-    "Trục biểu đồ đánh giá ('nước 10 20', số 0) và nhãn '▲Trắng ▼Đen' quá nhỏ.",
-    "Tọa độ bàn 2D và dải quân bị bắt khoảng 6px. Badge '?' và '!' trên ô chỉ còn chấm màu.",
-    "Bàn 3D vẫn đọc được thế cờ, nhưng Tốt chỉ còn chấm tròn nhỏ, khó phân biệt với Tượng ở hàng 2."
+    "Ở 854x480, tọa độ a–h/1–8 của bàn 2D và bàn 3D chỉ khoảng 7–8px, khó đọc.",
+    "Quân trên bàn 2D (~25px/ô) và icon quân bị bắt quá nhỏ trên điện thoại.",
+    "Dòng mô tả nước, nhãn \"Tấn công mở\" và chữ \"NƯỚC DUY NHẤT GIỮ THẾ!\" khoảng 9–10px, nhòe (khung 9).",
+    "Biểu đồ đánh giá không có số, ở 480p chỉ còn là một vệt mờ.",
+    "Phụ đề vẫn đọc được, nhưng chữ mảnh trên nền tối chỉ ở mức vừa đủ."
    ],
    "min": 7.0,
-   "pass": false
+   "pass": true
   },
   "commentary": {
    "name": "Chess Commentary",
-   "score": 8.5,
+   "score": 8,
    "score_source": "claude_vision",
    "gates": {
     "commentary": true,
     "pacing": true
    },
    "issues": [
-    "Nội dung cờ chính xác với ván Torre–Lasker 1925, nhưng nhiều câu lặp khuôn 'Máy chấm đây là sai lầm (nghiêm trọng)' và 'cơ hội thắng giảm X phần trăm', đọc như báo cáo số liệu.",
-    "Hình ảnh hóa có chỗ gượng: 'Tượng trắng vọt lên g5, voi chiến lao thẳng vào cánh Vua' khi đó chỉ là nước ghim Mã. 'Biên bản dừng tại đây' là cách nói khô, không tự nhiên.",
-    "Một số ply chỉ mô tả lại ký hiệu ('Xe trắng sang g3, chiếu', 'Tốt trắng tiến a3, củng cố Tốt b4'), thiếu ý đồ.",
-    "Chỉ nói 'chiến thắng của Torre' mà không nói rõ Lasker xin thua sau 43.g3."
+    "Phần mở đầu dài 14 câu, đến 4... cxd4 đã ở giây 152. Nhịp đầu chậm với người xem YouTube.",
+    "Lặp khuôn \"Máy chấm đây là sai lầm (nghiêm trọng)\" kèm phần trăm ở hầu hết nước giữa ván, nghe như đọc số liệu.",
+    "Ẩn dụ \"kỵ binh / voi chiến / chiến xa / nữ tướng\" dùng dày đặc đến mức sáo.",
+    "Ply 10 viết \"Tượng đen lui về e7\", nhưng Be7 là nước phát triển chứ không phải lui.",
+    "Câu \"Trắng thắng 51%\" kiểu xác suất được đọc như sự thật, chưa giải thích đây là cơ hội thắng theo máy.",
+    "Điểm mạnh: diễn biến chuẩn xác với ván Torre–Lasker 1925, phần giải thích Cối xay gió (Bf6, Rxg7+, Rxf7+, Rxb7+, Rg5+, Rxh5) đúng và có kịch tính."
    ],
    "min": 7.0,
    "pass": true
@@ -3046,9 +3048,10 @@
     "subtitles": true
    },
    "issues": [
-    "Ở các khung ăn quân, phụ đề hiện ký hiệu kiểu '4... cxd4 Tốt c5 ăn Tốt d4' thay vì lời bình đang đọc, trùng hoàn toàn với bảng bên phải.",
-    "Cỡ chữ khoảng 22px/540 là ổn trên 1080p, nhưng hộp bám sát mép trên dải dưới và để trống nhiều hai bên.",
-    "Câu ngắt dòng không cân ở khung 4 ('củng cố d4 và / mở đường cho Tượng ô trắng.')."
+    "Ở các pha ăn quân (khung 0–3, 7), phụ đề đổi thành ký hiệu \"4... cxd4 Tốt c5 ăn Tốt d4\" thay vì câu TTS đang đọc, nên lệch với lời bình và trùng lặp với cột phải.",
+    "Chữ trắng mảnh, cỡ khoảng 4% chiều cao: đủ ở 1080p nhưng sát ngưỡng ở 480p.",
+    "Hộp phụ đề ngắn, chiều rộng thay đổi liên tục theo câu, gây nhảy hình.",
+    "Tối đa 2 dòng và đúng vị trí: đạt."
    ],
    "min": 7.0,
    "pass": true
@@ -3067,17 +3070,17 @@
   },
   "engine": {
    "name": "Engine Analysis",
-   "score": 7.5,
+   "score": 8,
    "score_source": "claude_vision",
    "gates": {
     "engine": true
    },
    "issues": [
-    "Thanh đánh giá ngang phân biệt kém: +0.1 (khung 4) và -2.0 (khung 5) chỉ lệch vài phần trăm chiều dài thanh.",
-    "Độ sâu thấp và dao động (12–21; độ sâu 12 ở nước quyết định 25.Bf6, 15 ở 19.Bxg5), làm giảm uy tín số liệu.",
-    "Biểu đồ đánh giá bị thay bằng ô cận cảnh lúc ăn quân và hộp câu đố lúc nghĩ, nên mất mạch theo dõi.",
-    "Tỷ lệ 'Trắng thắng 92%' giữ nguyên từ +6.5 đến +6.8 qua nhiều khung trông như bão hòa, trong khi lời bình nói 97% ở cuối. Ghi 'Trắng thắng' dễ hiểu nhầm thành kết quả, nên ghi 'cơ hội thắng'.",
-    "Nhãn 'Đòn xiên' và 'Tấn công mở' màu xanh nhạt, chữ nhỏ, dễ lẫn với dòng 'Engine thích hơn'."
+    "Thanh đánh giá nằm ngang, khi lệch nhiều thì nhãn TRẮNG hoặc ĐEN biến mất (khung 5 mất \"TRẮNG\", khung 6–7 mất \"ĐEN\"). Thanh không có vạch 0.",
+    "Độ sâu dao động 12–34. Mức 12 ở nước quyết định 25. Bf6 (khung 6) là thấp so với chuẩn phát sóng.",
+    "\"Trắng thắng 32%\" dễ hiểu nhầm. Nên ghi \"Cơ hội thắng của Trắng\".",
+    "Biểu đồ diễn biến không có trục, số hay mốc nước đi. Khi có pha ăn quân, biểu đồ biến mất.",
+    "Nước đề xuất và nhãn ?/!/★ rõ ràng. Khung 'think' không lộ nước sắp đi: đạt."
    ],
    "min": 7.0,
    "pass": true
@@ -3092,20 +3095,19 @@
     "pacing": true
    },
    "issues": [
-    "Chỉ có một cảnh bt_board suốt 1219s, nên nhịp dựa hoàn toàn vào hoạt cảnh và ô cận cảnh. Không thấy cận cảnh hay chuyển cảnh nào ngoài inset.",
-    "Bàn 2D cập nhật thế cờ cuối trước khi hoạt cảnh 3D kết thúc (khung 0, 1, 3: 2D đã xong nước trong khi 3D còn đang chém), lệch đồng bộ nhẹ.",
-    "Khung 'think' đạt yêu cầu không lộ nước (không mũi tên, không biến). Tuy vậy nhãn 'NƯỚC TỐT NHẤT ★' của nước trước vẫn hiển thị, dễ bị hiểu nhầm là gợi ý."
+    "Toàn bộ 1219s chỉ có một cảnh bt_board, thiếu chuyển cảnh nhấn ở các mốc như Cối xay gió hay Rxh5. Ô cận cảnh là điểm nhấn duy nhất.",
+    "Ở khung 3, bàn 2D đã đặt Mã ở b4 trong khi bàn 3D còn đang trong pha đánh. Lệch nhẹ nhưng chấp nhận được.",
+    "Nhịp phần mở đầu chậm (8 nửa nước mất khoảng 150s).",
+    "Khung 'think' (t=351.68s, t=856.60s) giữ giao diện sạch, chỉ hiện nước đã đi và bộ đếm: đạt."
    ],
    "min": 7.0,
    "pass": true
   }
  },
  "mean": 8.2,
- "failed": [
-  "mobile"
- ],
+ "failed": [],
  "unchecked": [],
- "verdict": "FAIL",
+ "verdict": "PASS",
  "profiles": {
   "basic": {
    "profile": "basic",
@@ -3137,7 +3139,7 @@
     "lighting": true,
     "match_info": true,
     "composition": true,
-    "mobile": false,
+    "mobile": true,
     "commentary": true,
     "sound": true,
     "voice": true,
@@ -3146,11 +3148,9 @@
     "engine": true,
     "editing": true
    },
-   "failed": [
-    "mobile"
-   ],
+   "failed": [],
    "unchecked": [],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   "broadcast": {
    "profile": "broadcast",
@@ -3175,15 +3175,15 @@
     "editing": 8.5
    },
    "category_pass": {
-    "board_2d": false,
+    "board_2d": true,
     "characters_3d": false,
     "combat": false,
     "camera": false,
     "lighting": false,
-    "match_info": false,
+    "match_info": true,
     "composition": false,
     "mobile": false,
-    "commentary": true,
+    "commentary": false,
     "sound": true,
     "voice": true,
     "subtitles": false,
@@ -3192,14 +3192,13 @@
     "editing": false
    },
    "failed": [
-    "board_2d",
     "characters_3d",
     "combat",
     "camera",
     "lighting",
-    "match_info",
     "composition",
     "mobile",
+    "commentary",
     "subtitles",
     "engine",
     "editing"
@@ -3237,7 +3236,7 @@
     "lighting": true,
     "match_info": true,
     "composition": true,
-    "mobile": false,
+    "mobile": true,
     "commentary": true,
     "sound": true,
     "voice": true,
@@ -3246,11 +3245,9 @@
     "engine": true,
     "editing": true
    },
-   "failed": [
-    "mobile"
-   ],
+   "failed": [],
    "unchecked": [],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   "production_season_02": {
    "profile": "production_season_02",
@@ -3282,7 +3279,7 @@
     "lighting": true,
     "match_info": true,
     "composition": true,
-    "mobile": false,
+    "mobile": true,
     "commentary": true,
     "sound": true,
     "voice": true,
@@ -3291,11 +3288,9 @@
     "engine": true,
     "editing": true
    },
-   "failed": [
-    "mobile"
-   ],
+   "failed": [],
    "unchecked": [],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   "production_season_03": {
    "profile": "production_season_03",
@@ -3327,7 +3322,7 @@
     "lighting": true,
     "match_info": true,
     "composition": true,
-    "mobile": false,
+    "mobile": true,
     "commentary": true,
     "sound": true,
     "voice": true,
@@ -3336,11 +3331,9 @@
     "engine": true,
     "editing": true
    },
-   "failed": [
-    "mobile"
-   ],
+   "failed": [],
    "unchecked": [],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   }
  },
  "copyright": {

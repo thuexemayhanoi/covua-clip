@@ -1,7 +1,7 @@
 {
  "ep": "WCL071",
  "game": "MOS1925_TORLAS",
- "status": "RENDERED",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:11:28Z",
@@ -105,9 +105,39 @@
   },
   "qa": {
    "started_utc": "2026-12-26T20:46:31Z",
+   "finished_utc": "2026-12-26T21:37:45Z",
+   "wall_s": 3073.4,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.2,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL071_v3.json",
+    "scores": {
+     "board_2d": 8.5,
+     "characters_3d": 7.5,
+     "combat": 7,
+     "camera": 7.5,
+     "lighting": 8,
+     "match_info": 8.5,
+     "composition": 8,
+     "mobile": 7,
+     "commentary": 8,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 8,
+     "editing": 8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-26T21:37:45Z",
    "done": false
   }
  },
  "created_utc": "2026-12-26T09:11:28Z",
- "updated_utc": "2026-12-26T20:46:31Z"
+ "updated_utc": "2026-12-26T21:37:45Z"
 }
