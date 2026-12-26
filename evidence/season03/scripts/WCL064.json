@@ -644,7 +644,7 @@
    "anchor": "ply",
    "ply": 47,
    "beat": "tactical",
-   "text": "Biến phân tích của máy: nếu Vua đen ăn Mã ở e6, Trắng đẩy Tốt f4 để tấn công kỵ binh e5.",
+   "text": "Nếu Vua đen ăn Mã ở e6, máy tính Trắng sẽ đẩy Tốt lên f4, đánh tiếp vào kỵ binh e5.",
    "id": "L081",
    "fc": 1
   },
@@ -716,7 +716,7 @@
    "anchor": "ply",
    "ply": 49,
    "beat": "tactical",
-   "text": "Biến phân tích của máy: Đen đưa Xe về b8, còn Trắng đẩy b3 rồi đưa Xe sang c5 đánh vào Tốt cánh Hậu của Đen.",
+   "text": "Máy dự tính Trắng đẩy b3 giữ chắc cánh Hậu, rồi đưa Xe sang c5 đánh vào Tốt của Đen.",
    "id": "L090",
    "fc": 1
   },
@@ -900,7 +900,7 @@
    "anchor": "ply",
    "ply": 59,
    "beat": "tactical",
-   "text": "Biến phân tích của máy: sau khi Xe đen ăn a4, Trắng đẩy b3 và đưa Tượng vào e4.",
+   "text": "Khi Xe đen ăn a4, Trắng sẽ có nhịp đẩy b3 đuổi Xe, rồi đưa Tượng vào e4.",
    "id": "L113",
    "fc": 1
   },
@@ -1322,7 +1322,7 @@
   "story": 17.0,
   "epic": 4.3
  },
- "words": 2524,
+ "words": 2516,
  "think": [
   19,
   47,
@@ -1689,6 +1689,24 @@
    "old": "Engine coi đây là nước tốt nhất của Đen, ghìm lợi thế của Trắng ở khoảng ba tốt rưỡi.",
    "new": "Engine coi đây là nước tốt nhất của Đen, giữ lợi thế của Trắng ở khoảng ba tốt rưỡi.",
    "why": "diễn đạt gọn, điểm của máy"
+  },
+  {
+   "index": 80,
+   "old": "Biến phân tích của máy: nếu Vua đen ăn Mã ở e6, Trắng đẩy Tốt f4 để tấn công kỵ binh e5.",
+   "new": "Nếu Vua đen ăn Mã ở e6, máy tính Trắng sẽ đẩy Tốt lên f4, đánh tiếp vào kỵ binh e5.",
+   "why": "chuỗi nước đọc khô (giám khảo tập 51 trừ điểm); nói thành ý đồ, vẫn đúng biến của engine"
+  },
+  {
+   "index": 89,
+   "old": "Biến phân tích của máy: Đen đưa Xe về b8, còn Trắng đẩy b3 rồi đưa Xe sang c5 đánh vào Tốt cánh Hậu của Đen.",
+   "new": "Máy dự tính Trắng đẩy b3 giữ chắc cánh Hậu, rồi đưa Xe sang c5 đánh vào Tốt của Đen.",
+   "why": "chuỗi nước đọc khô (giám khảo tập 51 trừ điểm); nói thành ý đồ, vẫn đúng biến của engine"
+  },
+  {
+   "index": 112,
+   "old": "Biến phân tích của máy: sau khi Xe đen ăn a4, Trắng đẩy b3 và đưa Tượng vào e4.",
+   "new": "Khi Xe đen ăn a4, Trắng sẽ có nhịp đẩy b3 đuổi Xe, rồi đưa Tượng vào e4.",
+   "why": "chuỗi nước đọc khô (giám khảo tập 51 trừ điểm); nói thành ý đồ, vẫn đúng biến của engine"
   }
  ],
  "reviewed": true

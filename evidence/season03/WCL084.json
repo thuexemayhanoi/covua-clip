@@ -1,0 +1,128 @@
+{
+ "ep": "WCL084",
+ "game": "USCH1963_BYRFIS",
+ "status": "VOICE_READY",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T09:55:10Z",
+   "finished_utc": "2026-12-26T09:55:10Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "e1f7baff9b4398ba0cd9c376838c3ff89f708f45c6717ad98ed52c9cab5d80ea",
+    "moves_sha256": "58052476991284e2597cb59314b020235266279727a526e8a3cd17d3dd3b0600",
+    "plies": 42,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/players/Fischer.zip",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/gm1931_part3.pgn",
+      "status": "identical",
+      "common_plies": 42
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/WorldChampionships/ZBSTCHES.pgn",
+      "status": "identical",
+      "common_plies": 42
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "r3r1k1/pb1q1pbp/1p4p1/8/3N4/BPN3P1/P2Q3P/R2R1K2 w - - 3 22",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 109.3
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T09:55:10Z",
+   "finished_utc": "2026-12-26T10:04:44Z",
+   "wall_s": 573.9,
+   "done": true,
+   "result": {
+    "duration_s": 948.408,
+    "lines": 199,
+    "words": 2861,
+    "extended": [
+     {
+      "deficit_s": 336.2,
+      "asked_words": 1585,
+      "plies": [
+       6,
+       8,
+       9,
+       10,
+       12,
+       17,
+       20,
+       21,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       32,
+       33,
+       34,
+       35,
+       36,
+       38,
+       39,
+       40,
+       42
+      ],
+      "added_lines": 85,
+      "dropped_lines": 2,
+      "model": "claude-opus-5-5",
+      "cost_usd": 0.268818,
+      "cached": false
+     }
+    ],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 2,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.1947148,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      30,
+      40
+     ],
+     "target_s": 900.0,
+     "nonspeech_s": 179.5,
+     "target_words": 3231,
+     "planned_s": 948.408
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 42,
+     "duration": 948.408,
+     "battle_shots": 1,
+     "arrows": 9
+    }
+   },
+   "lines_sha": "96a50a14abb755b1"
+  }
+ },
+ "created_utc": "2026-12-26T09:55:10Z",
+ "updated_utc": "2026-12-26T10:04:44Z"
+}

@@ -564,7 +564,7 @@
    "anchor": "ply",
    "ply": 38,
    "beat": "tactical",
-   "text": "Biến phân tích của máy: Hậu trắng ăn lại, Xe đen lên b5 đuổi Hậu, rồi Hậu đen ăn Tốt d4.",
+   "text": "Máy tính rằng Hậu trắng phải ăn lại, rồi bị Xe đen đuổi từ b5. Khi Hậu rời đi, Tốt d4 cũng mất.",
    "id": "L071",
    "fc": 1
   },
@@ -748,7 +748,7 @@
    "anchor": "ply",
    "ply": 46,
    "beat": "tactical",
-   "text": "Biến phân tích của máy: Tượng trắng lui d3, Tượng đen về d5, Tốt trắng lên f3, rồi hai bên đổi Xe trên đường cột e.",
+   "text": "Máy dự tính Trắng lui Tượng về d3 tránh đòn, rồi hai bên đổi bớt một cặp Xe trên cột e.",
    "id": "L094",
    "fc": 1
   },
@@ -1076,7 +1076,7 @@
    "anchor": "ply",
    "ply": 74,
    "beat": "tactical",
-   "text": "Biến phân tích của máy: Xe trắng về d1, Vua đen lên f7, Tốt trắng tiến h5, rồi Xe đen ăn Tốt g2.",
+   "text": "Máy dự tính Vua đen tự lên f7 giữ Tốt vừa ăn, trong khi Xe đen dọn nốt Tốt g2.",
    "id": "L135",
    "fc": 1
   },
@@ -1188,7 +1188,7 @@
    "anchor": "ply",
    "ply": 80,
    "beat": "tactical",
-   "text": "Biến phân tích của máy: Vua trắng lui b1, Xe đen nhân đôi trên cột c, rồi Xe đen chiếu ở c1.",
+   "text": "Theo máy, Vua trắng phải lui b1. Khi ấy Đen nhân đôi Xe trên cột c và chiếu ở c1.",
    "id": "L149",
    "fc": 1
   },
@@ -1349,7 +1349,7 @@
   "story": 21.1,
   "epic": 4.4
  },
- "words": 3069,
+ "words": 3095,
  "think": [
   31,
   46,
@@ -1812,6 +1812,30 @@
    "old": "Cả hai lựa chọn đều không làm thay đổi bức tranh. Đen hơn khoảng tám tốt.",
    "new": "Cả hai lựa chọn đều không làm thay đổi bức tranh. Đen có lợi thế khoảng tám tốt.",
    "why": "điểm của máy, không phải số quân"
+  },
+  {
+   "index": 70,
+   "old": "Biến phân tích của máy: Hậu trắng ăn lại, Xe đen lên b5 đuổi Hậu, rồi Hậu đen ăn Tốt d4.",
+   "new": "Máy tính rằng Hậu trắng phải ăn lại, rồi bị Xe đen đuổi từ b5. Khi Hậu rời đi, Tốt d4 cũng mất.",
+   "why": "chuỗi nước đọc khô (giám khảo tập 51 trừ điểm); nói thành ý đồ, vẫn đúng biến của engine"
+  },
+  {
+   "index": 93,
+   "old": "Biến phân tích của máy: Tượng trắng lui d3, Tượng đen về d5, Tốt trắng lên f3, rồi hai bên đổi Xe trên đường cột e.",
+   "new": "Máy dự tính Trắng lui Tượng về d3 tránh đòn, rồi hai bên đổi bớt một cặp Xe trên cột e.",
+   "why": "chuỗi nước đọc khô (giám khảo tập 51 trừ điểm); nói thành ý đồ, vẫn đúng biến của engine"
+  },
+  {
+   "index": 134,
+   "old": "Biến phân tích của máy: Xe trắng về d1, Vua đen lên f7, Tốt trắng tiến h5, rồi Xe đen ăn Tốt g2.",
+   "new": "Máy dự tính Vua đen tự lên f7 giữ Tốt vừa ăn, trong khi Xe đen dọn nốt Tốt g2.",
+   "why": "chuỗi nước đọc khô (giám khảo tập 51 trừ điểm); nói thành ý đồ, vẫn đúng biến của engine"
+  },
+  {
+   "index": 148,
+   "old": "Biến phân tích của máy: Vua trắng lui b1, Xe đen nhân đôi trên cột c, rồi Xe đen chiếu ở c1.",
+   "new": "Theo máy, Vua trắng phải lui b1. Khi ấy Đen nhân đôi Xe trên cột c và chiếu ở c1.",
+   "why": "chuỗi nước đọc khô (giám khảo tập 51 trừ điểm); nói thành ý đồ, vẫn đúng biến của engine"
   }
  ],
  "fact_audit": {
