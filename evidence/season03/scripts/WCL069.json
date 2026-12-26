@@ -36,7 +36,7 @@
    "anchor": "intro",
    "ply": 0,
    "beat": "story",
-   "text": "Năm 1903, Rubinstein quyết định bỏ việc học để trở thành giáo sĩ, và dành trọn đời cho cờ vua.",
+   "text": "Năm 1903, Rubinstein quyết định từ bỏ con đường trở thành giáo sĩ, và dành trọn đời cho cờ vua.",
    "id": "L005",
    "fc": 1
   },
@@ -76,7 +76,7 @@
    "anchor": "intro",
    "ply": 0,
    "beat": "story",
-   "text": "Đây là một ván cờ tiêu chuẩn, do chính hai kỳ thủ thật chơi.",
+   "text": "Đây là ván đấu thật, được phát lại đúng từng nước theo biên bản.",
    "id": "L010",
    "fc": 1
   },
@@ -363,7 +363,7 @@
    "anchor": "reveal",
    "ply": 23,
    "beat": "tactical",
-   "text": "Trắng lấy lại thăng bằng bằng nước duy nhất.",
+   "text": "Trắng lấy lại ngay Tốt vừa mất.",
    "id": "L038",
    "fc": 1
   },
@@ -907,7 +907,7 @@
    "anchor": "ply",
    "ply": 40,
    "beat": "tactical",
-   "text": "Theo máy, Trắng nên chặn đường chéo bằng Tượng ở e4. Nhưng Mã Đen vẫn đánh vào h2, buộc Vua Trắng phải ra ăn.",
+   "text": "Theo máy, Trắng nên chặn bằng Tượng ở e4. Nhưng Mã Đen vẫn đánh vào h2, rồi Hậu Trắng sang h5 chống đỡ.",
    "id": "L079",
    "fc": 1
   },
@@ -982,7 +982,7 @@
    "anchor": "ply",
    "ply": 42,
    "beat": "tactical",
-   "text": "Biến phân tích ấy buộc Vua Trắng ra ăn ở h2 và Đen tiếp tục tấn công.",
+   "text": "Trong biến phân tích ấy, Mã ăn Tốt h2 và Đen tiếp tục tấn công.",
    "id": "L085",
    "fc": 1
   },
@@ -1116,7 +1116,7 @@
    "anchor": "ply",
    "ply": 44,
    "beat": "tactical",
-   "text": "Nếu Tượng Trắng ăn b7, máy tính Xe Đen sẽ ăn g3 và tấn công dồn dập.",
+   "text": "Nếu Tượng Trắng ăn b7, Xe Đen sẽ ăn g3 và tấn công dồn dập.",
    "id": "L095",
    "fc": 1
   },
@@ -1124,7 +1124,7 @@
    "anchor": "ply",
    "ply": 44,
    "beat": "tactical",
-   "text": "Xe c3 nhìn dọc hàng ba, tới tận Tốt g3.",
+   "text": "Trắng ăn quân nào cũng không thoát khỏi thế thua.",
    "id": "X041",
    "source": "extend",
    "fc": 1
@@ -1381,7 +1381,7 @@
    "anchor": "ply",
    "ply": 50,
    "beat": "epic",
-   "text": "Hậu Đen đã rời bàn từ ba nước trước, vậy mà cuộc tấn công không hề hụt hơi.",
+   "text": "Hậu Đen mất từ nước 23, vậy mà cuộc tấn công không hề hụt hơi.",
    "id": "X050",
    "source": "extend",
    "fc": 1
@@ -1851,6 +1851,54 @@
    "old": "Vua Trắng lùi về h1. Đây là nước tốt nhất có thể.",
    "new": "Vua Trắng né sang h1. Đây là nước tốt nhất có thể.",
    "why": "sai hướng đi của quân (rà bằng python-chess sau QA WCL064)"
+  },
+  {
+   "index": 4,
+   "old": "Năm 1903, Rubinstein quyết định bỏ việc học để trở thành giáo sĩ, và dành trọn đời cho cờ vua.",
+   "new": "Năm 1903, Rubinstein quyết định từ bỏ con đường trở thành giáo sĩ, và dành trọn đời cho cờ vua.",
+   "why": "câu cũ dễ hiểu ngược nghĩa (QA); nguồn: abandon his rabbinical studies"
+  },
+  {
+   "index": 9,
+   "old": "Đây là một ván cờ tiêu chuẩn, do chính hai kỳ thủ thật chơi.",
+   "new": "Đây là ván đấu thật, được phát lại đúng từng nước theo biên bản.",
+   "why": "câu gượng (QA)"
+  },
+  {
+   "index": 44,
+   "old": "Trắng lấy lại thăng bằng bằng nước duy nhất.",
+   "new": "Trắng lấy lại ngay Tốt vừa mất.",
+   "why": "lặp 'bằng bằng' (QA)"
+  },
+  {
+   "index": 109,
+   "old": "Theo máy, Trắng nên chặn đường chéo bằng Tượng ở e4. Nhưng Mã Đen vẫn đánh vào h2, buộc Vua Trắng phải ra ăn.",
+   "new": "Theo máy, Trắng nên chặn bằng Tượng ở e4. Nhưng Mã Đen vẫn đánh vào h2, rồi Hậu Trắng sang h5 chống đỡ.",
+   "why": "biến của máy là Qh5, Vua không bị buộc ăn h2 (QA)"
+  },
+  {
+   "index": 118,
+   "old": "Biến phân tích ấy buộc Vua Trắng ra ăn ở h2 và Đen tiếp tục tấn công.",
+   "new": "Trong biến phân tích ấy, Mã ăn Tốt h2 và Đen tiếp tục tấn công.",
+   "why": "như trên"
+  },
+  {
+   "index": 134,
+   "old": "Nếu Tượng Trắng ăn b7, máy tính Xe Đen sẽ ăn g3 và tấn công dồn dập.",
+   "new": "Nếu Tượng Trắng ăn b7, Xe Đen sẽ ăn g3 và tấn công dồn dập.",
+   "why": "'máy tính Xe Đen' tối nghĩa"
+  },
+  {
+   "index": 135,
+   "old": "Xe c3 nhìn dọc hàng ba, tới tận Tốt g3.",
+   "new": "Trắng ăn quân nào cũng không thoát khỏi thế thua.",
+   "why": "lặp ý hàng ba (QA); mọi nước của Trắng đều thua theo engine"
+  },
+  {
+   "index": 166,
+   "old": "Hậu Đen đã rời bàn từ ba nước trước, vậy mà cuộc tấn công không hề hụt hơi.",
+   "new": "Hậu Đen mất từ nước 23, vậy mà cuộc tấn công không hề hụt hơi.",
+   "why": "'ba nước trước' sai: 23.gxh4, cuối ván 25...Rh3 (QA)"
   }
  ],
  "reviewed": true,
