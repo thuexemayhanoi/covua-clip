@@ -1,7 +1,7 @@
 {
  "ep": "WCL067",
  "game": "CAP2010_KARSON",
- "status": "VERIFIED",
+ "status": "VOICE_READY",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:16:13Z",
@@ -46,8 +46,54 @@
     },
     "analysis_seconds": 419.4
    }
+  },
+  "script": {
+   "started_utc": "2026-12-26T16:33:03Z",
+   "finished_utc": "2026-12-26T16:33:06Z",
+   "wall_s": 3.7,
+   "done": true,
+   "result": {
+    "duration_s": 1753.657,
+    "lines": 267,
+    "words": 4282,
+    "extended": [],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.5348588000000001,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      21,
+      40,
+      61,
+      105,
+      114,
+      125,
+      136,
+      146
+     ],
+     "target_s": 2044.0,
+     "nonspeech_s": 630.2,
+     "target_words": 6342,
+     "planned_s": 1753.657
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 148,
+     "duration": 1753.657,
+     "battle_shots": 1,
+     "arrows": 12
+    }
+   },
+   "lines_sha": "9a6bcdfacf643cfb",
+   "plan_sig": "e77fbbccb9349aa0"
   }
  },
  "created_utc": "2026-12-26T09:16:13Z",
- "updated_utc": "2026-12-26T09:16:13Z"
+ "updated_utc": "2026-12-26T16:33:06Z"
 }

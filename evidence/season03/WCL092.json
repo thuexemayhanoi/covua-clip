@@ -1,7 +1,7 @@
 {
  "ep": "WCL092",
  "game": "HAST1922_BOGALE",
- "status": "VERIFIED",
+ "status": "VOICE_READY",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T10:41:40Z",
@@ -46,8 +46,49 @@
     },
     "analysis_seconds": 530.5
    }
+  },
+  "script": {
+   "started_utc": "2026-12-26T16:34:00Z",
+   "finished_utc": "2026-12-26T16:34:09Z",
+   "wall_s": 9.6,
+   "done": true,
+   "result": {
+    "duration_s": 1060.535,
+    "lines": 192,
+    "words": 2436,
+    "extended": [],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.3255268,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      66,
+      74,
+      94
+     ],
+     "target_s": 1458.0,
+     "nonspeech_s": 425.2,
+     "target_words": 4632,
+     "planned_s": 1060.535
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 106,
+     "duration": 1060.535,
+     "battle_shots": 1,
+     "arrows": 8
+    }
+   },
+   "lines_sha": "308c6ca87cdd626b",
+   "plan_sig": "e77fbbccb9349aa0"
   }
  },
  "created_utc": "2026-12-26T10:41:40Z",
- "updated_utc": "2026-12-26T10:41:40Z"
+ "updated_utc": "2026-12-26T16:34:09Z"
 }

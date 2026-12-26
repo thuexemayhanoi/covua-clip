@@ -1,7 +1,7 @@
 {
  "ep": "WCL087",
  "game": "LON1883_ZUKBLA",
- "status": "VERIFIED",
+ "status": "VOICE_READY",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T10:31:22Z",
@@ -41,8 +41,49 @@
     },
     "analysis_seconds": 592.4
    }
+  },
+  "script": {
+   "started_utc": "2026-12-26T16:33:53Z",
+   "finished_utc": "2026-12-26T16:33:59Z",
+   "wall_s": 6.8,
+   "done": true,
+   "result": {
+    "duration_s": 970.968,
+    "lines": 177,
+    "words": 2609,
+    "extended": [],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 1,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.2583508,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      26,
+      47,
+      57
+     ],
+     "target_s": 1130.0,
+     "nonspeech_s": 285.3,
+     "target_words": 3788,
+     "planned_s": 970.968
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 65,
+     "duration": 970.968,
+     "battle_shots": 1,
+     "arrows": 9
+    }
+   },
+   "lines_sha": "6b50c7398aea9642",
+   "plan_sig": "e77fbbccb9349aa0"
   }
  },
  "created_utc": "2026-12-26T10:31:22Z",
- "updated_utc": "2026-12-26T10:31:22Z"
+ "updated_utc": "2026-12-26T16:33:59Z"
 }

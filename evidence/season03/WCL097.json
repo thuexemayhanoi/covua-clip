@@ -1,7 +1,7 @@
 {
  "ep": "WCL097",
  "game": "LIN1998_TOPSHI",
- "status": "VERIFIED",
+ "status": "VOICE_READY",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T10:49:57Z",
@@ -46,8 +46,52 @@
     },
     "analysis_seconds": 750.6
    }
+  },
+  "script": {
+   "started_utc": "2026-12-26T16:34:09Z",
+   "finished_utc": "2026-12-26T16:34:13Z",
+   "wall_s": 3.6,
+   "done": true,
+   "result": {
+    "duration_s": 1211.812,
+    "lines": 226,
+    "words": 2830,
+    "extended": [],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.3711508,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      11,
+      52,
+      66,
+      86,
+      94,
+      104
+     ],
+     "target_s": 1608.0,
+     "nonspeech_s": 462.1,
+     "target_words": 5140,
+     "planned_s": 1211.812
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 106,
+     "duration": 1211.812,
+     "battle_shots": 1,
+     "arrows": 13
+    }
+   },
+   "lines_sha": "4731375d7b71999f",
+   "plan_sig": "e77fbbccb9349aa0"
   }
  },
  "created_utc": "2026-12-26T10:49:57Z",
- "updated_utc": "2026-12-26T10:49:57Z"
+ "updated_utc": "2026-12-26T16:34:13Z"
 }
