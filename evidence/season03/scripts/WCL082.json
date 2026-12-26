@@ -1468,7 +1468,7 @@
    "anchor": "ply",
    "ply": 47,
    "beat": "tactical",
-   "text": "Tượng h6 được Xe h4 và Hậu h8 che chắn, nhưng chẳng quân nào lo cho Vua.",
+   "text": "Tượng h6 có Xe và Hậu che chắn, nhưng chẳng quân nào lo cho Vua.",
    "id": "X065",
    "source": "extend",
    "fc": 1
@@ -1645,7 +1645,7 @@
    "anchor": "ply",
    "ply": 52,
    "beat": "epic",
-   "text": "Cuộc phản công bắt đầu từ nước dâng Xe đã đi tới đích.",
+   "text": "Cuộc phản công của Đen đã đi tới đích.",
    "id": "X074",
    "source": "extend",
    "fc": 1
@@ -1782,27 +1782,14 @@
   }
  ],
  "repaired": 7,
- "issues_final": [
-  {
-   "i": 175,
-   "kind": "unsupported_square",
-   "square": "h4",
-   "text": "Tượng h6 được Xe h4 và Hậu h8 che chắn, nhưng chẳng quân nào lo cho Vua."
-  },
-  {
-   "i": 196,
-   "kind": "unsupported_tactic",
-   "pattern": "\\bthí\\b|thí quân|hiến tế|dâng (quân|Mã|Tượng|Xe|Hậu)",
-   "text": "Cuộc phản công bắt đầu từ nước dâng Xe đã đi tới đích."
-  }
- ],
+ "issues_final": [],
  "dropped": [],
  "beat_mix_pct": {
   "tactical": 76.7,
   "story": 17.4,
   "epic": 5.9
  },
- "words": 2684,
+ "words": 2678,
  "think": [
   11,
   45
@@ -2126,6 +2113,18 @@
    "old": "Đen vẫn hơn khoảng nửa tốt, cơ hội thắng 55 phần trăm.",
    "new": "Đen vẫn có lợi thế khoảng nửa tốt, cơ hội thắng 55 phần trăm.",
    "why": "lẫn điểm máy với quân số"
+  },
+  {
+   "index": 175,
+   "old": "Tượng h6 được Xe h4 và Hậu h8 che chắn, nhưng chẳng quân nào lo cho Vua.",
+   "new": "Tượng h6 có Xe và Hậu che chắn, nhưng chẳng quân nào lo cho Vua.",
+   "why": "soát câu bổ sung: sai cờ, đọc chuỗi nước hoặc trùng ý"
+  },
+  {
+   "index": 196,
+   "old": "Cuộc phản công bắt đầu từ nước dâng Xe đã đi tới đích.",
+   "new": "Cuộc phản công của Đen đã đi tới đích.",
+   "why": "soát câu bổ sung: sai cờ, đọc chuỗi nước hoặc trùng ý"
   }
  ],
  "reviewed": true,
