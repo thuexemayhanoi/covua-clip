@@ -1,0 +1,42 @@
+# Mùa 3 — dựng song song (chủ repo cho phép mở phiên riêng ngày 26/12/2026)
+
+Phiên gốc: `session_011a4uftqitS6AijGQ4emAri`, nhánh `claude/upbeat-einstein-a11sgw`. Phiên gốc làm WCL051 (tập thử) đến WCL056.
+
+| Nhóm | Tập, làm theo đúng thứ tự | Nhánh đẩy |
+|---|---|---|
+| A | WCL057, WCL062, WCL067, WCL072, WCL077, WCL082, WCL087, WCL092, WCL097 | `claude/s03-nhom-a` |
+| B | WCL058, WCL063, WCL068, WCL073, WCL078, WCL083, WCL088, WCL093, WCL098 | `claude/s03-nhom-b` |
+| C | WCL059, WCL064, WCL069, WCL074, WCL079, WCL084, WCL089, WCL094, WCL099 | `claude/s03-nhom-c` |
+| D | WCL060, WCL065, WCL070, WCL075, WCL080, WCL085, WCL090, WCL095, WCL100 | `claude/s03-nhom-d` |
+| E | WCL061, WCL066, WCL071, WCL076, WCL081, WCL086, WCL091, WCL096 | `claude/s03-nhom-e` |
+
+## Tiền API
+
+Trần cộng dồn của chủ repo là 43,93 USD cho **tất cả** các phiên. Mỗi nhóm được **2,60 USD** (khoảng 3 tập). Hết phần của nhóm thì dừng gọi API và báo
+phiên gốc; không tự nâng trần. Đặt một lần ngay sau khi lấy mã về, ghi ra tệp và dùng lại đúng số đó:
+
+```bash
+mkdir -p work/season03 && [ -f work/season03/env.sh ] || { wc -l < evidence/api_cost_ledger.jsonl > work/season03/n0; \
+python3 -c "from commentary.claude_client import spent_usd as s;print('export COVUA_SEASON=S03 API_BUDGET_USD=%.2f'%(s()+2.6))" > work/season03/env.sh; }
+```
+
+## Các bước
+
+1. Lấy mã: nhánh của nhóm tách từ `claude/upbeat-einstein-a11sgw`. Cài: `pip install -r requirements.txt`, `(cd web && npm ci)`, `bash tts/setup_voice.sh`,
+   `bash quality_control/setup_asr.sh`, `python -m chess_engine.install`, `python studio.py doctor`.
+2. Phân tích ván chưa có tệp trong `evidence/analysis/`: `EPS=<tập> bash season01/analyze_all.sh` (chạy trước 1–2 tập là đủ).
+3. Lời bình và giọng đọc: `python -m season01.run --ep <TẬP> --until script`. Trước khi tạo giọng nếu kịp, còn không thì sau đó: đọc lại từng câu trong
+   `work/episodes/<TẬP>/script.json`, đối chiếu phân tích và `chess_database/season03/facts.json`, sửa tối thiểu câu sai, ghi vào `edits`, chạy lại bước này.
+4. **Chưa dựng hình khi chưa có tệp `season03/PILOT_PASS`** trên nhánh gốc (tập thử WCL051 phải đạt QA trước). Trong lúc chờ, làm bước 2–3 cho tập kế.
+   Có tệp rồi thì `git fetch` và merge nhánh gốc để lấy mã mới nhất.
+5. Dựng, chấm, đóng gói: `python -m season01.run --ep <TẬP> --workers 4` (chạy nền, ghi log vào `work/season03/`). Mỗi lúc một tập.
+6. Đạt QA (mọi mục từ 7 trở lên): xem bằng mắt thumbnail và vài khung phim, rồi gửi phim trong chính phiên của nhóm bằng SendUserFile (tệp gửi ghi trong
+   manifest, một tệp cho cả ván). Không đạt: để `REVIEW`, không gửi, báo phiên gốc điểm và lý do, làm tập kế.
+7. Commit CHỈ: `seo/season03/<TẬP>/`, `evidence/season03/<TẬP>.json`, `evidence/analysis/<VÁN>.json`, `evidence/qa/<TẬP>_v3.json`,
+   `evidence/benchmarks/<TẬP>_v3_render.json`, và `evidence/season03/ledgers/<NHÓM>.jsonl`
+   (`tail -n +$(( $(cat work/season03/n0) + 1 )) evidence/api_cost_ledger.jsonl`). Đẩy lên nhánh của nhóm; phiên gốc gộp.
+   Không commit `evidence/api_cost_ledger.jsonl`, mã nguồn, AGENTS.md, CHECKPOINT.md, MP4, WAV.
+8. Sau mỗi tập, nhắn phiên gốc bằng `send_message`: mã tập, điểm QA từng mục, thời lượng, tiền API đã dùng của nhóm.
+
+Repo này công khai: **không đẩy phim lên repo dưới mọi hình thức**. Lỗi mã chung thì báo phiên gốc, không tự sửa. Mọi quy tắc trong `AGENTS.md` giữ nguyên.
+Phim chưa có dấu CVW1 (`PENDING_MARK`), nhắc chủ repo điều này khi gửi.
