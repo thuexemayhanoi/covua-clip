@@ -1,0 +1,57 @@
+{
+ "ep": "WCL086",
+ "game": "NICE1974_KARUNZ",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T09:50:10Z",
+   "finished_utc": "2026-12-26T09:50:10Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "f7e44d73882249405f4b527e94178c4bbe22a23a1c16d68d3c6390257d0c309a",
+    "moves_sha256": "f44db7bc3fdaa151a9ede826879b3601f099250770acc640211ecd39ed16428e",
+    "plies": 87,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/players/Karpov.zip",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/GrandOg_part_03.pgn",
+      "status": "identical",
+      "common_plies": 87
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/gm1931_part2.pgn",
+      "status": "identical",
+      "common_plies": 87
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "r1rnq2k/B1n3b1/3p1pQp/1p1PpPpN/1Pp1P3/R1P1N2P/R5P1/6K1 b - - 5 44",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 245.2
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T09:50:10Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-26T09:50:10Z",
+ "updated_utc": "2026-12-26T09:50:10Z"
+}
