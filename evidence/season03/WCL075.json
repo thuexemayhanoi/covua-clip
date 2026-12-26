@@ -1,0 +1,127 @@
+{
+ "ep": "WCL075",
+ "game": "MC1968_BOTPOR",
+ "status": "VOICE_READY",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T18:01:09Z",
+   "finished_utc": "2026-12-26T18:01:09Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "c2761ba61910da5016abc326f882d5b0fbc8b50c516fbe3f9a8db77f550a98bd",
+    "moves_sha256": "52af8234b2dc9b6d4d6e01ac7129175d46af43cab5aa1053de4b4f1437fc65f4",
+    "plies": 51,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/players/Botvinnik.zip",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/ChessNostalgia.com/1961-1970.pgn",
+      "status": "identical",
+      "common_plies": 51
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/GrandOg_part_01.pgn",
+      "status": "identical",
+      "common_plies": 51
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "rn2r3/1q4k1/2pb2BB/p3N3/2Q5/P2P2P1/1P2PP1P/6K1 b - - 0 26",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 132.4
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T18:01:09Z",
+   "finished_utc": "2026-12-26T19:21:22Z",
+   "wall_s": 4812.4,
+   "done": true,
+   "result": {
+    "duration_s": 946.559,
+    "lines": 179,
+    "words": 2701,
+    "extended": [
+     {
+      "deficit_s": 207.7,
+      "asked_words": 979,
+      "plies": [
+       7,
+       8,
+       11,
+       13,
+       15,
+       20,
+       23,
+       30,
+       31,
+       32,
+       33,
+       35,
+       39,
+       40,
+       42,
+       43,
+       45,
+       47,
+       48,
+       49,
+       51
+      ],
+      "added_lines": 56,
+      "dropped_lines": 8,
+      "model": "claude-opus-5-5",
+      "cost_usd": 0.282098,
+      "cached": false
+     }
+    ],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.234214,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      23,
+      33,
+      45
+     ],
+     "target_s": 1018.0,
+     "nonspeech_s": 225.4,
+     "target_words": 3555,
+     "planned_s": 946.559
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 51,
+     "duration": 946.559,
+     "battle_shots": 1,
+     "arrows": 9
+    }
+   },
+   "lines_sha": "791c82ebc5d1e8c2",
+   "plan_sig": "f0f94abcc8c5b811"
+  }
+ },
+ "created_utc": "2026-12-26T18:01:09Z",
+ "updated_utc": "2026-12-26T19:21:22Z"
+}
