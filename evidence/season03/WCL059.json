@@ -1,7 +1,7 @@
 {
  "ep": "WCL059",
  "game": "HAST1932_KHAMEN",
- "status": "RENDERED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T08:52:35Z",
@@ -104,9 +104,38 @@
   },
   "qa": {
    "started_utc": "2026-12-26T13:00:14Z",
-   "done": false
+   "finished_utc": "2026-12-26T13:19:31Z",
+   "wall_s": 1157.3,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 8.0,
+    "failed": [
+     "combat"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL059_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 7,
+     "combat": 6.5,
+     "camera": 7.5,
+     "lighting": 7.5,
+     "match_info": 8,
+     "composition": 8,
+     "mobile": 7.5,
+     "commentary": 7.5,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 7.5
+    }
+   }
   }
  },
  "created_utc": "2026-12-26T08:52:35Z",
- "updated_utc": "2026-12-26T13:00:14Z"
+ "updated_utc": "2026-12-26T13:19:31Z",
+ "review_reason": "QA FAIL: combat 6.5"
 }
