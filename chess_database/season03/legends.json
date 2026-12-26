@@ -8,8 +8,8 @@
   "legal": 50,
   "result_consistent": 50,
   "verification_levels": {
-   "two_sources_identical": 43,
-   "single_source": 7
+   "two_sources_identical": 47,
+   "single_source": 3
   },
   "facts_total": 284,
   "facts_verified": 284,
@@ -130,8 +130,14 @@
    "pgn_path": "chess_database/season03/pgn/HIST_IMMORTAL.pgn",
    "pgn_sha256": "a6a1e4d0c42d52a3276322a625b4947cbefe13836949f2f02633858bbe6b8575",
    "primary_source": "https://www.pgnmentor.com/events/London1851.pgn",
-   "cross_checks": [],
-   "verification_level": "single_source",
+   "cross_checks": [
+    {
+     "source": "https://en.wikipedia.org/w/index.php?title=Immortal_Game&oldid=1392549332",
+     "status": "identical",
+     "common_plies": 45
+    }
+   ],
+   "verification_level": "two_sources_identical",
    "legality": {
     "legal": true,
     "errors": [],
@@ -899,8 +905,14 @@
    "pgn_path": "chess_database/season03/pgn/DORT2010_LEPON.pgn",
    "pgn_sha256": "fe701eacb0ae83a42b170719e232a22e9c0285058fcc0aa128633739035a02ce",
    "primary_source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/gm1981_part6.pgn",
-   "cross_checks": [],
-   "verification_level": "single_source",
+   "cross_checks": [
+    {
+     "source": "http://en.chessbase.com/portals/4/files/news/2010/events/games/dort10.pgn",
+     "status": "identical",
+     "common_plies": 104
+    }
+   ],
+   "verification_level": "two_sources_identical",
    "legality": {
     "legal": true,
     "errors": [],
@@ -1584,8 +1596,14 @@
    "pgn_path": "chess_database/season03/pgn/LODZ1907_ROTRUB.pgn",
    "pgn_sha256": "80e8088723577af944e5f98b25b8b9b6f4519888738ae0d0ab8c2e17f6101101",
    "primary_source": "https://www.pgnmentor.com/events/Lodz1907.pgn",
-   "cross_checks": [],
-   "verification_level": "single_source",
+   "cross_checks": [
+    {
+     "source": "https://en.wikipedia.org/w/index.php?title=Rotlewi_versus_Rubinstein&oldid=1356335921",
+     "status": "identical",
+     "common_plies": 50
+    }
+   ],
+   "verification_level": "two_sources_identical",
    "legality": {
     "legal": true,
     "errors": [],
@@ -2010,8 +2028,14 @@
    "pgn_path": "chess_database/season03/pgn/DORT2010_LEKLE.pgn",
    "pgn_sha256": "5d9a781159b747aa4e06a8cf6b9b80c96ff0297d8bf3ebbedc183309beee4277",
    "primary_source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/gm1981_part2.pgn",
-   "cross_checks": [],
-   "verification_level": "single_source",
+   "cross_checks": [
+    {
+     "source": "http://en.chessbase.com/portals/4/files/news/2010/events/games/dort10.pgn",
+     "status": "identical",
+     "common_plies": 118
+    }
+   ],
+   "verification_level": "two_sources_identical",
    "legality": {
     "legal": true,
     "errors": [],
