@@ -167,3 +167,11 @@ def test_reuse_keeps_only_segments_without_captures():
     from cinematic_engine.reuse_segments import keep
     plan = {"fps": 30, "plies": [{"t0": 20.0, "t1": 24.0, "capture": {"id": "x"}}, {"t0": 40.0, "t1": 43.0}]}
     assert [keep(plan, i, 240) for i in range(6)] == [True, True, False, False, True, True]   # đoạn 8 giây; đoạn 3 còn 0,9 giây sau cú ăn
+
+
+def test_pin_label_only_for_a_real_pin_made_by_the_move():
+    from cinematic_engine.broadcast import shown_pin
+    pin = lambda **e: {"type": "pin", "evidence": e}
+    assert shown_pin(pin(pinned_piece="Mã", relative=True)) and shown_pin(pin(pinned_piece="Tốt", to_king="g8"))
+    assert not shown_pin(pin(pinned_piece="Tốt", relative=True)) and not shown_pin(pin(pinned_piece="Mã", self=True))
+    assert shown_pin({"type": "fork"})
