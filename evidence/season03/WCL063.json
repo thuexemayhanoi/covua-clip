@@ -1,0 +1,52 @@
+{
+ "ep": "WCL063",
+ "game": "NOR2025_GUKCAR",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T09:02:28Z",
+   "finished_utc": "2026-12-26T09:02:28Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "404a22eca4ae873a6428fb3f6af8dbc130affaae029b7daca619e8567450569d",
+    "moves_sha256": "3911c9ae419a2f92102be56e88f50a5ae66a000975255758c42fc37f1c35569a",
+    "plies": 123,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/players/Carlsen.zip",
+    "cross_checks": [
+     {
+      "source": "https://theweekinchess.com/zips/twic1595g.zip",
+      "status": "identical",
+      "common_plies": 123
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "8/8/8/7P/2N2K2/1P1pp3/4k3/8 b - - 3 62",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 1298.8
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T09:02:28Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-26T09:02:28Z",
+ "updated_utc": "2026-12-26T09:02:28Z"
+}
