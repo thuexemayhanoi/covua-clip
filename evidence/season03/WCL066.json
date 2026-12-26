@@ -1,7 +1,7 @@
 {
  "ep": "WCL066",
  "game": "AVRO1938_BOTCAP",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:01:31Z",
@@ -107,11 +107,51 @@
   },
   "qa": {
    "started_utc": "2026-12-26T16:36:28Z",
-   "done": false
+   "finished_utc": "2026-12-26T17:05:01Z",
+   "wall_s": 1712.9,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.1,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL066_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 7.5,
+     "combat": 7,
+     "camera": 8,
+     "lighting": 7.5,
+     "match_info": 8,
+     "composition": 8,
+     "mobile": 7,
+     "commentary": 7.5,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-26T17:05:01Z",
+   "finished_utc": "2026-12-26T17:14:03Z",
+   "wall_s": 542.6,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL066",
+    "duration_s": 1092.95,
+    "files": 15,
+    "master_sha256": "425c918e265abd6a792614e7df64d18ff82326db8254ac65194192f2c08f5747",
+    "chapters": 8,
+    "seo_title": "HUYỀN THOẠI KỲ ĐÀI THẾ GIỚI | Botvinnik vs Capablanca, AVRO 1938"
+   }
   }
  },
  "created_utc": "2026-12-26T09:01:31Z",
- "updated_utc": "2026-12-26T16:36:28Z",
+ "updated_utc": "2026-12-26T17:14:03Z",
  "review_reason": "QA FAIL: sound 9.25",
  "audio_fixes": [
   {
@@ -132,5 +172,6 @@
     }
    ]
   }
- ]
+ ],
+ "copyright": "PENDING_MARK"
 }

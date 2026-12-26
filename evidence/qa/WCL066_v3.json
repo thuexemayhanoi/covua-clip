@@ -723,7 +723,7 @@
    "lra": 2.5
   },
   "av_sync": {
-   "pass": false,
+   "pass": true,
    "lead_ms_max": 40,
    "lag_ms_max": 60,
    "rule": "EBU R37",
@@ -859,10 +859,10 @@
     {
      "ply": 75,
      "t": 975.743,
-     "found": false,
-     "rise_db": 5.2,
+     "found": true,
+     "rise_db": 13.8,
      "offset_ms": -3.0,
-     "in_sync": false
+     "in_sync": true
     }
    ]
   },
@@ -1018,10 +1018,10 @@
     {
      "ply": 75,
      "t": 975.743,
-     "found": false,
-     "rise_db": 5.2,
+     "found": true,
+     "rise_db": 13.8,
      "offset_ms": -3.0,
-     "in_sync": false
+     "in_sync": true
     }
    ],
    "clipped_samples": 0,
@@ -1035,13 +1035,11 @@
     "ducking_db": 10.9,
     "music_audible_pct": 100.0
    },
-   "score": 9.25,
-   "penalties": [
-    "capture SFX not found at plies [75]: -0.75"
-   ],
+   "score": 10.0,
+   "penalties": [],
    "gates": {
     "loudness": true,
-    "sfx_sync": false,
+    "sfx_sync": true,
     "no_clipping": true
    }
   },
@@ -2556,7 +2554,7 @@
      "t": 1010.523,
      "ref": "Tốt g lên g4, chặn chiếu, dù tự ghim mình trên hàng ngang.",
      "rate": 3.69,
-     "asr": "Tốt G lên G4 chặn chiếu dù tự ghim mình trên hàng ngang.",
+     "asr": "Tốt G lên G4, chặn chiếu, dù tự ghim mình trên hàng ngang.",
      "accuracy": 1.0
     },
     {
@@ -2580,7 +2578,7 @@
      "t": 1031.083,
      "ref": "Ván cờ kết thúc với chiến thắng của Mikhail Botvinnik cầm quân Trắng.",
      "rate": 4.09,
-     "asr": "Ván cờ kết thúc với chiến thắng của Mikhail Bốt Vị Ních cầm quân trắng.",
+     "asr": "Ván cờ kết thúc với chiến thắng của Mikhail bốt vịn nít cầm quân trắng.",
      "accuracy": 0.769
     },
     {
@@ -2588,7 +2586,7 @@
      "t": 1035.593,
      "ref": "Đây được ghi nhận là một ván nổi tiếng của vòng 11 giải AVRO.",
      "rate": 4.35,
-     "asr": "Đây được ghi nhận là một ván nổi tiếng của vòng 11 giải Averso.",
+     "asr": "Đây được ghi nhận là một ván nổi tiếng của vòng 11 giải Avosu.",
      "accuracy": 0.929
     },
     {
@@ -2644,8 +2642,8 @@
      "t": 1071.003,
      "ref": "Theo các bạn, nếu Đen chọn Mã nhảy e4 ở nước 17, ván cờ sẽ rẽ hướng ra sao?",
      "rate": 4.03,
-     "asr": "Theo các bạn, nếu đen chọn má nhảy E4 ở nước 17, phán cờ sẽ dễ hướng ra sao?",
-     "accuracy": 0.85
+     "asr": "Theo các bạn, nếu đen chọn má nhảy E4 ở nước 17, ván cờ sẽ dễ hướng ra sao?",
+     "accuracy": 0.9
     },
     {
      "id": "L201",
@@ -2682,7 +2680,7 @@
  },
  "judge": {
   "summary": "Bản phát sóng đúng bố cục và nội dung cờ chính xác. 2D và 3D đồng bộ, khung 'think' không lộ nước đi, ván Botvinnik–Capablanca được thuật đúng biên bản. Điểm yếu chính: nhân vật và hiệu ứng chiến đấu 3D chung chung, khó đọc ở góc máy cao. Ánh sáng phẳng, quân Đen chìm trên ô tối. Trên 480p, chữ phụ của bảng phải và quân bị bắt quá nhỏ. Phụ đề đôi khi hiện nhãn ký hiệu thay vì câu đang đọc. Lời bình lạm dụng ẩn dụ và phần trăm, lại chọn các câu hỏi tương tác quá hiển nhiên. Cần chỉnh để đạt chuẩn 8.5 đồng đều.",
-  "cost_usd": 0.2655632,
+  "cost_usd": 0.0,
   "model": "claude-opus-5-5",
   "frames": [
    {
@@ -2893,18 +2891,16 @@
   },
   "sound": {
    "name": "Sound Design",
-   "score": 9.25,
+   "score": 10.0,
    "score_source": "rubric_measured_audio",
    "gates": {
     "loudness": true,
-    "av_sync": false,
+    "av_sync": true,
     "no_clipping": true
    },
-   "issues": [
-    "capture SFX not found at plies [75]: -0.75"
-   ],
+   "issues": [],
    "min": 7.0,
-   "pass": false
+   "pass": true
   },
   "voice": {
    "name": "Vietnamese Voice",
@@ -2980,17 +2976,15 @@
    "pass": true
   }
  },
- "mean": 8.05,
- "failed": [
-  "sound"
- ],
+ "mean": 8.1,
+ "failed": [],
  "unchecked": [],
- "verdict": "FAIL",
+ "verdict": "PASS",
  "profiles": {
   "basic": {
    "profile": "basic",
    "label": "V3 BASIC PRODUCTION (chủ repo duyệt 2026-12-17)",
-   "mean": 8.05,
+   "mean": 8.1,
    "mean_min": 7.5,
    "minimums": {
     "board_2d": 8.0,
@@ -3019,23 +3013,21 @@
     "composition": true,
     "mobile": true,
     "commentary": true,
-    "sound": false,
+    "sound": true,
     "voice": true,
     "subtitles": true,
     "history": true,
     "engine": true,
     "editing": true
    },
-   "failed": [
-    "sound"
-   ],
+   "failed": [],
    "unchecked": [],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   "broadcast": {
    "profile": "broadcast",
    "label": "Mục tiêu phát sóng 8,5 (để dành cho V4)",
-   "mean": 8.05,
+   "mean": 8.1,
    "mean_min": null,
    "minimums": {
     "board_2d": 8.5,
@@ -3064,7 +3056,7 @@
     "composition": false,
     "mobile": false,
     "commentary": false,
-    "sound": false,
+    "sound": true,
     "voice": true,
     "subtitles": false,
     "history": true,
@@ -3081,7 +3073,6 @@
     "composition",
     "mobile",
     "commentary",
-    "sound",
     "subtitles",
     "engine",
     "editing"
@@ -3092,7 +3083,7 @@
   "production_season_01": {
    "profile": "production_season_01",
    "label": "PRODUCTION_SEASON_01 — Huyền Thoại Kỳ Đài Thế Giới (chủ repo đặt 2026-12-18)",
-   "mean": 8.05,
+   "mean": 8.1,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 8.0,
@@ -3121,23 +3112,21 @@
     "composition": true,
     "mobile": true,
     "commentary": true,
-    "sound": false,
+    "sound": true,
     "voice": true,
     "subtitles": true,
     "history": true,
     "engine": true,
     "editing": true
    },
-   "failed": [
-    "sound"
-   ],
+   "failed": [],
    "unchecked": [],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   "production_season_02": {
    "profile": "production_season_02",
    "label": "PRODUCTION_SEASON_02 — Huyền Thoại Kỳ Đài Thế Giới, 1 ván 1 video 20-60 phút (chủ kênh đặt 2026-12-19)",
-   "mean": 8.05,
+   "mean": 8.1,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 8.0,
@@ -3166,23 +3155,21 @@
     "composition": true,
     "mobile": true,
     "commentary": true,
-    "sound": false,
+    "sound": true,
     "voice": true,
     "subtitles": true,
     "history": true,
     "engine": true,
     "editing": true
    },
-   "failed": [
-    "sound"
-   ],
+   "failed": [],
    "unchecked": [],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   "production_season_03": {
    "profile": "production_season_03",
    "label": "Season 03: mọi hạng mục từ 7 trở lên (chủ repo, 25/12/2026)",
-   "mean": 8.05,
+   "mean": 8.1,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 7.0,
@@ -3211,18 +3198,16 @@
     "composition": true,
     "mobile": true,
     "commentary": true,
-    "sound": false,
+    "sound": true,
     "voice": true,
     "subtitles": true,
     "history": true,
     "engine": true,
     "editing": true
    },
-   "failed": [
-    "sound"
-   ],
+   "failed": [],
    "unchecked": [],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   }
  },
  "copyright": {
