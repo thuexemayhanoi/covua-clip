@@ -93,7 +93,7 @@ def layer_slices(plan: Path, page: str, seg_dir: Path, first: int, end: int, wor
 
 
 def composite(ui: Path, battle: Path, hole: list[int], audio: Path | None, srt: Path | None, out: Path, duration: float,
-              crf: int = 17, preset: str = "medium", draft: bool = False) -> dict:
+              crf: int = 17, preset: str = "medium", draft: bool = False, can: dict | None = None) -> dict:
     """draft: an unmarked review copy for QA (owner's choice: QA the draft now, CVW1-mark it later with
     `python -m copyright_guard mark <draft> <new.mp4>` on the machine that holds the private config and registry)."""
     if draft:
@@ -108,8 +108,13 @@ def composite(ui: Path, battle: Path, hole: list[int], audio: Path | None, srt: 
         cmd += ["-i", str(audio)]
     if srt:
         cmd += ["-i", str(srt)]
-    cmd += ["-filter_complex", f"[1:v]scale={w}:{h}:flags=lanczos,setsar=1[b];[0:v][b]overlay={x}:{y}:eof_action=repeat,format=yuv420p[v]",
-            "-map", "[v]"]
+    graph = f"[1:v]scale={w}:{h}:flags=lanczos,setsar=1[b];[0:v][b]overlay={x}:{y}:eof_action=repeat,format=yuv420p[v]"
+    if can and can["cua"]:      # the close-up strip under the 3D panel goes into the right column while a capture plays
+        cx, cy, cw, ch = can["rect"]
+        on = "+".join(f"between(t,{a - 0.002:.3f},{b + 0.002:.3f})" for a, b in can["cua"])
+        graph = (f"[1:v]setsar=1,split[s1][s2];[s1]crop={w}:{h}:0:0[b];[s2]crop={cw}:{ch}:0:{h}[c];[0:v][b]overlay={x}:{y}:eof_action=repeat[m];"
+                 f"[m][c]overlay={cx}:{cy}:eof_action=repeat:enable='{on}',format=yuv420p[v]")
+    cmd += ["-filter_complex", graph, "-map", "[v]"]
     if audio:
         cmd += ["-map", "2:a:0", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2"]
     if srt:
@@ -151,7 +156,8 @@ def run(ep_id: str, workers: int = 3, seg: int = 240, out: Path | None = None, d
     narr_p = ep_dir / "narration.json"
     # the mix is rebuilt when the narration, the episode timing or the master timeline is newer than it
     tl_p = v3 / "timeline.json"
-    deps = [narr_p, ep_dir / "episode.json", tl_p]
+    # ... or when the sound code is newer (WCL066: the king's clash was fixed, the film still carried the old mix)
+    deps = [narr_p, ep_dir / "episode.json", tl_p, *sorted((ROOT / "audio").glob("*.py"))]
     stale = audio.exists() and max(p.stat().st_mtime for p in deps if p.exists()) > audio.stat().st_mtime
     if not audio.exists() or stale:
         from audio import mixer
@@ -164,7 +170,7 @@ def run(ep_id: str, workers: int = 3, seg: int = 240, out: Path | None = None, d
     srt = ep_dir / "subtitles.srt"
     report["composite"] = composite(Path(report["layers"]["ui"]["video"]), Path(report["layers"]["battle"]["video"]),
                                     ui["layout"]["hole"], audio, srt if srt.exists() else None, out, ui["duration"],
-                                    preset=composite_preset, draft=draft)
+                                    preset=composite_preset, draft=draft, can=ui.get("can_canh"))
     (v3 / "render_report.json").write_text(json.dumps(report, indent=1))
     # committed copy (paths made repo-relative): the benchmark tables are built from this file
     rel = json.loads(json.dumps(report).replace(str(ROOT) + "/", ""))

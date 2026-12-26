@@ -1,0 +1,96 @@
+{
+ "ep": "WCL056",
+ "game": "WIJK1999_KASTOP",
+ "status": "VOICE_READY",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T14:50:33Z",
+   "finished_utc": "2026-12-26T14:50:33Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "2837079ec49ef447ab2cf28d98797c3c385e26473066cd01b2e48da6b491534b",
+    "moves_sha256": "2b863a964cf74ab7fc42886b29c3cee746a9d70c30199c3139c44b224851d114",
+    "plies": 87,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/events/WijkaanZee1999.pgn",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/ChessNostalgia.com/1999-2000_part_01.pgn",
+      "status": "identical",
+      "common_plies": 87
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/GrandRh_part_02.pgn",
+      "status": "identical",
+      "common_plies": 87
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "8/Q6p/6p1/5p2/5P2/2p3P1/3r3P/2K1k3 b - - 3 44",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 354.8
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T14:50:33Z",
+   "finished_utc": "2026-12-26T15:09:06Z",
+   "wall_s": 1113.0,
+   "done": true,
+   "result": {
+    "duration_s": 1085.602,
+    "lines": 192,
+    "words": 2610,
+    "extended": [],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.32459059999999995,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      17,
+      40,
+      49,
+      59,
+      73
+     ],
+     "target_s": 1406.0,
+     "nonspeech_s": 388.4,
+     "target_words": 4565,
+     "planned_s": 1085.602
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 87,
+     "duration": 1085.602,
+     "battle_shots": 1,
+     "arrows": 10
+    }
+   },
+   "lines_sha": "788f4cf7c3511332",
+   "plan_sig": "a12e84a5e34b0e74"
+  }
+ },
+ "created_utc": "2026-12-26T14:50:33Z",
+ "updated_utc": "2026-12-26T15:09:06Z"
+}
