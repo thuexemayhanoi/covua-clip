@@ -156,9 +156,9 @@ export class Choreographer {
           const toA = sqToVec(mv.from).sub(vpos).setY(0); if (toA.lengthSq() > 1e-6) toA.normalize(); if (a.the) toA.copy(a.the.dir).negate();
           const hit = vpos.clone().addScaledVector(toA, 0.22).setY(0.62 * (victim.height ?? 1));
           if (a.the) hit.copy(vpos).addScaledVector(a.the.nga, 0.34).setY(0.5 * victim.height);   // quân tấn công lao vào ô: tia lửa ở phía nạn nhân văng đi
-          this.fx.add('sparks', tImpact, hit, 0xfff6d0, hashStr(P.capture.id + i));
-          this.fx.add('ring', tImpact, hit, 0xffe8b0, hashStr(P.capture.id) + 3 * i);
-          this.fx.add('dust', tImpact + (a.t1 - a.t0) * 0.08, vpos, col, hashStr(P.capture.id) + i);
+          if (!a.the) this.fx.add('sparks', tImpact, hit, 0xfff6d0, hashStr(P.capture.id + i));
+          if (!a.the) this.fx.add('ring', tImpact, hit, 0xffe8b0, hashStr(P.capture.id) + 3 * i);
+          if (!a.the) this.fx.add('dust', tImpact + (a.t1 - a.t0) * 0.08, vpos, col, hashStr(P.capture.id) + i);
           if (type === 'b') {
             this.fx.add('blast', tImpact, vpos.clone().setY(0.5), this.palettes[this.chars[mv.id].color].glow, hashStr(mv.id) + i);
             // staff orb (right hand, raised in the strike) to the victim's chest: the augur's blow is a beam of light
@@ -168,8 +168,8 @@ export class Choreographer {
             if (bv.clips) orb.add(new THREE.Vector3(-dirB.z, 0, dirB.x).multiplyScalar(0.24));   // medieval bishop: the crook is out in front, on his right
             this.fx.add('beam', tImpact - 0.12, orb, 0xfff0b0, hashStr(mv.id) + 5 * i, hit);
           }
-          this.fx.add('flash', tImpact, hit, 0xfff4d6, hashStr(mv.id) + 31 * i);
-          this.fx.add('shock', tImpact, vpos.clone().setY(0.06), 0xd8c7a4, hashStr(P.capture.id) + 7 * i);
+          if (!a.the) this.fx.add('flash', tImpact, hit, 0xfff4d6, hashStr(mv.id) + 31 * i);
+          if (!a.the) this.fx.add('shock', tImpact, vpos.clone().setY(0.06), 0xd8c7a4, hashStr(P.capture.id) + 7 * i);
         } else {
           const castleRook = P.kind === 'castle' && type === 'r';
           this._push(mv.id, { kind: castleRook ? 'castle_rook' : (type === 'n' ? 'leap' : 'walk'), t0: P.t0, t1: P.t0 + D * (promo ? 0.6 : 1.0), from: mv.from, to: mv.to, type });
@@ -290,7 +290,7 @@ export class Choreographer {
       const dir = V.clone().sub(A); const dist = dir.length(); dir.normalize();
       const reach = a.pair.reach;
       // bộ quân thép: trúng đòn là lao luôn vào ô của nạn nhân (QA WCL060: "đứng ô bên cạnh mà vung", hai quân dính nhau)
-      const P = a.the ? a.the.P.clone().lerp(V.clone().addScaledVector(a.the.dir, -LAO), easeOut(seg(tThat, a.tImpact, a.tImpact + 0.16))) : dist > reach ? V.clone().addScaledVector(dir, -reach) : A.clone();
+      const P = a.the ? a.the.P.clone().lerp(V.clone().addScaledVector(a.the.dir, -LAO), 0.4 * easeOut(seg(tThat, a.tImpact, a.tImpact + 0.16)) + 0.6 * smooth(seg(tThat, a.tImpact + 0.3, a.tImpact + 0.6))) : dist > reach ? V.clone().addScaledVector(dir, -reach) : A.clone();
       const face0 = yawTo(V.x - A.x, V.z - A.z), faceV = a.the ? yawTo(a.the.dir.x, a.the.dir.z) + 0.75 * a.the.gocNga * smooth(seg(tThat, a.tImpact, a.tImpact + 0.16)) : face0;   // vừa chém vừa xoay theo nạn nhân
       const atk = clipOf(ch, 'attack');
       if (u < 0.1) {             // 1 anticipation: face the target

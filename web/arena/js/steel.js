@@ -297,9 +297,10 @@ const donGoc = (type, moi) => {
     : [0.28, { ...tayP(-2.1, -0.1, -0.75, -0.25), spine: [-0.14 * manh, -0.35, 0], root: [-0.06, 0, 0], 'upperarm.L': [-0.5, 0, 0.3], 'cape.1': [0.12, 0, 0] }, { root: [0, 0, -0.06] }];
   const bo = moi ? [0.5, { ...tayP(-1.8, 0.25, NGANG - 0.06, 0.1), spine: [0.42 * manh, 0.35, 0], root: [0.26, 0, 0], 'upperarm.L': [0.4, 0, 0.3], 'cape.1': [-0.3, 0, 0], head: [-0.1, 0, 0] }, { root: [0, 0, 0.24] }]
     : [0.5, { ...tayP(-1.05, 0.55, 1.5, 0.1), spine: [0.3 * manh, 0.3, 0], root: [0.1, 0, 0], 'upperarm.L': [0.4, 0, 0.3], 'cape.1': [-0.3, 0, 0], head: [-0.1, 0, 0] }, { root: [0, 0, 0.24] }];
-  const giu = moi ? [0.66, { ...tayP(-1.75, 0.25, NGANG + 0.06, 0.1), spine: [0.36 * manh, 0.3, 0], root: [0.2, 0, 0] }, { root: [0, 0, 0.2] }]
+  // bàn đấu: lưỡi kiếm quét hẳn qua phía bên kia rồi giữ lại, từ trên nhìn xuống thấy trọn thanh kiếm bên cạnh người, không khuất trong khối hai quân (QA WCL052 6,8)
+  const giu = moi ? [0.6, { ...tayP(-1.75, 0.25, NGANG + 0.02, 0.1), spine: [0.4 * manh, 0.62, 0], root: [0.22, 0, 0], head: [-0.1, -0.3, 0], 'upperarm.L': [0.5, 0, 0.5], 'cape.1': [-0.35, 0, 0] }, { root: [0, 0, 0.2] }]
     : [0.66, { ...tayP(-0.85, 0.5, 1.75, 0.1), spine: [0.26 * manh, 0.25, 0], root: [0.07, 0, 0] }, { root: [0, 0, 0.2] }];
-  if (type !== 'q') return { name: 'bo_kiem', duration: 1, impact: 0.5, keys: [[0, {}], len, bo, giu, [1, {}, { root: [0, 0, 0] }]] };
+  if (type !== 'q') return { name: 'bo_kiem', duration: 1, impact: 0.5, keys: [[0, {}], len, bo, giu, ...(moi ? [[0.84, giu[1], giu[2]]] : []), [1, {}, { root: [0, 0, 0] }]] };
   // Hậu: hai nhát nhanh, nhát sau quật ngược lên
   return { name: 'hai_nhat', duration: 1, impact: 0.5, keys: [[0, {}], len, bo, [0.6, { ...tayP(-0.6, 0.4, 2.0, 0.5), spine: [0.1, 0.5, 0] }, { root: [0, 0, 0.16] }], [0.72, { ...tayP(-1.5, 0.3, 1.1, -0.5), spine: [0.16, -0.45, 0] }, { root: [0, 0, 0.26] }], [1, {}, { root: [0, 0, 0] }]] };
 };

@@ -572,7 +572,7 @@ def judge(video: Path, ep_id: str, tl: dict, battle: dict, window: tuple[float, 
     content.append({"type": "text", "text": f"Lời bình tiếng Việt (đọc bằng TTS, hiện làm phụ đề):\n{text}\n\n"
                                             f"Danh sách cảnh máy quay 3D:\n{shots}\n\n{pacing}Chấm từng hạng mục."})
     try:
-        data, r = cc.ask_json("vision_qa_v3", system, content, JUDGE_SCHEMA, max_tokens=16000, effort="medium",
+        data, r = cc.ask_json("vision_qa_v3", system, content, JUDGE_SCHEMA, max_tokens=26000, effort="medium",
                               label=f"vision_qa_v3:{ep_id}" + (f":w{round(w0)}" if window else ""))
     except (cc.ApiUnavailable, cc.BudgetExceeded, cc.Truncated) as e:
         return {"skipped": str(e)[:200]}
