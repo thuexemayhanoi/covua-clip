@@ -156,7 +156,7 @@
   },
   "commentary": {
    "lines": 180,
-   "words": 2778,
+   "words": 2768,
    "validation_issues": [],
    "decimals_or_percent": [],
    "line_outside_its_move": [],
@@ -459,6 +459,54 @@
      "old": "Vua Trắng lùi về h1. Đây là nước tốt nhất có thể.",
      "new": "Vua Trắng né sang h1. Đây là nước tốt nhất có thể.",
      "why": "sai hướng đi của quân (rà bằng python-chess sau QA WCL064)"
+    },
+    {
+     "index": 4,
+     "old": "Năm 1903, Rubinstein quyết định bỏ việc học để trở thành giáo sĩ, và dành trọn đời cho cờ vua.",
+     "new": "Năm 1903, Rubinstein quyết định từ bỏ con đường trở thành giáo sĩ, và dành trọn đời cho cờ vua.",
+     "why": "câu cũ dễ hiểu ngược nghĩa (QA); nguồn: abandon his rabbinical studies"
+    },
+    {
+     "index": 9,
+     "old": "Đây là một ván cờ tiêu chuẩn, do chính hai kỳ thủ thật chơi.",
+     "new": "Đây là ván đấu thật, được phát lại đúng từng nước theo biên bản.",
+     "why": "câu gượng (QA)"
+    },
+    {
+     "index": 44,
+     "old": "Trắng lấy lại thăng bằng bằng nước duy nhất.",
+     "new": "Trắng lấy lại ngay Tốt vừa mất.",
+     "why": "lặp 'bằng bằng' (QA)"
+    },
+    {
+     "index": 109,
+     "old": "Theo máy, Trắng nên chặn đường chéo bằng Tượng ở e4. Nhưng Mã Đen vẫn đánh vào h2, buộc Vua Trắng phải ra ăn.",
+     "new": "Theo máy, Trắng nên chặn bằng Tượng ở e4. Nhưng Mã Đen vẫn đánh vào h2, rồi Hậu Trắng sang h5 chống đỡ.",
+     "why": "biến của máy là Qh5, Vua không bị buộc ăn h2 (QA)"
+    },
+    {
+     "index": 118,
+     "old": "Biến phân tích ấy buộc Vua Trắng ra ăn ở h2 và Đen tiếp tục tấn công.",
+     "new": "Trong biến phân tích ấy, Mã ăn Tốt h2 và Đen tiếp tục tấn công.",
+     "why": "như trên"
+    },
+    {
+     "index": 134,
+     "old": "Nếu Tượng Trắng ăn b7, máy tính Xe Đen sẽ ăn g3 và tấn công dồn dập.",
+     "new": "Nếu Tượng Trắng ăn b7, Xe Đen sẽ ăn g3 và tấn công dồn dập.",
+     "why": "'máy tính Xe Đen' tối nghĩa"
+    },
+    {
+     "index": 135,
+     "old": "Xe c3 nhìn dọc hàng ba, tới tận Tốt g3.",
+     "new": "Trắng ăn quân nào cũng không thoát khỏi thế thua.",
+     "why": "lặp ý hàng ba (QA); mọi nước của Trắng đều thua theo engine"
+    },
+    {
+     "index": 166,
+     "old": "Hậu Đen đã rời bàn từ ba nước trước, vậy mà cuộc tấn công không hề hụt hơi.",
+     "new": "Hậu Đen mất từ nước 23, vậy mà cuộc tấn công không hề hụt hơi.",
+     "why": "'ba nước trước' sai: 23.gxh4, cuối ván 25...Rh3 (QA)"
     }
    ],
    "pass": true
@@ -601,7 +649,7 @@
    "pass": true,
    "integrated_lufs": -14.3,
    "lra_lu": 2.2,
-   "true_peak_dbtp": -4.6,
+   "true_peak_dbtp": -4.7,
    "lra": 2.2
   },
   "av_sync": {
@@ -614,7 +662,7 @@
      "ply": 11,
      "t": 141.549,
      "found": true,
-     "rise_db": 26.9,
+     "rise_db": 26.8,
      "offset_ms": -4.0,
      "in_sync": true
     },
@@ -622,7 +670,7 @@
      "ply": 12,
      "t": 147.728,
      "found": true,
-     "rise_db": 8.6,
+     "rise_db": 8.5,
      "offset_ms": -3.0,
      "in_sync": true
     },
@@ -630,7 +678,7 @@
      "ply": 22,
      "t": 231.319,
      "found": true,
-     "rise_db": 26.9,
+     "rise_db": 26.8,
      "offset_ms": -4.0,
      "in_sync": true
     },
@@ -638,7 +686,7 @@
      "ply": 23,
      "t": 265.118,
      "found": true,
-     "rise_db": 14.5,
+     "rise_db": 11.4,
      "offset_ms": -3.0,
      "in_sync": true
     },
@@ -646,7 +694,7 @@
      "ply": 31,
      "t": 354.127,
      "found": true,
-     "rise_db": 13.5,
+     "rise_db": 13.3,
      "offset_ms": -7.0,
      "in_sync": true
     },
@@ -654,7 +702,7 @@
      "ply": 32,
      "t": 386.647,
      "found": true,
-     "rise_db": 15.3,
+     "rise_db": 15.4,
      "offset_ms": -7.0,
      "in_sync": true
     },
@@ -662,7 +710,7 @@
      "ply": 44,
      "t": 703.976,
      "found": true,
-     "rise_db": 25.9,
+     "rise_db": 25.8,
      "offset_ms": -6.0,
      "in_sync": true
     },
@@ -670,7 +718,7 @@
      "ply": 45,
      "t": 736.356,
      "found": true,
-     "rise_db": 25.5,
+     "rise_db": 25.4,
      "offset_ms": -6.0,
      "in_sync": true
     },
@@ -678,7 +726,7 @@
      "ply": 47,
      "t": 803.666,
      "found": true,
-     "rise_db": 10.5,
+     "rise_db": 10.3,
      "offset_ms": -6.0,
      "in_sync": true
     },
@@ -686,7 +734,7 @@
      "ply": 48,
      "t": 810.325,
      "found": true,
-     "rise_db": 7.1,
+     "rise_db": 7.3,
      "offset_ms": -5.0,
      "in_sync": true
     }
@@ -708,7 +756,7 @@
    "loudness": {
     "integrated_lufs": -14.3,
     "lra_lu": 2.2,
-    "true_peak_dbtp": -4.6,
+    "true_peak_dbtp": -4.7,
     "pass": true,
     "lra": 2.2
    },
@@ -717,7 +765,7 @@
      "ply": 11,
      "t": 141.549,
      "found": true,
-     "rise_db": 26.9,
+     "rise_db": 26.8,
      "offset_ms": -4.0,
      "in_sync": true
     },
@@ -725,7 +773,7 @@
      "ply": 12,
      "t": 147.728,
      "found": true,
-     "rise_db": 8.6,
+     "rise_db": 8.5,
      "offset_ms": -3.0,
      "in_sync": true
     },
@@ -733,7 +781,7 @@
      "ply": 22,
      "t": 231.319,
      "found": true,
-     "rise_db": 26.9,
+     "rise_db": 26.8,
      "offset_ms": -4.0,
      "in_sync": true
     },
@@ -741,7 +789,7 @@
      "ply": 23,
      "t": 265.118,
      "found": true,
-     "rise_db": 14.5,
+     "rise_db": 11.4,
      "offset_ms": -3.0,
      "in_sync": true
     },
@@ -749,7 +797,7 @@
      "ply": 31,
      "t": 354.127,
      "found": true,
-     "rise_db": 13.5,
+     "rise_db": 13.3,
      "offset_ms": -7.0,
      "in_sync": true
     },
@@ -757,7 +805,7 @@
      "ply": 32,
      "t": 386.647,
      "found": true,
-     "rise_db": 15.3,
+     "rise_db": 15.4,
      "offset_ms": -7.0,
      "in_sync": true
     },
@@ -765,7 +813,7 @@
      "ply": 44,
      "t": 703.976,
      "found": true,
-     "rise_db": 25.9,
+     "rise_db": 25.8,
      "offset_ms": -6.0,
      "in_sync": true
     },
@@ -773,7 +821,7 @@
      "ply": 45,
      "t": 736.356,
      "found": true,
-     "rise_db": 25.5,
+     "rise_db": 25.4,
      "offset_ms": -6.0,
      "in_sync": true
     },
@@ -781,7 +829,7 @@
      "ply": 47,
      "t": 803.666,
      "found": true,
-     "rise_db": 10.5,
+     "rise_db": 10.3,
      "offset_ms": -6.0,
      "in_sync": true
     },
@@ -789,7 +837,7 @@
      "ply": 48,
      "t": 810.325,
      "found": true,
-     "rise_db": 7.1,
+     "rise_db": 7.3,
      "offset_ms": -5.0,
      "in_sync": true
     }
@@ -799,7 +847,7 @@
    "music_audible_pct": 100.0,
    "ducking_db": 10.9,
    "stems": {
-    "voice_frames": 11518,
+    "voice_frames": 11478,
     "voice_to_bed_db_median": 13.7,
     "voice_to_bed_db_p10": 1.0,
     "ducking_db": 10.9,
@@ -850,9 +898,9 @@
     {
      "id": "L005",
      "t": 23.24,
-     "ref": "Năm 1903, Rubinstein quyết định bỏ việc học để trở thành giáo sĩ, và dành trọn đời cho cờ vua.",
-     "rate": 3.4,
-     "asr": "Năm 1903, Rubin X tai quyết định bỏ việc học để trở thành giáo sĩ và dành trọn đời cho cờ vua.",
+     "ref": "Năm 1903, Rubinstein quyết định từ bỏ con đường trở thành giáo sĩ, và dành trọn đời cho cờ vua.",
+     "rate": 3.53,
+     "asr": "Năm 1903, Rubin Eck tay quyết định từ bỏ con đường trở thành giáo sĩ và dành trọn đời cho cờ vua.",
      "accuracy": 0.85
     },
     {
@@ -868,7 +916,7 @@
      "t": 36.58,
      "ref": "Hans Kmoch gọi đây là ván cờ bất tử của Rubinstein.",
      "rate": 4.27,
-     "asr": "Hàn cờ mốc gọi đây là ván cờ bất tử của Zubin X-Tile.",
+     "asr": "Hàn cờ mốc gọi đây là ván cờ bất tử của Zubin X-Type.",
      "accuracy": 0.455
     },
     {
@@ -890,10 +938,10 @@
     {
      "id": "L010",
      "t": 50.51,
-     "ref": "Đây là một ván cờ tiêu chuẩn, do chính hai kỳ thủ thật chơi.",
-     "rate": 4.38,
-     "asr": "Đây là một ván cờ tiêu chuẩn do chính hai kỳ cụ thật chơi.",
-     "accuracy": 0.929
+     "ref": "Đây là ván đấu thật, được phát lại đúng từng nước theo biên bản.",
+     "rate": 4.73,
+     "asr": "Đây là ván đấu thật, được phát lại đúng từng nước theo biên bản.",
+     "accuracy": 1.0
     },
     {
      "id": "L011",
@@ -988,8 +1036,8 @@
      "t": 123.79,
      "ref": "Kỵ binh Đen ra c6, thêm sức ép lên ô d4.",
      "rate": 3.44,
-     "asr": "Kỵ binh đem ra C6 thêm sức ép lên OD4.",
-     "accuracy": 0.692
+     "asr": "Kỵ binh đen ra C6 thêm sức ép lên OD4.",
+     "accuracy": 0.769
     },
     {
      "id": "L023",
@@ -1004,15 +1052,15 @@
      "t": 136.25,
      "ref": "Mã Đen nhảy f6. Cán cân vẫn gần như cân bằng.",
      "rate": 3.62,
-     "asr": "Má đen nhảy F6, cán kinh vẫn gần như kinh bằng.",
-     "accuracy": 0.75
+     "asr": "Má đen nhảy F6, cánh kinh vẫn gần như kinh bằng.",
+     "accuracy": 0.667
     },
     {
      "id": "L025",
      "t": 142.349,
      "ref": "Tốt d4 ăn sang c5, Trắng bắt đầu mở thế trận.",
      "rate": 3.53,
-     "asr": "Top D45 sang C5, trắng bắt đầu mở thế trận.",
+     "asr": "Top D45 sang C5 trắng bắt đầu mở thế trận.",
      "accuracy": 0.692
     },
     {
@@ -1068,8 +1116,8 @@
      "t": 186.818,
      "ref": "Đen nhập thành cánh Vua. Nhà vua đã vào sau tường thành.",
      "rate": 3.95,
-     "asr": "Đen nhập thành cánh vua, nhà vua đã vào sau tường thành.",
-     "accuracy": 1.0
+     "asr": "Đem nhập thành cánh vua, nhà vua đã vào sau tường thành.",
+     "accuracy": 0.917
     },
     {
      "id": "L033",
@@ -1084,7 +1132,7 @@
      "t": 199.028,
      "ref": "Nữ tướng Đen sang e7, chuẩn bị đưa Xe vào cột d.",
      "rate": 3.75,
-     "asr": "Nữ tướng đem sang E7, chuẩn bị đưa xe vào cột D.",
+     "asr": "Nữ tướng đem sang E7 chuẩn bị đưa xe vào cột D.",
      "accuracy": 0.923
     },
     {
@@ -1132,8 +1180,8 @@
      "t": 232.118,
      "ref": "Tốt d5 ăn ngay Tốt c4, buộc voi chiến Trắng phải đi thêm một nước nữa.",
      "rate": 3.85,
-     "asr": "Tốt D nằm ăn ngay tốt C4, buộc voi chiến trắng phải đi thêm một nước nữa.",
-     "accuracy": 0.944
+     "asr": "Tốt D5 ăn ngay tốt C4, buộc voi chiến trắng phải đi thêm một nước nữa.",
+     "accuracy": 1.0
     },
     {
      "id": "X005",
@@ -1148,8 +1196,8 @@
      "t": 240.338,
      "ref": "Trung tâm mở dần, cột d sắp thành con đường cho các chiến xa.",
      "rate": 4.17,
-     "asr": "Trung tâm mở dần, cuộc đề sắp thành con đường cho các chiến sa.",
-     "accuracy": 0.786
+     "asr": "Trung tâm mở dần, cột đề sắp thành con đường cho các chiến sa.",
+     "accuracy": 0.857
     },
     {
      "id": "X007",
@@ -1170,10 +1218,10 @@
     {
      "id": "L038",
      "t": 262.918,
-     "ref": "Trắng lấy lại thăng bằng bằng nước duy nhất.",
-     "rate": 4.5,
-     "asr": "chẳng lấy lại thăng bằng bằng nước duy nhất.",
-     "accuracy": 0.889
+     "ref": "Trắng lấy lại ngay Tốt vừa mất.",
+     "rate": 4.38,
+     "asr": "Trắng lấy lại ngay tốt vượt mất",
+     "accuracy": 0.857
     },
     {
      "id": "L039",
@@ -1332,7 +1380,7 @@
      "t": 372.337,
      "ref": "Đến lượt Đen. Chỉ có một cách giữ được lợi thế. Các bạn sẽ chọn nước nào?",
      "rate": 4.09,
-     "asr": "Đến lượt đen chỉ có một cách giữ được lợi thế. Các bạn sẽ chọn nước nào?",
+     "asr": "Đến lượt đen chỉ có một cách giữ được lợi thế, các bạn sẽ chọn nước nào?",
      "accuracy": 1.0
     },
     {
@@ -1348,8 +1396,8 @@
      "t": 387.447,
      "ref": "Voi chiến d6 ăn Mã ở e5. Đây là nước duy nhất giữ thế.",
      "rate": 3.72,
-     "asr": "Ngôi 9D6 ăn má ở E5. Đây là nước duy nhất giữ thế.",
-     "accuracy": 0.688
+     "asr": "Hồi chiến D6 ăn má ở E5, đây là nước duy nhất giữ thế.",
+     "accuracy": 0.875
     },
     {
      "id": "L055",
@@ -1460,8 +1508,8 @@
      "t": 460.498,
      "ref": "Trung cuộc bùng nổ, các hàng giáp Trắng dồn lên quá xa doanh trại.",
      "rate": 4.17,
-     "asr": "Trung Quốc bùng nổ, các hàng giáp trắng rồn lên quá xa doanh trạn.",
-     "accuracy": 0.786
+     "asr": "Trung Quốc bùng nổ, các hàng sáp trắng rồn lên quá xa doanh trạng.",
+     "accuracy": 0.714
     },
     {
      "id": "X020",
@@ -1524,8 +1572,8 @@
      "t": 499.698,
      "ref": "Tốt rời e4, đường chéo dài của Tượng ô trắng Đen thông thẳng tới góc Vua Trắng. Cán cân nghiêng về phía Đen, khoảng năm tốt rưỡi.",
      "rate": 4.07,
-     "asr": "Tốt rời E4, đường chéo dài của tựa ô trắng đen thông thẳng tới góc vua trắng, cán cân nghiêng về phía đen khoảng 5 tốt rưỡi.",
-     "accuracy": 0.964
+     "asr": "Tốt rời E4, đường chéo dài của tượng ô trắng đen thông thẳng tới góc vua trắng, cán cân nghiêng về phía đen khoảng 5 tốt rưỡi.",
+     "accuracy": 1.0
     },
     {
      "id": "L066",
@@ -1588,7 +1636,7 @@
      "t": 539.398,
      "ref": "Voi chiến thứ hai của Đen đã chĩa ngà vào doanh trại Trắng.",
      "rate": 4.17,
-     "asr": "Vòi chiến thứ hai của đen đã chiếc ngà vào doanh trại trắng.",
+     "asr": "Vòi chiến thứ hai của Đen đã chiếc ngà vào doanh trại trắng.",
      "accuracy": 0.846
     },
     {
@@ -1690,9 +1738,9 @@
     {
      "id": "L079",
      "t": 597.918,
-     "ref": "Theo máy, Trắng nên chặn đường chéo bằng Tượng ở e4. Nhưng Mã Đen vẫn đánh vào h2, buộc Vua Trắng phải ra ăn.",
-     "rate": 3.85,
-     "asr": "Theo máy, trắng nên chặn đường chéo bằng tượng ở E4, nhưng má đen vẫn đánh vào H2 buộc vua trắng phải ra ăn.",
+     "ref": "Theo máy, Trắng nên chặn bằng Tượng ở e4. Nhưng Mã Đen vẫn đánh vào h2, rồi Hậu Trắng sang h5 chống đỡ.",
+     "rate": 3.73,
+     "asr": "Theo máy, trắng nên chặn bằng tượng ở E4, nhưng má đen vẫn đánh vào H2 rồi hậu trắng sang H5 chống đỡ.",
      "accuracy": 0.962
     },
     {
@@ -1708,8 +1756,8 @@
      "t": 608.698,
      "ref": "Đây là nước đầu tiên của ván được engine chấm xuất sắc, Đen nắm 91 phần trăm.",
      "rate": 3.73,
-     "asr": "Đây là nước đồng kiên của ván được engine chấm xuất sắc, đen nắm 91%.",
-     "accuracy": 0.765
+     "asr": "Đây là nước đầu tiên của ván được engine chấm xuất sắc, đen nắm 91%.",
+     "accuracy": 0.882
     },
     {
      "id": "X034",
@@ -1762,10 +1810,10 @@
     {
      "id": "L085",
      "t": 646.269,
-     "ref": "Biến phân tích ấy buộc Vua Trắng ra ăn ở h2 và Đen tiếp tục tấn công.",
-     "rate": 4.01,
-     "asr": "Biến phân tích ấy buộc vua trắng ra ăn ở H2 và đen tiếp tục tấn công.",
-     "accuracy": 1.0
+     "ref": "Trong biến phân tích ấy, Mã ăn Tốt h2 và Đen tiếp tục tấn công.",
+     "rate": 3.99,
+     "asr": "Trong biến phân tích ấy, má ăn tốt H2 và đen tiếp tục tấn công.",
+     "accuracy": 0.938
     },
     {
      "id": "X035",
@@ -1804,8 +1852,8 @@
      "t": 671.109,
      "ref": "Tượng e4 bị ghim vào Vua bởi voi chiến b7, không được rời đường chéo.",
      "rate": 3.91,
-     "asr": "Tượng E4 bị kim vào vua bởi vo chiến B7 không được rời đường chéo.",
-     "accuracy": 0.882
+     "asr": "Tượng E4 bị kim vào vua bởi voi chiến B7 không được rời đường chéo.",
+     "accuracy": 0.941
     },
     {
      "id": "L088",
@@ -1890,26 +1938,26 @@
     {
      "id": "L095",
      "t": 721.616,
-     "ref": "Nếu Tượng Trắng ăn b7, máy tính Xe Đen sẽ ăn g3 và tấn công dồn dập.",
-     "rate": 3.86,
-     "asr": "Nếu tượng trắng ăn B7, máy tính xe đen sẽ ăn G3 và tấn công ruồn rập.",
-     "accuracy": 0.895
+     "ref": "Nếu Tượng Trắng ăn b7, Xe Đen sẽ ăn g3 và tấn công dồn dập.",
+     "rate": 3.91,
+     "asr": "Nếu tượng trắng ăn B7, xe đen sẽ ăn G3 và tấn công rồn rập.",
+     "accuracy": 0.882
     },
     {
      "id": "X041",
      "t": 726.366,
-     "ref": "Xe c3 nhìn dọc hàng ba, tới tận Tốt g3.",
-     "rate": 3.68,
-     "asr": "Xe C3 nhìn dọc hàng 3 tới tận tốt G3",
-     "accuracy": 1.0
+     "ref": "Trắng ăn quân nào cũng không thoát khỏi thế thua.",
+     "rate": 4.03,
+     "asr": "Đắng ăn quân nào cũng không thoát khỏi thế thua.",
+     "accuracy": 0.9
     },
     {
      "id": "X042",
      "t": 729.436,
      "ref": "Đen đổi nữ tướng lấy quyền chủ động trên toàn chiến trường.",
      "rate": 4.05,
-     "asr": "Đen đổi nữ tướng lấy quyền chủ động trên toàn chiến trường.",
-     "accuracy": 1.0
+     "asr": "Đen đổi nước tướng lấy quyền chủ động trên toàn chiến trường.",
+     "accuracy": 0.917
     },
     {
      "id": "L096",
@@ -1924,7 +1972,7 @@
      "t": 741.905,
      "ref": "Nhưng máy phân tích nhìn thấy điều ngược lại: Đen đang có một chuỗi đòn thắng không thể cản.",
      "rate": 4.4,
-     "asr": "Nhưng máy phân tích nhìn thấy điều ngược lại, tên đang có một chuỗi đòn thắng không thể cản.",
+     "asr": "Nhưng máy phân tích nhìn thấy điều ngược lại, đèn đang có một chuỗi đòn thắng không thể cản.",
      "accuracy": 0.947
     },
     {
@@ -1948,15 +1996,15 @@
      "t": 764.057,
      "ref": "Chiến xa d8 lao xuống d2! Thêm một đòn thí quân nữa.",
      "rate": 3.57,
-     "asr": "Chiến xa D8 Lào xuống đề hải, thêm một đòn thí quân nữa.",
-     "accuracy": 0.786
+     "asr": "Chiến xa D8 Lào xuống D2, thêm một đòn thí quân nữa.",
+     "accuracy": 0.929
     },
     {
      "id": "L101",
      "t": 767.767,
      "ref": "Đây là đòn chệch hướng: Hậu e2 đang canh Tượng e4.",
      "rate": 3.72,
-     "asr": "Đây là đòn trạch hướng, hậu E2 đang canh tượng E4.",
+     "asr": "Đây là đòn trạch hướng hậu E2 đang canh tượng E4.",
      "accuracy": 0.923
     },
     {
@@ -1972,7 +2020,7 @@
      "t": 776.547,
      "ref": "Xe d2 còn đe dọa ăn Hậu, Trắng gần như không có lựa chọn tốt.",
      "rate": 4.26,
-     "asr": "Xe D2 còn đe dọa ăn hậu, trắng gần như không có lựa chọn tốt",
+     "asr": "Xe D2 còn đe dọa ăn hậu, trắng gần như không có lựa chọn tốt.",
      "accuracy": 1.0
     },
     {
@@ -2044,8 +2092,8 @@
      "t": 821.775,
      "ref": "Máy tính rằng Hậu Trắng phải về g2 che chiếu. Khi đó Xe c3 sang h3, và đòn kết đã cận kề.",
      "rate": 3.82,
-     "asr": "Máy tính rằng hậu trắng phải về G2 che chiếu, khi đó xe C3 sang H3 và đoàn kết đã cận kề.",
-     "accuracy": 0.96
+     "asr": "Báy tính rằng hậu trắng phải về G2 che chiếu, khi đó xe C3 sang H3 và đoàn kết đã cận kề.",
+     "accuracy": 0.92
     },
     {
      "id": "L111",
@@ -2084,8 +2132,8 @@
      "t": 846.255,
      "ref": "Hậu Trắng về g2 chặn chiếu, bị Tượng e4 ghim vào Vua.",
      "rate": 3.95,
-     "asr": "Hậu trắng VG2 chặn chiếu, bị tựa E4 ghim vào vua.",
-     "accuracy": 0.714
+     "asr": "Hậu trắng VG2 chặn chiếu, bị tượng E4 ghim vào vua.",
+     "accuracy": 0.786
     },
     {
      "id": "L113",
@@ -2100,7 +2148,7 @@
      "t": 853.755,
      "ref": "Vua Trắng không còn ô nào để chạy, vì voi chiến Đen thứ hai đã khóa nốt ô bên cạnh.",
      "rate": 4.46,
-     "asr": "Vua trắng không còn ô nào để chạy vì voi chiến đen thứ hai đã khóa nốt ô bên cạnh.",
+     "asr": "Vua Trắng không còn ô nào để chạy vì voi chiến đen thứ hai đã khóa nốt ô bên cạnh.",
      "accuracy": 1.0
     },
     {
@@ -2146,9 +2194,9 @@
     {
      "id": "X050",
      "t": 886.925,
-     "ref": "Hậu Đen đã rời bàn từ ba nước trước, vậy mà cuộc tấn công không hề hụt hơi.",
-     "rate": 4.69,
-     "asr": "Hậu đen đã rời bàn từ 3 nước trước, vậy mà cuộc tấn công không hề hụt hơi.",
+     "ref": "Hậu Đen mất từ nước 23, vậy mà cuộc tấn công không hề hụt hơi.",
+     "rate": 3.99,
+     "asr": "Hậu đen mất từ nước 23, vậy mà cuộc tấn công không hề hụt hơi.",
      "accuracy": 1.0
     },
     {
@@ -2212,7 +2260,7 @@
      "t": 927.835,
      "ref": "Bài học thứ hai: quân bị ghim không làm được nhiệm vụ. Ở thế cuối, Hậu g2 đứng sát Xe h3 mà không được ăn.",
      "rate": 4.17,
-     "asr": "Bài học thứ 2, quân bị ghim không làm được nhiệm vụ. Ở thế cuối, hậu G2 đứng sát xe H3 mà không được ăn.",
+     "asr": "Bài học thứ 2, quân bị Ghim không làm được nhiệm vụ. Ở thế cuối, hậu G2 đứng sát xe H3 mà không được ăn.",
      "accuracy": 1.0
     },
     {
@@ -2262,8 +2310,8 @@
    "rate_outside": [],
    "clipped_lines": [],
    "overlaps": [],
-   "asr_accuracy_median": 0.933,
-   "asr_accuracy_mean": 0.913,
+   "asr_accuracy_median": 0.929,
+   "asr_accuracy_mean": 0.915,
    "lines_below_half": [
     "L007"
    ],
@@ -2281,8 +2329,8 @@
   }
  },
  "judge": {
-  "summary": "Sản phẩm có giao diện ba cột rõ ràng, máy quay ổn định, khung think không lộ nước đi, cảnh va chạm có ô cận cảnh. Tuy vậy còn các lỗi cụ thể cần sửa trước khi phát hành. Lời bình sai tiểu sử Rubinstein và mâu thuẫn với PV đang hiển thị (Qh5 so với 'Vua ra ăn'). Khay quân bị bắt của Trắng mất icon ở 11...dxc4. Khung 7 lệch đồng bộ giữa 3D và 2D. Phản ứng nạn nhân lặp lại một kiểu và văng khỏi ô gốc. Góc máy làm quân che ô sau. Chữ phụ trong bảng phân tích quá nhỏ trên điện thoại. Thuật ngữ quân trong lời bình thiếu nhất quán.",
-  "cost_usd": 0.312608,
+  "summary": "Bản phát sóng chỉn chu về dữ liệu. Thế cờ 2D và 3D khớp nhau, đếm vật chất đúng (+8 ở khung 7). Phân tích Stockfish có nhãn 'biến phân tích' rõ ràng, khung think không lộ nước. Lời bình phần lớn đúng cờ. Điểm yếu chính có bốn nhóm. Thứ nhất, camera cao gây lệch phối cảnh, quân hàng 8 tràn mép và đầu quân lệch khỏi ô. Thứ hai, quân 3D thiếu chất nhân vật trung cổ và pha đánh lặp một khuôn, nạn nhân văng đè lên ô khác. Thứ ba, một cảnh duy nhất suốt 16 phút, chữ quá nhỏ ở 480p và dải phụ đề bị lãng phí. Thứ tư, lời bình dài dòng, lặp ý, gọi tên quân không nhất quán. Gần ngưỡng phát hành nhưng chưa đạt chuẩn kênh chuyên nghiệp hàng đầu.",
+  "cost_usd": 0.271176,
   "model": "claude-opus-5-5",
   "frames": [
    {
@@ -2350,7 +2398,7 @@
  "categories": {
   "board_2d": {
    "name": "2D Board Readability",
-   "score": 8,
+   "score": 8.4,
    "score_source": "claude_vision",
    "gates": {
     "moves": true,
@@ -2358,10 +2406,11 @@
     "layout": true
    },
    "issues": [
-    "Khay quân bị bắt của Trắng không nhất quán: Khung 0 và 1 có icon Tốt, nhưng Khung 2 và 10 (11...dxc4) ô Trắng trống, mất Tốt đã ăn ở c5. Khung 3 lại hiện ♟2.",
-    "Không có khung nào minh họa ô Vua bị chiếu (ví dụ 19...Bb6+, 24...Bxe4+), nên không kiểm chứng được highlight chiếu.",
-    "Badge '!' và '★' trên bàn 2D đè sang ô kề bên (Khung 3: '!' chồng lên d5; Khung 1: '★' lấn d6).",
-    "Ô đi (viền đứt) màu vàng nhạt trên ô sáng khá mờ, khó thấy ở 480p (Khung 8: f3)."
+    "Ô xuất phát được tô màu ô liu nhạt (d4 ở khung 0, f6 ở khung 6). Trên ô xanh đậm, màu này gần như lẫn vào nền.",
+    "Huy hiệu ★ và ! che một phần quân ở ô đích (c5 khung 1, c4 khung 3, c4 khung 2), làm quân khó nhìn.",
+    "Không có khung nào cho thấy ô Vua bị chiếu, kể cả sau Bb6+ và Bxe4+. Vì vậy không xác minh được phần highlight chiếu.",
+    "Tọa độ a–h và 1–8 khá nhỏ so với ô, ở 480p chỉ còn khoảng 9 px.",
+    "Hộp tên phía trên (Đen) có nhiều khoảng trống chết. Hàng quân bị bắt có lúc chỉ là vài icon nhỏ."
    ],
    "min": 7.0,
    "pass": true
@@ -2372,26 +2421,26 @@
    "score_source": "claude_vision",
    "gates": {},
    "issues": [
-    "Ở góc máy này quân rất nhỏ, mặt và chi tiết giáp hầu như không đọc được. Tốt và Mã Đen dễ lẫn khi nhìn từ trên.",
-    "Quân Đen màu đen trên ô gỗ sẫm tương phản thấp (Khung 5, 6: b6, b5, e6).",
-    "Vua và Hậu chỉ phân biệt nhờ màu áo (đỏ/tím) và vương miện nhỏ; hình khối hai quân quá giống nhau.",
-    "Tỉ lệ quân cao so với ô làm khối thân che phần trên của quân phía sau."
+    "Từ góc máy cao, không thấy được mặt hay chi tiết giáp. Quân trông giống quân cờ Staunton mạ thép gắn vài phụ kiện hơn là tượng hiệp sĩ trung cổ.",
+    "Tốt và Tượng Đen cùng tông đen-vàng, kích thước gần nhau. Ở hàng 6–7 dày quân (khung 2, 5) rất khó tách vai trò.",
+    "Hậu và Vua Trắng chủ yếu phân biệt bằng mảng tím và đỏ. Hình khối vương miện nhỏ, chỉ nhìn bóng dáng thì khó nhận.",
+    "Vật liệu thép bạc trên Tốt Trắng phản xạ đồng đều, thiếu xước và độ dày lớp giáp."
    ],
    "min": 7.0,
    "pass": true
   },
   "combat": {
    "name": "Combat Animation",
-   "score": 7.5,
+   "score": 7.4,
    "score_source": "claude_vision",
    "gates": {
     "sync": true
    },
    "issues": [
-    "Phản ứng nạn nhân giống hệt nhau ở mọi pha: bị hất văng sang trái kèm tia lửa cam (Khung 0, 1, 2, 3), thiếu biến thể theo loại quân.",
-    "Nạn nhân văng khỏi ô gốc sang ô bên cạnh (Khung 1: Tốt Trắng nằm ở b5 chứ không ở c5; Khung 2, 3: nạn nhân rơi về b3). Người xem dễ hiểu sai ô ăn quân.",
-    "Kẻ tấn công lao từ ô xa hơn ô thực (Khung 1: Tượng đứng ở c6 đâm xuống), làm thế cờ lúc va chạm bị nhiễu.",
-    "Ô cận cảnh nhỏ (~220x135 px), chuyển động mờ, khó thấy điểm tiếp xúc vũ khí."
+    "Mọi pha ăn quân đều cùng một khuôn: kẻ tấn công vung kiếm hoặc gậy, nạn nhân bay ngang kèm tia lửa vàng (khung 0–3). Không có biến thể theo loại quân.",
+    "Nạn nhân bị hất sang ô bên cạnh và chồng lên quân khác: Tốt c5 văng sang a5/b5 ở khung 0, Tốt c4 đè lên b3 ở khung 2. Thế cờ bị nhiễu ngay lúc va chạm.",
+    "Hiệu ứng nhòe và tia sáng che mất ô đích (c5 khung 1, c4 khung 3), nên không thấy rõ điểm chạm.",
+    "Ô cận cảnh có lực đánh tốt hơn, nhưng quá nhỏ (khoảng 220x130 px ở 960p) để truyền được phản ứng nạn nhân."
    ],
    "min": 7.0,
    "pass": true
@@ -2404,22 +2453,23 @@
     "camera": true
    },
    "issues": [
-    "Góc nghiêng chưa đủ cao: quân hàng dưới che nửa ô hàng trên. Khung 2: Hậu d2 trông như đứng ở d3; Khung 7: Hậu trông như ở f2.",
-    "Quân hàng 8 nhô vượt khỏi mép bàn, chạm khung trên.",
-    "Máy đứng yên suốt 965s, thấy trọn 8x8, Trắng ở dưới: đạt yêu cầu."
+    "Phối cảnh làm đầu quân lệch lên và sang khỏi ô đứng. Ở khung 7, Hậu g2 trông như đứng ở f2/f3, Vua h1 trông như ở h2. Ở khung 5, Hậu e2 trông như ở e3.",
+    "Quân hàng 8 nhô ra ngoài mép trên khung bàn cờ (Vua g8 ở khung 7, Vua e8 ở khung 0), sát mép viewport.",
+    "Quân cao che ô phía sau. Ở khung 2 và 5, cụm quân Đen hàng 6–7 chồng lên nhau, khó đếm quân.",
+    "Hàng 8 bị nén so với hàng 1, các ô xa nhỏ hơn rõ rệt."
    ],
    "min": 7.0,
    "pass": true
   },
   "lighting": {
    "name": "Lighting / Materials",
-   "score": 7.5,
+   "score": 8,
    "score_source": "claude_vision",
    "gates": {},
    "issues": [
-    "Bóng đổ dài sang trái phủ lên ô kề, làm ô tối thêm và khó đọc quân Đen.",
-    "Quân Đen trên ô sẫm thiếu rim light tách nền.",
-    "Highlight xanh dương trên gỗ hơi phẳng, không có tương tác ánh sáng."
+    "Bóng đổ dài về bên phải chồng lên ô kế bên (khung 7, 11), làm ô sáng trông như ô tối.",
+    "Quân Đen trên ô gỗ tối ở hàng 7–8 thiếu rim light. Nhận diện chủ yếu nhờ viền vàng.",
+    "Ánh sáng phẳng, thiếu điểm nhấn kịch tính ở các pha then chốt như Ng4 hay Rd2."
    ],
    "min": 7.0,
    "pass": true
@@ -2432,9 +2482,10 @@
     "spoilers": true
    },
    "issues": [
-    "Dòng địa điểm thừa: 'Łódź, Ba Lan · Ván đấu ở Łódź' lặp tên thành phố, trong khi lại thiếu ngày (lời bình nói 26/12/1907).",
-    "Tên kỳ thủ chỉ nằm bên trái, cột phải không có dòng Trắng–Đen.",
-    "Danh sách nước chỉ có 3 dòng, chữ monospace nhỏ."
+    "Dòng địa điểm 'Łódź, Ba Lan · Ván đấu ở Łódź' lặp từ và quá nhỏ.",
+    "Thiếu tên giải và ngày cụ thể, dù lời bình có nêu 26/12/1907.",
+    "Tên kỳ thủ không xuất hiện ở cột phải, người xem phải nhìn sang cột trái.",
+    "Danh sách nước chỉ hiện 3 nước gần nhất, khó theo dõi bối cảnh."
    ],
    "min": 7.0,
    "pass": true
@@ -2447,47 +2498,47 @@
     "layout": true
    },
    "issues": [
-    "Cột phải dày đặc chữ (Khung 6: nhãn, badge, biến phân tích, PV dồn sát nhau), trong khi dải phụ đề dưới phần lớn là nền trống.",
-    "Ô tên kỳ thủ bên trái có nhiều khoảng trống thừa (Khung 4: ô ĐEN trống một nửa).",
-    "Biểu đồ đánh giá dưới cột phải quá nhỏ, đường đồ thị mảnh, giá trị thị giác thấp."
+    "Dải phụ đề 12% gần như trống, hộp chữ chỉ chiếm khoảng 30% chiều ngang. Diện tích bị lãng phí.",
+    "Cột phải quá dày ở khung 6: tên, nước, danh sách, thanh, số, nhãn, biến phân tích. Trong khi đó hộp tên Đen ở cột trái lại trống.",
+    "Biểu đồ đánh giá và ô cận cảnh nhỏ, cạnh tranh trọng tâm với bàn 3D.",
+    "Ba khu vực cùng dùng viền và tiêu đề vàng nên phân cấp thị giác chưa rõ."
    ],
    "min": 7.0,
    "pass": true
   },
   "mobile": {
    "name": "Mobile Readability",
-   "score": 7.5,
+   "score": 7.4,
    "score_source": "claude_vision",
    "gates": {
     "layout": true
    },
    "issues": [
-    "Ở 854x480, tọa độ a–h, 1–8 trên bàn 2D và 3D chỉ ~8px, khó đọc.",
-    "Danh sách nước, chữ 'độ sâu', 'Chiếu hết sau 4 nước' và PV 'Be4 Nxh2 Qh5 Bxe4' rất nhỏ (Khung 9).",
-    "Icon quân bị bắt và số '+3' trong khay rất nhỏ.",
-    "Quân 3D ở 480p khó phân biệt loại."
+    "Ở 480p, dòng địa điểm và nhãn 'Chiếu hết sau 4 nước' chỉ khoảng 7–8 px, không đọc được.",
+    "Tọa độ bàn 2D và 3D, icon quân bị bắt và số '2' rất nhỏ (khung 8, 9).",
+    "Biến phân tích 'Be4 Nxh2 Qh5 Bxe4' và nhãn 'BIẾN PHÂN TÍCH' khoảng 10 px, sát ngưỡng đọc.",
+    "Ô cận cảnh ở 480p chỉ còn khoảng 200x110 px, gần như vô dụng."
    ],
    "min": 7.0,
    "pass": true
   },
   "commentary": {
    "name": "Chess Commentary",
-   "score": 6.5,
+   "score": 7.8,
    "score_source": "claude_vision",
    "gates": {
     "commentary": true,
     "pacing": true
    },
    "issues": [
-    "Sai sự thật: 'bỏ việc học để trở thành giáo sĩ' bị đảo nghĩa. Thực tế Rubinstein bỏ việc học làm giáo sĩ để theo cờ.",
-    "Mâu thuẫn với màn hình: Khung 6 hiện PV 'Be4 Nxh2 Qh5', nhưng phụ đề nói 'buộc Vua Trắng phải ra ăn'. Ply 42 lại nói cả 'Vua ra ăn ở h2' lẫn 'Hậu sang h5'.",
-    "Thuật ngữ thiếu nhất quán: Tượng/voi chiến, Mã/kỵ binh, Xe/chiến xa, Hậu/nữ tướng, engine/máy, gây rối cho người mới.",
-    "Lặp ý và quá dài ở nhiều nước (ply 39 có 8 câu; 'Xe c3 nhìn dọc hàng ba' lặp lại; phần trăm cơ hội được đọc liên tục, khô).",
-    "Câu gượng: 'Đây là một ván cờ tiêu chuẩn, do chính hai kỳ thủ thật chơi', 'lấy lại thăng bằng bằng'.",
-    "'Hậu Đen đã rời bàn từ ba nước trước' không khớp với 23.gxh4 → 25...Rh3."
+    "Phần intro dài 14 câu trước nước đầu tiên, nhịp mở màn chậm.",
+    "Gọi tên quân không nhất quán, dễ gây rối cho người mới: Tượng/voi chiến, Mã/kỵ binh, Xe/chiến xa, Hậu/nữ tướng.",
+    "Lặp ý nhiều chỗ. Ply 46 nói hai lần 'Hậu ăn Xe thì Tượng ăn e4 chiếu'. Ply 48 hai lần 'đường chéo dài mở thẳng tới h1'. Ply 39 lặp 'góc thành bị hai đường chéo bủa vây'. Ply 32 nói lại 'lấy lại quân'.",
+    "Quá nhiều phần trăm cơ hội thắng và số tốt liên tiếp, nghe như đọc số liệu.",
+    "Câu 'Đen tạm thời thiếu một quân' ở ply 31 hơi gây hiểu lầm vì đây chỉ là trao đổi đang dở."
    ],
    "min": 7.0,
-   "pass": false
+   "pass": true
   },
   "sound": {
    "name": "Sound Design",
@@ -2517,15 +2568,15 @@
   },
   "subtitles": {
    "name": "Subtitle Quality",
-   "score": 8,
+   "score": 8.1,
    "score_source": "claude_vision",
    "gates": {
     "subtitles": true
    },
    "issues": [
-    "Phụ đề dạng ký hiệu ('6. dxc5 Tốt d4 ăn Tốt c5') lặp nguyên văn bảng nước bên phải.",
-    "Lỗi lặp từ 'thăng bằng bằng' hiện ra trên màn hình (Khung 3).",
-    "Hộp phụ đề hẹp, chữ ~18px ở 480p: đọc được nhưng sát ngưỡng."
+    "Ở khung va chạm (0, 1, 2), phụ đề hiện thẻ ký hiệu nước '6. dxc5 Tốt d4 ăn Tốt c5' thay cho câu thoại TTS. Nội dung trùng cột phải và lệch với lời đọc.",
+    "Chữ khoảng 22 px ở 960p, hơi nhỏ so với dải 12%. Ở 480p chỉ khoảng 15 px.",
+    "Hộp phụ đề khi 1 dòng và khi 2 dòng nằm ở vị trí dọc khác nhau, gây nhảy."
    ],
    "min": 7.0,
    "pass": true
@@ -2544,23 +2595,23 @@
   },
   "engine": {
    "name": "Engine Analysis",
-   "score": 7.5,
+   "score": 8.4,
    "score_source": "claude_vision",
    "gates": {
     "engine": true
    },
    "issues": [
-    "PV hiển thị (Khung 6: Be4 Nxh2 Qh5 Bxe4) mâu thuẫn với lời bình đọc cùng lúc.",
-    "Độ sâu chỉ 17–20, thấp so với chuẩn phát sóng; Khung 2 và 3 cùng -0.6, d17, không đổi sau nước ăn lại.",
-    "Khi Trắng thua đậm, nhãn 'TRẮNG' trên thanh đánh giá biến mất (Khung 6, 7, 11), thanh mất cân đối nhãn.",
-    "Nhãn 'Thí quân' dạng chữ trơn, lệch phong cách so với badge màu của 'NƯỚC ĐI XUẤT SẮC'."
+    "Nhãn 'Thí quân' ở khung 7 nằm dưới 'Máy chọn: 25. Rf3', không rõ áp cho nước nào. Bản thân 25.Qg2 không phải nước thí quân.",
+    "Độ sâu 17–20 thấp, và không có thông tin số biến hay thời gian.",
+    "Biểu đồ đánh giá biến mất khi có ô cận cảnh hoặc biến phân tích, mất tính liên tục.",
+    "Thanh đánh giá ngang mảnh, nhãn 'TRẮNG' bị che khi thanh đầy đen (khung 6, 7, 11)."
    ],
    "min": 7.0,
    "pass": true
   },
   "editing": {
    "name": "Video Editing",
-   "score": 8,
+   "score": 7.6,
    "score_source": "claude_vision",
    "gates": {
     "sync": true,
@@ -2568,25 +2619,24 @@
     "pacing": true
    },
    "issues": [
-    "Lệch đồng bộ ở Khung 7: bàn 2D và bảng đã ghi Qg2, nhưng Hậu 3D vẫn đang ở khoảng f2, mũi tên chưa tới g2.",
-    "Khung think không lộ nước sắp đi (Khung 10, 11): đạt. Tuy vậy '-M10' ở Khung 11 gợi ý có đòn mate.",
-    "Chỉ một cảnh bt_board suốt 965s; nhịp dựa hoàn toàn vào ô cận cảnh nhỏ, dễ đơn điệu."
+    "Toàn bộ 965 giây chỉ có một cảnh bt_board, không có cắt cảnh hay chuyển cảnh nào. Video dài đơn điệu, chỉ có ô cận cảnh tạo biến đổi.",
+    "Khung think (10, 11) không lộ nước sắp đi, đạt yêu cầu. Tuy vậy ở khung 11, '-M10 Chiếu hết sau 10 nước' vẫn gợi ý mạnh rằng có đòn thắng.",
+    "Thẻ ký hiệu ở phụ đề xuất hiện trước lời đọc ở các pha ăn quân, lệch nhịp với TTS.",
+    "Đồng bộ 2D và 3D đúng trong các khung lấy mẫu. Phối cảnh 3D làm việc đối chiếu ô khó hơn, nhưng không phải lỗi dựng."
    ],
    "min": 7.0,
    "pass": true
   }
  },
- "mean": 8.07,
- "failed": [
-  "commentary"
- ],
+ "mean": 8.24,
+ "failed": [],
  "unchecked": [],
- "verdict": "FAIL",
+ "verdict": "PASS",
  "profiles": {
   "basic": {
    "profile": "basic",
    "label": "V3 BASIC PRODUCTION (chủ repo duyệt 2026-12-17)",
-   "mean": 8.07,
+   "mean": 8.24,
    "mean_min": 7.5,
    "minimums": {
     "board_2d": 8.0,
@@ -2614,7 +2664,7 @@
     "match_info": true,
     "composition": true,
     "mobile": true,
-    "commentary": false,
+    "commentary": true,
     "sound": true,
     "voice": true,
     "subtitles": true,
@@ -2622,16 +2672,14 @@
     "engine": true,
     "editing": true
    },
-   "failed": [
-    "commentary"
-   ],
+   "failed": [],
    "unchecked": [],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   "broadcast": {
    "profile": "broadcast",
    "label": "Mục tiêu phát sóng 8,5 (để dành cho V4)",
-   "mean": 8.07,
+   "mean": 8.24,
    "mean_min": null,
    "minimums": {
     "board_2d": 8.5,
@@ -2687,7 +2735,7 @@
   "production_season_01": {
    "profile": "production_season_01",
    "label": "PRODUCTION_SEASON_01 — Huyền Thoại Kỳ Đài Thế Giới (chủ repo đặt 2026-12-18)",
-   "mean": 8.07,
+   "mean": 8.24,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 8.0,
@@ -2715,7 +2763,7 @@
     "match_info": true,
     "composition": true,
     "mobile": true,
-    "commentary": false,
+    "commentary": true,
     "sound": true,
     "voice": true,
     "subtitles": true,
@@ -2723,16 +2771,14 @@
     "engine": true,
     "editing": true
    },
-   "failed": [
-    "commentary"
-   ],
+   "failed": [],
    "unchecked": [],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   "production_season_02": {
    "profile": "production_season_02",
    "label": "PRODUCTION_SEASON_02 — Huyền Thoại Kỳ Đài Thế Giới, 1 ván 1 video 20-60 phút (chủ kênh đặt 2026-12-19)",
-   "mean": 8.07,
+   "mean": 8.24,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 8.0,
@@ -2760,7 +2806,7 @@
     "match_info": true,
     "composition": true,
     "mobile": true,
-    "commentary": false,
+    "commentary": true,
     "sound": true,
     "voice": true,
     "subtitles": true,
@@ -2768,16 +2814,14 @@
     "engine": true,
     "editing": true
    },
-   "failed": [
-    "commentary"
-   ],
+   "failed": [],
    "unchecked": [],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   "production_season_03": {
    "profile": "production_season_03",
    "label": "Season 03: mọi hạng mục từ 7 trở lên (chủ repo, 25/12/2026)",
-   "mean": 8.07,
+   "mean": 8.24,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 7.0,
@@ -2805,7 +2849,7 @@
     "match_info": true,
     "composition": true,
     "mobile": true,
-    "commentary": false,
+    "commentary": true,
     "sound": true,
     "voice": true,
     "subtitles": true,
@@ -2813,11 +2857,9 @@
     "engine": true,
     "editing": true
    },
-   "failed": [
-    "commentary"
-   ],
+   "failed": [],
    "unchecked": [],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   }
  },
  "copyright": {
