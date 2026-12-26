@@ -191,7 +191,12 @@ function drawStatic31() {
 // coordinates in the corners of the edge squares (files bottom-right, ranks top-left), in the other square colour
 function coords31(g) {
   const { th, bx, by, sq } = S;
-  g.save(); g.font = `bold ${S.L.names ? 27 : th.coordPx}px Inter`;
+  if (S.L.names) {   // V3.2: tọa độ nằm ngoài bàn, không đè lên quân
+    g.save(); g.font = 'bold 31px Inter'; g.fillStyle = '#f2eadb'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (let i = 0; i < 8; i++) { g.fillText(FILES[i], bx + (i + 0.5) * sq, by + 8 * sq + 21); g.fillText(String(8 - i), bx - 21, by + (i + 0.5) * sq + 1); }
+    g.restore(); return;
+  }
+  g.save(); g.font = `bold ${th.coordPx}px Inter`;
   for (let i = 0; i < 8; i++) {
     const fileLight = (7 + i) % 2 === 0, rankLight = i % 2 === 0;
     g.fillStyle = fileLight ? th.dark : th.light; g.textAlign = 'right'; g.textBaseline = 'bottom';
@@ -479,11 +484,11 @@ function playerStrip(g, t, side, y) {
 // the name on one row, the captured pieces and the material lead on the other (the name row is the one away from the board)
 function playerBlock(g, side, meta, toMove, lost, pos) {
   const { th, bx, by, bs } = S;
-  const h = 112, x = bx - 4, w = bs + 8, y = side === 'b' ? by - 10 - h : by + bs + 10;
+  const h = 124, x = bx - 36, w = bs + 40, y = side === 'b' ? by - 10 - h : by + bs + 44;
   g.save();
   g.fillStyle = 'rgba(0,0,0,0.38)'; roundRect(g, x, y, w, h, 9); g.fill();
   if (toMove) { g.strokeStyle = th.accent; g.lineWidth = 3; roundRect(g, x, y, w, h, 9); g.stroke(); }
-  const r1 = y + (side === 'b' ? 33 : h - 33), r2 = y + (side === 'b' ? h - 28 : 28);
+  const r1 = y + (side === 'b' ? 33 : h - 33), r2 = y + (side === 'b' ? h - 34 : 34);
   const tag = side === 'w' ? 'TRẮNG' : 'ĐEN';
   g.font = 'bold 23px Inter'; const tw = g.measureText(tag).width + 24;
   g.fillStyle = side === 'w' ? '#f4ecd8' : '#141014'; roundRect(g, x + 14, r1 - 20, tw, 40, 7); g.fill();
@@ -496,7 +501,7 @@ function playerBlock(g, side, meta, toMove, lost, pos) {
   let name = meta.name;
   while (name.length > 4 && g.measureText(name).width > room) name = name.slice(0, -2).trimEnd() + '…';
   g.fillStyle = th.text; g.textAlign = 'left'; g.fillText(name, x + 28 + tw, r1 + 1);
-  const opp = side === 'w' ? 'b' : 'w', capt = lost[opp], sz = 52, m = material(pos), lead = m[side] - m[opp];
+  const opp = side === 'w' ? 'b' : 'w', capt = lost[opp], sz = 62, m = material(pos), lead = m[side] - m[opp];
   const step = Math.min(sz * 0.66, (w - 130) / Math.max(1, capt.length));
   capt.forEach((p, i) => g.drawImage(pieceImage31(p, opp, sz, th.P31), x + 10 + i * step, r2 - sz / 2));
   if (lead > 0) { g.fillStyle = th.accent; g.font = 'bold 34px Inter'; g.textAlign = 'right'; g.fillText(`+${lead}`, x + w - 16, r2 + 1); }
@@ -552,6 +557,11 @@ function evalText(ev) {
 function eventBlock(g, x, y, w) {
   const { th, bc } = S;
   g.textAlign = 'left'; g.textBaseline = 'top';
+  if (S.L.names) {   // V3.2: tên giải to, tối đa hai dòng, thay cho dòng tên loạt phim nhỏ
+    g.fillStyle = th.text; const ds = wrapWords(g, bc.meta.event, w, '800 36px Inter', 2);
+    for (const d of ds) { fitText(g, d, x, y, w, 36, 'Inter', '800'); y += 43; }
+    g.fillStyle = th.accent; fitText(g, bc.meta.line2 || '', x, y + 2, w, 30, 'Inter', '600'); return y + 42;
+  }
   g.fillStyle = th.accent; g.font = 'bold 22px Inter'; g.fillText(bc.meta.kicker || 'THÔNG TIN TRẬN ĐẤU', x, y); y += 30;
   g.fillStyle = th.text; fitText(g, bc.meta.event, x, y, w, 38, 'Inter', '800'); y += 46;
   g.fillStyle = th.dim; fitText(g, bc.meta.line2 || '', x, y, w, 28, 'Inter', '600');
@@ -611,8 +621,8 @@ function rightPanelBody(g, t, k) {
   const ev = shownEvent(t) || cur || done;
   // between the 3D warrior setting off and the 2D piece landing the move is announced as in progress
   const inProgress = ev && t < (ev.anim_t1 ?? ev.impact_time);
-  g.fillStyle = inProgress ? '#ff8f6b' : th.accent; g.font = 'bold 22px Inter';
-  g.fillText(inProgress ? 'ĐANG ĐI ▸' : 'NƯỚC ĐI', x, y); y += 30;
+  g.fillStyle = inProgress ? '#ff8f6b' : th.accent; g.font = `bold ${L.names ? 27 : 22}px Inter`;
+  g.fillText(inProgress ? 'ĐANG ĐI ▸' : 'NƯỚC ĐI', x, y); y += L.names ? 33 : 30;
   if (ev) {
     g.fillStyle = th.text; g.font = `bold 52px ${th.titleFont}`; g.fillText(mvNum(ev), x, y);
     const lbKey = t >= ev.impact_time ? (ev.mate ? 'mate' : ev.label) : null;
@@ -621,7 +631,7 @@ function rightPanelBody(g, t, k) {
       badge(g, x + tw + 32, y + 28, 22, LABEL[lbKey]);
     }
     y += 62;
-    g.fillStyle = th.text; fitText(g, ev.vi, x, y, w, 28, 'Inter', ''); y += 40;
+    g.fillStyle = th.text; fitText(g, ev.vi, x, y, w, L.names ? 35 : 28, 'Inter', L.names ? '600' : ''); y += L.names ? 47 : 40;
   } else {
     const f = bc.events[0];
     const wait = bc.meta.waiting || (f ? `${f.color === 'w' ? 'Trắng' : 'Đen'} chuẩn bị đi nước ${Math.ceil(f.ply / 2)}` : 'Chuẩn bị');
@@ -846,6 +856,7 @@ function subtitle(g, t) {
     let fs = L.names ? 54 : 50; const lines = wrap(g, cap.text, maxW, fs);
     let ls = lines;
     while (ls.length > 2 && fs > 44) { fs -= 2; ls = wrap(g, cap.text, maxW, fs); }   // V3 spec: 42-54 px, max 2 lines
+    if (L.names && ls.length === 2) { fs = Math.min(fs, 47); ls = wrap(g, cap.text, maxW, fs); }   // hai dòng nằm gọn trong dải phụ đề
     S.subStat = { size: fs, lines: ls.length, chars: cap.text.length };
     g.font = `600 ${fs}px Inter`;
     const lh = fs * 1.18, y0 = sy + L.sub_h / 2 - (ls.length - 1) * lh / 2;

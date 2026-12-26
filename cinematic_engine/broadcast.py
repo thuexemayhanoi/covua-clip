@@ -41,7 +41,7 @@ LAYOUT31 = dict(LAYOUT, board_px=840)
 # White at the bottom; the green 2D board follows every move, small, on the left.
 # In the left column only that board, centred, with the two players above and below it (names); the graph sits under the
 # engine figures on the right. The steel board has a thin frame (boardView.vien 0.28), so all three parts are larger.
-LAYOUT32 = {"left_w": 574, "center_w": 868, "right_w": 478, "sub_h": 130, "board_px": 548, "board_xy": [14, 201],
+LAYOUT32 = {"left_w": 574, "center_w": 868, "right_w": 478, "sub_h": 130, "board_px": 524, "board_xy": [44, 213],
             "hole": [582, 14, 852, 922], "graph": [1472, 778, 418, 152], "names": True}
 STEEL_VIEW = {"set": "steel", "elev": 57, "fov": 2.5, "day": 0.965, "vien": 0.28}   # boardView of the 3D panel in V3.2
 UI_VERSIONS = {"3": LAYOUT, "3.1": LAYOUT31, "3.2": LAYOUT32}   # 3.2: Season 03 on; Seasons 01-02 stay on 3.1

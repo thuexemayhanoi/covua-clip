@@ -184,6 +184,13 @@ def _allowed(an: dict, ply: int, window: int = 2) -> tuple[set[str], set[str]]:
     return motifs, squares
 
 
+def undouble(lines: list[dict]) -> list[dict]:
+    """"Đen hơn" + "hơn ba tốt" is written "Đen hơn hơn ba tốt" by the model now and then: one "hơn" is read aloud."""
+    for l in lines:
+        l["text"] = re.sub(r"\b(hơn)(\s+hơn)+\b", r"\1", l["text"], flags=re.I)
+    return lines
+
+
 def validate(lines: list[dict], an: dict) -> list[dict]:
     issues = []
     all_motifs = {m["type"] for p in an["plies"] for m in p["motifs"]}
@@ -451,7 +458,7 @@ def write_paced(an: dict, meta: dict, key_plies: list[int], think: list[int], *,
     # ask and reveal lines are checked like commentary of their own move (squares and tactics near that move)
     check = lambda ls: (validate([dict(l, anchor="ply") if l["anchor"] in ("ask", "reveal") else l for l in ls], an)
                         + spoiler_issues(ls, an, think) + world_issues(ls, world))
-    issues = check(lines)
+    issues = check(undouble(lines))
     repaired = 0
     if issues and src.get("model") != "offline-template":
         bad = sorted({x["i"] for x in issues})
@@ -472,7 +479,7 @@ def write_paced(an: dict, meta: dict, key_plies: list[int], think: list[int], *,
                     repaired += 1
         except (cc.ApiUnavailable, cc.BudgetExceeded):
             pass
-    drop = {x["i"] for x in check(lines)}
+    drop = {x["i"] for x in check(undouble(lines))}
     kept = [ln for i, ln in enumerate(lines) if i not in drop]
     dropped = [ln for i, ln in enumerate(lines) if i in drop]
     # every ply that had lines keeps at least one; every think move has exactly its ask and reveal
@@ -520,6 +527,7 @@ def extend_paced(an: dict, meta: dict, script: dict, plies: list[int], add_words
     data, res = cc.ask_json("commentary", system_for(world), ask, SCHEMA_PACED, max_tokens=max_tokens, effort=effort,
                             label=(label or "commentary") + ":extend")
     new = [dict(l, anchor="ply") for l in data["lines"] if l.get("ply") in plies and l.get("text", "").strip()]
+    undouble(new)
     base = list(script["lines"])
     check = lambda ls: (validate([dict(l, anchor="ply") if l["anchor"] in ("ask", "reveal") else l for l in ls], an)
                         + spoiler_issues(ls, an, think) + world_issues(ls, world))

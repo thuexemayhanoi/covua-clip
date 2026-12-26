@@ -52,6 +52,7 @@ export function theDanh(A, V, reach, khac, nhay = false) {
     const h = d.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), g), P = V.clone().addScaledVector(h, -reach);
     let c = 14 * cham(P.x, P.z, 0.84) + 0.25 * Math.abs(g) - 0.9 * Math.abs(h.x) - 0.25 * h.z;   // and rather with its face to the camera
     for (const s of [0.5, 0.9, 1.3]) c += 1.1 * cham(V.x + h.x * s, V.z + h.z * s, 0.8);           // where the victim falls
+    for (const [q, m] of [[P, 3.75], [V.clone().addScaledVector(h, 0.8), 3.95]]) c += 9 * Math.max(0, Math.abs(q.x) - m, Math.abs(q.z) - m);                              // cả hai quân ở trong khung hình
     if (!nhay) for (const s of [0.6, 0.75, 0.9]) { const q = duongDanh(A, P0, P, s); c += 2 * cham(q.x, q.z, 0.8); }
     if (!tot || c < tot.c - 1e-9) tot = { c, P, P0, dir: h };
   }
@@ -77,6 +78,13 @@ export class Choreographer {
     this._build();
   }
 
+  // bộ quân thép: hai quân đang giao đấu to lên một phần tư, để nhìn trên điện thoại vẫn rõ ai đánh ai
+  phong(id, t) {
+    let k = 0;
+    for (const a of this.actions[id]) if (a.the) { const D = a.t1 - a.t0; k = Math.max(k, smooth(seg(t, a.t0 + 0.1 * D, a.t0 + 0.33 * D)) * (1 - smooth(seg(t, a.t0 + 0.78 * D, a.t0 + 0.96 * D)))); }
+    return 1 + 0.24 * k;
+  }
+
   _push(id, a) { (this.actions[id] ||= []).push(a); }
 
   _build() {
@@ -97,6 +105,7 @@ export class Choreographer {
           this._push(mv.id, a);
           if (this.chars[mv.id].thep) {
             const khac = ep.pieces.filter((p) => p.id !== mv.id && p.id !== P.capture.id && this.lifetimes[p.id].gone > P.t0 && this.lifetimes[p.id].born <= P.t0).map((p) => sqToVec(this.squareAt(p.id, P.t0)));
+            a.pair = { ...a.pair, reach: a.pair.reach * 1.14 };   // hai quân to lên lúc giao đấu nên đứng xa nhau hơn một chút
             a.the = theDanh(sqToVec(mv.from), sqToVec(P.capture.square), a.pair.reach, khac, type === 'n');
           }
           const tImpact = a.t0 + (a.t1 - a.t0) * (ATTACK_WIN[0] + (ATTACK_WIN[1] - ATTACK_WIN[0]) * clipOf(this.chars[mv.id], 'attack').impact);
@@ -288,7 +297,7 @@ export class Choreographer {
       // the hit reads on screen within a few frames: snapped back from the blow (lean in 0.06 s), thrown back and
       // lifted off its feet a little, arms flung (react clip at full weight), then the defeat (QA V3 lần 7: "không
       // thấy nạn nhân phản ứng" at impact + 0.15 s)
-      const kb = (a.the ? 1.3 : 2.6) * a.pair.knock * easeOut(seg(t, tI, tI + 0.32));
+      const kb = (a.the ? 1.75 : 2.6) * a.pair.knock * easeOut(seg(t, tI, tI + 0.32));
       const leanMax = 0.58 * a.pair.react;
       st.lean = leanMax * easeOut(seg(t, tI, tI + 0.06));
       if (t < rEnd) {
@@ -336,7 +345,7 @@ export class Choreographer {
       if (!st.visible) continue;
       ch.object.position.copy(st.pos);
       ch.object.rotation.y = st.yaw;
-      ch.object.scale.setScalar(Math.max(0.0001, st.scale));
+      ch.object.scale.setScalar(Math.max(0.0001, st.scale * (ch.thep ? this.phong(id, t) : 1)));
       applyPose(ch, st.pose);
       // a hit warrior leans away from the blow about its hips (the pedestal under it stays flat on the floor)
       if (st.lean) { const hb = ch.bones.hips || ch.bones['horse.body']; if (hb) hb.rotateX(-st.lean); }

@@ -904,6 +904,8 @@ def run_ep(ep: str, workers: int = 4, vision: bool = True) -> dict:
             st["review_reason"] = f"QA {q['verdict']}: " + ", ".join(
                 f"{k} {v}" for k, v in (q.get("scores") or {}).items() if k in (q.get("failed") or []))
             save_state(st)
+            if _S.get("opening"):      # Season 03: the owner gets only what passed (every item 7/10 or more)
+                return st
         stage(st, "deliver", st["status"], lambda: deliver(ep))
         # DELIVERY_READY needs a CVW1 mark; without the owner config the episode waits at its QA status
         st["copyright"] = "PENDING_MARK"

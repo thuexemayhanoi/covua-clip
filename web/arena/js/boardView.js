@@ -23,6 +23,9 @@ function vetChem() {
   m.visible = false; m.frustumCulled = false; m.renderOrder = 8; m.rotation.order = 'YXZ'; m.userData.n = idx.length; return m;
 }
 
+// mỗi loại quân một đường chém: [độ nghiêng, độ lớn]
+const CHEM = { p: [-1.15, 1.2], n: [-0.1, 1.6], b: [-0.75, 1.35], q: [-0.75, 1.5], k: [-0.35, 1.65] };
+
 function tiaSao() {
   const n = 11, pos = [], mau = [];
   for (let i = 0; i < n; i++) {
@@ -33,6 +36,19 @@ function tiaSao() {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(mau, 3));
   const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false }));
   m.visible = false; m.frustumCulled = false; m.renderOrder = 9; return m;
+}
+
+// Lúc trúng đòn: mảnh giáp văng ra và bụi cuộn dưới chân; lúc quân bị ăn tan đi thêm một lớp bụi nữa cho dứt khoát.
+const SO_MANH = 18, SO_BUI = 22, ngau = (i, k) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
+function manhGiap() {
+  const m = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.085).scale(1, 0.45, 1.3), new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.75, roughness: 0.3, emissive: 0x6a4a20, emissiveIntensity: 0.6 }), SO_MANH);
+  m.visible = false; m.frustumCulled = false; m.castShadow = false; return m;
+}
+function damBui() {
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.42)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  const m = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), color: 0xd9c49c, transparent: true, depthWrite: false, toneMapped: false, fog: false }), SO_BUI);
+  m.visible = false; m.frustumCulled = false; m.renderOrder = 7; return m;
 }
 
 export class BoardView {
@@ -60,7 +76,7 @@ export class BoardView {
       return { hop, goc: oVuong(LAM, 0.62, 2), dich: oVuong(LAM, 0.85, 3) };
     });
     this.chieu = oVuong(DO, 0.85, 3);
-    if (this.thep) { this.chem = vetChem(); this.sao = tiaSao(); scene.add(this.chem, this.sao);
+    if (this.thep) { this.chem = vetChem(); this.chem2 = vetChem(); this.sao = tiaSao(); this.manh = manhGiap(); this.bui = damBui(); scene.add(this.chem, this.chem2, this.sao, this.manh, this.bui);
       // đèn rọi cặp đang đánh, phần còn lại của bàn dịu xuống
       this.canhNen = scene; this.nenEnv = scene.environmentIntensity; this.dens = []; scene.traverse((o) => { if (o.isLight) this.dens.push([o, o.intensity]); });
       this.roi = new THREE.SpotLight(0xfff0d6, 0, 0, 0.17, 0.75, 0); scene.add(this.roi, this.roi.target);
@@ -142,7 +158,7 @@ export class BoardView {
       this.roi.position.set(V.x - 1.5, 11, V.z + 5); this.roi.target.position.copy(V); this.roi.target.updateMatrixWorld();
     }
     for (const [d, i] of this.dens) d.intensity = i * (1 - 0.3 * k);
-    this.canhNen.environmentIntensity = this.nenEnv * (1 - 0.1 * k); this.roi.intensity = 2.3 * k;
+    this.canhNen.environmentIntensity = this.nenEnv * (1 - 0.1 * k); this.roi.intensity = 1.7 * k;
   }
 
   // Tia thép toé hình sao ở đúng điểm chạm, luôn quay mặt về máy; đòn của Xe to nhất.
@@ -154,21 +170,57 @@ export class BoardView {
       if (s < 0 || s > 0.36) return;
       const V = sqToVec(P.capture.square), xe = this.chars[P.moves[0].id].type === 'r';
       this.sao.visible = true; this.sao.position.copy(V).addScaledVector(a.the.dir, -0.3).setY(0.5 * this.chars[P.capture.id].height + 0.12);
-      this.sao.quaternion.copy(camera.quaternion); this.sao.scale.setScalar((xe ? 1.35 : 1) * (0.45 + 0.55 * smooth(seg(s, 0, 0.12)))); this.sao.material.opacity = 1 - smooth(seg(s, 0.12, 0.36));
+      this.sao.quaternion.copy(camera.quaternion); this.sao.scale.setScalar((xe ? 1.9 : 1.45) * (0.45 + 0.55 * smooth(seg(s, 0, 0.12)))); this.sao.material.opacity = 1 - smooth(seg(s, 0.12, 0.36));
+      return;
+    }
+  }
+
+  vang(camera, t, choreo) {
+    this.manh.visible = this.bui.visible = false;
+    for (const P of this.plies) {
+      if (!P.capture || t < P.t0 || t > P.t1) continue;
+      const a = choreo.actions[P.moves[0].id].find(q => q.kind === 'attack' && q.t0 === P.t0), D = a.t1 - a.t0, s = t - a.tImpact, V = sqToVec(P.capture.square);
+      if (s < 0) return;
+      const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), O = new THREE.Vector3(), C = new THREE.Vector3(), goc = Math.atan2(a.the.dir.x, a.the.dir.z), manh = this.chars[P.moves[0].id].type === 'r' ? 1.3 : 1;
+      if (s < 0.75) {
+        this.manh.visible = true; this.manh.material.color.set(this.chars[P.capture.id].color === 'w' ? 0xe9e2d2 : 0x8a6a3a);
+        for (let i = 0; i < SO_MANH; i++) {
+          const g = goc + (ngau(i, 1) - 0.5) * 2.6, v = (0.9 + 1.5 * ngau(i, 2)) * manh, y = 0.6 + (1.3 + 1.7 * ngau(i, 3)) * s - 5.2 * s * s;
+          O.set(V.x + Math.sin(g) * v * s, Math.max(0.05, y), V.z + Math.cos(g) * v * s); Q.setFromEuler(new THREE.Euler(9 * s + i, 7 * s * ngau(i, 4), 11 * s));
+          C.setScalar((0.8 + 0.7 * ngau(i, 5)) * (1 - smooth(seg(s, 0.45, 0.75)))); this.manh.setMatrixAt(i, M.compose(O, Q, C));
+        }
+        this.manh.instanceMatrix.needsUpdate = true;
+      }
+      const tan = t - (a.t0 + 0.68 * D), s2 = tan > 0 ? tan : s, song = tan > 0 ? 0.3 * D : 0.62, k = seg(s2, 0, song);
+      if (k < 1) {   // bụi: vòng thứ nhất ở chỗ trúng đòn, vòng thứ hai ở chỗ quân nằm xuống rồi tan
+        this.bui.visible = true; this.bui.material.opacity = (tan > 0 ? 0.5 : 0.62) * (1 - k * k);
+        const T = V.clone().addScaledVector(a.the.dir, tan > 0 ? 0.5 : 0.05);
+        for (let i = 0; i < SO_BUI; i++) {
+          const g = i / SO_BUI * 2 * Math.PI + ngau(i, 6) * 0.5, b = (0.16 + 0.62 * Math.sqrt(k)) * (0.75 + 0.5 * ngau(i, 7)) * manh;
+          O.set(T.x + Math.sin(g) * b, 0.12 + 0.34 * k * ngau(i, 8), T.z + Math.cos(g) * b); C.setScalar(0.3 + 0.42 * k);
+          this.bui.setMatrixAt(i, M.compose(O, camera.quaternion, C));
+        }
+        this.bui.instanceMatrix.needsUpdate = true;
+      }
       return;
     }
   }
 
   // Xe húc bằng đầu húc nên không có vệt chém
   quetChem(t, choreo) {
-    this.chem.visible = false;
+    this.chem.visible = this.chem2.visible = false;
     for (const P of this.plies) {
       if (!P.capture || t < P.t0 || t > P.t1 || this.chars[P.moves[0].id].type === 'r') continue;
-      const a = choreo.actions[P.moves[0].id].find(q => q.kind === 'attack' && q.t0 === P.t0), k = seg(t, a.tImpact - 0.1, a.tImpact + 0.03), mo = 1 - smooth(seg(t, a.tImpact + 0.16, a.tImpact + 0.42));
+      const a = choreo.actions[P.moves[0].id].find(q => q.kind === 'attack' && q.t0 === P.t0), k = seg(t, a.tImpact - 0.1, a.tImpact + 0.03), mo = 1 - smooth(seg(t, a.tImpact + 0.22, a.tImpact + 0.52));
       if (k <= 0 || mo <= 0) return;
+      const loai = this.chars[P.moves[0].id].type;
       this.chem.visible = true; this.chem.material.opacity = mo;
-      this.chem.position.set(a.the.P.x, 0, a.the.P.z).addScaledVector(a.the.dir, 0.12); this.chem.rotation.set(0, Math.atan2(a.the.dir.x, a.the.dir.z), -0.5);
+      this.chem.position.set(a.the.P.x, 0, a.the.P.z).addScaledVector(a.the.dir, 0.12); this.chem.rotation.set(0, Math.atan2(a.the.dir.x, a.the.dir.z), CHEM[loai][0]); this.chem.scale.setScalar(CHEM[loai][1]);
       this.chem.geometry.setDrawRange(0, Math.ceil(this.chem.userData.n / 6 * k) * 6);
+      if (loai === 'q') {   // Hậu chém hai nhát bắt chéo
+        const k2 = seg(t, a.tImpact, a.tImpact + 0.12); this.chem2.visible = k2 > 0; this.chem2.material.opacity = mo; this.chem2.position.copy(this.chem.position);
+        this.chem2.rotation.set(0, this.chem.rotation.y, 0.75); this.chem2.scale.copy(this.chem.scale); this.chem2.geometry.setDrawRange(0, Math.ceil(this.chem2.userData.n / 6 * k2) * 6);
+      }
       return;
     }
   }
@@ -183,16 +235,16 @@ export class BoardView {
       this.vet.forEach((v, i) => {
         const q = P.doan[i];
         v.hop.visible = v.goc.visible = v.dich.visible = !!q; if (!q) return;
-        const L = q[0].distanceTo(q[1]), l = L * smooth(seg(t, P.t0, den));
+        const L = q[0].distanceTo(q[1]), giao = this.thep && P.capture && t < P.t1 - 0.12 * (P.t1 - P.t0), l = Math.max(0, L - (giao ? 0.62 : 0)) * smooth(seg(t, P.t0, den));   // đang giao đấu: vệt lam dừng trước nạn nhân, không đè lên
         v.hop.position.copy(q[0]).setY(0.03); v.hop.rotation.y = Math.atan2(q[1].x - q[0].x, q[1].z - q[0].z);
         v.hop.scale.z = Math.max(l, 0.01); v.hop.visible = l > 0.01;
-        v.goc.position.set(q[0].x, 0.02, q[0].z); v.dich.position.set(q[1].x, 0.022, q[1].z); v.dich.visible = t >= den;
+        v.goc.position.set(q[0].x, 0.02, q[0].z); v.dich.position.set(q[1].x, 0.022, q[1].z); v.dich.visible = t >= den && !giao;
       });
       const vua = P.check && P.kingSq ? sqToVec(P.kingSq) : null;
       this.chieu.visible = !!vua && t >= den;
       if (vua) { this.chieu.position.set(vua.x, 0.024, vua.z); this.chieu.material.opacity = 0.8 + 0.15 * Math.sin((t - den) * Math.PI * 3); }
     } else { this.vet.forEach(v => { v.hop.visible = v.goc.visible = v.dich.visible = false; }); this.chieu.visible = false; }
-    if (this.chem) { this.roiDen(t, choreo); this.quetChem(t, choreo); this.toeLua(camera, t, choreo); }
+    if (this.chem) { this.roiDen(t, choreo); this.quetChem(t, choreo); this.toeLua(camera, t, choreo); this.vang(camera, t, choreo); }
     for (const [id, ch] of Object.entries(this.chars)) {
       if (!ch.object.visible) continue;
       const op = ch.materials.primary.opacity;

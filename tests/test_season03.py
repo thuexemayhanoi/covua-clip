@@ -76,3 +76,22 @@ def test_upload_pack(run, tmp_path, monkeypatch):
     assert sorted(p.name for p in d.iterdir()) == ["WCL051.jpg", "WCL051.json", "WCL051.srt"]
     assert sum(len(t) + 1 for t in j["tags"]) <= 500 and j["chapters"][0]["time"] == "0:00"
     assert j["title"] == "T" and j["description"] and j["keywords"] and j["hashtags"] and j["metadata"]["season"] == 3
+
+
+def test_doubled_hon_is_read_once():
+    from commentary import writer as W
+    out = W.undouble([{"text": "Đen hơn hơn tám tốt."}, {"text": "Trắng hơn ba tốt, hơn nữa còn chủ động."}])
+    assert [l["text"] for l in out] == ["Đen hơn tám tốt.", "Trắng hơn ba tốt, hơn nữa còn chủ động."]
+
+
+def test_failed_episode_is_not_packaged(monkeypatch):
+    """Season 03: every item 7/10 or more, or the episode waits as REVIEW and nothing is delivered."""
+    from season01 import run as R
+    if not R._S.get("opening"):
+        monkeypatch.setitem(R._S, "opening", True)
+    st, seen = {"stages": {}, "status": "NEW"}, []
+    monkeypatch.setattr(R, "load_state", lambda ep: st)
+    monkeypatch.setattr(R, "save_state", lambda s: None)
+    monkeypatch.setattr(R, "stage", lambda s, name, ok, fn: (seen.append(name), {"verdict": "FAIL", "scores": {"combat": 6.5}, "failed": ["combat"]})[1])
+    R.run_ep("WCL051", 1, False)
+    assert "deliver" not in seen and st["status"] == "REVIEW" and "combat 6.5" in st["review_reason"]
