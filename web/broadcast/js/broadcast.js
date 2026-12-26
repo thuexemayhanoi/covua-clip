@@ -546,6 +546,8 @@ function evalText(ev) {
   if (!ev) return { txt: '—', frac: 0.5 };
   if (ev.mated) return { txt: ev.mated === 'w' ? '# 1-0' : '# 0-1', frac: ev.mated === 'w' ? 1 : 0, mate: 0 };   // mated = side that delivered mate
   if (ev.mate != null) return { txt: (ev.mate > 0 ? '+M' : '−M') + Math.abs(ev.mate), frac: ev.mate > 0 ? 0.985 : 0.015, mate: ev.mate };
+  // Stockfish viết thế tàn cuộc thắng chắc (tra bảng Syzygy) thành ±200 tốt trừ dần: in "+199.8" thì sai nghĩa (QA WCL063)
+  if (Math.abs(ev.cp || 0) >= 15000) return { txt: ev.cp > 0 ? 'Trắng thắng' : 'Đen thắng', frac: ev.cp > 0 ? 0.985 : 0.015, tb: true };
   const cp = Math.abs(ev.cp || 0) < 5 ? 0 : ev.cp;   // |cp| < 0.05 prints 0.0, never −0.0
   // logarithmic in pawns up to 20: +1 and +3 are clearly apart, and so are +5.7 and +12.5 (a logistic curve
   // squeezes everything above +4 against the end of the bar)
@@ -683,7 +685,7 @@ function rightPanelBody(g, t, k) {
   g.fillStyle = '#e9e2d4'; g.textAlign = 'right'; if (et.frac < 0.83) g.fillText('ĐEN', x + w - 10, y + barH / 2 + 1);
   g.textAlign = 'left'; g.textBaseline = 'top';
   y += barH + 10;
-  g.fillStyle = et.mate != null ? th.accent : th.text; g.font = 'bold 50px Inter'; g.fillText(et.txt, x, y);
+  g.fillStyle = et.mate != null ? th.accent : th.text; g.font = et.tb ? 'bold 40px Inter' : 'bold 50px Inter'; g.fillText(et.txt, x, et.tb ? y + 6 : y);
   const y0e = y;
   const isMate = evNow && (evNow.mate || evNow.mated);
   // (the "▲ x nghiêng về" change line was dropped: at 480p it was unreadable and read as a second evaluation)
@@ -693,7 +695,7 @@ function rightPanelBody(g, t, k) {
   // a forced mate is the information itself; a mate-in-1 search reports a meaningless max depth
   // depth beside the evaluation; the win chance on its own line under them, so a long "+12.5" never touches it
   if (info.depth && !isMate) g.fillText(`độ sâu ${info.depth}`, x + w, y + 10);
-  if (info.win != null && !isMate) { g.textAlign = 'left'; g.fillText(`Trắng thắng ${info.win}%`, x, y + 60); g.textAlign = 'right'; }
+  if (info.win != null && !isMate) { g.textAlign = 'left'; g.fillText(et.tb ? 'Tàn cuộc đã rõ kết quả' : `Trắng thắng ${info.win}%`, x, y + 60); g.textAlign = 'right'; }
   if (isMate) {
     g.fillStyle = th.accent; g.font = 'bold 31px Inter';
     if (evNow.mated) g.fillText('Chiếu hết!', x + w, y + 14);

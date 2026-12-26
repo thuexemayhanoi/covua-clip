@@ -451,3 +451,17 @@ def test_composite_puts_the_close_up_in_its_box_only_while_a_capture_plays(tmp_p
     assert px(0.7, 450, 230)[0] > 150 and px(0.7, 200, 120)[2] > 150      # the strip in its box, the panel in its own
     assert px(0.2, 450, 230)[0] < 40 and px(1.5, 450, 230)[0] < 40        # nothing outside the window
     assert px(0.7, 200, 240)[0] < 40                                      # and never under the panel
+
+
+def test_every_steel_capture_stands_out_from_its_own_approach():
+    """WCL063: the king's clash rose only 5.7 dB over the scrape of its own sword being drawn (QA needs 6 in the full mix)."""
+    import numpy as np
+    from audio import steel
+    from quality_control import audio_v3 as A
+    for k in "pnbrqk":
+        plies = [{"ply": i + 1, "t0": 2 + 4 * i, "t1": 3.9 + 4 * i, "capture": {"id": "B"}, "promotion": None, "mate": False,
+                  "moves": [{"id": "A", "from": "d4", "to": "e6" if k == "n" else "e5"}]} for i in range(8)]
+        x = steel.sfx({"duration": 36, "pieces": [{"id": "A", "type": k}, {"id": "B", "type": "r"}], "plies": plies})
+        x = x / max(1.0, np.abs(x).max()) + np.random.default_rng(1).standard_normal(len(x)) * 0.004
+        rows = A.sfx_sync(x.astype("float32"), [{"t": steel.impact_time(p, steel.ATTACK_IMPACT[k])} for p in plies], steel.SR)
+        assert min(r["rise_db"] for r in rows) >= 9 and all(r["in_sync"] for r in rows), (k, rows)
