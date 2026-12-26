@@ -60,7 +60,7 @@ def set_aside(ep: str, master: Path, state: Path, qa: Path) -> dict:
     if st["stages"].get("deliver", {}).get("done"):
         raise SystemExit(f"{ep} đã giao: không dựng lại, không ghi đè")
     ra = {}
-    if qa.exists() and st["stages"].get("qa", {}).get("done"):
+    if qa.exists() and master.exists():
         n = 1
         while (cu := qa.with_name(f"{ep}_r{n}_v3.json")).exists(): n += 1
         shutil.copy2(qa, cu); ra["qa"] = cu.name
