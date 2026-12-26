@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { sqToVec, smooth, seg } from './util.js';
 import { rutVuKhi } from './steel.js';
+import { KIEU_NGA } from './choreo.js';
 
 const LAM = 0x1f6fe0, DO = 0xff2a1a;                              // bàn vàng: vệt nước đi màu lam mới nổi
 const phang = (color, opacity = 1) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, toneMapped: false, fog: false });
@@ -24,7 +25,7 @@ function vetChem() {
 }
 
 // mỗi loại quân một đường chém: [độ nghiêng, độ lớn]
-const CHEM = { p: [-1.15, 1.2], n: [-0.1, 1.6], b: [-0.75, 1.35], q: [-0.75, 1.5], k: [-0.35, 1.65] };
+const CHEM = { p: [-1.15, 1.0], n: [-0.1, 1.6], b: [-0.75, 1.35], q: [-0.75, 1.5], k: [-0.35, 1.65] };
 
 function tiaSao() {
   const n = 11, pos = [], mau = [];
@@ -133,17 +134,18 @@ export class BoardView {
   // Quân bị ăn ngã ngửa, Vua bị chiếu hết đổ xuống: nghiêng cả quân lẫn đế quanh mép đế chạm bàn để đế không chìm xuống mặt bàn.
   // Đi, đánh, thời điểm và độ mờ là của biên đạo.
   nga(ch, xoay, t, choreo) {
-    let nga = 0, huong = null;
+    let nga = 0, huong = null, lech = 0;
     for (const a of choreo.actions[ch.id] || []) {
       if (a.kind === 'victim') {
-        const u = seg(t, a.tImpact, a.tImpact + 0.42), s = Math.max(0, t - a.tImpact - 0.42);
+        const [, , vong, lau] = this.thep ? KIEU_NGA[ch.type] : [0, 0, 0, 0.42], u = seg(t, a.tImpact, a.tImpact + lau), s = Math.max(0, t - a.tImpact - lau);
+        if (a.the) { lech = a.the.gocNga; xoay += (lech < 0 ? -1 : 1) * vong * (1 - (1 - u) * (1 - u)); }
         nga -= 1.42 * ((this.thep ? 0.55 * u + 0.45 * u * u : u * u) - 0.1 * Math.abs(Math.sin(s * 12)) * Math.exp(-5 * s));
       } else if (a.kind === 'hold' && a.clip === 'yield') {
         const P = this.plies.find(q => q.mate && q.kingId === ch.id);
         P.do ||= this.huongDo(P, choreo); huong = P.do; nga = 1.45 * smooth(seg(t, a.t0 + 0.5, a.t0 + 1.3));
       }
     }
-    const h = huong ? huong.clone().applyAxisAngle(TREN, -ch.object.rotation.y) : new THREE.Vector3(0, 0, Math.sign(nga) || 1);
+    const h = huong ? huong.clone().applyAxisAngle(TREN, -ch.object.rotation.y) : new THREE.Vector3(0, 0, Math.sign(nga) || 1).applyAxisAngle(TREN, lech);
     const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(h.z, 0, -h.x), Math.abs(nga)), mep = h.clone().multiplyScalar(0.4);
     ch.holder.position.copy(mep).sub(mep.clone().applyQuaternion(q));
     ch.holder.quaternion.copy(q).multiply(new THREE.Quaternion().setFromAxisAngle(TREN, xoay));
@@ -167,10 +169,10 @@ export class BoardView {
     for (const P of this.plies) {
       if (!P.capture || t < P.t0 || t > P.t1) continue;
       const a = choreo.actions[P.moves[0].id].find(q => q.kind === 'attack' && q.t0 === P.t0), s = t - a.tImpact;
-      if (s < 0 || s > 0.19) return;
-      const V = sqToVec(P.capture.square), xe = this.chars[P.moves[0].id].type === 'r';
-      this.sao.visible = true; this.sao.position.copy(V).addScaledVector(a.the.dir, -0.3).setY(0.5 * this.chars[P.capture.id].height + 0.12);
-      this.sao.quaternion.copy(camera.quaternion); this.sao.scale.setScalar((xe ? 1.6 : 1.2) * (0.45 + 0.55 * smooth(seg(s, 0, 0.05)))); this.sao.material.opacity = 1 - smooth(seg(s, 0.05, 0.19));   // chớp tắt nhanh: QA WCL051 r2, chớp che mất chỗ vũ khí chạm
+      if (s < 0 || s > 0.14) return;
+      const V = sqToVec(P.capture.square);
+      this.sao.visible = true; this.sao.position.copy(V).addScaledVector(a.the.nga, 0.3).setY(0.5 * this.chars[P.capture.id].height + 0.12);
+      this.sao.quaternion.copy(camera.quaternion); this.sao.scale.setScalar(({ p: 0.9, r: 1.6, q: 1.4 }[this.chars[P.moves[0].id].type] ?? 1.2) * (0.45 + 0.55 * smooth(seg(s, 0, 0.05)))); this.sao.material.opacity = 1 - smooth(seg(s, 0.04, 0.14));   // chớp tắt nhanh: QA WCL051 r2, chớp che mất chỗ vũ khí chạm
       return;
     }
   }
@@ -194,7 +196,7 @@ export class BoardView {
       const tan = t - (a.t0 + 0.68 * D), s2 = tan > 0 ? tan : s, song = tan > 0 ? 0.3 * D : 0.62, k = seg(s2, 0, song);
       if (k < 1) {   // bụi: vòng thứ nhất ở chỗ trúng đòn, vòng thứ hai ở chỗ quân nằm xuống rồi tan
         this.bui.visible = true; this.bui.material.opacity = (tan > 0 ? 0.5 : 0.62) * (1 - k * k);
-        const T = V.clone().addScaledVector(a.the.dir, tan > 0 ? 0.5 : 0.05);
+        const T = V.clone().addScaledVector(a.the.dir, tan > 0 ? 0.5 : 0.05); if (tan > 0) T.copy(V).addScaledVector(a.the.nga, a.the.xa + 0.35);
         for (let i = 0; i < SO_BUI; i++) {
           const g = i / SO_BUI * 2 * Math.PI + ngau(i, 6) * 0.5, b = (0.16 + 0.62 * Math.sqrt(k)) * (0.75 + 0.5 * ngau(i, 7)) * manh;
           O.set(T.x + Math.sin(g) * b, 0.12 + 0.34 * k * ngau(i, 8), T.z + Math.cos(g) * b); C.setScalar(0.3 + 0.42 * k);
@@ -211,7 +213,7 @@ export class BoardView {
     this.chem.visible = this.chem2.visible = false;
     for (const P of this.plies) {
       if (!P.capture || t < P.t0 || t > P.t1 || this.chars[P.moves[0].id].type === 'r') continue;
-      const a = choreo.actions[P.moves[0].id].find(q => q.kind === 'attack' && q.t0 === P.t0), k = seg(t, a.tImpact - 0.1, a.tImpact + 0.03), mo = 1 - smooth(seg(t, a.tImpact + 0.03, a.tImpact + 0.22));
+      const a = choreo.actions[P.moves[0].id].find(q => q.kind === 'attack' && q.t0 === P.t0), k = seg(t, a.tImpact - 0.1, a.tImpact + 0.03), mo = 1 - smooth(seg(t, a.tImpact + 0.05, a.tImpact + 0.24));
       if (k <= 0 || mo <= 0) return;
       const loai = this.chars[P.moves[0].id].type;
       this.chem.visible = true; this.chem.material.opacity = mo;
@@ -237,8 +239,10 @@ export class BoardView {
         v.hop.visible = v.goc.visible = v.dich.visible = !!q; if (!q) return;
         const L = q[0].distanceTo(q[1]), giao = this.thep && P.capture && t < P.t1 - 0.12 * (P.t1 - P.t0), l = Math.max(0, L - (giao ? 0.62 : 0)) * smooth(seg(t, P.t0, den));   // đang giao đấu: vệt lam dừng trước nạn nhân, không đè lên
         v.hop.position.copy(q[0]).setY(0.03); v.hop.rotation.y = Math.atan2(q[1].x - q[0].x, q[1].z - q[0].z);
-        v.hop.scale.z = Math.max(l, 0.01); v.hop.visible = l > 0.01;
-        v.goc.position.set(q[0].x, 0.02, q[0].z); v.dich.position.set(q[1].x, 0.022, q[1].z); v.dich.visible = t >= den && !giao;
+        const an = giao ? smooth(seg(t, den - 0.35, den - 0.12)) : 0;   // vào đòn thì vệt lam tắt, chỉ còn ô xuất phát: QA WCL060, vệt xuyên chân quân
+        v.hop.children.forEach((m, j) => { m.material.opacity = [0.55, 0.95][j] * (1 - an); });
+        v.hop.scale.z = Math.max(l, 0.01); v.hop.visible = l > 0.01 && an < 0.99;
+        v.goc.position.set(q[0].x, 0.02, q[0].z); v.dich.position.set(q[1].x, 0.022, q[1].z); v.dich.visible = giao ? t > den - 0.45 : t >= den; v.dich.material.opacity = giao ? 0.85 * smooth(seg(t, den - 0.45, den - 0.2)) : 0.85;   // ô đang bị đánh chiếm sáng lên ngay từ lúc vung đòn: QA WCL060 không nhận ra ô nào bị ăn
       });
       const vua = P.check && P.kingSq ? sqToVec(P.kingSq) : null;
       this.chieu.visible = !!vua && t >= den;
