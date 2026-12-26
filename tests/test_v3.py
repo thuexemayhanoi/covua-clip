@@ -369,6 +369,11 @@ def test_build_marks_the_episode_for_the_steel_sounds(tmp_path):
     read = lambda n: json.loads((tmp_path / n).read_text())
     B.build(tmp_path, "HIST_OPERA", meta, theme="v31_jade", ui_version="3.2")
     assert read("episode.json")["piece_set"] == "steel" and read("v3/ui.json")["ui_version"] == "3.2"
+    can, bp = read("v3/ui.json")["can_canh"], read("v3/battle.json")
+    caps = [p for p in bp["plies"] if p.get("capture")]
+    assert caps and len(can["cua"]) == len(caps) and can["cua"] == [c[:2] for c in bp["canCanh"]["cua"]]
+    assert all(a <= p["t0"] and b >= p["t1"] for (a, b), p in zip(can["cua"], caps))   # the whole capture is shown
+    assert [bp["canCanh"]["w"], bp["canCanh"]["h"]] == can["rect"][2:]
     assert read("v3/battle.json")["boardView"]["set"] == "steel"
     B.build(tmp_path, "HIST_OPERA", meta, theme="v31_sage", ui_version="3.1")
     assert "piece_set" not in read("episode.json") and read("v3/battle.json")["boardView"] is True
@@ -427,3 +432,22 @@ def test_opening_is_attached_in_front_and_subtitles_move(tmp_path):
     assert abs(float(v["duration"]) - 3) < 0.05 and "00:00:10,500" in Path(r["subtitles"]).read_text()
     with pytest.raises(FileExistsError):
         I.attach(tmp_path / "o.mp4", tmp_path / "e.mp4", tmp_path / "x.mp4")
+
+
+def test_composite_puts_the_close_up_in_its_box_only_while_a_capture_plays(tmp_path):
+    """Battle layer = 3D panel (blue) with the close-up strip (red) under it; the strip may show only in its box and window."""
+    import subprocess
+    from cinematic_engine import v3_render as R
+    ff = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
+    subprocess.run(ff + ["-f", "lavfi", "-i", "color=black:s=640x360:r=30:d=2", str(tmp_path / "ui.mp4")], check=True)
+    subprocess.run(ff + ["-f", "lavfi", "-i", "color=blue:s=200x200:r=30:d=2", "-vf", "pad=200:260:0:0:red", str(tmp_path / "b.mp4")], check=True)
+    R.composite(tmp_path / "ui.mp4", tmp_path / "b.mp4", [100, 20, 200, 200], None, None, tmp_path / "o.mp4", 2.0,
+                draft=True, can={"rect": [400, 200, 100, 60], "cua": [[0.5, 1.0]]})
+    def px(t, x, y):
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t), "-i", str(tmp_path / "o.mp4"), "-frames:v", "1", "-f", "rawvideo",
+                              "-pix_fmt", "rgb24", "-"], check=True, capture_output=True).stdout
+        i = (y * 640 + x) * 3
+        return tuple(raw[i:i + 3])
+    assert px(0.7, 450, 230)[0] > 150 and px(0.7, 200, 120)[2] > 150      # the strip in its box, the panel in its own
+    assert px(0.2, 450, 230)[0] < 40 and px(1.5, 450, 230)[0] < 40        # nothing outside the window
+    assert px(0.7, 200, 240)[0] < 40                                      # and never under the panel

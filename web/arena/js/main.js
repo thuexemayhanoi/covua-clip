@@ -54,7 +54,7 @@ window.setup = async function (ep) {
 
   const chars = {};
   for (const p of ep.pieces || []) {
-    const ch = thep ? buildSteel(p.type, p.color) : ep.boardView ? buildMedieval(p.type, p.color) : buildCharacter(p.type, p.color, { lods: ep.lods !== false });
+    const ch = thep ? buildSteel(p.type, p.color, true) : ep.boardView ? buildMedieval(p.type, p.color) : buildCharacter(p.type, p.color, { lods: ep.lods !== false });
     ch.id = p.id;
     chars[p.id] = ch;
     scene.add(ch.object);
@@ -88,6 +88,38 @@ function overlaysAt(t) {
   return out;
 }
 
+// Ô cận cảnh (giao diện 3.2): lúc ăn quân, một máy thứ hai đứng ngang hai quân đang đánh. Máy chính vẫn đứng yên, thấy trọn bàn.
+// Hình nằm ở dải thêm vào dưới đáy lớp 3D; bước ghép cắt dải đó đặt vào cột phải. Ngoài các cửa sổ thời gian, dải để đen.
+function canCanh(t, chinh) {
+  const { ep, W, H, renderer, scene, choreo, board } = S, C = ep.canCanh, c = (S.ghep ||= Object.assign(document.createElement('canvas'), { width: W, height: H + C.h })), g = c.getContext('2d');
+  g.drawImage(chinh, 0, 0); g.fillStyle = '#000'; g.fillRect(0, H, W, C.h);
+  const cua = C.cua.find(([a, b]) => t >= a && t <= b); if (!cua) return c;
+  const f = choreo.giaoDau.find((x) => Math.abs(x.t0 - cua[2]) < 1e-3); if (!f) return c;
+  const truc = f.N.clone().sub(f.P).setY(0), tam = f.V.clone().lerp(f.N, 0.42).lerp(f.P, 0.12); truc.normalize();
+  let ngang = new THREE.Vector3(-truc.z, 0, truc.x); if (ngang.z < -0.05 || (Math.abs(ngang.z) <= 0.05 && ngang.x < 0)) ngang.negate();
+  const cam = (S.camCan ||= new THREE.PerspectiveCamera(26, C.w / C.h, 0.1, 200)), k = clamp((t - cua[0]) / (cua[1] - cua[0]));
+  const huong = ngang.clone().multiplyScalar(Math.cos(0.52)).addScaledVector(truc, -0.12).setY(Math.sin(0.52)).normalize();
+  cam.position.copy(tam).setY(0.6).addScaledVector(huong, (S.chars[f.a].type === 'p' && S.chars[f.v].type === 'p' ? 5.7 : 6.5) - 0.45 * k); cam.lookAt(tam.x, 0.62, tam.z); cam.updateMatrixWorld(true);
+  // quân khác đứng giữa máy và hai quân đang đánh thì không vẽ trong ô này
+  const an = [], D = cam.position.clone().sub(tam).setY(0).normalize();
+  for (const [id, ch] of Object.entries(S.chars)) {
+    if (!ch.object.visible || id === f.a || id === f.v) continue;
+    const q = ch.object.position.clone().sub(tam).setY(0), truoc = q.dot(D), lech = q.clone().addScaledVector(D, -truoc).length();
+    if (truoc > 0.25 && lech < 2.6) { ch.object.visible = false; an.push(ch.object); if (ch.bong?.visible) { ch.bong.visible = false; an.push(ch.bong); } }
+  }
+  board.hideCoords(); if (S.view.sao) S.view.sao.quaternion.copy(cam.quaternion);
+  // cỡ hạt tính theo máy này; mây bụi quay mặt về máy chính nên bỏ
+  if (S.view.bui?.visible) { S.view.bui.visible = false; an.push(S.view.bui); }
+  for (const v of S.view.vet) if (v.hop.visible) { v.hop.visible = false; an.push(v.hop); }
+  S.fx.setScale(C.h, 26);
+  const vien = Object.values(S.chars).flatMap((ch) => ['primary', 'mane', 'cape'].map((m) => ch.materials[m].userData.vien?.value).filter(Boolean)), cu = vien.map((v) => v.clone()); vien.forEach((v) => v.multiplyScalar(0.35));   // nhìn gần thì viền sáng dịu lại
+  renderer.setViewport(0, 0, C.w, C.h); renderer.setScissor(0, 0, C.w, C.h); renderer.setScissorTest(true);
+  renderer.render(scene, cam);
+  g.drawImage(renderer.domElement, 0, H - C.h, C.w, C.h, 0, H, C.w, C.h);
+  renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); S.fx.setScale(H, S.view.fov); vien.forEach((v, i) => v.copy(cu[i])); for (const o of an) o.visible = true;
+  return c;
+}
+
 window.renderAt = function (t, quality = 0.9) {
   const { renderer, scene, camera, director, env, board, fx, choreo, hud } = S;
   env.update(t);
@@ -108,7 +140,8 @@ window.renderAt = function (t, quality = 0.9) {
   renderer.render(scene, camera);
   for (const o of hidden) o.visible = true;     // hidden for this frame only
   // V3 battle panel: the 3D layer is composited into the broadcast frame, so it carries no HUD of its own
-  const out = S.ep.noHud ? renderer.domElement : hud.compose(renderer.domElement, t);
+  let out = S.ep.noHud ? renderer.domElement : hud.compose(renderer.domElement, t);
+  if (S.ep.canCanh && S.view) out = canCanh(t, out);
   const cov = director.boardCoverage();
   window.lastStats = { t, shot: s.shot, boardInside: cov.inside, boardArea: cov.area, triangles: renderer.info.render.triangles, calls: renderer.info.render.calls,
     cam: camera.position.toArray().map(v => +v.toFixed(2)), ghosts,
