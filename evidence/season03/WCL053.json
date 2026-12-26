@@ -1,7 +1,7 @@
 {
  "ep": "WCL053",
  "game": "MM1996_G1",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T11:57:26Z",
@@ -48,9 +48,9 @@
    }
   },
   "script": {
-   "started_utc": "2026-12-26T16:26:06Z",
-   "finished_utc": "2026-12-26T16:26:08Z",
-   "wall_s": 1.8,
+   "started_utc": "2026-12-26T18:26:37Z",
+   "finished_utc": "2026-12-26T18:26:38Z",
+   "wall_s": 1.5,
    "done": true,
    "result": {
     "duration_s": 967.052,
@@ -84,18 +84,60 @@
      "events": 73,
      "duration": 967.052,
      "battle_shots": 1,
-     "arrows": 10
+     "arrows": 8
     }
    },
    "lines_sha": "41fc89e2df88880d",
-   "plan_sig": "a12e84a5e34b0e74"
+   "plan_sig": "f0f94abcc8c5b811"
   },
   "render": {
-   "started_utc": "2026-12-26T16:26:08Z",
-   "done": false
+   "started_utc": "2026-12-26T18:26:38Z",
+   "finished_utc": "2026-12-26T19:37:22Z",
+   "wall_s": 4244.1,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL053/WCL053_MASTER_1080p.mp4",
+    "battle_wall_s": 3303.8,
+    "ui_wall_s": 488.5,
+    "composite_wall_s": 348.3,
+    "bytes": 280166326,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-26T19:40:46Z",
+   "finished_utc": "2026-12-26T20:11:42Z",
+   "wall_s": 1856.1,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.87,
+    "failed": [
+     "camera"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL053_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 7.5,
+     "combat": 7,
+     "camera": 6.5,
+     "lighting": 7.5,
+     "match_info": 7.5,
+     "composition": 7.5,
+     "mobile": 7,
+     "commentary": 7.5,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 7.5,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 7.5
+    }
+   }
   }
  },
  "created_utc": "2026-12-26T11:57:26Z",
- "updated_utc": "2026-12-26T16:26:08Z",
- "review_reason": "QA FAIL: combat 6.5, mobile 6.5"
+ "updated_utc": "2026-12-26T20:11:42Z",
+ "review_reason": "QA FAIL: camera 6.5"
 }
