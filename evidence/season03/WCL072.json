@@ -1,0 +1,53 @@
+{
+ "ep": "WCL072",
+ "game": "MM1997_G6",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T09:56:35Z",
+   "finished_utc": "2026-12-26T09:56:35Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "147118e355e310417f49064c64b56ea4a57dae3824703b99bf112983ec370c24",
+    "moves_sha256": "91342743086ddfc4f86b0588be248106f7b31134c2d7498e80cd64e81acd68cf",
+    "plies": 37,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/players/Kasparov.zip",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/ChessNostalgia.com/1997-1998_part_01.pgn",
+      "status": "identical",
+      "common_plies": 37
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/WorldChampionships/1997DK.pgn",
+      "status": "identical",
+      "common_plies": 37
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "r1k4r/p2nb1p1/2b4p/1p1n1p2/2PP4/3Q1NB1/1P3PPP/R5K1 b - - 0 19",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 191.5
+   }
+  }
+ },
+ "created_utc": "2026-12-26T09:56:35Z",
+ "updated_utc": "2026-12-26T09:56:35Z"
+}

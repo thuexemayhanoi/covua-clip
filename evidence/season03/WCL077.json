@@ -1,0 +1,48 @@
+{
+ "ep": "WCL077",
+ "game": "HIST_EVERGREEN",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T10:07:56Z",
+   "finished_utc": "2026-12-26T10:07:56Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "a00d31cf829fc4f63687d4cc3086df09cf499b46d1000f0c9527eab0c372694b",
+    "moves_sha256": "b72cc3a8f3413d3b86ffc3f3c5fd7c2d0b25dbcc283b5d002a28ea58b65c2ddd",
+    "plies": 47,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/players/Anderssen.zip",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/WorldChampionships/ZBSTCHES.pgn",
+      "status": "identical",
+      "common_plies": 47
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "1r3kr1/pbpBBp1p/1b3P2/8/8/2P2q2/P4PPP/3R2K1 b - - 0 24",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 816.0
+   }
+  }
+ },
+ "created_utc": "2026-12-26T10:07:56Z",
+ "updated_utc": "2026-12-26T10:07:56Z"
+}
