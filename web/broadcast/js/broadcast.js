@@ -351,7 +351,7 @@ function drawBoardState(g, t) {
     const lb = LABEL[done.mate ? 'mate' : done.label];
     if (!done.mate && ['brilliant', 'great', 'mistake', 'blunder', 'inaccuracy', 'best'].includes(done.label)) {
       const [x, y] = sqXY(done.to_square);
-      badge(g, x + S.sq + 3, y - 3, 18, lb);   // centred just outside the corner: it no longer covers the piece
+      badge(g, Math.min(x + S.sq + 3, S.L.names ? S.bx + S.bs - 10 : 1e9), S.L.names ? Math.max(y - 3, S.by + 10) : y - 3, S.L.names ? 27 : 18, lb);   // centred just outside the corner: it no longer covers the piece
     }
   }
   if (!S.v31) drawArrows();
@@ -556,16 +556,25 @@ function evalText(ev) {
   return { txt: (cp >= 0 ? '+' : '−') + (Math.abs(cp) / 100).toFixed(1), frac: 0.5 + Math.sign(cp) * half };
 }
 
+// V3.2, cho màn hình điện thoại (WCL071: mục điện thoại 6,9): năm đã có trong tên giải thì không nhắc lại ở dòng nơi đấu, và bỏ
+// phần cuối chỉ lặp lại nơi đấu ("Ván đấu ở Sochi"), để chữ còn lại to hơn. Không đổi dữ kiện nào.
+function dongPhu(giai, l2) {
+  const p = l2.split(' · ');
+  if (p.length < 3) return l2;
+  const [noi, nam, ...con] = p; let duoi = con.join(' · ');
+  if (duoi.length > 14) { if (duoi.startsWith('Ván giao hữu')) duoi = 'Ván giao hữu'; else if (duoi.includes(noi.split(',')[0])) duoi = ''; }
+  return [noi, giai.includes(nam) ? '' : nam, duoi.replace(/^ván/, 'Ván')].filter(Boolean).join(' · ');
+}
 function eventBlock(g, x, y, w) {
   const { th, bc } = S;
   g.textAlign = 'left'; g.textBaseline = 'top';
   if (S.L.names) {   // V3.2: tên giải to, tối đa hai dòng, thay cho dòng tên loạt phim nhỏ
     g.fillStyle = th.text; const ds = wrapWords(g, bc.meta.event, w, '800 36px Inter', 2);
-    for (const d of ds) { fitText(g, d, x, y, w, 36, 'Inter', '800'); y += 43; }
+    for (const d of ds) { fitText(g, d, x, y, w, 36, 'Inter', '800'); y += 41; }
     // tên giải dài: hai dòng 30 px thay vì co một dòng xuống cỡ không đọc được (WCL052: còn 14 px)
-    const l2 = bc.meta.line2 || ""; g.fillStyle = th.accent; g.font = "700 36px Inter";
+    const l2 = dongPhu(bc.meta.event, bc.meta.line2 || ""); g.fillStyle = th.accent; g.font = "700 36px Inter";
     if (g.measureText(l2).width > w * 1.4) { const cd = l2.lastIndexOf(' · '), hai = cd > 0 ? [l2.slice(0, cd), l2.slice(cd + 3)] : wrapWords(g, l2, w, "700 30px Inter", 2); for (const d of hai) { fitText(g, d, x, y + 2, w, 30, "Inter", "700"); y += 36; } return y + 9; }
-    fitText(g, l2, x, y + 2, w, 36, "Inter", "700"); return y + 47;
+    fitText(g, l2, x, y + 1, w, 36, "Inter", "700"); return y + 43;
   }
   g.fillStyle = th.accent; g.font = 'bold 22px Inter'; g.fillText(bc.meta.kicker || 'THÔNG TIN TRẬN ĐẤU', x, y); y += 30;
   g.fillStyle = th.text; fitText(g, bc.meta.event, x, y, w, 38, 'Inter', '800'); y += 46;
@@ -633,7 +642,7 @@ function rightPanelBody(g, t, k) {
     const lbKey = t >= ev.impact_time ? (ev.mate ? 'mate' : ev.label) : null;
     if (lbKey && LABEL[lbKey] && ['brilliant', 'great', 'mistake', 'blunder', 'inaccuracy', 'mate'].includes(lbKey)) {
       const tw = g.measureText(mvNum(ev)).width;
-      badge(g, x + tw + 32, y + 28, 22, LABEL[lbKey]);
+      badge(g, x + tw + (L.names ? 38 : 32), y + 28, L.names ? 29 : 22, LABEL[lbKey]);
     }
     y += 62;
     g.fillStyle = th.text; fitText(g, ev.vi, x, y, w, L.names ? 35 : 28, 'Inter', L.names ? '600' : ''); y += L.names ? 47 : 40;
@@ -670,7 +679,8 @@ function rightPanelBody(g, t, k) {
   const engLabel = (bc.meta.engine_label || 'STOCKFISH').split('·')[0].trim();
   g.fillStyle = th.accent; g.font = 'bold 22px Inter';
   const first = bc.events[0];
-  fitText(g, ref ? `${engLabel} · SAU ${mvNum(ref)}` : `${engLabel} · TRƯỚC NƯỚC ${first ? Math.ceil(first.ply / 2) : 1}`, x, y, w, S.L.names ? 28 : 22, 'Inter', 'bold'); y += 32;
+  if (L.names) { fitText(g, ref ? `STOCKFISH · ${mvNum(ref)}` : 'STOCKFISH · ĐẦU VÁN', x, y - 4, w, 36, 'Inter', 'bold'); y += 37; }
+  else { fitText(g, ref ? `${engLabel} · SAU ${mvNum(ref)}` : `${engLabel} · TRƯỚC NƯỚC ${first ? Math.ceil(first.ply / 2) : 1}`, x, y, w, 22, 'Inter', 'bold'); y += 32; }
   const et = evalText(evNow);
   const barH = 46;
   g.fillStyle = '#16121a'; roundRect(g, x, y, w, barH, 8); g.fill();
@@ -692,7 +702,7 @@ function rightPanelBody(g, t, k) {
   const isMate = evNow && (evNow.mate || evNow.mated);
   // (the "▲ x nghiêng về" change line was dropped: at 480p it was unreadable and read as a second evaluation)
   const info = ref ? { depth: ref.depth_after, win: ref.win_white } : { depth: (bc.start_info || {}).depth, win: (bc.start_info || {}).win_white };
-  g.fillStyle = th.text; g.font = 'bold 35px Inter'; g.textAlign = 'right';
+  g.fillStyle = th.text; g.font = `bold ${L.names ? 38 : 35}px Inter`; g.textAlign = 'right';
   { const yy = y0e; const yb = y; y = yy;
   // a forced mate is the information itself; a mate-in-1 search reports a meaningless max depth
   // depth beside the evaluation; the win chance on its own line under them, so a long "+12.5" never touches it
@@ -791,6 +801,23 @@ function thinkCard(g, t, w0, x, w, bottom) {
   g.restore();
 }
 const canCanhAt = (t) => !!S.bc.can_canh && S.bc.can_canh.cua.some(([a, b]) => t >= a && t <= b);
+// V3.2: biểu đồ rút gọn cho điện thoại: chỉ còn chú thích lớn, vạch cân bằng và một đường đậm; bỏ số ở các trục (6–7 px ở 480p)
+function bieuDo(g, t, x, y, w, h, pts) {
+  const { th, bc } = S;
+  g.font = 'bold 36px Inter'; g.textBaseline = 'top'; g.fillStyle = '#f2eadb';
+  g.textAlign = 'left'; g.fillText('▲ Trắng', x, y); g.textAlign = 'right'; g.fillText('▼ Đen', x + w, y);
+  const gy = y + 46, gh = h - 48;
+  g.fillStyle = 'rgba(0,0,0,0.28)'; roundRect(g, x, gy, w, gh, 6); g.fill();
+  g.strokeStyle = th.panelEdge; g.globalAlpha = 0.6; g.lineWidth = 1.5; roundRect(g, x, gy, w, gh, 6); g.stroke(); g.globalAlpha = 1;
+  const last = pts[pts.length - 1], lastPly = Math.max(last.ply, (bc.events[0] ? bc.events[0].ply : 1) + 7);
+  const X = ply => x + 10 + (w - 24) * (ply / Math.max(1, lastPly)), Y = f => gy + 9 + (gh - 18) * (1 - f);
+  g.fillStyle = th.accent; g.globalAlpha = 0.55; g.fillRect(x + 3, Y(0.5) - 1, w - 6, 2); g.globalAlpha = 1;
+  g.beginPath(); g.moveTo(X(pts[0].ply), Y(0.5)); pts.forEach(p => g.lineTo(X(p.ply), Y(p.f))); g.lineTo(X(last.ply), Y(0.5)); g.closePath();
+  g.fillStyle = 'rgba(242,234,219,0.28)'; g.fill();
+  g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(X(p.ply), Y(p.f)) : g.moveTo(X(p.ply), Y(p.f))));
+  g.strokeStyle = '#f2eadb'; g.lineWidth = 6; g.lineJoin = 'round'; g.stroke();
+  g.fillStyle = th.accent; g.beginPath(); g.arc(X(last.ply), Y(last.f), 10, 0, Math.PI * 2); g.fill();
+}
 function evalGraph(g, t, x, y, w, h) {
   const { th, bc } = S;
   const played = bc.events.filter(e => e.impact_time <= t);
@@ -799,6 +826,7 @@ function evalGraph(g, t, x, y, w, h) {
   const pts = [...prior, ...played.map(e => ({ ply: e.ply, f: evalText(e.eval_after).frac }))];
   if (!pts.length) pts.push({ ply: (bc.events[0] ? bc.events[0].ply - 1 : 0), f: evalText(bc.eval_start).frac });
   const to = S.L.names;                // V3.2: labels large enough for a phone
+  if (to) return bieuDo(g, t, x, y, w, h, pts);
   g.fillStyle = th.accent; g.font = `bold ${to ? 31 : 22}px Inter`; g.textAlign = 'left'; g.textBaseline = 'top';
   g.fillText(to ? 'ĐÁNH GIÁ' : 'DIỄN BIẾN ĐÁNH GIÁ', x, y);
   g.font = `bold ${to ? 31 : 22}px Inter`; g.textAlign = 'right'; g.fillStyle = '#f2eadb'; g.fillText(to ? '▲Trắng ▼Đen' : '▲ Trắng  ▼ Đen', x + w, y);
