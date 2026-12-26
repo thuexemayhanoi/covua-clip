@@ -1,7 +1,7 @@
 {
  "ep": "WCL060",
  "game": "MM2006_G2",
- "status": "VERIFIED",
+ "status": "VOICE_READY",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T08:51:43Z",
@@ -43,10 +43,47 @@
    }
   },
   "script": {
-   "started_utc": "2026-12-26T08:54:00Z",
-   "done": false
+   "started_utc": "2026-12-26T09:20:01Z",
+   "finished_utc": "2026-12-26T09:20:59Z",
+   "wall_s": 58.1,
+   "done": true,
+   "result": {
+    "duration_s": 961.372,
+    "lines": 188,
+    "words": 2460,
+    "extended": [],
+    "outro_audit_fixes": 3,
+    "fact_audit_fixes": 1,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.2572308,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      27,
+      45,
+      61,
+      69
+     ],
+     "target_s": 1212.0,
+     "nonspeech_s": 305.7,
+     "target_words": 4065,
+     "planned_s": 961.372
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 69,
+     "duration": 961.372,
+     "battle_shots": 1,
+     "arrows": 8
+    }
+   },
+   "lines_sha": "bdbb10edc3dd1a80"
   }
  },
  "created_utc": "2026-12-26T08:51:43Z",
- "updated_utc": "2026-12-26T08:54:00Z"
+ "updated_utc": "2026-12-26T09:20:59Z"
 }
