@@ -676,8 +676,8 @@ function rightPanelBody(g, t, k) {
   g.fillStyle = th.accent; g.fillRect(x + w / 2 - 2, y - 7, 4, barH + 14);
   // V3.1: the side labels in the bar are 24 px (18 px read as 8 px on a 480p phone: QA V31EP001)
   g.font = S.v31 ? 'bold 24px Inter' : 'bold 18px Inter'; g.textBaseline = 'middle';
-  g.fillStyle = '#2a2224'; g.textAlign = 'left'; if (et.frac > 0.2) g.fillText('TRẮNG', x + 10, y + barH / 2 + 1);
-  g.fillStyle = '#e9e2d4'; g.textAlign = 'right'; if (et.frac < 0.8) g.fillText('ĐEN', x + w - 10, y + barH / 2 + 1);
+  g.fillStyle = '#2a2224'; g.textAlign = 'left'; if (et.frac > 0.27) g.fillText('TRẮNG', x + 10, y + barH / 2 + 1);
+  g.fillStyle = '#e9e2d4'; g.textAlign = 'right'; if (et.frac < 0.83) g.fillText('ĐEN', x + w - 10, y + barH / 2 + 1);
   g.textAlign = 'left'; g.textBaseline = 'top';
   y += barH + 10;
   g.fillStyle = et.mate != null ? th.accent : th.text; g.font = 'bold 50px Inter'; g.fillText(et.txt, x, y);
@@ -702,7 +702,8 @@ function rightPanelBody(g, t, k) {
     // the engine's choice in the same position, written with its own move number so it never reads as the next move
     if (ref.best_san && ref.best_san !== ref.san) { g.fillStyle = '#a6f0bb'; fitText(g, `Engine thích hơn: ${mvNo(ref)} ${ref.best_san}`, x, y, w, L.names ? 37 : S.v31 ? 32 : 29, 'Inter', 'bold'); y += L.names ? 45 : S.v31 ? 41 : 38; }
     else if (ref.best_san && !(LABEL[ref.label] && ref.label !== 'book')) { g.fillStyle = '#7fd69a'; fitText(g, 'Engine: nước tốt nhất ✓', x, y, w, 26, 'Inter', 'bold'); y += 36; }
-    if (ref.motifs_vi && ref.motifs_vi.length && S.v31) {
+    if (thinkAt(t)) { /* đang đố người xem: tên đòn của nước trước dễ bị hiểu là gợi ý (QA WCL059) */ }
+    else if (ref.motifs_vi && ref.motifs_vi.length && S.v31) {
       // V3.1: 30 px on up to two lines instead of one line shrunk to fit (it fell to ~8 px at 480p: QA V31EP001)
       g.fillStyle = th.accent;
       const cc = L.names ? 36 : 30, noi = L.names ? ref.motifs_vi.join(', ').replace(/^./, m => m.toUpperCase()) : 'Chiến thuật: ' + ref.motifs_vi.join(', ');   // V3.2: bỏ chữ "Chiến thuật:" để tên đòn to hơn

@@ -80,4 +80,4 @@ Phim chưa có dấu CVW1 (`PENDING_MARK`), nhắc chủ repo điều này khi g
 python3 -m cinematic_engine.reuse_segments --ep WCLxxx --from-commit <commit trên máy lúc dựng bản cũ>
 ```
 
-Lệnh giữ các đoạn không có quân ăn quân (đã so từng điểm ảnh: giống hệt), rồi chạy lại `season01.run` như thường. `kept` bằng 0 nghĩa là sai commit. **Không merge khi máy đang dựng hình**: trang đọc mã trực tiếp nên phim sẽ lẫn hai bản.
+Lệnh giữ các đoạn không có quân ăn quân (đã so từng điểm ảnh: giống hệt), rồi chạy lại `season01.run` như thường. `kept` bằng 0 nghĩa là sai commit. Lệnh cũng tự cất phim cũ sang tên `cu_…`, chép báo cáo QA cũ thành `<TẬP>_r<n>_v3.json` và mở lại bước render, qa; tập đã giao thì lệnh từ chối. **Không merge khi máy đang dựng hình**: trang đọc mã trực tiếp nên phim sẽ lẫn hai bản.
