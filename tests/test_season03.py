@@ -129,3 +129,23 @@ def test_mate_count_is_what_is_left_after_the_move():
     facts = R.ply_facts(an)
     assert "còn 4 nước nữa là chiếu hết (Đen thắng)" in facts[71]      # 36...Ng3+, then 37...Bb4+ to 41...Rc2#
     assert not any("còn 0" in f for f in facts)
+
+
+def test_edited_line_reopens_the_voice_stage(monkeypatch, tmp_path):
+    import os
+    from season01 import run as R
+    monkeypatch.setattr(R, "WORK", tmp_path)
+    monkeypatch.setattr(R, "save_state", lambda s: None)
+    sp = tmp_path / "episodes" / "WCL062" / "script.json"
+    sp.parent.mkdir(parents=True)
+    sp.write_text(json.dumps({"lines": [{"id": "L001", "text": "Một."}]}))
+    done = {"done": True, "finished_utc": "2026-12-26T09:00:00Z"}
+    st = {"ep": "WCL062", "stages": {"script": dict(done, lines_sha=R.lines_sha("WCL062")), "render": dict(done)}}
+    assert not R.reopen_edited_script(st)
+    sp.write_text(json.dumps({"lines": [{"id": "L001", "text": "Hai."}]}))
+    assert R.reopen_edited_script(st) and st["stages"] == {}
+    old = {"ep": "WCL062", "stages": {"script": dict(done)}}            # no hash yet: decided by the file time
+    os.utime(sp, (1, 1))
+    assert not R.reopen_edited_script(old)
+    os.utime(sp)
+    assert R.reopen_edited_script(old)
