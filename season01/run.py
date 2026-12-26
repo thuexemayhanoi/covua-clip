@@ -649,6 +649,10 @@ def thumbnail(ep: str, mp4: Path, text: str, out: Path) -> None:
     frame = out.with_suffix(".frame.png")
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{t:.2f}", "-i", str(mp4), "-frames:v", "1",
                     str(frame)], check=True)
+    if _S.get("ui") == "3.2":
+        thumbnail_32(ep, Image.open(frame).convert("RGB"), text).save(out, "JPEG", quality=92)
+        frame.unlink()
+        return
     im = Image.open(frame).convert("RGB").resize((1280, 720), Image.LANCZOS)
     frame.unlink()
     shade = Image.new("RGBA", im.size, (0, 0, 0, 0))
@@ -682,6 +686,48 @@ def thumbnail(ep: str, mp4: Path, text: str, out: Path) -> None:
     d.text((40, 720 - 70 - size - 66), vs, font=f_mid, fill=(255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0))
     d.text((40, 720 - 54 - size), big, font=f_big, fill=(255, 214, 74), stroke_width=5, stroke_fill=(0, 0, 0))
     im.convert("RGB").save(out, "JPEG", quality=92)
+
+
+def thumbnail_32(ep: str, frame, text: str):
+    """V3.2: the steel board alone on the right, the words on a plain ground on the left. Text over the whole frame covered
+    the players' names, the 2D board and the caption (group D, WCL060)."""
+    from PIL import Image, ImageDraw, ImageFont
+    c = config(ep)
+    x, y, w, h = json.loads((WORK / "episodes" / ep / "v3" / "ui.json").read_text())["layout"]["hole"]
+    board = frame.crop((x, y, x + w, y + h)).resize((round(w * 720 / h), 720), Image.LANCZOS)
+    im = Image.new("RGB", (1280, 720), (5, 26, 20))
+    left = 1280 - board.width
+    im.paste(board, (left, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([left - 6, 0, left - 1, 719], fill=(232, 196, 92))
+    path = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
+    if not Path(path).exists():
+        path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    room = left - 6 - 36 - 28
+
+    def fit(t: str, size: int):
+        while d.textlength(t, font=ImageFont.truetype(path, size)) > room and size > 24:
+            size -= 2
+        return ImageFont.truetype(path, size)
+
+    d.text((36, 30), SERIES, font=fit(SERIES, 32), fill=(232, 196, 92))
+    # the words in two or three lines, whichever gives the larger letters
+    ws = text.upper().split()
+    cuts = [[ws]] + [[ws[:i], ws[i:]] for i in range(1, len(ws))] + \
+        [[ws[:i], ws[i:j], ws[j:]] for i in range(1, len(ws)) for j in range(i + 1, len(ws))]
+    size, lines = max(((min(min(fit(" ".join(l), 150).size for l in ls), 400 // len(ls) * 100 // 122), [" ".join(l) for l in ls]) for ls in cuts),
+                      key=lambda v: v[0])
+    f = ImageFont.truetype(path, size)
+    step = round(size * 1.22)
+    ty = 290 - step * len(lines) // 2
+    for ln in lines:
+        d.text((36, ty), ln, font=f, fill=(255, 214, 74))
+        ty += step
+    f_name = min((fit(n, 50) for n in (c["white"], c["black"])), key=lambda v: v.size)
+    for i, n in enumerate((c["white"], c["black"])):
+        d.text((36, 520 + i * 66), n, font=f_name, fill=(255, 255, 255))
+    d.text((36, 662), str(c["year"]), font=ImageFont.truetype(path, 34), fill=(232, 196, 92))
+    return im
 
 
 def opening_file() -> Path:

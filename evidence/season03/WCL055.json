@@ -1,0 +1,90 @@
+{
+ "ep": "WCL055",
+ "game": "OSLO2022_CARLE",
+ "status": "VOICE_READY",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T13:35:19Z",
+   "finished_utc": "2026-12-26T13:35:19Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "4268be7f0950700989c1744ce343d47ae55936512efd3742b7d71a8d28238950",
+    "moves_sha256": "f1607b3ed874c7fa3d2fb92209e2aef852936d1eef0cf1c9cd1de89b2f892aee",
+    "plies": 78,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/players/Carlsen.zip",
+    "cross_checks": [
+     {
+      "source": "https://theweekinchess.com/zips/twic1433g.zip",
+      "status": "identical",
+      "common_plies": 78
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "8/6pk/p4p1p/8/P3q3/2B1P2P/n4PPK/8 w - - 0 40",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 117.5
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T13:57:39Z",
+   "finished_utc": "2026-12-26T14:50:33Z",
+   "wall_s": 3173.9,
+   "done": true,
+   "result": {
+    "duration_s": 1067.205,
+    "lines": 180,
+    "words": 2863,
+    "extended": [],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.3703026,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      36,
+      49,
+      65,
+      78
+     ],
+     "target_s": 1284.0,
+     "nonspeech_s": 333.3,
+     "target_words": 4265,
+     "planned_s": 1067.205
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 78,
+     "duration": 1067.205,
+     "battle_shots": 1,
+     "arrows": 10
+    }
+   },
+   "lines_sha": "a419419cac7585f9",
+   "plan_sig": "06ae8f932bdcf464"
+  }
+ },
+ "created_utc": "2026-12-26T13:35:19Z",
+ "updated_utc": "2026-12-26T14:50:33Z"
+}

@@ -1,7 +1,7 @@
 {
  "ep": "WCL053",
  "game": "MM1996_G1",
- "status": "VOICE_READY",
+ "status": "RENDERING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T11:57:26Z",
@@ -48,32 +48,15 @@
    }
   },
   "script": {
-   "started_utc": "2026-12-26T11:57:26Z",
-   "finished_utc": "2026-12-26T13:01:06Z",
-   "wall_s": 3820.6,
+   "started_utc": "2026-12-26T16:26:06Z",
+   "finished_utc": "2026-12-26T16:26:08Z",
+   "wall_s": 1.8,
    "done": true,
    "result": {
     "duration_s": 967.052,
     "lines": 177,
     "words": 2375,
-    "extended": [
-     {
-      "deficit_s": 53.3,
-      "asked_words": 251,
-      "plies": [
-       29,
-       40,
-       48,
-       61,
-       69
-      ],
-      "added_lines": 20,
-      "dropped_lines": 0,
-      "model": "claude-opus-5-5",
-      "cost_usd": 0.126438,
-      "cached": false
-     }
-    ],
+    "extended": [],
     "outro_audit_fixes": 0,
     "fact_audit_fixes": 1,
     "script_source": {
@@ -105,9 +88,14 @@
     }
    },
    "lines_sha": "41fc89e2df88880d",
-   "plan_sig": "908e295301cdffdb"
+   "plan_sig": "a12e84a5e34b0e74"
+  },
+  "render": {
+   "started_utc": "2026-12-26T16:26:08Z",
+   "done": false
   }
  },
  "created_utc": "2026-12-26T11:57:26Z",
- "updated_utc": "2026-12-26T13:01:06Z"
+ "updated_utc": "2026-12-26T16:26:08Z",
+ "review_reason": "QA FAIL: combat 6.5, mobile 6.5"
 }

@@ -525,6 +525,24 @@ BOARD_ENV_TUNE = {"opera_house": {"hemiScale": 1.1, "rimScale": 0.25},
                   "desert_ruins": {"envIntensity": 0.07, "hemiScale": 0.3, "keyScale": 0.65}}
 
 
+CLOSE_UP = [1464, 672, 434, 264]      # V3.2: where the capture close-up sits (over the graph, while a capture plays)
+
+
+def add_close_ups(ui: dict, battle: dict) -> None:
+    """V3.2: a second camera shows each capture up close in the right column; the main camera never moves."""
+    fps = battle.get("fps", 30)
+    busy = [(c["t0"], c["t1"]) for c in ui.get("cards") or []]
+    cua = []
+    for p in battle["plies"]:
+        if not p.get("capture"):
+            continue
+        a, b = math.floor(p["t0"] * fps) / fps, math.ceil((p["t1"] + 0.25) * fps) / fps
+        if not any(x < b and y > a for x, y in busy):
+            cua.append([round(a, 4), round(b, 4), p["t0"]])
+    battle["canCanh"] = {"w": CLOSE_UP[2], "h": CLOSE_UP[3], "cua": cua}
+    ui["can_canh"] = {"rect": CLOSE_UP, "cua": [c[:2] for c in cua]}
+
+
 def left3d_view() -> str:
     v = os.environ.get("COVUA_LEFT3D", "ban")
     if v not in ("ban", "can"):
@@ -745,7 +763,6 @@ def build(ep_dir: Path, game_id: str, meta: dict, theme: str = "imperial_gold", 
                        for t in think]
     if ui_version != "3":
         ui = with_ui_version(ui, ui_version, theme)
-    (out / "ui.json").write_text(json.dumps(ui, ensure_ascii=False))
     bp = battle_plan(ep, events, meta.get("env3d"), ui_version=ui_version)
     # the mixer reads the piece set from the episode: V3.2 has the sounds of the steel board (audio/steel.py)
     if (ui_version == "3.2") != (ep.get("piece_set") == "steel"):
@@ -753,5 +770,8 @@ def build(ep_dir: Path, game_id: str, meta: dict, theme: str = "imperial_gold", 
         if ui_version == "3.2":
             ep["piece_set"] = "steel"
         (ep_dir / "episode.json").write_text(json.dumps(ep, ensure_ascii=False))
+    if ui_version == "3.2":
+        add_close_ups(ui, bp)
+    (out / "ui.json").write_text(json.dumps(ui, ensure_ascii=False))
     (out / "battle.json").write_text(json.dumps(bp, ensure_ascii=False))
     return {"events": len(events), "duration": ep["duration"], "battle_shots": len(bp["shots"]), "arrows": len(arrows)}

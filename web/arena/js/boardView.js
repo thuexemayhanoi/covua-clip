@@ -3,29 +3,14 @@
 // Hàm thuần của t: không đọc đồng hồ, không Math.random.
 import * as THREE from 'three';
 import { sqToVec, smooth, seg } from './util.js';
-import { rutVuKhi } from './steel.js';
+import { rutVuKhi, CO_VU_KHI } from './steel.js';
 import { KIEU_NGA } from './choreo.js';
 
 const LAM = 0x1f6fe0, DO = 0xff2a1a;                              // bàn vàng: vệt nước đi màu lam mới nổi
 const phang = (color, opacity = 1) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, toneMapped: false, fog: false });
 
+const trong = (x) => Math.max(-3.9, Math.min(3.9, x));           // giữ trong 8x8 ô
 const TREN = new THREE.Vector3(0, 1, 0);
-
-// Vệt chém của bộ quân thép: dải lưỡi liềm quét từ trên đầu xuống nạn nhân, sáng nhất ở mũi, tắt dần về đuôi.
-function vetChem() {
-  const n = 28, pos = [], mau = [], idx = [];
-  for (let i = 0; i <= n; i++) {
-    const v = i / n, g = (118 - 128 * v) * Math.PI / 180, day = 0.2 * Math.sin(Math.PI * Math.min(1, 0.08 + v * 0.86));
-    for (const r of [0.86, 0.86 - day]) { pos.push(0, 0.62 + r * Math.sin(g), 0.05 + r * Math.cos(g)); const s = v * v * (r === 0.86 ? 1 : 0.45); mau.push(s, s * 0.93, s * 0.74); }
-    if (i < n) idx.push(2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2);
-  }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(mau, 3)); g.setIndex(idx);
-  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false }));
-  m.visible = false; m.frustumCulled = false; m.renderOrder = 8; m.rotation.order = 'YXZ'; m.userData.n = idx.length; return m;
-}
-
-// mỗi loại quân một đường chém: [độ nghiêng, độ lớn]
-const CHEM = { p: [-1.15, 1.0], n: [-0.1, 1.6], b: [-0.75, 1.35], q: [-0.75, 1.5], k: [-0.35, 1.65] };
 
 function tiaSao() {
   const n = 11, pos = [], mau = [];
@@ -33,16 +18,39 @@ function tiaSao() {
     const a = i / n * 2 * Math.PI + 0.2, L = [0.62, 0.36, 0.5][i % 3], w = 0.1;
     pos.push(Math.cos(a) * L, Math.sin(a) * L, 0, Math.cos(a - w * 2.2) * 0.07, Math.sin(a - w * 2.2) * 0.07, 0, Math.cos(a + w * 2.2) * 0.07, Math.sin(a + w * 2.2) * 0.07, 0);
     mau.push(1, 0.6, 0.2, 1, 0.95, 0.8, 1, 0.95, 0.8);
+    const m = Math.PI / n * 1.02; pos.push(0, 0, 0, Math.cos(a - m) * 0.08, Math.sin(a - m) * 0.08, 0, Math.cos(a + m) * 0.08, Math.sin(a + m) * 0.08, 0); mau.push(1, 1, 0.95, 1, 0.95, 0.8, 1, 0.95, 0.8);   // lõi sáng đặc
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(mau, 3));
   const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false }));
   m.visible = false; m.frustumCulled = false; m.renderOrder = 9; return m;
 }
 
+// Vệt lưỡi kiếm: lưỡi liềm màu lửa nằm trên mặt phẳng ngang, mở 95 độ, dừng ngay ở lưỡi kiếm (+z).
+function nhatChem() {
+  const n = 36, pos = [], mau = [], idx = [], R = 1;
+  for (let i = 0; i <= n; i++) {
+    const v = i / n, g = (-92 + 95 * v) * Math.PI / 180, day = 0.27 * Math.pow(v, 0.7) * Math.sqrt(Math.max(0, 1 - Math.pow(v, 9))) + 0.004, s = 0.25 + 0.75 * v;
+    for (const [k, c] of [[0, [1, 0.5, 0.08]], [0.25, [1, 0.82, 0.4]], [1, [0.9, 0.2, 0]]]) { const q = R - day * k; pos.push(Math.sin(g) * q, 0, Math.cos(g) * q); mau.push(...c.map((x) => x * s * (k === 1 ? 0.12 : 1))); }
+    if (i < n) for (const j of [0, 1]) { const a = 3 * i + j; idx.push(a, a + 1, a + 3, a + 1, a + 4, a + 3); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(mau, 3)); g.setIndex(idx);
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false }));
+  m.visible = false; m.frustumCulled = false; m.renderOrder = 9; m.userData.n = idx.length; return m;
+}
+// bóng tiếp xúc: đĩa tối mờ dần ngay dưới đế, để quân đứng hẳn trên bàn
+function bongDe() {
+  const c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d'), gr = g.createRadialGradient(48, 48, 20, 48, 48, 48);
+  gr.addColorStop(0, 'rgba(0,0,0,0.85)'); gr.addColorStop(0.45, 'rgba(0,0,0,0.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 96, 96);
+  return new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, toneMapped: false, fog: false });
+}
+
 // Lúc trúng đòn: mảnh giáp văng ra và bụi cuộn dưới chân; lúc quân bị ăn tan đi thêm một lớp bụi nữa cho dứt khoát.
-const SO_MANH = 18, SO_BUI = 22, ngau = (i, k) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
-function manhGiap() {
-  const m = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.085).scale(1, 0.45, 1.3), new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.75, roughness: 0.3, emissive: 0x6a4a20, emissiveIntensity: 0.6 }), SO_MANH);
+const SO_MANH = 26, SO_BUI = 30, ngau = (i, k) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
+function manhGiap() {   // tia lửa: kim sáng dài, đầu trắng đuôi cam, nằm dọc theo đường bay
+  const g = new THREE.BufferGeometry(), w = 0.022;
+  g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0.13, -w, 0, 0.03, w, 0, 0.03, 0, 0, -0.24, 0, w, 0.03, 0, -w, 0.03], 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute([1, 1, 0.85, 1, 0.85, 0.4, 1, 0.85, 0.4, 1, 0.25, 0, 1, 0.85, 0.4, 1, 0.85, 0.4], 3)); g.setIndex([0, 1, 2, 1, 3, 2, 0, 4, 5, 4, 3, 5]);
+  const m = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, toneMapped: false, fog: false }), SO_MANH);
   m.visible = false; m.frustumCulled = false; m.castShadow = false; return m;
 }
 function damBui() {
@@ -77,7 +85,9 @@ export class BoardView {
       return { hop, goc: oVuong(LAM, 0.62, 2), dich: oVuong(LAM, 0.85, 3) };
     });
     this.chieu = oVuong(DO, 0.85, 3);
-    if (this.thep) { this.chem = vetChem(); this.chem2 = vetChem(); this.sao = tiaSao(); this.manh = manhGiap(); this.bui = damBui(); scene.add(this.chem, this.chem2, this.sao, this.manh, this.bui);
+    if (this.thep) { this.sao = tiaSao(); this.manh = manhGiap(); this.bui = damBui(); this.nhat = nhatChem(); this.nhat2 = nhatChem(); scene.add(this.nhat, this.nhat2); scene.add(this.sao, this.manh, this.bui);
+      const de = new THREE.PlaneGeometry(1.24, 1.24).rotateX(-Math.PI / 2), mau = bongDe();
+      for (const ch of Object.values(chars)) { ch.bong = new THREE.Mesh(de, mau.clone()); ch.bong.renderOrder = 6; ch.bong.visible = false; scene.add(ch.bong); }
       // đèn rọi cặp đang đánh, phần còn lại của bàn dịu xuống
       this.canhNen = scene; this.nenEnv = scene.environmentIntensity; this.dens = []; scene.traverse((o) => { if (o.isLight) this.dens.push([o, o.intensity]); });
       this.roi = new THREE.SpotLight(0xfff0d6, 0, 0, 0.17, 0.75, 0); scene.add(this.roi, this.roi.target);
@@ -169,10 +179,10 @@ export class BoardView {
     for (const P of this.plies) {
       if (!P.capture || t < P.t0 || t > P.t1) continue;
       const a = choreo.actions[P.moves[0].id].find(q => q.kind === 'attack' && q.t0 === P.t0), s = t - a.tImpact;
-      if (s < 0 || s > 0.14) return;
+      if (s < 0 || s > 0.09) return;
       const V = sqToVec(P.capture.square);
       this.sao.visible = true; this.sao.position.copy(V).addScaledVector(a.the.nga, 0.3).setY(0.5 * this.chars[P.capture.id].height + 0.12);
-      this.sao.quaternion.copy(camera.quaternion); this.sao.scale.setScalar(({ p: 0.9, r: 1.6, q: 1.4 }[this.chars[P.moves[0].id].type] ?? 1.2) * (0.45 + 0.55 * smooth(seg(s, 0, 0.05)))); this.sao.material.opacity = 1 - smooth(seg(s, 0.04, 0.14));   // chớp tắt nhanh: QA WCL051 r2, chớp che mất chỗ vũ khí chạm
+      this.sao.quaternion.copy(camera.quaternion); this.sao.scale.setScalar(({ p: 0.9, r: 1.6, q: 1.4 }[this.chars[P.moves[0].id].type] ?? 1.2) * (0.45 + 0.55 * smooth(seg(s, 0, 0.05)))); this.sao.material.opacity = 1 - smooth(seg(s, 0.04, 0.09));   // chớp tắt nhanh: QA WCL051 r2, chớp che mất chỗ vũ khí chạm
       return;
     }
   }
@@ -183,13 +193,16 @@ export class BoardView {
       if (!P.capture || t < P.t0 || t > P.t1) continue;
       const a = choreo.actions[P.moves[0].id].find(q => q.kind === 'attack' && q.t0 === P.t0), D = a.t1 - a.t0, s = t - a.tImpact, V = sqToVec(P.capture.square);
       if (s < 0) return;
-      const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), O = new THREE.Vector3(), C = new THREE.Vector3(), goc = Math.atan2(a.the.dir.x, a.the.dir.z), manh = this.chars[P.moves[0].id].type === 'r' ? 1.3 : 1;
+      const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), O = new THREE.Vector3(), C = new THREE.Vector3(), manh = this.chars[P.moves[0].id].type === 'r' ? 1.3 : 1;
       if (s < 0.75) {
-        this.manh.visible = true; this.manh.material.color.set(this.chars[P.capture.id].color === 'w' ? 0xe9e2d2 : 0x8a6a3a);
+        this.manh.visible = true;
+        const F = new THREE.Vector3(0, 0, 1), goc = Math.atan2(a.the.nga.x, a.the.nga.z), cho = (i, s) => {
+          const g = goc + (ngau(i, 1) - 0.5) * 3.4, xa = (1.0 + 1.0 * ngau(i, 2)) * manh * (1 - Math.exp(-6.5 * s)), y = 0.25 + (1.0 + 1.4 * ngau(i, 3)) * s - 5 * s * s;
+          return new THREE.Vector3(trong(V.x + a.the.nga.x * 0.28 + Math.sin(g) * xa), Math.max(0.05, y), trong(V.z + a.the.nga.z * 0.28 + Math.cos(g) * xa));
+        };
         for (let i = 0; i < SO_MANH; i++) {
-          const g = goc + (ngau(i, 1) - 0.5) * 2.6, v = (0.9 + 1.5 * ngau(i, 2)) * manh, y = 0.6 + (1.3 + 1.7 * ngau(i, 3)) * s - 5.2 * s * s;
-          O.set(V.x + Math.sin(g) * v * s, Math.max(0.05, y), V.z + Math.cos(g) * v * s); Q.setFromEuler(new THREE.Euler(9 * s + i, 7 * s * ngau(i, 4), 11 * s));
-          C.setScalar((0.8 + 0.7 * ngau(i, 5)) * (1 - smooth(seg(s, 0.45, 0.75)))); this.manh.setMatrixAt(i, M.compose(O, Q, C));
+          O.copy(cho(i, s)); const h = cho(i, s + 0.02).sub(O); if (h.lengthSq() > 1e-8) Q.setFromUnitVectors(F, h.normalize());
+          const co = (0.9 + 0.9 * ngau(i, 5)) * (1 - smooth(seg(s, 0.25, 0.6))); C.set(co, co, co * (0.5 + 1.1 * Math.exp(-4 * s))); this.manh.setMatrixAt(i, M.compose(O, Q, C));
         }
         this.manh.instanceMatrix.needsUpdate = true;
       }
@@ -208,21 +221,16 @@ export class BoardView {
     }
   }
 
-  // Xe húc bằng đầu húc nên không có vệt chém
-  quetChem(t, choreo) {
-    this.chem.visible = this.chem2.visible = false;
+  // Vệt lưỡi kiếm nằm ngang ở tầm tay, tâm là quân tấn công, mép ngoài là mũi kiếm; Hậu hai nhát ngược chiều. Xe húc thì không có.
+  nhatNgang(t, choreo) {
+    this.nhat.visible = this.nhat2.visible = false;
     for (const P of this.plies) {
-      if (!P.capture || t < P.t0 || t > P.t1 || this.chars[P.moves[0].id].type === 'r') continue;
-      const a = choreo.actions[P.moves[0].id].find(q => q.kind === 'attack' && q.t0 === P.t0), k = seg(t, a.tImpact - 0.1, a.tImpact + 0.03), mo = 1 - smooth(seg(t, a.tImpact + 0.05, a.tImpact + 0.24));
-      if (k <= 0 || mo <= 0) return;
-      const loai = this.chars[P.moves[0].id].type;
-      this.chem.visible = true; this.chem.material.opacity = mo;
-      this.chem.position.set(a.the.P.x, 0, a.the.P.z).addScaledVector(a.the.dir, 0.12); this.chem.rotation.set(0, Math.atan2(a.the.dir.x, a.the.dir.z), CHEM[loai][0]); this.chem.scale.setScalar(CHEM[loai][1]);
-      this.chem.geometry.setDrawRange(0, Math.ceil(this.chem.userData.n / 6 * k) * 6);
-      if (loai === 'q') {   // Hậu chém hai nhát bắt chéo
-        const k2 = seg(t, a.tImpact, a.tImpact + 0.12); this.chem2.visible = k2 > 0; this.chem2.material.opacity = mo; this.chem2.position.copy(this.chem.position);
-        this.chem2.rotation.set(0, this.chem.rotation.y, 0.75); this.chem2.scale.copy(this.chem.scale); this.chem2.geometry.setDrawRange(0, Math.ceil(this.chem2.userData.n / 6 * k2) * 6);
-      }
+      if (!P.capture || t < P.t0 || t > P.t1) continue;
+      const a = choreo.actions[P.moves[0].id].find(q => q.kind === 'attack' && q.t0 === P.t0), s = t - a.tImpact, ch = this.chars[P.moves[0].id];
+      if (s < -0.07 || s > 0.4 || ch.type === 'r') return;
+      const co = { p: 1.0, n: 1.25, b: 1.2, q: 1.35, k: 1.4 }[ch.type], goc = Math.atan2(a.the.dir.x, a.the.dir.z);
+      const dat = (m, dau, s0, cao) => { const k = seg(s, s0, s0 + 0.09); m.visible = k > 0; if (!m.visible) return; m.position.copy(ch.object.position).setY(cao); m.rotation.set(0, goc, 0); m.scale.set(co * dau, 1, co); m.material.opacity = 0.95 * (1 - smooth(seg(s, 0.12, 0.34))); m.geometry.setDrawRange(0, Math.ceil(m.userData.n / 12 * k) * 12); };
+      dat(this.nhat, 1, -0.07, 0.5); if (ch.type === 'q') dat(this.nhat2, -1, 0.02, 0.62);
       return;
     }
   }
@@ -248,14 +256,23 @@ export class BoardView {
       this.chieu.visible = !!vua && t >= den;
       if (vua) { this.chieu.position.set(vua.x, 0.024, vua.z); this.chieu.material.opacity = 0.8 + 0.15 * Math.sin((t - den) * Math.PI * 3); }
     } else { this.vet.forEach(v => { v.hop.visible = v.goc.visible = v.dich.visible = false; }); this.chieu.visible = false; }
-    if (this.chem) { this.roiDen(t, choreo); this.quetChem(t, choreo); this.toeLua(camera, t, choreo); this.vang(camera, t, choreo); }
+    if (this.thep) { this.roiDen(t, choreo); this.nhatNgang(t, choreo); this.toeLua(camera, t, choreo); this.vang(camera, t, choreo); }
     for (const [id, ch] of Object.entries(this.chars)) {
+      if (ch.bong) ch.bong.visible = false;
       if (!ch.object.visible) continue;
       const op = ch.materials.primary.opacity;
       if (ch.net) ch.net.opacity = op;
       for (const m of [...Object.values(ch.materials), ch.net]) if (m) m.transparent = op < 1;
       for (const m of ch.meshes || []) if (m.material !== ch.net && !(ch.net && m.material[0] === ch.net)) m.castShadow = op > 0.5;   // quân tan đi thì bóng cũng đi
-      if (ch.vuKhi) rutVuKhi(ch, this.rut(t, choreo.actions[id]));
+      let nong = 0;
+      for (const a of choreo.actions[id] || []) if (this.thep && a.kind === 'victim' && t >= a.tImpact && t < a.tImpact + 0.45) {   // trúng đòn: giáp loé nóng đỏ rồi nguội
+        nong = 1.25 * (1 - smooth(seg(t, a.tImpact + 0.08, a.tImpact + 0.45)));
+      }
+      if (this.thep) {
+        for (const s of ['primary', 'mane']) ch.materials[s].userData.nong.value.set(0, ({ p: 0.42, n: 0.62 }[ch.type] ?? 0.56), 0.16, nong);
+        ch.bong.visible = op > 0.05; ch.bong.material.opacity = 0.72 * op * this.dungYen(id, t, choreo.actions[id]) * (1 - Math.min(1, ch.object.position.y * 1.2)); ch.bong.position.set(ch.object.position.x + 0.05, 0.026, ch.object.position.z + 0.04); ch.bong.scale.setScalar(ch.object.scale.x);
+      }
+      if (ch.vuKhi) rutVuKhi(ch, this.rut(t, choreo.actions[id]), CO_VU_KHI[ch.type]);
       this.nga(ch, ch.xoay * this.dungYen(id, t, choreo.actions[id]), t, choreo);
     }
   }
