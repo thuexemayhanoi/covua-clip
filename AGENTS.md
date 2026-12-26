@@ -16,9 +16,18 @@ English equivalent: "Copyright notice: Nguyễn Tuấn Tú claims rights in the 
 
 Đọc file này trước khi sửa bất cứ thứ gì. Trạng thái hiện tại nằm ở `CHECKPOINT.md`.
 
-**Season 01 (HUYỀN THOẠI KỲ ĐÀI THẾ GIỚI) đang sản xuất.** Tiếp quản bằng `python -m season01.run --status`, rồi chạy tiếp
-theo mục "Resume" trong `CHECKPOINT.md`. Không viết lại kịch bản của tập đã có `script.json`, không ghi đè MP4 đã giao
-(`out/WORLD_CHESS_LEGENDS_S01/`), không sửa điểm QA. Ưu tiên sản xuất đủ 20 tập trước khi nâng cấp đồ họa (V4).
+**Tình hình (26/12/2026).** Mùa 1 và 2 đã đủ 50 tập và chủ repo đã đăng: không dựng lại, không ghi đè. Mùa 3 (`season03/`, tập 51–100) mới có
+danh sách ván, còn thiếu hồ sơ dữ kiện có nguồn; chưa dựng tập nào, chờ chủ repo cho phép. Không sửa điểm QA, không viết lại kịch bản của tập đã có `script.json`.
+
+## Chuẩn hình và tiếng chủ repo đã duyệt (dùng cho mùa mới)
+
+- **Giao diện 3.2** (25/12/2026): bàn xanh 2D giữa cột trái với tên hai đối thủ trên và dưới, bàn 3D quân thép ở giữa, thông tin trận bên phải, phụ đề dưới cùng. Mùa 1 và 2 giữ 3.1. Chi tiết: `CAMERA_BIBLE.md`.
+- **Tiếng quân cờ** chỉ phát từ bàn 3D (`audio/steel.py`): sắt thép va nhau, ngựa hí, Tượng dùng voi rống, Xe húc như pháo. Bàn xanh không có tiếng.
+- **Intro 10 giây** (26/12/2026): `web/intro/` và `cinematic_engine/intro.py`. Intro chỉ có nhạc và tiếng động, **không lồng giọng đọc, không phụ đề**. Không tự đổi cảnh, nhịp hay tên kênh.
+  - Xuất riêng: `python -m cinematic_engine.intro --out intro.mp4`. Có nhạc của chủ repo thì thêm `--music <tệp>`.
+  - Gắn vào đầu tập đã qua QA: `python -m cinematic_engine.intro --attach <tập.mp4> --srt <phụ đề.srt> --out <tệp mới.mp4>`. Tập gốc giữ nguyên; phụ đề được lùi 10 giây; mốc chương YouTube cũng phải cộng 10 giây, trừ mốc 0:00. Đóng dấu CVW1 sau bước này.
+- **QA:** chủ repo yêu cầu mọi hạng mục từ 7/10 trở lên. Mục nào chưa đạt thì báo đúng điểm. Intro được duyệt bằng mắt; điểm giám khảo của nó (khoảng 6/10) ghi trong `CHECKPOINT.md`.
+- **Ngân sách API:** trần cộng dồn chủ repo cấp là `API_BUDGET_USD=43.93`.
 
 ## Không bao giờ được làm
 
@@ -38,12 +47,12 @@ theo mục "Resume" trong `CHECKPOINT.md`. Không viết lại kịch bản củ
 
 ## Cách làm việc
 
-- Chạy `python studio.py doctor` trước, rồi `pytest -q` (khoảng 5 giây).
+- Chạy `python studio.py doctor` trước, rồi `pytest -q` (khoảng 30–80 giây) và `node --test web/tests/*.test.mjs`.
 - Mọi bước pipeline đều ghi ra đĩa và chạy tiếp được. Khi có sự cố, chạy `python studio.py resume` thay vì làm lại từ đầu.
 - Dựng mẫu nhỏ trước khi render cả tập: `node renderer/capture.mjs still --episode <episode.json> --t 12.5 --out x.jpg`.
 - Trang dựng hình là tất định: `setup(ep)` / `renderAt(t)`. Không dùng `requestAnimationFrame` hay `Math.random` không có seed.
 - Sau khi đổi `web/arena/js/*.js`, chạy `node --check` rồi chụp vài khung, cả 16:9 lẫn 9:16, và nhìn bằng mắt.
-- Ô 3D bên trái của video dài dùng góc bàn cờ đứng yên, thấy trọn 8×8 (`boardView.js`, xem `CAMERA_BIBLE.md`). Không quay lại kiểu quay cận cắt cảnh liên tục, trừ khi chủ repo yêu cầu.
+- Ô 3D (bên trái ở giao diện 3.1, ở giữa ở 3.2) dùng góc bàn cờ đứng yên, thấy trọn 8×8 (`boardView.js`, xem `CAMERA_BIBLE.md`). Không quay lại kiểu quay cận cắt cảnh liên tục, trừ khi chủ repo yêu cầu.
 - Lời bình phải qua `commentary/writer.validate()`: ô cờ, quân, mô-típ chỉ được nhắc khi có trong fact sheet của engine. Số không dùng phần thập phân hay ký hiệu "%" (vì TTS đọc sai).
 - Commit nhỏ, thông điệp rõ ràng. Cập nhật `CHECKPOINT.md` khi xong một checkpoint.
 

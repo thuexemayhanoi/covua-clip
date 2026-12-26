@@ -245,6 +245,6 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 ## Mở màn 10 giây dùng quân thép (2026-12-26)
 - `web/intro/` đổi sang quân thép và bàn gỗ óc chó; tiếng do `cinematic_engine/intro.py` sinh bằng mã, trùng mốc hình (`tests/test_v3.py`). Nhạc 10 giây chủ kênh từng giao không có trong phiên này; có tệp thì truyền `--music`.
 - PR #4 đã đóng theo lời chủ kênh (mã của PR đã nằm trong `main`).
-- Mẫu 20 giây gồm mở màn và 10 giây vào trận: bản nháp chưa đóng dấu, chờ chủ kênh duyệt. Mở màn chưa gắn vào phim dài.
+- Mẫu 20 giây gồm mở màn và 10 giây vào trận: bản nháp chưa đóng dấu, chủ kênh đã duyệt mở màn làm intro chính thức (chỉ âm thanh, không giọng đọc). Bước gắn intro vào đầu tập: `cinematic_engine/intro.py --attach`, đã thử trên clip mẫu, chưa dùng cho tập đầy đủ.
 - Điểm giám khảo hình ảnh cho riêng mở màn (chấm ngoài `qa_v3`, 8 mục, 3 bản): trung bình 5,9 → 6,3 → 6,1; **chưa đạt mức 7 chủ kênh yêu cầu**. Bản cuối: nhân vật 6, chiến đấu 5, góc máy 6, ánh sáng 6,5, bối cảnh 5,5, tên kênh 7, xem điện thoại 6,5, nhịp dựng 6,5. Bản cuối được chấm trên 11 khung, hai bản trước trên 9 khung. Lỗi còn lại chủ yếu do kịch bản cảnh: nửa đầu dàn quân dài, ba cú đấu cùng một kiểu khoá kiếm, rừng thông đơn giản, tên kênh hiện đủ chỉ 0,6 giây.
 - Sửa lỗi: khoá bộ nhớ đệm khi dựng mở màn nay tính cả mã `web/intro` và `web/arena`; trước đó sửa mã xong vẫn ra hình cũ.

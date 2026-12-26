@@ -111,7 +111,7 @@ Cùng kiểu với mở màn kênh cờ tướng: hai đạo quân dàn trận, 
 - Mốc cắt cảnh và nhát đánh nằm ở `NHAC` trong `web/intro/intro.js`, trùng `MARKS` trong `cinematic_engine/intro.py` (có bài kiểm tra). Đổi nhạc thì đo lại các mốc này.
 - Dựng cả hình lẫn tiếng: `python -m cinematic_engine.intro --out intro.mp4`. Mặc định nhạc sinh bằng mã; `--music <tệp>` dùng nhạc 10 giây của chủ kênh, tiếng thép nằm dưới. Nhạc và MP4 không nằm trong Git.
 - Mẫu 20 giây (mở màn rồi 10 giây vào trận): `python -m cinematic_engine.steel_sample --short <thư mục giọng> --intro --out <draft.mp4>`.
-- Phim dài chưa tự gắn mở màn này; chờ chủ repo quyết.
+- Chủ repo duyệt làm intro chính thức ngày 26/12/2026: chỉ âm thanh, không giọng đọc. Gắn vào đầu tập đã qua QA bằng `python -m cinematic_engine.intro --attach` (xem `AGENTS.md`).
 
 ## Đo độ phủ bàn cờ (mục tiêu 85–90% thời lượng)
 

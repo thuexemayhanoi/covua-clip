@@ -1,6 +1,8 @@
 """The channel's 10 s opening (web/intro) with its own soundtrack: steel armies form up, charge, duel and become the board.
 
     python -m cinematic_engine.intro --out <intro.mp4> [--music <owner's 10 s track>]
+    python -m cinematic_engine.intro --attach <finished episode.mp4> [--srt <its subtitles>] --out <new.mp4>
+Sound only: the owner wants no narration over the opening (26/12/2026).
 Every hit sits on MARKS, the same moments as NHAC in web/intro/intro.js. Without --music the score below is synthesised, so
 nothing third-party is used; with --music that track replaces the score and the steel sounds stay under it.
 """
@@ -8,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -21,6 +24,9 @@ from cinematic_engine.v3_render import layer_slices
 ROOT = Path(__file__).resolve().parents[1]
 SECONDS, FPS, BEAT = 10, 30, 0.4
 MARKS = {"cuts": [0, 1.6, 3.2, 4.8, 6.4, 7.05, 7.8, 8.52], "knights": 6.8, "queens": 7.37, "queens2": 7.62, "kings": 8.33, "title": [8.6, 8.92, 9.37]}
+VIDEO = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30",
+         "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
+AUDIO = ["-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2"]
 TAIL = 1.4                                      # the last chord rings on over whatever follows
 
 
@@ -107,24 +113,66 @@ def picture(work: Path, workers: int = 4) -> Path:
     return layer_slices(plan, "intro", work / "frames", 0, SECONDS * FPS, workers)
 
 
+def build(out: Path, work: Path, workers: int = 4, music: Path | None = None) -> dict:
+    if out.exists():
+        raise FileExistsError(out)
+    video, raw, wav = picture(work, workers), work / "raw.wav", work / "intro.wav"
+    x = soundtrack(music)[:SECONDS * S.SR]
+    n = int(0.12 * S.SR)
+    x[-n:] *= np.linspace(1, 0, n)
+    sf.write(raw, x, S.SR, subtype="FLOAT")
+    info = mixer.master_for_aac(raw, wav)
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(video), "-i", str(wav), "-map", "0:v", "-map", "1:a", *VIDEO, *AUDIO,
+                    "-t", str(SECONDS), "-movflags", "+faststart", str(out)], check=True)
+    return {"out": str(out), **info}
+
+
+def shift_srt(text: str, seconds: float = SECONDS) -> str:
+    def move(m: re.Match) -> str:
+        ms = round((int(m[1]) * 3600 + int(m[2]) * 60 + int(m[3]) + seconds) * 1000) + int(m[4])
+        return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+    return re.sub(r"(\d{2}):(\d{2}):(\d{2}),(\d{3})", move, text)
+
+
+def attach(opening: Path, episode: Path, out: Path, srt: Path | None = None) -> dict:
+    """The opening in front of a finished 1080p30 episode. The episode file is only read: its QA and timeline stay valid, and
+    everything counted from its start (chapters, subtitles) moves by SECONDS in the new file."""
+    if out.exists():
+        raise FileExistsError(out)
+    cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(opening), "-i", str(episode)]
+    if srt:
+        moved = out.with_suffix(".srt")
+        if moved.exists():
+            raise FileExistsError(moved)
+        moved.write_text(shift_srt(srt.read_text()))
+        cmd += ["-i", str(moved)]
+    same = "setsar=1,fps=30,format=yuv420p"
+    pcm = "aresample=48000,aformat=channel_layouts=stereo"
+    cmd += ["-filter_complex", f"[0:v]{same}[a];[1:v]{same},fade=t=in:st=0:d=0.2[b];[0:a]{pcm}[c];[1:a]{pcm}[d];[a][c][b][d]concat=n=2:v=1:a=1[v][s]", "-map", "[v]", "-map", "[s]"]
+    if srt:
+        cmd += ["-map", "2:0", "-c:s", "mov_text", "-metadata:s:s:0", "language=vie"]
+    subprocess.run([*cmd, *VIDEO, *AUDIO, "-movflags", "+faststart", str(out)], check=True)
+    return {"out": str(out), "subtitles": str(out.with_suffix(".srt")) if srt else None, "shift_s": SECONDS}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--work", type=Path, default=ROOT / "work" / "intro")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--music", type=Path)
+    ap.add_argument("--attach", type=Path, help="a finished episode: write opening + episode to --out")
+    ap.add_argument("--srt", type=Path)
     a = ap.parse_args()
+    if not a.attach:
+        print(json.dumps(build(a.out, a.work, a.workers, a.music)))
+        return
     if a.out.exists():
         raise FileExistsError(a.out)
-    video, raw, wav = picture(a.work, a.workers), a.work / "raw.wav", a.work / "intro.wav"
-    x = soundtrack(a.music)[:SECONDS * S.SR]
-    n = int(0.12 * S.SR)
-    x[-n:] *= np.linspace(1, 0, n)
-    sf.write(raw, x, S.SR, subtype="FLOAT")
-    info = mixer.master_for_aac(raw, wav)
-    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(video), "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-t", str(SECONDS), "-movflags", "+faststart", str(a.out)], check=True)
-    print(json.dumps({"out": str(a.out), **info}))
+    opening = a.work / "opening.mp4"
+    opening.unlink(missing_ok=True)
+    build(opening, a.work, a.workers, a.music)
+    print(json.dumps(attach(opening, a.attach, a.out, a.srt)))
 
 
 if __name__ == "__main__":

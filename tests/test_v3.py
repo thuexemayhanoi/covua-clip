@@ -405,3 +405,25 @@ def test_render_key_follows_the_code_of_its_own_page(tmp_path, monkeypatch):
         k = keys()
         (tmp_path / "web" / d / "a.js").write_text(d)
         assert {p for p, v in keys().items() if v != k[p]} == changed
+
+
+def test_opening_is_attached_in_front_and_subtitles_move(tmp_path):
+    import subprocess
+
+    import pytest
+
+    from cinematic_engine import intro as I
+    from quality_control import qa as Q
+    assert I.shift_srt("1\n00:59:55,250 --> 01:00:01,000\nXin chào 10:20\n") == "1\n01:00:05,250 --> 01:00:11,000\nXin chào 10:20\n"
+    for n, sec, hz in (("o", 1, 300), ("e", 2, 600)):
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", f"color=c=red:s=320x180:r=30:d={sec}", "-f", "lavfi", "-i", f"sine={hz}:d={sec}:r=48000",
+                        "-pix_fmt", "yuv420p", "-shortest", str(tmp_path / f"{n}.mp4")], check=True)
+    (tmp_path / "e.srt").write_text("1\n00:00:00,500 --> 00:00:01,500\nChiếu!\n")
+    before = (tmp_path / "e.mp4").read_bytes()
+    r = I.attach(tmp_path / "o.mp4", tmp_path / "e.mp4", tmp_path / "x.mp4", tmp_path / "e.srt")
+    p = Q.probe(tmp_path / "x.mp4")
+    assert {s["codec_type"] for s in p["streams"]} == {"video", "audio", "subtitle"} and (tmp_path / "e.mp4").read_bytes() == before
+    v = next(s for s in p["streams"] if s["codec_type"] == "video")
+    assert abs(float(v["duration"]) - 3) < 0.05 and "00:00:10,500" in Path(r["subtitles"]).read_text()
+    with pytest.raises(FileExistsError):
+        I.attach(tmp_path / "o.mp4", tmp_path / "e.mp4", tmp_path / "x.mp4")
