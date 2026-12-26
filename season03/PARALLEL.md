@@ -12,8 +12,15 @@ Phiên gốc: `session_011a4uftqitS6AijGQ4emAri`, nhánh `claude/upbeat-einstein
 
 ## Tiền API
 
-Trần cộng dồn của chủ repo là 68,93 USD cho **tất cả** các phiên (nâng từ 43,93 ngày 26/12/2026). Nhóm A–D được tổng cộng **7,75 USD** mỗi nhóm,
-nhóm E **6,90 USD**, đủ làm hết danh sách (khoảng 0,86 USD mỗi tập, đã gồm chấm lại).
+Trần cộng dồn của chủ repo là **88,93 USD** cho **tất cả** các phiên: 68,93 cũ, thêm 20 USD ngày 26/12/2026. Chủ repo nhắn "Duyệt cấp thêm 10$ cho Nâng cấp" (17:46 UTC), "Duyệt cấp cho 15$" (17:48, ở phiên nhóm D), rồi chốt "Tóm lại cấp bạn thêm 20$ phân phối nhé"; phiên gốc hiểu 20 USD là số gộp của cả ba tin.
+
+| Phiên | Tổng được dùng |
+|---|---|
+| Nhóm A, B, C | **10,25 USD** mỗi nhóm |
+| Nhóm D | **15,00 USD** (chủ repo duyệt trực tiếp; phần thừa trả lại quỹ chung khi xong danh sách) |
+| Nhóm E | **9,40 USD** |
+| Phiên gốc | `API_BUDGET_USD=39.53` (cộng dồn, gồm mọi khoản trước khi chia nhóm) |
+
 Chủ repo cho thêm **20 USD dự phòng, chỉ dùng khi thiếu**. Nhóm sắp hết phần của mình thì nhắn phiên gốc: đã dùng bao nhiêu, còn tập nào, vì sao thiếu.
 Phiên gốc cấp từng đợt và ghi vào đây; nhóm không tự nâng. Đã cấp: 6 USD cho phiên gốc (3 USD lần hai lúc 17:20 UTC: chấm tập 52–56 dựng lại và chấm thử cảnh đánh; lần đầu 26/12/2026: phần 31,03 USD đã dùng 30,31; còn chấm tập 52–56 và chấm thử bộ quân mới vì cảnh đánh trượt ở tập 52, 59, 60, 61). Hết phần của nhóm thì dừng gọi API và báo
 phiên gốc; không tự nâng trần. Đặt một lần ngay sau khi lấy mã về, ghi ra tệp và dùng lại đúng số đó:
@@ -28,6 +35,20 @@ Lệnh trên đặt mức đầu 2,60 USD. Nâng lên mức mới, **chạy đú
 ```bash
 [ -f work/season03/nang1 ] || { python3 -c "import re;p='work/season03/env.sh';s=open(p).read();open(p,'w').write(re.sub(r'(API_BUDGET_USD=)([0-9.]+)',lambda m:m[1]+'%.2f'%(float(m[2])+5.15),s))" \
 && touch work/season03/nang1 && cat work/season03/env.sh; }
+```
+
+Đợt 10 USD (26/12/2026): thêm 1,50 USD mỗi nhóm (trừ D), **chạy đúng một lần, sau lệnh `nang1`**:
+
+```bash
+[ -f work/season03/nang1 ] && { [ -f work/season03/nang2 ] || { python3 -c "import re;p='work/season03/env.sh';s=open(p).read();open(p,'w').write(re.sub(r'(API_BUDGET_USD=)([0-9.]+)',lambda m:m[1]+'%.2f'%(float(m[2])+1.5),s))" \
+&& touch work/season03/nang2 && cat work/season03/env.sh; }; }
+```
+
+Đợt chốt 20 USD: nhóm A, B, C, E thêm 1,00 USD nữa, **chạy đúng một lần, sau `nang2`**. Nhóm D đã đặt đủ 15 USD, không chạy:
+
+```bash
+[ -f work/season03/nang2 ] && { [ -f work/season03/nang3 ] || { python3 -c "import re;p='work/season03/env.sh';s=open(p).read();open(p,'w').write(re.sub(r'(API_BUDGET_USD=)([0-9.]+)',lambda m:m[1]+'%.2f'%(float(m[2])+1.0),s))" \
+&& touch work/season03/nang3 && cat work/season03/env.sh; }; }
 ```
 
 Khi merge nhánh gốc mà sổ chi phí trên máy có dòng mới, git sẽ từ chối. Cất sổ của máy, merge, rồi trả lại đúng sổ đó (trần của nhóm tính theo sổ này):

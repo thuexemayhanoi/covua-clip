@@ -704,7 +704,7 @@ function rightPanelBody(g, t, k) {
     else { g.fillText('Chiếu hết', x + w, y - 4); g.fillText(`sau ${Math.abs(evNow.mate)} nước`, x + w, y + 31); }
   }
   y = yb; }
-  g.textAlign = 'left'; y += (info.win != null && !isMate) ? 108 : 70;
+  g.textAlign = 'left'; y += (info.win != null && !isMate) ? (L.names ? 101 : 108) : 70;
   if (ref && !canCanhAt(t)) {   // đang chiếu ô cận cảnh thì nhãn đánh giá chờ hết pha đánh mới hiện, không bị che nửa dòng (QA WCL052)
     // the engine's choice in the same position, written with its own move number so it never reads as the next move
     if (ref.best_san && ref.best_san !== ref.san) { g.fillStyle = '#a6f0bb'; fitText(g, `Engine thích hơn: ${mvNo(ref)} ${ref.best_san}`, x, y, w, L.names ? 37 : S.v31 ? 32 : 29, 'Inter', 'bold'); y += L.names ? 45 : S.v31 ? 41 : 38; }
@@ -745,10 +745,11 @@ function rightPanelBody(g, t, k) {
   if (think && !res) {
     thinkCard(g, t, think, x, w, bottom);
   } else if (pv && !res) {
-    const to = L.names, py = Math.max(y + 6, bottom - (to ? 148 : 128));
-    g.fillStyle = '#4aa8ff'; fitText(g, 'BIẾN PHÂN TÍCH –', x, py, w, to ? 32 : 22, 'Inter', 'bold');
-    fitText(g, to ? 'KHÔNG PHẢI VÁN THẬT' : 'KHÔNG PHẢI DIỄN BIẾN THỰC TẾ', x, py + (to ? 37 : 26), w, to ? 32 : 22, 'Inter', 'bold');
-    g.fillStyle = '#9fd0ff'; fitText(g, pv.text, x, py + (to ? 82 : 58), w, to ? 44 : 25, '"JetBrains Mono"', to ? '700' : '');
+    // V3.2: cột chật (tên giải hai dòng, đủ các nhãn) thì khối này gọn lại, dòng nước không đè lên viền đáy (nhóm B, WCL058)
+    const to = L.names, hep = to && y + 6 + 134 > bottom, py = hep ? y : Math.max(y + 6, bottom - (to ? 148 : 128)), c1 = hep ? 29 : 32;
+    g.fillStyle = '#4aa8ff'; fitText(g, 'BIẾN PHÂN TÍCH –', x, py, w, to ? c1 : 22, 'Inter', 'bold');
+    fitText(g, to ? 'KHÔNG PHẢI VÁN THẬT' : 'KHÔNG PHẢI DIỄN BIẾN THỰC TẾ', x, py + (to ? c1 + (hep ? 2 : 5) : 26), w, to ? c1 : 22, 'Inter', 'bold');
+    g.fillStyle = '#9fd0ff'; fitText(g, pv.text, x, py + (to ? (hep ? 65 : 82) : 58), w, to ? (hep ? 40 : 44) : 25, '"JetBrains Mono"', to ? '700' : '');
   } else if (res) {
     const a = clamp((t - res.t0) / 0.4) * clamp((res.t1 - t) / 0.4);
     const ry2 = bottom - 128;
