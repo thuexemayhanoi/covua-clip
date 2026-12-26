@@ -1,0 +1,48 @@
+{
+ "ep": "WCL087",
+ "game": "LON1883_ZUKBLA",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T10:31:22Z",
+   "finished_utc": "2026-12-26T10:31:22Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "0eb5e3e0895aca021a4a5785c5a0e894cd1cac9a2cdf4df9c0c44d2d68b9a410",
+    "moves_sha256": "6ed0572162c689a74f880834247a874561a6b79b56188ccee43bf536d7eb054f",
+    "plies": 65,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/events/London1883.pgn",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/gm1834.pgn",
+      "status": "identical",
+      "common_plies": 65
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "6k1/pb2Q1B1/1p6/2rP4/8/1P2R3/P1r3PP/6K1 b - - 0 33",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 592.4
+   }
+  }
+ },
+ "created_utc": "2026-12-26T10:31:22Z",
+ "updated_utc": "2026-12-26T10:31:22Z"
+}
