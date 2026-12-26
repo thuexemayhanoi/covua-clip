@@ -30,6 +30,9 @@ python3 -c "from commentary.claude_client import spent_usd as s;print('export CO
    - Soát từng câu trong `work/episodes/<TẬP>/script.json` bằng python-chess, `evidence/analysis/<VÁN>.json` và `chess_database/season03/facts.json`: đường
      đi bị chặn mà nói là bảo vệ/ghim/tấn công, sai quân, sai màu, sai vật chất, biến của engine kể như nước đã đi, lộ đáp án trước câu `ask`, lịch sử
      ngoài hồ sơ, đọc chuỗi nước khô, hai câu trùng ý. Sửa tối thiểu, giữ anchor/ply/beat, không thêm bớt dòng, ghi `{index, old, new, why}` vào `edits`.
+   - Lỗi hay gặp: lẫn điểm của máy với quân số ("hơn một tốt" khi quân số bằng nhau thì viết "thế cờ tốt hơn"); câu hỏi gợi ý ở nước
+     không nằm trong `think` (được đọc sau khi quân đã đi); chữ tiếng Anh như "blunder" (máy đọc sai).
+   - Trước khi phân tích ván chưa có trong `evidence/analysis/` (từ tập 72): chạy `bash chess_engine/syzygy.sh` (khoảng 1 GB), rồi `python studio.py doctor`.
    - Soát xong thì thêm `"reviewed": true` ở cấp ngoài cùng của `script.json`: bước kiểm tự động (Sonnet) sẽ không viết đè lên câu đã soát.
      Kịch bản đã qua bước đó trước khi có dấu này thì xem lại `fact_audit` và `outro_audit`, trả lại câu bị sửa sai.
    - `writer.validate`, `writer.world_issues(…, 'steel')` và `writer.spoiler_issues` phải ra danh sách rỗng.
