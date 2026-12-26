@@ -1,0 +1,53 @@
+{
+ "ep": "WCL067",
+ "game": "CAP2010_KARSON",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T09:16:13Z",
+   "finished_utc": "2026-12-26T09:16:13Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "de798df39b09877e3b1001bfb534e61f3ba261ea3688cba0fc89a5ac443d30cc",
+    "moves_sha256": "ceea771311e751525fc05d335dec6ff5126238a9979a50f4d980697ffaccae33",
+    "plies": 148,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/players/Karpov.zip",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/gm1981_part5.pgn",
+      "status": "identical",
+      "common_plies": 148
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/mega2400_part_11.pgn",
+      "status": "identical",
+      "common_plies": 148
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "8/5p2/8/3r3k/6R1/8/2K5/8 w - - 3 75",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 419.4
+   }
+  }
+ },
+ "created_utc": "2026-12-26T09:16:13Z",
+ "updated_utc": "2026-12-26T09:16:13Z"
+}
