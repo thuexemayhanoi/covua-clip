@@ -26,7 +26,7 @@ English equivalent: "Copyright notice: Nguyễn Tuấn Tú claims rights in the 
   - Xuất riêng: `python -m cinematic_engine.intro --out intro.mp4`. Có nhạc của chủ repo thì thêm `--music <tệp>`.
   - Gắn vào đầu tập đã qua QA: `python -m cinematic_engine.intro --attach <tập.mp4> --srt <phụ đề.srt> --out <tệp mới.mp4>`. Tập gốc giữ nguyên; phụ đề được lùi 10 giây; mốc chương YouTube cũng phải cộng 10 giây, trừ mốc 0:00. Đóng dấu CVW1 sau bước này.
 - **QA:** chủ repo yêu cầu mọi hạng mục từ 7/10 trở lên. Mục nào chưa đạt thì báo đúng điểm. Intro được duyệt bằng mắt; điểm giám khảo của nó (khoảng 6/10) ghi trong `CHECKPOINT.md`.
-- **Ngân sách API:** trần cộng dồn chủ repo cấp là `API_BUDGET_USD=68.93` (26/12/2026, tính gộp mọi phiên; phần của từng phiên ở `season03/PARALLEL.md`).
+- **Ngân sách API:** trần cộng dồn chủ repo cấp là `API_BUDGET_USD=68.93` (26/12/2026, tính gộp mọi phiên; phần của từng phiên ở `season03/PARALLEL.md`). Chủ repo cho thêm 20 USD dự phòng, **chỉ dùng khi thiếu** (tối đa `88.93`); phiên gốc Mùa 3 cấp phần này.
 
 ## Không bao giờ được làm
 
