@@ -1,7 +1,7 @@
 {
  "ep": "WCL065",
  "game": "RUSROW2002_POLKAS",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:01:16Z",
@@ -90,10 +90,65 @@
   },
   "render": {
    "started_utc": "2026-12-26T17:45:00Z",
-   "done": false
+   "finished_utc": "2026-12-26T19:52:37Z",
+   "wall_s": 7657.3,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL065/WCL065_MASTER_1080p.mp4",
+    "battle_wall_s": 5331.8,
+    "ui_wall_s": 1144.3,
+    "composite_wall_s": 1039.0,
+    "bytes": 304206055,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-26T19:52:41Z",
+   "finished_utc": "2026-12-26T20:32:38Z",
+   "wall_s": 2397.4,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.2,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL065_v3.json",
+    "scores": {
+     "board_2d": 8.0,
+     "characters_3d": 7.5,
+     "combat": 7.5,
+     "camera": 7.5,
+     "lighting": 7.5,
+     "match_info": 8.0,
+     "composition": 8.0,
+     "mobile": 7.0,
+     "commentary": 8.0,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": 8.5,
+     "history": 10.0,
+     "engine": 8.0,
+     "editing": 7.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-26T20:32:38Z",
+   "finished_utc": "2026-12-26T20:51:24Z",
+   "wall_s": 1126.4,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL065",
+    "duration_s": 1119.07,
+    "files": 17,
+    "master_sha256": "97785ab544627a08a1bde712e635196a04f997d88da7f06744f60171cbc66641",
+    "chapters": 6,
+    "seo_title": "Judit Polgár vs Kasparov 2002: Phòng thủ Berlin và tàn cuộc không Hậu"
+   }
   }
  },
  "created_utc": "2026-12-26T09:01:16Z",
- "updated_utc": "2026-12-26T17:45:00Z",
- "review_reason": "QA INCOMPLETE: "
+ "updated_utc": "2026-12-26T20:51:24Z",
+ "review_reason": "QA INCOMPLETE: ",
+ "copyright": "PENDING_MARK"
 }

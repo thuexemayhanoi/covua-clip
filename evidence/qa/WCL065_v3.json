@@ -25,7 +25,7 @@
    "audio_rate": 48000,
    "audio_channels": 2,
    "duration_s": 1109.07,
-   "size_mb": 237.8,
+   "size_mb": 304.2,
    "faststart": true,
    "problems": [],
    "pass": true
@@ -2519,106 +2519,215 @@
   }
  },
  "judge": {
-  "skipped": "budget 29.91 USD, spent 29.4396, worst-case next call 0.6613"
+  "summary": "The broadcast is functional and close to release quality. The 3-column layout is clear, there is a disclaimer for engine variations, and the think frames do not leak the move. The main weaknesses are: dark 3D pieces that are hard to tell apart and that occlude each other due to the camera's lean; uniform combat effects where victims fly onto other squares; an unclear eval graph and low depth; small text at 480p; inconsistent 2D origin-square marking and impact sync; and commentary that overuses metaphor and still reads coordinates in places.",
+  "cost_usd": 0.2345224,
+  "model": "claude-opus-5-5",
+  "frames": [
+   {
+    "kind": "impact",
+    "t": 134.34,
+    "file": "work/qa/WCL065_v3/imp_0.jpg"
+   },
+   {
+    "kind": "impact",
+    "t": 157.92,
+    "file": "work/qa/WCL065_v3/imp_1.jpg"
+   },
+   {
+    "kind": "impact",
+    "t": 185.86,
+    "file": "work/qa/WCL065_v3/imp_2.jpg"
+   },
+   {
+    "kind": "impact",
+    "t": 193.9,
+    "file": "work/qa/WCL065_v3/imp_3.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 138.63,
+    "file": "work/qa/WCL065_v3/even_0.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 415.9,
+    "file": "work/qa/WCL065_v3/even_1.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 693.17,
+    "file": "work/qa/WCL065_v3/even_2.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 970.43,
+    "file": "work/qa/WCL065_v3/even_3.jpg"
+   },
+   {
+    "kind": "480p",
+    "t": 415.9,
+    "file": "work/qa/WCL065_v3/m480_0.jpg"
+   },
+   {
+    "kind": "480p",
+    "t": 693.17,
+    "file": "work/qa/WCL065_v3/m480_1.jpg"
+   },
+   {
+    "kind": "think",
+    "t": 352.91,
+    "file": "work/qa/WCL065_v3/think_0.jpg"
+   },
+   {
+    "kind": "think",
+    "t": 971.41,
+    "file": "work/qa/WCL065_v3/think_1.jpg"
+   }
+  ]
  },
  "categories": {
   "board_2d": {
    "name": "2D Board Readability",
-   "score": null,
-   "score_source": null,
+   "score": 8.0,
+   "score_source": "claude_vision",
    "gates": {
     "moves": true,
     "contrast": true,
     "layout": true
    },
-   "issues": [],
+   "issues": [
+    "The origin square of the previous move is marked in two different styles with no clear rule: sometimes filled olive (f6 in frame 0, d4 in frame 3, f8 in frame 7), sometimes a yellow dashed outline (b5 in frame 1, f5 in frame 5, f3 in frame 10).",
+    "At impact time the 2D board does not update consistently. In frame 2 (6...dxc6), c6 still shows the white Bishop while d7 is already empty. In frame 3 (7.dxe5), e5 has already switched to the white Pawn.",
+    "The green star badge in the corner of the destination square partly covers the next square (e.g. d7 in frame 1) and adds little information.",
+    "No sampled frame shows the King's square under check, so that state cannot be verified. Ply 19, 40, 42 and 79 are all checks but were not sampled.",
+    "The rank/file coordinates and the captured-piece tray below/above the names are quite small relative to the 30% column."
+   ],
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "characters_3d": {
    "name": "3D Character Quality",
-   "score": null,
-   "score_source": null,
+   "score": 7.5,
+   "score_source": "claude_vision",
    "gates": {},
-   "issues": [],
+   "issues": [
+    "Black pieces are dark metal with only thin gold trim. From the high camera, black Pawns and Bishops have nearly the same silhouette and are hard to tell apart (rank 7 and h7/h6 in frame 5; f7/g7 in frame 6).",
+    "The King (red) and Queen (purple) are recognised mainly by fabric colour and crown, not by distinct body shape. A Rook in frame 10 also has an orange crenellated top that is easy to confuse with the Queen's crown.",
+    "Faces are hidden under closed helmets, so the pieces lack individuality even in the close-up inset.",
+    "The pieces are large relative to the squares and lean in perspective, so they overflow into the square above (white Bishop b5 appears to stand at b6 in frames 0 and 4)."
+   ],
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "combat": {
    "name": "Combat Animation",
-   "score": null,
-   "score_source": null,
+   "score": 7.5,
+   "score_source": "claude_vision",
    "gates": {
     "sync": true
    },
-   "issues": [],
+   "issues": [
+    "Frame 0: the e4 Pawn is knocked to the c3/d3 area, two squares away and overlapping other pieces. On the main board the action blurs the position.",
+    "The strikes are fairly uniform: Knight, Bishop and Pawn all slash with a sword or lance and produce the same spark effect. Attacks are not differentiated by piece type.",
+    "The victim's reaction is only being knocked over or flying off with motion blur. There is no clear moment of falling, collapsing or dissolving in the frames right after impact.",
+    "The close-up inset uses a different angle from the main board each time, and at 480p it is very small, so the blow is hard to read."
+   ],
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "camera": {
    "name": "Cinematic Camera",
-   "score": null,
-   "score_source": null,
+   "score": 7.5,
+   "score_source": "claude_vision",
    "gates": {
     "camera": true
    },
-   "issues": [],
+   "issues": [
+    "The camera is not truly top-down: tall rank-8 pieces nearly touch the top edge of the frame and block the bases of rank-7 pieces.",
+    "Tall pieces (King, Queen, Rook) cover the square behind them. In frame 5, the h6/h7 cluster and the black Bishop on h4 stack on top of each other, making the position hard to read.",
+    "Perspective makes pieces look one square higher than their actual square, so the viewer has to rely on the blue square highlight to place them."
+   ],
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "lighting": {
    "name": "Lighting / Materials",
-   "score": null,
-   "score_source": null,
+   "score": 7.5,
+   "score_source": "claude_vision",
    "gates": {},
-   "issues": [],
+   "issues": [
+    "Black pieces on dark brown squares lose contrast. The black Pawns on c6/c7 and b6 in frames 6–7 blend into the board.",
+    "Strong specular highlights on the white steel blow out to white on some Pawns, losing armour detail.",
+    "The single warm light is flat: there is no rim light to separate the black pieces from the background."
+   ],
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "match_info": {
    "name": "Match Info UI",
-   "score": null,
-   "score_source": null,
+   "score": 8.0,
+   "score_source": "claude_vision",
    "gates": {
     "spoilers": true
    },
-   "issues": [],
+   "issues": [
+    "There is no time control (25'+10\"), no date (8–11/9/2002) and no ratings for the players, although the commentary mentions them.",
+    "The title 'Trận Nga gặp Thế giới 2002' wraps onto two lines and repeats the year '2002' already in the next line.",
+    "The move list shows only 3 rows, so there is too little context in the middlegame.",
+    "The descriptions 'Mã f6 ăn Tốt e4' repeat exactly the subtitle in capture frames, which is redundant."
+   ],
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "composition": {
    "name": "Visual Composition",
-   "score": null,
-   "score_source": null,
+   "score": 8.0,
+   "score_source": "claude_vision",
    "gates": {
     "layout": true
    },
-   "issues": [],
+   "issues": [
+    "The right column is dense: big move header, 3-row move list, eval bar, numbers, label, graph or quiz box. There is little breathing room, while the left column below the 2D board has an empty name box (Polgár box in frame 0).",
+    "The close-up inset bottom right is too small to be a real focal point next to the large 3D board.",
+    "The 'ĐẤU TRƯỜNG CỜ VUA 3D' header is small and low-contrast, weak as a branding anchor."
+   ],
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "mobile": {
    "name": "Mobile Readability",
-   "score": null,
-   "score_source": null,
+   "score": 7.0,
+   "score_source": "claude_vision",
    "gates": {
     "layout": true
    },
-   "issues": [],
+   "issues": [
+    "At 854x480 (frames 8–9) the 2D board coordinates, the captured tray and the 'độ sâu 17/14' text are very small, near the limit of readability.",
+    "The evaluation graph is just a thin line with axis numbers '10 15', unreadable on a phone.",
+    "The green/yellow labels ('Engine thích hơn', 'NƯỚC DUY NHẤT GIỮ THẾ !') are small with medium contrast against the dark green background.",
+    "On a small screen, black Pawns and Bishops in the 3D view are even harder to distinguish."
+   ],
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "commentary": {
    "name": "Chess Commentary",
-   "score": null,
-   "score_source": null,
+   "score": 8.0,
+   "score_source": "claude_vision",
    "gates": {
     "commentary": true,
     "pacing": true
    },
-   "issues": [],
+   "issues": [
+    "The chess content is checkably accurate (Rh3+ skewer, Re1 pin, Rd2 pin on Bd6, Bxd6+ variation), but metaphors such as 'voi chiến/kỵ binh/chiến xa/hàng giáp' are overused, almost every sentence, which becomes tiresome.",
+    "It conflates White's expected score with 'cơ hội thắng của Đen' ('còn 38 phần trăm', 'mất 11 phần trăm'). Win% from an engine is not winning chances in that sense.",
+    "Some lines are still dry, reading notation: 'Xe từ d2 lên d5', 'Xe từ h2 chiếu ở h3', 'Vua đen ăn Hậu ở d8.'",
+    "'Tượng c6 giờ chiếu thẳng vào Tốt d7' uses the word 'chiếu' (check) loosely, which can confuse beginners.",
+    "'nữ kỳ thủ duy nhất từng thắng...' is a disputed historical claim, and it omits that this was a rapid game.",
+    "The intro is long (13 lines) before the first move."
+   ],
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "sound": {
    "name": "Sound Design",
@@ -2646,14 +2755,17 @@
   },
   "subtitles": {
    "name": "Subtitle Quality",
-   "score": null,
-   "score_source": null,
+   "score": 8.5,
+   "score_source": "claude_vision",
    "gates": {
     "subtitles": true
    },
-   "issues": [],
+   "issues": [
+    "During captures the subtitle switches to notation + description ('4... Nxe4 Mã f6 ăn Tốt e4') instead of the spoken line, so the text no longer matches the audio.",
+    "Subtitle background boxes are inconsistent: a gold border in capture frames versus a plain dark box in other frames."
+   ],
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "history": {
    "name": "Historical Accuracy",
@@ -2669,52 +2781,48 @@
   },
   "engine": {
    "name": "Engine Analysis",
-   "score": null,
-   "score_source": null,
+   "score": 8.0,
+   "score_source": "claude_vision",
    "gates": {
     "engine": true
    },
-   "issues": [],
+   "issues": [
+    "Search depth 13–20 is low for a '+6.4' evaluation labelled Stockfish 19. Showing depth 13 lowers credibility.",
+    "The evaluation graph sits almost flat at 0 even when the score is +1.3 (frame 5). The scale is unclear and it has no grid.",
+    "The graph disappears whenever it is replaced by the inset, variation or quiz box, so the evaluation history is not continuous.",
+    "The move-quality labels are only text pills. There is no ?? marking yet for 19...Bg6, the serious mistake, in the sampled frames.",
+    "Positive: 'think' frames 10–11 do not leak the upcoming move. Only the previous move's arrow and the 'Engine thích hơn' line for the move already played are shown, which is valid."
+   ],
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "editing": {
    "name": "Video Editing",
-   "score": null,
-   "score_source": null,
+   "score": 7.5,
+   "score_source": "claude_vision",
    "gates": {
     "sync": true,
     "camera": true,
     "pacing": true
    },
-   "issues": [],
+   "issues": [
+    "The 3D view uses a single static shot for the full 1109s with no other shots at all. On a 18-minute video the visual rhythm depends entirely on the effects and inset.",
+    "The 2D/3D sync at impact is inconsistent: in frame 2 the 2D board still shows the victim, while in frame 3 it has already been replaced.",
+    "The 3D last-move arrow persists into think frames (f8→f5 in frame 11). It is valid, but it pulls the viewer's eye toward the old move while they are asked to find the new one."
+   ],
    "min": 7.0,
-   "pass": null
+   "pass": true
   }
  },
- "mean": null,
+ "mean": 8.2,
  "failed": [],
- "unchecked": [
-  "board_2d",
-  "characters_3d",
-  "combat",
-  "camera",
-  "lighting",
-  "match_info",
-  "composition",
-  "mobile",
-  "commentary",
-  "subtitles",
-  "engine",
-  "editing",
-  "mean"
- ],
- "verdict": "INCOMPLETE",
+ "unchecked": [],
+ "verdict": "PASS",
  "profiles": {
   "basic": {
    "profile": "basic",
    "label": "V3 BASIC PRODUCTION (chủ repo duyệt 2026-12-17)",
-   "mean": null,
+   "mean": 8.2,
    "mean_min": 7.5,
    "minimums": {
     "board_2d": 8.0,
@@ -2734,44 +2842,30 @@
     "editing": 7.0
    },
    "category_pass": {
-    "board_2d": null,
-    "characters_3d": null,
-    "combat": null,
-    "camera": null,
-    "lighting": null,
-    "match_info": null,
-    "composition": null,
-    "mobile": null,
-    "commentary": null,
+    "board_2d": true,
+    "characters_3d": true,
+    "combat": true,
+    "camera": true,
+    "lighting": true,
+    "match_info": true,
+    "composition": true,
+    "mobile": true,
+    "commentary": true,
     "sound": true,
     "voice": true,
-    "subtitles": null,
+    "subtitles": true,
     "history": true,
-    "engine": null,
-    "editing": null
+    "engine": true,
+    "editing": true
    },
    "failed": [],
-   "unchecked": [
-    "board_2d",
-    "characters_3d",
-    "combat",
-    "camera",
-    "lighting",
-    "match_info",
-    "composition",
-    "mobile",
-    "commentary",
-    "subtitles",
-    "engine",
-    "editing",
-    "mean"
-   ],
-   "verdict": "INCOMPLETE"
+   "unchecked": [],
+   "verdict": "PASS"
   },
   "broadcast": {
    "profile": "broadcast",
    "label": "Mục tiêu phát sóng 8,5 (để dành cho V4)",
-   "mean": null,
+   "mean": 8.2,
    "mean_min": null,
    "minimums": {
     "board_2d": 8.5,
@@ -2791,24 +2885,23 @@
     "editing": 8.5
    },
    "category_pass": {
-    "board_2d": null,
-    "characters_3d": null,
-    "combat": null,
-    "camera": null,
-    "lighting": null,
-    "match_info": null,
-    "composition": null,
-    "mobile": null,
-    "commentary": null,
+    "board_2d": false,
+    "characters_3d": false,
+    "combat": false,
+    "camera": false,
+    "lighting": false,
+    "match_info": false,
+    "composition": false,
+    "mobile": false,
+    "commentary": false,
     "sound": true,
     "voice": true,
-    "subtitles": null,
+    "subtitles": true,
     "history": true,
-    "engine": null,
-    "editing": null
+    "engine": false,
+    "editing": false
    },
-   "failed": [],
-   "unchecked": [
+   "failed": [
     "board_2d",
     "characters_3d",
     "combat",
@@ -2818,17 +2911,16 @@
     "composition",
     "mobile",
     "commentary",
-    "subtitles",
     "engine",
-    "editing",
-    "mean"
+    "editing"
    ],
-   "verdict": "INCOMPLETE"
+   "unchecked": [],
+   "verdict": "FAIL"
   },
   "production_season_01": {
    "profile": "production_season_01",
    "label": "PRODUCTION_SEASON_01 — Huyền Thoại Kỳ Đài Thế Giới (chủ repo đặt 2026-12-18)",
-   "mean": null,
+   "mean": 8.2,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 8.0,
@@ -2848,44 +2940,30 @@
     "editing": 7.0
    },
    "category_pass": {
-    "board_2d": null,
-    "characters_3d": null,
-    "combat": null,
-    "camera": null,
-    "lighting": null,
-    "match_info": null,
-    "composition": null,
-    "mobile": null,
-    "commentary": null,
+    "board_2d": true,
+    "characters_3d": true,
+    "combat": true,
+    "camera": true,
+    "lighting": true,
+    "match_info": true,
+    "composition": true,
+    "mobile": true,
+    "commentary": true,
     "sound": true,
     "voice": true,
-    "subtitles": null,
+    "subtitles": true,
     "history": true,
-    "engine": null,
-    "editing": null
+    "engine": true,
+    "editing": true
    },
    "failed": [],
-   "unchecked": [
-    "board_2d",
-    "characters_3d",
-    "combat",
-    "camera",
-    "lighting",
-    "match_info",
-    "composition",
-    "mobile",
-    "commentary",
-    "subtitles",
-    "engine",
-    "editing",
-    "mean"
-   ],
-   "verdict": "INCOMPLETE"
+   "unchecked": [],
+   "verdict": "PASS"
   },
   "production_season_02": {
    "profile": "production_season_02",
    "label": "PRODUCTION_SEASON_02 — Huyền Thoại Kỳ Đài Thế Giới, 1 ván 1 video 20-60 phút (chủ kênh đặt 2026-12-19)",
-   "mean": null,
+   "mean": 8.2,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 8.0,
@@ -2905,44 +2983,30 @@
     "editing": 7.0
    },
    "category_pass": {
-    "board_2d": null,
-    "characters_3d": null,
-    "combat": null,
-    "camera": null,
-    "lighting": null,
-    "match_info": null,
-    "composition": null,
-    "mobile": null,
-    "commentary": null,
+    "board_2d": true,
+    "characters_3d": true,
+    "combat": true,
+    "camera": true,
+    "lighting": true,
+    "match_info": true,
+    "composition": true,
+    "mobile": true,
+    "commentary": true,
     "sound": true,
     "voice": true,
-    "subtitles": null,
+    "subtitles": true,
     "history": true,
-    "engine": null,
-    "editing": null
+    "engine": true,
+    "editing": true
    },
    "failed": [],
-   "unchecked": [
-    "board_2d",
-    "characters_3d",
-    "combat",
-    "camera",
-    "lighting",
-    "match_info",
-    "composition",
-    "mobile",
-    "commentary",
-    "subtitles",
-    "engine",
-    "editing",
-    "mean"
-   ],
-   "verdict": "INCOMPLETE"
+   "unchecked": [],
+   "verdict": "PASS"
   },
   "production_season_03": {
    "profile": "production_season_03",
    "label": "Season 03: mọi hạng mục từ 7 trở lên (chủ repo, 25/12/2026)",
-   "mean": null,
+   "mean": 8.2,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 7.0,
@@ -2962,39 +3026,25 @@
     "editing": 7.0
    },
    "category_pass": {
-    "board_2d": null,
-    "characters_3d": null,
-    "combat": null,
-    "camera": null,
-    "lighting": null,
-    "match_info": null,
-    "composition": null,
-    "mobile": null,
-    "commentary": null,
+    "board_2d": true,
+    "characters_3d": true,
+    "combat": true,
+    "camera": true,
+    "lighting": true,
+    "match_info": true,
+    "composition": true,
+    "mobile": true,
+    "commentary": true,
     "sound": true,
     "voice": true,
-    "subtitles": null,
+    "subtitles": true,
     "history": true,
-    "engine": null,
-    "editing": null
+    "engine": true,
+    "editing": true
    },
    "failed": [],
-   "unchecked": [
-    "board_2d",
-    "characters_3d",
-    "combat",
-    "camera",
-    "lighting",
-    "match_info",
-    "composition",
-    "mobile",
-    "commentary",
-    "subtitles",
-    "engine",
-    "editing",
-    "mean"
-   ],
-   "verdict": "INCOMPLETE"
+   "unchecked": [],
+   "verdict": "PASS"
   }
  },
  "copyright": {
