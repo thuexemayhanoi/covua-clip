@@ -95,3 +95,16 @@ def test_failed_episode_is_not_packaged(monkeypatch):
     monkeypatch.setattr(R, "stage", lambda s, name, ok, fn: (seen.append(name), {"verdict": "FAIL", "scores": {"combat": 6.5}, "failed": ["combat"]})[1])
     R.run_ep("WCL051", 1, False)
     assert "deliver" not in seen and st["status"] == "REVIEW" and "combat 6.5" in st["review_reason"]
+
+
+def test_until_stops_after_the_named_stage(monkeypatch):
+    """--until script makes the voice only: no render and no paid QA before the pilot has passed."""
+    from season01 import run as R
+    monkeypatch.setattr(R, "save_state", lambda s: None)
+    for until, want in (("verify", ["verify"]), ("script", ["verify", "script"]), ("render", ["verify", "script", "render"]),
+                        ("qa", ["verify", "script", "render", "qa"]), ("deliver", list(R.STAGES))):
+        seen = []
+        monkeypatch.setattr(R, "load_state", lambda ep: {"stages": {}, "status": "NEW"})
+        monkeypatch.setattr(R, "stage", lambda s, name, ok, fn: (seen.append(name), {"verdict": "PASS"})[1])
+        R.run_ep("WCL057", 1, False, until)
+        assert seen == want
