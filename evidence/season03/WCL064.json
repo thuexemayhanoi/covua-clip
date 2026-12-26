@@ -1,0 +1,57 @@
+{
+ "ep": "WCL064",
+ "game": "GIB2012_HOUPOL",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T09:09:33Z",
+   "finished_utc": "2026-12-26T09:09:33Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "f34d8f480976182a7658852b52b20795a38f3d50c386ae97983e96be365898b1",
+    "moves_sha256": "302692a8625bcda6a19fd92df8a8432f513e1b9f4f6ee27ab850112056c89d1b",
+    "plies": 93,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/players/Hou.zip",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/gm1981_part3.pgn",
+      "status": "identical",
+      "common_plies": 93
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/gm2007.pgn",
+      "status": "identical",
+      "common_plies": 93
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "3R4/5pk1/prr1b2p/5P1R/8/1P1B2P1/2PK3P/8 b - - 0 47",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 617.9
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T09:09:33Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-26T09:09:33Z",
+ "updated_utc": "2026-12-26T09:09:33Z"
+}
