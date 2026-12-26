@@ -1,7 +1,7 @@
 {
  "ep": "WCL076",
  "game": "CAND1991_IVAYUS",
- "status": "RENDERED",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:35:21Z",
@@ -106,9 +106,50 @@
   },
   "qa": {
    "started_utc": "2026-12-26T22:53:41Z",
-   "done": false
+   "finished_utc": "2026-12-26T23:14:16Z",
+   "wall_s": 1234.3,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.27,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL076_v3.json",
+    "scores": {
+     "board_2d": 8.3,
+     "characters_3d": 7.7,
+     "combat": 7.2,
+     "camera": 7.9,
+     "lighting": 7.8,
+     "match_info": 8.2,
+     "composition": 8.2,
+     "mobile": 7.3,
+     "commentary": 7.7,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8.3,
+     "history": 10.0,
+     "engine": 8.2,
+     "editing": 7.8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-26T23:14:16Z",
+   "finished_utc": "2026-12-26T23:27:45Z",
+   "wall_s": 809.3,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL076",
+    "duration_s": 1218.24,
+    "files": 16,
+    "master_sha256": "0cd88b95e8ff96e46ede2be188a2dbf574a4bff95076db2a292153d9ddb4cda2",
+    "chapters": 9,
+    "seo_title": "Ivanchuk vs Yusupov: Đông Ấn, Tượng g2 và ván phân định Ứng viên 1991"
+   }
   }
  },
  "created_utc": "2026-12-26T09:35:21Z",
- "updated_utc": "2026-12-26T22:53:41Z"
+ "updated_utc": "2026-12-26T23:27:45Z",
+ "copyright": "PENDING_MARK"
 }
