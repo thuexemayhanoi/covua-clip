@@ -1,0 +1,57 @@
+{
+ "ep": "WCL078",
+ "game": "STP1896_PILLAS",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T09:38:26Z",
+   "finished_utc": "2026-12-26T09:38:26Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "8605df355d4c967a43425dde6b8d8ac59c5b68f5a0423e267e23e8279e381dfd",
+    "moves_sha256": "8b16f9dbce4cade041d8d0ad83b9d99265aa41c5ed37eefa8dcd595a03ecf3ab",
+    "plies": 64,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/events/StPetersburg1895.pgn",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/GrandMb.pgn",
+      "status": "identical",
+      "common_plies": 64
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/WorldChampionships/ZBSTCHES.pgn",
+      "status": "identical",
+      "common_plies": 64
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "8/p5pk/1b5p/K2p4/2qP4/8/P2R2PP/3R4 w - - 0 33",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 577.5
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T09:38:26Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-26T09:38:26Z",
+ "updated_utc": "2026-12-26T09:38:26Z"
+}

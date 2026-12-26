@@ -1,0 +1,94 @@
+{
+ "ep": "WCL073",
+ "game": "TIL1991_SHOTIM",
+ "status": "VOICE_READY",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T09:31:53Z",
+   "finished_utc": "2026-12-26T09:31:53Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "164204944fc3ca69643820e3bdc62ba539e9365adca2ce2783fe06f8210b3c29",
+    "moves_sha256": "b2f104f9ca3311d70b2862aa45eb0d1f1dd23135638496d6372a075474cb2826",
+    "plies": 67,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/events/Tilburg1991.pgn",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/ChessNostalgia.com/1991-1993.pgn",
+      "status": "identical",
+      "common_plies": 67
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/GrandQj_part_02.pgn",
+      "status": "identical",
+      "common_plies": 67
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "2b1rrk1/2pR1p2/1pq1pQp1/p3P1Kp/P1PR3P/5N2/2P2PP1/8 b - - 7 34",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 155.7
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T09:38:43Z",
+   "finished_utc": "2026-12-26T09:39:08Z",
+   "wall_s": 24.9,
+   "done": true,
+   "result": {
+    "duration_s": 975.152,
+    "lines": 183,
+    "words": 2589,
+    "extended": [],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.2420908,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      24,
+      37,
+      45,
+      67
+     ],
+     "target_s": 1196.0,
+     "nonspeech_s": 282.9,
+     "target_words": 4096,
+     "planned_s": 975.152
+    },
+    "dropped_lines": 1,
+    "built": {
+     "events": 67,
+     "duration": 975.152,
+     "battle_shots": 1,
+     "arrows": 10
+    }
+   },
+   "lines_sha": "7be61cafa2033fc6"
+  }
+ },
+ "created_utc": "2026-12-26T09:31:53Z",
+ "updated_utc": "2026-12-26T09:39:08Z"
+}
