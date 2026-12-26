@@ -1,7 +1,7 @@
 {
  "ep": "WCL053",
  "game": "MM1996_G1",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T11:57:26Z",
@@ -106,9 +106,39 @@
   },
   "qa": {
    "started_utc": "2026-12-26T15:14:01Z",
-   "done": false
+   "finished_utc": "2026-12-26T15:57:49Z",
+   "wall_s": 2628.0,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 8.0,
+    "failed": [
+     "combat",
+     "mobile"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL053_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 7,
+     "combat": 6.5,
+     "camera": 7.5,
+     "lighting": 7.5,
+     "match_info": 8,
+     "composition": 8,
+     "mobile": 6.5,
+     "commentary": 8,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 7.5,
+     "history": 10.0,
+     "engine": 8,
+     "editing": 8
+    }
+   }
   }
  },
  "created_utc": "2026-12-26T11:57:26Z",
- "updated_utc": "2026-12-26T15:14:01Z"
+ "updated_utc": "2026-12-26T15:57:49Z",
+ "review_reason": "QA FAIL: combat 6.5, mobile 6.5"
 }

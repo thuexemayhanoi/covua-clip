@@ -257,7 +257,7 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 ### Mùa 3, 26/12/2026 15:30 UTC: 5/50 tập đạt; bộ quân và cảnh đánh mới chờ chủ repo duyệt
 
 - Đạt QA và đã giao ở phiên của từng nhóm: WCL051 (8,2), WCL057 (8,13), WCL058 (8,03), WCL060 (8,23), WCL061 (8,0). Bốn tập sau có cảnh đánh đúng 7,0, sát ngưỡng.
-- Trượt vì cảnh đánh ở bản cũ: WCL052 (6,6), WCL059 (6,5). Hai tập này phải dựng lại.
+- Trượt ở bản cũ, phải dựng lại: WCL052 (cảnh đánh 6,6), WCL059 (6,5), WCL053 (cảnh đánh 6,5 và điện thoại 6,5), WCL063 (cảnh đánh 6,5 và tiếng Vua ăn quân; phần tiếng đã sửa ở 1d0167a).
 - Bản mới: quân có dấu hiệu riêng từng loại, hai quân đang đánh to hơn, tia lửa và vết nung thay khối đỏ, ô cận cảnh ở góc dưới cột phải lúc ăn quân. Chấm thử trên đúng khung QA: WCL059 cảnh đánh 7,5, WCL052 cảnh đánh 7,4, mọi mục từ 7 trở lên. Đây là chấm thử trên khung tĩnh, chưa phải QA của phim hoàn chỉnh.
 - Mở màn 10 giây không đổi: 9 mốc so từng điểm ảnh, lệch 0.
 - Các nhóm chưa gộp bản này trước khi phiên gốc báo chủ repo đã duyệt.
