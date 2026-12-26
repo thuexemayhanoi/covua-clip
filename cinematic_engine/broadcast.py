@@ -42,7 +42,7 @@ LAYOUT31 = dict(LAYOUT, board_px=840)
 # In the left column only that board, centred, with the two players above and below it (names); the graph sits under the
 # engine figures on the right. The steel board has a thin frame (boardView.vien 0.28), so all three parts are larger.
 LAYOUT32 = {"left_w": 574, "center_w": 868, "right_w": 478, "sub_h": 130, "board_px": 524, "board_xy": [44, 213],
-            "hole": [582, 14, 852, 922], "graph": [1472, 778, 418, 152], "names": True}
+            "hole": [582, 14, 852, 922], "graph": [1472, 766, 418, 170], "names": True}
 STEEL_VIEW = {"set": "steel", "elev": 57, "fov": 2.5, "day": 0.965, "vien": 0.28}   # boardView of the 3D panel in V3.2
 UI_VERSIONS = {"3": LAYOUT, "3.1": LAYOUT31, "3.2": LAYOUT32}   # 3.2: Season 03 on; Seasons 01-02 stay on 3.1
 V31_THEMES = ("v31_jade", "v31_sage", "v31_walnut")
@@ -87,7 +87,8 @@ def vi_move(p: dict) -> str:
         ep = " (bắt tốt qua đường)" if p["capture"]["square"] != m["to"] else ""
         s = f"{pc} {m['from']} ăn {NAME_VI[p['capture']['type']]} {p['capture']['square']}{ep}"
     else:
-        s = f"{pc} {m['from']} lên {m['to']}"
+        up = (int(m["to"][1]) - int(m["from"][1])) * (1 if p["color"] in ("w", "white") else -1)
+        s = f"{pc} {m['from']} {'lên' if up > 0 else 'về' if up < 0 else 'sang'} {m['to']}"
     if p.get("promotion"):
         pr = p["promotion"]
         s += f", phong cấp thành {NAME_VI[pr['type'] if isinstance(pr, dict) else pr]}"

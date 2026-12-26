@@ -149,3 +149,15 @@ def test_edited_line_reopens_the_voice_stage(monkeypatch, tmp_path):
     assert not R.reopen_edited_script(old)
     os.utime(sp)
     assert R.reopen_edited_script(old)
+
+
+def test_old_layout_is_planned_again_only_before_the_render(monkeypatch):
+    from season01 import run as R
+    monkeypatch.setattr(R, "save_state", lambda s: None)
+    monkeypatch.setattr(R, "_S", dict(R._S, opening=True))
+    monkeypatch.setattr(R, "lines_sha", lambda ep: "x")
+    def st(sig, **more):
+        return {"ep": "WCL057", "stages": {"script": {"done": True, "finished_utc": "2026-12-26T09:00:00Z", "lines_sha": "x", "plan_sig": sig}, **more}}
+    assert not R.reopen_edited_script(st(R.plan_sig()))
+    assert R.reopen_edited_script(st("old"))
+    assert not R.reopen_edited_script(st("old", render={"done": True}))
