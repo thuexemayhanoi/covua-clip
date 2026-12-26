@@ -1,7 +1,7 @@
 {
  "ep": "WCL051",
  "game": "HIST_CENTURY",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T06:15:55Z",
@@ -90,11 +90,65 @@
   },
   "render": {
    "started_utc": "2026-12-26T10:09:46Z",
-   "done": false
+   "finished_utc": "2026-12-26T11:07:08Z",
+   "wall_s": 3441.3,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL051/WCL051_MASTER_1080p.mp4",
+    "battle_wall_s": 2580.6,
+    "ui_wall_s": 509.8,
+    "composite_wall_s": 252.8,
+    "bytes": 226894544,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-26T11:07:08Z",
+   "finished_utc": "2026-12-26T11:21:43Z",
+   "wall_s": 874.9,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.2,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL051_v3.json",
+    "scores": {
+     "board_2d": 8.5,
+     "characters_3d": 7.5,
+     "combat": 7.5,
+     "camera": 7.5,
+     "lighting": 7.5,
+     "match_info": 8.5,
+     "composition": 8.5,
+     "mobile": 7.5,
+     "commentary": 8,
+     "sound": 10.0,
+     "voice": 7.5,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 8,
+     "editing": 8.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-26T11:21:43Z",
+   "finished_utc": "2026-12-26T11:29:00Z",
+   "wall_s": 437.0,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL051",
+    "duration_s": 1008.02,
+    "files": 15,
+    "master_sha256": "cfb473d942aa9ad287cbf20c7be9c52ae0e139826083ffeefac72524edc98a5a",
+    "chapters": 8,
+    "seo_title": "Bobby Fischer 13 tuổi đấu Donald Byrne: Ván cờ thế kỷ Grunfeld D97 Rosenwald 1956"
+   }
   }
  },
  "created_utc": "2026-12-26T06:15:55Z",
- "updated_utc": "2026-12-26T10:09:46Z",
+ "updated_utc": "2026-12-26T11:29:00Z",
  "rounds": [
   {
    "n": 1,
@@ -124,5 +178,6 @@
    ]
   }
  ],
- "review_reason": "QA FAIL: combat 6.8, mobile 6.8"
+ "review_reason": "QA FAIL: combat 6.8, mobile 6.8",
+ "copyright": "PENDING_MARK"
 }
