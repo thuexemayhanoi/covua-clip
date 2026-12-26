@@ -676,9 +676,11 @@ function rightPanelBody(g, t, k) {
   g.fillStyle = '#16121a'; roundRect(g, x, y, w, barH, 8); g.fill();
   g.fillStyle = '#f2eadb'; roundRect(g, x, y, Math.max(8, w * et.frac), barH, 8); g.fill();
   g.strokeStyle = th.panelEdge; g.lineWidth = 1.5; roundRect(g, x, y, w, barH, 8); g.stroke();
-  g.fillStyle = th.accent; g.fillRect(x + w / 2 - 1, y - 3, 2, barH + 6);
+  if (!L.names) { g.fillStyle = th.accent; g.fillRect(x + w / 2 - 1, y - 3, 2, barH + 6); }
   // a strong centre line marks equality (scale ticks read as clutter: QA lần 8); the bar is logarithmic in pawns
-  g.fillStyle = th.accent; g.fillRect(x + w / 2 - 2, y - 7, 4, barH + 14);
+  if (!L.names) { g.fillStyle = th.accent; g.fillRect(x + w / 2 - 2, y - 7, 4, barH + 14); }
+  // V3.2: hai khấc nhỏ ở mép trên và dưới; vạch vàng cắt ngang thanh bị đọc nhầm là ranh giới Trắng/Đen (chấm thử WCL053)
+  else { g.fillStyle = '#8f8a7c'; g.fillRect(x + w / 2 - 1.5, y, 3, 9); g.fillRect(x + w / 2 - 1.5, y + barH - 9, 3, 9); }
   // V3.1: the side labels in the bar are 24 px (18 px read as 8 px on a 480p phone: QA V31EP001)
   g.font = S.v31 ? 'bold 24px Inter' : 'bold 18px Inter'; g.textBaseline = 'middle';
   g.fillStyle = '#2a2224'; g.textAlign = 'left'; if (et.frac > 0.27) g.fillText('TRẮNG', x + 10, y + barH / 2 + 1);
@@ -695,14 +697,14 @@ function rightPanelBody(g, t, k) {
   // a forced mate is the information itself; a mate-in-1 search reports a meaningless max depth
   // depth beside the evaluation; the win chance on its own line under them, so a long "+12.5" never touches it
   if (info.depth && !isMate) g.fillText(`độ sâu ${info.depth}`, x + w, y + 10);
-  if (info.win != null && !isMate) { g.textAlign = 'left'; g.fillText(et.tb ? 'Tàn cuộc đã rõ kết quả' : `Trắng thắng ${info.win}%`, x, y + 60); g.textAlign = 'right'; }
+  if (info.win != null && !isMate) { g.textAlign = 'left'; g.fillText(et.tb ? 'Tàn cuộc đã rõ kết quả' : `Trắng thắng ${info.win}%`, x, y + (L.names ? 53 : 60)); g.textAlign = 'right'; }
   if (isMate) {
     g.fillStyle = th.accent; g.font = 'bold 31px Inter';
     if (evNow.mated) g.fillText('Chiếu hết!', x + w, y + 14);
     else { g.fillText('Chiếu hết', x + w, y - 4); g.fillText(`sau ${Math.abs(evNow.mate)} nước`, x + w, y + 31); }
   }
   y = yb; }
-  g.textAlign = 'left'; y += (info.win != null && !isMate) ? 108 : 70;
+  g.textAlign = 'left'; y += (info.win != null && !isMate) ? (L.names ? 101 : 108) : 70;
   if (ref && !canCanhAt(t)) {   // đang chiếu ô cận cảnh thì nhãn đánh giá chờ hết pha đánh mới hiện, không bị che nửa dòng (QA WCL052)
     // the engine's choice in the same position, written with its own move number so it never reads as the next move
     if (ref.best_san && ref.best_san !== ref.san) { g.fillStyle = '#a6f0bb'; fitText(g, `Engine thích hơn: ${mvNo(ref)} ${ref.best_san}`, x, y, w, L.names ? 37 : S.v31 ? 32 : 29, 'Inter', 'bold'); y += L.names ? 45 : S.v31 ? 41 : 38; }
@@ -743,10 +745,11 @@ function rightPanelBody(g, t, k) {
   if (think && !res) {
     thinkCard(g, t, think, x, w, bottom);
   } else if (pv && !res) {
-    const to = L.names, py = Math.max(y + 6, bottom - (to ? 148 : 128));
-    g.fillStyle = '#4aa8ff'; fitText(g, 'BIẾN PHÂN TÍCH –', x, py, w, to ? 32 : 22, 'Inter', 'bold');
-    fitText(g, to ? 'KHÔNG PHẢI VÁN THẬT' : 'KHÔNG PHẢI DIỄN BIẾN THỰC TẾ', x, py + (to ? 37 : 26), w, to ? 32 : 22, 'Inter', 'bold');
-    g.fillStyle = '#9fd0ff'; fitText(g, pv.text, x, py + (to ? 82 : 58), w, to ? 44 : 25, '"JetBrains Mono"', to ? '700' : '');
+    // V3.2: cột chật (tên giải hai dòng, đủ các nhãn) thì khối này gọn lại, dòng nước không đè lên viền đáy (nhóm B, WCL058)
+    const to = L.names, hep = to && y + 6 + 134 > bottom, py = hep ? y : Math.max(y + 6, bottom - (to ? 148 : 128)), c1 = hep ? 29 : 32;
+    g.fillStyle = '#4aa8ff'; fitText(g, 'BIẾN PHÂN TÍCH –', x, py, w, to ? c1 : 22, 'Inter', 'bold');
+    fitText(g, to ? 'KHÔNG PHẢI VÁN THẬT' : 'KHÔNG PHẢI DIỄN BIẾN THỰC TẾ', x, py + (to ? c1 + (hep ? 2 : 5) : 26), w, to ? c1 : 22, 'Inter', 'bold');
+    g.fillStyle = '#9fd0ff'; fitText(g, pv.text, x, py + (to ? (hep ? 65 : 82) : 58), w, to ? (hep ? 40 : 44) : 25, '"JetBrains Mono"', to ? '700' : '');
   } else if (res) {
     const a = clamp((t - res.t0) / 0.4) * clamp((res.t1 - t) / 0.4);
     const ry2 = bottom - 128;

@@ -239,7 +239,7 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - Chủ kênh duyệt bố cục: bàn xanh 2D giữa cột trái với tên hai đối thủ trên và dưới, bàn 3D quân thép ở giữa, thông tin bên phải. Đã nối vào `broadcast.build(ui_version="3.2")`, bộ trộn tiếng, cổng QA và `season01/run.py`. Mùa 1 và 2 giữ 3.1: một khung 3D và một khung 2D của giao diện 3.1 giống hệt từng điểm ảnh so với trước khi sửa.
 - QA có giám khảo trên đoạn mẫu 15,2 s (`evidence/qa/STEEL15_r2..r5_v3.json`, hồ sơ production_season_02): 7,57 → 7,95 → 8,0 → **8,35 PASS**, mục thấp nhất là chiến đấu 7,0. Điểm mỗi lần chấm dao động khoảng nửa điểm. Đây là đoạn mẫu, không phải QA của một tập đầy đủ.
 - Đã thử đường sản xuất với ván URS1960_SPABRO (có ăn quân kèm phong cấp): 11/11 lần ăn quân khớp tiếng, đã nhìn 4 khung quanh nước phong cấp. Chưa dựng tập đầy đủ nào.
-- Ngân sách API: chủ kênh cấp thêm $20 ngày 2026-12-25; trần cộng dồn `API_BUDGET_USD=43.93` (đã chi $23,93 trước đó). Cấp thêm $25 ngày 2026-12-26 cho Mùa 3: trần cộng dồn `68.93`. Cùng ngày cho thêm $20 dự phòng, chỉ dùng khi thiếu (tối đa `88.93`).
+- Ngân sách API: chủ kênh cấp thêm $20 ngày 2026-12-25; trần cộng dồn `API_BUDGET_USD=43.93` (đã chi $23,93 trước đó). Cấp thêm $25 ngày 2026-12-26 cho Mùa 3: trần cộng dồn `68.93`. Cùng ngày cho thêm $20 dự phòng, chỉ dùng khi thiếu. Sau đó chốt cho thêm $20 (gộp các lần duyệt lúc 17:46–17:49 UTC): trần `88.93`, tối đa `108.93` khi dùng cả dự phòng.
 - Còn tồn: khai báo `S03` cần hồ sơ dữ kiện (`season03/README.md`); chưa có bản 9:16. Kênh yêu cầu chưa dựng clip.
 
 ## Mở màn 10 giây dùng quân thép (2026-12-26)
@@ -254,10 +254,14 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - WCL051 đạt QA 8,2/10, thấp nhất 7,5 (`evidence/qa/WCL051_v3.json`; hai vòng trước không đạt, giữ ở `_r1`, `_r2`). Phim đã gửi trong phiên gốc, gói SEO ở `seo/season03/WCL051/`. Chưa đóng dấu CVW1 (`PENDING_MARK`).
 - `season03/PILOT_PASS` đã có: phiên gốc dựng WCL052–056, năm nhóm dựng phần của mình và gửi phim trong phiên của nhóm (chủ repo chọn cách này).
 
-### Mùa 3, 26/12/2026 15:30 UTC: 5/50 tập đạt; bộ quân và cảnh đánh mới đã được chủ repo đồng ý lúc 16:49 UTC
+### Mùa 3, 26/12/2026 17:58 UTC: 8/50 tập đạt (WCL051, 057, 058, 060, 061, 064, 066, 068; WCL064, 066 đang làm bản sửa trước khi gửi); bộ quân và cảnh đánh mới đã được chủ repo đồng ý lúc 16:49 UTC
 
 - Đạt QA và đã giao ở phiên của từng nhóm: WCL051 (8,2), WCL057 (8,13), WCL058 (8,03), WCL060 (8,23), WCL061 (8,0). Bốn tập sau có cảnh đánh đúng 7,0, sát ngưỡng.
 - Trượt ở bản cũ, phải dựng lại: WCL052 (cảnh đánh 6,6), WCL059 (6,5), WCL053 (cảnh đánh 6,5 và điện thoại 6,5), WCL063 (cảnh đánh 6,5 và tiếng Vua ăn quân; phần tiếng đã sửa ở 1d0167a).
+- **Điểm thật đầu tiên của bản mới (WCL052, 17:05 UTC): trung bình 8,19 nhưng cảnh đánh 6,8, trượt.** Hai quân dính thành một khối đúng lúc chạm, vũ khí không đọc được, vòng sáng và hạt phủ kín ô đích.
+- **Sửa lần hai (17:27 UTC, 12367b0):** quân đánh đứng lùi, giữ thế chém với vũ khí duỗi ra; bỏ vòng sáng, bụi, chớp trên ô đích của bộ thép; tia lửa nhỏ lại. Chấm thử trên đúng khung QA: cảnh đánh 7,5 ở cả WCL052 và WCL053. Đây là chấm thử, chưa phải điểm phim. Mở màn 10 giây không đổi (lệch 0 điểm ảnh ở 5 mốc).
+- Thanh đánh giá: vạch vàng giữa thanh bị đọc nhầm là ranh giới Trắng/Đen (WCL053 chấm thử mục engine 5,5 dù số đúng), thay bằng hai khấc nhỏ.
+- WCL051 có bản `_v2` bỏ 3 nhãn "không phải ván thật" đặt nhầm; bản cũ giữ nguyên.
 - Bản mới: quân có dấu hiệu riêng từng loại, hai quân đang đánh to hơn, tia lửa và vết nung thay khối đỏ, ô cận cảnh ở góc dưới cột phải lúc ăn quân. Chấm thử trên đúng khung QA: WCL059 cảnh đánh 7,5, WCL052 cảnh đánh 7,4, mọi mục từ 7 trở lên. Đây là chấm thử trên khung tĩnh, chưa phải QA của phim hoàn chỉnh.
 - Mở màn 10 giây không đổi: 9 mốc so từng điểm ảnh, lệch 0.
 - Các nhóm được gộp bản này từ 26/12/2026 16:55 UTC; tập trượt (052, 053, 059, 062, 063) dựng lại bằng bản mới.
