@@ -151,7 +151,8 @@ def run(ep_id: str, workers: int = 3, seg: int = 240, out: Path | None = None, d
     narr_p = ep_dir / "narration.json"
     # the mix is rebuilt when the narration, the episode timing or the master timeline is newer than it
     tl_p = v3 / "timeline.json"
-    deps = [narr_p, ep_dir / "episode.json", tl_p]
+    # ... or when the sound code is newer (WCL066: the king's clash was fixed, the film still carried the old mix)
+    deps = [narr_p, ep_dir / "episode.json", tl_p, *sorted((ROOT / "audio").glob("*.py"))]
     stale = audio.exists() and max(p.stat().st_mtime for p in deps if p.exists()) > audio.stat().st_mtime
     if not audio.exists() or stale:
         from audio import mixer
