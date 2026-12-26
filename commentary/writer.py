@@ -389,9 +389,12 @@ WORLDS = {"steel": [
      '25% kể chuyện chiến trận trung cổ (beat "story": áo giáp thép, kỵ binh,\n   voi chiến, chiến xa, thành lũy, hàng quân)'),
 ]}
 WORLD_NOTE = {"steel": "\nBỐI CẢNH HÌNH ẢNH: chỉ có hai đạo quân thép trung cổ trên bàn cờ, không có khán giả hay công trình nào quanh bàn. KHÔNG viết: "
-                       "La Mã, đấu trường, đấu sĩ, khán đài, khán giả reo hò, quân đoàn, hoàng đế, Colosseum. Hãy viết: đạo quân thép, hàng giáp, "
-                       "kỵ binh, voi chiến, chiến trường, bàn cờ."}
-WORLD_BANNED = {"steel": re.compile(r"la mã|đấu trường|đấu sĩ|khán đài|quân đoàn|hoàng đế|colosseum", re.I)}
+                       "La Mã, đấu trường, đấu sĩ, khán đài, khán giả reo hò, quân đoàn, hoàng đế, Colosseum, đại sảnh, ánh đuốc. Hãy viết: đạo quân thép, hàng giáp, "
+                       "kỵ binh, voi chiến, chiến trường, bàn cờ. Gọi đúng quân: voi chiến chỉ là Tượng, kỵ binh chỉ là Mã, chiến xa chỉ là Xe, nữ tướng chỉ là Hậu."
+                       "\nBIẾN PHÂN TÍCH: nói ý chính bằng một câu giải thích, không đọc chuỗi nước liên tiếp; không nhắc lại một biến đã nói. Trước nước "
+                       "có khoảnh khắc suy nghĩ không được để biến phân tích lộ nước đó. Chỉ nói một quân được bảo vệ, bị ghim hay bị tấn công khi đường đi "
+                       "giữa hai quân thật sự trống."}
+WORLD_BANNED = {"steel": re.compile(r"la mã|đấu trường|đấu sĩ|khán đài|quân đoàn|hoàng đế|colosseum|đại sảnh|đuốc", re.I)}
 
 
 def system_for(world: str | None) -> str:

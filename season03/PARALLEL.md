@@ -25,8 +25,13 @@ python3 -c "from commentary.claude_client import spent_usd as s;print('export CO
 1. Lấy mã: nhánh của nhóm tách từ `claude/upbeat-einstein-a11sgw`. Cài: `pip install -r requirements.txt`, `(cd web && npm ci)`, `bash tts/setup_voice.sh`,
    `bash quality_control/setup_asr.sh`, `python -m chess_engine.install`, `python studio.py doctor`.
 2. Phân tích ván chưa có tệp trong `evidence/analysis/`: `EPS=<tập> bash season01/analyze_all.sh` (chạy trước 1–2 tập là đủ).
-3. Lời bình và giọng đọc: `python -m season01.run --ep <TẬP> --until script`. Trước khi tạo giọng nếu kịp, còn không thì sau đó: đọc lại từng câu trong
-   `work/episodes/<TẬP>/script.json`, đối chiếu phân tích và `chess_database/season03/facts.json`, sửa tối thiểu câu sai, ghi vào `edits`, chạy lại bước này.
+3. Lời bình, **soát trước khi tạo giọng** (WCL052–055: mỗi kịch bản có 35–59 câu phải sửa, nhiều câu sai cờ mà bộ kiểm tự động không thấy):
+   - Viết: `python -m season03.write_script <TẬP>` (một lần gọi API, không viết lại nếu đã có `script.json`).
+   - Soát từng câu trong `work/episodes/<TẬP>/script.json` bằng python-chess, `evidence/analysis/<VÁN>.json` và `chess_database/season03/facts.json`: đường
+     đi bị chặn mà nói là bảo vệ/ghim/tấn công, sai quân, sai màu, sai vật chất, biến của engine kể như nước đã đi, lộ đáp án trước câu `ask`, lịch sử
+     ngoài hồ sơ, đọc chuỗi nước khô, hai câu trùng ý. Sửa tối thiểu, giữ anchor/ply/beat, không thêm bớt dòng, ghi `{index, old, new, why}` vào `edits`.
+   - `writer.validate`, `writer.world_issues(…, 'steel')` và `writer.spoiler_issues` phải ra danh sách rỗng.
+   - Giọng đọc: `python -m season01.run --ep <TẬP> --until script`. Nếu bước này tự thêm câu (id `X…`), soát các câu đó rồi chạy lại lệnh.
 4. **Chưa dựng hình khi chưa có tệp `season03/PILOT_PASS`** trên nhánh gốc (tập thử WCL051 phải đạt QA trước). Trong lúc chờ, làm bước 2–3 cho tập kế.
    Có tệp rồi thì `git fetch` và merge nhánh gốc để lấy mã mới nhất.
 5. Dựng, chấm, đóng gói: `python -m season01.run --ep <TẬP> --workers 4` (chạy nền, ghi log vào `work/season03/`). Mỗi lúc một tập.

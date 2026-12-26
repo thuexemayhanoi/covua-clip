@@ -466,7 +466,7 @@ def produce(game_id: str, *, ep_id: str, aspect: str = "16:9", plies=None, targe
         script = json.loads(script_p.read_text())
     else:
         full = {v: k for k, v in E.ENV_KEYS.items()}.get(env, env)
-        meta = dict(an["meta"], setting=E.ENV_SETTING_VI.get(full))
+        meta = dict(an["meta"], setting=None if (writer_opts or {}).get("world") == "steel" else E.ENV_SETTING_VI.get(full))   # Season 03: only the board is on screen
         if pacing:
             script = writer.write_paced(sub_an, meta, [m["ply"] for m in moments], think, target_words=target_words,
                                         style_note=style_note, label=ep_id, effort=effort, **(writer_opts or {}))
