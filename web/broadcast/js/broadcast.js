@@ -560,7 +560,10 @@ function eventBlock(g, x, y, w) {
   if (S.L.names) {   // V3.2: tên giải to, tối đa hai dòng, thay cho dòng tên loạt phim nhỏ
     g.fillStyle = th.text; const ds = wrapWords(g, bc.meta.event, w, '800 36px Inter', 2);
     for (const d of ds) { fitText(g, d, x, y, w, 36, 'Inter', '800'); y += 43; }
-    g.fillStyle = th.accent; fitText(g, bc.meta.line2 || "", x, y + 2, w, 36, "Inter", "700"); return y + 47;
+    // tên giải dài: hai dòng 30 px thay vì co một dòng xuống cỡ không đọc được (WCL052: còn 14 px)
+    const l2 = bc.meta.line2 || ""; g.fillStyle = th.accent; g.font = "700 36px Inter";
+    if (g.measureText(l2).width > w * 1.4) { for (const d of wrapWords(g, l2, w, "700 30px Inter", 2)) { fitText(g, d, x, y + 2, w, 30, "Inter", "700"); y += 36; } return y + 9; }
+    fitText(g, l2, x, y + 2, w, 36, "Inter", "700"); return y + 47;
   }
   g.fillStyle = th.accent; g.font = 'bold 22px Inter'; g.fillText(bc.meta.kicker || 'THÔNG TIN TRẬN ĐẤU', x, y); y += 30;
   g.fillStyle = th.text; fitText(g, bc.meta.event, x, y, w, 38, 'Inter', '800'); y += 46;
