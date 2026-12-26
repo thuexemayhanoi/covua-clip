@@ -48,6 +48,14 @@ UI_VERSIONS = {"3": LAYOUT, "3.1": LAYOUT31, "3.2": LAYOUT32}   # 3.2: Season 03
 V31_THEMES = ("v31_jade", "v31_sage", "v31_walnut")
 
 
+
+def shown_pin(m: dict) -> bool:
+    """Nhãn "Đòn ghim" chỉ hiện khi nước đi TẠO đòn ghim có nghĩa: không phải tự để quân mình bị ghim, không phải Tốt đứng
+    trước Hậu/Xe (QA WCL058: 7. Qxd4 "ghim" Tốt d7, 14. Nf3 tự để Mã c3 bị ghim)."""
+    e = m.get("evidence") or {}
+    return m["type"] != "pin" or not (e.get("self") or (e.get("relative") and e.get("pinned_piece") == "Tốt"))
+
+
 def with_ui_version(ui: dict, version: str, theme: str) -> dict:
     """The same UI plan drawn by another UI version (V3 stays available for rollback). Only the layout, the
     version and the theme differ: events, captions and arrows carry no pixel geometry."""
@@ -127,7 +135,7 @@ def move_events(ep: dict, an: dict, game_id: str, commentary_by_ply: dict | None
             anims.append({"from": mv["from"], "to": mv["to"], "piece": ch["type"], "color": ch["color"]})
         ev_after = _eval(pa)
         motifs = list(dict.fromkeys(writer.MOTIF_VI.get(x["type"], x["type"]).split(" (")[0] for x in (pa or {}).get("motifs", [])
-                                    if x["type"] not in ("castling", "checkmate")))   # two pins showed "đòn ghim, đòn ghim" (WCL041)
+                                    if x["type"] not in ("castling", "checkmate") and shown_pin(x)))   # two pins showed "đòn ghim, đòn ghim" (WCL041)
         end = live[i + 1]["t0"] if i + 1 < len(live) else ep["duration"]
         out.append({
             "game_id": game_id, "move_id": f"{game_id}:{p['ply']}", "ply": p["ply"], "san": p["san"], "uci": p["uci"],

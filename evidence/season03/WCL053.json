@@ -1,0 +1,100 @@
+{
+ "ep": "WCL053",
+ "game": "MM1996_G1",
+ "status": "RENDERING",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T11:57:26Z",
+   "finished_utc": "2026-12-26T11:57:26Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "37245c08be1b6e476f723cd23601a57a043c0cc93d989d774489eeedacf1417f",
+    "moves_sha256": "7c5f2d4b3bc2e1cbba446f192f37582239f47bd9358142fd6a98410e804389c1",
+    "plies": 73,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/players/Kasparov.zip",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/ChessNostalgia.com/1994-1996.pgn",
+      "status": "identical",
+      "common_plies": 73
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/WorldChampionships/1996KD.pgn",
+      "status": "identical",
+      "common_plies": 73
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "8/7R/5q1k/3Q2N1/3p4/PP3pPP/5n1K/4r3 b - - 0 37",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 101.5
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T13:30:01Z",
+   "finished_utc": "2026-12-26T13:30:03Z",
+   "wall_s": 2.0,
+   "done": true,
+   "result": {
+    "duration_s": 967.052,
+    "lines": 177,
+    "words": 2375,
+    "extended": [],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 1,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.271065,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      29,
+      40,
+      48,
+      61,
+      69
+     ],
+     "target_s": 1294.0,
+     "nonspeech_s": 327.7,
+     "target_words": 4335,
+     "planned_s": 967.052
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 73,
+     "duration": 967.052,
+     "battle_shots": 1,
+     "arrows": 10
+    }
+   },
+   "lines_sha": "41fc89e2df88880d",
+   "plan_sig": "06ae8f932bdcf464"
+  },
+  "render": {
+   "started_utc": "2026-12-26T13:30:03Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-26T11:57:26Z",
+ "updated_utc": "2026-12-26T13:30:03Z"
+}

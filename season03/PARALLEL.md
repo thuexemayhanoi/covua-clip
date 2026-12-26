@@ -71,3 +71,13 @@ git fetch origin claude/upbeat-einstein-a11sgw && git merge --no-edit FETCH_HEAD
 
 Repo này công khai: **không đẩy phim lên repo dưới mọi hình thức**. Lỗi mã chung thì báo phiên gốc, không tự sửa. Mọi quy tắc trong `AGENTS.md` giữ nguyên.
 Phim chưa có dấu CVW1 (`PENDING_MARK`), nhắc chủ repo điều này khi gửi.
+
+**Trước khi dựng mỗi tập:** bước đọc giọng có thể tự thêm câu `X…` sau khi kịch bản đã soát. Soát lại các câu đó, cùng mọi câu có "ghim", "buộc phải", "duy nhất", bằng `python-chess` (`legal_moves`). WCL052 có 3 câu sai kiểu này.
+
+**Cảnh đánh mới (26/12, sau khi WCL060 trượt mục combat 6,5):** quân tấn công lao vào ô đích, nạn nhân văng ra chỗ trống. Tập đã dựng bằng mã cũ thì không phải dựng lại cả phim: merge nhánh gốc rồi chạy
+
+```bash
+python3 -m cinematic_engine.reuse_segments --ep WCLxxx --from-commit <commit trên máy lúc dựng bản cũ>
+```
+
+Lệnh giữ các đoạn không có quân ăn quân (đã so từng điểm ảnh: giống hệt), rồi chạy lại `season01.run` như thường. `kept` bằng 0 nghĩa là sai commit. Lệnh cũng tự cất phim cũ sang tên `cu_…`, chép báo cáo QA cũ thành `<TẬP>_r<n>_v3.json` và mở lại bước render, qa; tập đã giao thì lệnh từ chối. **Không merge khi máy đang dựng hình**: trang đọc mã trực tiếp nên phim sẽ lẫn hai bản.

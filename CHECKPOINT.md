@@ -248,3 +248,8 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - Mẫu 20 giây gồm mở màn và 10 giây vào trận: bản nháp chưa đóng dấu, chủ kênh đã duyệt mở màn làm intro chính thức (chỉ âm thanh, không giọng đọc). Bước gắn intro vào đầu tập: `cinematic_engine/intro.py --attach`, đã thử trên clip mẫu, chưa dùng cho tập đầy đủ.
 - Điểm giám khảo hình ảnh cho riêng mở màn (chấm ngoài `qa_v3`, 8 mục, 3 bản): trung bình 5,9 → 6,3 → 6,1; **chưa đạt mức 7 chủ kênh yêu cầu**. Bản cuối: nhân vật 6, chiến đấu 5, góc máy 6, ánh sáng 6,5, bối cảnh 5,5, tên kênh 7, xem điện thoại 6,5, nhịp dựng 6,5. Bản cuối được chấm trên 11 khung, hai bản trước trên 9 khung. Lỗi còn lại chủ yếu do kịch bản cảnh: nửa đầu dàn quân dài, ba cú đấu cùng một kiểu khoá kiếm, rừng thông đơn giản, tên kênh hiện đủ chỉ 0,6 giây.
 - Sửa lỗi: khoá bộ nhớ đệm khi dựng mở màn nay tính cả mã `web/intro` và `web/arena`; trước đó sửa mã xong vẫn ra hình cũ.
+
+## Mùa 3: tiến độ giao phim (26/12/2026)
+
+- WCL051 đạt QA 8,2/10, thấp nhất 7,5 (`evidence/qa/WCL051_v3.json`; hai vòng trước không đạt, giữ ở `_r1`, `_r2`). Phim đã gửi trong phiên gốc, gói SEO ở `seo/season03/WCL051/`. Chưa đóng dấu CVW1 (`PENDING_MARK`).
+- `season03/PILOT_PASS` đã có: phiên gốc dựng WCL052–056, năm nhóm dựng phần của mình và gửi phim trong phiên của nhóm (chủ repo chọn cách này).

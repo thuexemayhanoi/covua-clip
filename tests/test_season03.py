@@ -161,3 +161,29 @@ def test_old_layout_is_planned_again_only_before_the_render(monkeypatch):
     assert not R.reopen_edited_script(st(R.plan_sig()))
     assert R.reopen_edited_script(st("old"))
     assert not R.reopen_edited_script(st("old", render={"done": True}))
+
+
+def test_reuse_keeps_only_segments_without_captures():
+    from cinematic_engine.reuse_segments import keep
+    plan = {"fps": 30, "plies": [{"t0": 20.0, "t1": 24.0, "capture": {"id": "x"}}, {"t0": 40.0, "t1": 43.0}]}
+    assert [keep(plan, i, 240) for i in range(6)] == [True, True, False, False, True, True]   # đoạn 8 giây; đoạn 3 còn 0,9 giây sau cú ăn
+
+
+def test_pin_label_only_for_a_real_pin_made_by_the_move():
+    from cinematic_engine.broadcast import shown_pin
+    pin = lambda **e: {"type": "pin", "evidence": e}
+    assert shown_pin(pin(pinned_piece="Mã", relative=True)) and shown_pin(pin(pinned_piece="Tốt", to_king="g8"))
+    assert not shown_pin(pin(pinned_piece="Tốt", relative=True)) and not shown_pin(pin(pinned_piece="Mã", self=True))
+    assert shown_pin({"type": "fork"})
+
+
+def test_reuse_segments_sets_the_old_film_aside(tmp_path):
+    from cinematic_engine.reuse_segments import set_aside
+    m, st, qa = tmp_path / "WCL999_MASTER_1080p.mp4", tmp_path / "st.json", tmp_path / "WCL999_v3.json"
+    m.write_bytes(b"cu"); m.with_suffix(".stamp.json").write_text("{}"); qa.write_text('{"mean": 8}')
+    st.write_text(json.dumps({"stages": {"script": {"done": True}, "render": {"done": True}, "qa": {"done": True}}}))
+    r = set_aside("WCL999", m, st, qa)
+    assert not m.exists() and not m.with_suffix(".stamp.json").exists() and (tmp_path / r["set_aside"][m.name]).read_bytes() == b"cu"
+    assert list(json.loads(st.read_text())["stages"]) == ["script"] and (tmp_path / "WCL999_r1_v3.json").exists()
+    st.write_text(json.dumps({"stages": {"deliver": {"done": True}}}))
+    with pytest.raises(SystemExit): set_aside("WCL999", m, st, qa)
