@@ -42,6 +42,7 @@ Lệnh trên đặt mức đầu 2,60 USD. Nâng lên mức mới, **chạy đú
      ngoài hồ sơ, đọc chuỗi nước khô, hai câu trùng ý. Sửa tối thiểu, giữ anchor/ply/beat, không thêm bớt dòng, ghi `{index, old, new, why}` vào `edits`.
    - Lỗi hay gặp: lẫn điểm của máy với quân số ("hơn một tốt" khi quân số bằng nhau thì viết "thế cờ tốt hơn"); câu hỏi gợi ý ở nước
      không nằm trong `think` (được đọc sau khi quân đã đi); chữ tiếng Anh như "blunder" (máy đọc sai).
+   - Không gọi "ghim" cho quân vẫn đi hoặc ăn được theo đường ghim; không nói Vua "buộc phải" đi một ô khi còn nước hợp lệ khác.
    - Câu tự thêm (id `X…`) phải soát như câu thường (WCL062: 9/69 câu sai), nhất là câu đứng ngay trước nước trong `think` mà gợi ra đáp án:
      `spoiler_issues` không bắt hết. Sửa xong chạy lại `--until script`: câu nào đổi thì được đọc lại, phần dựng hình và QA cũ của tập bị bỏ.
    - Trước khi phân tích ván chưa có trong `evidence/analysis/` (từ tập 72): chạy `bash chess_engine/syzygy.sh` (khoảng 1 GB), rồi `python studio.py doctor`.
