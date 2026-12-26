@@ -576,6 +576,7 @@ function eventBlock(g, x, y, w) {
   g.textAlign = 'left'; g.textBaseline = 'top';
   if (S.L.names) {   // V3.2: tên giải to, tối đa hai dòng, thay cho dòng tên loạt phim nhỏ
     g.fillStyle = th.text; const ds = wrapWords(g, bc.meta.event, w, '800 36px Inter', 2);
+    if (ds.length > 1) y -= 8;   // tên hai dòng: nhường chỗ để ô cận cảnh không cắt chân dòng "Trắng thắng" (nhóm A, WCL067)
     for (const d of ds) { fitText(g, d, x, y, w, 36, 'Inter', '800'); y += 41; }
     // tên giải dài: hai dòng 30 px thay vì co một dòng xuống cỡ không đọc được (WCL052: còn 14 px)
     const l2 = dongPhu(bc.meta.event, bc.meta.line2 || ""); g.fillStyle = th.accent; g.font = "700 36px Inter";
@@ -676,7 +677,7 @@ function rightPanelBody(g, t, k) {
     if (to) { fitText(g, nuoc, x + 78 + col * 176, ry, col ? w - 254 : 168, 42, '"JetBrains Mono"', '700'); g.font = '700 42px "JetBrains Mono"'; }
     else g.fillText(nuoc, x + 74 + col * 178, ry);
   }
-  y = rows.length ? ry + (to ? 56 : 52) : y;
+  y = rows.length ? ry + 52 : y;
   if (inProgress) { /* the row being played is drawn in the accent colour; nothing else changes until it lands */ }
   hr(g, x, y, w, th); y += 14;
   // D. Stockfish: always about the last completed move, and says which one
