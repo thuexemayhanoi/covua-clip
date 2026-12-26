@@ -1,7 +1,7 @@
 {
  "ep": "WCL051",
  "game": "HIST_CENTURY",
- "status": "RENDERED",
+ "status": "RENDERING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T06:15:55Z",
@@ -48,12 +48,12 @@
    }
   },
   "script": {
-   "started_utc": "2026-12-26T08:48:45Z",
-   "finished_utc": "2026-12-26T08:50:38Z",
-   "wall_s": 113.0,
+   "started_utc": "2026-12-26T10:04:40Z",
+   "finished_utc": "2026-12-26T10:05:10Z",
+   "wall_s": 30.7,
    "done": true,
    "result": {
-    "duration_s": 1028.16,
+    "duration_s": 997.28,
     "lines": 185,
     "words": 2469,
     "extended": [],
@@ -76,38 +76,25 @@
      "target_s": 1316.0,
      "nonspeech_s": 355.0,
      "target_words": 4311,
-     "planned_s": 1028.16
+     "planned_s": 997.28
     },
     "dropped_lines": 0,
     "built": {
      "events": 82,
-     "duration": 1028.16,
+     "duration": 997.28,
      "battle_shots": 1,
      "arrows": 11
     }
-   }
+   },
+   "lines_sha": "c1c3864a90239d5a"
   },
   "render": {
-   "started_utc": "2026-12-26T08:50:38Z",
-   "finished_utc": "2026-12-26T09:50:10Z",
-   "wall_s": 3571.9,
-   "done": true,
-   "result": {
-    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL051/WCL051_MASTER_1080p.mp4",
-    "battle_wall_s": 2782.0,
-    "ui_wall_s": 444.0,
-    "composite_wall_s": 213.0,
-    "bytes": 231208886,
-    "draft_unmarked": true
-   }
-  },
-  "qa": {
-   "started_utc": "2026-12-26T09:50:10Z",
+   "started_utc": "2026-12-26T10:08:56Z",
    "done": false
   }
  },
  "created_utc": "2026-12-26T06:15:55Z",
- "updated_utc": "2026-12-26T09:50:10Z",
+ "updated_utc": "2026-12-26T10:08:56Z",
  "rounds": [
   {
    "n": 1,
@@ -136,5 +123,6 @@
     "4 câu lời bình"
    ]
   }
- ]
+ ],
+ "review_reason": "QA FAIL: combat 6.8, mobile 6.8"
 }

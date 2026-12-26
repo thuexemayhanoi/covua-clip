@@ -116,7 +116,7 @@ function coordLabels(vien = 0.5) {
   }
   if (vien < 0.5) for (const s of [...grp.children]) {
     const { fileEdge: fe, rankEdge: re } = s.userData;
-    if (vien >= 0.2) { s.scale.multiplyScalar(vien * 2.7); s.position.y = 0.02; if (fe) s.position.z = fe * (4 + vien * 0.52); else s.position.x = re * (4 + vien * 0.52); continue; }
+    if (vien >= 0.2) { s.scale.multiplyScalar(vien * 3.5); s.position.y = 0.02; if (fe) s.position.z = fe * (4 + vien * 0.52); else s.position.x = re * (4 + vien * 0.52); continue; }
     const m = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.3).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: s.material.map, transparent: true, depthWrite: false, depthTest: false, toneMapped: false }));
     m.renderOrder = 20; m.userData = s.userData;
     if (fe) m.position.set(s.position.x + 0.38, 0.026, fe * 3.86); else m.position.set(re * 3.86, 0.026, s.position.z - 0.38);
