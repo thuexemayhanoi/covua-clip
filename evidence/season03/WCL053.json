@@ -1,7 +1,7 @@
 {
  "ep": "WCL053",
  "game": "MM1996_G1",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T11:57:26Z",
@@ -92,10 +92,65 @@
   },
   "render": {
    "started_utc": "2026-12-26T20:27:34Z",
-   "done": false
+   "finished_utc": "2026-12-26T21:26:22Z",
+   "wall_s": 3528.3,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL053/WCL053_MASTER_1080p.mp4",
+    "battle_wall_s": 2816.3,
+    "ui_wall_s": 396.9,
+    "composite_wall_s": 219.1,
+    "bytes": 305038755,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-26T21:26:51Z",
+   "finished_utc": "2026-12-26T22:10:19Z",
+   "wall_s": 2607.8,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.16,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL053_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 7.5,
+     "combat": 7.3,
+     "camera": 7.5,
+     "lighting": 7.8,
+     "match_info": 8,
+     "composition": 7.8,
+     "mobile": 7.4,
+     "commentary": 8,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 7.8,
+     "editing": 7.8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-26T22:10:19Z",
+   "finished_utc": "2026-12-26T22:38:29Z",
+   "wall_s": 1689.5,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL053",
+    "duration_s": 977.07,
+    "files": 19,
+    "master_sha256": "406e0cd02ee4de984172fc5170eb11ee8f240425963aa5389b76930930051cee",
+    "chapters": 9,
+    "seo_title": "Kasparov vs Deep Blue 1996 Ván 1: Khai cuộc Sicilia Alapin và 5 thời khắc quyết định"
+   }
   }
  },
  "created_utc": "2026-12-26T11:57:26Z",
- "updated_utc": "2026-12-26T20:27:34Z",
- "review_reason": "QA FAIL: camera 6.5"
+ "updated_utc": "2026-12-26T22:38:29Z",
+ "review_reason": "QA FAIL: camera 6.5",
+ "copyright": "PENDING_MARK"
 }
