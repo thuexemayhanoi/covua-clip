@@ -10,7 +10,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 import subprocess
+import time
 from pathlib import Path
 
 from cinematic_engine.v3_render import ROOT, WORK, _render_key
@@ -51,6 +53,30 @@ def restamp(ep: str, commit: str, seg: int = 240) -> dict:
     return {"ep": ep, "kept": giu, "rerender": dung_lai, "other_plan": la, "old_key": cu, "new_key": moi}
 
 
+def set_aside(ep: str, master: Path, state: Path, qa: Path) -> dict:
+    """Cất bản phim cũ (không xóa) và mở lại bước render, qa: season01.run chỉ so ván và kịch bản nên nếu không sẽ dùng lại
+    đúng phim cũ (nhóm C, WCL059). Phim đã giao thì từ chối. Báo cáo QA cũ được chép thành <EP>_r<n>_v3.json."""
+    st = json.loads(state.read_text()) if state.exists() else {"stages": {}}
+    if st["stages"].get("deliver", {}).get("done"):
+        raise SystemExit(f"{ep} đã giao: không dựng lại, không ghi đè")
+    ra = {}
+    if qa.exists() and st["stages"].get("qa", {}).get("done"):
+        n = 1
+        while (cu := qa.with_name(f"{ep}_r{n}_v3.json")).exists(): n += 1
+        shutil.copy2(qa, cu); ra["qa"] = cu.name
+    tag = f"cu_{int(time.time())}"
+    for f in (master, master.with_suffix(".stamp.json")):
+        if f.exists(): moi = f.with_name(f"{tag}_{f.name}"); f.rename(moi); ra[f.name] = moi.name
+    mo = [k for k in ("render", "qa") if st["stages"].pop(k, None)]
+    if mo: state.write_text(json.dumps(st, ensure_ascii=False, indent=1))
+    return {"set_aside": ra, "reopened": mo}
+
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--ep", required=True); a.add_argument("--from-commit", required=True); a = a.parse_args()
-    print(json.dumps(restamp(a.ep, a.from_commit)))
+    from season01 import run as S
+    st = json.loads(S.state_path(a.ep).read_text()) if S.state_path(a.ep).exists() else {"stages": {}}
+    if st["stages"].get("deliver", {}).get("done"): raise SystemExit(f"{a.ep} đã giao: không dựng lại, không ghi đè")
+    r = restamp(a.ep, a.from_commit)
+    if r["kept"]: r |= set_aside(a.ep, S.master_path(a.ep), S.state_path(a.ep), ROOT / "evidence" / "qa" / f"{a.ep}_v3.json")
+    print(json.dumps(r, ensure_ascii=False))

@@ -676,8 +676,8 @@ function rightPanelBody(g, t, k) {
   g.fillStyle = th.accent; g.fillRect(x + w / 2 - 2, y - 7, 4, barH + 14);
   // V3.1: the side labels in the bar are 24 px (18 px read as 8 px on a 480p phone: QA V31EP001)
   g.font = S.v31 ? 'bold 24px Inter' : 'bold 18px Inter'; g.textBaseline = 'middle';
-  g.fillStyle = '#2a2224'; g.textAlign = 'left'; if (et.frac > 0.2) g.fillText('TRẮNG', x + 10, y + barH / 2 + 1);
-  g.fillStyle = '#e9e2d4'; g.textAlign = 'right'; if (et.frac < 0.8) g.fillText('ĐEN', x + w - 10, y + barH / 2 + 1);
+  g.fillStyle = '#2a2224'; g.textAlign = 'left'; if (et.frac > 0.27) g.fillText('TRẮNG', x + 10, y + barH / 2 + 1);
+  g.fillStyle = '#e9e2d4'; g.textAlign = 'right'; if (et.frac < 0.83) g.fillText('ĐEN', x + w - 10, y + barH / 2 + 1);
   g.textAlign = 'left'; g.textBaseline = 'top';
   y += barH + 10;
   g.fillStyle = et.mate != null ? th.accent : th.text; g.font = 'bold 50px Inter'; g.fillText(et.txt, x, y);
