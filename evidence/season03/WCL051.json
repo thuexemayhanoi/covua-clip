@@ -1,0 +1,57 @@
+{
+ "ep": "WCL051",
+ "game": "HIST_CENTURY",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T06:15:55Z",
+   "finished_utc": "2026-12-26T06:15:55Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "7bcff2766ae170b664f8ca750e2d797a54734dc0927b4d5f2a5f9bd41e823c04",
+    "moves_sha256": "340d3897014345a216d7eeffa236bb339ff59accf08439178f9f10ba574bec84",
+    "plies": 82,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/players/Fischer.zip",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/GrandNf.pgn",
+      "status": "identical",
+      "common_plies": 82
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/gm1931_part3.pgn",
+      "status": "identical",
+      "common_plies": 82
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "1Q6/5pk1/2p3p1/1p2N2p/1b5P/1bn5/2r3P1/2K5 w - - 16 42",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 131.4
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T06:18:54Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-26T06:15:55Z",
+ "updated_utc": "2026-12-26T06:18:54Z"
+}

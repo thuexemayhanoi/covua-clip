@@ -39,7 +39,10 @@ SEASON = os.environ.get("COVUA_SEASON", "S01")
 _S = {"S01": {"dir": "season01", "legends": "chess_database/world_championship/legends.json", "pacing": "season01",
               "qa": "production_season_01", "ui": "3.1"},
       "S02": {"dir": "season02", "legends": "chess_database/season02/legends.json", "pacing": "season02",
-              "qa": "production_season_02", "ui": "3.1"}}[SEASON]
+              "qa": "production_season_02", "ui": "3.1"},
+      # S03 (WCL051-WCL100): steel board (UI 3.2), the approved 10 s opening in front, SRT + JPG + JSON packed under seo/season03/
+      "S03": {"dir": "season03", "legends": "chess_database/season03/legends.json", "pacing": "season03",
+              "qa": "production_season_03", "ui": "3.2", "opening": True, "effort": "low", "world": "steel"}}[SEASON]
 SEL = json.loads((ROOT / _S["dir"] / "selection.json").read_text())
 LEGENDS = {g["id"]: g for g in json.loads((ROOT / _S["legends"]).read_text())["games"]}
 WORK = ROOT / "work"
@@ -212,12 +215,18 @@ def config(ep: str) -> dict:
             and e.get("match_score", True):
         score = "Tỉ số trận sau ván này theo dữ liệu nguồn: " + ", ".join(f"{name_last(k, w, bl)} {fmt_score(v)}"
                                                                         for k, v in ms["after_this_game"].items())
-    fmt = "Cờ nhanh, ván tie-break" if "tie" in (g.get("phase") or "").lower() or "TB" in e["game"] else "Cờ tiêu chuẩn"
+    fmt = g["format_vi"] if g.get("format_vi") else "Cờ nhanh, ván tie-break" if "tie" in (g.get("phase") or "").lower() or "TB" in e["game"] else "Cờ tiêu chuẩn"
     note = (f"Trắng: {w}. Đen: {bl}. {g['event_vi']}, {rnd}, {site} {g['year']}. Thể thức: {fmt}. "
             f"Kết quả ván theo biên bản: {g['result']}. Khai cuộc mã ECO {g['eco']}. "
             "Đấu trường 3D là bối cảnh hư cấu của kênh: không nói ván lịch sử diễn ra ở đó. "
             "Quốc tịch kỳ thủ chưa được xác minh trong hồ sơ: không nhắc quốc tịch.")
-    style = [STYLE, "META:\n" + note]
+    style = [STYLE if _S.get("world") != "steel" else
+             STYLE.replace("PHONG CÁCH SEASON 01", "PHONG CÁCH").replace("ĐẤU TRƯỜNG LA MÃ", "CHIẾN TRẬN THÉP TRUNG CỔ"), "META:\n" + note]
+    if fmt.startswith("Người và máy"):    # Deep Blue, Deep Fritz: one side really was a computer
+        machine = next(n for n in (w, bl) if n.startswith("Deep"))
+        style.append(f"RIÊNG VÁN NÀY: {machine} là máy tính chơi cờ thật sự ngồi một bên bàn cờ, không phải người. Được nói {machine} chơi, "
+                     f"tính và thắng thua; không gán cảm xúc cho nó. Engine phân tích ngày nay là máy khác, luôn gọi là 'máy phân tích', "
+                     f"không lẫn với {machine}.")
     if facts or score:
         style.append("DỮ KIỆN LỊCH SỬ ĐÃ XÁC MINH (trích nguồn) - chỉ được dùng các câu này, không thêm dữ kiện, năm, "
                      "địa danh hay giai thoại nào khác:\n" + "\n".join(f"- {f}" for f in facts + ([score] if score else [])))
@@ -252,9 +261,9 @@ def script(ep: str) -> dict:
     c = config(ep)
 
     def make():
-        return P.produce(c["game"], ep_id=ep, target_words=0, env=c["env"], event=c["event"], title=c["title"],
+        return P.produce(c["game"], ep_id=ep, target_words=0, **({"effort": _S["effort"]} if _S.get("effort") else {}), env=c["env"], event=c["event"], title=c["title"],
                          subtitle=c["subtitle"], style_note=c["style"], k_moments=10, pacing=PACING,
-                         writer_opts={"intro_rule": INTRO_RULE, "outro_rule": OUTRO_RULE, "max_tokens": 64000})
+                         writer_opts={"intro_rule": INTRO_RULE, "outro_rule": OUTRO_RULE, "world": _S.get("world"), "max_tokens": 64000})
     audit_facts(ep, c)          # existing script (written ahead): check it before any voice is made
     audit_outro(ep, c)
     info = make()
@@ -460,7 +469,7 @@ def extend(ep: str, c: dict, deficit_s: float) -> dict:
     ranked = sorted(sc, key=lambda k: -sc[k]["rank"])
     plies = sorted(ranked[:n])
     meta = dict(an["meta"], setting=None)
-    out = writer.extend_paced(an, meta, script_, plies, words, style_note=c["style"], label=ep)
+    out = writer.extend_paced(an, meta, script_, plies, words, style_note=c["style"], label=ep, world=_S.get("world"))
     (ep_dir / f"script_before_extend_{len(out['extensions'])}.json").write_text(json.dumps(script_, ensure_ascii=False))
     sp.write_text(json.dumps(out, ensure_ascii=False, indent=1))
     return {"deficit_s": round(deficit_s, 1), "asked_words": words, "plies": plies, **out["extensions"][-1]}
@@ -470,9 +479,9 @@ def script_ahead(ep: str) -> dict:
     """Commentary only (one Claude call + fact/spoiler checks), so it can be written while another episode renders."""
     from cinematic_engine import produce as P
     c = config(ep)
-    return P.produce(c["game"], ep_id=ep, target_words=0, env=c["env"], event=c["event"], title=c["title"],
+    return P.produce(c["game"], ep_id=ep, target_words=0, env=c["env"], event=c["event"], title=c["title"], **({"effort": _S["effort"]} if _S.get("effort") else {}),
                      subtitle=c["subtitle"], style_note=c["style"], k_moments=10, pacing=PACING,
-                     writer_opts={"intro_rule": INTRO_RULE, "outro_rule": OUTRO_RULE, "max_tokens": 64000}, script_only=True)
+                     writer_opts={"intro_rule": INTRO_RULE, "outro_rule": OUTRO_RULE, "world": _S.get("world"), "max_tokens": 64000}, script_only=True)
 
 
 # ------------------------------------------------------------------ stage: render
@@ -668,6 +677,47 @@ def thumbnail(ep: str, mp4: Path, text: str, out: Path) -> None:
     im.convert("RGB").save(out, "JPEG", quality=92)
 
 
+def opening_file() -> Path:
+    """The approved 10 s opening (AGENTS.md), rendered once per machine."""
+    from cinematic_engine import intro
+    p = WORK / _S["dir"] / "opening.mp4"
+    if not p.exists():
+        p.parent.mkdir(parents=True, exist_ok=True)
+        intro.build(p, WORK / "intro")
+    return p
+
+
+def shift_chapters(ch: list[tuple[float, str]], s: float) -> list[tuple[float, str]]:
+    """Chapters of the film with the opening in front: 0:00 stays (YouTube rule), the rest move."""
+    return [(t if i == 0 else t + s, n) for i, (t, n) in enumerate(ch)]
+
+
+def publish_pack(ep: str, film: dict, srt: Path, thumb: Path, s: dict, ch: list[tuple[float, str]], dur: float) -> Path:
+    """What the owner uploads next to the film, committed to the repo: seo/season03/<EP>/<EP>.srt, .jpg, .json."""
+    c = config(ep)
+    d = ROOT / "seo" / _S["dir"] / ep
+    d.mkdir(parents=True, exist_ok=True)
+    shutil.copy(srt, d / f"{ep}.srt")
+    shutil.copy(thumb, d / f"{ep}.jpg")
+    tags, used = [], 0
+    for t in [s["primary_keyword"], *s["related_keywords"]]:      # YouTube: 500 characters of tags in all
+        if t not in tags and used + len(t) + 1 <= 480:
+            tags.append(t)
+            used += len(t) + 1
+    (d / f"{ep}.json").write_text(json.dumps({
+        "title": s["main_title"], "alternative_titles": [t for t in s["titles"] if t != s["main_title"]], "description": s["description"],
+        "primary_keyword": s["primary_keyword"], "keywords": s["related_keywords"], "tags": tags, "hashtags": s["hashtags"],
+        "chapters": [{"time": fmt_t(t), "seconds": round(t, 1), "title": n} for t, n in ch], "pinned_comment": s["pinned_comment"],
+        "engagement_question": s["engagement_question"], "thumbnail_text": s["thumbnail_text"],
+        "metadata": {"episode_code": ep, "series": SERIES, "season": int(SEASON[1:]), "category": "Gaming", "category_id": "20", "language": "vi",
+                     "audio_language": "vi", "caption_file": f"{ep}.srt", "caption_language": "vi", "thumbnail_file": f"{ep}.jpg",
+                     "video_file": film["file"], "video_sha256": film["sha256"], "duration_seconds": round(dur, 2), "resolution": "1920x1080", "fps": 30,
+                     "made_for_kids": False, "game": {"white": c["white"], "black": c["black"], "event": c["subtitle"], "site": c["site"],
+                                                     "year": c["year"], "format": c["format"], "eco": c["eco"]},
+                     "opening_seconds": 10, "copyright_mark": "PENDING_MARK"}}, ensure_ascii=False, indent=1) + "\n")
+    return d
+
+
 def deliver(ep: str) -> dict:
     c = config(ep)
     g = LEGENDS[c["game"]]
@@ -684,14 +734,31 @@ def deliver(ep: str) -> dict:
                         "-vf", "scale=1280:720:flags=lanczos", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
                         "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                         "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(prev)], check=True)
-    shutil.copy(ep_dir / "subtitles.srt", d / f"{ep}_SUBTITLE.srt")
+    lead = 0
+    if _S.get("opening"):      # the QA'd master stays as it is; the film the owner gets is opening + master
+        from cinematic_engine import intro
+        lead = intro.SECONDS
+        film = d / f"{ep}_FILM_1080p.mp4"
+        if not film.exists():
+            tmp = d / f"{ep}_FILM.tmp.mp4"
+            for x in (tmp, tmp.with_suffix(".srt")):
+                x.unlink(missing_ok=True)
+            intro.attach(opening_file(), mp4, tmp, ep_dir / "subtitles.srt")
+            tmp.with_suffix(".srt").replace(d / f"{ep}_SUBTITLE.srt")
+            tmp.replace(film)
+        got = float(ffprobe(film)["format"]["duration"])
+        if abs(got - dur - lead) > 0.3:
+            raise RuntimeError(f"{ep}: film {got:.2f}s, expected {dur + lead:.2f}s")
+        dur = got
+    else:
+        shutil.copy(ep_dir / "subtitles.srt", d / f"{ep}_SUBTITLE.srt")
     sc = json.loads((ep_dir / "script.json").read_text())
     narr = {n["id"]: n for n in json.loads((ep_dir / "narration.json").read_text())}
     (d / f"{ep}_COMMENTARY.txt").write_text("\n".join(
         f"[{fmt_t(narr[l['id']]['t'])}] {l['text']}" for l in sc["lines"] if l.get("id") in narr) + "\n")
     shutil.copy(ROOT / g["pgn_path"], d / f"{ep}_GAME.pgn")
     shutil.copy(ROOT / "evidence" / "analysis" / f"{c['game']}.json", d / f"{ep}_STOCKFISH.json")
-    ch = chapters(ep)
+    ch = shift_chapters(chapters(ep), lead)
     seo_p = d / f"{ep}_SEO.json"
     if seo_p.exists():
         s = json.loads(seo_p.read_text())
@@ -724,7 +791,7 @@ def deliver(ep: str) -> dict:
             "Lời bình, hình, nhạc và hiệu ứng do phim trường tự tạo. Đấu trường 3D là bối cảnh hư cấu minh họa."]
     (d / f"{ep}_SOURCES.md").write_text("\n".join(src) + "\n")
     if SEASON != "S01":
-        files["_send"] = send_copy(ep)
+        files["_send"] = send_copy(ep, film if lead else None)
     (d / f"{ep}_COPYRIGHT.json").write_text(json.dumps({
         "episode": ep, "watermark": "CVW1", "status": "PENDING_MARK",
         "reason": "Máy dựng không có copyright-owner.local.json và registry bền vững; bản giao là bản nháp chưa đóng dấu.",
@@ -740,15 +807,17 @@ def deliver(ep: str) -> dict:
            "duration_s": round(dur, 2), "video": {k: v0.get(k) for k in ("codec_name", "width", "height", "r_frame_rate", "color_primaries")},
            "files": files, "send_file": send, "uploaded_to_youtube": False, "created_utc": now()}
     (d / f"{ep}_MANIFEST.json").write_text(json.dumps(man, ensure_ascii=False, indent=1))
+    if lead:
+        publish_pack(ep, {"file": send["file"], "sha256": files[send["file"]]["sha256"]}, d / f"{ep}_SUBTITLE.srt", thumb, s, ch, dur)
     return {"dir": str(d.relative_to(ROOT)), "duration_s": round(dur, 2), "files": len(files) + 1,
             "master_sha256": files[mp4.name]["sha256"], "chapters": len(ch), "seo_title": s["main_title"]}
 
 
-def send_copy(ep: str) -> dict:
+def send_copy(ep: str, mp4: Path | None = None) -> dict:
     """One file per game for chat delivery (limit 400 MiB): the master itself when it fits, else a 1080p30 re-encode
     of the whole game at the bitrate that fits (audio copied, BT.709 tags kept). Never split into parts."""
     d = DELIV / ep
-    mp4 = master_path(ep)
+    mp4 = mp4 or master_path(ep)
     out = d / f"{ep}_SEND_1080p.mp4"
     pr = ffprobe(mp4)
     dur = float(pr["format"]["duration"])

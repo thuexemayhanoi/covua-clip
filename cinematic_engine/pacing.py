@@ -36,6 +36,12 @@ PROFILES = {
                  "intro_pause": 1.2, "min_intro": 4.0, "outro_lead": 0.6, "outro_pad": 2.5, "min_outro": 6.0,
                  "mate_hold": 6.0, "think_spacing": 8, "max_think": 10, "min_think": 5, "plies_per_think": 14,
                  "target_s": (1200.0, 3600.0), "words_factor": 1.25, "relaxed_score": 0.45, "base_s": 540.0, "per_ply_s": 10.0, "per_think_s": 60.0},
+    # Season 03: one game per video, 10-40 minutes (season03/README.md); no padding of the short classics to 20 minutes
+    "season03": {"settle": 0.8, "line_gap": 0.35, "reveal_lead": 0.25, "reveal_gap": 0.5, "reveal_clear": 0.2, "pause": (1.0, 3.0),
+                 "rest": (1.3, 2.6), "think": (5.0, 8.0), "min_after_action": 0.4, "intro_start": 0.8,
+                 "intro_pause": 1.2, "min_intro": 4.0, "outro_lead": 0.6, "outro_pad": 2.5, "min_outro": 6.0,
+                 "mate_hold": 6.0, "think_spacing": 8, "max_think": 8, "min_think": 4, "plies_per_think": 14,
+                 "target_s": (900.0, 2400.0), "words_factor": 1.25, "relaxed_score": 0.45, "base_s": 460.0, "per_ply_s": 8.0, "per_think_s": 50.0},
     # Shorts: one tactical situation, tighter pauses, a 3 s think hold, under 58 s
     "short": {"settle": 0.5, "line_gap": 0.25, "reveal_lead": 0.2, "reveal_gap": 0.35, "reveal_clear": 0.15, "pause": (0.6, 1.2),
               "rest": (0.8, 1.2), "think": (3.0, 3.0), "min_after_action": 0.3, "intro_start": 0.3,

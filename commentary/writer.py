@@ -374,9 +374,37 @@ def reveal_template(p: dict, prev: dict | None, prev2: dict | None) -> dict:
     return {"anchor": "reveal", "ply": p["ply"], "beat": "epic", "text": text, "source": "template"}
 
 
+# Season 03 (UI 3.2): steel medieval pieces on one big board. No arena, stands or Roman legions in the picture, so none in the words.
+WORLDS = {"steel": [
+    ("các quân cờ là chiến binh La Mã\ntrong một đấu trường.", "các quân cờ là hai đạo quân thép thời trung cổ\nđứng trên một bàn cờ lớn."),
+    ("Có thể tưởng tượng họ như đấu sĩ trong đấu trường, nhưng", "Có thể tưởng tượng họ như hai vị tướng cầm quân, nhưng"),
+    ('25% kể chuyện La Mã (beat "story": đấu trường, khán\n   giả, quân đoàn, hoàng đế, vinh quang)',
+     '25% kể chuyện chiến trận trung cổ (beat "story": áo giáp thép, kỵ binh,\n   voi chiến, chiến xa, thành lũy, hàng quân)'),
+]}
+WORLD_NOTE = {"steel": "\nBỐI CẢNH HÌNH ẢNH: chỉ có hai đạo quân thép trung cổ trên bàn cờ, không có khán giả hay công trình nào quanh bàn. KHÔNG viết: "
+                       "La Mã, đấu trường, đấu sĩ, khán đài, khán giả reo hò, quân đoàn, hoàng đế, Colosseum. Hãy viết: đạo quân thép, hàng giáp, "
+                       "kỵ binh, voi chiến, chiến trường, bàn cờ."}
+WORLD_BANNED = {"steel": re.compile(r"la mã|đấu trường|đấu sĩ|khán đài|quân đoàn|hoàng đế|colosseum", re.I)}
+
+
+def system_for(world: str | None) -> str:
+    out = SYSTEM
+    for a, b in WORLDS.get(world or "", []):
+        assert a in out, a
+        out = out.replace(a, b)
+    return out + WORLD_NOTE.get(world or "", "")
+
+
+def world_issues(lines: list[dict], world: str | None) -> list[dict]:
+    """Words of another visual world (Season 01/02: a Roman arena) that the picture of this one does not show."""
+    rx = WORLD_BANNED.get(world or "")
+    return [] if not rx else [{"i": i, "kind": "wrong_world", "text": l["text"], "detail": f"'{rx.search(l['text']).group(0)}' không có trong hình: đổi sang đạo quân thép, "
+                               "chiến trường hoặc bàn cờ"} for i, l in enumerate(lines) if rx.search(l["text"])]
+
+
 def write_paced(an: dict, meta: dict, key_plies: list[int], think: list[int], *, target_words: int,
                 style_note: str = "", label: str = "", effort: str = "medium", max_tokens: int = 28000,
-                intro_rule: str | None = None, outro_rule: str | None = None) -> dict:
+                intro_rule: str | None = None, outro_rule: str | None = None, world: str | None = None) -> dict:
     """Commentary for an adaptively paced episode (cinematic_engine.pacing): nearly every move gets a line or two,
     each think move gets an ask line (no square, piece or tactic), a short reveal line and its explanation. The
     usual fact check runs first, then the spoiler check; both get one repair pass with the cheap model, and a line
@@ -411,7 +439,7 @@ def write_paced(an: dict, meta: dict, key_plies: list[int], think: list[int], *,
            "- Mỗi dòng 1 đến 2 câu. Thứ tự dòng theo thời gian: intro, rồi theo ply (ask trước reveal, reveal trước "
            f"ply của cùng nước), rồi outro.\n{style_note}")
     try:
-        data, res = cc.ask_json("commentary", SYSTEM, ask, SCHEMA_PACED, max_tokens=max_tokens, effort=effort,
+        data, res = cc.ask_json("commentary", system_for(world), ask, SCHEMA_PACED, max_tokens=max_tokens, effort=effort,
                                 label=label or "commentary")
         lines = data["lines"]
         src = {"model": res.model, "cost_usd": res.cost_usd, "cached": res.cached}
@@ -422,7 +450,7 @@ def write_paced(an: dict, meta: dict, key_plies: list[int], think: list[int], *,
         src = {"model": "offline-template", "reason": str(e)}
     # ask and reveal lines are checked like commentary of their own move (squares and tactics near that move)
     check = lambda ls: (validate([dict(l, anchor="ply") if l["anchor"] in ("ask", "reveal") else l for l in ls], an)
-                        + spoiler_issues(ls, an, think))
+                        + spoiler_issues(ls, an, think) + world_issues(ls, world))
     issues = check(lines)
     repaired = 0
     if issues and src.get("model") != "offline-template":
@@ -468,7 +496,7 @@ def write_paced(an: dict, meta: dict, key_plies: list[int], think: list[int], *,
 
 
 def extend_paced(an: dict, meta: dict, script: dict, plies: list[int], add_words: int, *, style_note: str = "",
-                 label: str = "", effort: str = "medium", max_tokens: int = 32000) -> dict:
+                 label: str = "", effort: str = "medium", max_tokens: int = 32000, world: str | None = None) -> dict:
     """Season 01 length top-up: when a planned episode lands under its minimum length, ask for NEW commentary lines on
     chosen moves (deeper engine variations, plans of both sides, lessons) instead of padding with silence. The new
     lines pass the same fact and spoiler checks; a line that still fails is dropped. Existing lines (and their TTS)
@@ -489,12 +517,12 @@ def extend_paced(an: dict, meta: dict, script: dict, plies: list[int], add_words
            "sau nước đang bình. Câu ngắn 6-18 chữ.\n"
            "LỜI BÌNH ĐÃ CÓ CỦA CÁC NƯỚC NÀY:\n" + "\n".join(f"ply {n}: " + " ".join(have.get(n, [])) for n in plies) +
            f"\n{style_note}")
-    data, res = cc.ask_json("commentary", SYSTEM, ask, SCHEMA_PACED, max_tokens=max_tokens, effort=effort,
+    data, res = cc.ask_json("commentary", system_for(world), ask, SCHEMA_PACED, max_tokens=max_tokens, effort=effort,
                             label=(label or "commentary") + ":extend")
     new = [dict(l, anchor="ply") for l in data["lines"] if l.get("ply") in plies and l.get("text", "").strip()]
     base = list(script["lines"])
     check = lambda ls: (validate([dict(l, anchor="ply") if l["anchor"] in ("ask", "reveal") else l for l in ls], an)
-                        + spoiler_issues(ls, an, think))
+                        + spoiler_issues(ls, an, think) + world_issues(ls, world))
     bad = {x["i"] - len(base) for x in check(base + new) if x["i"] >= len(base)}
     kept = [l for i, l in enumerate(new) if i not in bad]
     n0 = sum(1 for l in base if str(l.get("id", "")).startswith("X"))

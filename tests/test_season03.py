@@ -24,3 +24,55 @@ def test_game_from_an_old_match_is_caught(monkeypatch):
         return d
     monkeypatch.setattr(check, "_j", fake)
     assert any("cùng trận tranh ngôi" in e for e in check.check())
+"""Season 03 (WCL051-WCL100): fact dossiers, the steel world of the commentary, the opening in front, the upload pack."""
+import importlib
+import json
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture
+def run(monkeypatch):
+    monkeypatch.setenv("COVUA_SEASON", "S03")
+    import season01.run as R
+    yield importlib.reload(R)
+    monkeypatch.delenv("COVUA_SEASON")
+    importlib.reload(R)
+
+
+def test_every_episode_has_sourced_facts(run):
+    assert [e["ep"] for e in run.episodes()] == [f"WCL{n:03d}" for n in range(51, 101)]
+    for e in run.episodes():
+        g = run.LEGENDS[e["game"]]
+        assert len(g["facts"]) >= 3 and all(f["verified"] for f in g["facts"]), e["ep"]
+        c = run.config(e["ep"])
+        assert "LA MÃ" not in c["style"].upper()
+        assert ("RIÊNG VÁN NÀY" in c["style"]) == c["format"].startswith("Người và máy")
+
+
+def test_steel_world_bans_the_arena():
+    from commentary import writer as W
+    s = W.system_for("steel")
+    assert "chiến binh La Mã" not in s and "KHÔNG viết" in s
+    assert W.system_for(None) == W.SYSTEM
+    ls = [{"text": "Khán đài đã kín người."}, {"text": "Hai hàng giáp đã đứng vào vị trí."}]
+    assert [x["i"] for x in W.world_issues(ls, "steel")] == [0] and W.world_issues(ls, None) == []
+
+
+def test_chapters_move_with_the_opening(run):
+    assert run.shift_chapters([(0.0, "Mở đầu"), (42.0, "Khai cuộc")], 10) == [(0.0, "Mở đầu"), (52.0, "Khai cuộc")]
+
+
+def test_upload_pack(run, tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "ROOT", tmp_path)
+    (tmp_path / "a.srt").write_text("1\n"), (tmp_path / "a.jpg").write_bytes(b"x")
+    s = {"main_title": "T", "titles": ["T", "U"], "description": "D", "primary_keyword": "k", "related_keywords": ["từ khóa %d" % i for i in range(90)],
+         "hashtags": ["#a"], "pinned_comment": "p", "engagement_question": "q", "thumbnail_text": "X"}
+    d = run.publish_pack("WCL051", {"file": "f.mp4", "sha256": "0"}, tmp_path / "a.srt", tmp_path / "a.jpg", s, [(0.0, "Mở đầu"), (52.0, "B")], 100.0)
+    j = json.loads((d / "WCL051.json").read_text())
+    assert sorted(p.name for p in d.iterdir()) == ["WCL051.jpg", "WCL051.json", "WCL051.srt"]
+    assert sum(len(t) + 1 for t in j["tags"]) <= 500 and j["chapters"][0]["time"] == "0:00"
+    assert j["title"] == "T" and j["description"] and j["keywords"] and j["hashtags"] and j["metadata"]["season"] == 3
