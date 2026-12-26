@@ -1,7 +1,7 @@
 {
  "ep": "WCL073",
  "game": "TIL1991_SHOTIM",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:31:53Z",
@@ -91,9 +91,64 @@
   },
   "render": {
    "started_utc": "2026-12-26T20:57:24Z",
-   "done": false
+   "finished_utc": "2026-12-26T22:26:16Z",
+   "wall_s": 5331.8,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL073/WCL073_MASTER_1080p.mp4",
+    "battle_wall_s": 4214.1,
+    "ui_wall_s": 643.0,
+    "composite_wall_s": 368.5,
+    "bytes": 328111491,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-26T22:26:16Z",
+   "finished_utc": "2026-12-26T22:46:48Z",
+   "wall_s": 1231.6,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.1,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL073_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 7.5,
+     "combat": 7.5,
+     "camera": 7.5,
+     "lighting": 7.5,
+     "match_info": 8,
+     "composition": 7.5,
+     "mobile": 7.5,
+     "commentary": 7.5,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-26T22:46:48Z",
+   "finished_utc": "2026-12-26T22:56:36Z",
+   "wall_s": 588.7,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL073",
+    "duration_s": 976.37,
+    "files": 15,
+    "master_sha256": "1c097a920fbec46cb0589c4f2595ad9f10cfd4e78356139b3b723edca9783d83",
+    "chapters": 7,
+    "seo_title": "Nigel Short vs Jan Timman, Tilburg 1991: cuộc dạo Vua và những thời khắc quyết định"
+   }
   }
  },
  "created_utc": "2026-12-26T09:31:53Z",
- "updated_utc": "2026-12-26T20:57:24Z"
+ "updated_utc": "2026-12-26T22:56:36Z",
+ "copyright": "PENDING_MARK"
 }
