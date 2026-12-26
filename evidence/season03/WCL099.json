@@ -1,0 +1,57 @@
+{
+ "ep": "WCL099",
+ "game": "WIJK2004_CARERN",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T10:21:19Z",
+   "finished_utc": "2026-12-26T10:21:19Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "3a29afe4f4bde9428c4793780f6dc6d2bd1204df240481bc320269960b8cf85d",
+    "moves_sha256": "048ffa4a16e3314db96cdff787d07c32c1404088b74381305222adf4bf62a444",
+    "plies": 57,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/players/Carlsen.zip",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Corus/2004.pgn",
+      "status": "identical",
+      "common_plies": 57
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/GrandRh_part_02.pgn",
+      "status": "identical",
+      "common_plies": 57
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "5r2/pp1Q1k2/5r2/q1p5/3P4/6R1/PPP2PP1/1K6 b - - 3 29",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 155.3
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T10:21:19Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-26T10:21:19Z",
+ "updated_utc": "2026-12-26T10:21:19Z"
+}
