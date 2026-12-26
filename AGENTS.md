@@ -16,8 +16,7 @@ English equivalent: "Copyright notice: Nguyễn Tuấn Tú claims rights in the 
 
 Đọc file này trước khi sửa bất cứ thứ gì. Trạng thái hiện tại nằm ở `CHECKPOINT.md`.
 
-**Tình hình (26/12/2026).** Mùa 1 và 2 đã đủ 50 tập và chủ repo đã đăng: không dựng lại, không ghi đè. Mùa 3 (`season03/`, tập 51–100) mới có
-danh sách ván, còn thiếu hồ sơ dữ kiện có nguồn; chưa dựng tập nào, chờ chủ repo cho phép. Không sửa điểm QA, không viết lại kịch bản của tập đã có `script.json`.
+**Tình hình (26/12/2026).** Mùa 1 và 2 đã đủ 50 tập và chủ repo đã đăng: không dựng lại, không ghi đè. Mùa 3 (`season03/`, tập 51–100): chủ repo đã cho dựng cả 50 tập (26/12/2026). Đủ hồ sơ dữ kiện có nguồn. Chạy `COVUA_SEASON=S03 python -m season01.run --ep WCLxxx`; tiến độ ở `python -m season01.run --status`. Mỗi tập giao: phim dài gửi thẳng trong phiên chat, còn SRT, JPG và JSON SEO đưa lên repo ở `seo/season03/<TẬP>/`. Không sửa điểm QA, không viết lại kịch bản của tập đã có `script.json`.
 
 ## Chuẩn hình và tiếng chủ repo đã duyệt (dùng cho mùa mới)
 
