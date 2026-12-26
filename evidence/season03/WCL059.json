@@ -1,7 +1,7 @@
 {
  "ep": "WCL059",
  "game": "HAST1932_KHAMEN",
- "status": "REVIEW",
+ "status": "RENDERING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T08:52:35Z",
@@ -48,9 +48,9 @@
    }
   },
   "script": {
-   "started_utc": "2026-12-26T11:30:36Z",
-   "finished_utc": "2026-12-26T11:30:42Z",
-   "wall_s": 5.8,
+   "started_utc": "2026-12-26T13:20:19Z",
+   "finished_utc": "2026-12-26T13:20:24Z",
+   "wall_s": 4.3,
    "done": true,
    "result": {
     "duration_s": 1132.045,
@@ -86,56 +86,14 @@
     }
    },
    "lines_sha": "7c2e54d9ab611912",
-   "plan_sig": "908e295301cdffdb"
+   "plan_sig": "06ae8f932bdcf464"
   },
   "render": {
-   "started_utc": "2026-12-26T11:30:42Z",
-   "finished_utc": "2026-12-26T13:00:14Z",
-   "wall_s": 5371.3,
-   "done": true,
-   "result": {
-    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL059/WCL059_MASTER_1080p.mp4",
-    "battle_wall_s": 4077.7,
-    "ui_wall_s": 723.5,
-    "composite_wall_s": 408.9,
-    "bytes": 251432369,
-    "draft_unmarked": true
-   }
-  },
-  "qa": {
-   "started_utc": "2026-12-26T13:00:14Z",
-   "finished_utc": "2026-12-26T13:19:31Z",
-   "wall_s": 1157.3,
-   "done": true,
-   "result": {
-    "verdict": "FAIL",
-    "mean": 8.0,
-    "failed": [
-     "combat"
-    ],
-    "unchecked": [],
-    "report": "evidence/qa/WCL059_v3.json",
-    "scores": {
-     "board_2d": 8,
-     "characters_3d": 7,
-     "combat": 6.5,
-     "camera": 7.5,
-     "lighting": 7.5,
-     "match_info": 8,
-     "composition": 8,
-     "mobile": 7.5,
-     "commentary": 7.5,
-     "sound": 10.0,
-     "voice": 9.5,
-     "subtitles": 8,
-     "history": 10.0,
-     "engine": 7.5,
-     "editing": 7.5
-    }
-   }
+   "started_utc": "2026-12-26T13:20:24Z",
+   "done": false
   }
  },
  "created_utc": "2026-12-26T08:52:35Z",
- "updated_utc": "2026-12-26T13:19:31Z",
+ "updated_utc": "2026-12-26T13:20:24Z",
  "review_reason": "QA FAIL: combat 6.5"
 }
