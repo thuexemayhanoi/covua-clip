@@ -1,7 +1,7 @@
 {
  "ep": "WCL071",
  "game": "MOS1925_TORLAS",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:11:28Z",
@@ -91,9 +91,52 @@
   },
   "render": {
    "started_utc": "2026-12-26T18:03:27Z",
-   "done": false
+   "finished_utc": "2026-12-26T19:42:26Z",
+   "wall_s": 5938.5,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL071/WCL071_MASTER_1080p.mp4",
+    "battle_wall_s": 4571.9,
+    "ui_wall_s": 809.0,
+    "composite_wall_s": 423.3,
+    "bytes": 361658371,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-26T19:42:26Z",
+   "finished_utc": "2026-12-26T20:03:06Z",
+   "wall_s": 1240.3,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 8.2,
+    "failed": [
+     "mobile"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL071_v3.json",
+    "scores": {
+     "board_2d": 8.4,
+     "characters_3d": 7.4,
+     "combat": 7.3,
+     "camera": 8.2,
+     "lighting": 8,
+     "match_info": 7.9,
+     "composition": 7.9,
+     "mobile": 6.9,
+     "commentary": 8.5,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 8
+    }
+   }
   }
  },
  "created_utc": "2026-12-26T09:11:28Z",
- "updated_utc": "2026-12-26T18:03:27Z"
+ "updated_utc": "2026-12-26T20:03:06Z",
+ "review_reason": "QA FAIL: mobile 6.9"
 }
