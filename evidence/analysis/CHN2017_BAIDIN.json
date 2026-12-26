@@ -1,0 +1,8085 @@
+{
+ "plies": [
+  {
+   "ply": 1,
+   "san": "d4",
+   "uci": "d2d4",
+   "side": "white",
+   "fen_before": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "best_san": "e4",
+   "best_uci": "e2e4",
+   "best_pv_san": [
+    "e4",
+    "c5",
+    "Nf3",
+    "e6",
+    "Nc3",
+    "Nc6",
+    "d4",
+    "cxd4",
+    "Nxd4",
+    "Nf6"
+   ],
+   "played_pv": [
+    "d2d4"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "e4",
+     "pv_san": [
+      "e4",
+      "c5",
+      "Nf3",
+      "e6",
+      "Nc3",
+      "Nc6",
+      "d4",
+      "cxd4"
+     ],
+     "cp": 33,
+     "mate": null,
+     "wdl_white": [
+      65,
+      930,
+      5
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "d4",
+     "pv_san": [
+      "d4"
+     ],
+     "cp": 30,
+     "mate": null,
+     "wdl_white": [
+      59,
+      935,
+      6
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Nf3",
+     "pv_san": [
+      "Nf3",
+      "Nf6",
+      "c4",
+      "e6",
+      "d4",
+      "d5",
+      "Nc3",
+      "c5"
+     ],
+     "cp": 26,
+     "mate": null,
+     "wdl_white": [
+      50,
+      943,
+      7
+     ]
+    }
+   ],
+   "depth": 20,
+   "seldepth": 40,
+   "nodes": 2001068,
+   "cp_best_mover": 33,
+   "mate_best_mover": null,
+   "cp_played_mover": 30,
+   "mate_played_mover": null,
+   "wp_best": 53.03,
+   "wp_played": 52.76,
+   "wp_loss": 0.28,
+   "second_gap": 0.28,
+   "label": "good",
+   "label_evidence": {
+    "wp_loss": 0.28,
+    "wp_before": 53.0,
+    "wp_after": 52.8
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 30,
+   "white_mate_after": null
+  },
+  {
+   "ply": 2,
+   "san": "Nf6",
+   "uci": "g8f6",
+   "side": "black",
+   "fen_before": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+   "best_san": "Nf6",
+   "best_uci": "g8f6",
+   "best_pv_san": [
+    "Nf6",
+    "c4",
+    "e6",
+    "Nf3",
+    "d5",
+    "g3",
+    "Be7",
+    "Bg2",
+    "O-O",
+    "O-O"
+   ],
+   "played_pv": [
+    "g8f6",
+    "c2c4",
+    "e7e6",
+    "g1f3",
+    "d7d5",
+    "g2g3",
+    "f8e7",
+    "f1g2",
+    "e8g8",
+    "e1g1"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Nf6",
+     "pv_san": [
+      "Nf6",
+      "c4",
+      "e6",
+      "Nf3",
+      "d5",
+      "g3",
+      "Be7",
+      "Bg2"
+     ],
+     "cp": -28,
+     "mate": null,
+     "wdl_white": [
+      54,
+      940,
+      6
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "d5",
+     "pv_san": [
+      "d5",
+      "Nf3",
+      "Nf6",
+      "c4",
+      "e6",
+      "g3",
+      "Be7",
+      "Bg2"
+     ],
+     "cp": -30,
+     "mate": null,
+     "wdl_white": [
+      57,
+      937,
+      6
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "e6",
+     "pv_san": [
+      "e6",
+      "Nc3",
+      "d5",
+      "e4",
+      "Nf6",
+      "e5",
+      "Nfd7",
+      "f4"
+     ],
+     "cp": -42,
+     "mate": null,
+     "wdl_white": [
+      89,
+      907,
+      4
+     ]
+    }
+   ],
+   "depth": 20,
+   "seldepth": 52,
+   "nodes": 2003462,
+   "cp_best_mover": -28,
+   "mate_best_mover": null,
+   "cp_played_mover": -28,
+   "mate_played_mover": null,
+   "wp_best": 47.42,
+   "wp_played": 47.42,
+   "wp_loss": 0.0,
+   "second_gap": 0.18,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 47.4,
+    "wp_after": 47.4
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 28,
+   "white_mate_after": null
+  },
+  {
+   "ply": 3,
+   "san": "c4",
+   "uci": "c2c4",
+   "side": "white",
+   "fen_before": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+   "best_san": "c4",
+   "best_uci": "c2c4",
+   "best_pv_san": [
+    "c4",
+    "e6",
+    "g3",
+    "d5",
+    "Nf3",
+    "Be7",
+    "Bg2",
+    "O-O",
+    "O-O",
+    "dxc4"
+   ],
+   "played_pv": [
+    "c2c4",
+    "e7e6",
+    "g2g3",
+    "d7d5",
+    "g1f3",
+    "f8e7",
+    "f1g2",
+    "e8g8",
+    "e1g1",
+    "d5c4"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "c4",
+     "pv_san": [
+      "c4",
+      "e6",
+      "g3",
+      "d5",
+      "Nf3",
+      "Be7",
+      "Bg2",
+      "O-O"
+     ],
+     "cp": 26,
+     "mate": null,
+     "wdl_white": [
+      51,
+      943,
+      6
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Nf3",
+     "pv_san": [
+      "Nf3",
+      "e6",
+      "c4",
+      "d5",
+      "g3",
+      "Be7",
+      "Bg2",
+      "O-O"
+     ],
+     "cp": 29,
+     "mate": null,
+     "wdl_white": [
+      55,
+      939,
+      6
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "e3",
+     "pv_san": [
+      "e3",
+      "d5",
+      "Nf3",
+      "c5",
+      "c4",
+      "e6",
+      "a3",
+      "dxc4"
+     ],
+     "cp": 16,
+     "mate": null,
+     "wdl_white": [
+      34,
+      956,
+      10
+     ]
+    }
+   ],
+   "depth": 20,
+   "seldepth": 36,
+   "nodes": 2002574,
+   "cp_best_mover": 26,
+   "mate_best_mover": null,
+   "cp_played_mover": 26,
+   "mate_played_mover": null,
+   "wp_best": 52.39,
+   "wp_played": 52.39,
+   "wp_loss": 0.0,
+   "second_gap": -0.28,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 52.4,
+    "wp_after": 52.4
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 26,
+   "white_mate_after": null
+  },
+  {
+   "ply": 4,
+   "san": "e6",
+   "uci": "e7e6",
+   "side": "black",
+   "fen_before": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+   "best_san": "c6",
+   "best_uci": "c7c6",
+   "best_pv_san": [
+    "c6",
+    "Nf3",
+    "d5",
+    "Nc3",
+    "e6",
+    "Bg5",
+    "h6",
+    "Bxf6",
+    "Qxf6",
+    "e3"
+   ],
+   "played_pv": [
+    "e7e6",
+    "g1f3",
+    "d7d5",
+    "g2g3",
+    "b8c6",
+    "f1g2",
+    "d5c4",
+    "d1a4",
+    "f8b4",
+    "c1d2"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "c6",
+     "pv_san": [
+      "c6",
+      "Nf3",
+      "d5",
+      "Nc3",
+      "e6",
+      "Bg5",
+      "h6",
+      "Bxf6"
+     ],
+     "cp": -23,
+     "mate": null,
+     "wdl_white": [
+      45,
+      948,
+      7
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "e6",
+     "pv_san": [
+      "e6",
+      "Nf3",
+      "d5",
+      "g3",
+      "Nc6",
+      "Bg2",
+      "dxc4",
+      "Qa4"
+     ],
+     "cp": -25,
+     "mate": null,
+     "wdl_white": [
+      49,
+      944,
+      7
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "g6",
+     "pv_san": [
+      "g6",
+      "Nc3",
+      "d5",
+      "cxd5",
+      "Nxd5",
+      "e4",
+      "Nxc3",
+      "bxc3"
+     ],
+     "cp": -39,
+     "mate": null,
+     "wdl_white": [
+      82,
+      914,
+      4
+     ]
+    }
+   ],
+   "depth": 20,
+   "seldepth": 28,
+   "nodes": 2006425,
+   "cp_best_mover": -23,
+   "mate_best_mover": null,
+   "cp_played_mover": -25,
+   "mate_played_mover": null,
+   "wp_best": 47.88,
+   "wp_played": 47.7,
+   "wp_loss": 0.18,
+   "second_gap": 0.18,
+   "label": "good",
+   "label_evidence": {
+    "wp_loss": 0.18,
+    "wp_before": 47.9,
+    "wp_after": 47.7
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 25,
+   "white_mate_after": null
+  },
+  {
+   "ply": 5,
+   "san": "Nc3",
+   "uci": "b1c3",
+   "side": "white",
+   "fen_before": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+   "best_san": "g3",
+   "best_uci": "g2g3",
+   "best_pv_san": [
+    "g3",
+    "d5",
+    "Nf3",
+    "dxc4",
+    "Bg2",
+    "Be7",
+    "Qa4+",
+    "c6",
+    "Qxc4",
+    "b5"
+   ],
+   "played_pv": [
+    "b1c3",
+    "d7d5"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "g3",
+     "pv_san": [
+      "g3",
+      "d5",
+      "Nf3",
+      "dxc4",
+      "Bg2",
+      "Be7",
+      "Qa4+",
+      "c6"
+     ],
+     "cp": 32,
+     "mate": null,
+     "wdl_white": [
+      62,
+      933,
+      5
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Nf3",
+     "pv_san": [
+      "Nf3",
+      "d5",
+      "g3",
+      "Be7",
+      "Bg2",
+      "O-O",
+      "O-O",
+      "dxc4"
+     ],
+     "cp": 25,
+     "mate": null,
+     "wdl_white": [
+      48,
+      945,
+      7
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Nc3",
+     "pv_san": [
+      "Nc3",
+      "d5"
+     ],
+     "cp": 19,
+     "mate": null,
+     "wdl_white": [
+      38,
+      953,
+      9
+     ]
+    }
+   ],
+   "depth": 19,
+   "seldepth": 49,
+   "nodes": 2000520,
+   "cp_best_mover": 32,
+   "mate_best_mover": null,
+   "cp_played_mover": 19,
+   "mate_played_mover": null,
+   "wp_best": 52.94,
+   "wp_played": 51.75,
+   "wp_loss": 1.19,
+   "second_gap": 0.64,
+   "label": "good",
+   "label_evidence": {
+    "wp_loss": 1.19,
+    "wp_before": 52.9,
+    "wp_after": 51.7
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 19,
+   "white_mate_after": null
+  },
+  {
+   "ply": 6,
+   "san": "Bb4",
+   "uci": "f8b4",
+   "side": "black",
+   "fen_before": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+   "best_san": "Bb4",
+   "best_uci": "f8b4",
+   "best_pv_san": [
+    "Bb4",
+    "Qc2",
+    "d5",
+    "cxd5",
+    "exd5",
+    "Bg5",
+    "h6",
+    "Bh4",
+    "c5",
+    "dxc5"
+   ],
+   "played_pv": [
+    "f8b4",
+    "d1c2",
+    "d7d5",
+    "c4d5",
+    "e6d5",
+    "c1g5",
+    "h7h6",
+    "g5h4",
+    "c7c5",
+    "d4c5"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Bb4",
+     "pv_san": [
+      "Bb4",
+      "Qc2",
+      "d5",
+      "cxd5",
+      "exd5",
+      "Bg5",
+      "h6",
+      "Bh4"
+     ],
+     "cp": -17,
+     "mate": null,
+     "wdl_white": [
+      36,
+      955,
+      9
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "d5",
+     "pv_san": [
+      "d5",
+      "cxd5",
+      "exd5",
+      "Bg5",
+      "c6",
+      "Qc2",
+      "h6",
+      "Bh4"
+     ],
+     "cp": -21,
+     "mate": null,
+     "wdl_white": [
+      41,
+      951,
+      8
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Nc6",
+     "pv_san": [
+      "Nc6",
+      "e4"
+     ],
+     "cp": -61,
+     "mate": null,
+     "wdl_white": [
+      173,
+      825,
+      2
+     ]
+    }
+   ],
+   "depth": 17,
+   "seldepth": 34,
+   "nodes": 2000019,
+   "cp_best_mover": -17,
+   "mate_best_mover": null,
+   "cp_played_mover": -17,
+   "mate_played_mover": null,
+   "wp_best": 48.44,
+   "wp_played": 48.44,
+   "wp_loss": 0.0,
+   "second_gap": 0.37,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 48.4,
+    "wp_after": 48.4
+   },
+   "motifs": [
+    {
+     "type": "pin",
+     "evidence": {
+      "pinned": "c3",
+      "pinned_piece": "Mã",
+      "by": "b4",
+      "to_king": "e1"
+     }
+    }
+   ],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 17,
+   "white_mate_after": null
+  },
+  {
+   "ply": 7,
+   "san": "Nf3",
+   "uci": "g1f3",
+   "side": "white",
+   "fen_before": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+   "best_san": "e3",
+   "best_uci": "e2e3",
+   "best_pv_san": [
+    "e3",
+    "d5",
+    "a3",
+    "Bxc3+",
+    "bxc3",
+    "O-O",
+    "Bd3",
+    "b6",
+    "cxd5",
+    "exd5"
+   ],
+   "played_pv": [
+    "g1f3",
+    "e8g8",
+    "c1g5",
+    "c7c5",
+    "e2e3",
+    "c5d4",
+    "e3d4",
+    "d7d5",
+    "a1c1",
+    "b4e7"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "e3",
+     "pv_san": [
+      "e3",
+      "d5",
+      "a3",
+      "Bxc3+",
+      "bxc3",
+      "O-O",
+      "Bd3",
+      "b6"
+     ],
+     "cp": 18,
+     "mate": null,
+     "wdl_white": [
+      36,
+      955,
+      9
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Nf3",
+     "pv_san": [
+      "Nf3",
+      "O-O",
+      "Bg5",
+      "c5",
+      "e3",
+      "cxd4",
+      "exd4",
+      "d5"
+     ],
+     "cp": 14,
+     "mate": null,
+     "wdl_white": [
+      32,
+      957,
+      11
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Qc2",
+     "pv_san": [
+      "Qc2",
+      "d5"
+     ],
+     "cp": 14,
+     "mate": null,
+     "wdl_white": [
+      31,
+      958,
+      11
+     ]
+    }
+   ],
+   "depth": 19,
+   "seldepth": 30,
+   "nodes": 2002248,
+   "cp_best_mover": 18,
+   "mate_best_mover": null,
+   "cp_played_mover": 14,
+   "mate_played_mover": null,
+   "wp_best": 51.66,
+   "wp_played": 51.29,
+   "wp_loss": 0.37,
+   "second_gap": 0.37,
+   "label": "good",
+   "label_evidence": {
+    "wp_loss": 0.37,
+    "wp_before": 51.7,
+    "wp_after": 51.3
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 14,
+   "white_mate_after": null
+  },
+  {
+   "ply": 8,
+   "san": "O-O",
+   "uci": "e8g8",
+   "side": "black",
+   "fen_before": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 3 4",
+   "best_san": "O-O",
+   "best_uci": "e8g8",
+   "best_pv_san": [
+    "O-O",
+    "Qc2",
+    "c5",
+    "dxc5",
+    "Na6",
+    "g3",
+    "Nxc5",
+    "Bg2",
+    "Nce4",
+    "O-O"
+   ],
+   "played_pv": [
+    "e8g8",
+    "d1c2",
+    "c7c5",
+    "d4c5",
+    "b8a6",
+    "g2g3",
+    "a6c5",
+    "f1g2",
+    "c5e4",
+    "e1g1"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "O-O",
+     "pv_san": [
+      "O-O",
+      "Qc2",
+      "c5",
+      "dxc5",
+      "Na6",
+      "g3",
+      "Nxc5",
+      "Bg2"
+     ],
+     "cp": -13,
+     "mate": null,
+     "wdl_white": [
+      30,
+      959,
+      11
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "d5",
+     "pv_san": [
+      "d5",
+      "Bg5",
+      "O-O",
+      "cxd5",
+      "exd5",
+      "e3",
+      "c5",
+      "Bd3"
+     ],
+     "cp": -21,
+     "mate": null,
+     "wdl_white": [
+      41,
+      951,
+      8
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "b6",
+     "pv_san": [
+      "b6",
+      "e3",
+      "O-O",
+      "Bd3",
+      "d5",
+      "O-O",
+      "Ba6",
+      "cxd5"
+     ],
+     "cp": -21,
+     "mate": null,
+     "wdl_white": [
+      42,
+      950,
+      8
+     ]
+    }
+   ],
+   "depth": 19,
+   "seldepth": 33,
+   "nodes": 2000827,
+   "cp_best_mover": -13,
+   "mate_best_mover": null,
+   "cp_played_mover": -13,
+   "mate_played_mover": null,
+   "wp_best": 48.8,
+   "wp_played": 48.8,
+   "wp_loss": 0.0,
+   "second_gap": 0.74,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 48.8,
+    "wp_after": 48.8
+   },
+   "motifs": [
+    {
+     "type": "castling",
+     "evidence": {
+      "side": "king"
+     }
+    }
+   ],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 13,
+   "white_mate_after": null
+  },
+  {
+   "ply": 9,
+   "san": "Bg5",
+   "uci": "c1g5",
+   "side": "white",
+   "fen_before": "rnbq1rk1/pppp1ppp/4pn2/8/1bPP4/2N2N2/PP2PPPP/R1BQKB1R w KQ - 4 5",
+   "best_san": "e3",
+   "best_uci": "e2e3",
+   "best_pv_san": [
+    "e3",
+    "d5",
+    "Bd3",
+    "dxc4",
+    "Bxc4",
+    "c5",
+    "O-O",
+    "b6",
+    "a3",
+    "Bxc3"
+   ],
+   "played_pv": [
+    "c1g5",
+    "c7c5",
+    "e2e3",
+    "c5d4",
+    "e3d4",
+    "d7d5",
+    "f1d3",
+    "d5c4",
+    "d3c4",
+    "b8c6"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "e3",
+     "pv_san": [
+      "e3",
+      "d5",
+      "Bd3",
+      "dxc4",
+      "Bxc4",
+      "c5",
+      "O-O",
+      "b6"
+     ],
+     "cp": 13,
+     "mate": null,
+     "wdl_white": [
+      31,
+      958,
+      11
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Bg5",
+     "pv_san": [
+      "Bg5",
+      "c5",
+      "e3",
+      "cxd4",
+      "exd4",
+      "d5",
+      "Bd3",
+      "dxc4"
+     ],
+     "cp": 8,
+     "mate": null,
+     "wdl_white": [
+      25,
+      961,
+      14
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Qc2",
+     "pv_san": [
+      "Qc2",
+      "d5",
+      "a3",
+      "Bxc3+",
+      "Qxc3",
+      "dxc4",
+      "Qxc4",
+      "b6"
+     ],
+     "cp": 12,
+     "mate": null,
+     "wdl_white": [
+      29,
+      960,
+      11
+     ]
+    }
+   ],
+   "depth": 19,
+   "seldepth": 33,
+   "nodes": 2000151,
+   "cp_best_mover": 13,
+   "mate_best_mover": null,
+   "cp_played_mover": 8,
+   "mate_played_mover": null,
+   "wp_best": 51.2,
+   "wp_played": 50.74,
+   "wp_loss": 0.46,
+   "second_gap": 0.46,
+   "label": "good",
+   "label_evidence": {
+    "wp_loss": 0.46,
+    "wp_before": 51.2,
+    "wp_after": 50.7
+   },
+   "motifs": [
+    {
+     "type": "pin",
+     "evidence": {
+      "pinned": "f6",
+      "pinned_piece": "Mã",
+      "by": "g5",
+      "behind": "d8",
+      "behind_piece": "Hậu",
+      "relative": true
+     }
+    }
+   ],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 8,
+   "white_mate_after": null
+  },
+  {
+   "ply": 10,
+   "san": "c5",
+   "uci": "c7c5",
+   "side": "black",
+   "fen_before": "rnbq1rk1/pppp1ppp/4pn2/6B1/1bPP4/2N2N2/PP2PPPP/R2QKB1R b KQ - 5 5",
+   "best_san": "c5",
+   "best_uci": "c7c5",
+   "best_pv_san": [
+    "c5",
+    "e3",
+    "cxd4",
+    "exd4",
+    "h6",
+    "Bh4",
+    "d5",
+    "Bd3",
+    "dxc4",
+    "Bxc4"
+   ],
+   "played_pv": [
+    "c7c5",
+    "e2e3",
+    "c5d4",
+    "e3d4",
+    "h7h6",
+    "g5h4",
+    "d7d5",
+    "f1d3",
+    "d5c4",
+    "d3c4"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "c5",
+     "pv_san": [
+      "c5",
+      "e3",
+      "cxd4",
+      "exd4",
+      "h6",
+      "Bh4",
+      "d5",
+      "Bd3"
+     ],
+     "cp": -7,
+     "mate": null,
+     "wdl_white": [
+      24,
+      962,
+      14
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "h6",
+     "pv_san": [
+      "h6"
+     ],
+     "cp": -14,
+     "mate": null,
+     "wdl_white": [
+      31,
+      958,
+      11
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "d5",
+     "pv_san": [
+      "d5",
+      "e3",
+      "c5",
+      "cxd5",
+      "exd5",
+      "Be2",
+      "Bxc3+",
+      "bxc3"
+     ],
+     "cp": -20,
+     "mate": null,
+     "wdl_white": [
+      41,
+      951,
+      8
+     ]
+    }
+   ],
+   "depth": 19,
+   "seldepth": 50,
+   "nodes": 2000135,
+   "cp_best_mover": -7,
+   "mate_best_mover": null,
+   "cp_played_mover": -7,
+   "mate_played_mover": null,
+   "wp_best": 49.36,
+   "wp_played": 49.36,
+   "wp_loss": 0.0,
+   "second_gap": 0.64,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 49.4,
+    "wp_after": 49.4
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 7,
+   "white_mate_after": null
+  },
+  {
+   "ply": 11,
+   "san": "e3",
+   "uci": "e2e3",
+   "side": "white",
+   "fen_before": "rnbq1rk1/pp1p1ppp/4pn2/2p3B1/1bPP4/2N2N2/PP2PPPP/R2QKB1R w KQ - 0 6",
+   "best_san": "e3",
+   "best_uci": "e2e3",
+   "best_pv_san": [
+    "e3",
+    "cxd4",
+    "exd4",
+    "d5",
+    "Be2",
+    "dxc4",
+    "O-O",
+    "h6",
+    "Bh4",
+    "a6"
+   ],
+   "played_pv": [
+    "e2e3",
+    "c5d4",
+    "e3d4",
+    "d7d5",
+    "f1e2",
+    "d5c4",
+    "e1g1",
+    "h7h6",
+    "g5h4",
+    "a7a6"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "e3",
+     "pv_san": [
+      "e3",
+      "cxd4",
+      "exd4",
+      "d5",
+      "Be2",
+      "dxc4",
+      "O-O",
+      "h6"
+     ],
+     "cp": 9,
+     "mate": null,
+     "wdl_white": [
+      26,
+      961,
+      13
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Rc1",
+     "pv_san": [
+      "Rc1",
+      "cxd4"
+     ],
+     "cp": 0,
+     "mate": null,
+     "wdl_white": [
+      18,
+      963,
+      19
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Qb3",
+     "pv_san": [
+      "Qb3",
+      "Nc6",
+      "e3",
+      "h6",
+      "Bh4",
+      "cxd4",
+      "Nxd4",
+      "Nxd4"
+     ],
+     "cp": -1,
+     "mate": null,
+     "wdl_white": [
+      18,
+      963,
+      19
+     ]
+    }
+   ],
+   "depth": 20,
+   "seldepth": 33,
+   "nodes": 2000588,
+   "cp_best_mover": 9,
+   "mate_best_mover": null,
+   "cp_played_mover": 9,
+   "mate_played_mover": null,
+   "wp_best": 50.83,
+   "wp_played": 50.83,
+   "wp_loss": 0.0,
+   "second_gap": 0.83,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 50.8,
+    "wp_after": 50.8
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 9,
+   "white_mate_after": null
+  },
+  {
+   "ply": 12,
+   "san": "cxd4",
+   "uci": "c5d4",
+   "side": "black",
+   "fen_before": "rnbq1rk1/pp1p1ppp/4pn2/2p3B1/1bPP4/2N1PN2/PP3PPP/R2QKB1R b KQ - 0 6",
+   "best_san": "h6",
+   "best_uci": "h7h6",
+   "best_pv_san": [
+    "h6",
+    "Bh4",
+    "cxd4",
+    "exd4",
+    "d5",
+    "Bd3",
+    "dxc4",
+    "Bxc4",
+    "a6",
+    "O-O"
+   ],
+   "played_pv": [
+    "c5d4",
+    "e3d4",
+    "d7d5",
+    "f1d3",
+    "d5c4",
+    "d3c4",
+    "h7h6",
+    "g5h4",
+    "a7a6",
+    "e1g1"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "h6",
+     "pv_san": [
+      "h6",
+      "Bh4",
+      "cxd4",
+      "exd4",
+      "d5",
+      "Bd3",
+      "dxc4",
+      "Bxc4"
+     ],
+     "cp": -10,
+     "mate": null,
+     "wdl_white": [
+      27,
+      960,
+      13
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "cxd4",
+     "pv_san": [
+      "cxd4",
+      "exd4",
+      "d5",
+      "Bd3",
+      "dxc4",
+      "Bxc4",
+      "h6",
+      "Bh4"
+     ],
+     "cp": -10,
+     "mate": null,
+     "wdl_white": [
+      27,
+      961,
+      12
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "d5",
+     "pv_san": [
+      "d5",
+      "cxd5",
+      "exd5",
+      "dxc5",
+      "Nbd7",
+      "Rc1",
+      "Qa5",
+      "Nd2"
+     ],
+     "cp": -32,
+     "mate": null,
+     "wdl_white": [
+      62,
+      933,
+      5
+     ]
+    }
+   ],
+   "depth": 20,
+   "seldepth": 26,
+   "nodes": 2000785,
+   "cp_best_mover": -10,
+   "mate_best_mover": null,
+   "cp_played_mover": -10,
+   "mate_played_mover": null,
+   "wp_best": 49.08,
+   "wp_played": 49.08,
+   "wp_loss": 0.0,
+   "second_gap": 0.0,
+   "label": "good",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 49.1,
+    "wp_after": 49.1
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 10,
+   "white_mate_after": null
+  },
+  {
+   "ply": 13,
+   "san": "Qxd4",
+   "uci": "d1d4",
+   "side": "white",
+   "fen_before": "rnbq1rk1/pp1p1ppp/4pn2/6B1/1bPp4/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 7",
+   "best_san": "exd4",
+   "best_uci": "e3d4",
+   "best_pv_san": [
+    "exd4",
+    "d5",
+    "Be2",
+    "dxc4",
+    "O-O",
+    "h6",
+    "Bh4",
+    "a6",
+    "a4",
+    "Nc6"
+   ],
+   "played_pv": [
+    "d1d4",
+    "b8c6",
+    "d4d3",
+    "h7h6",
+    "g5h4",
+    "d7d5",
+    "a2a3",
+    "b4c3",
+    "d3c3",
+    "g7g5"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "exd4",
+     "pv_san": [
+      "exd4",
+      "d5",
+      "Be2",
+      "dxc4",
+      "O-O",
+      "h6",
+      "Bh4",
+      "a6"
+     ],
+     "cp": 4,
+     "mate": null,
+     "wdl_white": [
+      20,
+      965,
+      15
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Qxd4",
+     "pv_san": [
+      "Qxd4",
+      "Nc6",
+      "Qd3",
+      "h6",
+      "Bh4",
+      "d5",
+      "a3",
+      "Bxc3+"
+     ],
+     "cp": -1,
+     "mate": null,
+     "wdl_white": [
+      17,
+      965,
+      18
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Nxd4",
+     "pv_san": [
+      "Nxd4",
+      "Qa5"
+     ],
+     "cp": -33,
+     "mate": null,
+     "wdl_white": [
+      5,
+      933,
+      62
+     ]
+    }
+   ],
+   "depth": 18,
+   "seldepth": 35,
+   "nodes": 2000618,
+   "cp_best_mover": 4,
+   "mate_best_mover": null,
+   "cp_played_mover": -1,
+   "mate_played_mover": null,
+   "wp_best": 50.37,
+   "wp_played": 49.91,
+   "wp_loss": 0.46,
+   "second_gap": 0.46,
+   "label": "good",
+   "label_evidence": {
+    "wp_loss": 0.46,
+    "wp_before": 50.4,
+    "wp_after": 49.9
+   },
+   "motifs": [
+    {
+     "type": "pin",
+     "evidence": {
+      "pinned": "d7",
+      "pinned_piece": "Tốt",
+      "by": "d4",
+      "behind": "d8",
+      "behind_piece": "Hậu",
+      "relative": true
+     }
+    }
+   ],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -1,
+   "white_mate_after": null
+  },
+  {
+   "ply": 14,
+   "san": "Nc6",
+   "uci": "b8c6",
+   "side": "black",
+   "fen_before": "rnbq1rk1/pp1p1ppp/4pn2/6B1/1bPQ4/2N1PN2/PP3PPP/R3KB1R b KQ - 0 7",
+   "best_san": "Nc6",
+   "best_uci": "b8c6",
+   "best_pv_san": [
+    "Nc6",
+    "Qd3",
+    "h6",
+    "Bh4",
+    "d5",
+    "a3",
+    "Bxc3+",
+    "Qxc3",
+    "g5",
+    "Bg3"
+   ],
+   "played_pv": [
+    "b8c6",
+    "d4d3",
+    "h7h6",
+    "g5h4",
+    "d7d5",
+    "a2a3",
+    "b4c3",
+    "d3c3",
+    "g7g5",
+    "h4g3"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Nc6",
+     "pv_san": [
+      "Nc6",
+      "Qd3",
+      "h6",
+      "Bh4",
+      "d5",
+      "a3",
+      "Bxc3+",
+      "Qxc3"
+     ],
+     "cp": 1,
+     "mate": null,
+     "wdl_white": [
+      15,
+      968,
+      17
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "d6",
+     "pv_san": [
+      "d6"
+     ],
+     "cp": 1,
+     "mate": null,
+     "wdl_white": [
+      16,
+      967,
+      17
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "h6",
+     "pv_san": [
+      "h6",
+      "Bxf6",
+      "Qxf6",
+      "Qxf6",
+      "gxf6",
+      "Rc1",
+      "b6",
+      "Be2"
+     ],
+     "cp": -15,
+     "mate": null,
+     "wdl_white": [
+      29,
+      962,
+      9
+     ]
+    }
+   ],
+   "depth": 19,
+   "seldepth": 38,
+   "nodes": 2000007,
+   "cp_best_mover": 1,
+   "mate_best_mover": null,
+   "cp_played_mover": 1,
+   "mate_played_mover": null,
+   "wp_best": 50.09,
+   "wp_played": 50.09,
+   "wp_loss": 0.0,
+   "second_gap": 0.0,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 50.1,
+    "wp_after": 50.1
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -1,
+   "white_mate_after": null
+  },
+  {
+   "ply": 15,
+   "san": "Qd3",
+   "uci": "d4d3",
+   "side": "white",
+   "fen_before": "r1bq1rk1/pp1p1ppp/2n1pn2/6B1/1bPQ4/2N1PN2/PP3PPP/R3KB1R w KQ - 1 8",
+   "best_san": "Qf4",
+   "best_uci": "d4f4",
+   "best_pv_san": [
+    "Qf4",
+    "Bxc3+",
+    "bxc3",
+    "h6",
+    "Bxf6",
+    "Qxf6",
+    "Qxf6",
+    "gxf6",
+    "Nd4",
+    "b6"
+   ],
+   "played_pv": [
+    "d4d3",
+    "h7h6",
+    "g5h4",
+    "d7d5",
+    "d3c2",
+    "c8d7",
+    "f1e2",
+    "b4c3",
+    "b2c3",
+    "d5c4"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Qf4",
+     "pv_san": [
+      "Qf4",
+      "Bxc3+",
+      "bxc3",
+      "h6",
+      "Bxf6",
+      "Qxf6",
+      "Qxf6",
+      "gxf6"
+     ],
+     "cp": 0,
+     "mate": null,
+     "wdl_white": [
+      16,
+      968,
+      16
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Qh4",
+     "pv_san": [
+      "Qh4",
+      "Bxc3+"
+     ],
+     "cp": -7,
+     "mate": null,
+     "wdl_white": [
+      12,
+      966,
+      22
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Qd3",
+     "pv_san": [
+      "Qd3",
+      "h6",
+      "Bh4",
+      "d5",
+      "Qc2",
+      "Bd7",
+      "Be2",
+      "Bxc3+"
+     ],
+     "cp": -5,
+     "mate": null,
+     "wdl_white": [
+      13,
+      967,
+      20
+     ]
+    }
+   ],
+   "depth": 20,
+   "seldepth": 35,
+   "nodes": 2001788,
+   "cp_best_mover": 0,
+   "mate_best_mover": null,
+   "cp_played_mover": -5,
+   "mate_played_mover": null,
+   "wp_best": 50.0,
+   "wp_played": 49.54,
+   "wp_loss": 0.46,
+   "second_gap": 0.64,
+   "label": "good",
+   "label_evidence": {
+    "wp_loss": 0.46,
+    "wp_before": 50.0,
+    "wp_after": 49.5
+   },
+   "motifs": [
+    {
+     "type": "pin",
+     "evidence": {
+      "pinned": "d7",
+      "pinned_piece": "Tốt",
+      "by": "d3",
+      "behind": "d8",
+      "behind_piece": "Hậu",
+      "relative": true
+     }
+    }
+   ],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -5,
+   "white_mate_after": null
+  },
+  {
+   "ply": 16,
+   "san": "h6",
+   "uci": "h7h6",
+   "side": "black",
+   "fen_before": "r1bq1rk1/pp1p1ppp/2n1pn2/6B1/1bP5/2NQPN2/PP3PPP/R3KB1R b KQ - 2 8",
+   "best_san": "h6",
+   "best_uci": "h7h6",
+   "best_pv_san": [
+    "h6",
+    "Bh4",
+    "d5",
+    "a3",
+    "Bxc3+",
+    "Qxc3",
+    "g5",
+    "Bg3",
+    "Ne4",
+    "Qc2"
+   ],
+   "played_pv": [
+    "h7h6",
+    "g5h4",
+    "d7d5",
+    "a2a3",
+    "b4c3",
+    "d3c3",
+    "g7g5",
+    "h4g3",
+    "f6e4",
+    "c3c2"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "h6",
+     "pv_san": [
+      "h6",
+      "Bh4",
+      "d5",
+      "a3",
+      "Bxc3+",
+      "Qxc3",
+      "g5",
+      "Bg3"
+     ],
+     "cp": 8,
+     "mate": null,
+     "wdl_white": [
+      12,
+      966,
+      22
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "d6",
+     "pv_san": [
+      "d6",
+      "a3",
+      "Bxc3+",
+      "Qxc3",
+      "e5",
+      "Bh4",
+      "Bf5",
+      "b4"
+     ],
+     "cp": -10,
+     "mate": null,
+     "wdl_white": [
+      24,
+      965,
+      11
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "d5",
+     "pv_san": [
+      "d5"
+     ],
+     "cp": -14,
+     "mate": null,
+     "wdl_white": [
+      28,
+      963,
+      9
+     ]
+    }
+   ],
+   "depth": 18,
+   "seldepth": 41,
+   "nodes": 2002011,
+   "cp_best_mover": 8,
+   "mate_best_mover": null,
+   "cp_played_mover": 8,
+   "mate_played_mover": null,
+   "wp_best": 50.74,
+   "wp_played": 50.74,
+   "wp_loss": 0.0,
+   "second_gap": 1.66,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 50.7,
+    "wp_after": 50.7
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -8,
+   "white_mate_after": null
+  },
+  {
+   "ply": 17,
+   "san": "Bh4",
+   "uci": "g5h4",
+   "side": "white",
+   "fen_before": "r1bq1rk1/pp1p1pp1/2n1pn1p/6B1/1bP5/2NQPN2/PP3PPP/R3KB1R w KQ - 0 9",
+   "best_san": "Bh4",
+   "best_uci": "g5h4",
+   "best_pv_san": [
+    "Bh4",
+    "d5",
+    "Qc2",
+    "Bd7",
+    "Be2",
+    "Bxc3+",
+    "bxc3",
+    "dxc4",
+    "O-O",
+    "Qc7"
+   ],
+   "played_pv": [
+    "g5h4",
+    "d7d5",
+    "d3c2",
+    "c8d7",
+    "f1e2",
+    "b4c3",
+    "b2c3",
+    "d5c4",
+    "e1g1",
+    "d8c7"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Bh4",
+     "pv_san": [
+      "Bh4",
+      "d5",
+      "Qc2",
+      "Bd7",
+      "Be2",
+      "Bxc3+",
+      "bxc3",
+      "dxc4"
+     ],
+     "cp": -2,
+     "mate": null,
+     "wdl_white": [
+      15,
+      967,
+      18
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Bxf6",
+     "pv_san": [
+      "Bxf6"
+     ],
+     "cp": -32,
+     "mate": null,
+     "wdl_white": [
+      4,
+      939,
+      57
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "h4",
+     "pv_san": [
+      "h4",
+      "d5",
+      "Bxf6",
+      "Qxf6",
+      "Rc1",
+      "d4",
+      "exd4",
+      "e5"
+     ],
+     "cp": -60,
+     "mate": null,
+     "wdl_white": [
+      1,
+      838,
+      161
+     ]
+    }
+   ],
+   "depth": 19,
+   "seldepth": 31,
+   "nodes": 2000261,
+   "cp_best_mover": -2,
+   "mate_best_mover": null,
+   "cp_played_mover": -2,
+   "mate_played_mover": null,
+   "wp_best": 49.82,
+   "wp_played": 49.82,
+   "wp_loss": 0.0,
+   "second_gap": 2.76,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 49.8,
+    "wp_after": 49.8
+   },
+   "motifs": [
+    {
+     "type": "pin",
+     "evidence": {
+      "pinned": "f6",
+      "pinned_piece": "Mã",
+      "by": "h4",
+      "behind": "d8",
+      "behind_piece": "Hậu",
+      "relative": true
+     }
+    }
+   ],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -2,
+   "white_mate_after": null
+  },
+  {
+   "ply": 18,
+   "san": "d5",
+   "uci": "d7d5",
+   "side": "black",
+   "fen_before": "r1bq1rk1/pp1p1pp1/2n1pn1p/8/1bP4B/2NQPN2/PP3PPP/R3KB1R b KQ - 1 9",
+   "best_san": "d5",
+   "best_uci": "d7d5",
+   "best_pv_san": [
+    "d5",
+    "a3",
+    "Bxc3+",
+    "Qxc3",
+    "g5",
+    "Bg3",
+    "Ne4",
+    "Qc2",
+    "Qa5+",
+    "Nd2"
+   ],
+   "played_pv": [
+    "d7d5",
+    "a2a3",
+    "b4c3",
+    "d3c3",
+    "g7g5",
+    "h4g3",
+    "f6e4",
+    "c3c2",
+    "d8a5",
+    "f3d2"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "d5",
+     "pv_san": [
+      "d5",
+      "a3",
+      "Bxc3+",
+      "Qxc3",
+      "g5",
+      "Bg3",
+      "Ne4",
+      "Qc2"
+     ],
+     "cp": 7,
+     "mate": null,
+     "wdl_white": [
+      12,
+      966,
+      22
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Qa5",
+     "pv_san": [
+      "Qa5",
+      "Bxf6",
+      "gxf6",
+      "Be2",
+      "b6",
+      "O-O",
+      "Bxc3",
+      "bxc3"
+     ],
+     "cp": 1,
+     "mate": null,
+     "wdl_white": [
+      16,
+      967,
+      17
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Bxc3+",
+     "pv_san": [
+      "Bxc3+",
+      "Qxc3"
+     ],
+     "cp": -22,
+     "mate": null,
+     "wdl_white": [
+      39,
+      955,
+      6
+     ]
+    }
+   ],
+   "depth": 18,
+   "seldepth": 33,
+   "nodes": 2003873,
+   "cp_best_mover": 7,
+   "mate_best_mover": null,
+   "cp_played_mover": 7,
+   "mate_played_mover": null,
+   "wp_best": 50.64,
+   "wp_played": 50.64,
+   "wp_loss": 0.0,
+   "second_gap": 0.55,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 50.6,
+    "wp_after": 50.6
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -7,
+   "white_mate_after": null
+  },
+  {
+   "ply": 19,
+   "san": "Rd1",
+   "uci": "a1d1",
+   "side": "white",
+   "fen_before": "r1bq1rk1/pp3pp1/2n1pn1p/3p4/1bP4B/2NQPN2/PP3PPP/R3KB1R w KQ - 0 10",
+   "best_san": "Rc1",
+   "best_uci": "a1c1",
+   "best_pv_san": [
+    "Rc1",
+    "g5",
+    "Bg3",
+    "Ne4",
+    "Be2",
+    "Qa5",
+    "Nd2",
+    "Bxc3",
+    "bxc3",
+    "Qxa2"
+   ],
+   "played_pv": [
+    "a1d1",
+    "d8a5",
+    "h4f6",
+    "g7f6",
+    "f1e2",
+    "a5a2",
+    "d3d2",
+    "a2a5",
+    "c4d5",
+    "a5d5"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Rc1",
+     "pv_san": [
+      "Rc1",
+      "g5",
+      "Bg3",
+      "Ne4",
+      "Be2",
+      "Qa5",
+      "Nd2",
+      "Bxc3"
+     ],
+     "cp": -2,
+     "mate": null,
+     "wdl_white": [
+      15,
+      968,
+      17
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Qc2",
+     "pv_san": [
+      "Qc2",
+      "Bd7",
+      "Be2",
+      "Bxc3+",
+      "bxc3",
+      "dxc4",
+      "O-O",
+      "Ne7"
+     ],
+     "cp": -6,
+     "mate": null,
+     "wdl_white": [
+      13,
+      967,
+      20
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "a3",
+     "pv_san": [
+      "a3",
+      "Bxc3+"
+     ],
+     "cp": -18,
+     "mate": null,
+     "wdl_white": [
+      8,
+      958,
+      34
+     ]
+    }
+   ],
+   "depth": 17,
+   "seldepth": 32,
+   "nodes": 2003733,
+   "cp_best_mover": -2,
+   "mate_best_mover": null,
+   "cp_played_mover": 0,
+   "mate_played_mover": null,
+   "wp_best": 49.82,
+   "wp_played": 50.0,
+   "wp_loss": 0.0,
+   "second_gap": 0.37,
+   "label": "good",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 49.8,
+    "wp_after": 50.0
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 0,
+   "white_mate_after": null
+  },
+  {
+   "ply": 20,
+   "san": "g5",
+   "uci": "g7g5",
+   "side": "black",
+   "fen_before": "r1bq1rk1/pp3pp1/2n1pn1p/3p4/1bP4B/2NQPN2/PP3PPP/3RKB1R b K - 1 10",
+   "best_san": "Qa5",
+   "best_uci": "d8a5",
+   "best_pv_san": [
+    "Qa5",
+    "Bxf6",
+    "gxf6",
+    "Be2",
+    "Qxa2",
+    "Qd2",
+    "Qa5",
+    "cxd5",
+    "Qxd5",
+    "Nxd5"
+   ],
+   "played_pv": [
+    "g7g5",
+    "h4g3"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Qa5",
+     "pv_san": [
+      "Qa5",
+      "Bxf6",
+      "gxf6",
+      "Be2",
+      "Qxa2",
+      "Qd2",
+      "Qa5",
+      "cxd5"
+     ],
+     "cp": -2,
+     "mate": null,
+     "wdl_white": [
+      18,
+      967,
+      15
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "g5",
+     "pv_san": [
+      "g5",
+      "Bg3"
+     ],
+     "cp": -7,
+     "mate": null,
+     "wdl_white": [
+      21,
+      967,
+      12
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Qe7",
+     "pv_san": [
+      "Qe7",
+      "Qc2",
+      "Rd8",
+      "Be2",
+      "Bxc3+",
+      "bxc3",
+      "dxc4",
+      "Rxd8+"
+     ],
+     "cp": -13,
+     "mate": null,
+     "wdl_white": [
+      27,
+      963,
+      10
+     ]
+    }
+   ],
+   "depth": 19,
+   "seldepth": 29,
+   "nodes": 2000754,
+   "cp_best_mover": -2,
+   "mate_best_mover": null,
+   "cp_played_mover": -7,
+   "mate_played_mover": null,
+   "wp_best": 49.82,
+   "wp_played": 49.36,
+   "wp_loss": 0.46,
+   "second_gap": 0.46,
+   "label": "good",
+   "label_evidence": {
+    "wp_loss": 0.46,
+    "wp_before": 49.8,
+    "wp_after": 49.4
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 7,
+   "white_mate_after": null
+  },
+  {
+   "ply": 21,
+   "san": "Bg3",
+   "uci": "h4g3",
+   "side": "white",
+   "fen_before": "r1bq1rk1/pp3p2/2n1pn1p/3p2p1/1bP4B/2NQPN2/PP3PPP/3RKB1R w K - 0 11",
+   "best_san": "Bg3",
+   "best_uci": "h4g3",
+   "best_pv_san": [
+    "Bg3",
+    "Ne4",
+    "Nd2",
+    "Bxc3",
+    "bxc3",
+    "Qf6",
+    "cxd5",
+    "Nxg3",
+    "hxg3",
+    "exd5"
+   ],
+   "played_pv": [
+    "h4g3",
+    "f6e4",
+    "f3d2",
+    "b4c3",
+    "b2c3",
+    "d8f6",
+    "c4d5",
+    "e4g3",
+    "h2g3",
+    "e6d5"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Bg3",
+     "pv_san": [
+      "Bg3",
+      "Ne4",
+      "Nd2",
+      "Bxc3",
+      "bxc3",
+      "Qf6",
+      "cxd5",
+      "Nxg3"
+     ],
+     "cp": 6,
+     "mate": null,
+     "wdl_white": [
+      21,
+      967,
+      12
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "cxd5",
+     "pv_san": [
+      "cxd5",
+      "Nxd5",
+      "Bg3",
+      "Qa5",
+      "Rc1",
+      "Rd8",
+      "a3",
+      "Bxc3+"
+     ],
+     "cp": -122,
+     "mate": null,
+     "wdl_white": [
+      0,
+      291,
+      709
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Nxg5",
+     "pv_san": [
+      "Nxg5",
+      "hxg5",
+      "Bxg5",
+      "Kg7",
+      "Be2",
+      "Qa5",
+      "O-O",
+      "Bxc3"
+     ],
+     "cp": -164,
+     "mate": null,
+     "wdl_white": [
+      0,
+      67,
+      933
+     ]
+    }
+   ],
+   "depth": 17,
+   "seldepth": 31,
+   "nodes": 2001807,
+   "cp_best_mover": 6,
+   "mate_best_mover": null,
+   "cp_played_mover": 6,
+   "mate_played_mover": null,
+   "wp_best": 50.55,
+   "wp_played": 50.55,
+   "wp_loss": 0.0,
+   "second_gap": 11.6,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 50.6,
+    "wp_after": 50.6
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 6,
+   "white_mate_after": null
+  },
+  {
+   "ply": 22,
+   "san": "Ne4",
+   "uci": "f6e4",
+   "side": "black",
+   "fen_before": "r1bq1rk1/pp3p2/2n1pn1p/3p2p1/1bP5/2NQPNB1/PP3PPP/3RKB1R b K - 1 11",
+   "best_san": "Qa5",
+   "best_uci": "d8a5",
+   "best_pv_san": [
+    "Qa5",
+    "a3",
+    "Bxc3+",
+    "Qxc3",
+    "Qxc3+",
+    "bxc3",
+    "Ne4",
+    "cxd5",
+    "exd5",
+    "Nd4"
+   ],
+   "played_pv": [
+    "f6e4",
+    "f3d2"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Qa5",
+     "pv_san": [
+      "Qa5",
+      "a3",
+      "Bxc3+",
+      "Qxc3",
+      "Qxc3+",
+      "bxc3",
+      "Ne4",
+      "cxd5"
+     ],
+     "cp": 6,
+     "mate": null,
+     "wdl_white": [
+      13,
+      967,
+      20
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Ne4",
+     "pv_san": [
+      "Ne4",
+      "Nd2"
+     ],
+     "cp": -7,
+     "mate": null,
+     "wdl_white": [
+      21,
+      967,
+      12
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Qe7",
+     "pv_san": [
+      "Qe7",
+      "Qc2",
+      "Rd8",
+      "Be2",
+      "Ne4",
+      "O-O",
+      "Bxc3",
+      "bxc3"
+     ],
+     "cp": -28,
+     "mate": null,
+     "wdl_white": [
+      49,
+      946,
+      5
+     ]
+    }
+   ],
+   "depth": 18,
+   "seldepth": 40,
+   "nodes": 2005444,
+   "cp_best_mover": 6,
+   "mate_best_mover": null,
+   "cp_played_mover": -7,
+   "mate_played_mover": null,
+   "wp_best": 50.55,
+   "wp_played": 49.36,
+   "wp_loss": 1.2,
+   "second_gap": 1.2,
+   "label": "good",
+   "label_evidence": {
+    "wp_loss": 1.2,
+    "wp_before": 50.6,
+    "wp_after": 49.4
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 7,
+   "white_mate_after": null
+  },
+  {
+   "ply": 23,
+   "san": "Nd2",
+   "uci": "f3d2",
+   "side": "white",
+   "fen_before": "r1bq1rk1/pp3p2/2n1p2p/3p2p1/1bP1n3/2NQPNB1/PP3PPP/3RKB1R w K - 2 12",
+   "best_san": "Nd2",
+   "best_uci": "f3d2",
+   "best_pv_san": [
+    "Nd2",
+    "Nc5",
+    "Qb1",
+    "f5",
+    "h4",
+    "d4",
+    "exd4",
+    "Qxd4",
+    "hxg5",
+    "hxg5"
+   ],
+   "played_pv": [
+    "f3d2",
+    "e4c5",
+    "d3b1",
+    "f7f5",
+    "h2h4",
+    "d5d4",
+    "e3d4",
+    "d8d4",
+    "h4g5",
+    "h6g5"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Nd2",
+     "pv_san": [
+      "Nd2",
+      "Nc5",
+      "Qb1",
+      "f5",
+      "h4",
+      "d4",
+      "exd4",
+      "Qxd4"
+     ],
+     "cp": 15,
+     "mate": null,
+     "wdl_white": [
+      30,
+      961,
+      9
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Be2",
+     "pv_san": [
+      "Be2",
+      "Bxc3+",
+      "bxc3",
+      "Qa5",
+      "cxd5",
+      "exd5",
+      "Qxd5",
+      "Qxd5"
+     ],
+     "cp": -28,
+     "mate": null,
+     "wdl_white": [
+      5,
+      945,
+      50
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "a3",
+     "pv_san": [
+      "a3"
+     ],
+     "cp": -37,
+     "mate": null,
+     "wdl_white": [
+      4,
+      927,
+      69
+     ]
+    }
+   ],
+   "depth": 17,
+   "seldepth": 41,
+   "nodes": 2002941,
+   "cp_best_mover": 15,
+   "mate_best_mover": null,
+   "cp_played_mover": 15,
+   "mate_played_mover": null,
+   "wp_best": 51.38,
+   "wp_played": 51.38,
+   "wp_loss": 0.0,
+   "second_gap": 3.96,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 51.4,
+    "wp_after": 51.4
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 15,
+   "white_mate_after": null
+  },
+  {
+   "ply": 24,
+   "san": "Nc5",
+   "uci": "e4c5",
+   "side": "black",
+   "fen_before": "r1bq1rk1/pp3p2/2n1p2p/3p2p1/1bP1n3/2NQP1B1/PP1N1PPP/3RKB1R b K - 3 12",
+   "best_san": "Bxc3",
+   "best_uci": "b4c3",
+   "best_pv_san": [
+    "Bxc3",
+    "bxc3",
+    "Qf6",
+    "cxd5",
+    "Nxg3",
+    "hxg3",
+    "exd5",
+    "Qxd5",
+    "Rd8",
+    "Ne4"
+   ],
+   "played_pv": [
+    "e4c5",
+    "d3b1",
+    "d5d4",
+    "e3d4",
+    "d8d4",
+    "f1e2",
+    "d4g7",
+    "e1g1",
+    "f7f5",
+    "g3d6"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Bxc3",
+     "pv_san": [
+      "Bxc3",
+      "bxc3",
+      "Qf6",
+      "cxd5",
+      "Nxg3",
+      "hxg3",
+      "exd5",
+      "Qxd5"
+     ],
+     "cp": -11,
+     "mate": null,
+     "wdl_white": [
+      25,
+      965,
+      10
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Qa5",
+     "pv_san": [
+      "Qa5",
+      "Ncxe4",
+      "dxe4",
+      "Qxe4",
+      "Rd8",
+      "Qc2",
+      "Bxd2+",
+      "Rxd2"
+     ],
+     "cp": -13,
+     "mate": null,
+     "wdl_white": [
+      27,
+      964,
+      9
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Nc5",
+     "pv_san": [
+      "Nc5",
+      "Qb1",
+      "d4",
+      "exd4",
+      "Qxd4",
+      "Be2",
+      "Qg7",
+      "O-O"
+     ],
+     "cp": -21,
+     "mate": null,
+     "wdl_white": [
+      37,
+      956,
+      7
+     ]
+    }
+   ],
+   "depth": 17,
+   "seldepth": 35,
+   "nodes": 2004465,
+   "cp_best_mover": -11,
+   "mate_best_mover": null,
+   "cp_played_mover": -21,
+   "mate_played_mover": null,
+   "wp_best": 48.99,
+   "wp_played": 48.07,
+   "wp_loss": 0.92,
+   "second_gap": 0.18,
+   "label": "good",
+   "label_evidence": {
+    "wp_loss": 0.92,
+    "wp_before": 49.0,
+    "wp_after": 48.1
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 21,
+   "white_mate_after": null
+  },
+  {
+   "ply": 25,
+   "san": "Qc2",
+   "uci": "d3c2",
+   "side": "white",
+   "fen_before": "r1bq1rk1/pp3p2/2n1p2p/2np2p1/1bP5/2NQP1B1/PP1N1PPP/3RKB1R w K - 4 13",
+   "best_san": "Qb1",
+   "best_uci": "d3b1",
+   "best_pv_san": [
+    "Qb1",
+    "d4",
+    "exd4",
+    "Qxd4",
+    "Be2",
+    "Qg7",
+    "O-O",
+    "f5",
+    "Bd6",
+    "Rd8"
+   ],
+   "played_pv": [
+    "d3c2",
+    "d5d4"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Qb1",
+     "pv_san": [
+      "Qb1",
+      "d4",
+      "exd4",
+      "Qxd4",
+      "Be2",
+      "Qg7",
+      "O-O",
+      "f5"
+     ],
+     "cp": 15,
+     "mate": null,
+     "wdl_white": [
+      29,
+      962,
+      9
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Qc2",
+     "pv_san": [
+      "Qc2",
+      "d4"
+     ],
+     "cp": -115,
+     "mate": null,
+     "wdl_white": [
+      0,
+      354,
+      646
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Qe2",
+     "pv_san": [
+      "Qe2",
+      "d4",
+      "Ndb1",
+      "dxc3",
+      "bxc3",
+      "Qa5",
+      "Qc2",
+      "e5"
+     ],
+     "cp": -267,
+     "mate": null,
+     "wdl_white": [
+      0,
+      1,
+      999
+     ]
+    }
+   ],
+   "depth": 15,
+   "seldepth": 31,
+   "nodes": 2002232,
+   "cp_best_mover": 15,
+   "mate_best_mover": null,
+   "cp_played_mover": -115,
+   "mate_played_mover": null,
+   "wp_best": 51.38,
+   "wp_played": 39.57,
+   "wp_loss": 11.81,
+   "second_gap": 11.81,
+   "label": "mistake",
+   "label_evidence": {
+    "wp_loss": 11.81,
+    "wp_before": 51.4,
+    "wp_after": 39.6
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": {
+    "nodes": 15000000,
+    "tier": "critical",
+    "best_san": [
+     "Qb1"
+    ],
+    "cp": 16,
+    "mate": null,
+    "depth": 27,
+    "pv_san": [
+     "Qb1",
+     "f5",
+     "Be2",
+     "d4",
+     "exd4",
+     "Nxd4",
+     "Nf3",
+     "Nxf3+",
+     "Bxf3",
+     "Bxc3+"
+    ]
+   },
+   "white_cp_after": -115,
+   "white_mate_after": null
+  },
+  {
+   "ply": 26,
+   "san": "d4",
+   "uci": "d5d4",
+   "side": "black",
+   "fen_before": "r1bq1rk1/pp3p2/2n1p2p/2np2p1/1bP5/2N1P1B1/PPQN1PPP/3RKB1R b K - 5 13",
+   "best_san": "d4",
+   "best_uci": "d5d4",
+   "best_pv_san": [
+    "d4",
+    "Nf3",
+    "e5",
+    "Nxe5",
+    "Qf6",
+    "exd4",
+    "Bf5",
+    "Qc1",
+    "Rad8",
+    "Nxc6"
+   ],
+   "played_pv": [
+    "d5d4",
+    "d2f3",
+    "e6e5",
+    "f3e5",
+    "d8f6",
+    "e3d4",
+    "c8f5",
+    "c2c1",
+    "a8d8",
+    "e5c6"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "d4",
+     "pv_san": [
+      "d4",
+      "Nf3",
+      "e5",
+      "Nxe5",
+      "Qf6",
+      "exd4",
+      "Bf5",
+      "Qc1"
+     ],
+     "cp": -12,
+     "mate": null,
+     "wdl_white": [
+      26,
+      964,
+      10
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Ba5",
+     "pv_san": [
+      "Ba5",
+      "Nb3",
+      "Bxc3+",
+      "bxc3",
+      "Ne4",
+      "Nd2",
+      "Nxg3",
+      "hxg3"
+     ],
+     "cp": -62,
+     "mate": null,
+     "wdl_white": [
+      175,
+      824,
+      1
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Re8",
+     "pv_san": [
+      "Re8",
+      "h4",
+      "g4",
+      "a3",
+      "Bxc3",
+      "Qxc3",
+      "d4",
+      "exd4"
+     ],
+     "cp": -97,
+     "mate": null,
+     "wdl_white": [
+      471,
+      529,
+      0
+     ]
+    }
+   ],
+   "depth": 17,
+   "seldepth": 47,
+   "nodes": 2000093,
+   "cp_best_mover": -12,
+   "mate_best_mover": null,
+   "cp_played_mover": -12,
+   "mate_played_mover": null,
+   "wp_best": 48.9,
+   "wp_played": 48.9,
+   "wp_loss": 0.0,
+   "second_gap": 4.58,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 48.9,
+    "wp_after": 48.9
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 12,
+   "white_mate_after": null
+  },
+  {
+   "ply": 27,
+   "san": "Nf3",
+   "uci": "d2f3",
+   "side": "white",
+   "fen_before": "r1bq1rk1/pp3p2/2n1p2p/2n3p1/1bPp4/2N1P1B1/PPQN1PPP/3RKB1R w K - 0 14",
+   "best_san": "Nf3",
+   "best_uci": "d2f3",
+   "best_pv_san": [
+    "Nf3",
+    "e5",
+    "Nxe5",
+    "Qf6",
+    "exd4",
+    "Bf5",
+    "Qc1",
+    "Rad8",
+    "Nxc6",
+    "Qxc6"
+   ],
+   "played_pv": [
+    "d2f3",
+    "e6e5",
+    "f3e5",
+    "d8f6",
+    "e3d4",
+    "c8f5",
+    "c2c1",
+    "a8d8",
+    "e5c6",
+    "f6c6"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Nf3",
+     "pv_san": [
+      "Nf3",
+      "e5",
+      "Nxe5",
+      "Qf6",
+      "exd4",
+      "Bf5",
+      "Qc1",
+      "Rad8"
+     ],
+     "cp": 7,
+     "mate": null,
+     "wdl_white": [
+      21,
+      967,
+      12
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "h4",
+     "pv_san": [
+      "h4",
+      "g4",
+      "exd4",
+      "Nxd4",
+      "Qc1",
+      "Qf6",
+      "Nb3",
+      "Ndxb3"
+     ],
+     "cp": -115,
+     "mate": null,
+     "wdl_white": [
+      0,
+      354,
+      646
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "exd4",
+     "pv_san": [
+      "exd4",
+      "Nxd4"
+     ],
+     "cp": -140,
+     "mate": null,
+     "wdl_white": [
+      0,
+      163,
+      837
+     ]
+    }
+   ],
+   "depth": 16,
+   "seldepth": 37,
+   "nodes": 2001693,
+   "cp_best_mover": 7,
+   "mate_best_mover": null,
+   "cp_played_mover": 7,
+   "mate_played_mover": null,
+   "wp_best": 50.64,
+   "wp_played": 50.64,
+   "wp_loss": 0.0,
+   "second_gap": 11.07,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 50.6,
+    "wp_after": 50.6
+   },
+   "motifs": [
+    {
+     "type": "pin",
+     "evidence": {
+      "pinned": "c3",
+      "pinned_piece": "Mã",
+      "by": "b4",
+      "to_king": "e1",
+      "self": true
+     }
+    }
+   ],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 7,
+   "white_mate_after": null
+  },
+  {
+   "ply": 28,
+   "san": "e5",
+   "uci": "e6e5",
+   "side": "black",
+   "fen_before": "r1bq1rk1/pp3p2/2n1p2p/2n3p1/1bPp4/2N1PNB1/PPQ2PPP/3RKB1R b K - 1 14",
+   "best_san": "e5",
+   "best_uci": "e6e5",
+   "best_pv_san": [
+    "e5",
+    "Nxe5",
+    "Qf6",
+    "exd4",
+    "Bf5",
+    "Qc1",
+    "Rad8",
+    "Nxc6",
+    "Qxc6",
+    "f3"
+   ],
+   "played_pv": [
+    "e6e5",
+    "f3e5",
+    "d8f6",
+    "e3d4",
+    "c8f5",
+    "c2c1",
+    "a8d8",
+    "e5c6",
+    "f6c6",
+    "f2f3"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "e5",
+     "pv_san": [
+      "e5",
+      "Nxe5",
+      "Qf6",
+      "exd4",
+      "Bf5",
+      "Qc1",
+      "Rad8",
+      "Nxc6"
+     ],
+     "cp": -7,
+     "mate": null,
+     "wdl_white": [
+      21,
+      967,
+      12
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "f5",
+     "pv_san": [
+      "f5",
+      "Nxd4",
+      "Qf6",
+      "Nxc6",
+      "bxc6",
+      "Bd6",
+      "Rd8",
+      "Rd4"
+     ],
+     "cp": -131,
+     "mate": null,
+     "wdl_white": [
+      782,
+      218,
+      0
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Qa5",
+     "pv_san": [
+      "Qa5",
+      "Nxd4"
+     ],
+     "cp": -137,
+     "mate": null,
+     "wdl_white": [
+      821,
+      179,
+      0
+     ]
+    }
+   ],
+   "depth": 16,
+   "seldepth": 43,
+   "nodes": 2001030,
+   "cp_best_mover": -7,
+   "mate_best_mover": null,
+   "cp_played_mover": -7,
+   "mate_played_mover": null,
+   "wp_best": 49.36,
+   "wp_played": 49.36,
+   "wp_loss": 0.0,
+   "second_gap": 11.19,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 49.4,
+    "wp_after": 49.4
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 7,
+   "white_mate_after": null
+  },
+  {
+   "ply": 29,
+   "san": "Nxe5",
+   "uci": "f3e5",
+   "side": "white",
+   "fen_before": "r1bq1rk1/pp3p2/2n4p/2n1p1p1/1bPp4/2N1PNB1/PPQ2PPP/3RKB1R w K - 0 15",
+   "best_san": "Nxe5",
+   "best_uci": "f3e5",
+   "best_pv_san": [
+    "Nxe5",
+    "Qf6",
+    "exd4",
+    "Bf5",
+    "Qc1",
+    "Rad8",
+    "Nxc6",
+    "Qxc6",
+    "f3",
+    "Rfe8+"
+   ],
+   "played_pv": [
+    "f3e5",
+    "d8f6",
+    "e3d4",
+    "c8f5",
+    "c2c1",
+    "a8d8",
+    "e5c6",
+    "f6c6",
+    "f2f3",
+    "f8e8"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Nxe5",
+     "pv_san": [
+      "Nxe5",
+      "Qf6",
+      "exd4",
+      "Bf5",
+      "Qc1",
+      "Rad8",
+      "Nxc6",
+      "Qxc6"
+     ],
+     "cp": 9,
+     "mate": null,
+     "wdl_white": [
+      23,
+      966,
+      11
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Bxe5",
+     "pv_san": [
+      "Bxe5",
+      "Nxe5",
+      "Nxe5",
+      "Qf6",
+      "exd4",
+      "Bf5",
+      "Qc1",
+      "Ne6"
+     ],
+     "cp": 7,
+     "mate": null,
+     "wdl_white": [
+      21,
+      967,
+      12
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "a3",
+     "pv_san": [
+      "a3",
+      "Qe7"
+     ],
+     "cp": -59,
+     "mate": null,
+     "wdl_white": [
+      1,
+      844,
+      155
+     ]
+    }
+   ],
+   "depth": 17,
+   "seldepth": 46,
+   "nodes": 2001083,
+   "cp_best_mover": 9,
+   "mate_best_mover": null,
+   "cp_played_mover": 9,
+   "mate_played_mover": null,
+   "wp_best": 50.83,
+   "wp_played": 50.83,
+   "wp_loss": 0.0,
+   "second_gap": 0.18,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 50.8,
+    "wp_after": 50.8
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 9,
+   "white_mate_after": null
+  },
+  {
+   "ply": 30,
+   "san": "dxc3",
+   "uci": "d4c3",
+   "side": "black",
+   "fen_before": "r1bq1rk1/pp3p2/2n4p/2n1N1p1/1bPp4/2N1P1B1/PPQ2PPP/3RKB1R b K - 0 15",
+   "best_san": "Qa5",
+   "best_uci": "d8a5",
+   "best_pv_san": [
+    "Qa5",
+    "exd4"
+   ],
+   "played_pv": [
+    "d4c3",
+    "d1d8",
+    "c3b2",
+    "d8d2",
+    "f8d8",
+    "f1d3",
+    "c6e5",
+    "d3h7",
+    "g8f8",
+    "g3e5"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Qa5",
+     "pv_san": [
+      "Qa5",
+      "exd4"
+     ],
+     "cp": 3,
+     "mate": null,
+     "wdl_white": [
+      13,
+      970,
+      17
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Qf6",
+     "pv_san": [
+      "Qf6",
+      "exd4",
+      "Bf5",
+      "Qc1",
+      "Rad8",
+      "Nxc6",
+      "Qxc6",
+      "f3"
+     ],
+     "cp": -10,
+     "mate": null,
+     "wdl_white": [
+      23,
+      967,
+      10
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "dxc3",
+     "pv_san": [
+      "dxc3",
+      "Rxd8",
+      "cxb2+",
+      "Rd2",
+      "Rd8",
+      "Bd3",
+      "Nxe5",
+      "Bh7+"
+     ],
+     "cp": -11,
+     "mate": null,
+     "wdl_white": [
+      24,
+      967,
+      9
+     ]
+    }
+   ],
+   "depth": 15,
+   "seldepth": 37,
+   "nodes": 2000596,
+   "cp_best_mover": 3,
+   "mate_best_mover": null,
+   "cp_played_mover": -11,
+   "mate_played_mover": null,
+   "wp_best": 50.28,
+   "wp_played": 48.99,
+   "wp_loss": 1.29,
+   "second_gap": 1.2,
+   "label": "good",
+   "label_evidence": {
+    "wp_loss": 1.29,
+    "wp_before": 50.3,
+    "wp_after": 49.0
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": 11,
+   "white_mate_after": null
+  },
+  {
+   "ply": 31,
+   "san": "Rxd8",
+   "uci": "d1d8",
+   "side": "white",
+   "fen_before": "r1bq1rk1/pp3p2/2n4p/2n1N1p1/1bP5/2p1P1B1/PPQ2PPP/3RKB1R w K - 0 16",
+   "best_san": "Rxd8",
+   "best_uci": "d1d8",
+   "best_pv_san": [
+    "Rxd8",
+    "cxb2+",
+    "Rd2",
+    "Rd8",
+    "Bd3",
+    "Nxe5",
+    "Bh7+",
+    "Kf8",
+    "Bxe5",
+    "Rxd2"
+   ],
+   "played_pv": [
+    "d1d8",
+    "c3b2",
+    "d8d2",
+    "f8d8",
+    "f1d3",
+    "c6e5",
+    "d3h7",
+    "g8f8",
+    "g3e5",
+    "d8d2"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Rxd8",
+     "pv_san": [
+      "Rxd8",
+      "cxb2+",
+      "Rd2",
+      "Rd8",
+      "Bd3",
+      "Nxe5",
+      "Bh7+",
+      "Kf8"
+     ],
+     "cp": 18,
+     "mate": null,
+     "wdl_white": [
+      28,
+      966,
+      6
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "bxc3",
+     "pv_san": [
+      "bxc3",
+      "Qa5"
+     ],
+     "cp": -411,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Bd3",
+     "pv_san": [
+      "Bd3",
+      "cxb2+",
+      "Ke2",
+      "Nxd3",
+      "Rxd3",
+      "Qf6",
+      "Qxb2",
+      "Be7"
+     ],
+     "cp": -679,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 16,
+   "seldepth": 42,
+   "nodes": 2003829,
+   "cp_best_mover": 18,
+   "mate_best_mover": null,
+   "cp_played_mover": 18,
+   "mate_played_mover": null,
+   "wp_best": 51.66,
+   "wp_played": 51.66,
+   "wp_loss": 0.0,
+   "second_gap": 33.61,
+   "label": "great",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 51.7,
+    "wp_after": 51.7,
+    "rule": "second-best line loses >= 15.0 win% points"
+   },
+   "motifs": [
+    {
+     "type": "pin",
+     "evidence": {
+      "pinned": "f8",
+      "pinned_piece": "Xe",
+      "by": "d8",
+      "to_king": "g8"
+     }
+    },
+    {
+     "type": "pin",
+     "evidence": {
+      "pinned": "c8",
+      "pinned_piece": "Tượng",
+      "by": "d8",
+      "behind": "a8",
+      "behind_piece": "Xe",
+      "relative": true
+     }
+    }
+   ],
+   "hanging_after": [],
+   "deep": {
+    "nodes": 40000000,
+    "tier": "decisive",
+    "best_san": [
+     "Rxd8"
+    ],
+    "cp": 6,
+    "mate": null,
+    "depth": 23,
+    "pv_san": [
+     "Rxd8",
+     "cxb2+",
+     "Rd2",
+     "Rd8",
+     "Bd3",
+     "Nxe5",
+     "Bh7+",
+     "Kf8",
+     "Bxe5",
+     "Rxd2"
+    ]
+   },
+   "white_cp_after": 18,
+   "white_mate_after": null
+  },
+  {
+   "ply": 32,
+   "san": "cxb2+",
+   "uci": "c3b2",
+   "side": "black",
+   "fen_before": "r1bR1rk1/pp3p2/2n4p/2n1N1p1/1bP5/2p1P1B1/PPQ2PPP/4KB1R b K - 0 16",
+   "best_san": "cxb2+",
+   "best_uci": "c3b2",
+   "best_pv_san": [
+    "cxb2+",
+    "Rd2",
+    "Rd8",
+    "Bd3",
+    "Nxe5",
+    "Bh7+",
+    "Kf8",
+    "Bxe5",
+    "Rxd2",
+    "Qxd2"
+   ],
+   "played_pv": [
+    "c3b2",
+    "d8d2",
+    "f8d8",
+    "f1d3",
+    "c6e5",
+    "d3h7",
+    "g8f8",
+    "g3e5",
+    "d8d2",
+    "c2d2"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "cxb2+",
+     "pv_san": [
+      "cxb2+",
+      "Rd2",
+      "Rd8",
+      "Bd3",
+      "Nxe5",
+      "Bh7+",
+      "Kf8",
+      "Bxe5"
+     ],
+     "cp": -6,
+     "mate": null,
+     "wdl_white": [
+      10,
+      984,
+      6
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Bf5",
+     "pv_san": [
+      "Bf5",
+      "Rxf8+"
+     ],
+     "cp": -490,
+     "mate": null,
+     "wdl_white": [
+      1000,
+      0,
+      0
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Nxd8",
+     "pv_san": [
+      "Nxd8",
+      "bxc3",
+      "Bf5",
+      "Qxf5",
+      "Bxc3+",
+      "Ke2",
+      "Nde6",
+      "Qc2"
+     ],
+     "cp": -509,
+     "mate": null,
+     "wdl_white": [
+      1000,
+      0,
+      0
+     ]
+    }
+   ],
+   "depth": 14,
+   "seldepth": 24,
+   "nodes": 2001386,
+   "cp_best_mover": -6,
+   "mate_best_mover": null,
+   "cp_played_mover": -6,
+   "mate_played_mover": null,
+   "wp_best": 49.45,
+   "wp_played": 49.45,
+   "wp_loss": 0.0,
+   "second_gap": 35.31,
+   "label": "great",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 49.4,
+    "wp_after": 49.4,
+    "rule": "second-best line loses >= 15.0 win% points"
+   },
+   "motifs": [
+    {
+     "type": "discovered_check",
+     "evidence": {
+      "revealed": [
+       "b4"
+      ],
+      "moved_from": "c3",
+      "king": "e1"
+     }
+    }
+   ],
+   "hanging_after": [],
+   "deep": {
+    "nodes": 40000000,
+    "tier": "decisive",
+    "best_san": [
+     "cxb2+"
+    ],
+    "cp": -14,
+    "mate": null,
+    "depth": 22,
+    "pv_san": [
+     "cxb2+",
+     "Rd2",
+     "Rd8",
+     "Nf3",
+     "Bg4",
+     "Qxb2",
+     "Bxf3",
+     "gxf3",
+     "Rxd2",
+     "Qxd2"
+    ]
+   },
+   "white_cp_after": 6,
+   "white_mate_after": null
+  },
+  {
+   "ply": 33,
+   "san": "Ke2",
+   "uci": "e1e2",
+   "side": "white",
+   "fen_before": "r1bR1rk1/pp3p2/2n4p/2n1N1p1/1bP5/4P1B1/PpQ2PPP/4KB1R w K - 0 17",
+   "best_san": "Rd2",
+   "best_uci": "d8d2",
+   "best_pv_san": [
+    "Rd2",
+    "Rd8",
+    "Nf3",
+    "Bg4",
+    "Qxb2",
+    "Bxf3",
+    "gxf3",
+    "Rxd2",
+    "Qxd2",
+    "Rd8"
+   ],
+   "played_pv": [
+    "e1e2",
+    "f8d8"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Rd2",
+     "pv_san": [
+      "Rd2",
+      "Rd8",
+      "Nf3",
+      "Bg4",
+      "Qxb2",
+      "Bxf3",
+      "gxf3",
+      "Rxd2"
+     ],
+     "cp": 27,
+     "mate": null,
+     "wdl_white": [
+      28,
+      970,
+      2
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Ke2",
+     "pv_san": [
+      "Ke2",
+      "Rxd8"
+     ],
+     "cp": -396,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Kd1",
+     "pv_san": [
+      "Kd1",
+      "Rxd8+",
+      "Nd3",
+      "Na4",
+      "a3",
+      "Ba5",
+      "Be2",
+      "Bf5"
+     ],
+     "cp": -764,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 13,
+   "seldepth": 32,
+   "nodes": 2000212,
+   "cp_best_mover": 27,
+   "mate_best_mover": null,
+   "cp_played_mover": -396,
+   "mate_played_mover": null,
+   "wp_best": 52.48,
+   "wp_played": 18.88,
+   "wp_loss": 31.58,
+   "second_gap": 33.61,
+   "label": "blunder",
+   "label_evidence": {
+    "wp_loss": 31.58,
+    "wp_before": 52.5,
+    "wp_after": 18.9
+   },
+   "motifs": [],
+   "hanging_after": [
+    {
+     "square": "d8",
+     "piece": "Xe",
+     "loss": 5
+    }
+   ],
+   "deep": {
+    "nodes": 40000000,
+    "tier": "decisive",
+    "best_san": [
+     "Rd2"
+    ],
+    "cp": 5,
+    "mate": null,
+    "depth": 21,
+    "pv_san": [
+     "Rd2",
+     "Rd8",
+     "Nf3",
+     "Bg4",
+     "Qxb2",
+     "Bxf3",
+     "gxf3",
+     "Rxd2",
+     "Qxd2",
+     "Bxd2+"
+    ]
+   },
+   "white_cp_after": -396,
+   "white_mate_after": null
+  },
+  {
+   "ply": 34,
+   "san": "Rxd8",
+   "uci": "f8d8",
+   "side": "black",
+   "fen_before": "r1bR1rk1/pp3p2/2n4p/2n1N1p1/1bP5/4P1B1/PpQ1KPPP/5B1R b - - 1 17",
+   "best_san": "Rxd8",
+   "best_uci": "f8d8",
+   "best_pv_san": [
+    "Rxd8",
+    "Qxb2",
+    "Na4",
+    "Nxc6",
+    "Nxb2",
+    "Nxd8",
+    "Ba5",
+    "Be5",
+    "Nxc4",
+    "Bf6"
+   ],
+   "played_pv": [
+    "f8d8",
+    "c2b2",
+    "c5a4",
+    "e5c6",
+    "a4b2",
+    "c6d8",
+    "b4a5",
+    "g3e5",
+    "b2c4",
+    "e5f6"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Rxd8",
+     "pv_san": [
+      "Rxd8",
+      "Qxb2",
+      "Na4",
+      "Nxc6",
+      "Nxb2",
+      "Nxd8",
+      "Ba5",
+      "Be5"
+     ],
+     "cp": 543,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Nxd8",
+     "pv_san": [
+      "Nxd8",
+      "Qxb2",
+      "a5",
+      "f3",
+      "Bf5",
+      "e4",
+      "Na4",
+      "Qc2"
+     ],
+     "cp": -268,
+     "mate": null,
+     "wdl_white": [
+      1000,
+      0,
+      0
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Na4",
+     "pv_san": [
+      "Na4",
+      "Rxf8+"
+     ],
+     "cp": -305,
+     "mate": null,
+     "wdl_white": [
+      1000,
+      0,
+      0
+     ]
+    }
+   ],
+   "depth": 14,
+   "seldepth": 48,
+   "nodes": 2000409,
+   "cp_best_mover": 543,
+   "mate_best_mover": null,
+   "cp_played_mover": 543,
+   "mate_played_mover": null,
+   "wp_best": 88.07,
+   "wp_played": 88.07,
+   "wp_loss": 0.0,
+   "second_gap": 60.92,
+   "label": "great",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 88.1,
+    "wp_after": 88.1,
+    "rule": "second-best line loses >= 15.0 win% points"
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": {
+    "nodes": 40000000,
+    "tier": "decisive",
+    "best_san": [
+     "Rxd8"
+    ],
+    "cp": 550,
+    "mate": null,
+    "depth": 20,
+    "pv_san": [
+     "Rxd8",
+     "Qxb2",
+     "Na4",
+     "Nxc6",
+     "Nxb2",
+     "Nxd8",
+     "Ba5",
+     "Be5",
+     "Nxc4",
+     "Bf6"
+    ]
+   },
+   "white_cp_after": -543,
+   "white_mate_after": null
+  },
+  {
+   "ply": 35,
+   "san": "Qxb2",
+   "uci": "c2b2",
+   "side": "white",
+   "fen_before": "r1br2k1/pp3p2/2n4p/2n1N1p1/1bP5/4P1B1/PpQ1KPPP/5B1R w - - 0 18",
+   "best_san": "Qxb2",
+   "best_uci": "c2b2",
+   "best_pv_san": [
+    "Qxb2",
+    "Na4",
+    "Nxc6",
+    "Nxb2",
+    "Nxd8",
+    "Ba5",
+    "Be5",
+    "Nxc4",
+    "Bf6",
+    "Nd6"
+   ],
+   "played_pv": [
+    "c2b2",
+    "c5a4",
+    "e5c6",
+    "a4b2",
+    "c6d8",
+    "b4a5",
+    "g3e5",
+    "b2c4",
+    "e5f6",
+    "c4d6"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Qxb2",
+     "pv_san": [
+      "Qxb2",
+      "Na4",
+      "Nxc6",
+      "Nxb2",
+      "Nxd8",
+      "Ba5",
+      "Be5",
+      "Nxc4"
+     ],
+     "cp": -545,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Qb1",
+     "pv_san": [
+      "Qb1",
+      "Bc3",
+      "f4",
+      "Nxe5",
+      "fxe5",
+      "Bg4+",
+      "Kf2"
+     ],
+     "cp": -671,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Kf3",
+     "pv_san": [
+      "Kf3",
+      "Rd2",
+      "Qb1",
+      "Bc3",
+      "Nxc6",
+      "bxc6",
+      "Bc7",
+      "Be6"
+     ],
+     "cp": -714,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 12,
+   "seldepth": 58,
+   "nodes": 2005225,
+   "cp_best_mover": -545,
+   "mate_best_mover": null,
+   "cp_played_mover": -545,
+   "mate_played_mover": null,
+   "wp_best": 11.85,
+   "wp_played": 11.85,
+   "wp_loss": 0.0,
+   "second_gap": 4.06,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 11.8,
+    "wp_after": 11.8
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -545,
+   "white_mate_after": null
+  },
+  {
+   "ply": 36,
+   "san": "Na4",
+   "uci": "c5a4",
+   "side": "black",
+   "fen_before": "r1br2k1/pp3p2/2n4p/2n1N1p1/1bP5/4P1B1/PQ2KPPP/5B1R b - - 0 18",
+   "best_san": "Na4",
+   "best_uci": "c5a4",
+   "best_pv_san": [
+    "Na4",
+    "Nxc6",
+    "Nxb2",
+    "Nxd8",
+    "Ba5",
+    "Be5",
+    "Nxc4",
+    "Bf6",
+    "Nd6",
+    "Be7"
+   ],
+   "played_pv": [
+    "c5a4",
+    "e5c6",
+    "a4b2",
+    "c6d8",
+    "b4a5",
+    "g3e5",
+    "b2c4",
+    "e5f6",
+    "c4d6",
+    "f6e7"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Na4",
+     "pv_san": [
+      "Na4",
+      "Nxc6",
+      "Nxb2",
+      "Nxd8",
+      "Ba5",
+      "Be5",
+      "Nxc4",
+      "Bf6"
+     ],
+     "cp": 541,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "a5",
+     "pv_san": [
+      "a5",
+      "Qc2",
+      "Be6",
+      "Nxc6",
+      "bxc6",
+      "f3",
+      "Rd3",
+      "Be1"
+     ],
+     "cp": 138,
+     "mate": null,
+     "wdl_white": [
+      0,
+      128,
+      872
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Ba5",
+     "pv_san": [
+      "Ba5",
+      "f3",
+      "Bf5",
+      "Nxc6",
+      "bxc6",
+      "h4",
+      "g4",
+      "Qc1"
+     ],
+     "cp": 70,
+     "mate": null,
+     "wdl_white": [
+      0,
+      820,
+      180
+     ]
+    }
+   ],
+   "depth": 16,
+   "seldepth": 54,
+   "nodes": 2008733,
+   "cp_best_mover": 541,
+   "mate_best_mover": null,
+   "cp_played_mover": 541,
+   "mate_played_mover": null,
+   "wp_best": 88.0,
+   "wp_played": 88.0,
+   "wp_loss": 0.0,
+   "second_gap": 25.56,
+   "label": "great",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 88.0,
+    "wp_after": 88.0,
+    "rule": "second-best line loses >= 15.0 win% points"
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": {
+    "nodes": 40000000,
+    "tier": "decisive",
+    "best_san": [
+     "Na4"
+    ],
+    "cp": 549,
+    "mate": null,
+    "depth": 18,
+    "pv_san": [
+     "Na4",
+     "Nxc6",
+     "Nxb2",
+     "Nxd8",
+     "Ba5",
+     "Be5",
+     "Nxc4",
+     "Bf6",
+     "Nd6",
+     "Be7"
+    ]
+   },
+   "white_cp_after": -541,
+   "white_mate_after": null
+  },
+  {
+   "ply": 37,
+   "san": "Qc2",
+   "uci": "b2c2",
+   "side": "white",
+   "fen_before": "r1br2k1/pp3p2/2n4p/4N1p1/nbP5/4P1B1/PQ2KPPP/5B1R w - - 1 19",
+   "best_san": "Qc2",
+   "best_uci": "b2c2",
+   "best_pv_san": [
+    "Qc2",
+    "Nc3+",
+    "Kf3",
+    "h5",
+    "h3",
+    "Rd4",
+    "e4",
+    "Rxe4",
+    "Qxe4",
+    "Nxe4"
+   ],
+   "played_pv": [
+    "b2c2",
+    "a4c3",
+    "e2f3",
+    "h6h5",
+    "h2h3",
+    "d8d4",
+    "e3e4",
+    "d4e4",
+    "c2e4",
+    "c3e4"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Qc2",
+     "pv_san": [
+      "Qc2",
+      "Nc3+",
+      "Kf3",
+      "h5",
+      "h3",
+      "Rd4",
+      "e4",
+      "Rxe4"
+     ],
+     "cp": -521,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Nxc6",
+     "pv_san": [
+      "Nxc6",
+      "Nxb2",
+      "Nxd8",
+      "Ba5",
+      "Be5",
+      "Nxc4",
+      "Bf6",
+      "Nd6"
+     ],
+     "cp": -534,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Qb3",
+     "pv_san": [
+      "Qb3",
+      "Nc3+",
+      "Kf3",
+      "h5",
+      "h3",
+      "Bf5",
+      "Bf4",
+      "Ne4"
+     ],
+     "cp": -557,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 11,
+   "seldepth": 33,
+   "nodes": 2000284,
+   "cp_best_mover": -521,
+   "mate_best_mover": null,
+   "cp_played_mover": -521,
+   "mate_played_mover": null,
+   "wp_best": 12.8,
+   "wp_played": 12.8,
+   "wp_loss": 0.0,
+   "second_gap": 0.52,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 12.8,
+    "wp_after": 12.8
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -521,
+   "white_mate_after": null
+  },
+  {
+   "ply": 38,
+   "san": "Nc3+",
+   "uci": "a4c3",
+   "side": "black",
+   "fen_before": "r1br2k1/pp3p2/2n4p/4N1p1/nbP5/4P1B1/P1Q1KPPP/5B1R b - - 2 19",
+   "best_san": "Nc3+",
+   "best_uci": "a4c3",
+   "best_pv_san": [
+    "Nc3+",
+    "Kf3",
+    "h5",
+    "h3",
+    "Rd4",
+    "e4",
+    "Rxe4",
+    "Qxe4",
+    "Nxe4",
+    "Kxe4"
+   ],
+   "played_pv": [
+    "a4c3",
+    "e2f3",
+    "h6h5",
+    "h2h3",
+    "d8d4",
+    "e3e4",
+    "d4e4",
+    "c2e4",
+    "c3e4",
+    "f3e4"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Nc3+",
+     "pv_san": [
+      "Nc3+",
+      "Kf3",
+      "h5",
+      "h3",
+      "Rd4",
+      "e4",
+      "Rxe4",
+      "Qxe4"
+     ],
+     "cp": 570,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "g4",
+     "pv_san": [
+      "g4",
+      "Nxc6",
+      "bxc6",
+      "Be5",
+      "Bf5",
+      "e4",
+      "Rd2+",
+      "Qxd2"
+     ],
+     "cp": 9,
+     "mate": null,
+     "wdl_white": [
+      4,
+      986,
+      10
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Nc5",
+     "pv_san": [
+      "Nc5",
+      "Nxc6",
+      "bxc6",
+      "Bc7",
+      "Rd3",
+      "Kf3",
+      "Rd2",
+      "Qb1"
+     ],
+     "cp": 2,
+     "mate": null,
+     "wdl_white": [
+      6,
+      987,
+      7
+     ]
+    }
+   ],
+   "depth": 12,
+   "seldepth": 49,
+   "nodes": 2001544,
+   "cp_best_mover": 570,
+   "mate_best_mover": null,
+   "cp_played_mover": 570,
+   "mate_played_mover": null,
+   "wp_best": 89.08,
+   "wp_played": 89.08,
+   "wp_loss": 0.0,
+   "second_gap": 38.25,
+   "label": "great",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 89.1,
+    "wp_after": 89.1,
+    "rule": "second-best line loses >= 15.0 win% points"
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": {
+    "nodes": 40000000,
+    "tier": "decisive",
+    "best_san": [
+     "Nc3+"
+    ],
+    "cp": 626,
+    "mate": null,
+    "depth": 19,
+    "pv_san": [
+     "Nc3+",
+     "Kf3",
+     "h5",
+     "h3",
+     "Rd4",
+     "e4",
+     "Rxe4",
+     "Qxe4",
+     "Nxe4",
+     "Kxe4"
+    ]
+   },
+   "white_cp_after": -570,
+   "white_mate_after": null
+  },
+  {
+   "ply": 39,
+   "san": "Kf3",
+   "uci": "e2f3",
+   "side": "white",
+   "fen_before": "r1br2k1/pp3p2/2n4p/4N1p1/1bP5/2n1P1B1/P1Q1KPPP/5B1R w - - 3 20",
+   "best_san": "Kf3",
+   "best_uci": "e2f3",
+   "best_pv_san": [
+    "Kf3",
+    "h5",
+    "h3",
+    "Rd4",
+    "e4",
+    "Rxe4",
+    "Qxe4",
+    "Nxe4",
+    "Kxe4",
+    "f5+"
+   ],
+   "played_pv": [
+    "e2f3",
+    "h6h5",
+    "h2h3",
+    "d8d4",
+    "e3e4",
+    "d4e4",
+    "c2e4",
+    "c3e4",
+    "f3e4",
+    "f7f5"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Kf3",
+     "pv_san": [
+      "Kf3",
+      "h5",
+      "h3",
+      "Rd4",
+      "e4",
+      "Rxe4",
+      "Qxe4",
+      "Nxe4"
+     ],
+     "cp": -592,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Ke1",
+     "pv_san": [
+      "Ke1",
+      "Ne4+",
+      "Ke2",
+      "Nxe5",
+      "Bxe5",
+      "Rd2+",
+      "Qxd2",
+      "Nxd2"
+     ],
+     "cp": -699,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Qxc3",
+     "pv_san": [
+      "Qxc3",
+      "Bxc3",
+      "f4",
+      "Rd2+",
+      "Kf3",
+      "Rxa2",
+      "Bd3",
+      "h5"
+     ],
+     "cp": -878,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 14,
+   "seldepth": 29,
+   "nodes": 2001016,
+   "cp_best_mover": -592,
+   "mate_best_mover": null,
+   "cp_played_mover": -592,
+   "mate_played_mover": null,
+   "wp_best": 10.16,
+   "wp_played": 10.16,
+   "wp_loss": 0.0,
+   "second_gap": 3.07,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 10.2,
+    "wp_after": 10.2
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -592,
+   "white_mate_after": null
+  },
+  {
+   "ply": 40,
+   "san": "Rd4",
+   "uci": "d8d4",
+   "side": "black",
+   "fen_before": "r1br2k1/pp3p2/2n4p/4N1p1/1bP5/2n1PKB1/P1Q2PPP/5B1R b - - 4 20",
+   "best_san": "h5",
+   "best_uci": "h6h5",
+   "best_pv_san": [
+    "h5",
+    "h3",
+    "Rd4",
+    "e4",
+    "Rxe4",
+    "Qxe4",
+    "Nxe4",
+    "Kxe4",
+    "f5+",
+    "Kf3"
+   ],
+   "played_pv": [
+    "d8d4",
+    "h2h3",
+    "h6h5",
+    "e3e4",
+    "d4e4",
+    "c2e4",
+    "c3e4",
+    "f3e4",
+    "f7f5",
+    "e4f3"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "h5",
+     "pv_san": [
+      "h5",
+      "h3",
+      "Rd4",
+      "e4",
+      "Rxe4",
+      "Qxe4",
+      "Nxe4",
+      "Kxe4"
+     ],
+     "cp": 606,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Rd4",
+     "pv_san": [
+      "Rd4",
+      "h3",
+      "h5",
+      "e4",
+      "Rxe4",
+      "Qxe4",
+      "Nxe4",
+      "Kxe4"
+     ],
+     "cp": 536,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Rd6",
+     "pv_san": [
+      "Rd6",
+      "Nxc6",
+      "Rf6+",
+      "Bf4",
+      "bxc6",
+      "g4",
+      "gxf4",
+      "exf4"
+     ],
+     "cp": 251,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 12,
+   "seldepth": 49,
+   "nodes": 2009445,
+   "cp_best_mover": 606,
+   "mate_best_mover": null,
+   "cp_played_mover": 536,
+   "mate_played_mover": null,
+   "wp_best": 90.3,
+   "wp_played": 87.8,
+   "wp_loss": 1.87,
+   "second_gap": 2.5,
+   "label": "brilliant",
+   "label_evidence": {
+    "wp_loss": 1.87,
+    "wp_before": 90.3,
+    "wp_after": 87.8,
+    "rule": "sacrifice that is (near-)best and keeps >=50% win chance"
+   },
+   "motifs": [
+    {
+     "type": "sacrifice",
+     "evidence": {
+      "square": "d4",
+      "piece": "Xe",
+      "material_offered": 4,
+      "captured_now": 0
+     }
+    }
+   ],
+   "hanging_after": [],
+   "deep": {
+    "nodes": 15000000,
+    "tier": "critical",
+    "best_san": [
+     "h5"
+    ],
+    "cp": 587,
+    "mate": null,
+    "depth": 16,
+    "pv_san": [
+     "h5",
+     "h3",
+     "Rd4",
+     "e4",
+     "Rxe4",
+     "Qxe4",
+     "Nxe4",
+     "Kxe4",
+     "f5+",
+     "Kf3"
+    ]
+   },
+   "white_cp_after": -536,
+   "white_mate_after": null
+  },
+  {
+   "ply": 41,
+   "san": "h3",
+   "uci": "h2h3",
+   "side": "white",
+   "fen_before": "r1b3k1/pp3p2/2n4p/4N1p1/1bPr4/2n1PKB1/P1Q2PPP/5B1R w - - 5 21",
+   "best_san": "Qxc3",
+   "best_uci": "c2c3",
+   "best_pv_san": [
+    "Qxc3",
+    "Bxc3",
+    "exd4",
+    "Nxd4+",
+    "Ke3",
+    "f6",
+    "Nf3",
+    "Bf5",
+    "Nxd4",
+    "Re8+"
+   ],
+   "played_pv": [
+    "h2h3",
+    "h6h5",
+    "e3e4",
+    "d4e4",
+    "c2e4",
+    "c3e4",
+    "f3e4",
+    "f7f5",
+    "e4f3",
+    "c6d4"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Qxc3",
+     "pv_san": [
+      "Qxc3",
+      "Bxc3",
+      "exd4",
+      "Nxd4+",
+      "Ke3",
+      "f6",
+      "Nf3",
+      "Bf5"
+     ],
+     "cp": -538,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "e4",
+     "pv_san": [
+      "e4",
+      "Rxe4",
+      "Qxe4",
+      "Nxe4",
+      "Kxe4",
+      "f5+",
+      "Kd5"
+     ],
+     "cp": -586,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "h3",
+     "pv_san": [
+      "h3",
+      "h5",
+      "e4",
+      "Rxe4",
+      "Qxe4",
+      "Nxe4",
+      "Kxe4",
+      "f5+"
+     ],
+     "cp": -610,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 8,
+   "seldepth": 26,
+   "nodes": 2002966,
+   "cp_best_mover": -538,
+   "mate_best_mover": null,
+   "cp_played_mover": -610,
+   "mate_played_mover": null,
+   "wp_best": 12.12,
+   "wp_played": 9.57,
+   "wp_loss": 2.55,
+   "second_gap": 1.76,
+   "label": "good",
+   "label_evidence": {
+    "wp_loss": 2.55,
+    "wp_before": 12.1,
+    "wp_after": 9.6
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -610,
+   "white_mate_after": null
+  },
+  {
+   "ply": 42,
+   "san": "h5",
+   "uci": "h6h5",
+   "side": "black",
+   "fen_before": "r1b3k1/pp3p2/2n4p/4N1p1/1bPr4/2n1PKBP/P1Q2PP1/5B1R b - - 0 21",
+   "best_san": "h5",
+   "best_uci": "h6h5",
+   "best_pv_san": [
+    "h5",
+    "e4",
+    "Rxe4",
+    "Qxe4",
+    "Nxe4",
+    "Kxe4",
+    "f5+",
+    "Kf3",
+    "Nd4+",
+    "Ke3"
+   ],
+   "played_pv": [
+    "h6h5",
+    "e3e4",
+    "d4e4",
+    "c2e4",
+    "c3e4",
+    "f3e4",
+    "f7f5",
+    "e4f3",
+    "c6d4",
+    "f3e3"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "h5",
+     "pv_san": [
+      "h5",
+      "e4",
+      "Rxe4",
+      "Qxe4",
+      "Nxe4",
+      "Kxe4",
+      "f5+",
+      "Kf3"
+     ],
+     "cp": 621,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "b6",
+     "pv_san": [
+      "b6",
+      "Qc1",
+      "Rd1",
+      "Qb2",
+      "Bb7",
+      "Kg4",
+      "Rb1",
+      "Qc2"
+     ],
+     "cp": 228,
+     "mate": null,
+     "wdl_white": [
+      0,
+      2,
+      998
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Re4",
+     "pv_san": [
+      "Re4",
+      "Ng4",
+      "f5",
+      "Nxh6+",
+      "Kg7",
+      "Bc7",
+      "Be6",
+      "Bd3"
+     ],
+     "cp": 37,
+     "mate": null,
+     "wdl_white": [
+      1,
+      960,
+      39
+     ]
+    }
+   ],
+   "depth": 14,
+   "seldepth": 36,
+   "nodes": 2000303,
+   "cp_best_mover": 621,
+   "mate_best_mover": null,
+   "cp_played_mover": 621,
+   "mate_played_mover": null,
+   "wp_best": 90.78,
+   "wp_played": 90.78,
+   "wp_loss": 0.0,
+   "second_gap": 20.94,
+   "label": "great",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 90.8,
+    "wp_after": 90.8,
+    "rule": "second-best line loses >= 15.0 win% points"
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": {
+    "nodes": 40000000,
+    "tier": "decisive",
+    "best_san": [
+     "h5"
+    ],
+    "cp": 622,
+    "mate": null,
+    "depth": 18,
+    "pv_san": [
+     "h5",
+     "e4",
+     "Rxe4",
+     "Qxe4",
+     "Nxe4",
+     "Kxe4",
+     "f5+",
+     "Kd5",
+     "Ne7+",
+     "Kd4"
+    ]
+   },
+   "white_cp_after": -621,
+   "white_mate_after": null
+  },
+  {
+   "ply": 43,
+   "san": "Bh2",
+   "uci": "g3h2",
+   "side": "white",
+   "fen_before": "r1b3k1/pp3p2/2n5/4N1pp/1bPr4/2n1PKBP/P1Q2PP1/5B1R w - - 0 22",
+   "best_san": "Bf4",
+   "best_uci": "g3f4",
+   "best_pv_san": [
+    "Bf4",
+    "Rxf4+",
+    "Kg3",
+    "Bf5",
+    "Bd3",
+    "Ne4+",
+    "Bxe4",
+    "Rxe4",
+    "Nd7",
+    "Bd6+"
+   ],
+   "played_pv": [
+    "g3h2",
+    "g5g4",
+    "f3g3",
+    "d4d2",
+    "c2b3",
+    "c3e4",
+    "g3h4"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Bf4",
+     "pv_san": [
+      "Bf4",
+      "Rxf4+",
+      "Kg3",
+      "Bf5",
+      "Bd3",
+      "Ne4+",
+      "Bxe4",
+      "Rxe4"
+     ],
+     "cp": -595,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "e4",
+     "pv_san": [
+      "e4",
+      "Rxe4",
+      "Qxe4",
+      "Nxe4",
+      "Kxe4",
+      "f5+",
+      "Kf3",
+      "Nd4+"
+     ],
+     "cp": -635,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Bh2",
+     "pv_san": [
+      "Bh2",
+      "g4+",
+      "Kg3",
+      "Rd2",
+      "Qb3",
+      "Ne4+",
+      "Kh4"
+     ],
+     "cp": -557,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 10,
+   "seldepth": 33,
+   "nodes": 2010249,
+   "cp_best_mover": -595,
+   "mate_best_mover": null,
+   "cp_played_mover": -557,
+   "mate_played_mover": null,
+   "wp_best": 10.06,
+   "wp_played": 11.4,
+   "wp_loss": 0.0,
+   "second_gap": 1.26,
+   "label": "good",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 10.1,
+    "wp_after": 11.4
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -557,
+   "white_mate_after": null
+  },
+  {
+   "ply": 44,
+   "san": "g4+",
+   "uci": "g5g4",
+   "side": "black",
+   "fen_before": "r1b3k1/pp3p2/2n5/4N1pp/1bPr4/2n1PK1P/P1Q2PPB/5B1R b - - 1 22",
+   "best_san": "g4+",
+   "best_uci": "g5g4",
+   "best_pv_san": [
+    "g4+",
+    "Kg3",
+    "Rd2",
+    "Qxd2",
+    "Ne4+",
+    "Kh4",
+    "Bxd2",
+    "Nxc6",
+    "bxc6",
+    "Be2"
+   ],
+   "played_pv": [
+    "g5g4",
+    "f3g3",
+    "d4d2",
+    "c2d2",
+    "c3e4",
+    "g3h4",
+    "b4d2",
+    "e5c6",
+    "b7c6",
+    "f1e2"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "g4+",
+     "pv_san": [
+      "g4+",
+      "Kg3",
+      "Rd2",
+      "Qxd2",
+      "Ne4+",
+      "Kh4",
+      "Bxd2",
+      "Nxc6"
+     ],
+     "cp": 641,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Re4",
+     "pv_san": [
+      "Re4"
+     ],
+     "cp": 274,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Nxe5+",
+     "pv_san": [
+      "Nxe5+",
+      "Bxe5",
+      "g4+",
+      "hxg4",
+      "Bxg4+",
+      "Kg3",
+      "Rd2",
+      "Qb3"
+     ],
+     "cp": -133,
+     "mate": null,
+     "wdl_white": [
+      843,
+      157,
+      0
+     ]
+    }
+   ],
+   "depth": 15,
+   "seldepth": 33,
+   "nodes": 2004125,
+   "cp_best_mover": 641,
+   "mate_best_mover": null,
+   "cp_played_mover": 641,
+   "mate_played_mover": null,
+   "wp_best": 91.37,
+   "wp_played": 91.37,
+   "wp_loss": 0.0,
+   "second_gap": 18.09,
+   "label": "great",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 91.4,
+    "wp_after": 91.4,
+    "rule": "second-best line loses >= 15.0 win% points"
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": {
+    "nodes": 40000000,
+    "tier": "decisive",
+    "best_san": [
+     "g4+"
+    ],
+    "cp": 651,
+    "mate": null,
+    "depth": 25,
+    "pv_san": [
+     "g4+",
+     "Kg3",
+     "Rd2",
+     "Qxd2",
+     "Ne4+",
+     "Kf4",
+     "Nxd2",
+     "Nxc6",
+     "bxc6",
+     "e4"
+    ]
+   },
+   "white_cp_after": -641,
+   "white_mate_after": null
+  },
+  {
+   "ply": 45,
+   "san": "Kg3",
+   "uci": "f3g3",
+   "side": "white",
+   "fen_before": "r1b3k1/pp3p2/2n5/4N2p/1bPr2p1/2n1PK1P/P1Q2PPB/5B1R w - - 0 23",
+   "best_san": "hxg4",
+   "best_uci": "h3g4",
+   "best_pv_san": [
+    "hxg4",
+    "hxg4+",
+    "Kg3",
+    "Rd2",
+    "Nxc6",
+    "Bd6+",
+    "Kh4",
+    "Rxc2",
+    "Bxd6",
+    "bxc6"
+   ],
+   "played_pv": [
+    "f3g3",
+    "d4d2",
+    "c2d2",
+    "c3e4",
+    "g3h4",
+    "b4d2",
+    "e5c6",
+    "b7c6",
+    "f1e2",
+    "d2c3"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "hxg4",
+     "pv_san": [
+      "hxg4",
+      "hxg4+",
+      "Kg3",
+      "Rd2",
+      "Nxc6",
+      "Bd6+",
+      "Kh4",
+      "Rxc2"
+     ],
+     "cp": -590,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Kg3",
+     "pv_san": [
+      "Kg3",
+      "Rd2",
+      "Qxd2",
+      "Ne4+",
+      "Kh4",
+      "Bxd2",
+      "Nxc6",
+      "bxc6"
+     ],
+     "cp": -662,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Nxg4",
+     "pv_san": [
+      "Nxg4",
+      "hxg4+",
+      "hxg4",
+      "Bxg4+",
+      "Kg3",
+      "Bd1",
+      "Qf5",
+      "Ne4+"
+     ],
+     "cp": -752,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 11,
+   "seldepth": 48,
+   "nodes": 2001427,
+   "cp_best_mover": -590,
+   "mate_best_mover": null,
+   "cp_played_mover": -662,
+   "mate_played_mover": null,
+   "wp_best": 10.23,
+   "wp_played": 8.04,
+   "wp_loss": 2.19,
+   "second_gap": 2.19,
+   "label": "good",
+   "label_evidence": {
+    "wp_loss": 2.19,
+    "wp_before": 10.2,
+    "wp_after": 8.0
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -662,
+   "white_mate_after": null
+  },
+  {
+   "ply": 46,
+   "san": "Rd2",
+   "uci": "d4d2",
+   "side": "black",
+   "fen_before": "r1b3k1/pp3p2/2n5/4N2p/1bPr2p1/2n1P1KP/P1Q2PPB/5B1R b - - 1 23",
+   "best_san": "Rd2",
+   "best_uci": "d4d2",
+   "best_pv_san": [
+    "Rd2",
+    "Nxc6",
+    "Bd6+",
+    "Kh4",
+    "Rxc2",
+    "Bxd6",
+    "bxc6",
+    "f3",
+    "f6",
+    "hxg4"
+   ],
+   "played_pv": [
+    "d4d2",
+    "e5c6",
+    "b4d6",
+    "g3h4",
+    "d2c2",
+    "h2d6",
+    "b7c6",
+    "f2f3",
+    "f7f6",
+    "h3g4"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Rd2",
+     "pv_san": [
+      "Rd2",
+      "Nxc6",
+      "Bd6+",
+      "Kh4",
+      "Rxc2",
+      "Bxd6",
+      "bxc6",
+      "f3"
+     ],
+     "cp": 657,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Ne4+",
+     "pv_san": [
+      "Ne4+",
+      "Kf4"
+     ],
+     "cp": -98,
+     "mate": null,
+     "wdl_white": [
+      475,
+      525,
+      0
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Bd6",
+     "pv_san": [
+      "Bd6",
+      "Kh4",
+      "Be7+",
+      "Kxh5",
+      "Ne4",
+      "Nxc6",
+      "bxc6",
+      "exd4"
+     ],
+     "cp": -93,
+     "mate": null,
+     "wdl_white": [
+      418,
+      582,
+      0
+     ]
+    }
+   ],
+   "depth": 15,
+   "seldepth": 36,
+   "nodes": 2000664,
+   "cp_best_mover": 657,
+   "mate_best_mover": null,
+   "cp_played_mover": 657,
+   "mate_played_mover": null,
+   "wp_best": 91.83,
+   "wp_played": 91.83,
+   "wp_loss": 0.0,
+   "second_gap": 50.75,
+   "label": "brilliant",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 91.8,
+    "wp_after": 91.8,
+    "rule": "sacrifice that is (near-)best and keeps >=50% win chance"
+   },
+   "motifs": [
+    {
+     "type": "sacrifice",
+     "evidence": {
+      "square": "d2",
+      "piece": "Xe",
+      "material_offered": 5,
+      "captured_now": 0
+     }
+    }
+   ],
+   "hanging_after": [],
+   "deep": {
+    "nodes": 40000000,
+    "tier": "decisive",
+    "best_san": [
+     "Rd2"
+    ],
+    "cp": 661,
+    "mate": null,
+    "depth": 25,
+    "pv_san": [
+     "Rd2",
+     "Qxd2",
+     "Ne4+",
+     "Kh4",
+     "Bxd2",
+     "Nxc6",
+     "bxc6",
+     "Be2",
+     "Bc3",
+     "f3"
+    ]
+   },
+   "white_cp_after": -657,
+   "white_mate_after": null
+  },
+  {
+   "ply": 47,
+   "san": "Qb3",
+   "uci": "c2b3",
+   "side": "white",
+   "fen_before": "r1b3k1/pp3p2/2n5/4N2p/1bP3p1/2n1P1KP/P1Qr1PPB/5B1R w - - 2 24",
+   "best_san": "Qxd2",
+   "best_uci": "c2d2",
+   "best_pv_san": [
+    "Qxd2",
+    "Ne4+",
+    "Kh4",
+    "Bxd2",
+    "Nxc6",
+    "bxc6",
+    "Be2",
+    "Bc3",
+    "f3",
+    "g3"
+   ],
+   "played_pv": [
+    "c2b3",
+    "c3e4",
+    "g3h4",
+    "b4e7",
+    "h4h5",
+    "d2f2",
+    "e5f3",
+    "g4f3",
+    "h1g1",
+    "e4f6"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Qxd2",
+     "pv_san": [
+      "Qxd2",
+      "Ne4+",
+      "Kh4",
+      "Bxd2",
+      "Nxc6",
+      "bxc6",
+      "Be2",
+      "Bc3"
+     ],
+     "cp": -657,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Nxc6",
+     "pv_san": [
+      "Nxc6",
+      "Bd6+",
+      "Kh4",
+      "Rxc2",
+      "Bxd6",
+      "bxc6",
+      "f3",
+      "f6"
+     ],
+     "cp": -678,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Qb3",
+     "pv_san": [
+      "Qb3",
+      "Ne4+",
+      "Kh4",
+      "Be7+",
+      "Kxh5",
+      "Rxf2",
+      "Nf3",
+      "gxf3"
+     ],
+     "cp": -714,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 14,
+   "seldepth": 38,
+   "nodes": 2000069,
+   "cp_best_mover": -657,
+   "mate_best_mover": null,
+   "cp_played_mover": -714,
+   "mate_played_mover": null,
+   "wp_best": 8.17,
+   "wp_played": 6.73,
+   "wp_loss": 1.44,
+   "second_gap": 0.56,
+   "label": "good",
+   "label_evidence": {
+    "wp_loss": 1.44,
+    "wp_before": 8.2,
+    "wp_after": 6.7
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -714,
+   "white_mate_after": null
+  },
+  {
+   "ply": 48,
+   "san": "Ne4+",
+   "uci": "c3e4",
+   "side": "black",
+   "fen_before": "r1b3k1/pp3p2/2n5/4N2p/1bP3p1/1Qn1P1KP/P2r1PPB/5B1R b - - 3 24",
+   "best_san": "Ne4+",
+   "best_uci": "c3e4",
+   "best_pv_san": [
+    "Ne4+",
+    "Kh4",
+    "Be7+",
+    "Kxh5",
+    "Rxf2",
+    "Nf3",
+    "gxf3",
+    "Rg1",
+    "Nf6+",
+    "Kh4"
+   ],
+   "played_pv": [
+    "c3e4",
+    "g3h4",
+    "b4e7",
+    "h4h5",
+    "d2f2",
+    "e5f3",
+    "g4f3",
+    "h1g1",
+    "e4f6",
+    "h5h4"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Ne4+",
+     "pv_san": [
+      "Ne4+",
+      "Kh4",
+      "Be7+",
+      "Kxh5",
+      "Rxf2",
+      "Nf3",
+      "gxf3",
+      "Rg1"
+     ],
+     "cp": 769,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Nxe5",
+     "pv_san": [
+      "Nxe5",
+      "f3",
+      "Ng6",
+      "hxg4",
+      "Ne4+",
+      "fxe4"
+     ],
+     "cp": 623,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "a5",
+     "pv_san": [
+      "a5",
+      "Nxc6",
+      "bxc6",
+      "c5",
+      "Be6",
+      "Bc4",
+      "Ne4+",
+      "Kh4"
+     ],
+     "cp": 332,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 13,
+   "seldepth": 37,
+   "nodes": 2000898,
+   "cp_best_mover": 769,
+   "mate_best_mover": null,
+   "cp_played_mover": 769,
+   "mate_played_mover": null,
+   "wp_best": 94.44,
+   "wp_played": 94.44,
+   "wp_loss": 0.0,
+   "second_gap": 3.6,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 94.4,
+    "wp_after": 94.4
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -769,
+   "white_mate_after": null
+  },
+  {
+   "ply": 49,
+   "san": "Kh4",
+   "uci": "g3h4",
+   "side": "white",
+   "fen_before": "r1b3k1/pp3p2/2n5/4N2p/1bP1n1p1/1Q2P1KP/P2r1PPB/5B1R w - - 4 25",
+   "best_san": "Kh4",
+   "best_uci": "g3h4",
+   "best_pv_san": [
+    "Kh4",
+    "Be7+",
+    "Kxh5",
+    "Rxf2",
+    "Nf3",
+    "gxf3",
+    "gxf3",
+    "Rxf3",
+    "Rg1+",
+    "Kh7"
+   ],
+   "played_pv": [
+    "g3h4",
+    "b4e7",
+    "h4h5",
+    "d2f2",
+    "e5f3",
+    "g4f3",
+    "g2f3",
+    "f2f3",
+    "h1g1",
+    "g8h7"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Kh4",
+     "pv_san": [
+      "Kh4",
+      "Be7+",
+      "Kxh5",
+      "Rxf2",
+      "Nf3",
+      "gxf3",
+      "gxf3",
+      "Rxf3"
+     ],
+     "cp": -787,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Kf4",
+     "pv_san": [
+      "Kf4",
+      "Rxf2+",
+      "Nf3",
+      "gxf3",
+      "g4",
+      "Nd2",
+      "Qd3",
+      "Be6"
+     ],
+     "cp": -831,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 13,
+   "seldepth": 52,
+   "nodes": 2005147,
+   "cp_best_mover": -787,
+   "mate_best_mover": null,
+   "cp_played_mover": -787,
+   "mate_played_mover": null,
+   "wp_best": 5.23,
+   "wp_played": 5.23,
+   "wp_loss": 0.0,
+   "second_gap": 0.75,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 5.2,
+    "wp_after": 5.2
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -787,
+   "white_mate_after": null
+  },
+  {
+   "ply": 50,
+   "san": "Be7+",
+   "uci": "b4e7",
+   "side": "black",
+   "fen_before": "r1b3k1/pp3p2/2n5/4N2p/1bP1n1pK/1Q2P2P/P2r1PPB/5B1R b - - 5 25",
+   "best_san": "Be7+",
+   "best_uci": "b4e7",
+   "best_pv_san": [
+    "Be7+",
+    "Kxh5",
+    "Rxf2",
+    "Nf3",
+    "gxf3",
+    "gxf3",
+    "Rxf3",
+    "Rg1+",
+    "Kh7",
+    "Bf4"
+   ],
+   "played_pv": [
+    "b4e7",
+    "h4h5",
+    "d2f2",
+    "e5f3",
+    "g4f3",
+    "g2f3",
+    "f2f3",
+    "h1g1",
+    "g8h7",
+    "h2f4"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Be7+",
+     "pv_san": [
+      "Be7+",
+      "Kxh5",
+      "Rxf2",
+      "Nf3",
+      "gxf3",
+      "gxf3",
+      "Rxf3",
+      "Rg1+"
+     ],
+     "cp": 800,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Nxe5",
+     "pv_san": [
+      "Nxe5",
+      "Bxe5",
+      "Be7+",
+      "Kxh5",
+      "Bf5",
+      "c5",
+      "Nxf2",
+      "Qxb7"
+     ],
+     "cp": 328,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Bc5",
+     "pv_san": [
+      "Bc5",
+      "Nxc6",
+      "bxc6",
+      "f3",
+      "Be7+",
+      "Kxh5",
+      "Nf2",
+      "Qc3"
+     ],
+     "cp": 175,
+     "mate": null,
+     "wdl_white": [
+      0,
+      22,
+      978
+     ]
+    }
+   ],
+   "depth": 13,
+   "seldepth": 35,
+   "nodes": 2003005,
+   "cp_best_mover": 800,
+   "mate_best_mover": null,
+   "cp_played_mover": 800,
+   "mate_played_mover": null,
+   "wp_best": 95.01,
+   "wp_played": 95.01,
+   "wp_loss": 0.0,
+   "second_gap": 18.02,
+   "label": "great",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 95.0,
+    "wp_after": 95.0,
+    "rule": "second-best line loses >= 15.0 win% points"
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": {
+    "nodes": 40000000,
+    "tier": "decisive",
+    "best_san": [
+     "Be7+"
+    ],
+    "cp": 1188,
+    "mate": null,
+    "depth": 32,
+    "pv_san": [
+     "Be7+",
+     "Kxh5",
+     "Rxf2",
+     "Bf4",
+     "Nxe5",
+     "Qb1",
+     "Nd7",
+     "Kh6",
+     "Ndf6",
+     "Qxe4"
+    ]
+   },
+   "white_cp_after": -800,
+   "white_mate_after": null
+  },
+  {
+   "ply": 51,
+   "san": "Kxh5",
+   "uci": "h4h5",
+   "side": "white",
+   "fen_before": "r1b3k1/pp2bp2/2n5/4N2p/2P1n1pK/1Q2P2P/P2r1PPB/5B1R w - - 6 26",
+   "best_san": "Kxh5",
+   "best_uci": "h4h5",
+   "best_pv_san": [
+    "Kxh5",
+    "Rxf2",
+    "Bf4",
+    "Nxe5",
+    "Bd3",
+    "Nf6+",
+    "Kh4",
+    "gxh3",
+    "Bg5",
+    "Rxg2"
+   ],
+   "played_pv": [
+    "h4h5",
+    "d2f2",
+    "h2f4",
+    "c6e5",
+    "f1d3",
+    "e4f6",
+    "h5h4",
+    "g4h3",
+    "f4g5",
+    "f2g2"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Kxh5",
+     "pv_san": [
+      "Kxh5",
+      "Rxf2",
+      "Bf4",
+      "Nxe5",
+      "Bd3",
+      "Nf6+",
+      "Kh4",
+      "gxh3"
+     ],
+     "cp": -1254,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 26,
+   "seldepth": 31,
+   "nodes": 2009018,
+   "cp_best_mover": -1254,
+   "mate_best_mover": null,
+   "cp_played_mover": -1254,
+   "mate_played_mover": null,
+   "wp_best": 0.98,
+   "wp_played": 0.98,
+   "wp_loss": 0.0,
+   "second_gap": 0.0,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 1.0,
+    "wp_after": 1.0
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -1254,
+   "white_mate_after": null
+  },
+  {
+   "ply": 52,
+   "san": "Kg7",
+   "uci": "g8g7",
+   "side": "black",
+   "fen_before": "r1b3k1/pp2bp2/2n5/4N2K/2P1n1p1/1Q2P2P/P2r1PPB/5B1R b - - 0 26",
+   "best_san": "Rxf2",
+   "best_uci": "d2f2",
+   "best_pv_san": [
+    "Rxf2",
+    "Bf4",
+    "Nxe5",
+    "Qb5",
+    "Ng6",
+    "Bd3",
+    "Rxf4",
+    "Bxe4",
+    "Rxe4",
+    "Kh6"
+   ],
+   "played_pv": [
+    "g8g7",
+    "h2f4",
+    "c8f5",
+    "f4h6",
+    "g7h7",
+    "e5f7",
+    "a8g8",
+    "b3b7",
+    "f5g6",
+    "h5g4"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Rxf2",
+     "pv_san": [
+      "Rxf2",
+      "Bf4",
+      "Nxe5",
+      "Qb5",
+      "Ng6",
+      "Bd3",
+      "Rxf4",
+      "Bxe4"
+     ],
+     "cp": 1252,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Nxe5",
+     "pv_san": [
+      "Nxe5",
+      "Bxe5",
+      "Bf5",
+      "c5",
+      "Rxf2",
+      "h4",
+      "Nxc5",
+      "Qd1"
+     ],
+     "cp": 632,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Kg7",
+     "pv_san": [
+      "Kg7",
+      "Bf4",
+      "Bf5",
+      "Bh6+",
+      "Kh7",
+      "Nxf7",
+      "Rg8",
+      "Qxb7"
+     ],
+     "cp": 566,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 14,
+   "seldepth": 28,
+   "nodes": 2006513,
+   "cp_best_mover": 1252,
+   "mate_best_mover": null,
+   "cp_played_mover": 566,
+   "mate_played_mover": null,
+   "wp_best": 99.01,
+   "wp_played": 88.93,
+   "wp_loss": 10.08,
+   "second_gap": 7.91,
+   "label": "mistake",
+   "label_evidence": {
+    "wp_loss": 10.08,
+    "wp_before": 99.0,
+    "wp_after": 88.9
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": {
+    "nodes": 15000000,
+    "tier": "critical",
+    "best_san": [
+     "Rxf2"
+    ],
+    "cp": 1322,
+    "mate": null,
+    "depth": 25,
+    "pv_san": [
+     "Rxf2",
+     "Bf4",
+     "Nxe5",
+     "Qc3",
+     "Nxc3",
+     "Bxe5",
+     "Rf5+",
+     "Kxg4",
+     "Rxe5+",
+     "Kg3"
+    ]
+   },
+   "white_cp_after": -566,
+   "white_mate_after": null
+  },
+  {
+   "ply": 53,
+   "san": "Bf4",
+   "uci": "h2f4",
+   "side": "white",
+   "fen_before": "r1b5/pp2bpk1/2n5/4N2K/2P1n1p1/1Q2P2P/P2r1PPB/5B1R w - - 1 27",
+   "best_san": "Bf4",
+   "best_uci": "h2f4",
+   "best_pv_san": [
+    "Bf4",
+    "Rxf2",
+    "Qb2",
+    "Rxb2",
+    "Bd3",
+    "Nf6+",
+    "Kh4",
+    "Rxg2",
+    "Nxc6",
+    "bxc6"
+   ],
+   "played_pv": [
+    "h2f4",
+    "d2f2",
+    "b3b2",
+    "f2b2",
+    "f1d3",
+    "e4f6",
+    "h5h4",
+    "b2g2",
+    "e5c6",
+    "b7c6"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Bf4",
+     "pv_san": [
+      "Bf4",
+      "Rxf2",
+      "Qb2",
+      "Rxb2",
+      "Bd3",
+      "Nf6+",
+      "Kh4",
+      "Rxg2"
+     ],
+     "cp": -1190,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Qb2",
+     "pv_san": [
+      "Qb2",
+      "Rxb2",
+      "Bf4",
+      "Bf5",
+      "Bh6+",
+      "Kh7",
+      "Nxf7",
+      "Rxf2"
+     ],
+     "cp": -1289,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Qxb7",
+     "pv_san": [
+      "Qxb7",
+      "Bxb7",
+      "Be2",
+      "Nxf2",
+      "Nxf7",
+      "Rxe2",
+      "Nh6",
+      "Rh8"
+     ],
+     "cp": -1352,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 12,
+   "seldepth": 33,
+   "nodes": 2000744,
+   "cp_best_mover": -1190,
+   "mate_best_mover": null,
+   "cp_played_mover": -1190,
+   "mate_played_mover": null,
+   "wp_best": 1.23,
+   "wp_played": 1.23,
+   "wp_loss": 0.0,
+   "second_gap": 0.37,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 1.2,
+    "wp_after": 1.2
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -1190,
+   "white_mate_after": null
+  },
+  {
+   "ply": 54,
+   "san": "Bf5",
+   "uci": "c8f5",
+   "side": "black",
+   "fen_before": "r1b5/pp2bpk1/2n5/4N2K/2P1nBp1/1Q2P2P/P2r1PP1/5B1R b - - 2 27",
+   "best_san": "Rxf2",
+   "best_uci": "d2f2",
+   "best_pv_san": [
+    "Rxf2",
+    "Qb2",
+    "Rxb2",
+    "Bh6+",
+    "Kg8",
+    "Bg5",
+    "Nxg5",
+    "Nxc6",
+    "bxc6",
+    "Kh6"
+   ],
+   "played_pv": [
+    "c8f5",
+    "f4h6",
+    "g7h7",
+    "b3b7",
+    "d2f2",
+    "h6g5",
+    "a8g8",
+    "g5e7",
+    "c6e5",
+    "b7d5"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Rxf2",
+     "pv_san": [
+      "Rxf2",
+      "Qb2",
+      "Rxb2",
+      "Bh6+",
+      "Kg8",
+      "Bg5",
+      "Nxg5",
+      "Nxc6"
+     ],
+     "cp": 1236,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Nf6+",
+     "pv_san": [
+      "Nf6+",
+      "Kh4",
+      "Ne4+",
+      "Kh5",
+      "Rxf2",
+      "Qb2",
+      "Rxb2",
+      "Bh6+"
+     ],
+     "cp": 1231,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Bf5",
+     "pv_san": [
+      "Bf5",
+      "Bh6+",
+      "Kh7",
+      "Qxb7",
+      "Rxf2",
+      "Bg5",
+      "Rg8",
+      "Bxe7"
+     ],
+     "cp": 605,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 13,
+   "seldepth": 41,
+   "nodes": 2001257,
+   "cp_best_mover": 1236,
+   "mate_best_mover": null,
+   "cp_played_mover": 605,
+   "mate_played_mover": null,
+   "wp_best": 98.96,
+   "wp_played": 90.27,
+   "wp_loss": 8.68,
+   "second_gap": 0.02,
+   "label": "inaccuracy",
+   "label_evidence": {
+    "wp_loss": 8.68,
+    "wp_before": 99.0,
+    "wp_after": 90.3
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -605,
+   "white_mate_after": null
+  },
+  {
+   "ply": 55,
+   "san": "Bh6+",
+   "uci": "f4h6",
+   "side": "white",
+   "fen_before": "r7/pp2bpk1/2n5/4Nb1K/2P1nBp1/1Q2P2P/P2r1PP1/5B1R w - - 3 28",
+   "best_san": "Bh6+",
+   "best_uci": "f4h6",
+   "best_pv_san": [
+    "Bh6+",
+    "Kh7",
+    "Qb5",
+    "Rxf2",
+    "Bg5",
+    "Bxg5",
+    "Bd3",
+    "Be7",
+    "Bxe4",
+    "Bxe4"
+   ],
+   "played_pv": [
+    "f4h6",
+    "g7h7",
+    "b3b5",
+    "d2f2",
+    "h6g5",
+    "e7g5",
+    "f1d3",
+    "g5e7",
+    "d3e4",
+    "f5e4"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Bh6+",
+     "pv_san": [
+      "Bh6+",
+      "Kh7",
+      "Qb5",
+      "Rxf2",
+      "Bg5",
+      "Bxg5",
+      "Bd3",
+      "Be7"
+     ],
+     "cp": -951,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Nxf7",
+     "pv_san": [
+      "Nxf7",
+      "Kxf7",
+      "c5+",
+      "Kf6",
+      "f3",
+      "Rh8+",
+      "Bh6",
+      "Ng3+"
+     ],
+     "cp": -1357,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Bg5",
+     "pv_san": [
+      "Bg5",
+      "Rh8+",
+      "Bh6+",
+      "Rxh6#"
+     ],
+     "cp": -99998,
+     "mate": -2,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 12,
+   "seldepth": 40,
+   "nodes": 2003577,
+   "cp_best_mover": -951,
+   "mate_best_mover": null,
+   "cp_played_mover": -951,
+   "mate_played_mover": null,
+   "wp_best": 2.93,
+   "wp_played": 2.93,
+   "wp_loss": 0.0,
+   "second_gap": 2.25,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 2.9,
+    "wp_after": 2.9
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -951,
+   "white_mate_after": null
+  },
+  {
+   "ply": 56,
+   "san": "Kh7",
+   "uci": "g7h7",
+   "side": "black",
+   "fen_before": "r7/pp2bpk1/2n4B/4Nb1K/2P1n1p1/1Q2P2P/P2r1PP1/5B1R b - - 4 28",
+   "best_san": "Kh7",
+   "best_uci": "g7h7",
+   "best_pv_san": [
+    "Kh7",
+    "Qxb7",
+    "Rxf2",
+    "Qxe7",
+    "Nxe7",
+    "hxg4",
+    "Ng3+",
+    "Kh4",
+    "Nxh1",
+    "Bd3"
+   ],
+   "played_pv": [
+    "g7h7",
+    "b3b7",
+    "d2f2",
+    "b7e7",
+    "c6e7",
+    "h3g4",
+    "e4g3",
+    "h5h4",
+    "g3h1",
+    "f1d3"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Kh7",
+     "pv_san": [
+      "Kh7",
+      "Qxb7",
+      "Rxf2",
+      "Qxe7",
+      "Nxe7",
+      "hxg4",
+      "Ng3+",
+      "Kh4"
+     ],
+     "cp": 958,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Kg8",
+     "pv_san": [
+      "Kg8",
+      "Qxb7",
+      "Nxe5",
+      "Qxe7",
+      "Ng6",
+      "Qb7",
+      "Re8",
+      "f4"
+     ],
+     "cp": 337,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Kf6",
+     "pv_san": [
+      "Kf6",
+      "hxg4",
+      "Rh8",
+      "g5+",
+      "Kxe5",
+      "f3",
+      "Bxg5",
+      "fxe4"
+     ],
+     "cp": 286,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 14,
+   "seldepth": 29,
+   "nodes": 2000632,
+   "cp_best_mover": 958,
+   "mate_best_mover": null,
+   "cp_played_mover": 958,
+   "mate_played_mover": null,
+   "wp_best": 97.15,
+   "wp_played": 97.15,
+   "wp_loss": 0.0,
+   "second_gap": 19.57,
+   "label": "great",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 97.1,
+    "wp_after": 97.1,
+    "rule": "second-best line loses >= 15.0 win% points"
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": {
+    "nodes": 40000000,
+    "tier": "decisive",
+    "best_san": [
+     "Kh7"
+    ],
+    "cp": 1031,
+    "mate": null,
+    "depth": 33,
+    "pv_san": [
+     "Kh7",
+     "Qxb7",
+     "Rxf2",
+     "Qxe7",
+     "Nxe7",
+     "hxg4",
+     "Ng3+",
+     "Kg5",
+     "Nxh1",
+     "Be2"
+    ]
+   },
+   "white_cp_after": -958,
+   "white_mate_after": null
+  },
+  {
+   "ply": 57,
+   "san": "Qxb7",
+   "uci": "b3b7",
+   "side": "white",
+   "fen_before": "r7/pp2bp1k/2n4B/4Nb1K/2P1n1p1/1Q2P2P/P2r1PP1/5B1R w - - 5 29",
+   "best_san": "Nxf7",
+   "best_uci": "e5f7",
+   "best_pv_san": [
+    "Nxf7",
+    "Bg6+",
+    "Kxg4",
+    "Bxf7",
+    "Bd3",
+    "Rg8+",
+    "Bg7",
+    "Rxd3",
+    "Kf4",
+    "Rxb3"
+   ],
+   "played_pv": [
+    "b3b7",
+    "d2f2",
+    "b7e7",
+    "c6e7",
+    "h3g4",
+    "e4g3",
+    "h5g5",
+    "g3h1",
+    "f1e2",
+    "f5e4"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Nxf7",
+     "pv_san": [
+      "Nxf7",
+      "Bg6+",
+      "Kxg4",
+      "Bxf7",
+      "Bd3",
+      "Rg8+",
+      "Bg7",
+      "Rxd3"
+     ],
+     "cp": -956,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Qxb7",
+     "pv_san": [
+      "Qxb7",
+      "Rxf2",
+      "Qxe7",
+      "Nxe7",
+      "hxg4",
+      "Ng3+",
+      "Kg5",
+      "Nxh1"
+     ],
+     "cp": -1020,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Qb5",
+     "pv_san": [
+      "Qb5",
+      "Rxf2",
+      "Bg5",
+      "Rh8",
+      "Nxf7",
+      "Bg6+",
+      "Kxg4",
+      "Bxf7"
+     ],
+     "cp": -1083,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 14,
+   "seldepth": 23,
+   "nodes": 2000589,
+   "cp_best_mover": -956,
+   "mate_best_mover": null,
+   "cp_played_mover": -1020,
+   "mate_played_mover": null,
+   "wp_best": 2.87,
+   "wp_played": 2.28,
+   "wp_loss": 0.0,
+   "second_gap": 0.59,
+   "label": "good",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 2.9,
+    "wp_after": 2.3
+   },
+   "motifs": [
+    {
+     "type": "fork",
+     "evidence": {
+      "by": "b7",
+      "piece": "Hậu",
+      "targets": [
+       {
+        "square": "c6",
+        "piece": "Mã"
+       },
+       {
+        "square": "a8",
+        "piece": "Xe"
+       }
+      ]
+     }
+    }
+   ],
+   "hanging_after": [],
+   "deep": {
+    "nodes": 15000000,
+    "tier": "critical",
+    "best_san": [
+     "Qxb7"
+    ],
+    "cp": -1049,
+    "mate": null,
+    "depth": 26,
+    "pv_san": [
+     "Qxb7",
+     "Rxf2",
+     "Qxe7",
+     "Nxe7",
+     "hxg4",
+     "Ng3+",
+     "Kg5",
+     "Nxh1",
+     "Be2",
+     "Be4"
+    ]
+   },
+   "white_cp_after": -1020,
+   "white_mate_after": null
+  },
+  {
+   "ply": 58,
+   "san": "Rxf2",
+   "uci": "d2f2",
+   "side": "black",
+   "fen_before": "r7/pQ2bp1k/2n4B/4Nb1K/2P1n1p1/4P2P/P2r1PP1/5B1R b - - 0 29",
+   "best_san": "Rxf2",
+   "best_uci": "d2f2",
+   "best_pv_san": [
+    "Rxf2",
+    "Qxe7",
+    "Nxe7",
+    "hxg4",
+    "Ng3+",
+    "Kg5",
+    "Nxh1",
+    "Be2",
+    "Be4",
+    "Bf3"
+   ],
+   "played_pv": [
+    "d2f2",
+    "b7e7",
+    "c6e7",
+    "h3g4",
+    "e4g3",
+    "h5g5",
+    "g3h1",
+    "f1e2",
+    "f5e4",
+    "e2f3"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Rxf2",
+     "pv_san": [
+      "Rxf2",
+      "Qxe7",
+      "Nxe7",
+      "hxg4",
+      "Ng3+",
+      "Kg5",
+      "Nxh1",
+      "Be2"
+     ],
+     "cp": 1040,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Nf6+",
+     "pv_san": [
+      "Nf6+",
+      "Kh4",
+      "Ne4+",
+      "Qxe7",
+      "Nxe7",
+      "f3",
+      "Nf2",
+      "Bg5"
+     ],
+     "cp": 774,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Rg8",
+     "pv_san": [
+      "Rg8",
+      "Bd3",
+      "Rxf2",
+      "Bxe4",
+      "Bxe4",
+      "Nxc6",
+      "Rf5+",
+      "Bg5"
+     ],
+     "cp": 550,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 10,
+   "seldepth": 42,
+   "nodes": 2008388,
+   "cp_best_mover": 1040,
+   "mate_best_mover": null,
+   "cp_played_mover": 1040,
+   "mate_played_mover": null,
+   "wp_best": 97.87,
+   "wp_played": 97.87,
+   "wp_loss": 0.0,
+   "second_gap": 3.34,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 97.9,
+    "wp_after": 97.9
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -1040,
+   "white_mate_after": null
+  },
+  {
+   "ply": 59,
+   "san": "Bg5",
+   "uci": "h6g5",
+   "side": "white",
+   "fen_before": "r7/pQ2bp1k/2n4B/4Nb1K/2P1n1p1/4P2P/P4rP1/5B1R w - - 0 30",
+   "best_san": "Qxe7",
+   "best_uci": "b7e7",
+   "best_pv_san": [
+    "Qxe7",
+    "Nxe7",
+    "hxg4",
+    "Ng3+",
+    "Kg5",
+    "Nxh1",
+    "Be2",
+    "Be4",
+    "Bf3",
+    "Bxf3"
+   ],
+   "played_pv": [
+    "h6g5",
+    "a8h8",
+    "b7b8",
+    "c6b8",
+    "e5f7",
+    "f5g6",
+    "h5g4",
+    "g6f7",
+    "f1d3",
+    "f7e6"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Qxe7",
+     "pv_san": [
+      "Qxe7",
+      "Nxe7",
+      "hxg4",
+      "Ng3+",
+      "Kg5",
+      "Nxh1",
+      "Be2",
+      "Be4"
+     ],
+     "cp": -1049,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Bg5",
+     "pv_san": [
+      "Bg5",
+      "Rh8",
+      "Qb8",
+      "Nxb8",
+      "Nxf7",
+      "Bg6+",
+      "Kxg4",
+      "Bxf7"
+     ],
+     "cp": -99993,
+     "mate": -7,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Bf4",
+     "pv_san": [
+      "Bf4",
+      "Rxf4",
+      "Qxe7",
+      "Nxe7",
+      "Kh4",
+      "Kg7",
+      "Nxf7",
+      "Kxf7"
+     ],
+     "cp": -99995,
+     "mate": -5,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 24,
+   "seldepth": 29,
+   "nodes": 2003215,
+   "cp_best_mover": -1049,
+   "mate_best_mover": null,
+   "cp_played_mover": -99993,
+   "mate_played_mover": -7,
+   "wp_best": 2.06,
+   "wp_played": 0.0,
+   "wp_loss": 1.9,
+   "second_gap": 2.06,
+   "label": "good",
+   "label_evidence": {
+    "wp_loss": 1.9,
+    "wp_before": 2.1,
+    "wp_after": 0.0
+   },
+   "motifs": [
+    {
+     "type": "sacrifice",
+     "evidence": {
+      "square": "g5",
+      "piece": "Tượng",
+      "material_offered": 3,
+      "captured_now": 0
+     }
+    }
+   ],
+   "hanging_after": [],
+   "deep": {
+    "nodes": 15000000,
+    "tier": "critical",
+    "best_san": [
+     "Qxe7"
+    ],
+    "cp": -1071,
+    "mate": null,
+    "depth": 33,
+    "pv_san": [
+     "Qxe7",
+     "Nxe7",
+     "hxg4",
+     "Ng3+",
+     "Kg5",
+     "Nxh1",
+     "Be2",
+     "Be4",
+     "Bf3",
+     "Bxf3"
+    ]
+   },
+   "white_cp_after": -99993,
+   "white_mate_after": -7
+  },
+  {
+   "ply": 60,
+   "san": "Rh8",
+   "uci": "a8h8",
+   "side": "black",
+   "fen_before": "r7/pQ2bp1k/2n5/4NbBK/2P1n1p1/4P2P/P4rP1/5B1R b - - 1 30",
+   "best_san": "Rh8",
+   "best_uci": "a8h8",
+   "best_pv_san": [
+    "Rh8",
+    "Qb8",
+    "Nxb8",
+    "Nxf7",
+    "Bg6+",
+    "Kxg4",
+    "Bxf7",
+    "Bd3",
+    "Be6+",
+    "Kh5"
+   ],
+   "played_pv": [
+    "a8h8",
+    "b7b8",
+    "c6b8",
+    "e5f7",
+    "f5g6",
+    "h5g4",
+    "g6f7",
+    "f1d3",
+    "f7e6",
+    "g4h5"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Rh8",
+     "pv_san": [
+      "Rh8",
+      "Qb8",
+      "Nxb8",
+      "Nxf7",
+      "Bg6+",
+      "Kxg4",
+      "Bxf7",
+      "Bd3"
+     ],
+     "cp": 99993,
+     "mate": 7,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Rg8",
+     "pv_san": [
+      "Rg8",
+      "Nxf7",
+      "Be6",
+      "Kh4",
+      "Rxf7",
+      "Bd3",
+      "Bxg5+",
+      "Kh5"
+     ],
+     "cp": 994,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Kg7",
+     "pv_san": [
+      "Kg7",
+      "Qxc6",
+      "Rh8+",
+      "Bh6+",
+      "Kh7",
+      "Qxe4",
+      "Bxe4",
+      "Bg5"
+     ],
+     "cp": 804,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 20,
+   "seldepth": 14,
+   "nodes": 2001609,
+   "cp_best_mover": 99993,
+   "mate_best_mover": 7,
+   "cp_played_mover": 99993,
+   "mate_played_mover": 7,
+   "wp_best": 100.0,
+   "wp_played": 100.0,
+   "wp_loss": 0.0,
+   "second_gap": 2.51,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 100.0,
+    "wp_after": 100.0
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -99993,
+   "white_mate_after": -7
+  },
+  {
+   "ply": 61,
+   "san": "Nxf7",
+   "uci": "e5f7",
+   "side": "white",
+   "fen_before": "7r/pQ2bp1k/2n5/4NbBK/2P1n1p1/4P2P/P4rP1/5B1R w - - 2 31",
+   "best_san": "Qb8",
+   "best_uci": "b7b8",
+   "best_pv_san": [
+    "Qb8",
+    "Nxb8",
+    "Nxf7",
+    "Bg6+",
+    "Kxg4",
+    "Bxf7",
+    "Bd3",
+    "Be6+",
+    "Kh5",
+    "Kg7+"
+   ],
+   "played_pv": [
+    "e5f7",
+    "f5g6",
+    "h5g4",
+    "c6e5",
+    "f7e5",
+    "g6f5",
+    "g4h5",
+    "h7g7",
+    "g5h6",
+    "h8h6"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Qb8",
+     "pv_san": [
+      "Qb8",
+      "Nxb8",
+      "Nxf7",
+      "Bg6+",
+      "Kxg4",
+      "Bxf7",
+      "Bd3",
+      "Be6+"
+     ],
+     "cp": -99994,
+     "mate": -6,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Nxf7",
+     "pv_san": [
+      "Nxf7",
+      "Bg6+",
+      "Kxg4",
+      "Ne5+",
+      "Nxe5",
+      "Bf5+",
+      "Kh5",
+      "Kg7+"
+     ],
+     "cp": -99995,
+     "mate": -5,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Qxc6",
+     "pv_san": [
+      "Qxc6",
+      "Kg8+",
+      "Qh6",
+      "Rxh6+",
+      "Kxh6",
+      "Bxg5+",
+      "Kh5",
+      "f6"
+     ],
+     "cp": -99995,
+     "mate": -5,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 40,
+   "seldepth": 13,
+   "nodes": 2000653,
+   "cp_best_mover": -99994,
+   "mate_best_mover": -6,
+   "cp_played_mover": -99995,
+   "mate_played_mover": -5,
+   "wp_best": 0.0,
+   "wp_played": 0.0,
+   "wp_loss": 0.0,
+   "second_gap": 0.0,
+   "label": "good",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 0.0,
+    "wp_after": 0.0
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -99995,
+   "white_mate_after": -5
+  },
+  {
+   "ply": 62,
+   "san": "Bg6+",
+   "uci": "f5g6",
+   "side": "black",
+   "fen_before": "7r/pQ2bN1k/2n5/5bBK/2P1n1p1/4P2P/P4rP1/5B1R b - - 0 31",
+   "best_san": "Bg6+",
+   "best_uci": "f5g6",
+   "best_pv_san": [
+    "Bg6+",
+    "Kxg4",
+    "Ne5+",
+    "Nxe5",
+    "Bf5+",
+    "Kh5",
+    "Kg7+",
+    "Bh6+",
+    "Rxh6#"
+   ],
+   "played_pv": [
+    "f5g6",
+    "h5g4",
+    "c6e5",
+    "f7e5",
+    "g6f5",
+    "g4h5",
+    "h7g7",
+    "g5h6",
+    "h8h6"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Bg6+",
+     "pv_san": [
+      "Bg6+",
+      "Kxg4",
+      "Ne5+",
+      "Nxe5",
+      "Bf5+",
+      "Kh5",
+      "Kg7+",
+      "Bh6+"
+     ],
+     "cp": 99995,
+     "mate": 5,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Nxg5",
+     "pv_san": [
+      "Nxg5",
+      "Nxh8",
+      "Ne4",
+      "Qc7",
+      "Bd7",
+      "Qxd7",
+      "Nf6+",
+      "Kh4"
+     ],
+     "cp": 677,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Bxg5",
+     "pv_san": [
+      "Bxg5",
+      "Qxc6",
+      "Bf6",
+      "Qxe4",
+      "Bxe4",
+      "Nxh8",
+      "gxh3",
+      "Kg4"
+     ],
+     "cp": 621,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 15,
+   "seldepth": 10,
+   "nodes": 2006855,
+   "cp_best_mover": 99995,
+   "mate_best_mover": 5,
+   "cp_played_mover": 99995,
+   "mate_played_mover": 5,
+   "wp_best": 100.0,
+   "wp_played": 100.0,
+   "wp_loss": 0.0,
+   "second_gap": 7.64,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 100.0,
+    "wp_after": 100.0
+   },
+   "motifs": [
+    {
+     "type": "fork",
+     "evidence": {
+      "by": "g6",
+      "piece": "Tượng",
+      "targets": [
+       {
+        "square": "h5",
+        "piece": "Vua"
+       },
+       {
+        "square": "f7",
+        "piece": "Mã"
+       }
+      ]
+     }
+    }
+   ],
+   "hanging_after": [],
+   "deep": {
+    "nodes": 40000000,
+    "tier": "decisive",
+    "best_san": [
+     "Bg6+"
+    ],
+    "cp": 99995,
+    "mate": 5,
+    "depth": 12,
+    "pv_san": [
+     "Bg6+",
+     "Kxg4",
+     "Ne5+",
+     "Nxe5",
+     "Bf5+",
+     "Kh5",
+     "Kg7+",
+     "Bh6+",
+     "Rxh6#"
+    ]
+   },
+   "white_cp_after": -99995,
+   "white_mate_after": -5
+  },
+  {
+   "ply": 63,
+   "san": "Kxg4",
+   "uci": "h5g4",
+   "side": "white",
+   "fen_before": "7r/pQ2bN1k/2n3b1/6BK/2P1n1p1/4P2P/P4rP1/5B1R w - - 1 32",
+   "best_san": "Kxg4",
+   "best_uci": "h5g4",
+   "best_pv_san": [
+    "Kxg4",
+    "Ne5+",
+    "Nxe5",
+    "Bf5+",
+    "Kh5",
+    "Kg7+",
+    "Bh6+",
+    "Rxh6#"
+   ],
+   "played_pv": [
+    "h5g4",
+    "c6e5",
+    "f7e5",
+    "g6f5",
+    "g4h5",
+    "h7g7",
+    "g5h6",
+    "h8h6"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Kxg4",
+     "pv_san": [
+      "Kxg4",
+      "Ne5+",
+      "Nxe5",
+      "Bf5+",
+      "Kh5",
+      "Kg7+",
+      "Bh6+",
+      "Rxh6#"
+     ],
+     "cp": -99996,
+     "mate": -4,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Kh4",
+     "pv_san": [
+      "Kh4",
+      "Kg8+",
+      "Nxh8",
+      "Bxg5+",
+      "Kxg4",
+      "Ne5#"
+     ],
+     "cp": -99997,
+     "mate": -3,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 79,
+   "seldepth": 9,
+   "nodes": 2000474,
+   "cp_best_mover": -99996,
+   "mate_best_mover": -4,
+   "cp_played_mover": -99996,
+   "mate_played_mover": -4,
+   "wp_best": 0.0,
+   "wp_played": 0.0,
+   "wp_loss": 0.0,
+   "second_gap": 0.0,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 0.0,
+    "wp_after": 0.0
+   },
+   "motifs": [],
+   "hanging_after": [],
+   "deep": null,
+   "white_cp_after": -99996,
+   "white_mate_after": -4
+  },
+  {
+   "ply": 64,
+   "san": "Ne5+",
+   "uci": "c6e5",
+   "side": "black",
+   "fen_before": "7r/pQ2bN1k/2n3b1/6B1/2P1n1K1/4P2P/P4rP1/5B1R b - - 0 32",
+   "best_san": "Ne5+",
+   "best_uci": "c6e5",
+   "best_pv_san": [
+    "Ne5+",
+    "Nxe5",
+    "Bf5+",
+    "Kh5",
+    "Kg7+",
+    "Bh6+",
+    "Rxh6#"
+   ],
+   "played_pv": [
+    "c6e5",
+    "f7e5",
+    "g6f5",
+    "g4h5",
+    "h7g7",
+    "g5h6",
+    "h8h6"
+   ],
+   "lines": [
+    {
+     "rank": 1,
+     "san": "Ne5+",
+     "pv_san": [
+      "Ne5+",
+      "Nxe5",
+      "Bf5+",
+      "Kh5",
+      "Kg7+",
+      "Bh6+",
+      "Rxh6#"
+     ],
+     "cp": 99996,
+     "mate": 4,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 2,
+     "san": "Rxf7",
+     "pv_san": [
+      "Rxf7",
+      "Qxc6",
+      "Bf5+",
+      "Kf3",
+      "Bd7+",
+      "Bf4",
+      "Ng5+",
+      "Kg3"
+     ],
+     "cp": 780,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    },
+    {
+     "rank": 3,
+     "san": "Bf5+",
+     "pv_san": [
+      "Bf5+",
+      "Kh4",
+      "Bxg5+",
+      "Nxg5+",
+      "Kg6+",
+      "Qh7+",
+      "Rxh7+",
+      "Nxh7"
+     ],
+     "cp": 778,
+     "mate": null,
+     "wdl_white": [
+      0,
+      0,
+      1000
+     ]
+    }
+   ],
+   "depth": 15,
+   "seldepth": 8,
+   "nodes": 2000850,
+   "cp_best_mover": 99996,
+   "mate_best_mover": 4,
+   "cp_played_mover": 99996,
+   "mate_played_mover": 4,
+   "wp_best": 100.0,
+   "wp_played": 100.0,
+   "wp_loss": 0.0,
+   "second_gap": 5.36,
+   "label": "best",
+   "label_evidence": {
+    "wp_loss": 0.0,
+    "wp_before": 100.0,
+    "wp_after": 100.0
+   },
+   "motifs": [
+    {
+     "type": "sacrifice",
+     "evidence": {
+      "square": "e5",
+      "piece": "Mã",
+      "material_offered": 3,
+      "captured_now": 0
+     }
+    }
+   ],
+   "hanging_after": [],
+   "deep": {
+    "nodes": 40000000,
+    "tier": "decisive",
+    "best_san": [
+     "Ne5+"
+    ],
+    "cp": 99996,
+    "mate": 4,
+    "depth": 39,
+    "pv_san": [
+     "Ne5+",
+     "Nxe5",
+     "Bf5+",
+     "Kh5",
+     "Kg7+",
+     "Bh6+",
+     "Rxh6#"
+    ]
+   },
+   "white_cp_after": -99996,
+   "white_mate_after": -4
+  }
+ ],
+ "final": {
+  "result_board": "*",
+  "is_checkmate": false,
+  "final_fen": "7r/pQ2bN1k/6b1/4n1B1/2P1n1K1/4P2P/P4rP1/5B1R w - - 1 33"
+ },
+ "seconds": 368.8,
+ "engine": "Stockfish 19",
+ "settings": {
+  "nodes": 2000000,
+  "multipv": 3,
+  "critical_nodes": 15000000,
+  "decisive_nodes": 40000000,
+  "syzygy": true,
+  "thresholds": {
+   "inaccuracy": 5.0,
+   "mistake": 10.0,
+   "blunder": 15.0,
+   "only_move_gap": 15.0,
+   "brilliant_max_loss": 2.0
+  }
+ },
+ "game_id": "CHN2017_BAIDIN",
+ "meta": {
+  "white": "Bai Jinshi",
+  "black": "Đinh Lập Nhân (Ding Liren)",
+  "result": "0-1",
+  "event": "Giải Đồng đội Trung Quốc, vòng 18",
+  "site": "Trung Quốc",
+  "year": "2017",
+  "white_sub": "Giải Đồng đội Trung Quốc, vòng 18",
+  "black_sub": "Trung Quốc, 2017",
+  "source": "PGN lịch sử (biên bản nước đi, phạm vi công cộng)"
+ },
+ "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+ "moves": [
+  "d2d4",
+  "g8f6",
+  "c2c4",
+  "e7e6",
+  "b1c3",
+  "f8b4",
+  "g1f3",
+  "e8g8",
+  "c1g5",
+  "c7c5",
+  "e2e3",
+  "c5d4",
+  "d1d4",
+  "b8c6",
+  "d4d3",
+  "h7h6",
+  "g5h4",
+  "d7d5",
+  "a1d1",
+  "g7g5",
+  "h4g3",
+  "f6e4",
+  "f3d2",
+  "e4c5",
+  "d3c2",
+  "d5d4",
+  "d2f3",
+  "e6e5",
+  "f3e5",
+  "d4c3",
+  "d1d8",
+  "c3b2",
+  "e1e2",
+  "f8d8",
+  "c2b2",
+  "c5a4",
+  "b2c2",
+  "a4c3",
+  "e2f3",
+  "d8d4",
+  "h2h3",
+  "h6h5",
+  "g3h2",
+  "g5g4",
+  "f3g3",
+  "d4d2",
+  "c2b3",
+  "c3e4",
+  "g3h4",
+  "b4e7",
+  "h4h5",
+  "g8g7",
+  "h2f4",
+  "c8f5",
+  "f4h6",
+  "g7h7",
+  "b3b7",
+  "d2f2",
+  "h6g5",
+  "a8h8",
+  "e5f7",
+  "f5g6",
+  "h5g4",
+  "c6e5"
+ ],
+ "date": "2026-12-26T06:32:20",
+ "summary": {
+  "labels": {
+   "white": {
+    "good": 14,
+    "best": 15,
+    "mistake": 1,
+    "great": 1,
+    "blunder": 1
+   },
+   "black": {
+    "best": 14,
+    "good": 6,
+    "great": 8,
+    "brilliant": 2,
+    "mistake": 1,
+    "inaccuracy": 1
+   }
+  },
+  "accuracy_proxy": {
+   "white": 94.8,
+   "black": 97.0
+  },
+  "top_swings": [
+   {
+    "ply": 33,
+    "san": "Ke2",
+    "loss": 31.58,
+    "best": "Rd2"
+   },
+   {
+    "ply": 25,
+    "san": "Qc2",
+    "loss": 11.81,
+    "best": "Qb1"
+   },
+   {
+    "ply": 52,
+    "san": "Kg7",
+    "loss": 10.08,
+    "best": "Rxf2"
+   },
+   {
+    "ply": 54,
+    "san": "Bf5",
+    "loss": 8.68,
+    "best": "Rxf2"
+   },
+   {
+    "ply": 41,
+    "san": "h3",
+    "loss": 2.55,
+    "best": "Qxc3"
+   }
+  ],
+  "motif_counts": {
+   "pin": 8,
+   "castling": 1,
+   "discovered_check": 1,
+   "sacrifice": 4,
+   "fork": 2
+  }
+ }
+}
