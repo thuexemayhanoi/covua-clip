@@ -1,0 +1,57 @@
+{
+ "ep": "WCL081",
+ "game": "CAND1971_FISPET",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T09:42:56Z",
+   "finished_utc": "2026-12-26T09:42:56Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "1a32dd0b178c29726e530425391a8b05c30b10e56d46249a5f8d81ff457b472c",
+    "moves_sha256": "d8eefeda2166e1893e0ffb475ce6bcc8d2b932f4c0e8238ff1559c8d66065af4",
+    "plies": 67,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/events/Candidates1971.pgn",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/GrandOg_part_02.pgn",
+      "status": "identical",
+      "common_plies": 67
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/gm1931_part2.pgn",
+      "status": "identical",
+      "common_plies": 67
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "r3k3/1R3R2/p2r2p1/5p2/1nBp1P1p/8/P2K2PP/8 b - - 1 34",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 260.1
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T09:42:56Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-26T09:42:56Z",
+ "updated_utc": "2026-12-26T09:42:56Z"
+}
