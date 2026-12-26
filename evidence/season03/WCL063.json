@@ -1,7 +1,7 @@
 {
  "ep": "WCL063",
  "game": "NOR2025_GUKCAR",
- "status": "RENDERED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:02:28Z",
@@ -103,9 +103,39 @@
   },
   "qa": {
    "started_utc": "2026-12-26T15:06:23Z",
-   "done": false
+   "finished_utc": "2026-12-26T15:34:32Z",
+   "wall_s": 1688.9,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.78,
+    "failed": [
+     "combat",
+     "sound"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL063_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 7.5,
+     "combat": 6.5,
+     "camera": 8,
+     "lighting": 7.5,
+     "match_info": 7.5,
+     "composition": 8,
+     "mobile": 7,
+     "commentary": 7.5,
+     "sound": 9.25,
+     "voice": 8.0,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 7,
+     "editing": 7
+    }
+   }
   }
  },
  "created_utc": "2026-12-26T09:02:28Z",
- "updated_utc": "2026-12-26T15:06:23Z"
+ "updated_utc": "2026-12-26T15:34:32Z",
+ "review_reason": "QA FAIL: combat 6.5, sound 9.25"
 }
