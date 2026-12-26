@@ -341,8 +341,8 @@ def audit_outro(ep: str, c: dict) -> dict | None:
     if not sp.exists():
         return None
     sc = json.loads(sp.read_text())
-    if sc.get("outro_audit"):
-        return sc["outro_audit"]
+    if sc.get("outro_audit") or sc.get("reviewed"):
+        return sc.get("outro_audit")
     for i, l in enumerate(sc["lines"]):     # scripts written ahead have no ids yet: same rule as produce.py
         l["id"] = l.get("id") or f"L{i + 1:03d}"
     an = json.loads((ROOT / "evidence" / "analysis" / f"{c['game']}.json").read_text())
@@ -392,6 +392,7 @@ PIECE_VI = {1: "Tốt", 2: "Mã", 3: "Tượng", 4: "Xe", 5: "Hậu", 6: "Vua"}
 
 def ply_facts(an: dict) -> list[str]:
     import chess
+    from commentary.writer import mate_after
     b = chess.Board()
     val = {1: 1, 2: 3, 3: 3, 4: 5, 5: 9, 6: 0}
     out = []
@@ -410,8 +411,9 @@ def ply_facts(an: dict) -> list[str]:
             f.append("chiếu" + (" hết" if b.is_checkmate() else ""))
         f.append(f"vật chất {mat:+d}")
         f.append(f"engine: {p['label']}" + (f", muốn {p['best_san']}" if p.get("best_san") and p["best_san"] != p["san"] else ""))
-        if p.get("white_mate_after") is not None:
-            f.append(f"chiếu hết trong {abs(p['white_mate_after'])} ({'Trắng' if p['white_mate_after'] > 0 else 'Đen'})")
+        wm, mated = mate_after(p.get("white_mate_after"), p["side"] == "white")   # moves left after this move, as the writer counts them
+        if wm:
+            f.append(f"còn {abs(wm)} nước nữa là chiếu hết ({'Trắng' if wm > 0 else 'Đen'} thắng)")
         elif p.get("white_cp_after") is not None:
             f.append(f"cp {p['white_cp_after']:+d}")
         f.append("FEN " + b.board_fen())
@@ -430,6 +432,11 @@ def audit_facts(ep: str, c: dict) -> dict | None:
     sc = json.loads(sp.read_text())
     for i, l in enumerate(sc["lines"]):
         l["id"] = l.get("id") or f"L{i + 1:03d}"
+    if sc.get("reviewed"):      # read line by line with python-chess: this audit once turned right lines into wrong ones (WCL058)
+        for l in sc["lines"]:
+            if l.get("source") != "extend":
+                l["fc"] = 1
+        sp.write_text(json.dumps(sc, ensure_ascii=False, indent=1))
     todo = [l for l in sc["lines"] if not l.get("fc")]
     if not todo:
         return sc.get("fact_audit")
