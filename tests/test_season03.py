@@ -108,3 +108,24 @@ def test_until_stops_after_the_named_stage(monkeypatch):
         monkeypatch.setattr(R, "stage", lambda s, name, ok, fn: (seen.append(name), {"verdict": "PASS"})[1])
         R.run_ep("WCL057", 1, False, until)
         assert seen == want
+
+
+def test_reviewed_script_is_not_rewritten_by_the_audit(monkeypatch, tmp_path):
+    from commentary import claude_client as cc
+    from season01 import run as R
+    monkeypatch.setattr(R, "WORK", tmp_path)
+    sp = tmp_path / "episodes" / "WCL057" / "script.json"
+    sp.parent.mkdir(parents=True)
+    sp.write_text(json.dumps({"reviewed": True, "lines": [{"anchor": "ply", "ply": 1, "text": "Tốt e2 lên e4."}, {"anchor": "outro", "ply": 0, "text": "Hết."}]}))
+    monkeypatch.setattr(cc, "ask_json", lambda *a, **k: (_ for _ in ()).throw(AssertionError("no paid call expected")))
+    R.audit_facts("WCL057", {"game": "NY1857_PAUMOR"})
+    R.audit_outro("WCL057", {"game": "NY1857_PAUMOR"})
+    assert [l["text"] for l in json.loads(sp.read_text())["lines"]] == ["Tốt e2 lên e4.", "Hết."]
+
+
+def test_mate_count_is_what_is_left_after_the_move():
+    from season01 import run as R
+    an = json.loads((R.ROOT / "evidence" / "analysis" / "HIST_CENTURY.json").read_text())
+    facts = R.ply_facts(an)
+    assert "còn 4 nước nữa là chiếu hết (Đen thắng)" in facts[71]      # 36...Ng3+, then 37...Bb4+ to 41...Rc2#
+    assert not any("còn 0" in f for f in facts)

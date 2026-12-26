@@ -474,13 +474,13 @@ def write_paced(an: dict, meta: dict, key_plies: list[int], think: list[int], *,
         rs = {"type": "object", "properties": {"fixed": {"type": "array", "items": {"type": "object", "properties": {"i": {"type": "integer"}, "text": {"type": "string"}},
               "required": ["i", "text"], "additionalProperties": False}}}, "required": ["fixed"], "additionalProperties": False}
         try:
-            fx, _ = cc.ask_json("fact_check", rsys, sheet + "\n\n" + json.dumps(req, ensure_ascii=False), rs, max_tokens=8000,
+            fx, _ = cc.ask_json("fact_check", rsys, sheet + "\n\n" + json.dumps(req, ensure_ascii=False), rs, max_tokens=20000,
                                 effort="low", label=(label or "commentary") + ":repair")
             for f in fx["fixed"]:
                 if 0 <= f["i"] < len(lines):
                     lines[f["i"]]["text"] = f["text"]
                     repaired += 1
-        except (cc.ApiUnavailable, cc.BudgetExceeded):
+        except (cc.ApiUnavailable, cc.BudgetExceeded, cc.Truncated):      # the checks below drop what was not repaired
             pass
     drop = {x["i"] for x in check(undouble(lines))}
     kept = [ln for i, ln in enumerate(lines) if i not in drop]
