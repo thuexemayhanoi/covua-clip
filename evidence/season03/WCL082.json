@@ -1,0 +1,53 @@
+{
+ "ep": "WCL082",
+ "game": "ZUR1953_GELEUW",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T10:19:25Z",
+   "finished_utc": "2026-12-26T10:19:25Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "1a4c5b29a1ecf4b1d7969032e67a95a49fe30f84129f7e428f87db08a9cdef5f",
+    "moves_sha256": "2e3139dc95816790fc41c37bde79f20a0c7f2f35a84212b45ec6fadb21619dcc",
+    "plies": 52,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/events/Candidates1953.pgn",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/ChessNostalgia.com/1941-1960.pgn",
+      "status": "identical",
+      "common_plies": 52
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Chessopolis.com/WCHAMP.pgn",
+      "status": "identical",
+      "common_plies": 52
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "4n2Q/pb1p1kp1/5p1B/1p6/3P3R/P4qN1/6rP/2R1K3 w - - 4 27",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 413.3
+   }
+  }
+ },
+ "created_utc": "2026-12-26T10:19:25Z",
+ "updated_utc": "2026-12-26T10:19:25Z"
+}
