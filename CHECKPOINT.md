@@ -254,11 +254,12 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - WCL051 đạt QA 8,2/10, thấp nhất 7,5 (`evidence/qa/WCL051_v3.json`; hai vòng trước không đạt, giữ ở `_r1`, `_r2`). Phim đã gửi trong phiên gốc, gói SEO ở `seo/season03/WCL051/`. Chưa đóng dấu CVW1 (`PENDING_MARK`).
 - `season03/PILOT_PASS` đã có: phiên gốc dựng WCL052–056, năm nhóm dựng phần của mình và gửi phim trong phiên của nhóm (chủ repo chọn cách này).
 
-### Mùa 3, 26/12/2026 15:30 UTC: 5/50 tập đạt; bộ quân và cảnh đánh mới chờ chủ repo duyệt
+### Mùa 3, 26/12/2026 15:30 UTC: 5/50 tập đạt; bộ quân và cảnh đánh mới đã được chủ repo đồng ý lúc 16:49 UTC
 
 - Đạt QA và đã giao ở phiên của từng nhóm: WCL051 (8,2), WCL057 (8,13), WCL058 (8,03), WCL060 (8,23), WCL061 (8,0). Bốn tập sau có cảnh đánh đúng 7,0, sát ngưỡng.
 - Trượt ở bản cũ, phải dựng lại: WCL052 (cảnh đánh 6,6), WCL059 (6,5), WCL053 (cảnh đánh 6,5 và điện thoại 6,5), WCL063 (cảnh đánh 6,5 và tiếng Vua ăn quân; phần tiếng đã sửa ở 1d0167a).
 - Bản mới: quân có dấu hiệu riêng từng loại, hai quân đang đánh to hơn, tia lửa và vết nung thay khối đỏ, ô cận cảnh ở góc dưới cột phải lúc ăn quân. Chấm thử trên đúng khung QA: WCL059 cảnh đánh 7,5, WCL052 cảnh đánh 7,4, mọi mục từ 7 trở lên. Đây là chấm thử trên khung tĩnh, chưa phải QA của phim hoàn chỉnh.
 - Mở màn 10 giây không đổi: 9 mốc so từng điểm ảnh, lệch 0.
-- Các nhóm chưa gộp bản này trước khi phiên gốc báo chủ repo đã duyệt.
+- Các nhóm được gộp bản này từ 26/12/2026 16:55 UTC; tập trượt (052, 053, 059, 062, 063) dựng lại bằng bản mới.
+- Nhãn "không phải ván thật" hiện nhầm ở phim đã giao: WCL051 (3 chỗ), WCL058 (1), WCL060 (2). Sửa bằng `season03/relabel.py`.
 - Sổ chi phí bị ghi đè lúc 15:09 UTC, đã dựng lại 8 dòng từ `.cache/claude` (có `note`), tổng khớp 30,3097 USD mà chốt ngân sách in ra trước đó.

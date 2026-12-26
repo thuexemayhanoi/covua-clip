@@ -21,6 +21,8 @@ English equivalent: "Copyright notice: Nguyễn Tuấn Tú claims rights in the 
 ## Chuẩn hình và tiếng chủ repo đã duyệt (dùng cho mùa mới)
 
 - **Giao diện 3.2** (25/12/2026): bàn xanh 2D giữa cột trái với tên hai đối thủ trên và dưới, bàn 3D quân thép ở giữa, thông tin trận bên phải, phụ đề dưới cùng. Mùa 1 và 2 giữ 3.1. Chi tiết: `CAMERA_BIBLE.md`.
+- **Bộ quân mới và ô cận cảnh** (chủ repo đồng ý 26/12/2026, dùng cho các tập còn lại của Mùa 3): lúc ăn quân, góc dưới cột phải chiếu gần pha đánh, thay chỗ biểu đồ. Máy chính ở giữa vẫn đứng yên, thấy trọn 8×8. Mở màn giữ quân cũ.
+- **Ảnh bìa Mùa 3** (26/12/2026): bàn 3D một bên, chữ trên nền riêng (`thumbnail_32`). Phim đã giao cần sửa nhãn: `python -m season03.relabel --ep <TẬP>` xuất bản `_v2`, phim cũ giữ nguyên.
 - **Tiếng quân cờ** chỉ phát từ bàn 3D (`audio/steel.py`): sắt thép va nhau, ngựa hí, Tượng dùng voi rống, Xe húc như pháo. Bàn xanh không có tiếng.
 - **Intro 10 giây** (26/12/2026): `web/intro/` và `cinematic_engine/intro.py`. Intro chỉ có nhạc và tiếng động, **không lồng giọng đọc, không phụ đề**. Không tự đổi cảnh, nhịp hay tên kênh.
   - Xuất riêng: `python -m cinematic_engine.intro --out intro.mp4`. Có nhạc của chủ repo thì thêm `--music <tệp>`.
