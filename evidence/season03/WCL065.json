@@ -1,7 +1,7 @@
 {
  "ep": "WCL065",
  "game": "RUSROW2002_POLKAS",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:01:16Z",
@@ -48,9 +48,9 @@
    }
   },
   "script": {
-   "started_utc": "2026-12-26T15:07:34Z",
-   "finished_utc": "2026-12-26T15:07:38Z",
-   "wall_s": 4.1,
+   "started_utc": "2026-12-26T16:38:07Z",
+   "finished_utc": "2026-12-26T16:38:11Z",
+   "wall_s": 4.4,
    "done": true,
    "result": {
     "duration_s": 1109.046,
@@ -82,17 +82,72 @@
      "events": 84,
      "duration": 1109.046,
      "battle_shots": 1,
-     "arrows": 11
+     "arrows": 8
     }
    },
    "lines_sha": "8645c713cd7751ec",
-   "plan_sig": "06ae8f932bdcf464"
+   "plan_sig": "e77fbbccb9349aa0"
   },
   "render": {
-   "started_utc": "2026-12-26T15:07:38Z",
-   "done": false
+   "started_utc": "2026-12-26T16:38:36Z",
+   "finished_utc": "2026-12-26T17:02:24Z",
+   "wall_s": 1428.6,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL065/WCL065_MASTER_1080p.mp4",
+    "battle_wall_s": null,
+    "ui_wall_s": 866.4,
+    "composite_wall_s": 421.8,
+    "bytes": 237848411,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-26T17:02:24Z",
+   "finished_utc": "2026-12-26T17:21:36Z",
+   "wall_s": 1151.6,
+   "done": true,
+   "result": {
+    "verdict": "INCOMPLETE",
+    "mean": null,
+    "failed": [],
+    "unchecked": [
+     "board_2d",
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "match_info",
+     "composition",
+     "mobile",
+     "commentary",
+     "subtitles",
+     "engine",
+     "editing",
+     "mean"
+    ],
+    "report": "evidence/qa/WCL065_v3.json",
+    "scores": {
+     "board_2d": null,
+     "characters_3d": null,
+     "combat": null,
+     "camera": null,
+     "lighting": null,
+     "match_info": null,
+     "composition": null,
+     "mobile": null,
+     "commentary": null,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": null,
+     "history": 10.0,
+     "engine": null,
+     "editing": null
+    }
+   }
   }
  },
  "created_utc": "2026-12-26T09:01:16Z",
- "updated_utc": "2026-12-26T15:07:38Z"
+ "updated_utc": "2026-12-26T17:21:36Z",
+ "review_reason": "QA INCOMPLETE: "
 }
