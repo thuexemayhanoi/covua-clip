@@ -20,7 +20,7 @@
    "anchor": "intro",
    "ply": 0,
    "beat": "story",
-   "text": "Cầm quân Trắng là Deep Fritz, một chương trình máy tính chơi cờ thật sự.",
+   "text": "Cầm quân Trắng là Deep Fritz, một chương trình máy tính.",
    "id": "L003",
    "fc": 1
   },
@@ -148,7 +148,7 @@
    "anchor": "ply",
    "ply": 6,
    "beat": "tactical",
-   "text": "Tốt b tiến b5, Đen quyết giữ Tốt c4 bằng mọi giá.",
+   "text": "Tốt b tiến theo, Đen quyết giữ con Tốt vừa ăn được bằng mọi giá.",
    "id": "L019",
    "fc": 1
   },
@@ -156,7 +156,7 @@
    "anchor": "ply",
    "ply": 7,
    "beat": "tactical",
-   "text": "Tốt a tiến a4, đánh ngay vào chân chuỗi Tốt đen.",
+   "text": "Trắng đánh ngay vào cánh Hậu bằng Tốt a, nhắm vào chân chuỗi Tốt đen.",
    "id": "L020",
    "fc": 1
   },
@@ -164,7 +164,7 @@
    "anchor": "ply",
    "ply": 8,
    "beat": "tactical",
-   "text": "Tốt c tiến c6, gia cố hàng phòng thủ cánh Hậu.",
+   "text": "Đen thêm một Tốt nữa vào hàng phòng thủ, chuỗi Tốt cánh Hậu càng chắc.",
    "id": "L021",
    "fc": 1
   },
@@ -340,7 +340,7 @@
    "anchor": "ply",
    "ply": 27,
    "beat": "tactical",
-   "text": "Nếu chậm trễ, Trắng sẽ mất quân và mọi cân bằng sụp đổ.",
+   "text": "Quân số trở lại cân bằng sau một nhịp đổi Tượng gọn gàng.",
    "id": "L043",
    "fc": 1
   },
@@ -356,7 +356,7 @@
    "anchor": "ply",
    "ply": 27,
    "beat": "tactical",
-   "text": "Từ đây, máy thấy cả hai bên đều có thể yên tâm đưa Vua vào thành.",
+   "text": "Sóng gió tạm lắng, và cả hai bên sắp có thời gian đưa Vua vào nơi an toàn.",
    "id": "L045",
    "fc": 1
   },
@@ -372,7 +372,7 @@
    "anchor": "ply",
    "ply": 27,
    "beat": "story",
-   "text": "Hậu thay chỗ Tượng, tiếp tục nhìn theo đường chéo hướng sang cánh Hậu đen.",
+   "text": "Trắng giờ có Hậu đứng cao hơn hẳn các quân khác, một vị trí vừa mạnh vừa dễ bị đuổi.",
    "id": "X001",
    "source": "extend",
    "fc": 1
@@ -381,7 +381,7 @@
    "anchor": "ply",
    "ply": 27,
    "beat": "tactical",
-   "text": "Tượng a6 vừa ăn Tượng c4, nên Trắng buộc phải lấy lại ngay.",
+   "text": "Ở những thế đổi quân như vậy, chậm một nhịp là thiếu hẳn một quân.",
    "id": "X002",
    "source": "extend",
    "fc": 1
@@ -1467,7 +1467,7 @@
    "anchor": "outro",
    "ply": 0,
    "beat": "story",
-   "text": "Chung cuộc trận đấu, Kramnik thua hai bốn, với hai ván thua và bốn ván hòa.",
+   "text": "Chung cuộc trận đấu, Kramnik thua với tỉ số hai bốn, sau hai ván thua và bốn ván hòa.",
    "id": "L149",
    "fc": 1
   },
@@ -1598,7 +1598,7 @@
   "story": 18.8,
   "epic": 4.6
  },
- "words": 2447,
+ "words": 2466,
  "think": [
   27,
   45,
@@ -1966,6 +1966,60 @@
    "old": "Biến phân tích: Vua đen lên g8, Mã trắng nhảy sang g6, cuộc chiến tiếp diễn.",
    "new": "Nếu Vua đen kịp rời góc bàn, cuộc chiến sẽ còn tiếp diễn.",
    "why": "đọc chuỗi nước của biến phân tích, đổi thành một câu giải thích"
+  },
+  {
+   "index": 2,
+   "old": "Cầm quân Trắng là Deep Fritz, một chương trình máy tính chơi cờ thật sự.",
+   "new": "Cầm quân Trắng là Deep Fritz, một chương trình máy tính.",
+   "why": "câu kém tự nhiên theo giám khảo"
+  },
+  {
+   "index": 44,
+   "old": "Từ đây, máy thấy cả hai bên đều có thể yên tâm đưa Vua vào thành.",
+   "new": "Sóng gió tạm lắng, và cả hai bên sắp có thời gian đưa Vua vào nơi an toàn.",
+   "why": "câu kém tự nhiên theo giám khảo"
+  },
+  {
+   "index": 47,
+   "old": "Tượng a6 vừa ăn Tượng c4, nên Trắng buộc phải lấy lại ngay.",
+   "new": "Ở những thế đổi quân như vậy, chậm một nhịp là thiếu hẳn một quân.",
+   "why": "lặp ý câu 'chậm trễ sẽ mất quân'"
+  },
+  {
+   "index": 42,
+   "old": "Nếu chậm trễ, Trắng sẽ mất quân và mọi cân bằng sụp đổ.",
+   "new": "Quân số trở lại cân bằng sau một nhịp đổi Tượng gọn gàng.",
+   "why": "lặp ý với câu bên dưới"
+  },
+  {
+   "index": 46,
+   "old": "Hậu thay chỗ Tượng, tiếp tục nhìn theo đường chéo hướng sang cánh Hậu đen.",
+   "new": "Trắng giờ có Hậu đứng cao hơn hẳn các quân khác, một vị trí vừa mạnh vừa dễ bị đuổi.",
+   "why": "nhắc đường chéo hai lần"
+  },
+  {
+   "index": 179,
+   "old": "Chung cuộc trận đấu, Kramnik thua hai bốn, với hai ván thua và bốn ván hòa.",
+   "new": "Chung cuộc trận đấu, Kramnik thua với tỉ số hai bốn, sau hai ván thua và bốn ván hòa.",
+   "why": "câu kém tự nhiên theo giám khảo"
+  },
+  {
+   "index": 20,
+   "old": "Tốt c tiến c6, gia cố hàng phòng thủ cánh Hậu.",
+   "new": "Đen thêm một Tốt nữa vào hàng phòng thủ, chuỗi Tốt cánh Hậu càng chắc.",
+   "why": "câu khô kiểu đọc ký hiệu"
+  },
+  {
+   "index": 19,
+   "old": "Tốt a tiến a4, đánh ngay vào chân chuỗi Tốt đen.",
+   "new": "Trắng đánh ngay vào cánh Hậu bằng Tốt a, nhắm vào chân chuỗi Tốt đen.",
+   "why": "câu khô kiểu đọc ký hiệu"
+  },
+  {
+   "index": 18,
+   "old": "Tốt b tiến b5, Đen quyết giữ Tốt c4 bằng mọi giá.",
+   "new": "Tốt b tiến theo, Đen quyết giữ con Tốt vừa ăn được bằng mọi giá.",
+   "why": "câu khô kiểu đọc ký hiệu"
   }
  ],
  "fact_audit": {
