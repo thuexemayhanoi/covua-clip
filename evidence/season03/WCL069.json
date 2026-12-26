@@ -1,7 +1,7 @@
 {
  "ep": "WCL069",
  "game": "LODZ1907_ROTRUB",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:06:07Z",
@@ -79,9 +79,52 @@
   },
   "render": {
    "started_utc": "2026-12-26T19:52:43Z",
-   "done": false
+   "finished_utc": "2026-12-26T21:11:37Z",
+   "wall_s": 4733.6,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL069/WCL069_MASTER_1080p.mp4",
+    "battle_wall_s": 3677.1,
+    "ui_wall_s": 586.0,
+    "composite_wall_s": 343.9,
+    "bytes": 296674134,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-26T21:11:37Z",
+   "finished_utc": "2026-12-26T21:33:11Z",
+   "wall_s": 1294.7,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 8.07,
+    "failed": [
+     "commentary"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL069_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 7.5,
+     "combat": 7.5,
+     "camera": 7.5,
+     "lighting": 7.5,
+     "match_info": 8,
+     "composition": 8,
+     "mobile": 7.5,
+     "commentary": 6.5,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 8
+    }
+   }
   }
  },
  "created_utc": "2026-12-26T09:06:07Z",
- "updated_utc": "2026-12-26T19:52:43Z"
+ "updated_utc": "2026-12-26T21:33:11Z",
+ "review_reason": "QA FAIL: commentary 6.5"
 }
