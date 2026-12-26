@@ -1,7 +1,7 @@
 {
  "ep": "WCL059",
  "game": "HAST1932_KHAMEN",
- "status": "REVIEW",
+ "status": "VOICE_READY",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T08:52:35Z",
@@ -49,10 +49,47 @@
   },
   "script": {
    "started_utc": "2026-12-26T14:16:38Z",
-   "done": false
+   "finished_utc": "2026-12-26T14:17:15Z",
+   "wall_s": 37.0,
+   "done": true,
+   "result": {
+    "duration_s": 1124.845,
+    "lines": 162,
+    "words": 3065,
+    "extended": [],
+    "outro_audit_fixes": 4,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.350262,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      31,
+      46,
+      74
+     ],
+     "target_s": 1250.0,
+     "nonspeech_s": 331.1,
+     "target_words": 4121,
+     "planned_s": 1124.845
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 80,
+     "duration": 1124.845,
+     "battle_shots": 1,
+     "arrows": 10
+    }
+   },
+   "lines_sha": "54192541db95dc35",
+   "plan_sig": "06ae8f932bdcf464"
   }
  },
  "created_utc": "2026-12-26T08:52:35Z",
- "updated_utc": "2026-12-26T14:16:38Z",
+ "updated_utc": "2026-12-26T14:17:15Z",
  "review_reason": "QA FAIL: characters_3d 6.5, combat 6.5"
 }
