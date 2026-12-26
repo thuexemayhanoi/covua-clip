@@ -390,7 +390,7 @@
    "anchor": "ply",
    "ply": 24,
    "beat": "tactical",
-   "text": "Biến phân tích của máy: Trắng đưa Xe sang e1, Đen phát triển Tượng về d7 rồi c6.",
+   "text": "Trắng dự tính đưa Xe sang giữ e5, còn Đen tìm ô tốt cho Tượng cánh Hậu.",
    "id": "L047",
    "fc": 1
   },
@@ -483,7 +483,7 @@
    "anchor": "ply",
    "ply": 28,
    "beat": "tactical",
-   "text": "Biến phân tích, chưa xảy ra: Tượng về d7, Trắng đẩy Tốt c3 đuổi Hậu, Tượng đen sang c6.",
+   "text": "Nếu Tượng ra được d7 rồi c6, nó sẽ nhìn thẳng vào đường chéo dài.",
    "id": "X008",
    "source": "extend",
    "fc": 1
@@ -614,7 +614,7 @@
    "anchor": "ply",
    "ply": 37,
    "beat": "tactical",
-   "text": "Biến phân tích: Đen đưa Xe sang e8, Trắng chiếm cột d bằng Xe, rồi kéo Xe a lên a3 tham chiến.",
+   "text": "Kế hoạch của Trắng là chiếm cột d, rồi kéo nốt Xe a lên hàng ba tham chiến.",
    "id": "L066",
    "fc": 1
   },
@@ -822,7 +822,7 @@
    "anchor": "ply",
    "ply": 45,
    "beat": "tactical",
-   "text": "Biến phân tích: Đen né về h8, Tượng trắng lùi g5 rồi Xe trắng lên d4 dồn ép.",
+   "text": "Nếu Đen tránh đổi, Trắng vẫn có thể đưa Xe lên d4 dồn ép.",
    "id": "L083",
    "fc": 1
   },
@@ -889,7 +889,7 @@
    "anchor": "ply",
    "ply": 46,
    "beat": "tactical",
-   "text": "Biến phân tích: Trắng đưa Tượng sang g5 rồi f6, buộc đổi Tượng đen.",
+   "text": "Trắng muốn đưa Tượng tới f6, buộc vị hộ vệ ấy phải đổi.",
    "id": "L088",
    "fc": 1
   },
@@ -1032,7 +1032,7 @@
    "anchor": "ply",
    "ply": 48,
    "beat": "tactical",
-   "text": "Biến phân tích của máy, chưa xảy ra: Tượng về d7, Mã trắng nhảy d4 đánh Hậu c6.",
+   "text": "Khi ấy Mã trắng sẽ nhảy d4 đánh Hậu c6, và hai bên đổi quân hàng loạt.",
    "id": "X029",
    "source": "extend",
    "fc": 1
@@ -1302,7 +1302,7 @@
    "anchor": "ply",
    "ply": 62,
    "beat": "tactical",
-   "text": "Biến phân tích, chưa xảy ra: Đen ăn được Xe d7, nhưng Mã trắng nhảy g5 rồi ăn Tốt f7.",
+   "text": "Đen ăn được Xe d7, nhưng Mã trắng kịp nhảy vào g5 phá nát f7.",
    "id": "X043",
    "source": "extend",
    "fc": 1
@@ -1610,7 +1610,7 @@
   "story": 18.9,
   "epic": 6.9
  },
- "words": 2589,
+ "words": 2569,
  "think": [
   24,
   37,
@@ -1792,6 +1792,48 @@
    "old": "Còn bạn, bạn có dám đưa Vua ra giữa trận như thế không? Hãy để lại bình luận nhé.",
    "new": "Hậu, hai Xe và Mã trắng đều đã đứng đúng chỗ, chỉ chờ nhà Vua bước tới.",
    "why": "trùng câu hỏi ở phần kết"
+  },
+  {
+   "index": 48,
+   "old": "Biến phân tích của máy: Trắng đưa Xe sang e1, Đen phát triển Tượng về d7 rồi c6.",
+   "new": "Trắng dự tính đưa Xe sang giữ e5, còn Đen tìm ô tốt cho Tượng cánh Hậu.",
+   "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+  },
+  {
+   "index": 59,
+   "old": "Biến phân tích, chưa xảy ra: Tượng về d7, Trắng đẩy Tốt c3 đuổi Hậu, Tượng đen sang c6.",
+   "new": "Nếu Tượng ra được d7 rồi c6, nó sẽ nhìn thẳng vào đường chéo dài.",
+   "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+  },
+  {
+   "index": 75,
+   "old": "Biến phân tích: Đen đưa Xe sang e8, Trắng chiếm cột d bằng Xe, rồi kéo Xe a lên a3 tham chiến.",
+   "new": "Kế hoạch của Trắng là chiếm cột d, rồi kéo nốt Xe a lên hàng ba tham chiến.",
+   "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+  },
+  {
+   "index": 100,
+   "old": "Biến phân tích: Đen né về h8, Tượng trắng lùi g5 rồi Xe trắng lên d4 dồn ép.",
+   "new": "Nếu Đen tránh đổi, Trắng vẫn có thể đưa Xe lên d4 dồn ép.",
+   "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+  },
+  {
+   "index": 108,
+   "old": "Biến phân tích: Trắng đưa Tượng sang g5 rồi f6, buộc đổi Tượng đen.",
+   "new": "Trắng muốn đưa Tượng tới f6, buộc vị hộ vệ ấy phải đổi.",
+   "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+  },
+  {
+   "index": 125,
+   "old": "Biến phân tích của máy, chưa xảy ra: Tượng về d7, Mã trắng nhảy d4 đánh Hậu c6.",
+   "new": "Khi ấy Mã trắng sẽ nhảy d4 đánh Hậu c6, và hai bên đổi quân hàng loạt.",
+   "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+  },
+  {
+   "index": 157,
+   "old": "Biến phân tích, chưa xảy ra: Đen ăn được Xe d7, nhưng Mã trắng nhảy g5 rồi ăn Tốt f7.",
+   "new": "Đen ăn được Xe d7, nhưng Mã trắng kịp nhảy vào g5 phá nát f7.",
+   "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
   }
  ],
  "reviewed": true,
