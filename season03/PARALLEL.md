@@ -71,3 +71,5 @@ git fetch origin claude/upbeat-einstein-a11sgw && git merge --no-edit FETCH_HEAD
 
 Repo này công khai: **không đẩy phim lên repo dưới mọi hình thức**. Lỗi mã chung thì báo phiên gốc, không tự sửa. Mọi quy tắc trong `AGENTS.md` giữ nguyên.
 Phim chưa có dấu CVW1 (`PENDING_MARK`), nhắc chủ repo điều này khi gửi.
+
+**Trước khi dựng mỗi tập:** bước đọc giọng có thể tự thêm câu `X…` sau khi kịch bản đã soát. Soát lại các câu đó, cùng mọi câu có "ghim", "buộc phải", "duy nhất", bằng `python-chess` (`legal_moves`). WCL052 có 3 câu sai kiểu này.
