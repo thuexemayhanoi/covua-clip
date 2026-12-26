@@ -124,11 +124,13 @@ Một khung được tính là *đọc được* khi `inside ≥ 0.5` và `area 
 ## Bàn thép ở giữa khung hình (giao diện 3.2, chủ repo duyệt bố cục 25/12/2026)
 
 - Bố cục `LAYOUT32` (`cinematic_engine/broadcast.py`): bàn 3D thay chỗ bàn xanh ở giữa, nằm thẳng, Trắng ở dưới; bàn xanh 2D nằm giữa cột trái vẫn đi từng nước, trên và dưới nó chỉ có tên hai đối thủ; bên phải là tên trận, nước đi, Stockfish, biểu đồ đánh giá (chủ repo chọn 25/12/2026).
-- Quân `web/arena/js/steel.js` (dựng bằng mã theo ảnh mẫu của chủ repo), đèn `steelStage.js`, bàn `buildBoard('steel')`; bật bằng `boardView: {set: 'steel', elev: 57, fov: 2.5, day: 0.965, vien: 0.28}`. Không khai `set` thì quân và bàn cũ giữ nguyên.
+- Quân `web/arena/js/steel.js` (dựng bằng mã theo ảnh mẫu của chủ repo), đèn `steelStage.js`, bàn `buildBoard('steel')`; bật bằng `boardView: {set: 'steel', elev: 60, fov: 2.5, day: 0.965, vien: 0.28}`. Không khai `set` thì quân và bàn cũ giữ nguyên.
 - Tiếng riêng từng quân ở `audio/steel.py`, chỉ theo bàn 3D; bàn 2D không có tiếng.
 - Dựng lại đoạn mẫu: `python -m cinematic_engine.steel_sample --out <nháp.mp4>` (bản nháp, chưa có dấu CVW1, không phải bản phát hành).
 - Đòn đánh (`theDanh` trong `choreo.js`, chỉ bộ thép): quân đánh vòng sang bên thoáng nhất để hai quân đứng cạnh nhau trước máy, không che nhau và không chạm quân đứng gần; quân bị ăn ngã nguyên khối thép rồi mới biến mất. Vệt chém ở `boardView.js`; Xe húc nên không có vệt.
 - Ô cận cảnh (26/12/2026, chủ repo đã đồng ý): lúc ăn quân, góc dưới cột phải hiện máy quay thứ hai chiếu gần hai quân đang đánh, thay chỗ biểu đồ; hết pha thì biểu đồ và nhãn đánh giá trở lại. Máy chính ở giữa vẫn đứng yên, thấy trọn 8×8. `broadcast.add_close_ups` ghi mốc giờ, `main.js canCanh()` vẽ dải phụ dưới khung 3D, `v3_render.composite(can=…)` đặt vào ô.
 - Mở màn 10 giây giữ quân và thế đánh cũ (`buildSteel(…, moi=false)`); chỉ bàn đấu dùng bản mới.
 - Dây chuyền: `ui_version="3.2"` trong `broadcast.build` bật cả bố cục, bàn thép và tiếng thép (`piece_set: "steel"` trong `episode.json`). `season01/run.py`: Mùa 1 và 2 giữ `"ui": "3.1"`, mùa mới mặc định 3.2.
-- Chưa làm: chưa có bản dọc 9:16, chưa dựng tập đầy đủ nào bằng giao diện 3.2.
+- Góc máy 60° từ 26/12/2026 (trước đó 57°): WCL053 trượt mục máy quay 6,5 vì quân hàng 1 che Tốt hàng 2. Đã thử 62–66°: đỡ che hơn nhưng quân dẹt, khó nhận mặt. Quân trên bàn phóng to ở `CO_BAN` (`boardView.js`), Tốt nhiều nhất; mở màn giữ cỡ cũ.
+- Mỗi loại một đòn (`steel.js`, chỉ khi `moi`): Tốt đứng xa đâm thẳng, Tượng bổ chùy và Vua bổ kiếm hai tay với vệt dựng đứng, Mã chém ngang, Hậu hai nhát, Xe húc. Nhịp va chạm không đổi.
+- Chưa làm: bản dọc 9:16.
