@@ -290,7 +290,8 @@ export class Choreographer {
       const dir = V.clone().sub(A); const dist = dir.length(); dir.normalize();
       const reach = a.pair.reach;
       // bộ quân thép: trúng đòn là lao luôn vào ô của nạn nhân (QA WCL060: "đứng ô bên cạnh mà vung", hai quân dính nhau)
-      const P = a.the ? a.the.P.clone().lerp(V.clone().addScaledVector(a.the.dir, -LAO), 0.4 * easeOut(seg(tThat, a.tImpact, a.tImpact + 0.16)) + 0.6 * smooth(seg(tThat, a.tImpact + 0.3, a.tImpact + 0.6))) : dist > reach ? V.clone().addScaledVector(dir, -reach) : A.clone();
+      const vao = ch.type === 'p' ? 0.05 : 0.4;   // Tốt đâm từ xa: mũi kiếm tới, người đứng lại, không đè lên nạn nhân
+      const P = a.the ? a.the.P.clone().lerp(V.clone().addScaledVector(a.the.dir, -LAO), vao * easeOut(seg(tThat, a.tImpact, a.tImpact + 0.16)) + (1 - vao) * smooth(seg(tThat, a.tImpact + 0.3, a.tImpact + 0.6))) : dist > reach ? V.clone().addScaledVector(dir, -reach) : A.clone();
       const face0 = yawTo(V.x - A.x, V.z - A.z), faceV = a.the ? yawTo(a.the.dir.x, a.the.dir.z) + 0.75 * a.the.gocNga * smooth(seg(tThat, a.tImpact, a.tImpact + 0.16)) : face0;   // vừa chém vừa xoay theo nạn nhân
       const atk = clipOf(ch, 'attack');
       if (u < 0.1) {             // 1 anticipation: face the target

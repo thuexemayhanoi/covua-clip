@@ -37,6 +37,13 @@ function nhatChem() {
   const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false }));
   m.visible = false; m.frustumCulled = false; m.renderOrder = 9; m.userData.n = idx.length; return m;
 }
+// Vệt đâm của Tốt: dải sáng thẳng, thuôn về phía sau, chỉ theo mũi kiếm (+z)
+function vetDam() {
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-0.11, 0, 1.15, 0.11, 0, 1.15, 0, 0, -0.5, 0, 0, 1.5], 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute([1, 0.6, 0.15, 1, 0.6, 0.15, 0, 0, 0, 1, 0.95, 0.7], 3)); g.setIndex([0, 1, 2, 0, 3, 1]);
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false }));
+  m.visible = false; m.frustumCulled = false; m.renderOrder = 9; return m;
+}
 // bóng tiếp xúc: đĩa tối mờ dần ngay dưới đế, để quân đứng hẳn trên bàn
 function bongDe() {
   const c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d'), gr = g.createRadialGradient(48, 48, 20, 48, 48, 48);
@@ -60,6 +67,7 @@ function damBui() {
   m.visible = false; m.frustumCulled = false; m.renderOrder = 7; return m;
 }
 
+const CO_BAN = { p: 1.2, n: 1.08, b: 1.08, r: 1.06, q: 1.06, k: 1.06 };
 export class BoardView {
   constructor(ep, chars, scene, fx, opts = {}) {
     this.ep = ep; this.chars = chars; this.thep = opts.set === 'steel';
@@ -70,6 +78,8 @@ export class BoardView {
       const ch = chars[p.id], cot = 'abcdefgh'.indexOf((p.square || ep.plies.find(q => q.promotion?.toId === p.id)?.promotion.square || 'a1')[0]);
       // Đứng yên thì cả hai phe quay mặt về người xem, Mã đứng nghiêng quay vào giữa bàn, để nhìn nhỏ vẫn nhận ra quân;
       // tính theo cột xuất phát nên cả ván không đổi bên.
+      // Quân trên bàn đấu to hơn trong mở màn một chút, Tốt nhiều nhất, để ở cỡ điện thoại vẫn nhận ra (QA WCL053).
+      if (this.thep) ch.holder.scale.setScalar(CO_BAN[p.type]);
       ch.xoay = (p.color === 'w' ? Math.PI : 0) + (p.type === 'n' ? (cot > 3 ? -1 : 1) * 1.35 : 0.28);
     }
     this.plies = ep.plies.map((P) => ({
@@ -85,7 +95,7 @@ export class BoardView {
       return { hop, goc: oVuong(LAM, 0.62, 2), dich: oVuong(LAM, 0.85, 3) };
     });
     this.chieu = oVuong(DO, 0.85, 3);
-    if (this.thep) { this.sao = tiaSao(); this.manh = manhGiap(); this.bui = damBui(); this.nhat = nhatChem(); this.nhat2 = nhatChem(); scene.add(this.nhat, this.nhat2); scene.add(this.sao, this.manh, this.bui);
+    if (this.thep) { this.sao = tiaSao(); this.manh = manhGiap(); this.bui = damBui(); this.nhat = nhatChem(); this.nhat2 = nhatChem(); this.dam = vetDam(); scene.add(this.nhat, this.nhat2, this.dam); scene.add(this.sao, this.manh, this.bui);
       const de = new THREE.PlaneGeometry(1.24, 1.24).rotateX(-Math.PI / 2), mau = bongDe();
       for (const ch of Object.values(chars)) { ch.bong = new THREE.Mesh(de, mau.clone()); ch.bong.renderOrder = 6; ch.bong.visible = false; scene.add(ch.bong); }
       // đèn rọi cặp đang đánh, phần còn lại của bàn dịu xuống
@@ -223,13 +233,15 @@ export class BoardView {
 
   // Vệt lưỡi kiếm nằm ngang ở tầm tay, tâm là quân tấn công, mép ngoài là mũi kiếm; Hậu hai nhát ngược chiều. Xe húc thì không có.
   nhatNgang(t, choreo) {
-    this.nhat.visible = this.nhat2.visible = false;
+    this.nhat.visible = this.nhat2.visible = this.dam.visible = false;
     for (const P of this.plies) {
       if (!P.capture || t < P.t0 || t > P.t1) continue;
       const a = choreo.actions[P.moves[0].id].find(q => q.kind === 'attack' && q.t0 === P.t0), s = t - a.tImpact, ch = this.chars[P.moves[0].id];
       if (s < -0.07 || s > 0.4 || ch.type === 'r') return;
       const co = { p: 1.0, n: 1.25, b: 1.2, q: 1.35, k: 1.4 }[ch.type], goc = Math.atan2(a.the.dir.x, a.the.dir.z);
-      const dat = (m, dau, s0, cao) => { const k = seg(s, s0, s0 + 0.09); m.visible = k > 0; if (!m.visible) return; m.position.copy(ch.object.position).setY(cao); m.rotation.set(0, goc, 0); m.scale.set(co * dau, 1, co); m.material.opacity = 0.95 * (1 - smooth(seg(s, 0.12, 0.34))); m.geometry.setDrawRange(0, Math.ceil(m.userData.n / 12 * k) * 12); };
+      if (ch.type === 'p') { const k = seg(s, -0.05, 0.04); this.dam.visible = k > 0; this.dam.position.copy(ch.object.position).setY(0.5); this.dam.rotation.set(0, goc, 0); this.dam.scale.set(1, 1, 0.4 + 0.75 * k); this.dam.material.opacity = 0.85 * (1 - smooth(seg(s, 0.1, 0.3))); return; }
+      const dung = ch.type === 'b' || ch.type === 'k';   // bổ từ trên xuống: lưỡi liềm dựng đứng
+      const dat = (m, dau, s0, cao) => { const k = seg(s, s0, s0 + 0.09); m.visible = k > 0; if (!m.visible) return; m.position.copy(ch.object.position).setY(cao); m.rotation.set(0, goc, dung ? -Math.PI / 2 : 0, 'YXZ'); m.scale.set(co * dau, 1, co); m.material.opacity = 0.95 * (1 - smooth(seg(s, 0.12, 0.34))); m.geometry.setDrawRange(0, Math.ceil(m.userData.n / 12 * k) * 12); };
       dat(this.nhat, 1, -0.07, 0.5); if (ch.type === 'q') dat(this.nhat2, -1, 0.02, 0.62);
       return;
     }
