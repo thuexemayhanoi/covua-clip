@@ -231,8 +231,11 @@ def sfx(ep: dict, impact_at: dict[int, float] | None = None) -> np.ndarray:
                     _put(out, sword(seed, 0.86), hit, 0.75)
                     _put(out, sword(seed + 1, 0.8), t0 + D * (0.35 + 0.31 * 0.72), 0.7)
                 elif k == "k":
-                    _put(out, draw(seed, 0.5), hit - 0.72, 0.5)
+                    # the scrape of the draw peaked 0.2 s before the blow and the low greatsword has little top: the clash rose
+                    # only 5.7 dB (WCL063 move 53…Kxe2). The draw fades before the blow, and a bright edge rides on the blade.
+                    _put(out, _before_blow(draw(seed, 0.5), hit - 0.95, hit), hit - 0.95, 0.42)
                     _put(out, sword(seed, 1.5), hit, 0.85)
+                    _put(out, sword(seed + 1, 1.05), hit, 0.45)
                     _put(out, S.impact_boom(seed), hit + 0.02, 0.5)
                 else:
                     _put(out, shield(seed), hit, 0.8)
