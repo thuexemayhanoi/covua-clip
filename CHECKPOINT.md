@@ -254,7 +254,7 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - WCL051 đạt QA 8,2/10, thấp nhất 7,5 (`evidence/qa/WCL051_v3.json`; hai vòng trước không đạt, giữ ở `_r1`, `_r2`). Phim đã gửi trong phiên gốc, gói SEO ở `seo/season03/WCL051/`. Chưa đóng dấu CVW1 (`PENDING_MARK`).
 - `season03/PILOT_PASS` đã có: phiên gốc dựng WCL052–056, năm nhóm dựng phần của mình và gửi phim trong phiên của nhóm (chủ repo chọn cách này).
 
-### Mùa 3, 26/12/2026 20:55 UTC: 11/50 tập đạt (WCL051, 052, 057, 058, 059, 060, 061, 062, 064, 066, 068); bộ quân và cảnh đánh mới đã được chủ repo đồng ý lúc 16:49 UTC
+### Mùa 3, 26/12/2026 20:58 UTC: 12/50 tập đạt (WCL051, 052, 057, 058, 059, 060, 061, 062, 063, 064, 066, 068); bộ quân và cảnh đánh mới đã được chủ repo đồng ý lúc 16:49 UTC
 
 - Đạt QA và đã giao ở phiên của từng nhóm: WCL051 (8,2), WCL057 (8,13), WCL058 (8,03), WCL060 (8,23), WCL061 (8,0). Bốn tập sau có cảnh đánh đúng 7,0, sát ngưỡng.
 - Trượt ở bản cũ, phải dựng lại: WCL052 (cảnh đánh 6,6), WCL059 (6,5), WCL053 (cảnh đánh 6,5 và điện thoại 6,5), WCL063 (cảnh đánh 6,5 và tiếng Vua ăn quân; phần tiếng đã sửa ở 1d0167a).
