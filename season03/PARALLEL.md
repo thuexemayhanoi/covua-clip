@@ -30,6 +30,11 @@ python3 -c "from commentary.claude_client import spent_usd as s;print('export CO
    - Soát từng câu trong `work/episodes/<TẬP>/script.json` bằng python-chess, `evidence/analysis/<VÁN>.json` và `chess_database/season03/facts.json`: đường
      đi bị chặn mà nói là bảo vệ/ghim/tấn công, sai quân, sai màu, sai vật chất, biến của engine kể như nước đã đi, lộ đáp án trước câu `ask`, lịch sử
      ngoài hồ sơ, đọc chuỗi nước khô, hai câu trùng ý. Sửa tối thiểu, giữ anchor/ply/beat, không thêm bớt dòng, ghi `{index, old, new, why}` vào `edits`.
+   - Lỗi hay gặp: lẫn điểm của máy với quân số ("hơn một tốt" khi quân số bằng nhau thì viết "thế cờ tốt hơn"); câu hỏi gợi ý ở nước
+     không nằm trong `think` (được đọc sau khi quân đã đi); chữ tiếng Anh như "blunder" (máy đọc sai).
+   - Trước khi phân tích ván chưa có trong `evidence/analysis/` (từ tập 72): chạy `bash chess_engine/syzygy.sh` (khoảng 1 GB), rồi `python studio.py doctor`.
+   - Soát xong thì thêm `"reviewed": true` ở cấp ngoài cùng của `script.json`: bước kiểm tự động (Sonnet) sẽ không viết đè lên câu đã soát.
+     Kịch bản đã qua bước đó trước khi có dấu này thì xem lại `fact_audit` và `outro_audit`, trả lại câu bị sửa sai.
    - `writer.validate`, `writer.world_issues(…, 'steel')` và `writer.spoiler_issues` phải ra danh sách rỗng.
    - Giọng đọc: `python -m season01.run --ep <TẬP> --until script`. Nếu bước này tự thêm câu (id `X…`), soát các câu đó rồi chạy lại lệnh.
 4. **Chưa dựng hình khi chưa có tệp `season03/PILOT_PASS`** trên nhánh gốc (tập thử WCL051 phải đạt QA trước). Trong lúc chờ, làm bước 2–3 cho tập kế.
@@ -37,7 +42,8 @@ python3 -c "from commentary.claude_client import spent_usd as s;print('export CO
 5. Dựng, chấm, đóng gói: `python -m season01.run --ep <TẬP> --workers 4` (chạy nền, ghi log vào `work/season03/`). Mỗi lúc một tập.
 6. Đạt QA (mọi mục từ 7 trở lên): xem bằng mắt thumbnail và vài khung phim, rồi gửi phim trong chính phiên của nhóm bằng SendUserFile (tệp gửi ghi trong
    manifest, một tệp cho cả ván). Không đạt: để `REVIEW`, không gửi, báo phiên gốc điểm và lý do, làm tập kế.
-7. Commit CHỈ: `seo/season03/<TẬP>/`, `evidence/season03/<TẬP>.json`, `evidence/analysis/<VÁN>.json`, `evidence/qa/<TẬP>_v3.json`,
+7. Soát xong kịch bản nào thì chép `work/episodes/<TẬP>/script.json` vào `evidence/season03/scripts/<TẬP>.json` và đẩy ngay (đã tốn tiền API, máy có thể bị thu hồi).
+   Commit CHỈ: `evidence/season03/scripts/<TẬP>.json`, `seo/season03/<TẬP>/`, `evidence/season03/<TẬP>.json`, `evidence/analysis/<VÁN>.json`, `evidence/qa/<TẬP>_v3.json`,
    `evidence/benchmarks/<TẬP>_v3_render.json`, và `evidence/season03/ledgers/<NHÓM>.jsonl`
    (`tail -n +$(( $(cat work/season03/n0) + 1 )) evidence/api_cost_ledger.jsonl`). Đẩy lên nhánh của nhóm; phiên gốc gộp.
    Không commit `evidence/api_cost_ledger.jsonl`, mã nguồn, AGENTS.md, CHECKPOINT.md, MP4, WAV.

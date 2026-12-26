@@ -341,8 +341,8 @@ def audit_outro(ep: str, c: dict) -> dict | None:
     if not sp.exists():
         return None
     sc = json.loads(sp.read_text())
-    if sc.get("outro_audit"):
-        return sc["outro_audit"]
+    if sc.get("outro_audit") or sc.get("reviewed"):
+        return sc.get("outro_audit")
     for i, l in enumerate(sc["lines"]):     # scripts written ahead have no ids yet: same rule as produce.py
         l["id"] = l.get("id") or f"L{i + 1:03d}"
     an = json.loads((ROOT / "evidence" / "analysis" / f"{c['game']}.json").read_text())
@@ -392,6 +392,7 @@ PIECE_VI = {1: "Tốt", 2: "Mã", 3: "Tượng", 4: "Xe", 5: "Hậu", 6: "Vua"}
 
 def ply_facts(an: dict) -> list[str]:
     import chess
+    from commentary.writer import mate_after
     b = chess.Board()
     val = {1: 1, 2: 3, 3: 3, 4: 5, 5: 9, 6: 0}
     out = []
@@ -410,8 +411,9 @@ def ply_facts(an: dict) -> list[str]:
             f.append("chiếu" + (" hết" if b.is_checkmate() else ""))
         f.append(f"vật chất {mat:+d}")
         f.append(f"engine: {p['label']}" + (f", muốn {p['best_san']}" if p.get("best_san") and p["best_san"] != p["san"] else ""))
-        if p.get("white_mate_after") is not None:
-            f.append(f"chiếu hết trong {abs(p['white_mate_after'])} ({'Trắng' if p['white_mate_after'] > 0 else 'Đen'})")
+        wm, mated = mate_after(p.get("white_mate_after"), p["side"] == "white")   # moves left after this move, as the writer counts them
+        if wm:
+            f.append(f"còn {abs(wm)} nước nữa là chiếu hết ({'Trắng' if wm > 0 else 'Đen'} thắng)")
         elif p.get("white_cp_after") is not None:
             f.append(f"cp {p['white_cp_after']:+d}")
         f.append("FEN " + b.board_fen())
@@ -430,6 +432,11 @@ def audit_facts(ep: str, c: dict) -> dict | None:
     sc = json.loads(sp.read_text())
     for i, l in enumerate(sc["lines"]):
         l["id"] = l.get("id") or f"L{i + 1:03d}"
+    if sc.get("reviewed"):      # read line by line with python-chess: this audit once turned right lines into wrong ones (WCL058)
+        for l in sc["lines"]:
+            if l.get("source") != "extend":
+                l["fc"] = 1
+        sp.write_text(json.dumps(sc, ensure_ascii=False, indent=1))
     todo = [l for l in sc["lines"] if not l.get("fc")]
     if not todo:
         return sc.get("fact_audit")
@@ -889,13 +896,23 @@ def fix_audio(ep: str, remix: bool = False) -> dict:
     return final
 
 
-def run_ep(ep: str, workers: int = 4, vision: bool = True) -> dict:
+STAGES = ("verify", "script", "render", "qa", "deliver")
+
+
+def run_ep(ep: str, workers: int = 4, vision: bool = True, until: str = "deliver") -> dict:
     st = load_state(ep)
+    last = STAGES.index(until)
     try:
         stage(st, "verify", "VERIFIED", lambda: verify(ep))
+        if last < 1:
+            return st
         stage(st, "script", "VOICE_READY", lambda: script(ep))
+        if last < 2:
+            return st
         st["status"] = "RENDERING"; save_state(st)
         stage(st, "render", "RENDERED", lambda: render(ep, workers))
+        if last < 3:
+            return st
         q = stage(st, "qa", "QA_PASS", lambda: qa(ep, vision))
         if q["verdict"] != "PASS":
             # visual fixes are batched across the season (one re-render round per fix set), so a failed episode
@@ -906,6 +923,8 @@ def run_ep(ep: str, workers: int = 4, vision: bool = True) -> dict:
             save_state(st)
             if _S.get("opening"):      # Season 03: the owner gets only what passed (every item 7/10 or more)
                 return st
+        if last < 4:
+            return st
         stage(st, "deliver", st["status"], lambda: deliver(ep))
         # DELIVERY_READY needs a CVW1 mark; without the owner config the episode waits at its QA status
         st["copyright"] = "PENDING_MARK"
@@ -935,7 +954,7 @@ def main() -> None:
     ap.add_argument("--scripts-ahead", action="store_true", help="write the commentary of every episode whose analysis is ready")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--vision", type=int, default=1)
-    ap.add_argument("--until", default="deliver", help="stop after this stage (verify, script, render, qa, deliver)")
+    ap.add_argument("--until", default="deliver", choices=STAGES, help="stop after this stage (verify, script, render, qa, deliver)")
     ap.add_argument("--eps", help="comma list of episodes for --all (parallel sessions split the season)")
     ap.add_argument("--export", help="copy the small deliverables (everything but MP4) of EP to evidence/season01/delivered/")
     ap.add_argument("--fix-audio", help="re-master EP's audio for the AAC true peak and re-mux (then run --ep EP)")
@@ -976,7 +995,7 @@ def main() -> None:
             continue
         print(f"=== {ep} ===", flush=True)
         try:
-            run_ep(ep, a.workers, bool(a.vision))
+            run_ep(ep, a.workers, bool(a.vision), a.until)
         except Exception as ex:
             print(f"{ep} stopped: {ex}", flush=True)
             if not a.all:
