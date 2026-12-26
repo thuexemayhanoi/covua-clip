@@ -1,0 +1,95 @@
+{
+ "ep": "WCL091",
+ "game": "NY1918_CAPMAR",
+ "status": "VOICE_READY",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T09:56:03Z",
+   "finished_utc": "2026-12-26T09:56:03Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "a1d49d178611713c55bd73c93b05586f50d6bf93154a6463899a45cb4a362f3f",
+    "moves_sha256": "f939da20f56bc689b3cecdfed3f7ecadba768dee163be310975baadbb8282599",
+    "plies": 71,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/events/NewYork1918.pgn",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/GrandMb.pgn",
+      "status": "identical",
+      "common_plies": 71
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/gm1834.pgn",
+      "status": "identical",
+      "common_plies": 71
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "5rk1/1P3Bp1/R6p/8/6P1/2B1rQ2/2K3P1/6q1 b - - 0 36",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 313.5
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T09:56:03Z",
+   "finished_utc": "2026-12-26T10:01:45Z",
+   "wall_s": 342.5,
+   "done": true,
+   "result": {
+    "duration_s": 949.736,
+    "lines": 163,
+    "words": 2416,
+    "extended": [],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.2903948,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      21,
+      33,
+      45,
+      53,
+      71
+     ],
+     "target_s": 1278.0,
+     "nonspeech_s": 320.4,
+     "target_words": 4295,
+     "planned_s": 949.736
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 71,
+     "duration": 949.736,
+     "battle_shots": 1,
+     "arrows": 11
+    }
+   },
+   "lines_sha": "a726da71e57b82aa"
+  }
+ },
+ "created_utc": "2026-12-26T09:56:03Z",
+ "updated_utc": "2026-12-26T10:01:45Z"
+}
