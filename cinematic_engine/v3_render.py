@@ -79,6 +79,19 @@ def render_layer(plan: Path, page: str, seg_dir: Path, workers: int, seg: int, c
             "frames_per_s_wall": round(total / wall, 2) if fresh and wall else None}
 
 
+def layer_slices(plan: Path, page: str, seg_dir: Path, first: int, end: int, workers: int) -> Path:
+    """Frames first..end-1 of one page, rendered in parallel slices of the same plan (the pages are pure functions of t)."""
+    seg_dir.mkdir(parents=True, exist_ok=True)
+    edges = [first + round((end - first) * i / workers) for i in range(workers + 1)]
+    key = _render_key(plan, page, end - first, 14, "faster")
+    with ThreadPoolExecutor(workers) as ex:
+        list(ex.map(lambda i: _segment(plan, page, seg_dir, i, edges[i], edges[i + 1] - 1, 14, "faster", key), range(workers)))
+    lst, video = seg_dir / "concat.txt", seg_dir / "layer.mp4"
+    lst.write_text("".join(f"file '{seg_dir / f'seg_{i:05d}.mp4'}'\n" for i in range(workers)))
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(video)], check=True)
+    return video
+
+
 def composite(ui: Path, battle: Path, hole: list[int], audio: Path | None, srt: Path | None, out: Path, duration: float,
               crf: int = 17, preset: str = "medium", draft: bool = False) -> dict:
     """draft: an unmarked review copy for QA (owner's choice: QA the draft now, CVW1-mark it later with

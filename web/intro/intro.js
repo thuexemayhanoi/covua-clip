@@ -1,8 +1,8 @@
-// Mở màn 10 giây của kênh cờ vua: hai đạo quân trung cổ dàn trận, xông trận, đấu tay đôi rồi thành bàn cờ và tên kênh.
+// Mở màn 10 giây của kênh cờ vua: hai đạo quân thép trung cổ dàn trận, xông trận, đấu tay đôi rồi thành bàn cờ và tên kênh.
 // Cùng kiểu với mở màn kênh cờ tướng; mọi mốc cắt cảnh và nhát đánh bám theo nhạc 10 giây chủ kênh giao (xem NHAC).
 // Hàm thuần của t: không đọc đồng hồ, không Math.random.
 import * as THREE from 'three';
-import { buildMedieval, khoiTinh } from '../arena/js/medieval.js';
+import { buildSteel, khoiThep, rutVuKhi } from '../arena/js/steel.js';
 import { buildBoard } from '../arena/js/board.js';
 import { FX } from '../arena/js/fx.js';
 import { clipOf, samplePose, blendPose, applyPose } from '../arena/js/clips.js';
@@ -106,7 +106,7 @@ function quanDong(scene, uT) {   // hàng trăm lính đứng sau hai cánh quâ
   const nhom = {};
   for (const [c, s] of [['w', 1], ['b', -1]]) {
     const vt = [], rnd = mulberry32(c === 'w' ? 9 : 10); for (let h = 0; h < 6; h++) for (let i = -12; i <= 12; i++) vt.push([i * 0.98 + (rnd() - 0.5) * 0.22 + (h % 2) * 0.45, s * (6.4 + h * 1.12 + rnd() * 0.25)]);
-    const mt = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.65 }), g = khoiTinh('p', c, 0.34); g.setAttribute('aP', new THREE.InstancedBufferAttribute(new Float32Array(vt.map(() => rnd())), 1));
+    const mt = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, metalness: 0.45, envMapIntensity: 1.6 }), g = khoiThep('p', c); g.setAttribute('aP', new THREE.InstancedBufferAttribute(new Float32Array(vt.map(() => rnd())), 1));
     mt.onBeforeCompile = (sh) => { sh.uniforms.uT = uT; sh.vertexShader = LAY + sh.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = position; transformed.y += 0.07 * pow(abs(sin(uT * 3.927 + aP * 0.9)), 6.0);'); };
     const I = new THREE.InstancedMesh(g, mt, vt.length), m = new THREE.Matrix4(), q = new THREE.Quaternion();
     vt.forEach(([x, z], i) => I.setMatrixAt(i, m.compose(V(x, 0, z), q.setFromAxisAngle(V(0, 1, 0), (s > 0 ? PI : 0) + (rnd() - 0.5) * 0.25), V(1, 1, 1).multiplyScalar(0.96 + rnd() * 0.1)))); I.castShadow = false; I.receiveShadow = true; I.frustumCulled = false; scene.add(I); nhom[c] = I;
@@ -130,13 +130,13 @@ window.setup = async function ({ width: W = 1920, height: H = 1080 } = {}) {
   const phu = new THREE.DirectionalLight(0xc4d0ff, 1.0); phu.position.set(-9, 7, 6); scene.add(phu, new THREE.HemisphereLight(0xffe2c0, 0x6a5236, 0.75));
   const camera = new THREE.PerspectiveCamera(38, W / H, 0.05, 600), fx = new FX(scene, 2600), quan = [];
   for (const [c, s] of [['w', 1], ['b', -1]]) for (let i = 0; i < 16; i++) {
-    const type = i < 8 ? 'p' : HANG[i - 8], u = buildMedieval(type, c, { gan: true, detail: 1.05 }); u.s = s; u.i = i; u.x = ((i % 8) - 3.5) * 1.15; u.d = i < 8 ? 2.3 : 3.7; u.ph = (hashStr(c + i) % 1000) / 1000; u.object.traverse((o) => { o.frustumCulled = false; }); quan.push(u); scene.add(u.object);
+    const type = i < 8 ? 'p' : HANG[i - 8], u = buildSteel(type, c); u.s = s; u.i = i; u.x = ((i % 8) - 3.5) * 1.15; u.d = i < 8 ? 2.3 : 3.7; u.ph = (hashStr(c + i) % 1000) / 1000; u.object.traverse((o) => { o.frustumCulled = false; }); quan.push(u); scene.add(u.object);
   }
   // mưa tên lúc xông trận
   const ten = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.02, 0.02, 0.95, 5).rotateX(PI / 2), new THREE.MeshStandardMaterial({ color: 0x3b2515, roughness: 0.7 }), 90); ten.frustumCulled = false; scene.add(ten);
-  // bàn cờ khung kết: đúng bàn vàng và quân của ô 3D bên trái
-  const ban = new THREE.Group(), b = buildBoard('view'); b.hideCoords(); ban.add(b.group); const boc = new THREE.Mesh(new THREE.BoxGeometry(9.5, 0.5, 9.5), new THREE.MeshStandardMaterial({ color: 0x4a2c16, roughness: 0.55 })); boc.position.y = -0.34; boc.castShadow = boc.receiveShadow = true; ban.add(boc); ban.position.y = 0.62; ban.visible = false; scene.add(ban);
-  const co2 = []; for (const c of ['w', 'b']) for (let i = 0; i < 16; i++) { const type = i < 8 ? 'p' : HANG[i - 8], u = buildMedieval(type, c, { detail: 1 }), f = i % 8; u.dat = V(f - 3.5, 0.004, (c === 'w' ? 1 : -1) * (i < 8 ? 2.5 : 3.5)); u.cho = 0.03 + Math.abs(f - 3.5) * 0.035 + (i < 8 ? 0.1 : 0) + (c === 'b' ? 0.06 : 0); applyPose(u, samplePose(clipOf(u, 'idle'), 0)); u.holder.rotation.y = type === 'n' ? (f > 3 ? -1 : 1) * 1.25 : 0.2 * (f > 3 ? -1 : 1); u.object.traverse((o) => { o.frustumCulled = false; }); ban.add(u.object); co2.push(u); }
+  // bàn cờ khung kết: đúng bàn và quân thép của ô 3D ở giữa khung hình
+  const ban = new THREE.Group(), b = buildBoard('steel', 0.28); b.hideCoords(); ban.add(b.group); const boc = new THREE.Mesh(new THREE.BoxGeometry(9.5, 0.5, 9.5), new THREE.MeshStandardMaterial({ color: 0x4a2c16, roughness: 0.55 })); boc.position.y = -0.34; boc.castShadow = boc.receiveShadow = true; ban.add(boc); ban.position.y = 0.62; ban.visible = false; scene.add(ban);
+  const co2 = []; for (const c of ['w', 'b']) for (let i = 0; i < 16; i++) { const type = i < 8 ? 'p' : HANG[i - 8], u = buildSteel(type, c), f = i % 8; u.dat = V(f - 3.5, 0.004, (c === 'w' ? 1 : -1) * (i < 8 ? 2.5 : 3.5)); u.cho = 0.03 + Math.abs(f - 3.5) * 0.035 + (i < 8 ? 0.1 : 0) + (c === 'b' ? 0.06 : 0); applyPose(u, samplePose(clipOf(u, 'idle'), 0)); u.holder.rotation.y = type === 'n' ? (f > 3 ? -1 : 1) * 1.25 : 0.2 * (f > 3 ? -1 : 1); u.object.traverse((o) => { o.frustumCulled = false; }); ban.add(u.object); co2.push(u); }
   // tia lửa, vòng sáng, bụi: mọi mốc trùng tiếng nhạc
   const no = (t, p, to = 1) => { fx.add('flash', t, p, 0xfff1c8, 7 + t * 100 | 0); fx.add('sparks', t, p, 0xffc060, 11 + t * 90 | 0); fx.add('sparks', t + 0.02, p, 0xffe6b0, 5 + t * 70 | 0); if (to) { fx.add('ring', t, p, 0xffe6a8, 3); fx.add('shock', t, p.clone().setY(0.05), 0xd8c39a, 9); } };
   no(NHAC.thuong, V(0, 0.92, 0)); no(NHAC.guom, V(0, 0.8, 0)); no(7.62, V(0.05, 0.9, 0), 0); no(NHAC.vua, V(0, 1.12, 0));
@@ -148,7 +148,7 @@ window.setup = async function ({ width: W = 1920, height: H = 1080 } = {}) {
 };
 
 const tim = (c, type, k = 0) => S.quan.filter((u) => u.color === c && u.type === type)[k];
-const dung = (u, x, z, xoay = 0) => { u.object.visible = true; u.object.position.set(x, 0, z); u.object.rotation.y = (u.s > 0 ? PI : 0) + xoay; };
+const dung = (u, x, z, xoay = 0) => { u.object.visible = true; rutVuKhi(u, 1); u.object.position.set(x, 0, z); u.object.rotation.y = (u.s > 0 ? PI : 0) + xoay; };
 const tuThe = (u, clip, ct, sang = null, w = 0) => { let p = samplePose(clipOf(u, clip), ct); if (sang) p = blendPose(p, samplePose(...sang), w); applyPose(u, p); };
 const nghiem = (u, t) => { dung(u, u.x, u.s * u.d); tuThe(u, 'idle', t + u.ph * 2.4); };
 const danh = (u, t, cham) => { const a = clipOf(u, 'attack'); applyPose(u, samplePose(a, clamp(a.impact + (t - cham), 0, a.duration))); };
@@ -191,12 +191,12 @@ window.renderAt = function (t, quality = 0.93) {
     pos = V(lerp(-6.4, -5.3, e), lerp(3.3, 1.55, e), lerp(2.0, 0.5, e)); tgt = V(lerp(0.2, 0, e), lerp(0.4, 0.75, e), lerp(-0.3, 0, e)); fov = lerp(50, 44, e); roll = -0.025;
   } else if (c === 4) {                                            // hai kỵ sĩ đấu thương
     const h = N.thuong, q = t - h, xa = Math.max(0, -q) * 6.4; loan(t);
-    for (const u of [tim('w', 'n'), tim('b', 'n')]) { dung(u, u.s * -0.34, u.s * (1.04 + xa + (q > 0 ? -0.1 * smooth(q * 4) : 0))); const cl = clipOf(u, 'xong'); const p = samplePose(cl, xa / 1.5 * cl.duration), a = clipOf(u, 'attack'); applyPose(u, blendPose(p, u.color === 'b' && q > 0 ? samplePose(clipOf(u, 'react'), q * 0.9) : samplePose(a, a.impact + Math.max(0, q) * 0.35), smooth(seg(q, -0.14, -0.01)))); }
+    for (const u of [tim('w', 'n'), tim('b', 'n')]) { dung(u, u.s * -0.34, u.s * (1.04 + xa + (q > 0 ? -0.1 * smooth(q * 4) : 0))); const cl = clipOf(u, 'xong'); const p = samplePose(cl, xa / 1.5 * cl.duration); applyPose(u, blendPose(p, samplePose(clipOf(u, 'giao'), clamp(q * 3)), smooth(seg(q, -0.14, -0.01)))); }
     pos = V(lerp(-3.5, -2.9, k), lerp(0.62, 0.86, k), lerp(-0.9, 0.35, k)); tgt = V(0, 0.82, 0); fov = 44; roll = 0.035;
   } else if (c === 5) {                                            // hai Hậu đọ kiếm, Xe và Tượng giao chiến phía sau
     const h = t < 7.5 ? N.guom : 7.62, q = t - h; loan(t);
     for (const u of [tim('w', 'q'), tim('b', 'q')]) { dung(u, u.s * 0.05, u.s * (0.8 + Math.max(0, N.guom - t) * 1.7 - 0.05 * smooth(q * 8))); const a = clipOf(u, 'attack'), lay = samplePose(a, a.impact - 0.18), ra = t < 7.5 ? 0 : 0.45 * smooth(seg(t, 7.47, 7.54)) * (1 - smooth(seg(t, 7.55, 7.62))); applyPose(u, blendPose(blendPose(lay, samplePose(clipOf(u, 'giao'), clamp(q * 2)), smooth(seg(t, N.guom - 0.14, N.guom))), lay, ra)); }
-    for (const [u, x] of [[tim('w', 'r'), 1.75], [tim('b', 'r'), 1.75]]) { dung(u, x, u.s * 0.72); danh(u, (t * 0.9 + (u.s > 0 ? 0 : 0.5)) % 1.05, 0.52); }
+    for (const [u, x] of [[tim('w', 'r'), 3.1], [tim('b', 'r'), 3.1]]) { dung(u, x, u.s * 0.95); danh(u, (t * 0.9 + (u.s > 0 ? 0 : 0.5)) % 1.05, 0.52); }
     pos = V(lerp(-2.35, -2.1, k), lerp(0.78, 0.92, k), lerp(0.75, -0.35, k)); tgt = V(0, 0.76, 0); fov = 42; roll = -0.045;
   } else if (c === 6) {                                            // nhạc ngưng: hai Vua giơ kiếm nhìn nhau, rồi chém đúng cú nổ
     const q = t - N.vua; loan(7.8 + (t - 7.8) * 0.25);

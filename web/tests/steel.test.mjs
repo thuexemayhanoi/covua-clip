@@ -7,7 +7,7 @@ import * as THREE from 'three';
 const g2d = new Proxy({}, { get: (o, k) => (k in o ? o[k] : k === 'createLinearGradient' || k === 'createRadialGradient' ? () => ({ addColorStop() {} }) : () => {}), set: (o, k, v) => { o[k] = v; return true; } });
 globalThis.document = { createElement: () => ({ getContext: () => g2d }) };
 globalThis.Path2D = class {};
-const { buildSteel } = await import('../arena/js/steel.js');
+const { buildSteel, khoiThep } = await import('../arena/js/steel.js');
 const { Choreographer } = await import('../arena/js/choreo.js');
 const { BoardView } = await import('../arena/js/boardView.js');
 
@@ -46,4 +46,10 @@ test('a blow is struck side by side for the camera, clear of the neighbours', as
   assert.ok(Math.abs(k.P.distanceTo(V) - 1.0) < 1e-6);
   for (const q of khac) assert.ok(k.P.distanceTo(q) > 0.8, 'bases overlap');
   assert.deepEqual(theDanh(sqToVec('d1'), V, 1.0, khac).P, k.P);
+});
+
+test('the opening has its three extra poses and a light statue for the ranks behind', () => {
+  for (const [t, ch] of Object.entries(quan)) for (const k of ['xong', 'gio', 'giao']) assert.ok(ch.clips[k]?.keys.length > 1, `${t} ${k}`);
+  const full = quan.p.stats[0].triangles, g = khoiThep('p', 'w'), n = g.index.count / 3; g.computeBoundingBox();
+  assert.ok(n < full / 2 && n > 300, `${n} of ${full}`); assert.ok(g.boundingBox.max.y > 0.6 && g.boundingBox.min.y > -0.01);
 });

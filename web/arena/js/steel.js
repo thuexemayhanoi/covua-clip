@@ -5,6 +5,7 @@
 // Hình học tự viết bằng mã, không dùng lưới ngoài. Khớp xương đặt đúng ở tư thế đứng nên không cần STANCE.
 // Vũ khí nằm sẵn trong tay phải, chỉ hiện ra lúc đánh (BoardView.frame gọi rutVuKhi), để lúc đứng yên đúng như ảnh mẫu.
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RigBuilder } from './rig.js';
 
 const PI = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -268,6 +269,10 @@ const dongTac = (type) => ({
   react: { name: 'trung_don', duration: 0.6, keys: [[0, {}], [0.15, { chest: [-0.35, 0, 0], head: [-0.3, 0, 0], 'upperarm.L': [-1.3, 0, 0.7], 'upperarm.R': [-1.3, 0, -0.7] }], [0.6, { chest: [-0.25, 0, 0], 'upperarm.L': [-1.0, 0, 0.6], 'upperarm.R': [-1.0, 0, -0.6] }]] },
   defeat: { name: 'nga', duration: 1, keys: [[0, { chest: [-0.25, 0, 0], 'upperarm.L': [-1.0, 0, 0.6], 'upperarm.R': [-1.0, 0, -0.6] }], [1, { chest: [-0.1, 0, 0], head: [-0.2, 0, 0] }]] },
   alert: { name: 'canh_giac', duration: 1, keys: [[0, {}], [0.4, { chest: [-0.08, 0, 0], 'upperarm.L': [-0.5, 0, 0.15], 'upperarm.R': [-0.5, 0, -0.15] }], [1, { chest: [-0.06, 0, 0], 'upperarm.L': [-0.45, 0, 0.1], 'upperarm.R': [-0.45, 0, -0.1] }]] },
+  // ba thế cho mở màn 10 giây: xông trận chĩa vũ khí tới, giơ vũ khí lên cao, hai lưỡi thép khoá vào nhau
+  xong: { ...buoc(type, 1.5), name: 'xong', keys: buoc(type, 1.5).keys.map(([t, r, o]) => [t, type === 'r' ? r : { ...r, ...tayP(-1.0, 0.1, 0.95, 0.05), spine: [0.16, 0, 0] }, o]) },
+  gio: { name: 'gio', duration: 1, keys: [0, 1].map((t) => [t, type === 'r' ? {} : { ...tayP(-2.35, -0.1, -0.12 - 0.08 * t, -0.2), chest: [-0.06, 0, 0] }]) },
+  giao: { name: 'giao', duration: 1, keys: [0, 1].map((t) => [t, type === 'r' ? {} : { ...tayP(-1.35, 0.2, 0.62 + 0.06 * t, 0.12), spine: [0.2, 0.2, 0] }, { root: [0, 0, 0.12 + 0.04 * t] }]) },
   yield: { name: 'thua', duration: 1, keys: [[0, {}], [1, { head: [0.35, 0, 0], chest: [0.12, 0, 0] }]] },
   victory: { name: 'thang', duration: 1.2, keys: [[0, {}], [0.6, type === 'r' ? { chest: [-0.08, 0, 0] } : tayP(-2.5, -0.1, 0.1, -0.2)], [1.2, type === 'r' ? { chest: [-0.05, 0, 0] } : tayP(-2.4, -0.1, 0.05, -0.2)]] },
 });
@@ -326,3 +331,16 @@ export function buildSteel(type, color) {
 
 // k: 0 = cất, 1 = rút hẳn ra khỏi tay áo
 export function rutVuKhi(ch, k) { if (!ch.vuKhi) return; ch.vuKhi.visible = k > 0.02; ch.vuKhi.scale.setScalar(Math.max(0.02, 1.9 * k)); }
+
+// Một quân đứng yên gộp thành một khối tô màu theo đỉnh, để nhân bản thành cả đạo quân ở xa (InstancedMesh). gian: gộp đỉnh theo ô lưới cho nhẹ.
+export function khoiThep(type, color, gian = 0.03) {
+  const R = new Tuong(type), ds = []; DUNG[type](R);
+  for (const [slot, gs] of Object.entries(R.parts)) for (const g of gs) {
+    const p = g.attributes.position, i0 = g.index.array, o = new Map(), pos = [], idx = [], doi = new Int32Array(p.count), c = new THREE.Color(MAU[color][slot]);
+    for (let i = 0; i < p.count; i++) { const k = [p.getX(i), p.getY(i), p.getZ(i)].map((x) => Math.round(x / gian)).join(); if (!o.has(k)) { o.set(k, pos.length / 3); pos.push(p.getX(i), p.getY(i), p.getZ(i)); } doi[i] = o.get(k); }
+    for (let k = 0; k < i0.length; k += 3) { const t = [doi[i0[k]], doi[i0[k + 1]], doi[i0[k + 2]]]; if (t[0] !== t[1] && t[1] !== t[2] && t[0] !== t[2]) idx.push(...t); }
+    if (!idx.length) continue;
+    const h = new THREE.BufferGeometry(); h.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); h.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: pos.length / 3 }, () => c.toArray()).flat(), 3)); h.setIndex(idx); h.computeVertexNormals(); ds.push(h);
+  }
+  return mergeGeometries(ds).scale(CO * CO_LOAI[type], CO * CO_LOAI[type], CO * CO_LOAI[type]);
+}

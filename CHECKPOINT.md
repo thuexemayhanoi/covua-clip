@@ -240,4 +240,9 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - QA có giám khảo trên đoạn mẫu 15,2 s (`evidence/qa/STEEL15_r2..r5_v3.json`, hồ sơ production_season_02): 7,57 → 7,95 → 8,0 → **8,35 PASS**, mục thấp nhất là chiến đấu 7,0. Điểm mỗi lần chấm dao động khoảng nửa điểm. Đây là đoạn mẫu, không phải QA của một tập đầy đủ.
 - Đã thử đường sản xuất với ván URS1960_SPABRO (có ăn quân kèm phong cấp): 11/11 lần ăn quân khớp tiếng, đã nhìn 4 khung quanh nước phong cấp. Chưa dựng tập đầy đủ nào.
 - Ngân sách API: chủ kênh cấp thêm $20 ngày 2026-12-25; trần cộng dồn `API_BUDGET_USD=43.93` (đã chi $23,93 trước đó).
-- Còn tồn: khai báo `S03` cần hồ sơ dữ kiện (`season03/README.md`); mở màn 10 giây vẫn dùng quân cũ; chưa có bản 9:16. Kênh yêu cầu chưa dựng clip.
+- Còn tồn: khai báo `S03` cần hồ sơ dữ kiện (`season03/README.md`); chưa có bản 9:16. Kênh yêu cầu chưa dựng clip.
+
+## Mở màn 10 giây dùng quân thép (2026-12-26)
+- `web/intro/` đổi sang quân thép và bàn gỗ óc chó; tiếng do `cinematic_engine/intro.py` sinh bằng mã, trùng mốc hình (`tests/test_v3.py`). Nhạc 10 giây chủ kênh từng giao không có trong phiên này; có tệp thì truyền `--music`.
+- PR #4 đã đóng theo lời chủ kênh (mã của PR đã nằm trong `main`).
+- Mẫu 20 giây gồm mở màn và 10 giây vào trận: bản nháp chưa đóng dấu, chờ chủ kênh duyệt. Mở màn chưa gắn vào phim dài.

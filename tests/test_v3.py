@@ -372,3 +372,20 @@ def test_build_marks_the_episode_for_the_steel_sounds(tmp_path):
     assert read("v3/battle.json")["boardView"]["set"] == "steel"
     B.build(tmp_path, "HIST_OPERA", meta, theme="v31_sage", ui_version="3.1")
     assert "piece_set" not in read("episode.json") and read("v3/battle.json")["boardView"] is True
+
+
+def test_opening_sound_hits_on_the_picture():
+    """The 10 s opening: audio/picture marks are the same numbers, and every blow stands out of the score."""
+    import re
+
+    from cinematic_engine import intro as I
+    js = re.search(r"export const NHAC = \{(.*?)\};", (ROOT / "web/intro/intro.js").read_text(), re.S).group(1)
+    num = lambda k: [float(x) for x in re.search(rf"{k}: \[?([\d., ]+)", js).group(1).strip(" ,").split(",")]
+    assert num("cat") == I.MARKS["cuts"] and num("chu") == I.MARKS["title"]
+    assert [num(k)[0] for k in ("thuong", "guom", "vua")] == [I.MARKS[k] for k in ("knights", "queens", "kings")]
+    x = I.soundtrack()
+    assert len(x) == int((I.SECONDS + I.TAIL) * I.S.SR) and np.abs(x).max() <= 0.9001
+    e = np.convolve(np.diff(x) ** 2, np.ones(480) / 480, "same")
+    for k in ("knights", "queens", "queens2", "kings"):
+        a = lambda d: int((I.MARKS[k] + d) * I.S.SR)
+        assert 10 * np.log10(e[a(0.005):a(0.06)].max() / e[a(-0.08):a(-0.015)].mean()) > 6, k

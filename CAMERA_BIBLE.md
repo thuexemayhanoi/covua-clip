@@ -107,8 +107,10 @@ Mã: `web/arena/js/boardView.js`, kế hoạch: `broadcast.battle_plan`. Đây l
 ## Mở màn 10 giây của kênh (`web/intro/`)
 
 Cùng kiểu với mở màn kênh cờ tướng: hai đạo quân dàn trận, xông trận, đấu tay đôi, thành bàn cờ rồi hiện tên kênh **CỜ VUA 3D**.
-- Mốc cắt cảnh và nhát đánh nằm ở `NHAC` trong `web/intro/intro.js`, bám nhạc 10 giây chủ kênh giao. Đổi nhạc thì đo lại các mốc này.
-- Dựng hình: `node renderer/capture.mjs frames --page intro --episode ep.json --start 0 --end 299 --out intro.mp4` với `ep.json` = `{"width":1920,"height":1080,"fps":30,"duration":10}`, rồi ghép nhạc bằng FFmpeg. Nhạc và MP4 không nằm trong Git.
+- Quân thép (`steel.js`) và bàn gỗ óc chó như ô 3D ở giữa khung hình, thay quân trung cổ cũ từ 26/12/2026. Trong mở màn quân luôn cầm vũ khí; hàng quân phía xa dùng `khoiThep`.
+- Mốc cắt cảnh và nhát đánh nằm ở `NHAC` trong `web/intro/intro.js`, trùng `MARKS` trong `cinematic_engine/intro.py` (có bài kiểm tra). Đổi nhạc thì đo lại các mốc này.
+- Dựng cả hình lẫn tiếng: `python -m cinematic_engine.intro --out intro.mp4`. Mặc định nhạc sinh bằng mã; `--music <tệp>` dùng nhạc 10 giây của chủ kênh, tiếng thép nằm dưới. Nhạc và MP4 không nằm trong Git.
+- Mẫu 20 giây (mở màn rồi 10 giây vào trận): `python -m cinematic_engine.steel_sample --short <thư mục giọng> --intro --out <draft.mp4>`.
 - Phim dài chưa tự gắn mở màn này; chờ chủ repo quyết.
 
 ## Đo độ phủ bàn cờ (mục tiêu 85–90% thời lượng)
@@ -127,4 +129,4 @@ Một khung được tính là *đọc được* khi `inside ≥ 0.5` và `area 
 - Dựng lại đoạn mẫu: `python -m cinematic_engine.steel_sample --out <nháp.mp4>` (bản nháp, chưa có dấu CVW1, không phải bản phát hành).
 - Đòn đánh (`theDanh` trong `choreo.js`, chỉ bộ thép): quân đánh vòng sang bên thoáng nhất để hai quân đứng cạnh nhau trước máy, không che nhau và không chạm quân đứng gần; quân bị ăn ngã nguyên khối thép rồi mới biến mất. Vệt chém ở `boardView.js`; Xe húc nên không có vệt.
 - Dây chuyền: `ui_version="3.2"` trong `broadcast.build` bật cả bố cục, bàn thép và tiếng thép (`piece_set: "steel"` trong `episode.json`). `season01/run.py`: Mùa 1 và 2 giữ `"ui": "3.1"`, mùa mới mặc định 3.2.
-- Chưa làm: chưa đổi quân trong đoạn mở màn 10 giây, chưa có bản dọc 9:16, chưa dựng tập đầy đủ nào bằng giao diện 3.2.
+- Chưa làm: chưa có bản dọc 9:16, chưa dựng tập đầy đủ nào bằng giao diện 3.2.
