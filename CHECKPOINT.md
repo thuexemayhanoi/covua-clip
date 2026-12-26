@@ -254,7 +254,7 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - WCL051 đạt QA 8,2/10, thấp nhất 7,5 (`evidence/qa/WCL051_v3.json`; hai vòng trước không đạt, giữ ở `_r1`, `_r2`). Phim đã gửi trong phiên gốc, gói SEO ở `seo/season03/WCL051/`. Chưa đóng dấu CVW1 (`PENDING_MARK`).
 - `season03/PILOT_PASS` đã có: phiên gốc dựng WCL052–056, năm nhóm dựng phần của mình và gửi phim trong phiên của nhóm (chủ repo chọn cách này).
 
-### Mùa 3, 26/12/2026 20:15 UTC: 10/50 tập đạt (WCL051, 052, 057, 058, 059, 060, 061, 064, 066, 068); bộ quân và cảnh đánh mới đã được chủ repo đồng ý lúc 16:49 UTC
+### Mùa 3, 26/12/2026 21:00 UTC: 13/50 tập đạt (WCL051, 052, 057, 058, 059, 060, 061, 062, 063, 064, 065, 066, 068); bộ quân và cảnh đánh mới đã được chủ repo đồng ý lúc 16:49 UTC
 
 - Đạt QA và đã giao ở phiên của từng nhóm: WCL051 (8,2), WCL057 (8,13), WCL058 (8,03), WCL060 (8,23), WCL061 (8,0). Bốn tập sau có cảnh đánh đúng 7,0, sát ngưỡng.
 - Trượt ở bản cũ, phải dựng lại: WCL052 (cảnh đánh 6,6), WCL059 (6,5), WCL053 (cảnh đánh 6,5 và điện thoại 6,5), WCL063 (cảnh đánh 6,5 và tiếng Vua ăn quân; phần tiếng đã sửa ở 1d0167a).
@@ -262,6 +262,9 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - **Sửa lần hai (17:27 UTC, 12367b0):** quân đánh đứng lùi, giữ thế chém với vũ khí duỗi ra; bỏ vòng sáng, bụi, chớp trên ô đích của bộ thép; tia lửa nhỏ lại. Chấm thử trên đúng khung QA: cảnh đánh 7,5 ở cả WCL052 và WCL053. **Điểm phim thật (WCL052, 19:29 UTC): đạt, trung bình 8,1, cảnh đánh 7,5, thấp nhất 7 (điện thoại).** Mở màn 10 giây không đổi (lệch 0 điểm ảnh ở 5 mốc).
 - Thanh đánh giá: vạch vàng giữa thanh bị đọc nhầm là ranh giới Trắng/Đen (WCL053 chấm thử mục engine 5,5 dù số đúng), thay bằng hai khấc nhỏ.
 - **Chữ cho điện thoại (20:15 UTC):** WCL071 trượt riêng mục điện thoại 6,9. Cột phải 3.2: bỏ năm đã có trong tên giải, dòng Stockfish 36 px, huy hiệu nước đi to hơn, biểu đồ bỏ số ở trục và vẽ nét đậm. Đã đo tên giải của cả 50 tập: không tập nào tràn. Chưa có điểm phim thật với bản này.
+- **WCL053 trượt (20:12 UTC):** trung bình 7,87, riêng máy quay 6,5; phim chưa giao. Sửa chung: góc máy 57° lên 60°, quân to hơn, mỗi loại một đòn, quân bị bắt gộp theo loại kèm số lượng, tọa độ bàn xanh 44 px. Chấm thử trên khung WCL053 (trước khi gộp quân bị bắt và phóng tọa độ): máy quay 7,3, giao chiến 7,0, điện thoại 6,9, các mục khác từ 7,2. Chưa có điểm phim thật với bản này.
+- WCL054 đang vẽ bằng mã cũ thì dừng, dựng lại cùng WCL053, 055, 056 bằng mã mới.
+- WCL065 đã giao còn 5 câu nói sai hướng: 2 câu "Xe lui" khi Xe tiến (39.Rd2; Xe đen h3-h2), 3 câu "Vua lui" khi Vua đi ngang. Chưa sửa. Lời bình WCL053–056 đã đối chiếu từng nước, không có câu sai hướng.
 - WCL051 có bản `_v2` bỏ 3 nhãn "không phải ván thật" đặt nhầm; bản cũ giữ nguyên.
 - Bản mới: quân có dấu hiệu riêng từng loại, hai quân đang đánh to hơn, tia lửa và vết nung thay khối đỏ, ô cận cảnh ở góc dưới cột phải lúc ăn quân. Chấm thử trên đúng khung QA: WCL059 cảnh đánh 7,5, WCL052 cảnh đánh 7,4, mọi mục từ 7 trở lên. Đây là chấm thử trên khung tĩnh, chưa phải QA của phim hoàn chỉnh.
 - Mở màn 10 giây không đổi: 9 mốc so từng điểm ảnh, lệch 0.

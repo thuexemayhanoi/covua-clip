@@ -192,7 +192,7 @@ function drawStatic31() {
 function coords31(g) {
   const { th, bx, by, sq } = S;
   if (S.L.names) {   // V3.2: tọa độ nằm ngoài bàn, không đè lên quân
-    g.save(); g.font = 'bold 37px Inter'; g.fillStyle = '#f2eadb'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.save(); g.font = '800 44px Inter'; g.fillStyle = '#f2eadb'; g.textAlign = 'center'; g.textBaseline = 'middle';
     for (let i = 0; i < 8; i++) { g.fillText(FILES[i], bx + (i + 0.5) * sq, by + 8 * sq + 21); g.fillText(String(8 - i), bx - 21, by + (i + 0.5) * sq + 1); }
     g.restore(); return;
   }
@@ -503,6 +503,12 @@ function playerBlock(g, side, meta, toMove, lost, pos) {
   g.fillStyle = th.text; g.textAlign = 'left'; g.fillText(name, x + 28 + tw, r1 + 1);
   const opp = side === 'w' ? 'b' : 'w', capt = lost[opp], sz = 84, m = material(pos), lead = m[side] - m[opp];
   const step = Math.min(sz * 0.58, (w - 140) / Math.max(1, capt.length));
+  if (S.L.names) {   // V3.2: mỗi loại một hình kèm số lượng, không xếp chồng: ở cỡ điện thoại mới phân biệt được quân
+    const nhom = new Map(); capt.forEach(p => nhom.set(p, (nhom.get(p) || 0) + 1));
+    const rong = [...nhom.values()].reduce((a, n) => a + (n > 1 ? 98 : 66), 0), co = Math.min(1, (w - 104) / Math.max(1, rong));
+    let cx = x + 6; g.fillStyle = th.text; g.textAlign = 'left';
+    for (const [p, n] of nhom) { g.drawImage(pieceImage31(p, opp, sz, th.P31), cx, r2 - sz * co / 2, sz * co, sz * co); if (n > 1) { g.font = `800 ${Math.round(38 * co)}px Inter`; g.fillText(`${n}`, cx + 74 * co, r2 + 4); } cx += (n > 1 ? 98 : 66) * co; }
+  } else
   capt.forEach((p, i) => g.drawImage(pieceImage31(p, opp, sz, th.P31), x + 10 + i * step, r2 - sz / 2));
   if (lead > 0) { g.fillStyle = th.accent; g.font = 'bold 42px Inter'; g.textAlign = 'right'; g.fillText(`+${lead}`, x + w - 16, r2 + 1); }
   g.restore();
@@ -547,7 +553,7 @@ function evalText(ev) {
   if (ev.mated) return { txt: ev.mated === 'w' ? '# 1-0' : '# 0-1', frac: ev.mated === 'w' ? 1 : 0, mate: 0 };   // mated = side that delivered mate
   if (ev.mate != null) return { txt: (ev.mate > 0 ? '+M' : '−M') + Math.abs(ev.mate), frac: ev.mate > 0 ? 0.985 : 0.015, mate: ev.mate };
   // Stockfish viết thế tàn cuộc thắng chắc (tra bảng Syzygy) thành ±200 tốt trừ dần: in "+199.8" thì sai nghĩa (QA WCL063)
-  if (Math.abs(ev.cp || 0) >= 15000) return { txt: ev.cp > 0 ? 'Trắng thắng' : 'Đen thắng', frac: ev.cp > 0 ? 0.985 : 0.015, tb: true };
+  if (Math.abs(ev.cp || 0) >= 15000) return { txt: S.L.names ? `Thế thắng: ${ev.cp > 0 ? 'Trắng' : 'Đen'}` : ev.cp > 0 ? 'Trắng thắng' : 'Đen thắng', frac: ev.cp > 0 ? 0.985 : 0.015, tb: true };
   const cp = Math.abs(ev.cp || 0) < 5 ? 0 : ev.cp;   // |cp| < 0.05 prints 0.0, never −0.0
   // logarithmic in pawns up to 20: +1 and +3 are clearly apart, and so are +5.7 and +12.5 (a logistic curve
   // squeezes everything above +4 against the end of the bar)
@@ -570,6 +576,7 @@ function eventBlock(g, x, y, w) {
   g.textAlign = 'left'; g.textBaseline = 'top';
   if (S.L.names) {   // V3.2: tên giải to, tối đa hai dòng, thay cho dòng tên loạt phim nhỏ
     g.fillStyle = th.text; const ds = wrapWords(g, bc.meta.event, w, '800 36px Inter', 2);
+    if (ds.length > 1) y -= 8;   // tên hai dòng: nhường chỗ để ô cận cảnh không cắt chân dòng "Trắng thắng" (nhóm A, WCL067)
     for (const d of ds) { fitText(g, d, x, y, w, 36, 'Inter', '800'); y += 41; }
     // tên giải dài: hai dòng 30 px thay vì co một dòng xuống cỡ không đọc được (WCL052: còn 14 px)
     const l2 = dongPhu(bc.meta.event, bc.meta.line2 || ""); g.fillStyle = th.accent; g.font = "700 36px Inter";
@@ -670,7 +677,7 @@ function rightPanelBody(g, t, k) {
     if (to) { fitText(g, nuoc, x + 78 + col * 176, ry, col ? w - 254 : 168, 42, '"JetBrains Mono"', '700'); g.font = '700 42px "JetBrains Mono"'; }
     else g.fillText(nuoc, x + 74 + col * 178, ry);
   }
-  y = rows.length ? ry + (to ? 56 : 52) : y;
+  y = rows.length ? ry + 52 : y;
   if (inProgress) { /* the row being played is drawn in the accent colour; nothing else changes until it lands */ }
   hr(g, x, y, w, th); y += 14;
   // D. Stockfish: always about the last completed move, and says which one
@@ -692,9 +699,9 @@ function rightPanelBody(g, t, k) {
   // V3.2: hai khấc nhỏ ở mép trên và dưới; vạch vàng cắt ngang thanh bị đọc nhầm là ranh giới Trắng/Đen (chấm thử WCL053)
   else { g.fillStyle = '#8f8a7c'; g.fillRect(x + w / 2 - 1.5, y, 3, 9); g.fillRect(x + w / 2 - 1.5, y + barH - 9, 3, 9); }
   // V3.1: the side labels in the bar are 24 px (18 px read as 8 px on a 480p phone: QA V31EP001)
-  g.font = S.v31 ? 'bold 24px Inter' : 'bold 18px Inter'; g.textBaseline = 'middle';
-  g.fillStyle = '#2a2224'; g.textAlign = 'left'; if (et.frac > 0.27) g.fillText('TRẮNG', x + 10, y + barH / 2 + 1);
-  g.fillStyle = '#e9e2d4'; g.textAlign = 'right'; if (et.frac < 0.83) g.fillText('ĐEN', x + w - 10, y + barH / 2 + 1);
+  g.font = L.names ? '800 32px Inter' : S.v31 ? 'bold 24px Inter' : 'bold 18px Inter'; g.textBaseline = 'middle';
+  g.fillStyle = '#2a2224'; g.textAlign = 'left'; if (et.frac > (L.names ? 0.34 : 0.27)) g.fillText('TRẮNG', x + 10, y + barH / 2 + 1);
+  g.fillStyle = '#e9e2d4'; g.textAlign = 'right'; if (et.frac < (L.names ? 0.78 : 0.83)) g.fillText('ĐEN', x + w - 10, y + barH / 2 + 1);
   g.textAlign = 'left'; g.textBaseline = 'top';
   y += barH + 10;
   g.fillStyle = et.mate != null ? th.accent : th.text; g.font = et.tb ? 'bold 40px Inter' : 'bold 50px Inter'; g.fillText(et.txt, x, et.tb ? y + 6 : y);
@@ -702,12 +709,17 @@ function rightPanelBody(g, t, k) {
   const isMate = evNow && (evNow.mate || evNow.mated);
   // (the "▲ x nghiêng về" change line was dropped: at 480p it was unreadable and read as a second evaluation)
   const info = ref ? { depth: ref.depth_after, win: ref.win_white } : { depth: (bc.start_info || {}).depth, win: (bc.start_info || {}).win_white };
-  g.fillStyle = th.text; g.font = `bold ${L.names ? 38 : 35}px Inter`; g.textAlign = 'right';
+  g.fillStyle = th.text; g.font = `bold ${L.names ? 46 : 35}px Inter`; g.textAlign = 'right';
   { const yy = y0e; const yb = y; y = yy;
   // a forced mate is the information itself; a mate-in-1 search reports a meaningless max depth
   // depth beside the evaluation; the win chance on its own line under them, so a long "+12.5" never touches it
-  if (info.depth && !isMate) g.fillText(`độ sâu ${info.depth}`, x + w, y + 10);
-  if (info.win != null && !isMate) { g.textAlign = 'left'; g.fillText(et.tb ? 'Tàn cuộc đã rõ kết quả' : `Trắng thắng ${info.win}%`, x, y + (L.names ? 53 : 60)); g.textAlign = 'right'; }
+  if (info.depth && !isMate && !(L.names && et.tb)) g.fillText(`độ sâu ${info.depth}`, x + w, y + (L.names ? 4 : 10));
+  if (info.win != null && !isMate) {
+    g.textAlign = 'left';   // V3.2: "Trắng thắng 16%" bị đọc thành kết quả ván (QA WCL063) nên ghi là cơ hội
+    if (L.names) fitText(g, et.tb ? 'theo bảng tàn cuộc' : `Cơ hội Trắng ${info.win}%`, x, y + 53, w, et.tb ? 38 : 42, 'Inter', 'bold');
+    else g.fillText(et.tb ? 'Tàn cuộc đã rõ kết quả' : `Trắng thắng ${info.win}%`, x, y + 60);
+    g.textAlign = 'right';
+  }
   if (isMate) {
     g.fillStyle = th.accent; g.font = 'bold 31px Inter';
     if (evNow.mated) g.fillText('Chiếu hết!', x + w, y + 14);
@@ -717,7 +729,7 @@ function rightPanelBody(g, t, k) {
   g.textAlign = 'left'; y += (info.win != null && !isMate) ? (L.names ? 101 : 108) : 70;
   if (ref && !canCanhAt(t)) {   // đang chiếu ô cận cảnh thì nhãn đánh giá chờ hết pha đánh mới hiện, không bị che nửa dòng (QA WCL052)
     // the engine's choice in the same position, written with its own move number so it never reads as the next move
-    if (ref.best_san && ref.best_san !== ref.san) { g.fillStyle = '#a6f0bb'; fitText(g, `Engine thích hơn: ${mvNo(ref)} ${ref.best_san}`, x, y, w, L.names ? 37 : S.v31 ? 32 : 29, 'Inter', 'bold'); y += L.names ? 45 : S.v31 ? 41 : 38; }
+    if (ref.best_san && ref.best_san !== ref.san) { g.fillStyle = '#a6f0bb'; fitText(g, `${L.names ? 'Máy chọn' : 'Engine thích hơn'}: ${mvNo(ref)} ${ref.best_san}`, x, y, w, L.names ? 40 : S.v31 ? 32 : 29, 'Inter', 'bold'); y += L.names ? 47 : S.v31 ? 41 : 38; }
     else if (ref.best_san && !(LABEL[ref.label] && ref.label !== 'book')) { g.fillStyle = '#7fd69a'; fitText(g, 'Engine: nước tốt nhất ✓', x, y, w, 26, 'Inter', 'bold'); y += 36; }
     if (thinkAt(t)) { /* đang đố người xem: tên đòn của nước trước dễ bị hiểu là gợi ý (QA WCL059) */ }
     else if (ref.motifs_vi && ref.motifs_vi.length && S.v31) {
@@ -757,9 +769,9 @@ function rightPanelBody(g, t, k) {
   } else if (pv && !res) {
     // V3.2: cột chật (tên giải hai dòng, đủ các nhãn) thì khối này gọn lại, dòng nước không đè lên viền đáy (nhóm B, WCL058)
     const to = L.names, hep = to && y + 6 + 134 > bottom, py = hep ? y : Math.max(y + 6, bottom - (to ? 148 : 128)), c1 = hep ? 29 : 32;
-    g.fillStyle = '#4aa8ff'; fitText(g, 'BIẾN PHÂN TÍCH –', x, py, w, to ? c1 : 22, 'Inter', 'bold');
+    g.fillStyle = to ? '#8fd0ff' : '#4aa8ff'; fitText(g, 'BIẾN PHÂN TÍCH –', x, py, w, to ? c1 : 22, 'Inter', 'bold');
     fitText(g, to ? 'KHÔNG PHẢI VÁN THẬT' : 'KHÔNG PHẢI DIỄN BIẾN THỰC TẾ', x, py + (to ? c1 + (hep ? 2 : 5) : 26), w, to ? c1 : 22, 'Inter', 'bold');
-    g.fillStyle = '#9fd0ff'; fitText(g, pv.text, x, py + (to ? (hep ? 65 : 82) : 58), w, to ? (hep ? 40 : 44) : 25, '"JetBrains Mono"', to ? '700' : '');
+    g.fillStyle = to ? '#ffffff' : '#9fd0ff'; fitText(g, pv.text, x, py + (to ? (hep ? 65 : 82) : 58), w, to ? (hep ? 40 : 44) : 25, '"JetBrains Mono"', to ? '700' : '');
   } else if (res) {
     const a = clamp((t - res.t0) / 0.4) * clamp((res.t1 - t) / 0.4);
     const ry2 = bottom - 128;
@@ -783,11 +795,11 @@ function thinkCard(g, t, w0, x, w, bottom) {
   g.fillStyle = 'rgba(0,0,0,0.6)'; roundRect(g, x - 8, y, w + 16, h, 12); g.fill();
   g.strokeStyle = th.accent; g.lineWidth = 2.5; roundRect(g, x - 8, y, w + 16, h, 12); g.stroke();
   g.textAlign = 'left'; g.textBaseline = 'top';
-  g.fillStyle = th.accent; fitText(g, 'BẠN SẼ ĐI NƯỚC NÀO?', x + 8, y + 14, w - 16, 31, 'Inter', '800');
+  g.fillStyle = th.accent; fitText(g, 'BẠN SẼ ĐI NƯỚC NÀO?', x + 8, y + (S.L.names ? 10 : 14), w - 16, S.L.names ? 36 : 31, 'Inter', '800');
   const side = w0.side === 'w' ? 'TRẮNG' : 'ĐEN';
   g.fillStyle = w0.side === 'w' ? '#f4ecd8' : '#141014'; g.strokeStyle = th.accent; g.lineWidth = 2;
   g.beginPath(); g.arc(x + 22, y + 72, 13, 0, Math.PI * 2); g.fill(); g.stroke();
-  g.fillStyle = th.text; fitText(g, `Lượt ${side} · hãy tự tìm nước đi`, x + 46, y + 58, w - 54, 27, 'Inter', 'bold');
+  g.fillStyle = th.text; if (S.L.names) fitText(g, `ĐẾN LƯỢT ${side}`, x + 48, y + 52, w - 56, 42, 'Inter', '800'); else fitText(g, `Lượt ${side} · hãy tự tìm nước đi`, x + 46, y + 58, w - 54, 27, 'Inter', 'bold');
   // countdown: the bar empties over the silence; the seconds left stand at its right end
   const bx = x + 8, by = y + 112, bw = w - 70, bh = 18;
   const silent = t >= w0.silent_t0;
@@ -801,22 +813,20 @@ function thinkCard(g, t, w0, x, w, bottom) {
   g.restore();
 }
 const canCanhAt = (t) => !!S.bc.can_canh && S.bc.can_canh.cua.some(([a, b]) => t >= a && t <= b);
-// V3.2: biểu đồ rút gọn cho điện thoại: chỉ còn chú thích lớn, vạch cân bằng và một đường đậm; bỏ số ở các trục (6–7 px ở 480p)
+// V3.2: biểu đồ cho điện thoại, đọc như thanh đánh giá kéo theo thời gian: phần kem ở dưới là cơ hội của Trắng, phần tối ở trên là của
+// Đen. Không có số li ti ở trục; vạch vàng là thế cân bằng.
 function bieuDo(g, t, x, y, w, h, pts) {
-  const { th, bc } = S;
-  g.font = 'bold 36px Inter'; g.textBaseline = 'top'; g.fillStyle = '#f2eadb';
-  g.textAlign = 'left'; g.fillText('▲ Trắng', x, y); g.textAlign = 'right'; g.fillText('▼ Đen', x + w, y);
-  const gy = y + 46, gh = h - 48;
-  g.fillStyle = 'rgba(0,0,0,0.28)'; roundRect(g, x, gy, w, gh, 6); g.fill();
-  g.strokeStyle = th.panelEdge; g.globalAlpha = 0.6; g.lineWidth = 1.5; roundRect(g, x, gy, w, gh, 6); g.stroke(); g.globalAlpha = 1;
-  const last = pts[pts.length - 1], lastPly = Math.max(last.ply, (bc.events[0] ? bc.events[0].ply : 1) + 7);
-  const X = ply => x + 10 + (w - 24) * (ply / Math.max(1, lastPly)), Y = f => gy + 9 + (gh - 18) * (1 - f);
-  g.fillStyle = th.accent; g.globalAlpha = 0.55; g.fillRect(x + 3, Y(0.5) - 1, w - 6, 2); g.globalAlpha = 1;
-  g.beginPath(); g.moveTo(X(pts[0].ply), Y(0.5)); pts.forEach(p => g.lineTo(X(p.ply), Y(p.f))); g.lineTo(X(last.ply), Y(0.5)); g.closePath();
-  g.fillStyle = 'rgba(242,234,219,0.28)'; g.fill();
-  g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(X(p.ply), Y(p.f)) : g.moveTo(X(p.ply), Y(p.f))));
-  g.strokeStyle = '#f2eadb'; g.lineWidth = 6; g.lineJoin = 'round'; g.stroke();
-  g.fillStyle = th.accent; g.beginPath(); g.arc(X(last.ply), Y(last.f), 10, 0, Math.PI * 2); g.fill();
+  const { th, bc } = S, last = pts[pts.length - 1], lastPly = Math.max(last.ply, (bc.events[0] ? bc.events[0].ply : 1) + 7);
+  const X = ply => x + w * (ply / Math.max(1, lastPly)), Y = f => y + h * (1 - f), xe = X(last.ply);
+  g.save(); roundRect(g, x, y, w, h, 8); g.clip();
+  g.fillStyle = '#04100d'; g.fillRect(x, y, w, h);
+  g.fillStyle = '#16121a'; g.fillRect(x, y, xe - x, h);
+  g.beginPath(); g.moveTo(x, y + h); g.lineTo(x, Y(pts[0].f)); pts.forEach(p => g.lineTo(X(p.ply), Y(p.f))); g.lineTo(xe, y + h); g.closePath(); g.fillStyle = '#f2eadb'; g.fill();
+  g.fillStyle = th.accent; g.fillRect(x, Y(0.5) - 1.5, w, 3); g.restore();
+  g.strokeStyle = th.panelEdge; g.lineWidth = 1.5; roundRect(g, x, y, w, h, 8); g.stroke();
+  g.fillStyle = th.accent; g.strokeStyle = '#04100d'; g.lineWidth = 3; g.beginPath(); g.arc(Math.min(xe, x + w - 11), clamp(Y(last.f), y + 11, y + h - 11), 10, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.font = '800 32px Inter'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 6;
+  for (const [s, yy, mau, vien] of [['ĐEN', y + 24, '#e9e2d4', '#16121a'], ['TRẮNG', y + h - 22, '#2a2224', '#f2eadb']]) { g.strokeStyle = vien; g.strokeText(s, x + 12, yy); g.fillStyle = mau; g.fillText(s, x + 12, yy); }
 }
 function evalGraph(g, t, x, y, w, h) {
   const { th, bc } = S;

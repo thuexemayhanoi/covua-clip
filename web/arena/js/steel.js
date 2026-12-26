@@ -300,6 +300,19 @@ const donGoc = (type, moi) => {
   // bàn đấu: lưỡi kiếm quét hẳn qua phía bên kia rồi giữ lại, từ trên nhìn xuống thấy trọn thanh kiếm bên cạnh người, không khuất trong khối hai quân (QA WCL052 6,8)
   const giu = moi ? [0.6, { ...tayP(-1.75, 0.25, NGANG + 0.02, 0.1), spine: [0.4 * manh, 0.62, 0], root: [0.22, 0, 0], head: [-0.1, -0.3, 0], 'upperarm.L': [0.5, 0, 0.5], 'cape.1': [-0.35, 0, 0] }, { root: [0, 0, 0.2] }]
     : [0.66, { ...tayP(-0.85, 0.5, 1.75, 0.1), spine: [0.26 * manh, 0.25, 0], root: [0.07, 0, 0] }, { root: [0, 0, 0.2] }];
+  // bàn đấu: mỗi loại một đòn (QA WCL053, 059: "mọi quân chém cùng một thế"). Tốt đâm thẳng, Tượng bổ chùy, Vua hai tay bổ kiếm;
+  // Mã chém ngang, Hậu hai nhát, Xe húc như cũ.
+  if (moi && type === 'p') {
+    const dam = (tr, sp) => ({ ...tayP(-1.5, 0.02, NGANG, 0.02), spine: [sp * manh, 0.12, 0], root: [tr, 0, 0], 'upperarm.L': [0.7, 0, 0.75], 'cape.1': [-0.35, 0, 0], head: [-0.15, 0, 0] });
+    return { name: 'dam', duration: 1, impact: 0.5, keys: [[0, {}], [0.28, { ...tayP(0.75, -1.5, 1.5, -0.1), spine: [-0.2 * manh, -0.5, 0], root: [-0.12, 0, 0], 'upperarm.L': [-0.9, 0, 0.2] }, { root: [0, 0, -0.1] }],
+      [0.5, dam(0.24, 0.42), { root: [0, 0, 0.16] }], [0.62, dam(0.26, 0.46), { root: [0, 0, 0.18] }], [0.84, dam(0.24, 0.42), { root: [0, 0, 0.16] }], [1, {}, { root: [0, 0, 0] }]] };
+  }
+  if (moi && (type === 'b' || type === 'k')) {
+    const trai = (x) => type === 'k' ? { 'upperarm.L': [x, 0, -0.55], 'forearm.L': [-0.25, 0, 0] } : { 'upperarm.L': [0.55, 0, 0.6] };
+    const bo2 = (up, phi, sp) => ({ ...tayP(up, 0.1, phi, 0.12), spine: [sp * manh, 0.05, 0], root: [0.24, 0, 0], ...trai(up), 'cape.1': [-0.4, 0, 0], head: [-0.1, 0, 0] });
+    return { name: 'bo_xuong', duration: 1, impact: 0.5, keys: [[0, {}], [0.28, { ...tayP(-2.95, -0.35, -0.7, 0), spine: [-0.34 * manh, 0, 0], root: [-0.16, 0, 0], ...trai(-2.8), 'cape.1': [0.15, 0, 0] }, { root: [0, 0.05, -0.1] }],
+      [0.5, bo2(-1.6, NGANG - 0.02, 0.42), { root: [0, 0, 0.26] }], [0.62, bo2(-1.3, NGANG + 0.22, 0.5), { root: [0, 0, 0.28] }], [0.84, bo2(-1.3, NGANG + 0.22, 0.48), { root: [0, 0, 0.28] }], [1, {}, { root: [0, 0, 0] }]] };
+  }
   if (type !== 'q') return { name: 'bo_kiem', duration: 1, impact: 0.5, keys: [[0, {}], len, bo, giu, ...(moi ? [[0.84, giu[1], giu[2]]] : []), [1, {}, { root: [0, 0, 0] }]] };
   // Hậu: hai nhát nhanh, nhát sau quật ngược lên
   return { name: 'hai_nhat', duration: 1, impact: 0.5, keys: [[0, {}], len, bo, [0.6, { ...tayP(-0.6, 0.4, 2.0, 0.5), spine: [0.1, 0.5, 0] }, { root: [0, 0, 0.16] }], [0.72, { ...tayP(-1.5, 0.3, 1.1, -0.5), spine: [0.16, -0.45, 0] }, { root: [0, 0, 0.26] }], [1, {}, { root: [0, 0, 0] }]] };
