@@ -167,10 +167,10 @@ export class BoardView {
     for (const P of this.plies) {
       if (!P.capture || t < P.t0 || t > P.t1) continue;
       const a = choreo.actions[P.moves[0].id].find(q => q.kind === 'attack' && q.t0 === P.t0), s = t - a.tImpact;
-      if (s < 0 || s > 0.36) return;
+      if (s < 0 || s > 0.19) return;
       const V = sqToVec(P.capture.square), xe = this.chars[P.moves[0].id].type === 'r';
       this.sao.visible = true; this.sao.position.copy(V).addScaledVector(a.the.dir, -0.3).setY(0.5 * this.chars[P.capture.id].height + 0.12);
-      this.sao.quaternion.copy(camera.quaternion); this.sao.scale.setScalar((xe ? 1.9 : 1.45) * (0.45 + 0.55 * smooth(seg(s, 0, 0.12)))); this.sao.material.opacity = 1 - smooth(seg(s, 0.12, 0.36));
+      this.sao.quaternion.copy(camera.quaternion); this.sao.scale.setScalar((xe ? 1.6 : 1.2) * (0.45 + 0.55 * smooth(seg(s, 0, 0.05)))); this.sao.material.opacity = 1 - smooth(seg(s, 0.05, 0.19));   // chớp tắt nhanh: QA WCL051 r2, chớp che mất chỗ vũ khí chạm
       return;
     }
   }
@@ -211,7 +211,7 @@ export class BoardView {
     this.chem.visible = this.chem2.visible = false;
     for (const P of this.plies) {
       if (!P.capture || t < P.t0 || t > P.t1 || this.chars[P.moves[0].id].type === 'r') continue;
-      const a = choreo.actions[P.moves[0].id].find(q => q.kind === 'attack' && q.t0 === P.t0), k = seg(t, a.tImpact - 0.1, a.tImpact + 0.03), mo = 1 - smooth(seg(t, a.tImpact + 0.22, a.tImpact + 0.52));
+      const a = choreo.actions[P.moves[0].id].find(q => q.kind === 'attack' && q.t0 === P.t0), k = seg(t, a.tImpact - 0.1, a.tImpact + 0.03), mo = 1 - smooth(seg(t, a.tImpact + 0.03, a.tImpact + 0.22));
       if (k <= 0 || mo <= 0) return;
       const loai = this.chars[P.moves[0].id].type;
       this.chem.visible = true; this.chem.material.opacity = mo;

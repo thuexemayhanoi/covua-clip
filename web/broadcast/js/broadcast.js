@@ -192,7 +192,7 @@ function drawStatic31() {
 function coords31(g) {
   const { th, bx, by, sq } = S;
   if (S.L.names) {   // V3.2: tọa độ nằm ngoài bàn, không đè lên quân
-    g.save(); g.font = 'bold 31px Inter'; g.fillStyle = '#f2eadb'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.save(); g.font = 'bold 37px Inter'; g.fillStyle = '#f2eadb'; g.textAlign = 'center'; g.textBaseline = 'middle';
     for (let i = 0; i < 8; i++) { g.fillText(FILES[i], bx + (i + 0.5) * sq, by + 8 * sq + 21); g.fillText(String(8 - i), bx - 21, by + (i + 0.5) * sq + 1); }
     g.restore(); return;
   }
@@ -501,10 +501,10 @@ function playerBlock(g, side, meta, toMove, lost, pos) {
   let name = meta.name;
   while (name.length > 4 && g.measureText(name).width > room) name = name.slice(0, -2).trimEnd() + '…';
   g.fillStyle = th.text; g.textAlign = 'left'; g.fillText(name, x + 28 + tw, r1 + 1);
-  const opp = side === 'w' ? 'b' : 'w', capt = lost[opp], sz = 62, m = material(pos), lead = m[side] - m[opp];
-  const step = Math.min(sz * 0.66, (w - 130) / Math.max(1, capt.length));
+  const opp = side === 'w' ? 'b' : 'w', capt = lost[opp], sz = 74, m = material(pos), lead = m[side] - m[opp];
+  const step = Math.min(sz * 0.62, (w - 140) / Math.max(1, capt.length));
   capt.forEach((p, i) => g.drawImage(pieceImage31(p, opp, sz, th.P31), x + 10 + i * step, r2 - sz / 2));
-  if (lead > 0) { g.fillStyle = th.accent; g.font = 'bold 34px Inter'; g.textAlign = 'right'; g.fillText(`+${lead}`, x + w - 16, r2 + 1); }
+  if (lead > 0) { g.fillStyle = th.accent; g.font = 'bold 42px Inter'; g.textAlign = 'right'; g.fillText(`+${lead}`, x + w - 16, r2 + 1); }
   g.restore();
 }
 
@@ -645,16 +645,18 @@ function rightPanelBody(g, t, k) {
   // (QA V3 BASIC: 33 px rows were 7-9 px tall on a phone)
   let rows = [...pre, ...bc.events.filter(e => e.ply <= upto).map(e => ({ ply: e.ply, san: e.san }))].slice(-6);
   while (rows.length && rows[0].ply % 2 === 0 && rows.length > 5) rows = rows.slice(1);
-  g.font = '700 37px "JetBrains Mono"';
+  const to = L.names, hang = to ? 49 : 44; g.font = `700 ${to ? 42 : 37}px "JetBrains Mono"`;   // V3.2: QA WCL051 r2, danh sách nước nhỏ ở 480p
   let ry = y;
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i];
     const col = r.ply % 2 === 1 ? 0 : 1;
-    if (col === 0 || i === 0) { if (i > 0) ry += 44; g.fillStyle = th.dim; g.fillText(`${Math.ceil(r.ply / 2)}.`, x, ry); }
+    if (col === 0 || i === 0) { if (i > 0) ry += hang; g.fillStyle = th.dim; g.fillText(`${Math.ceil(r.ply / 2)}.`, x, ry); }
     g.fillStyle = i === rows.length - 1 ? th.accent : th.text;
-    g.fillText(col === 0 ? r.san : (i === 0 ? '… ' + r.san : r.san), x + 74 + col * 178, ry);
+    const nuoc = col === 0 ? r.san : (i === 0 ? '… ' + r.san : r.san);
+    if (to) { fitText(g, nuoc, x + 78 + col * 176, ry, col ? w - 254 : 168, 42, '"JetBrains Mono"', '700'); g.font = '700 42px "JetBrains Mono"'; }
+    else g.fillText(nuoc, x + 74 + col * 178, ry);
   }
-  y = rows.length ? ry + 52 : y;
+  y = rows.length ? ry + (to ? 56 : 52) : y;
   if (inProgress) { /* the row being played is drawn in the accent colour; nothing else changes until it lands */ }
   hr(g, x, y, w, th); y += 14;
   // D. Stockfish: always about the last completed move, and says which one
@@ -698,13 +700,14 @@ function rightPanelBody(g, t, k) {
   g.textAlign = 'left'; y += (info.win != null && !isMate) ? 108 : 70;
   if (ref) {
     // the engine's choice in the same position, written with its own move number so it never reads as the next move
-    if (ref.best_san && ref.best_san !== ref.san) { g.fillStyle = '#a6f0bb'; fitText(g, `Engine thích hơn: ${mvNo(ref)} ${ref.best_san}`, x, y, w, S.v31 ? 32 : 29, 'Inter', 'bold'); y += S.v31 ? 41 : 38; }
+    if (ref.best_san && ref.best_san !== ref.san) { g.fillStyle = '#a6f0bb'; fitText(g, `Engine thích hơn: ${mvNo(ref)} ${ref.best_san}`, x, y, w, L.names ? 37 : S.v31 ? 32 : 29, 'Inter', 'bold'); y += L.names ? 45 : S.v31 ? 41 : 38; }
     else if (ref.best_san && !(LABEL[ref.label] && ref.label !== 'book')) { g.fillStyle = '#7fd69a'; fitText(g, 'Engine: nước tốt nhất ✓', x, y, w, 26, 'Inter', 'bold'); y += 36; }
     if (ref.motifs_vi && ref.motifs_vi.length && S.v31) {
       // V3.1: 30 px on up to two lines instead of one line shrunk to fit (it fell to ~8 px at 480p: QA V31EP001)
       g.fillStyle = th.accent;
-      for (const ln of wrapWords(g, 'Chiến thuật: ' + ref.motifs_vi.join(', '), w, 'bold 30px Inter', 2)) {
-        fitText(g, ln, x, y, w, 30, 'Inter', 'bold'); y += 38;
+      const cc = L.names ? 36 : 30, noi = L.names ? ref.motifs_vi.join(', ').replace(/^./, m => m.toUpperCase()) : 'Chiến thuật: ' + ref.motifs_vi.join(', ');   // V3.2: bỏ chữ "Chiến thuật:" để tên đòn to hơn
+      for (const ln of wrapWords(g, noi, w, `bold ${cc}px Inter`, L.names ? 1 : 2)) {
+        fitText(g, ln, x, y, w, cc, 'Inter', 'bold'); y += cc + 8;
       }
     } else if (ref.motifs_vi && ref.motifs_vi.length) { g.fillStyle = th.accent; fitText(g, 'Chiến thuật: ' + ref.motifs_vi.join(', '), x, y, w, 25, 'Inter', 'bold'); y += 35; }
     const lb = LABEL[ref.mate ? 'mate' : ref.label];
@@ -712,7 +715,7 @@ function rightPanelBody(g, t, k) {
     const soft = ['good', 'excellent'].includes(ref.label) && ref.best_san && ref.best_san !== ref.san;
     if (lb && ref.label !== 'book' && !soft) {
       const txt = `${lb.vi}  ${lb.sym}`;
-      let fs = 27; g.font = `bold ${fs}px Inter`;
+      let fs = L.names ? 31 : 27; g.font = `bold ${fs}px Inter`;
       while (g.measureText(txt).width > w - 28 && fs > 18) { fs -= 1; g.font = `bold ${fs}px Inter`; }
       const pw = g.measureText(txt).width + 28;
       g.fillStyle = lb.col; roundRect(g, x, y - 3, pw, fs + 14, 8); g.fill();
@@ -734,10 +737,10 @@ function rightPanelBody(g, t, k) {
   if (think && !res) {
     thinkCard(g, t, think, x, w, bottom);
   } else if (pv && !res) {
-    const py = Math.max(y + 6, bottom - 128);
-    g.fillStyle = '#4aa8ff'; fitText(g, 'BIẾN PHÂN TÍCH –', x, py, w, 22, 'Inter', 'bold');
-    fitText(g, 'KHÔNG PHẢI DIỄN BIẾN THỰC TẾ', x, py + 26, w, 22, 'Inter', 'bold');
-    g.fillStyle = '#9fd0ff'; fitText(g, pv.text, x, py + 58, w, 25, '"JetBrains Mono"', '');
+    const to = L.names, py = Math.max(y + 6, bottom - (to ? 148 : 128));
+    g.fillStyle = '#4aa8ff'; fitText(g, 'BIẾN PHÂN TÍCH –', x, py, w, to ? 32 : 22, 'Inter', 'bold');
+    fitText(g, to ? 'KHÔNG PHẢI VÁN THẬT' : 'KHÔNG PHẢI DIỄN BIẾN THỰC TẾ', x, py + (to ? 37 : 26), w, to ? 32 : 22, 'Inter', 'bold');
+    g.fillStyle = '#9fd0ff'; fitText(g, pv.text, x, py + (to ? 82 : 58), w, to ? 44 : 25, '"JetBrains Mono"', to ? '700' : '');
   } else if (res) {
     const a = clamp((t - res.t0) / 0.4) * clamp((res.t1 - t) / 0.4);
     const ry2 = bottom - 128;
@@ -786,11 +789,11 @@ function evalGraph(g, t, x, y, w, h) {
   const pts = [...prior, ...played.map(e => ({ ply: e.ply, f: evalText(e.eval_after).frac }))];
   if (!pts.length) pts.push({ ply: (bc.events[0] ? bc.events[0].ply - 1 : 0), f: evalText(bc.eval_start).frac });
   const to = S.L.names;                // V3.2: labels large enough for a phone
-  g.fillStyle = th.accent; g.font = `bold ${to ? 27 : 22}px Inter`; g.textAlign = 'left'; g.textBaseline = 'top';
+  g.fillStyle = th.accent; g.font = `bold ${to ? 31 : 22}px Inter`; g.textAlign = 'left'; g.textBaseline = 'top';
   g.fillText(to ? 'ĐÁNH GIÁ' : 'DIỄN BIẾN ĐÁNH GIÁ', x, y);
-  g.font = `bold ${to ? 27 : 22}px Inter`; g.textAlign = 'right'; g.fillStyle = '#f2eadb'; g.fillText('▲ Trắng  ▼ Đen', x + w, y);
+  g.font = `bold ${to ? 31 : 22}px Inter`; g.textAlign = 'right'; g.fillStyle = '#f2eadb'; g.fillText(to ? '▲Trắng ▼Đen' : '▲ Trắng  ▼ Đen', x + w, y);
   const ax = 50;                       // room for the axis labels
-  const gx = x + ax, gw = w - ax, gy = y + 32, gh = h - 32 - (S.v31 ? 30 : 26);
+  const gx = x + ax, gw = w - ax, gy = y + (to ? 38 : 32), gh = h - (to ? 38 : 32) - (to ? 38 : S.v31 ? 30 : 26);
   g.fillStyle = 'rgba(0,0,0,0.28)'; roundRect(g, gx, gy, gw, gh, 6); g.fill();
   g.strokeStyle = th.panelEdge; g.globalAlpha = 0.6; g.lineWidth = 1; roundRect(g, gx, gy, gw, gh, 6); g.stroke(); g.globalAlpha = 1;
   const lastPly = Math.max(pts[pts.length - 1].ply, (bc.events[0] ? bc.events[0].ply : 1) + 7);
@@ -814,9 +817,10 @@ function evalGraph(g, t, x, y, w, h) {
   const last = pts[pts.length - 1];
   g.fillStyle = th.accent; g.beginPath(); g.arc(X(last.ply), Y(last.f), 7, 0, Math.PI * 2); g.fill();
   // move-number ticks under the graph
-  g.fillStyle = th.dim; g.font = S.v31 ? 'bold 28px Inter' : 'bold 25px Inter'; g.textBaseline = 'top'; g.textAlign = 'center';
+  g.fillStyle = to ? '#f2eadb' : th.dim; g.font = to ? 'bold 34px Inter' : S.v31 ? 'bold 28px Inter' : 'bold 25px Inter'; g.textBaseline = 'top'; g.textAlign = 'center';
   const step = lastPly > 30 ? 10 : 5;
-  for (let mv = step; 2 * mv - 1 <= lastPly; mv += step) g.fillText(String(mv), X(2 * mv - 1), gy + gh + 4);
+  const sauChu = to ? gx + g.measureText('nước').width + 34 : -1;   // V3.2: số nào chạm chữ "nước" thì bỏ
+  for (let mv = step; 2 * mv - 1 <= lastPly; mv += step) if (X(2 * mv - 1) > sauChu) g.fillText(String(mv), X(2 * mv - 1), gy + gh + 4);
   g.textAlign = 'left'; g.fillText('nước', gx, gy + gh + 4);
 }
 // greedy word wrap into at most `max` lines (the last line keeps the rest; fitText shrinks it only if it must)
@@ -846,8 +850,13 @@ function subtitle(g, t) {
   const sy = H - L.sub_h;
   g.save();
   // channel name: small and dim in the bar's bottom-right corner, outside the subtitle area
-  g.globalAlpha = 0.6; g.fillStyle = th.dim; g.font = '600 18px Inter'; g.textAlign = 'right'; g.textBaseline = 'bottom';
-  g.fillText(bc.meta.brand || 'ĐẤU TRƯỜNG CỜ VUA 3D', W - 22, H - 12); g.globalAlpha = 1;
+  if (L.names) {   // V3.2: tên kênh ở khoảng trống trên cột trái, đủ lớn cho điện thoại và không chạm phụ đề
+    g.globalAlpha = 0.9; g.fillStyle = th.accent; g.textAlign = 'center'; g.textBaseline = 'middle'; fitText(g, bc.meta.brand || 'ĐẤU TRƯỜNG CỜ VUA 3D', L.left_w / 2, 44, L.left_w - 60, 34, 'Inter', '800', 'center');
+  } else {
+    g.globalAlpha = 0.6; g.fillStyle = th.dim; g.font = '600 18px Inter'; g.textAlign = 'right'; g.textBaseline = 'bottom';
+    g.fillText(bc.meta.brand || 'ĐẤU TRƯỜNG CỜ VUA 3D', W - 22, H - 12);
+  }
+  g.globalAlpha = 1;
   S.subStat = null;
   if (cap) {
     const a = clamp((t - cap.t0) / 0.08) * clamp((cap.t1 - t) / 0.08);
