@@ -187,3 +187,12 @@ def test_reuse_segments_sets_the_old_film_aside(tmp_path):
     assert list(json.loads(st.read_text())["stages"]) == ["script"] and (tmp_path / "WCL999_r1_v3.json").exists()
     st.write_text(json.dumps({"stages": {"deliver": {"done": True}}}))
     with pytest.raises(SystemExit): set_aside("WCL999", m, st, qa)
+
+
+def test_thumbnail_shows_the_move_its_words_name():
+    from season01 import run as S
+    plies = [{"ply": i} for i in range(1, 50)]
+    assert S.thumbnail_ply(plies, [16, 24, 39], "NƯỚC 20 QUYẾT ĐỊNH")["ply"] == 39
+    assert S.thumbnail_ply(plies, [16, 24], "NƯỚC 18 QUYẾT ĐỊNH")["ply"] == 35     # no think moment there: White's move 18
+    assert S.thumbnail_ply(plies, [16, 24, 39], "KASPAROV VS DEEP BLUE")["ply"] == 16
+    assert S.thumbnail_ply(plies, [16, 24, 39], "THẦN ĐỒNG 13 TUỔI")["ply"] == 16
