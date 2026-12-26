@@ -1,7 +1,7 @@
 {
  "ep": "WCL059",
  "game": "HAST1932_KHAMEN",
- "status": "RENDERED",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T08:52:35Z",
@@ -104,10 +104,51 @@
   },
   "qa": {
    "started_utc": "2026-12-26T19:23:59Z",
-   "done": false
+   "finished_utc": "2026-12-26T19:42:04Z",
+   "wall_s": 1084.2,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.27,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL059_v3.json",
+    "scores": {
+     "board_2d": 8.5,
+     "characters_3d": 7.5,
+     "combat": 7.0,
+     "camera": 7.5,
+     "lighting": 7.5,
+     "match_info": 8.5,
+     "composition": 8.0,
+     "mobile": 7.5,
+     "commentary": 8.0,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8.5,
+     "history": 10.0,
+     "engine": 8.0,
+     "editing": 8.0
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-26T19:42:04Z",
+   "finished_utc": "2026-12-26T19:52:33Z",
+   "wall_s": 629.6,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL059",
+    "duration_s": 1134.87,
+    "files": 17,
+    "master_sha256": "1dd11954cb2f4704c1c087fb36617740a0fbc17963c6a5f5d049f1e7091c82f3",
+    "chapters": 8,
+    "seo_title": "Sultan Khan vs Menchik - Hastings 1932 - Gambit Hậu từ chối"
+   }
   }
  },
  "created_utc": "2026-12-26T08:52:35Z",
- "updated_utc": "2026-12-26T19:23:59Z",
- "review_reason": "QA FAIL: characters_3d 6.5, combat 6.5"
+ "updated_utc": "2026-12-26T19:52:33Z",
+ "review_reason": "QA FAIL: characters_3d 6.5, combat 6.5",
+ "copyright": "PENDING_MARK"
 }
