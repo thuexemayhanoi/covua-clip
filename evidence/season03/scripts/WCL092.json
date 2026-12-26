@@ -100,7 +100,7 @@
    "anchor": "ply",
    "ply": 4,
    "beat": "tactical",
-   "text": "Mã đen từ g8 nhảy ra f6, tăng thêm sức ép lên ô e4."
+   "text": "Mã đen từ g8 nhảy ra f6, tăng thêm sức ép lên trung tâm."
   },
   {
    "anchor": "ply",
@@ -220,7 +220,7 @@
    "anchor": "ply",
    "ply": 17,
    "beat": "tactical",
-   "text": "Hậu trắng ra b3, nhắm vào Tốt b7 của Đen."
+   "text": "Hậu trắng ra b3, nhắm vào Tốt b của Đen trên cột b."
   },
   {
    "anchor": "ply",
@@ -1191,27 +1191,14 @@
   }
  ],
  "repaired": 5,
- "issues_final": [
-  {
-   "i": 16,
-   "kind": "unsupported_square",
-   "square": "e4",
-   "text": "Mã đen từ g8 nhảy ra f6, tăng thêm sức ép lên ô e4."
-  },
-  {
-   "i": 36,
-   "kind": "unsupported_square",
-   "square": "b7",
-   "text": "Hậu trắng ra b3, nhắm vào Tốt b7 của Đen."
-  }
- ],
+ "issues_final": [],
  "dropped": [],
  "beat_mix_pct": {
   "tactical": 76.6,
   "story": 18.5,
   "epic": 4.9
  },
- "words": 2490,
+ "words": 2493,
  "think": [
   66,
   74,
@@ -1470,6 +1457,18 @@
    "old": "Bài học thứ nhất: đừng làm yếu thế Tốt quanh Vua. Tốt f3 đã mở ra ô e4 cho Đen.",
    "new": "Bài học thứ nhất: đừng làm yếu thế Tốt quanh Vua. Tốt f3 rồi f4 đã trao ô e4 cho Đen.",
    "why": "cần cả hai nước mới bỏ ô e4"
+  },
+  {
+   "index": 16,
+   "old": "Mã đen từ g8 nhảy ra f6, tăng thêm sức ép lên ô e4.",
+   "new": "Mã đen từ g8 nhảy ra f6, tăng thêm sức ép lên trung tâm.",
+   "why": "câu rỗng"
+  },
+  {
+   "index": 36,
+   "old": "Hậu trắng ra b3, nhắm vào Tốt b7 của Đen.",
+   "new": "Hậu trắng ra b3, nhắm vào Tốt b của Đen trên cột b.",
+   "why": "đường chéo tới g8 bị Tốt c4 chặn"
   }
  ],
  "reviewed": true
