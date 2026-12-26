@@ -269,7 +269,7 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - **WCL071 đạt (nhóm E, 22:47 UTC, chỉ vẽ lại lớp bảng):** trung bình 8,2; điện thoại 7 (trước 6,9), cảnh đánh 7.
 - **WCL073 đạt (nhóm B, 22:59 UTC, dựng bằng 02d8560):** trung bình 8,1, thấp nhất 7,5.
 - **WCL070 đạt (nhóm D, 23:08 UTC):** trung bình 8,2, thấp nhất 7,5.
-- Ảnh bìa có chữ "NƯỚC N ..." nay chiếu đúng thế trước nước N (trước đó lấy khoảnh khắc nghĩ đầu tiên: WCL052 và WCL070 sai). Đã làm lại ảnh WCL052; WCL070 và hai hashtag sai (#lichsucoviet ở WCL070, #JudotPolgar ở WCL065) do nhóm D sửa.
+- Ảnh bìa có chữ "NƯỚC N ..." nay chiếu đúng thế trước nước N (trước đó lấy khoảnh khắc nghĩ đầu tiên: WCL052 và WCL070 sai). Đã làm lại ảnh WCL052; nhóm D đã làm lại ảnh WCL070 và sửa hai hashtag sai (WCL070, WCL065), 23:12 UTC.
 - **WCL069 trượt (nhóm C):** trung bình 8,07, riêng lời bình 6,5; nhóm C đang đối chiếu và sửa câu sai, hình không phải dựng lại.
 - WCL051 có bản `_v2` bỏ 3 nhãn "không phải ván thật" đặt nhầm; bản cũ giữ nguyên.
 - Bản mới: quân có dấu hiệu riêng từng loại, hai quân đang đánh to hơn, tia lửa và vết nung thay khối đỏ, ô cận cảnh ở góc dưới cột phải lúc ăn quân. Chấm thử trên đúng khung QA: WCL059 cảnh đánh 7,5, WCL052 cảnh đánh 7,4, mọi mục từ 7 trở lên. Đây là chấm thử trên khung tĩnh, chưa phải QA của phim hoàn chỉnh.
