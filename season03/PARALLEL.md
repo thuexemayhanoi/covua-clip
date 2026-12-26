@@ -15,7 +15,7 @@ Phiên gốc: `session_011a4uftqitS6AijGQ4emAri`, nhánh `claude/upbeat-einstein
 Trần cộng dồn của chủ repo là 68,93 USD cho **tất cả** các phiên (nâng từ 43,93 ngày 26/12/2026). Nhóm A–D được tổng cộng **7,75 USD** mỗi nhóm,
 nhóm E **6,90 USD**, đủ làm hết danh sách (khoảng 0,86 USD mỗi tập, đã gồm chấm lại).
 Chủ repo cho thêm **20 USD dự phòng, chỉ dùng khi thiếu**. Nhóm sắp hết phần của mình thì nhắn phiên gốc: đã dùng bao nhiêu, còn tập nào, vì sao thiếu.
-Phiên gốc cấp từng đợt và ghi vào đây; nhóm không tự nâng. Đã cấp: 0 USD. Hết phần của nhóm thì dừng gọi API và báo
+Phiên gốc cấp từng đợt và ghi vào đây; nhóm không tự nâng. Đã cấp: 3 USD cho phiên gốc (26/12/2026: phần 31,03 USD đã dùng 30,31; còn chấm tập 52–56 và chấm thử bộ quân mới vì cảnh đánh trượt ở tập 52, 59, 60, 61). Hết phần của nhóm thì dừng gọi API và báo
 phiên gốc; không tự nâng trần. Đặt một lần ngay sau khi lấy mã về, ghi ra tệp và dùng lại đúng số đó:
 
 ```bash

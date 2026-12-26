@@ -369,6 +369,11 @@ def test_build_marks_the_episode_for_the_steel_sounds(tmp_path):
     read = lambda n: json.loads((tmp_path / n).read_text())
     B.build(tmp_path, "HIST_OPERA", meta, theme="v31_jade", ui_version="3.2")
     assert read("episode.json")["piece_set"] == "steel" and read("v3/ui.json")["ui_version"] == "3.2"
+    can, bp = read("v3/ui.json")["can_canh"], read("v3/battle.json")
+    caps = [p for p in bp["plies"] if p.get("capture")]
+    assert caps and len(can["cua"]) == len(caps) and can["cua"] == [c[:2] for c in bp["canCanh"]["cua"]]
+    assert all(a <= p["t0"] and b >= p["t1"] for (a, b), p in zip(can["cua"], caps))   # the whole capture is shown
+    assert [bp["canCanh"]["w"], bp["canCanh"]["h"]] == can["rect"][2:]
     assert read("v3/battle.json")["boardView"]["set"] == "steel"
     B.build(tmp_path, "HIST_OPERA", meta, theme="v31_sage", ui_version="3.1")
     assert "piece_set" not in read("episode.json") and read("v3/battle.json")["boardView"] is True
@@ -427,3 +432,48 @@ def test_opening_is_attached_in_front_and_subtitles_move(tmp_path):
     assert abs(float(v["duration"]) - 3) < 0.05 and "00:00:10,500" in Path(r["subtitles"]).read_text()
     with pytest.raises(FileExistsError):
         I.attach(tmp_path / "o.mp4", tmp_path / "e.mp4", tmp_path / "x.mp4")
+
+
+def test_composite_puts_the_close_up_in_its_box_only_while_a_capture_plays(tmp_path):
+    """Battle layer = 3D panel (blue) with the close-up strip (red) under it; the strip may show only in its box and window."""
+    import subprocess
+    from cinematic_engine import v3_render as R
+    ff = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
+    subprocess.run(ff + ["-f", "lavfi", "-i", "color=black:s=640x360:r=30:d=2", str(tmp_path / "ui.mp4")], check=True)
+    subprocess.run(ff + ["-f", "lavfi", "-i", "color=blue:s=200x200:r=30:d=2", "-vf", "pad=200:260:0:0:red", str(tmp_path / "b.mp4")], check=True)
+    R.composite(tmp_path / "ui.mp4", tmp_path / "b.mp4", [100, 20, 200, 200], None, None, tmp_path / "o.mp4", 2.0,
+                draft=True, can={"rect": [400, 200, 100, 60], "cua": [[0.5, 1.0]]})
+    def px(t, x, y):
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t), "-i", str(tmp_path / "o.mp4"), "-frames:v", "1", "-f", "rawvideo",
+                              "-pix_fmt", "rgb24", "-"], check=True, capture_output=True).stdout
+        i = (y * 640 + x) * 3
+        return tuple(raw[i:i + 3])
+    assert px(0.7, 450, 230)[0] > 150 and px(0.7, 200, 120)[2] > 150      # the strip in its box, the panel in its own
+    assert px(0.2, 450, 230)[0] < 40 and px(1.5, 450, 230)[0] < 40        # nothing outside the window
+    assert px(0.7, 200, 240)[0] < 40                                      # and never under the panel
+
+
+def test_every_steel_capture_stands_out_from_its_own_approach():
+    """WCL063: the king's clash rose only 5.7 dB over the scrape of its own sword being drawn (QA needs 6 in the full mix)."""
+    import numpy as np
+    from audio import steel
+    from quality_control import audio_v3 as A
+    for k in "pnbrqk":
+        plies = [{"ply": i + 1, "t0": 2 + 4 * i, "t1": 3.9 + 4 * i, "capture": {"id": "B"}, "promotion": None, "mate": False,
+                  "moves": [{"id": "A", "from": "d4", "to": "e6" if k == "n" else "e5"}]} for i in range(8)]
+        x = steel.sfx({"duration": 36, "pieces": [{"id": "A", "type": k}, {"id": "B", "type": "r"}], "plies": plies})
+        x = x / max(1.0, np.abs(x).max()) + np.random.default_rng(1).standard_normal(len(x)) * 0.004
+        rows = A.sfx_sync(x.astype("float32"), [{"t": steel.impact_time(p, steel.ATTACK_IMPACT[k])} for p in plies], steel.SR)
+        assert min(r["rise_db"] for r in rows) >= 9 and all(r["in_sync"] for r in rows), (k, rows)
+
+
+def test_a_variation_that_was_really_played_is_not_labelled_as_not_the_game():
+    """WCL062: the panel said "not the real game" over moves 12-13 exactly as they were played."""
+    from cinematic_engine import broadcast as B
+    b = chess.Board(); b.push_uci("e2e4")
+    ev = [{"ply": 1, "impact_time": 1.0, "end_time": 9.0, "fen_after": b.fen()}]
+    def blocks(pv):
+        an = {"plies": [{"ply": 1, "uci": "e2e4", "best_uci": "e2e4", "label": "best", "played_pv": pv}, {"ply": 2, "uci": "e7e5"}, {"ply": 3, "uci": "g1f3"}]}
+        return B.analysis_overlays({}, ev, an, [1])
+    assert blocks(["e2e4", "e7e5", "g1f3"]) == ([], [])
+    assert [x["text"] for x in blocks(["e2e4", "e7e5", "f2f4"])[1]] == ["e5 f4"]
