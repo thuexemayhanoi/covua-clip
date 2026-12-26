@@ -1,7 +1,7 @@
 {
  "ep": "WCL060",
  "game": "MM2006_G2",
- "status": "VOICE_READY",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T08:51:43Z",
@@ -43,9 +43,9 @@
    }
   },
   "script": {
-   "started_utc": "2026-12-26T10:12:08Z",
-   "finished_utc": "2026-12-26T10:12:25Z",
-   "wall_s": 16.5,
+   "started_utc": "2026-12-26T11:30:12Z",
+   "finished_utc": "2026-12-26T11:30:17Z",
+   "wall_s": 4.5,
    "done": true,
    "result": {
     "duration_s": 955.452,
@@ -81,9 +81,57 @@
      "arrows": 8
     }
    },
-   "lines_sha": "60cbdaee96a9b97f"
+   "lines_sha": "60cbdaee96a9b97f",
+   "plan_sig": "908e295301cdffdb"
+  },
+  "render": {
+   "started_utc": "2026-12-26T11:30:24Z",
+   "finished_utc": "2026-12-26T12:35:13Z",
+   "wall_s": 3888.7,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL060/WCL060_MASTER_1080p.mp4",
+    "battle_wall_s": 2997.0,
+    "ui_wall_s": 484.2,
+    "composite_wall_s": 294.7,
+    "bytes": 211164141,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-26T12:35:13Z",
+   "finished_utc": "2026-12-26T12:49:00Z",
+   "wall_s": 826.9,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.97,
+    "failed": [
+     "combat"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL060_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 7,
+     "combat": 6.5,
+     "camera": 7.5,
+     "lighting": 7.5,
+     "match_info": 8,
+     "composition": 7.5,
+     "mobile": 7,
+     "commentary": 7.5,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 8
+    }
+   }
   }
  },
  "created_utc": "2026-12-26T08:51:43Z",
- "updated_utc": "2026-12-26T10:12:25Z"
+ "updated_utc": "2026-12-26T12:49:00Z",
+ "review_reason": "QA FAIL: combat 6.5"
 }
