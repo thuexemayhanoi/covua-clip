@@ -1,7 +1,7 @@
 {
  "ep": "WCL059",
  "game": "HAST1932_KHAMEN",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T08:52:35Z",
@@ -90,10 +90,53 @@
   },
   "render": {
    "started_utc": "2026-12-26T13:20:24Z",
-   "done": false
+   "finished_utc": "2026-12-26T13:55:19Z",
+   "wall_s": 2095.2,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL059/WCL059_MASTER_1080p.mp4",
+    "battle_wall_s": 798.9,
+    "ui_wall_s": 742.1,
+    "composite_wall_s": 399.9,
+    "bytes": 251652025,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-26T13:55:19Z",
+   "finished_utc": "2026-12-26T14:14:30Z",
+   "wall_s": 1151.2,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.8,
+    "failed": [
+     "characters_3d",
+     "combat"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL059_v3.json",
+    "scores": {
+     "board_2d": 7.5,
+     "characters_3d": 6.5,
+     "combat": 6.5,
+     "camera": 7,
+     "lighting": 7,
+     "match_info": 8,
+     "composition": 7.5,
+     "mobile": 7,
+     "commentary": 7.5,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 7.5
+    }
+   }
   }
  },
  "created_utc": "2026-12-26T08:52:35Z",
- "updated_utc": "2026-12-26T13:20:24Z",
- "review_reason": "QA FAIL: combat 6.5"
+ "updated_utc": "2026-12-26T14:14:30Z",
+ "review_reason": "QA FAIL: characters_3d 6.5, combat 6.5"
 }
