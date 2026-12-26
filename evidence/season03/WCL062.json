@@ -1,7 +1,7 @@
 {
  "ep": "WCL062",
  "game": "HAST1895_STEBAR",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:01:34Z",
@@ -79,10 +79,65 @@
   },
   "render": {
    "started_utc": "2026-12-26T17:28:31Z",
-   "done": false
+   "finished_utc": "2026-12-26T19:59:18Z",
+   "wall_s": 9047.1,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL062/WCL062_MASTER_1080p.mp4",
+    "battle_wall_s": 7540.3,
+    "ui_wall_s": 839.6,
+    "composite_wall_s": 468.1,
+    "bytes": 279969114,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-26T19:59:18Z",
+   "finished_utc": "2026-12-26T20:32:12Z",
+   "wall_s": 1973.6,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.46,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL062_v3.json",
+    "scores": {
+     "board_2d": 8.6,
+     "characters_3d": 8.0,
+     "combat": 7.6,
+     "camera": 8.3,
+     "lighting": 8.2,
+     "match_info": 8.8,
+     "composition": 8.2,
+     "mobile": 7.4,
+     "commentary": 7.6,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 8.3,
+     "history": 10.0,
+     "engine": 8.4,
+     "editing": 8.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-26T20:32:12Z",
+   "finished_utc": "2026-12-26T20:47:56Z",
+   "wall_s": 943.9,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL062",
+    "duration_s": 957.37,
+    "files": 17,
+    "master_sha256": "ea31be588d4272b9e947f2cb2655319c573d2a33b0255aea41966954be34cb6d",
+    "chapters": 7,
+    "seo_title": "Steinitz vs von Bardeleben Hastings 1895: Thời khắc quyết định nước 17 và 22"
+   }
   }
  },
  "created_utc": "2026-12-26T09:01:34Z",
- "updated_utc": "2026-12-26T17:28:31Z",
- "review_reason": "QA FAIL: combat 6.5, engine 6.5"
+ "updated_utc": "2026-12-26T20:47:56Z",
+ "review_reason": "QA FAIL: combat 6.5, engine 6.5",
+ "copyright": "PENDING_MARK"
 }
