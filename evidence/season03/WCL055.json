@@ -1,7 +1,7 @@
 {
  "ep": "WCL055",
  "game": "OSLO2022_CARLE",
- "status": "VERIFIED",
+ "status": "VOICE_READY",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T13:35:19Z",
@@ -44,9 +44,47 @@
   },
   "script": {
    "started_utc": "2026-12-26T13:57:39Z",
-   "done": false
+   "finished_utc": "2026-12-26T14:50:33Z",
+   "wall_s": 3173.9,
+   "done": true,
+   "result": {
+    "duration_s": 1067.205,
+    "lines": 180,
+    "words": 2863,
+    "extended": [],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.3703026,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      36,
+      49,
+      65,
+      78
+     ],
+     "target_s": 1284.0,
+     "nonspeech_s": 333.3,
+     "target_words": 4265,
+     "planned_s": 1067.205
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 78,
+     "duration": 1067.205,
+     "battle_shots": 1,
+     "arrows": 10
+    }
+   },
+   "lines_sha": "a419419cac7585f9",
+   "plan_sig": "06ae8f932bdcf464"
   }
  },
  "created_utc": "2026-12-26T13:35:19Z",
- "updated_utc": "2026-12-26T13:57:39Z"
+ "updated_utc": "2026-12-26T14:50:33Z"
 }

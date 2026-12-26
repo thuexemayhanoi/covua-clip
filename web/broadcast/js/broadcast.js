@@ -564,7 +564,7 @@ function eventBlock(g, x, y, w) {
     for (const d of ds) { fitText(g, d, x, y, w, 36, 'Inter', '800'); y += 43; }
     // tên giải dài: hai dòng 30 px thay vì co một dòng xuống cỡ không đọc được (WCL052: còn 14 px)
     const l2 = bc.meta.line2 || ""; g.fillStyle = th.accent; g.font = "700 36px Inter";
-    if (g.measureText(l2).width > w * 1.4) { for (const d of wrapWords(g, l2, w, "700 30px Inter", 2)) { fitText(g, d, x, y + 2, w, 30, "Inter", "700"); y += 36; } return y + 9; }
+    if (g.measureText(l2).width > w * 1.4) { const cd = l2.lastIndexOf(' · '), hai = cd > 0 ? [l2.slice(0, cd), l2.slice(cd + 3)] : wrapWords(g, l2, w, "700 30px Inter", 2); for (const d of hai) { fitText(g, d, x, y + 2, w, 30, "Inter", "700"); y += 36; } return y + 9; }
     fitText(g, l2, x, y + 2, w, 36, "Inter", "700"); return y + 47;
   }
   g.fillStyle = th.accent; g.font = 'bold 22px Inter'; g.fillText(bc.meta.kicker || 'THÔNG TIN TRẬN ĐẤU', x, y); y += 30;
@@ -703,7 +703,7 @@ function rightPanelBody(g, t, k) {
   }
   y = yb; }
   g.textAlign = 'left'; y += (info.win != null && !isMate) ? 108 : 70;
-  if (ref) {
+  if (ref && !canCanhAt(t)) {   // đang chiếu ô cận cảnh thì nhãn đánh giá chờ hết pha đánh mới hiện, không bị che nửa dòng (QA WCL052)
     // the engine's choice in the same position, written with its own move number so it never reads as the next move
     if (ref.best_san && ref.best_san !== ref.san) { g.fillStyle = '#a6f0bb'; fitText(g, `Engine thích hơn: ${mvNo(ref)} ${ref.best_san}`, x, y, w, L.names ? 37 : S.v31 ? 32 : 29, 'Inter', 'bold'); y += L.names ? 45 : S.v31 ? 41 : 38; }
     else if (ref.best_san && !(LABEL[ref.label] && ref.label !== 'book')) { g.fillStyle = '#7fd69a'; fitText(g, 'Engine: nước tốt nhất ✓', x, y, w, 26, 'Inter', 'bold'); y += 36; }
@@ -787,6 +787,7 @@ function thinkCard(g, t, w0, x, w, bottom) {
   }
   g.restore();
 }
+const canCanhAt = (t) => !!S.bc.can_canh && S.bc.can_canh.cua.some(([a, b]) => t >= a && t <= b);
 function evalGraph(g, t, x, y, w, h) {
   const { th, bc } = S;
   const played = bc.events.filter(e => e.impact_time <= t);
@@ -951,7 +952,10 @@ window.renderAt = function (t, quality = 0.92) {
     playerStrip(g, t, 'w', S.by + S.bs + 34 + 4);
   }
   rightPanel(g, t);
-  if (S.L.graph && !S.panelCard) {
+  if (canCanhAt(t)) {                                                     // khung của ô cận cảnh; hình do bước ghép đặt vào
+    const [cx, cy, cw, ch] = S.bc.can_canh.rect; g.save(); g.fillStyle = '#000'; g.fillRect(cx, cy, cw, ch);
+    g.strokeStyle = S.th.accent; g.lineWidth = 5; roundRect(g, cx - 2.5, cy - 2.5, cw + 5, ch + 5, 4); g.stroke(); g.restore();
+  } else if (S.L.graph && !S.panelCard) {
     // the graph keeps its place; under a long panel text it starts lower, and it gives way when no room is left
     const [ex, ey, ew, eh] = S.L.graph, y0 = Math.max(ey, S.panelEnd + 10), left = ey + eh - y0;
     if (ex < S.L.left_w || left >= 110) evalGraph(g, t, ex, ex < S.L.left_w ? ey : y0, ew, ex < S.L.left_w ? eh : left);
