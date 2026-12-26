@@ -4,18 +4,24 @@
  "status": "VOICE_READY",
  "stages": {
   "verify": {
-   "started_utc": "2026-12-26T09:10:53Z",
-   "finished_utc": "2026-12-26T09:10:53Z",
+   "started_utc": "2026-12-26T15:07:24Z",
+   "finished_utc": "2026-12-26T15:07:24Z",
    "wall_s": 0.0,
    "done": true,
    "result": {
-    "pgn_sha256": "f02054d2a9dcce53e5e865f5283f3ce99c6fc7c9ca9b37f48fcc15f77824dca3",
-    "moves_sha256": "b80b1d5043e3836f1e06d0832b733983450d255787306e32a93d95d6a00d4ea1",
+    "pgn_sha256": "1fbe544eda0fc4e56afa59c4bf825879f9aa713e3acb7a86adba9f2a08d7c03a",
+    "moves_sha256": "bbbdba5ad5e3a492fe1af3afe01ed5c3ed5d9c5313957020c3c921626973f898",
     "plies": 46,
     "legal": true,
-    "verification_level": "single_source",
-    "primary_source": "https://www.pgnmentor.com/events/Breslau1912.pgn",
-    "cross_checks": [],
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://en.wikipedia.org/w/index.php?title=Levitsky_versus_Marshall&oldid=1387494301",
+    "cross_checks": [
+     {
+      "source": "http://www.chessage.com/books/chess-swindles/levitsky-vs-marshall-1912",
+      "status": "identical",
+      "common_plies": 46
+     }
+    ],
     "result": "0-1",
     "result_consistent": true,
     "final_fen": "5rk1/pp4pp/4p3/2R3Q1/3n4/6qr/P1P2PPP/5RK1 w - - 2 24",
@@ -37,12 +43,12 @@
    }
   },
   "script": {
-   "started_utc": "2026-12-26T13:06:30Z",
-   "finished_utc": "2026-12-26T13:06:37Z",
-   "wall_s": 7.2,
+   "started_utc": "2026-12-26T15:07:24Z",
+   "finished_utc": "2026-12-26T15:07:32Z",
+   "wall_s": 7.7,
    "done": true,
    "result": {
-    "duration_s": 954.451,
+    "duration_s": 954.631,
     "lines": 192,
     "words": 2787,
     "extended": [],
@@ -62,22 +68,22 @@
       46
      ],
      "target_s": 978.0,
-     "nonspeech_s": 211.7,
-     "target_words": 3437,
-     "planned_s": 954.451
+     "nonspeech_s": 211.8,
+     "target_words": 3436,
+     "planned_s": 954.631
     },
     "dropped_lines": 0,
     "built": {
      "events": 46,
-     "duration": 954.451,
+     "duration": 954.631,
      "battle_shots": 1,
      "arrows": 9
     }
    },
-   "lines_sha": "2731e1de8fa8dea5",
-   "plan_sig": "908e295301cdffdb"
+   "lines_sha": "2048deb2745afd1d",
+   "plan_sig": "06ae8f932bdcf464"
   }
  },
  "created_utc": "2026-12-26T09:10:53Z",
- "updated_utc": "2026-12-26T13:06:37Z"
+ "updated_utc": "2026-12-26T15:07:32Z"
 }
