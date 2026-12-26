@@ -465,3 +465,15 @@ def test_every_steel_capture_stands_out_from_its_own_approach():
         x = x / max(1.0, np.abs(x).max()) + np.random.default_rng(1).standard_normal(len(x)) * 0.004
         rows = A.sfx_sync(x.astype("float32"), [{"t": steel.impact_time(p, steel.ATTACK_IMPACT[k])} for p in plies], steel.SR)
         assert min(r["rise_db"] for r in rows) >= 9 and all(r["in_sync"] for r in rows), (k, rows)
+
+
+def test_a_variation_that_was_really_played_is_not_labelled_as_not_the_game():
+    """WCL062: the panel said "not the real game" over moves 12-13 exactly as they were played."""
+    from cinematic_engine import broadcast as B
+    b = chess.Board(); b.push_uci("e2e4")
+    ev = [{"ply": 1, "impact_time": 1.0, "end_time": 9.0, "fen_after": b.fen()}]
+    def blocks(pv):
+        an = {"plies": [{"ply": 1, "uci": "e2e4", "best_uci": "e2e4", "label": "best", "played_pv": pv}, {"ply": 2, "uci": "e7e5"}, {"ply": 3, "uci": "g1f3"}]}
+        return B.analysis_overlays({}, ev, an, [1])
+    assert blocks(["e2e4", "e7e5", "g1f3"]) == ([], [])
+    assert [x["text"] for x in blocks(["e2e4", "e7e5", "f2f4"])[1]] == ["e5 f4"]

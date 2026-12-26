@@ -667,6 +667,7 @@ def analysis_overlays(ep: dict, events: list[dict], an: dict, key_plies: list[in
     """Arrows and PV blocks for key moments. Played moves never get an arrow (the board animates them);
     engine alternatives are green, variations blue dashed and labelled as not yet played."""
     an_by = {p["ply"]: p for p in an["plies"]}
+    game = {p["ply"]: p["uci"] for p in an["plies"]}
     arrows, blocks = [], []
     for e in events:
         if e["ply"] not in key_plies:
@@ -687,6 +688,9 @@ def analysis_overlays(ep: dict, events: list[dict], an: dict, key_plies: list[in
             if mv not in b.legal_moves:
                 break
             sans.append(b.san(mv)); b.push(mv)
+        # the engine's line is what was then played: a block headed "not the real game" would be false (QA WCL062)
+        if sans and [game.get(e["ply"] + 1 + i) for i in range(len(sans))] == pa["played_pv"][1:1 + len(sans)]:
+            continue
         if sans:
             pv = (pa.get("played_pv") or [])[1]
             arrows.append({"t0": hs, "t1": he, "from": pv[:2], "to": pv[2:4], "kind": "line"})
