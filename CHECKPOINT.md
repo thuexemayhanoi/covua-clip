@@ -239,7 +239,7 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - Chủ kênh duyệt bố cục: bàn xanh 2D giữa cột trái với tên hai đối thủ trên và dưới, bàn 3D quân thép ở giữa, thông tin bên phải. Đã nối vào `broadcast.build(ui_version="3.2")`, bộ trộn tiếng, cổng QA và `season01/run.py`. Mùa 1 và 2 giữ 3.1: một khung 3D và một khung 2D của giao diện 3.1 giống hệt từng điểm ảnh so với trước khi sửa.
 - QA có giám khảo trên đoạn mẫu 15,2 s (`evidence/qa/STEEL15_r2..r5_v3.json`, hồ sơ production_season_02): 7,57 → 7,95 → 8,0 → **8,35 PASS**, mục thấp nhất là chiến đấu 7,0. Điểm mỗi lần chấm dao động khoảng nửa điểm. Đây là đoạn mẫu, không phải QA của một tập đầy đủ.
 - Đã thử đường sản xuất với ván URS1960_SPABRO (có ăn quân kèm phong cấp): 11/11 lần ăn quân khớp tiếng, đã nhìn 4 khung quanh nước phong cấp. Chưa dựng tập đầy đủ nào.
-- Ngân sách API: chủ kênh cấp thêm $20 ngày 2026-12-25; trần cộng dồn `API_BUDGET_USD=43.93` (đã chi $23,93 trước đó). Cấp thêm $25 ngày 2026-12-26 cho Mùa 3: trần cộng dồn `68.93`. Cùng ngày cho thêm $20 dự phòng, chỉ dùng khi thiếu (tối đa `88.93`).
+- Ngân sách API: chủ kênh cấp thêm $20 ngày 2026-12-25; trần cộng dồn `API_BUDGET_USD=43.93` (đã chi $23,93 trước đó). Cấp thêm $25 ngày 2026-12-26 cho Mùa 3: trần cộng dồn `68.93`. Cùng ngày cho thêm $20 dự phòng, chỉ dùng khi thiếu. Sau đó cho thêm $10 để nâng cấp (bộ quân, cảnh đánh mới): trần `78.93`, tối đa `98.93` khi dùng cả dự phòng.
 - Còn tồn: khai báo `S03` cần hồ sơ dữ kiện (`season03/README.md`); chưa có bản 9:16. Kênh yêu cầu chưa dựng clip.
 
 ## Mở màn 10 giây dùng quân thép (2026-12-26)
