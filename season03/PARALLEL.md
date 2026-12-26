@@ -30,6 +30,13 @@ Lệnh trên đặt mức đầu 2,60 USD. Nâng lên mức mới, **chạy đú
 && touch work/season03/nang1 && cat work/season03/env.sh; }
 ```
 
+Khi merge nhánh gốc mà sổ chi phí trên máy có dòng mới, git sẽ từ chối. Cất sổ của máy, merge, rồi trả lại đúng sổ đó (trần của nhóm tính theo sổ này):
+
+```bash
+cp evidence/api_cost_ledger.jsonl work/season03/ledger_keep.jsonl; git checkout -- evidence/api_cost_ledger.jsonl
+git fetch origin claude/upbeat-einstein-a11sgw && git merge --no-edit FETCH_HEAD; cp work/season03/ledger_keep.jsonl evidence/api_cost_ledger.jsonl
+```
+
 ## Các bước
 
 1. Lấy mã: nhánh của nhóm tách từ `claude/upbeat-einstein-a11sgw`. Cài: `pip install -r requirements.txt`, `(cd web && npm ci)`, `bash tts/setup_voice.sh`,
