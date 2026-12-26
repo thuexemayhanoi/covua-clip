@@ -12,12 +12,20 @@ Phiên gốc: `session_011a4uftqitS6AijGQ4emAri`, nhánh `claude/upbeat-einstein
 
 ## Tiền API
 
-Trần cộng dồn của chủ repo là 43,93 USD cho **tất cả** các phiên. Mỗi nhóm được **2,60 USD** (khoảng 3 tập). Hết phần của nhóm thì dừng gọi API và báo
+Trần cộng dồn của chủ repo là 68,93 USD cho **tất cả** các phiên (nâng từ 43,93 ngày 26/12/2026). Nhóm A–D được tổng cộng **7,75 USD** mỗi nhóm,
+nhóm E **6,90 USD**, đủ làm hết danh sách (khoảng 0,86 USD mỗi tập, đã gồm chấm lại). Hết phần của nhóm thì dừng gọi API và báo
 phiên gốc; không tự nâng trần. Đặt một lần ngay sau khi lấy mã về, ghi ra tệp và dùng lại đúng số đó:
 
 ```bash
 mkdir -p work/season03 && [ -f work/season03/env.sh ] || { wc -l < evidence/api_cost_ledger.jsonl > work/season03/n0; \
 python3 -c "from commentary.claude_client import spent_usd as s;print('export COVUA_SEASON=S03 API_BUDGET_USD=%.2f'%(s()+2.6))" > work/season03/env.sh; }
+```
+
+Lệnh trên đặt mức đầu 2,60 USD. Nâng lên mức mới, **chạy đúng một lần** (tệp dấu `nang1` chặn chạy lại); nhóm E thay `5.15` bằng `4.30`:
+
+```bash
+[ -f work/season03/nang1 ] || { python3 -c "import re;p='work/season03/env.sh';s=open(p).read();open(p,'w').write(re.sub(r'(API_BUDGET_USD=)([0-9.]+)',lambda m:m[1]+'%.2f'%(float(m[2])+5.15),s))" \
+&& touch work/season03/nang1 && cat work/season03/env.sh; }
 ```
 
 ## Các bước
