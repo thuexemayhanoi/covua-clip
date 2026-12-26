@@ -501,8 +501,8 @@ function playerBlock(g, side, meta, toMove, lost, pos) {
   let name = meta.name;
   while (name.length > 4 && g.measureText(name).width > room) name = name.slice(0, -2).trimEnd() + '…';
   g.fillStyle = th.text; g.textAlign = 'left'; g.fillText(name, x + 28 + tw, r1 + 1);
-  const opp = side === 'w' ? 'b' : 'w', capt = lost[opp], sz = 74, m = material(pos), lead = m[side] - m[opp];
-  const step = Math.min(sz * 0.62, (w - 140) / Math.max(1, capt.length));
+  const opp = side === 'w' ? 'b' : 'w', capt = lost[opp], sz = 84, m = material(pos), lead = m[side] - m[opp];
+  const step = Math.min(sz * 0.58, (w - 140) / Math.max(1, capt.length));
   capt.forEach((p, i) => g.drawImage(pieceImage31(p, opp, sz, th.P31), x + 10 + i * step, r2 - sz / 2));
   if (lead > 0) { g.fillStyle = th.accent; g.font = 'bold 42px Inter'; g.textAlign = 'right'; g.fillText(`+${lead}`, x + w - 16, r2 + 1); }
   g.restore();
@@ -560,7 +560,7 @@ function eventBlock(g, x, y, w) {
   if (S.L.names) {   // V3.2: tên giải to, tối đa hai dòng, thay cho dòng tên loạt phim nhỏ
     g.fillStyle = th.text; const ds = wrapWords(g, bc.meta.event, w, '800 36px Inter', 2);
     for (const d of ds) { fitText(g, d, x, y, w, 36, 'Inter', '800'); y += 43; }
-    g.fillStyle = th.accent; fitText(g, bc.meta.line2 || '', x, y + 2, w, 30, 'Inter', '600'); return y + 42;
+    g.fillStyle = th.accent; fitText(g, bc.meta.line2 || "", x, y + 2, w, 36, "Inter", "700"); return y + 47;
   }
   g.fillStyle = th.accent; g.font = 'bold 22px Inter'; g.fillText(bc.meta.kicker || 'THÔNG TIN TRẬN ĐẤU', x, y); y += 30;
   g.fillStyle = th.text; fitText(g, bc.meta.event, x, y, w, 38, 'Inter', '800'); y += 46;
