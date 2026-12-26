@@ -676,9 +676,11 @@ function rightPanelBody(g, t, k) {
   g.fillStyle = '#16121a'; roundRect(g, x, y, w, barH, 8); g.fill();
   g.fillStyle = '#f2eadb'; roundRect(g, x, y, Math.max(8, w * et.frac), barH, 8); g.fill();
   g.strokeStyle = th.panelEdge; g.lineWidth = 1.5; roundRect(g, x, y, w, barH, 8); g.stroke();
-  g.fillStyle = th.accent; g.fillRect(x + w / 2 - 1, y - 3, 2, barH + 6);
+  if (!L.names) { g.fillStyle = th.accent; g.fillRect(x + w / 2 - 1, y - 3, 2, barH + 6); }
   // a strong centre line marks equality (scale ticks read as clutter: QA lần 8); the bar is logarithmic in pawns
-  g.fillStyle = th.accent; g.fillRect(x + w / 2 - 2, y - 7, 4, barH + 14);
+  if (!L.names) { g.fillStyle = th.accent; g.fillRect(x + w / 2 - 2, y - 7, 4, barH + 14); }
+  // V3.2: hai khấc nhỏ ở mép trên và dưới; vạch vàng cắt ngang thanh bị đọc nhầm là ranh giới Trắng/Đen (chấm thử WCL053)
+  else { g.fillStyle = '#8f8a7c'; g.fillRect(x + w / 2 - 1.5, y, 3, 9); g.fillRect(x + w / 2 - 1.5, y + barH - 9, 3, 9); }
   // V3.1: the side labels in the bar are 24 px (18 px read as 8 px on a 480p phone: QA V31EP001)
   g.font = S.v31 ? 'bold 24px Inter' : 'bold 18px Inter'; g.textBaseline = 'middle';
   g.fillStyle = '#2a2224'; g.textAlign = 'left'; if (et.frac > 0.27) g.fillText('TRẮNG', x + 10, y + barH / 2 + 1);
@@ -695,7 +697,7 @@ function rightPanelBody(g, t, k) {
   // a forced mate is the information itself; a mate-in-1 search reports a meaningless max depth
   // depth beside the evaluation; the win chance on its own line under them, so a long "+12.5" never touches it
   if (info.depth && !isMate) g.fillText(`độ sâu ${info.depth}`, x + w, y + 10);
-  if (info.win != null && !isMate) { g.textAlign = 'left'; g.fillText(et.tb ? 'Tàn cuộc đã rõ kết quả' : `Trắng thắng ${info.win}%`, x, y + 60); g.textAlign = 'right'; }
+  if (info.win != null && !isMate) { g.textAlign = 'left'; g.fillText(et.tb ? 'Tàn cuộc đã rõ kết quả' : `Trắng thắng ${info.win}%`, x, y + (L.names ? 53 : 60)); g.textAlign = 'right'; }
   if (isMate) {
     g.fillStyle = th.accent; g.font = 'bold 31px Inter';
     if (evNow.mated) g.fillText('Chiếu hết!', x + w, y + 14);
