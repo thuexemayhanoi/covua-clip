@@ -47,8 +47,8 @@ function bongDe() {
 // Lúc trúng đòn: mảnh giáp văng ra và bụi cuộn dưới chân; lúc quân bị ăn tan đi thêm một lớp bụi nữa cho dứt khoát.
 const SO_MANH = 26, SO_BUI = 30, ngau = (i, k) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
 function manhGiap() {   // tia lửa: kim sáng dài, đầu trắng đuôi cam, nằm dọc theo đường bay
-  const g = new THREE.BufferGeometry(), w = 0.022;
-  g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0.13, -w, 0, 0.03, w, 0, 0.03, 0, 0, -0.24, 0, w, 0.03, 0, -w, 0.03], 3));
+  const g = new THREE.BufferGeometry(), w = 0.017;
+  g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0.1, -w, 0, 0.02, w, 0, 0.02, 0, 0, -0.17, 0, w, 0.03, 0, -w, 0.03], 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute([1, 1, 0.85, 1, 0.85, 0.4, 1, 0.85, 0.4, 1, 0.25, 0, 1, 0.85, 0.4, 1, 0.85, 0.4], 3)); g.setIndex([0, 1, 2, 1, 3, 2, 0, 4, 5, 4, 3, 5]);
   const m = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, toneMapped: false, fog: false }), SO_MANH);
   m.visible = false; m.frustumCulled = false; m.castShadow = false; return m;

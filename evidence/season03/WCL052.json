@@ -1,7 +1,7 @@
 {
  "ep": "WCL052",
  "game": "HIST_IMMORTAL",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T11:29:20Z",
@@ -93,10 +93,38 @@
   },
   "qa": {
    "started_utc": "2026-12-26T16:24:23Z",
-   "done": false
+   "finished_utc": "2026-12-26T17:14:02Z",
+   "wall_s": 2979.0,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 8.19,
+    "failed": [
+     "combat"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL052_v3.json",
+    "scores": {
+     "board_2d": 8.4,
+     "characters_3d": 7,
+     "combat": 6.8,
+     "camera": 7,
+     "lighting": 7.5,
+     "match_info": 8.6,
+     "composition": 8,
+     "mobile": 7,
+     "commentary": 8,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8.5,
+     "history": 10.0,
+     "engine": 8.3,
+     "editing": 8.2
+    }
+   }
   }
  },
  "created_utc": "2026-12-26T11:29:20Z",
- "updated_utc": "2026-12-26T16:24:23Z",
- "review_reason": "QA FAIL: combat 6.6"
+ "updated_utc": "2026-12-26T17:14:02Z",
+ "review_reason": "QA FAIL: combat 6.8"
 }
