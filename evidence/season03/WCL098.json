@@ -1,0 +1,57 @@
+{
+ "ep": "WCL098",
+ "game": "WIJK2013_AROANA",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T10:07:08Z",
+   "finished_utc": "2026-12-26T10:07:08Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "ce91dd19b8d7225eb5d09e4b2710bb20f9298d8affc7450a64847ed1969a654e",
+    "moves_sha256": "eb88f57a1e1ee34f1f765a829222612e3e0ee0d6caab8dcd03f3d009ba643828",
+    "plies": 46,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/events/WijkaanZee2013.pgn",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/gm1981_part6.pgn",
+      "status": "identical",
+      "common_plies": 46
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/mega2400_part_11.pgn",
+      "status": "identical",
+      "common_plies": 46
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "2r3k1/pb4p1/4p3/1p3p1q/5Pn1/P1NQb2P/1P4P1/R1B2R1K w - - 4 24",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 203.6
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T10:07:08Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-26T10:07:08Z",
+ "updated_utc": "2026-12-26T10:07:08Z"
+}

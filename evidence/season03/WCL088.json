@@ -1,0 +1,87 @@
+{
+ "ep": "WCL088",
+ "game": "AMS1889_LASBAU",
+ "status": "VOICE_READY",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T09:53:04Z",
+   "finished_utc": "2026-12-26T09:53:04Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "567863cf73d3e878a087ab07b117646bdb36bf5b41d4e97a47ad47e4bbd03d59",
+    "moves_sha256": "399bbda6e77b96f8c87a3dbff77795eeba3c6b5f63f2cc586ea41ae05a0cf5dc",
+    "plies": 75,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/events/Amsterdam1889.pgn",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/gm1834.pgn",
+      "status": "identical",
+      "common_plies": 75
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "8/8/1p1rk3/8/7P/1P1Q4/P1PP2P1/6K1 b - - 0 38",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 399.7
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T09:53:04Z",
+   "finished_utc": "2026-12-26T09:59:15Z",
+   "wall_s": 371.3,
+   "done": true,
+   "result": {
+    "duration_s": 1109.736,
+    "lines": 184,
+    "words": 3062,
+    "extended": [],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.3786548,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      29,
+      39
+     ],
+     "target_s": 1160.0,
+     "nonspeech_s": 309.3,
+     "target_words": 3816,
+     "planned_s": 1109.736
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 75,
+     "duration": 1109.736,
+     "battle_shots": 1,
+     "arrows": 11
+    }
+   },
+   "lines_sha": "5a5a6e748f9f81ba"
+  }
+ },
+ "created_utc": "2026-12-26T09:53:04Z",
+ "updated_utc": "2026-12-26T09:59:15Z"
+}

@@ -1,0 +1,127 @@
+{
+ "ep": "WCL083",
+ "game": "URSROW1970_LARSPA",
+ "status": "VOICE_READY",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T09:45:22Z",
+   "finished_utc": "2026-12-26T09:45:22Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "06f0f88d8da1101738aa015821f4010b0c2aeb05d178c2ea645bda6d0e1c43bc",
+    "moves_sha256": "672963d348b1e877c344ec9dc152ae6cf7d31c126c605f4a333abf1418826611",
+    "plies": 34,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/players/Larsen.zip",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/ChessNostalgia.com/1961-1970.pgn",
+      "status": "identical",
+      "common_plies": 34
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/WorldChampionships/SOLTBEST.pgn",
+      "status": "identical",
+      "common_plies": 34
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "2kr4/ppp2pp1/2p5/2b2b2/2P1pPPq/1P2P3/PBQPB3/RN1K1q2 w - - 0 18",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 203.8
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T09:45:22Z",
+   "finished_utc": "2026-12-26T09:53:04Z",
+   "wall_s": 461.4,
+   "done": true,
+   "result": {
+    "duration_s": 929.112,
+    "lines": 183,
+    "words": 2891,
+    "extended": [
+     {
+      "deficit_s": 379.4,
+      "asked_words": 1788,
+      "plies": [
+       1,
+       3,
+       4,
+       7,
+       9,
+       11,
+       12,
+       16,
+       17,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34
+      ],
+      "added_lines": 68,
+      "dropped_lines": 7,
+      "model": "claude-opus-5-5",
+      "cost_usd": 0.25249479999999996,
+      "cached": false
+     }
+    ],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 1,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.2080588,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      28
+     ],
+     "target_s": 900.0,
+     "nonspeech_s": 144.5,
+     "target_words": 3388,
+     "planned_s": 929.112
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 34,
+     "duration": 929.112,
+     "battle_shots": 1,
+     "arrows": 8
+    }
+   },
+   "lines_sha": "3501e7c60a47db22"
+  }
+ },
+ "created_utc": "2026-12-26T09:45:22Z",
+ "updated_utc": "2026-12-26T09:53:04Z"
+}
