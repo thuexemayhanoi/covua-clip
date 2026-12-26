@@ -1,7 +1,7 @@
 {
  "ep": "WCL068",
  "game": "HAST1931_MENEUW",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:27:09Z",
@@ -105,11 +105,51 @@
   },
   "qa": {
    "started_utc": "2026-12-26T17:02:30Z",
-   "done": false
+   "finished_utc": "2026-12-26T17:22:05Z",
+   "wall_s": 1174.9,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.0,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL068_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 7,
+     "combat": 7,
+     "camera": 7.5,
+     "lighting": 7.5,
+     "match_info": 8,
+     "composition": 7.5,
+     "mobile": 7,
+     "commentary": 7.5,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 8,
+     "editing": 8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-26T17:22:05Z",
+   "finished_utc": "2026-12-26T17:31:48Z",
+   "wall_s": 582.8,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL068",
+    "duration_s": 1034.01,
+    "files": 15,
+    "master_sha256": "e2b372eefd9b100922547ae03f48b92fc8ca50bd4539d60498b77f0621f82122",
+    "chapters": 7,
+    "seo_title": "Vera Menchik vs Max Euwe: Ván cờ Hastings 1931 và thế trận Phòng thủ Slav"
+   }
   }
  },
  "created_utc": "2026-12-26T09:27:09Z",
- "updated_utc": "2026-12-26T17:02:30Z",
+ "updated_utc": "2026-12-26T17:31:48Z",
  "audio_fixes": [
   {
    "utc": "2026-12-26T17:02:13Z",
@@ -129,5 +169,6 @@
     }
    ]
   }
- ]
+ ],
+ "copyright": "PENDING_MARK"
 }
