@@ -7,6 +7,12 @@
 
 Xưởng làm video cờ vua 3D điện ảnh chạy hoàn toàn trên CPU: Stockfish 19 đánh cờ, Three.js dựng đấu trường La Mã với 12 nhân vật gốc, Claude viết lời bình dựa trên số liệu engine, VieNeu-TTS đọc tiếng Việt offline, FFmpeg xuất video YouTube 1080p và Shorts 9:16.
 
+Dành cho AI/agent: đọc [AGENTS.md](AGENTS.md) trước khi sửa.
+
+## Xem các ván đã phát hành
+
+Bàn cờ tương tác, thư viện video đang công khai và bài phân tích tiếng Việt dành cho người xem có tại [Cờ Vua 3D · Chessgunner](https://covuavn.github.io/video/). Kho này giữ phần mã dựng; website là nơi bắt đầu nếu bạn chỉ muốn học và xem cờ.
+
 **Quy tắc cứng.** Chỉ Stockfish quyết định nước đi, Claude không chọn hay giả lập nước nào. Không dùng API tạo video trả phí. Không tự đăng YouTube. Mọi con số trong báo cáo đều đọc từ `evidence/`.
 
 ## Cài đặt
