@@ -903,6 +903,11 @@ def lines_sha(ep: str) -> str | None:
     return hashlib.sha256(json.dumps([[l.get("id"), l["text"]] for l in json.loads(sp.read_text())["lines"]], ensure_ascii=False).encode()).hexdigest()[:16]
 
 
+def plan_sig() -> str:
+    """The code that turns a voiced script into the render plan (layout, captions, timings)."""
+    return hashlib.sha256((ROOT / "cinematic_engine" / "broadcast.py").read_bytes()).hexdigest()[:16]
+
+
 def reopen_edited_script(st: dict) -> bool:
     """A line edited after the voice was made must be read again: reopen the script stage and everything built on it."""
     rec = st["stages"].get("script", {})
@@ -914,6 +919,8 @@ def reopen_edited_script(st: dict) -> bool:
     else:       # voiced before the hash was kept: the file's time tells
         t = dt.datetime.fromisoformat(rec["finished_utc"].replace("Z", "+00:00")).timestamp()
         changed = sha is not None and (WORK / "episodes" / st["ep"] / "script.json").stat().st_mtime > t + 2
+    if _S.get("opening") and rec.get("plan_sig") != plan_sig() and not st["stages"].get("render", {}).get("done"):
+        changed = True      # Season 03: planned with an older layout and not rendered yet, so plan again (the voice is cached)
     if changed:
         for k in ("script", "render", "qa"):
             st["stages"].pop(k, None)
@@ -935,7 +942,7 @@ def run_ep(ep: str, workers: int = 4, vision: bool = True, until: str = "deliver
         stage(st, "script", "VOICE_READY", lambda: script(ep))
         rec = st["stages"].get("script")
         if rec and not rec.get("lines_sha"):
-            rec["lines_sha"] = lines_sha(ep)
+            rec["lines_sha"], rec["plan_sig"] = lines_sha(ep), plan_sig()
             save_state(st)
         if last < 2:
             return st
