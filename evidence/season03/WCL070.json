@@ -1,7 +1,7 @@
 {
  "ep": "WCL070",
  "game": "BRES1912_LEVMAR",
- "status": "RENDERED",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T15:07:24Z",
@@ -99,9 +99,50 @@
   },
   "qa": {
    "started_utc": "2026-12-26T22:34:50Z",
-   "done": false
+   "finished_utc": "2026-12-26T22:57:30Z",
+   "wall_s": 1360.1,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.2,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL070_v3.json",
+    "scores": {
+     "board_2d": 8.5,
+     "characters_3d": 7.5,
+     "combat": 7.5,
+     "camera": 8,
+     "lighting": 7.5,
+     "match_info": 8,
+     "composition": 8,
+     "mobile": 7.5,
+     "commentary": 8,
+     "sound": 10.0,
+     "voice": 8.0,
+     "subtitles": 8.5,
+     "history": 10.0,
+     "engine": 8,
+     "editing": 8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-26T22:57:30Z",
+   "finished_utc": "2026-12-26T23:07:13Z",
+   "wall_s": 582.5,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL070",
+    "duration_s": 964.42,
+    "files": 15,
+    "master_sha256": "1ed07056625533f7d772d27e5734c940ebf84c7b7e7e26737486e94cb03a6b92",
+    "chapters": 6,
+    "seo_title": "Levitsky vs Marshall 1912 – Ván cờ những đồng tiền vàng"
+   }
   }
  },
  "created_utc": "2026-12-26T09:10:53Z",
- "updated_utc": "2026-12-26T22:34:50Z"
+ "updated_utc": "2026-12-26T23:07:13Z",
+ "copyright": "PENDING_MARK"
 }
