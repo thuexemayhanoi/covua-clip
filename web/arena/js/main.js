@@ -95,7 +95,9 @@ function canCanh(t, chinh) {
   g.drawImage(chinh, 0, 0); g.fillStyle = '#000'; g.fillRect(0, H, W, C.h);
   const cua = C.cua.find(([a, b]) => t >= a && t <= b); if (!cua) return c;
   const f = choreo.giaoDau.find((x) => Math.abs(x.t0 - cua[2]) < 1e-3); if (!f) return c;
-  const truc = f.N.clone().sub(f.P).setY(0), tam = f.V.clone().lerp(f.N, 0.42).lerp(f.P, 0.12); truc.normalize();
+  // trục nhìn ngang: từ chỗ quân tấn công lao tới, đến chỗ nạn nhân đang ngã. Lấy thẳng P→N thì khi nạn nhân ngã quặt lại, hai quân
+  // chồng lên nhau trong ô (WCL052, 19…Qxa1+)
+  const truc = f.V.clone().lerp(f.N, 0.6).sub(f.P.clone().lerp(f.V, 0.5)).setY(0), tam = f.V.clone().lerp(f.N, 0.42).lerp(f.P, 0.12); truc.normalize();
   let ngang = new THREE.Vector3(-truc.z, 0, truc.x); if (ngang.z < -0.05 || (Math.abs(ngang.z) <= 0.05 && ngang.x < 0)) ngang.negate();
   const cam = (S.camCan ||= new THREE.PerspectiveCamera(26, C.w / C.h, 0.1, 200)), k = clamp((t - cua[0]) / (cua[1] - cua[0]));
   const huong = ngang.clone().multiplyScalar(Math.cos(0.52)).addScaledVector(truc, -0.12).setY(Math.sin(0.52)).normalize();
