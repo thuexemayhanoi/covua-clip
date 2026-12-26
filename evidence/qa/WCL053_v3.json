@@ -25,7 +25,7 @@
    "audio_rate": 48000,
    "audio_channels": 2,
    "duration_s": 967.07,
-   "size_mb": 280.2,
+   "size_mb": 305.0,
    "faststart": true,
    "problems": [],
    "pass": true
@@ -2411,8 +2411,8 @@
   }
  },
  "judge": {
-  "summary": "Gói phát sóng đúng cấu trúc yêu cầu: 3 cột, bàn 2D và 3D đồng bộ, thông tin engine phong phú, lời bình chính xác về cờ. Nhưng còn cách chuẩn phát hành. Lỗi lớn nhất là máy 3D cao gây che khuất (hàng 1 che hàng 2, thân quân trùm sang ô khác). Hiệu ứng chiến đấu lặp một mẫu và lệch ô. Phụ đề cắt câu giữa chừng. Chữ phụ quá nhỏ ở 480p. Thanh đánh giá không có vạch giữa. Lời bình lặp công thức và lạm dụng ẩn dụ, câu hỏi tương tác dễ hiển nhiên. Dựng chỉ một cảnh duy nhất nên nhịp đơn điệu.",
-  "cost_usd": 0.3377,
+  "summary": "The move data and commentary match the real Deep Blue–Kasparov 1996 Game 1 correctly, and the 'think' frames do not leak the next move. The main flaws are below release grade:\n- The high, steep 3D camera makes pieces appear a rank too high and overlap, especially in White's opening rows.\n- Strikes all look alike, and victim reactions are visible only in the inset.\n- Information is too dense for 480p mobile.\n- The captured-material panel has a bug in Khung 2.\n- Castling notation is inconsistent.\n- The evaluation chart is empty and wasteful.\n- Commentary repeats phrases and clichés, and subtitles break mid-sentence.",
+  "cost_usd": 0.28246,
   "model": "claude-opus-5-5",
   "frames": [
    {
@@ -2488,11 +2488,10 @@
     "layout": true
    },
    "issues": [
-    "Tọa độ a–h/1–8 nhỏ, mảnh, nằm sát mép; khó đọc ở 480p (khung 8, 9).",
-    "Huy hiệu ★ xanh đặt chồng lên góc ô đích (khung 0–4), che một phần quân vừa đi.",
-    "Ở khung 4, mũi tên đề xuất của engine được vẽ ngay trên bàn ván thật (d2→d3, ngắn, không rõ đích d4). Màu xanh của mũi tên dễ nhầm với highlight nước vừa đi.",
-    "Highlight ô xuất phát giữa các khung không đồng nhất: lúc là viền đứt vàng (e4, h5, d3), lúc là ô xanh ô-liu đặc (d8, c3, b2). Thiếu một quy ước rõ ràng.",
-    "Ô Vua bị chiếu (h8 đỏ cùng mũi tên đỏ, khung 7) đọc được, nhưng màu đỏ nhạt và mũi tên mảnh trên nền xanh."
+    "Captured-material panel is inconsistent. In Khung 2 (9...cxd4) White's box shows no captured pawn, even though White already took on d5 (3.exd5). Khung 0 and 1 did show that pawn.",
+    "Khung 4 adds a blue engine-suggestion arrow d2→d4 using the same colour family as the last-move highlight. Viewers can easily mistake the suggestion for a played move.",
+    "Last-move highlight is weak: the from-square is a dashed outline or pale green (Khung 1, 6, 10). At small sizes it barely differs from the empty light squares.",
+    "The a–h / 1–8 coordinates sit outside the board in thin type and are small relative to the board."
    ],
    "min": 7.0,
    "pass": true
@@ -2503,119 +2502,122 @@
    "score_source": "claude_vision",
    "gates": {},
    "issues": [
-    "Ở góc máy cao, quân chủ yếu chỉ thấy đỉnh mũ và vương miện. Mặt và chi tiết giáp gần như không đọc được ở khung chính, chỉ ô cận cảnh mới thấy.",
-    "Phân biệt Hậu và Vua chỉ dựa vào dải màu tím/đỏ cùng vương miện/thánh giá. Tượng và Tốt trắng nhỏ, cùng tông bạc, dễ lẫn nhau (khung 5, 6).",
-    "Tốt trắng là hình người nhỏ đội mũ, trông rất khác quân Tốt đen dạng tháp. Ngôn ngữ thiết kế giữa hai phe thiếu nhất quán.",
-    "Vật liệu thép thiên về nhựa bóng, thiếu trầy xước và thiếu cảm giác 'trung cổ'."
+    "Pawns are tiny and nearly identical between the two sides. Only silver vs black separates them, so they read poorly at the camera distance.",
+    "No face or facial expression is visible on any piece, and armour detail is unreadable at this distance.",
+    "Roles rely mostly on crown, cross and turret props. The black bishop's mitre and the pawn helmet are easily confused (Khung 5, 6).",
+    "The purple queen and red king are a separate colour accent from the steel material. This breaks the uniform 'medieval steel' feel."
    ],
    "min": 7.0,
    "pass": true
   },
   "combat": {
    "name": "Combat Animation",
-   "score": 7,
+   "score": 7.3,
    "score_source": "claude_vision",
    "gates": {
     "sync": true
    },
    "issues": [
-    "Bốn pha ăn quân (khung 0–3) dùng cùng một mẫu: vệt kiếm trắng, tia lửa cam, nạn nhân ngả ra sau. Không có biến thể theo loại quân.",
-    "Vị trí giao chiến lệch khỏi ô thật: khung 1 (Qxd5) Hậu đứng quanh d6 còn nạn nhân bay ở e5. Khung 0 cụm giao chiến nằm giữa d4/d5/e4.",
-    "Tốt tấn công được dựng thành chiến binh to, vung kiếm dài (khung 0, 3), lệch tỷ lệ với Tốt đứng yên trên bàn.",
-    "Không có khung ngay sau va chạm để đánh giá phản ứng nạn nhân (ngã, vỡ, biến mất). Chỉ thấy tư thế nghiêng ở frame va chạm."
+    "Strikes look alike across every frame: a horizontal sword slash plus an orange spark burst. There is no variation by piece type (pawn vs queen).",
+    "The victim is only shown tilting or flying (Khung 1, 2, 3). There is no clear posture change or follow-up fall in the main frame; it is visible only in the small inset.",
+    "During impact the attacker sits between two squares (Khung 1: queen between d6 and d5, victim blown to e5). This blurs which square the capture happens on.",
+    "The spark effect covers the neighbouring black pawn on c5 (Khung 0)."
    ],
    "min": 7.0,
    "pass": true
   },
   "camera": {
    "name": "Cinematic Camera",
-   "score": 6.5,
+   "score": 7.5,
    "score_source": "claude_vision",
    "gates": {
     "camera": true
    },
    "issues": [
-    "Máy cao, Trắng ở dưới, đứng yên đúng yêu cầu. Tuy nhiên phối cảnh làm quân hàng 1 che quân hàng 2: ở khung 0–1 các Tốt d2/f2/g2/h2 bị Vua, Hậu, Tượng che gần hết.",
-    "Quân hàng 7 đen che chân quân hàng 8. Thân quân cao trùm sang ô phía trên nên khó xác định quân đứng ô nào (khung 5: Tượng e3 chồng lên Hậu e2; khung 7: Mã f7 với Hậu f6).",
-    "Cụm giao chiến che các ô lân cận (khung 2–3 che d5, e5, d3)."
+    "The perspective is steep enough that every piece appears about one rank higher than its square. Readers must rely on the coloured tiles to tell the position.",
+    "In the opening, the white rank-1 and rank-2 rows overlap heavily (Khung 0, 1, 4). Pawns behind the back-rank pieces are hard to make out.",
+    "Tall pieces at the top (black rooks and king on ranks 7–8) overlap the rank behind them (Khung 5, 7).",
+    "The upper portion of the board is compressed, so black squares and pieces are smaller and harder to read than white's."
    ],
    "min": 7.0,
-   "pass": false
+   "pass": true
   },
   "lighting": {
    "name": "Lighting / Materials",
-   "score": 7.5,
+   "score": 7.8,
    "score_source": "claude_vision",
    "gates": {},
    "issues": [
-    "Ánh sáng ấm, đều, bóng đổ nhất quán về một hướng. Nhưng tương phản thấp, cảnh phẳng, thiếu ánh viền tách quân đen khỏi ô gỗ tối.",
-    "Quân bạc bị bóng phản xạ quá mức ở mũ, mất chi tiết. Quân đen trên ô tối gần như hòa vào nền (khung 6, 7).",
-    "Tia lửa va chạm không hắt sáng lên quân và ô xung quanh."
+    "A single directional light throws long shadows leftward that land on the neighbouring squares. This creates extra noise on the board (Khung 6, 7).",
+    "Black pieces with gold trim lose shape on dark squares because the rim light is too weak.",
+    "The wooden board is flat with almost no reflection, which contrasts with the shiny metal pieces.",
+    "The impact flare blows out detail on the attacking piece."
    ],
    "min": 7.0,
    "pass": true
   },
   "match_info": {
    "name": "Match Info UI",
-   "score": 7.5,
+   "score": 8,
    "score_source": "claude_vision",
    "gates": {
     "spoilers": true
    },
    "issues": [
-    "Tên giải chung chung ('Trận người và máy 1996'), không dùng tên chính thức. Thiếu tỉ số trận, thời gian/đồng hồ, Elo.",
-    "Dòng 'Philadelphia, Mỹ · 1996 · Ván 1' màu vàng, cỡ nhỏ, khó đọc.",
-    "Danh sách nước chỉ hiện 3 hàng, không có thông tin khai cuộc (Sicilia Alapin) trên màn hình.",
-    "Ô dưới cột phải đổi vai liên tục giữa biểu đồ, biến phân tích, câu hỏi và cận cảnh, làm vị trí thông tin không ổn định."
+    "No specific date and no player ratings are shown.",
+    "Castling notation is inconsistent: '0-0' with zeros in Khung 2/3 vs 'O-O' in Khung 5.",
+    "The description line ('Tốt e4 ăn Tốt d5') duplicates the subtitle, wasting space.",
+    "The move list shows only 3 moves, which gives little game context."
    ],
    "min": 7.0,
    "pass": true
   },
   "composition": {
    "name": "Visual Composition",
-   "score": 7.5,
+   "score": 7.8,
    "score_source": "claude_vision",
    "gates": {
     "layout": true
    },
    "issues": [
-    "Cột trái thừa khoảng trống dưới tên Deep Blue. Cột phải dày đặc chữ, mất cân bằng thị giác.",
-    "Khung bàn 3D viền nâu nặng, nổi bật hơn cả nội dung. Tiêu đề 'ĐẤU TRƯỜNG CỜ VUA 3D' nhỏ, lạc lõng.",
-    "Dải quân bị bắt nằm sát tên kỳ thủ, chen chúc khi có nhiều quân (khung 6, 7)."
+    "The evaluation chart in the lower right is mostly empty with a nearly flat line (Khung 5, 6), wasting space.",
+    "The right column is very dense in Khung 7 (badge, PV, disclaimer, win %, depth), which weakens visual hierarchy.",
+    "The 'ĐẤU TRƯỜNG CỜ VUA 3D' title sits only over the left column, making the top of the layout lopsided.",
+    "The gap between the subtitle box and the three columns is uneven, and the dark bottom bar is heavy relative to its text."
    ],
    "min": 7.0,
    "pass": true
   },
   "mobile": {
    "name": "Mobile Readability",
-   "score": 7,
+   "score": 7.4,
    "score_source": "claude_vision",
    "gates": {
     "layout": true
    },
    "issues": [
-    "Ở 854x480, các chữ sau quá nhỏ: tọa độ 2D, nhãn biểu đồ ('nước 10 20'), 'Engine thích hơn: 15... Nd5', 'độ sâu', dòng địa điểm (khung 8, 9).",
-    "Quân 3D ở 480p chỉ còn vài chục pixel, khó phân biệt Tượng/Tốt/Mã trắng.",
-    "Biểu đồ đánh giá gần như một đường phẳng, vô nghĩa trên màn hình nhỏ."
+    "At 854x480 the 2D coordinates, captured-piece icons and their counts are very small and hard to read.",
+    "The green 'Máy chọn: …' text and the 'đô sâu' number on the dark background are hard to read.",
+    "3D pawns and bishops are only a few pixels tall at 480p, so roles are hard to tell apart.",
+    "The evaluation chart has no scale and the 'ĐEN/TRẮNG' labels are small."
    ],
    "min": 7.0,
    "pass": true
   },
   "commentary": {
    "name": "Chess Commentary",
-   "score": 7.5,
+   "score": 8,
    "score_source": "claude_vision",
    "gates": {
     "commentary": true,
     "pacing": true
    },
    "issues": [
-    "Nội dung cờ chính xác: diễn biến ván, ghim Bg5, đường chéo e3–b6 mở sau d5, chiếu mở Ng5+.",
-    "Lặp công thức nhiều lần: 'Đây là nước duy nhất giữ thế', 'Trắng hơn khoảng X tốt', 'Máy dự tính...'.",
-    "Ply 29 và 61 nói lại cùng một ý nhiều lần.",
-    "Câu hỏi tương tác 29 và 48 là ăn lại hiển nhiên, không tạo kịch tính.",
-    "Intro và outro lặp nguyên ý 'ván đầu tiên máy thắng...' và 'Kasparov thắng 4-2'. Outro không nói Kasparov xin thua sau Rxh7+.",
-    "Ẩn dụ 'thép/kỵ binh/tường thành' bị lạm dụng, nghe gượng."
+    "Formulaic repetition: 'Đây là nước duy nhất giữ thế' recurs almost word for word at plies 29, 40, 48, 61, 63, 65 and 69.",
+    "The intro has 13 consecutive lines before the first move, which is slow for YouTube.",
+    "At ply 29 the recap is misordered: it explains why Black exchanged after the engine continuation has already been given.",
+    "Metaphor clichés ('đạo quân thép', 'kỵ binh', 'tường thành', 'mũi giáo') appear on almost every move and become repetitive.",
+    "At ply 43 'ghim Tốt e6 với Hậu e7' has little meaning, since the e6 pawn cannot leave the e-file anyway."
    ],
    "min": 7.0,
    "pass": true
@@ -2648,15 +2650,15 @@
   },
   "subtitles": {
    "name": "Subtitle Quality",
-   "score": 7.5,
+   "score": 8,
    "score_source": "claude_vision",
    "gates": {
     "subtitles": true
    },
    "issues": [
-    "Khung 7 cắt câu giữa chừng: 'Nếu Hậu đen ăn Mã ở f7, Hậu trắng chiếu ở'. Ngắt dòng theo độ dài chứ không theo ý.",
-    "Khung 0–3 phụ đề lúc ăn quân là ký hiệu khô ('3. exd5 Tốt e4 ăn Tốt d5'), trùng hoàn toàn với bảng bên phải.",
-    "Nền hộp mờ mỏng. Khi lên 2 dòng, hộp chiếm sát mép trên dải 12%."
+    "Line breaking cuts mid-clause. In Khung 7 the subtitle ends at 'Hậu trắng chiếu ở', with the destination square missing.",
+    "Frames alternate between one and two lines with a changing box width (Khung 6, 11), so the position jumps around.",
+    "Text size is only medium. At 480p it reads, but not comfortably for long sentences."
    ],
    "min": 7.0,
    "pass": true
@@ -2675,24 +2677,23 @@
   },
   "engine": {
    "name": "Engine Analysis",
-   "score": 7.5,
+   "score": 7.8,
    "score_source": "claude_vision",
    "gates": {
     "engine": true
    },
    "issues": [
-    "Thanh đánh giá ngang, không có vạch giữa hay thang chia. Ở +0.0 (khung 6) phần trắng không nằm đúng giữa.",
-    "Độ sâu thấp và dao động (13–19), ở các nước then chốt chỉ độ sâu 13 (khung 7, 11).",
-    "Khung 'think' 11 vẫn hiện +7.1 / 93% cùng phụ đề 'một nước mạnh duy nhất', gợi ý mạnh trước khi tiết lộ.",
-    "Nhãn nước đi chỉ gồm 'NƯỚC TỐT NHẤT' và 'NƯỚC DUY NHẤT'. Không thấy nhãn sai lầm hay thiếu chính xác trên màn hình dù lời bình nhắc nhiều lần.",
-    "Biểu đồ đánh giá phẳng, không có trục giá trị."
+    "The evaluation bar has no midline or scale marks. In Khung 7/11 the 'ĐEN' label disappears entirely.",
+    "Depth of 13–19 is low for a 'modern analysis engine', and the depth jumps around between frames.",
+    "The eval-history chart has no axis or move markers and is almost flat, so it adds little information.",
+    "Labels are inconsistent: 'NƯỚC TỐT NHẤT ★' sits in a green box, while 'Máy chọn: …' is plain green text with lower emphasis."
    ],
    "min": 7.0,
    "pass": true
   },
   "editing": {
    "name": "Video Editing",
-   "score": 7.5,
+   "score": 7.8,
    "score_source": "claude_vision",
    "gates": {
     "sync": true,
@@ -2700,26 +2701,24 @@
     "pacing": true
    },
    "issues": [
-    "Toàn bộ 967s chỉ một cảnh bt_board, không có cảnh mở đầu, chuyển cảnh hay cảnh kết. Nhịp đều đều, dễ nhàm.",
-    "73 nửa nước trong khoảng 16 phút: nhịp chậm, nhiều khoảng đứng yên dài ở nước không quan trọng.",
-    "Đồng bộ 2D/3D đúng ở các khung đã kiểm. Khung think không lộ mũi tên hay biến sắp đi (đạt yêu cầu).",
-    "Ô cận cảnh thay biểu đồ xuất hiện đột ngột, không có hiệu ứng chuyển."
+    "The entire 967s uses a single bt_board shot with no transitions at all. Pacing relies only on the impact inset, which is monotonous for a 16-minute video.",
+    "The captured-material panel is out of sync with the actual game in Khung 2 (White's captured pawn disappears).",
+    "Positively, the 'think' frames (Khung 10, 11) do not leak the next move. Only the previous-move arrow is shown, which is correct.",
+    "The impact inset replaces the chart with an abrupt cut and no transition."
    ],
    "min": 7.0,
    "pass": true
   }
  },
- "mean": 7.87,
- "failed": [
-  "camera"
- ],
+ "mean": 8.16,
+ "failed": [],
  "unchecked": [],
- "verdict": "FAIL",
+ "verdict": "PASS",
  "profiles": {
   "basic": {
    "profile": "basic",
    "label": "V3 BASIC PRODUCTION (chủ repo duyệt 2026-12-17)",
-   "mean": 7.87,
+   "mean": 8.16,
    "mean_min": 7.5,
    "minimums": {
     "board_2d": 8.0,
@@ -2750,21 +2749,19 @@
     "commentary": true,
     "sound": true,
     "voice": true,
-    "subtitles": false,
+    "subtitles": true,
     "history": true,
     "engine": true,
     "editing": true
    },
-   "failed": [
-    "subtitles"
-   ],
+   "failed": [],
    "unchecked": [],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   "broadcast": {
    "profile": "broadcast",
    "label": "Mục tiêu phát sóng 8,5 (để dành cho V4)",
-   "mean": 7.87,
+   "mean": 8.16,
    "mean_min": null,
    "minimums": {
     "board_2d": 8.5,
@@ -2820,7 +2817,7 @@
   "production_season_01": {
    "profile": "production_season_01",
    "label": "PRODUCTION_SEASON_01 — Huyền Thoại Kỳ Đài Thế Giới (chủ repo đặt 2026-12-18)",
-   "mean": 7.87,
+   "mean": 8.16,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 8.0,
@@ -2851,21 +2848,19 @@
     "commentary": true,
     "sound": true,
     "voice": true,
-    "subtitles": false,
+    "subtitles": true,
     "history": true,
     "engine": true,
     "editing": true
    },
-   "failed": [
-    "subtitles"
-   ],
+   "failed": [],
    "unchecked": [],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   "production_season_02": {
    "profile": "production_season_02",
    "label": "PRODUCTION_SEASON_02 — Huyền Thoại Kỳ Đài Thế Giới, 1 ván 1 video 20-60 phút (chủ kênh đặt 2026-12-19)",
-   "mean": 7.87,
+   "mean": 8.16,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 8.0,
@@ -2896,21 +2891,19 @@
     "commentary": true,
     "sound": true,
     "voice": true,
-    "subtitles": false,
+    "subtitles": true,
     "history": true,
     "engine": true,
     "editing": true
    },
-   "failed": [
-    "subtitles"
-   ],
+   "failed": [],
    "unchecked": [],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   "production_season_03": {
    "profile": "production_season_03",
    "label": "Season 03: mọi hạng mục từ 7 trở lên (chủ repo, 25/12/2026)",
-   "mean": 7.87,
+   "mean": 8.16,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 7.0,
@@ -2933,7 +2926,7 @@
     "board_2d": true,
     "characters_3d": true,
     "combat": true,
-    "camera": false,
+    "camera": true,
     "lighting": true,
     "match_info": true,
     "composition": true,
@@ -2946,11 +2939,9 @@
     "engine": true,
     "editing": true
    },
-   "failed": [
-    "camera"
-   ],
+   "failed": [],
    "unchecked": [],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   }
  },
  "copyright": {
