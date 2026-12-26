@@ -1,7 +1,7 @@
 {
  "ep": "WCL061",
  "game": "DORT2010_LEPON",
- "status": "REVIEW",
+ "status": "RENDERING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T08:53:15Z",
@@ -37,8 +37,8 @@
    }
   },
   "script": {
-   "started_utc": "2026-12-26T11:30:16Z",
-   "finished_utc": "2026-12-26T11:30:20Z",
+   "started_utc": "2026-12-26T13:21:08Z",
+   "finished_utc": "2026-12-26T13:21:12Z",
    "wall_s": 3.4,
    "done": true,
    "result": {
@@ -76,58 +76,15 @@
     }
    },
    "lines_sha": "df17ab27bd644455",
-   "plan_sig": "908e295301cdffdb"
+   "plan_sig": "06ae8f932bdcf464"
   },
   "render": {
-   "started_utc": "2026-12-26T11:34:46Z",
-   "finished_utc": "2026-12-26T12:58:19Z",
-   "wall_s": 5013.8,
-   "done": true,
-   "result": {
-    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL061/WCL061_MASTER_1080p.mp4",
-    "battle_wall_s": 3889.1,
-    "ui_wall_s": 763.0,
-    "composite_wall_s": 356.3,
-    "bytes": 239233126,
-    "draft_unmarked": true
-   }
-  },
-  "qa": {
-   "started_utc": "2026-12-26T12:58:19Z",
-   "finished_utc": "2026-12-26T13:19:08Z",
-   "wall_s": 1248.6,
-   "done": true,
-   "result": {
-    "verdict": "FAIL",
-    "mean": 7.73,
-    "failed": [
-     "combat",
-     "mobile",
-     "history"
-    ],
-    "unchecked": [],
-    "report": "evidence/qa/WCL061_v3.json",
-    "scores": {
-     "board_2d": 8.3,
-     "characters_3d": 7,
-     "combat": 6.3,
-     "camera": 7.4,
-     "lighting": 7.5,
-     "match_info": 8.3,
-     "composition": 8,
-     "mobile": 6.9,
-     "commentary": 7.6,
-     "sound": 10.0,
-     "voice": 9.5,
-     "subtitles": 8.4,
-     "history": 5.0,
-     "engine": 7.9,
-     "editing": 7.9
-    }
-   }
+   "started_utc": "2026-12-26T13:25:02Z",
+   "done": false
   }
  },
  "created_utc": "2026-12-26T08:53:15Z",
- "updated_utc": "2026-12-26T13:19:08Z",
- "review_reason": "QA FAIL: combat 6.3, mobile 6.9, history 5.0"
+ "updated_utc": "2026-12-26T13:25:02Z",
+ "review_reason": "QA FAIL: combat 6.3, mobile 6.9, history 5.0",
+ "note": "Dựng lại các đoạn ăn quân bằng mã cảnh đánh mới; bản cũ: qa 7,73 REVIEW (combat 6,3; mobile 6,9; history 5,0), commit ed9af2d"
 }
