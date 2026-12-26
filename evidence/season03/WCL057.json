@@ -1,0 +1,57 @@
+{
+ "ep": "WCL057",
+ "game": "NY1857_PAUMOR",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T08:51:34Z",
+   "finished_utc": "2026-12-26T08:51:34Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "67c2045575590f91682e7094fadbd623dab6ff014a210599ff2c3b790348816f",
+    "moves_sha256": "bf4f86798aa86d3e5bb50c39d52bb681488ea9715297dc917ac418877d6f8f75",
+    "plies": 56,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/events/NewYork1857.pgn",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/gm1834.pgn",
+      "status": "identical",
+      "common_plies": 56
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/WorldChampionships/ZBSTCHES.pgn",
+      "status": "identical",
+      "common_plies": 56
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "6k1/p1p2ppp/2p4r/8/1P1P4/2P1b3/4r2P/R1B2R1K w - - 1 29",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 274.5
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T08:51:34Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-26T08:51:34Z",
+ "updated_utc": "2026-12-26T08:51:34Z"
+}
