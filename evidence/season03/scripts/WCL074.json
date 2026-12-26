@@ -716,7 +716,7 @@
    "anchor": "ply",
    "ply": 43,
    "beat": "tactical",
-   "text": "Tượng trắng lên d6, cắm sâu vào trận địa đen và tấn công Mã e7.",
+   "text": "Tượng trắng lùi về d6, vẫn cắm sâu trong trận địa đen và tấn công Mã e7.",
    "id": "L090",
    "fc": 1
   },
@@ -1276,7 +1276,7 @@
    "anchor": "ply",
    "ply": 78,
    "beat": "tactical",
-   "text": "Vua đen lên g7. Nếu lên g6, Trắng sẽ chiếu rồi ăn được Tốt e6.",
+   "text": "Vua đen sang g7. Nếu lên g6, Trắng sẽ chiếu rồi ăn được Tốt e6.",
    "id": "L160",
    "fc": 1
   },
@@ -1516,7 +1516,7 @@
    "anchor": "ply",
    "ply": 94,
    "beat": "tactical",
-   "text": "Xe đen lên g3 chiếu. Đây là nước duy nhất giữ thế.",
+   "text": "Xe đen lùi về g3 chiếu. Đây là nước duy nhất giữ thế.",
    "id": "L190",
    "fc": 1
   },
@@ -1684,7 +1684,7 @@
    "anchor": "ply",
    "ply": 101,
    "beat": "tactical",
-   "text": "Vua trắng lên d4, hướng về cánh Hậu.",
+   "text": "Vua trắng sang d4, hướng về cánh Hậu.",
    "id": "L211",
    "fc": 1
   },
@@ -1740,7 +1740,7 @@
    "anchor": "ply",
    "ply": 108,
    "beat": "tactical",
-   "text": "Vua đen lên f7, tấn công Xe g8.",
+   "text": "Vua đen lùi về f7, tấn công Xe g8.",
    "id": "L218",
    "fc": 1
   },
@@ -2015,7 +2015,7 @@
   "story": 11.5,
   "epic": 2.2
  },
- "words": 3330,
+ "words": 3334,
  "think": [
   21,
   29,
@@ -2625,6 +2625,36 @@
    "old": "Mã đen nhảy h3 chiếu. Đen có lợi thế khoảng ba tốt rưỡi.",
    "new": "Mã đen nhảy h3 chiếu. Lợi thế của Đen lúc này là khoảng ba tốt rưỡi.",
    "why": "câu báo điểm lặp gần như mọi nước (giám khảo chê hai lần); bớt và đổi cách nói"
+  },
+  {
+   "index": 89,
+   "old": "Tượng trắng lên d6, cắm sâu vào trận địa đen và tấn công Mã e7.",
+   "new": "Tượng trắng lùi về d6, vẫn cắm sâu trong trận địa đen và tấn công Mã e7.",
+   "why": "sai hướng đi của quân (rà bằng python-chess sau QA WCL064)"
+  },
+  {
+   "index": 159,
+   "old": "Vua đen lên g7. Nếu lên g6, Trắng sẽ chiếu rồi ăn được Tốt e6.",
+   "new": "Vua đen sang g7. Nếu lên g6, Trắng sẽ chiếu rồi ăn được Tốt e6.",
+   "why": "sai hướng đi của quân (rà bằng python-chess sau QA WCL064)"
+  },
+  {
+   "index": 189,
+   "old": "Xe đen lên g3 chiếu. Đây là nước duy nhất giữ thế.",
+   "new": "Xe đen lùi về g3 chiếu. Đây là nước duy nhất giữ thế.",
+   "why": "sai hướng đi của quân (rà bằng python-chess sau QA WCL064)"
+  },
+  {
+   "index": 210,
+   "old": "Vua trắng lên d4, hướng về cánh Hậu.",
+   "new": "Vua trắng sang d4, hướng về cánh Hậu.",
+   "why": "sai hướng đi của quân (rà bằng python-chess sau QA WCL064)"
+  },
+  {
+   "index": 217,
+   "old": "Vua đen lên f7, tấn công Xe g8.",
+   "new": "Vua đen lùi về f7, tấn công Xe g8.",
+   "why": "sai hướng đi của quân (rà bằng python-chess sau QA WCL064)"
   }
  ],
  "reviewed": true

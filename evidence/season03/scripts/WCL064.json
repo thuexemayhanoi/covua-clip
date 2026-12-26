@@ -396,7 +396,7 @@
    "anchor": "ply",
    "ply": 27,
    "beat": "tactical",
-   "text": "Tượng trắng lùi f3, tránh đòn và giữ đường chéo dài.",
+   "text": "Tượng trắng lên f3, tránh đòn và giữ đường chéo dài.",
    "id": "L050",
    "fc": 1
   },
@@ -620,7 +620,7 @@
    "anchor": "ply",
    "ply": 47,
    "beat": "tactical",
-   "text": "Trắng chủ động để mất kỵ binh để lấy một Tốt, xé toang cột e trước mặt Vua đen.",
+   "text": "Trắng chủ động mất kỵ binh để lấy một Tốt, xé toang cột e trước mặt Vua đen.",
    "id": "L078",
    "fc": 1
   },
@@ -644,7 +644,7 @@
    "anchor": "ply",
    "ply": 47,
    "beat": "tactical",
-   "text": "Nếu Vua đen ăn Mã ở e6, máy tính Trắng sẽ đẩy Tốt lên f4, đánh tiếp vào kỵ binh e5.",
+   "text": "Nếu Vua đen ăn Mã ở e6, Trắng sẽ đẩy Tốt lên f4, đánh tiếp vào kỵ binh e5.",
    "id": "L081",
    "fc": 1
   },
@@ -852,7 +852,7 @@
    "anchor": "ply",
    "ply": 58,
    "beat": "tactical",
-   "text": "Xe đen lùi b4, vừa né đòn vừa nhắm Tốt a4.",
+   "text": "Xe đen lên b4, vừa né đòn vừa nhắm Tốt a4.",
    "id": "L107",
    "fc": 1
   },
@@ -1036,7 +1036,7 @@
    "anchor": "ply",
    "ply": 75,
    "beat": "tactical",
-   "text": "Xe trắng lên a4, nhắm vào Tốt d4.",
+   "text": "Xe trắng lùi về a4, nhắm vào Tốt d4.",
    "id": "L130",
    "fc": 1
   },
@@ -1052,7 +1052,7 @@
    "anchor": "ply",
    "ply": 77,
    "beat": "tactical",
-   "text": "Xe trắng lên e4, hai chiến xa cùng nhắm Tốt d4.",
+   "text": "Xe trắng lùi về e4, hai chiến xa cùng nhắm Tốt d4.",
    "id": "L132",
    "fc": 1
   },
@@ -1322,7 +1322,7 @@
   "story": 17.0,
   "epic": 4.3
  },
- "words": 2503,
+ "words": 2502,
  "think": [
   19,
   47,
@@ -1761,6 +1761,42 @@
    "old": "Tượng đen về d7. Trắng có lợi thế khoảng sáu tốt.",
    "new": "Tượng đen về d7, lui về tuyến phòng thủ.",
    "why": "câu lủng củng hoặc lặp ý"
+  },
+  {
+   "index": 49,
+   "old": "Tượng trắng lùi f3, tránh đòn và giữ đường chéo dài.",
+   "new": "Tượng trắng lên f3, tránh đòn và giữ đường chéo dài.",
+   "why": "sai hướng đi của quân (rà bằng python-chess sau QA WCL064)"
+  },
+  {
+   "index": 77,
+   "old": "Trắng chủ động để mất kỵ binh để lấy một Tốt, xé toang cột e trước mặt Vua đen.",
+   "new": "Trắng chủ động mất kỵ binh để lấy một Tốt, xé toang cột e trước mặt Vua đen.",
+   "why": "lặp chữ 'để' (QA)"
+  },
+  {
+   "index": 80,
+   "old": "Nếu Vua đen ăn Mã ở e6, máy tính Trắng sẽ đẩy Tốt lên f4, đánh tiếp vào kỵ binh e5.",
+   "new": "Nếu Vua đen ăn Mã ở e6, Trắng sẽ đẩy Tốt lên f4, đánh tiếp vào kỵ binh e5.",
+   "why": "'máy tính Trắng' sai nghĩa (QA)"
+  },
+  {
+   "index": 106,
+   "old": "Xe đen lùi b4, vừa né đòn vừa nhắm Tốt a4.",
+   "new": "Xe đen lên b4, vừa né đòn vừa nhắm Tốt a4.",
+   "why": "sai hướng đi của quân (rà bằng python-chess sau QA WCL064)"
+  },
+  {
+   "index": 129,
+   "old": "Xe trắng lên a4, nhắm vào Tốt d4.",
+   "new": "Xe trắng lùi về a4, nhắm vào Tốt d4.",
+   "why": "sai hướng đi của quân (rà bằng python-chess sau QA WCL064)"
+  },
+  {
+   "index": 131,
+   "old": "Xe trắng lên e4, hai chiến xa cùng nhắm Tốt d4.",
+   "new": "Xe trắng lùi về e4, hai chiến xa cùng nhắm Tốt d4.",
+   "why": "sai hướng đi của quân (rà bằng python-chess sau QA WCL064)"
   }
  ],
  "reviewed": true

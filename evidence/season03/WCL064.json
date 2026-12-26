@@ -1,7 +1,7 @@
 {
  "ep": "WCL064",
  "game": "GIB2012_HOUPOL",
- "status": "RENDERED",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:09:33Z",
@@ -104,9 +104,50 @@
   },
   "qa": {
    "started_utc": "2026-12-26T16:38:56Z",
-   "done": false
+   "finished_utc": "2026-12-26T16:58:28Z",
+   "wall_s": 1172.7,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.2,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL064_v3.json",
+    "scores": {
+     "board_2d": 8.5,
+     "characters_3d": 7.5,
+     "combat": 7.0,
+     "camera": 8.0,
+     "lighting": 7.5,
+     "match_info": 8.5,
+     "composition": 8.0,
+     "mobile": 7.0,
+     "commentary": 7.5,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8.0,
+     "history": 10.0,
+     "engine": 8.0,
+     "editing": 8.0
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-26T16:58:28Z",
+   "finished_utc": "2026-12-26T17:15:45Z",
+   "wall_s": 1036.7,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL064",
+    "duration_s": 1030.93,
+    "files": 15,
+    "master_sha256": "3686f1c148ac182c1f228031b4ea52cd205ca10db3037e36d45a0b8d02d235fb",
+    "chapters": 6,
+    "seo_title": "Hou Yifan vs Judit Polgár: Sicilia và nước 24 quyết định ván Gibraltar 2012"
+   }
   }
  },
  "created_utc": "2026-12-26T09:09:33Z",
- "updated_utc": "2026-12-26T16:38:56Z"
+ "updated_utc": "2026-12-26T17:15:45Z",
+ "copyright": "PENDING_MARK"
 }

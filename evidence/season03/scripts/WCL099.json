@@ -383,7 +383,7 @@
    "anchor": "ply",
    "ply": 27,
    "beat": "tactical",
-   "text": "Vua trắng lùi về b1, tự mình giữ hàng Tốt cánh Hậu trước nữ tướng đen.",
+   "text": "Vua trắng né sang b1, tự mình giữ hàng Tốt cánh Hậu trước nữ tướng đen.",
    "id": "L045",
    "fc": 1
   },
@@ -1170,7 +1170,7 @@
    "anchor": "ply",
    "ply": 46,
    "beat": "tactical",
-   "text": "Mã đen lên f7, chủ động để mất quân nhằm chặn đường Hậu trắng.",
+   "text": "Mã đen lùi về f7, chủ động để mất quân nhằm chặn đường Hậu trắng.",
    "id": "L096",
    "fc": 1
   },
@@ -1687,7 +1687,7 @@
   "story": 19.1,
   "epic": 9.5
  },
- "words": 2771,
+ "words": 2772,
  "think": [
   16,
   35,
@@ -1905,6 +1905,18 @@
    "old": "Xe trắng chiếu dọc cột g, Đen buộc phải chặn ngay.",
    "new": "Xe trắng chiếu dọc cột g. Đen chọn cách chặn, vì Vua chạy đâu cũng thua nhanh hơn.",
    "why": "còn nước hợp lệ khác"
+  },
+  {
+   "index": 47,
+   "old": "Vua trắng lùi về b1, tự mình giữ hàng Tốt cánh Hậu trước nữ tướng đen.",
+   "new": "Vua trắng né sang b1, tự mình giữ hàng Tốt cánh Hậu trước nữ tướng đen.",
+   "why": "sai hướng đi của quân (rà bằng python-chess sau QA WCL064)"
+  },
+  {
+   "index": 140,
+   "old": "Mã đen lên f7, chủ động để mất quân nhằm chặn đường Hậu trắng.",
+   "new": "Mã đen lùi về f7, chủ động để mất quân nhằm chặn đường Hậu trắng.",
+   "why": "sai hướng đi của quân (rà bằng python-chess sau QA WCL064)"
   }
  ],
  "reviewed": true,
