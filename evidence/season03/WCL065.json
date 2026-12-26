@@ -1,0 +1,57 @@
+{
+ "ep": "WCL065",
+ "game": "RUSROW2002_POLKAS",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-26T09:01:16Z",
+   "finished_utc": "2026-12-26T09:01:16Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "e39e70a406910828174f934c6304044326a9cfaaa7fa59bafa83600cf6fe616d",
+    "moves_sha256": "e21e03a3d430ba2615d9390a5930c26ba52e32b82f9527464a5ef9508f051fe9",
+    "plies": 84,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/players/Kasparov.zip",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/GrandRh_part_04.pgn",
+      "status": "identical",
+      "common_plies": 84
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/gm1981_part5.pgn",
+      "status": "identical",
+      "common_plies": 84
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "2k5/pR4R1/1p6/2p2r2/2P5/4K3/PP3P1r/8 w - - 1 43",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 527.1
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-26T09:01:16Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-26T09:01:16Z",
+ "updated_utc": "2026-12-26T09:01:16Z"
+}
