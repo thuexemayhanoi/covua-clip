@@ -1,7 +1,7 @@
 {
  "ep": "WCL090",
  "game": "STP1914_LASCAP",
- "status": "RENDERED",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T20:15:13Z",
@@ -105,10 +105,51 @@
   },
   "qa": {
    "started_utc": "2026-12-27T08:27:24Z",
-   "done": false
+   "finished_utc": "2026-12-27T08:55:46Z",
+   "wall_s": 1702.1,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.06,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL090_v3.json",
+    "scores": {
+     "board_2d": 8.24,
+     "characters_3d": 7.16,
+     "combat": 7.24,
+     "camera": 7.68,
+     "lighting": 7.36,
+     "match_info": 8.26,
+     "composition": 7.78,
+     "mobile": 7.1,
+     "commentary": 7.8,
+     "sound": 10.0,
+     "voice": 8.5,
+     "subtitles": 8.0,
+     "history": 10.0,
+     "engine": 8.24,
+     "editing": 7.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T08:55:46Z",
+   "finished_utc": "2026-12-27T09:04:29Z",
+   "wall_s": 522.8,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL090",
+    "duration_s": 966.27,
+    "files": 15,
+    "master_sha256": "1c5e78fbf029034a791f7ef300a5510fc572dc9bfe2e6386de18411a99ecdae5",
+    "chapters": 7,
+    "seo_title": "Lasker vs Capablanca, St. Petersburg 1914: Con Mã cắm chốt ở ô e6"
+   }
   }
  },
  "created_utc": "2026-12-26T20:15:13Z",
- "updated_utc": "2026-12-27T08:27:24Z",
- "review_reason": "QA FAIL: voice 6.5"
+ "updated_utc": "2026-12-27T09:04:29Z",
+ "review_reason": "QA FAIL: voice 6.5",
+ "copyright": "PENDING_MARK"
 }
