@@ -146,6 +146,41 @@ def estimate_input_tokens(system: str, user_content: list) -> int:
     return n
 
 
+SESSION_DIR = CACHE_DIR.parent.parent / "work" / "phien"
+SESSION_MODEL = "claude-code-session"
+
+
+def _qua_phien(key: str, task: str, label: str, system: str, user_content: list, schema: dict | None) -> Result:
+    """CLAUDE_QUA_PHIEN=1 (owner, 27/12/2026: the API account is at its limit, use the quota of the Claude Code account).
+    The same request is written to work/phien/<key>/ for an agent of the session, which writes answer.json; the next run
+    reads it. No API call and no cost; reports and ledger name SESSION_MODEL, never an API model."""
+    d = SESSION_DIR / key[:16]
+    ans = d / "answer.json"
+    if ans.exists():
+        text = ans.read_text()
+        if schema is not None:
+            import jsonschema
+            jsonschema.validate(json.loads(text), schema)
+        _ledger({"ts": time.time(), "task": task, "label": label, "model": SESSION_MODEL, "cached": False,
+                 "usage": {}, "cost_usd": 0.0, "request_sha": key[:16]})
+        return Result(text, SESSION_MODEL, {}, 0.0, False, "end_turn")
+    d.mkdir(parents=True, exist_ok=True)
+    parts, n = [], 0
+    for b in user_content:
+        if b.get("type") == "image":
+            f = d / f"image_{n:02d}.{'png' if b['source']['media_type'].endswith('png') else 'jpg'}"
+            f.write_bytes(base64.standard_b64decode(b["source"]["data"]))
+            parts.append(f"[image: {f}]")
+            n += 1
+        else:
+            parts.append(b["text"])
+    (d / "system.md").write_text(system)
+    (d / "user.md").write_text("\n\n".join(parts))
+    (d / "schema.json").write_text(json.dumps(schema, ensure_ascii=False, indent=1))
+    (d / "about.json").write_text(json.dumps({"task": task, "label": label, "images": n}, ensure_ascii=False))
+    raise ApiUnavailable(f"waiting for the session's answer: {d}")
+
+
 def ask(
     task: str,
     system: str,
@@ -179,6 +214,9 @@ def ask(
         _ledger({"ts": time.time(), "task": task, "label": label, "model": c["model"], "cached": True,
                  "usage": c["usage"], "cost_usd": 0.0, "request_sha": key[:16]})
         return Result(c["text"], c["model"], c["usage"], 0.0, True, c["stop_reason"])
+
+    if os.environ.get("CLAUDE_QUA_PHIEN") == "1":
+        return _qua_phien(key, task, label, system, user_content, json_schema)
 
     # Worst-case pre-check: all input uncached + full max_tokens output.
     est_in = estimate_input_tokens(system, user_content)
