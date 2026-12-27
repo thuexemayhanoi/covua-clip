@@ -43,7 +43,11 @@ _S = {"S01": {"dir": "season01", "legends": "chess_database/world_championship/l
               "qa": "production_season_02", "ui": "3.1"},
       # S03 (WCL051-WCL100): steel board (UI 3.2), the approved 10 s opening in front, SRT + JPG + JSON packed under seo/season03/
       "S03": {"dir": "season03", "legends": "chess_database/season03/legends.json", "pacing": "season03",
-              "qa": "production_season_03", "ui": "3.2", "opening": True, "effort": "low", "world": "steel"}}[SEASON]
+              "qa": "production_season_03", "ui": "3.2", "opening": True, "effort": "low", "world": "steel", "no": 3},
+      # QL (QL01-QL30): Lê Quang Liêm against Magnus Carlsen, made like Season 03; titles and keywords come from the matrix
+      "QL": {"dir": "hub_quang_liem", "legends": "chess_database/hub_quang_liem/legends.json", "pacing": "season03",
+             "qa": "production_season_03", "ui": "3.2", "opening": True, "effort": "low", "world": "steel", "no": 4,
+             "matrix": "hub_quang_liem/games.json"}}[SEASON]
 SEL = json.loads((ROOT / _S["dir"] / "selection.json").read_text())
 LEGENDS = {g["id"]: g for g in json.loads((ROOT / _S["legends"]).read_text())["games"]}
 WORK = ROOT / "work"
@@ -220,7 +224,8 @@ def config(ep: str) -> dict:
     note = (f"Trắng: {w}. Đen: {bl}. {g['event_vi']}, {rnd}, {site} {g['year']}. Thể thức: {fmt}. "
             f"Kết quả ván theo biên bản: {g['result']}. Khai cuộc mã ECO {g['eco']}. "
             "Đấu trường 3D là bối cảnh hư cấu của kênh: không nói ván lịch sử diễn ra ở đó. "
-            "Quốc tịch kỳ thủ chưa được xác minh trong hồ sơ: không nhắc quốc tịch.")
+            + ("Chỉ nhắc quốc tịch khi có trong DỮ KIỆN ĐÃ XÁC MINH. Phim tường thuật công bằng cho cả hai bên." if _S.get("matrix") else
+               "Quốc tịch kỳ thủ chưa được xác minh trong hồ sơ: không nhắc quốc tịch."))
     style = [STYLE if _S.get("world") != "steel" else
              STYLE.replace("PHONG CÁCH SEASON 01", "PHONG CÁCH").replace("ĐẤU TRƯỜNG LA MÃ", "CHIẾN TRẬN THÉP TRUNG CỔ"), "META:\n" + note]
     if fmt.startswith("Người và máy"):    # Deep Blue, Deep Fritz: one side really was a computer
@@ -614,6 +619,15 @@ SEO_SCHEMA = {
 }
 
 
+def matrix_rows() -> list[dict]:
+    return json.loads((ROOT / _S["matrix"]).read_text())["episodes"] if _S.get("matrix") else []
+
+
+def matrix_row(ep: str) -> dict | None:
+    """The owner's title, thumbnail words and keywords for this film (hub_quang_liem/games.json)."""
+    return next((x for x in matrix_rows() if x["code"] == ep), None)
+
+
 def seo(ep: str, ch: list[tuple[float, str]], duration: float) -> dict:
     from commentary import claude_client as cc
     c = config(ep)
@@ -626,13 +640,25 @@ def seo(ep: str, ch: list[tuple[float, str]], duration: float) -> dict:
              "duration": fmt_t(duration), "chapters": [f"{fmt_t(t)} {n}" for t, n in ch],
              "moves": (g["plies"] + 1) // 2, "pgn_source": g["primary_source"],
              "intro_excerpt": " ".join(l["text"] for l in sc["lines"] if l.get("anchor") == "intro")[:1500]}
-    data, r = cc.ask_json("seo", SEO_SYSTEM, "FACTS:\n" + json.dumps(facts, ensure_ascii=False, indent=1), SEO_SCHEMA,
+    m = matrix_row(ep)
+    system = SEO_SYSTEM
+    if m:
+        facts.pop("result_do_not_reveal_in_title")
+        facts["result"] = c["result"]
+        facts["matrix"] = {k: m[k] for k in ("title_vi", "keyword", "keywords2", "playlist", "opening_vi", "thumb_vi")}
+        facts["related_videos"] = sorted({x["title_vi"] for x in matrix_rows() if x["date"] == m["date"] and x["code"] != ep})
+        system += (" RIÊNG TẬP NÀY có FACTS.matrix do chủ kênh duyệt: main_title chép nguyên title_vi (được nêu kết quả), thumbnail_text chép nguyên "
+                   "thumb_vi, primary_keyword chép nguyên keyword; related_keywords gồm keywords2 trước rồi các cụm hợp với ván này; hai câu đầu của mô tả "
+                   "nhắc lại ý tiêu đề và có từ khóa chính; cuối mô tả ghi tên playlist và tên các video liên quan (không bịa đường dẫn).")
+    data, r = cc.ask_json("seo", system, "FACTS:\n" + json.dumps(facts, ensure_ascii=False, indent=1), SEO_SCHEMA,
                           max_tokens=6000, effort="low", label=f"seo:{ep}")
     data["chapters"] = facts["chapters"]
     data["description"] = data["description"].rstrip() + "\n\nChương:\n" + "\n".join(facts["chapters"])
     for k in ("titles",):
         data[k] = [t[:100] for t in data[k]][:3]
     data["main_title"] = data["main_title"][:100]
+    if m:
+        data["main_title"], data["thumbnail_text"], data["primary_keyword"] = m["title_vi"], m["thumb_vi"], m["keyword"]
     data["model"], data["cost_usd"] = r.model, r.cost_usd
     return data
 
@@ -776,7 +802,7 @@ def publish_pack(ep: str, film: dict, srt: Path, thumb: Path, s: dict, ch: list[
         "primary_keyword": s["primary_keyword"], "keywords": s["related_keywords"], "tags": tags, "hashtags": s["hashtags"],
         "chapters": [{"time": fmt_t(t), "seconds": round(t, 1), "title": n} for t, n in ch], "pinned_comment": s["pinned_comment"],
         "engagement_question": s["engagement_question"], "thumbnail_text": s["thumbnail_text"],
-        "metadata": {"episode_code": ep, "series": SERIES, "season": int(SEASON[1:]), "category": "Gaming", "category_id": "20", "language": "vi",
+        "metadata": {"episode_code": ep, "series": SERIES, "season": _S.get("no") or int(SEASON[1:]), "category": "Gaming", "category_id": "20", "language": "vi",
                      "audio_language": "vi", "caption_file": f"{ep}.srt", "caption_language": "vi", "thumbnail_file": f"{ep}.jpg",
                      "video_file": film["file"], "video_sha256": film["sha256"], "duration_seconds": round(dur, 2), "resolution": "1920x1080", "fps": 30,
                      "made_for_kids": False, "game": {"white": c["white"], "black": c["black"], "event": c["subtitle"], "site": c["site"],

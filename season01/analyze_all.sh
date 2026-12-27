@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 mkdir -p work/season01
 # COVUA_SEASON=S02 analyses Season 02; EPS="WCL021,WCL022" limits it to some episodes (parallel sessions)
 SD=season${COVUA_SEASON:-S01}; SD=${SD/S/}
+[ "$COVUA_SEASON" = QL ] && SD=hub_quang_liem      # 30 ván Lê Quang Liêm gặp Carlsen
 PGN=chess_database/$SD/pgn; [ $SD = season01 ] && PGN=chess_database/world_championship/pgn
 for g in $(SD=$SD python3 -c "
 import json,os

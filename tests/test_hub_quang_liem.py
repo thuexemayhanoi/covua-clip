@@ -1,0 +1,27 @@
+"""Mùa Lê Quang Liêm – Carlsen: hồ sơ dữ kiện và cấu hình."""
+import json
+from pathlib import Path
+
+from hub_quang_liem import dossier
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_every_game_has_verified_facts_and_a_valid_title():
+    games = {g["id"]: g for g in json.loads((ROOT / "chess_database/hub_quang_liem/legends.json").read_text())["games"]}
+    sel = json.loads((ROOT / "hub_quang_liem/selection.json").read_text())["episodes"]
+    rows = {e["code"]: e for e in json.loads((ROOT / "hub_quang_liem/games.json").read_text())["episodes"]}
+    assert len(sel) == len(games) == len(rows) == 30
+    for e in sel:
+        g = games[e["game"]]
+        assert len(g["facts"]) >= 5 and all(f["verified"] for f in g["facts"]), e["ep"]
+        assert g["moves_sha256"] == rows[e["ep"]]["moves_sha256"] and g["result"] == rows[e["ep"]]["result"]
+        assert len(rows[e["ep"]]["title_vi"]) <= 70
+
+
+def test_a_quote_that_is_not_in_the_source_is_not_verified():
+    pages = {"W:X": dossier.norm("He was born  in 1991 – in a city")}
+    assert dossier.check("W:X", "born in 1991 - in", {}, pages)
+    assert not dossier.check("W:X", "born in 1992", {}, pages)
+    assert dossier.check("G", "QL22 1-0; QL14 1/2-1/2", {"QL22": "1-0", "QL14": "1/2-1/2"}, {})
+    assert not dossier.check("G", "QL22 0-1", {"QL22": "1-0"}, {})
