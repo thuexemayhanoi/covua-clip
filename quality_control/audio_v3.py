@@ -85,6 +85,14 @@ def decode(video: Path, sr: int = SR) -> np.ndarray:
     return np.frombuffer(raw, dtype=np.float32)
 
 
+def clipped_samples(video: Path, sr: int = SR) -> int:
+    """Samples at full scale in the film's own channels. Not on decode()'s mono: ffmpeg folds float stereo as 0.707 * (L + R),
+    so two channels at 0.69 and 0.745 read 1.017 (WCL085, 509.17 s: "clipped" at a true peak of -1.7 dBTP)."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-map", "0:a:0", "-ar", str(sr), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    return int(np.sum(np.abs(np.frombuffer(raw, dtype=np.float32)) >= 0.999))
+
+
 def _db(x: np.ndarray) -> np.ndarray:
     return 20 * np.log10(np.maximum(x, 1e-9))
 
@@ -257,7 +265,7 @@ def measure(ep_id: str, video: Path, window: tuple[float, float] | None = None) 
     loud = Q.check_loudness(video)
     loud["lra"] = _lra(video)
     sfx = sfx_sync(mix, [{"ply": p, "t": t} for p, t in sorted(impact_at.items())])
-    clip_mix = int(np.sum(np.abs(mix) >= 0.999))
+    clip_mix = clipped_samples(video)
     # voice
     items = sorted(narr, key=lambda n: n["t"])
     overlaps = []

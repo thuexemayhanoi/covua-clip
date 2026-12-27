@@ -235,7 +235,9 @@ def sfx(ep: dict, impact_at: dict[int, float] | None = None) -> np.ndarray:
                     _put(out, wheels(b - a + 0.25, seed), a, 0.6)
                     _put(out, ram(seed), hit, 1.0)
                 elif k == "q":
-                    _put(out, draw(seed), hit - 0.62, 0.5)
+                    # her draw fades before the blow too: it ran up to it, so AAC split the first clash and QA took the second,
+                    # deliberate slash 0.13 s later for the blow (WCL085 move 34…Qxc5: +128 ms)
+                    _put(out, _before_blow(draw(seed), hit - 0.62, hit), hit - 0.62, 0.5)
                     _put(out, sword(seed, 0.86), hit, 0.75)
                     _put(out, sword(seed + 1, 0.8), t0 + D * (0.35 + 0.31 * 0.72), 0.7)
                 elif k == "k":
