@@ -1,7 +1,7 @@
 {
  "ep": "WCL079",
  "game": "GIB2017_IDEHOU",
- "status": "RENDERED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:48:18Z",
@@ -101,9 +101,38 @@
   },
   "qa": {
    "started_utc": "2026-12-27T02:47:52Z",
-   "done": false
+   "finished_utc": "2026-12-27T03:11:40Z",
+   "wall_s": 1427.3,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 7.92,
+    "failed": [
+     "sound"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL079_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 7,
+     "combat": 7,
+     "camera": 8,
+     "lighting": 7.5,
+     "match_info": 8,
+     "composition": 7.5,
+     "mobile": 7,
+     "commentary": 7.5,
+     "sound": 9.25,
+     "voice": 9.0,
+     "subtitles": 7.5,
+     "history": 10.0,
+     "engine": 8,
+     "editing": 7.5
+    }
+   }
   }
  },
  "created_utc": "2026-12-26T09:48:18Z",
- "updated_utc": "2026-12-27T02:47:52Z"
+ "updated_utc": "2026-12-27T03:11:40Z",
+ "review_reason": "QA FAIL: sound 9.25"
 }
