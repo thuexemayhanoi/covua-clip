@@ -1,7 +1,7 @@
 {
  "ep": "WCL089",
  "game": "HIST_LASKER_THOMAS",
- "status": "RENDERED",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T10:04:45Z",
@@ -92,9 +92,57 @@
   },
   "qa": {
    "started_utc": "2026-12-27T08:28:02Z",
-   "done": false
+   "finished_utc": "2026-12-27T08:51:40Z",
+   "wall_s": 1417.7,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.17,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL089_v3.json",
+    "scores": {
+     "board_2d": 8.34,
+     "characters_3d": 7.46,
+     "combat": 7.34,
+     "camera": 7.68,
+     "lighting": 7.66,
+     "match_info": 8.16,
+     "composition": 7.98,
+     "mobile": 7.1,
+     "commentary": 7.7,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8.0,
+     "history": 10.0,
+     "engine": 8.14,
+     "editing": 7.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T09:04:17Z",
+   "finished_utc": "2026-12-27T09:04:19Z",
+   "wall_s": 2.5,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL089",
+    "duration_s": 917.21,
+    "files": 15,
+    "master_sha256": "9f4e065ff6a255ddfe16a64cf16b611d99f49b1839cdc68df31dff30209d0e79",
+    "chapters": 5,
+    "seo_title": "Edward Lasker vs George Thomas 1912: Thí Hậu và cuộc săn Vua nổi tiếng ở London"
+   }
   }
  },
  "created_utc": "2026-12-26T10:04:45Z",
- "updated_utc": "2026-12-27T08:28:02Z"
+ "updated_utc": "2026-12-27T09:04:19Z",
+ "errors": [
+  {
+   "utc": "2026-12-27T09:02:49Z",
+   "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/723ed5cd2f1ab94c",
+   "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1026, in run_ep\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 166, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1026, in <lambda>\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n                                               ~~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 831, in deliver\n    s = seo(ep, ch, dur)\n  File \"/home/user/covua-clip/season01/run.py\", line 629, in seo\n    data, r = cc.ask_json(\"seo\", SEO_SYSTEM, \"FACTS:\\n\" + json.dumps(facts, ensure_ascii=False, indent=1), SEO_SCHEMA,\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          max_tokens=6000, effort=\"low\", label=f\"seo:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 280, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 219, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 181, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/723ed5cd2f1ab94c\n"
+  }
+ ],
+ "copyright": "PENDING_MARK"
 }
