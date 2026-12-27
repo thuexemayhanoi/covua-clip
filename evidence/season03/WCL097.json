@@ -1,7 +1,7 @@
 {
  "ep": "WCL097",
  "game": "LIN1998_TOPSHI",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-27T02:50:24Z",
@@ -107,9 +107,52 @@
   },
   "qa": {
    "started_utc": "2026-12-27T04:07:31Z",
-   "done": false
+   "finished_utc": "2026-12-27T04:47:07Z",
+   "wall_s": 2375.1,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": null,
+    "failed": [
+     "sound"
+    ],
+    "unchecked": [
+     "board_2d",
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "match_info",
+     "composition",
+     "mobile",
+     "commentary",
+     "subtitles",
+     "engine",
+     "editing",
+     "mean"
+    ],
+    "report": "evidence/qa/WCL097_v3.json",
+    "scores": {
+     "board_2d": null,
+     "characters_3d": null,
+     "combat": null,
+     "camera": null,
+     "lighting": null,
+     "match_info": null,
+     "composition": null,
+     "mobile": null,
+     "commentary": null,
+     "sound": 9.25,
+     "voice": 9.5,
+     "subtitles": null,
+     "history": 10.0,
+     "engine": null,
+     "editing": null
+    }
+   }
   }
  },
  "created_utc": "2026-12-27T02:50:24Z",
- "updated_utc": "2026-12-27T04:07:31Z"
+ "updated_utc": "2026-12-27T04:47:07Z",
+ "review_reason": "QA FAIL: sound 9.25"
 }
