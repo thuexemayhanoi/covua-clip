@@ -55,21 +55,6 @@ SCHEMA = {
 }
 
 
-def square_centre(name: str) -> tuple[float, float]:
-    """Tâm một ô trên khung hình, đo trên WCL099 ở góc 72 độ (BoardView giữ ô vuông nên các góc khác lệch không đáng kể)."""
-    return 100 + 125.1 * "abcdefgh".index(name[0]), 1479 - 124 * (int(name[1]) - 1)
-
-
-def hidden_action(sp: dict) -> list[str]:
-    """Ô đến của nước giải và ô Vua thua có nằm dưới cột nút hay dải tên kênh không."""
-    b = chess.Board(sp["fen"]); m = b.parse_san(sp["answer"]); s, bad = SH.SAFE, []
-    for q in (m.to_square, b.king(not b.turn)):
-        x, y = square_centre(chess.square_name(q))
-        if (x > s["right"] and y > s["right_from"]) or y > s["bottom"]:
-            bad.append(chess.square_name(q))
-    return bad
-
-
 def seen_hits(sp: dict, video: Path) -> dict[str, float]:
     """Đo trên hình, không dựa vào hằng số của bộ dựng: khung chớp sáng lúc hai Vua chạm kiếm, và khung Vua thua hết đổ."""
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vf", "scale=270:480,format=gray", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
@@ -112,7 +97,7 @@ def gates(sp: dict, video: Path, work: Path) -> dict:
     out = {"container": {"pass": (v["width"], v["height"], v["codec_name"], a["codec_name"], int(v["nb_frames"])) == (SH.W, SH.H, "h264", "aac", n)
                          and abs(float(pr["format"]["duration"]) - sp["seconds"]) < 0.06,
                          "size": [v["width"], v["height"]], "frames": int(v["nb_frames"]), "seconds": float(pr["format"]["duration"])}}
-    mates = list(SH.answers(sp["fen"]).values()); che = hidden_action(sp)
+    mates = list(SH.answers(sp["fen"]).values()); che = SH.hidden_action(sp)
     out["puzzle"] = {"pass": len(mates) == 1 and sp["answer"] in mates[0], "mates_in_one": mates}
     out["action_visible"] = {"pass": not che, "covered_squares": che}
     layout = json.loads((work / "layout.json").read_text()); bad = unsafe([q for q in layout if not q.get("decor")])
@@ -183,26 +168,40 @@ def verdict(g: dict, scores: dict | None) -> tuple[str, list[str]]:
     return ("FAIL" if bad else "INCOMPLETE" if scores is None or any(v["pass"] is None for v in g.values()) else "PASS"), bad
 
 
+def same_picture(a: Path, b: Path) -> bool:
+    """Bản sao đóng dấu phải là đúng phim gốc: cùng số khung, không khung nào lệch quá 3 mức sáng."""
+    v = [np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-vf", "scale=270:480,format=gray", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout, np.uint8) for p in (a, b)]
+    return v[0].size == v[1].size > 0 and max(float(np.abs(x.astype(np.int16) - y).mean()) for x, y in zip(*(z.reshape(-1, 480 * 270) for z in v))) < 3.0
+
+
 def run(sp: dict, video: Path, vision: bool = True, work: Path | None = None) -> dict:
-    """work: thư mục dựng của phim (mặc định cùng tên với phim). Bản sao đã đóng dấu CVW1 thì chỉ rõ thư mục của bản gốc: chỉ đo lại,
-    không chấm hình lần nữa."""
-    ban_sao, work = work is not None, work or video.with_suffix("")
+    """work: thư mục dựng của phim, mặc định cùng tên với phim. Bản sao đã đóng dấu CVW1 thì chỉ rõ thư mục của bản gốc:
+    các cổng được đo lại trên bản sao, còn điểm hình lấy từ bản gốc chứ không chấm lần nữa."""
+    chi_ro, work = work is not None, work or video.with_suffix("")
+    if not (work / "film.json").exists():
+        raise SystemExit(f"{work}: thiếu film.json, không phải thư mục của một bản dựng xong")
     if json.loads((work / "spec.json").read_text()) != sp:
         raise SystemExit("kịch bản đã đổi sau khi dựng phim này: dựng lại rồi mới QA")
     p, sha = ROOT / "evidence" / "qa" / f"{video.stem}_short.json", hashlib.sha256(video.read_bytes()).hexdigest()
-    goc = json.loads((work / "film.json").read_text())["sha256"]
-    if sha != goc and not ban_sao:
-        raise SystemExit("tệp phim không phải bản mà thư mục dựng này tạo ra")
-    cu = [q for q in p.parent.glob("*_short.json") for r in [json.loads(q.read_text())] if r.get("scores") and {r["sha256"], r.get("source_sha256")} & {sha, goc}]
+    goc = json.loads((work / "film.json").read_text())["sha256"]; ban_sao = sha != goc
+    if ban_sao and not (chi_ro and same_picture(video, work.with_suffix(".mp4"))):
+        raise SystemExit("tệp phim không phải bản mà thư mục dựng này tạo ra, cũng không phải bản sao của nó")
+    da_cham = {q: r for q in p.parent.glob("*_short.json") for r in [json.loads(q.read_text())] if r.get("scores")}
+    cu = next((q for q, r in da_cham.items() if r["sha256"] == goc), None)
     if cu and not ban_sao:
-        raise SystemExit(f"{cu[0].name}: phim này đã chấm rồi, mỗi bản dựng chỉ chấm một lần")
+        raise SystemExit(f"{cu.name}: phim này đã chấm rồi, mỗi bản dựng chỉ chấm một lần")
+    if p in da_cham and da_cham[p]["sha256"] != sha:
+        raise SystemExit(f"{p.name}: đã có điểm của một phim khác cùng tên, đổi tên tệp phim")
     g = gates(sp, video, work)
-    j = judge(sp, video, work) if vision and not ban_sao and all(v["pass"] is True for v in g.values()) else {"skipped": "chưa chấm: cổng đo chưa đạt đủ, tắt phần nhìn, hoặc là bản sao đóng dấu"}
-    sc = final_scores(j)
+    if ban_sao:
+        j, sc = {"from": cu.name if cu else None, "skipped": "bản sao: điểm hình lấy từ bản gốc"}, da_cham[cu]["scores"] if cu else None
+    else:
+        j = judge(sp, video, work) if vision and all(v["pass"] is True for v in g.values()) else {"skipped": "chưa chấm: cổng đo chưa đạt đủ hoặc tắt phần nhìn"}
+        sc = final_scores(j)
     ver, bad = verdict(g, sc)
     out = {"ep": sp["ep"], "kind": "short", "video": video.name, "sha256": sha, "source_sha256": goc, "spec_sha256": hashlib.sha256(json.dumps(sp, sort_keys=True).encode()).hexdigest(), "minimum": MINIMUM, "verdict": ver, "failed": bad,
            "mean": round(sum(v["score"] for v in sc.values()) / len(sc), 2) if sc else None, "gates": g, "scores": sc,
-           "judge": {k: v for k, v in j.items() if k != "scores"}, "copyright_mark": "PENDING_MARK"}
+           "judge": {k: v for k, v in j.items() if k != "scores"}, "copyright_mark": "CHECK_WITH_COPYRIGHT_GUARD" if ban_sao else "PENDING_MARK"}
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     return out
 

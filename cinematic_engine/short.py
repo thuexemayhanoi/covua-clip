@@ -88,28 +88,37 @@ def cuts(sp: dict) -> dict[str, tuple[int, int]]:
 PIECES = {"k": "vua", "q": "hậu", "r": "xe", "b": "tượng", "n": "mã", "p": "tốt"}
 WORDS = re.compile(r"\b(?:trắng|đen|vua|hậu|xe|tượng|mã|tốt)\b")
 SQUARE = re.compile(r"\b[a-h][1-8]\b")
-KHEN = re.compile(r"\b(?:rất|quá|đi|nước) tốt\b|\btốt (?:nhất|hơn|lắm)\b")          # "tốt" là khen, không phải quân Tốt
-UNITS = {"một": 1, "mốt": 1, "hai": 2, "ba": 3, "bốn": 4, "tư": 4, "năm": 5, "lăm": 5, "sáu": 6, "bảy": 7, "bẩy": 7, "tám": 8, "chín": 9}
+KHEN = re.compile(r"\b(?:rất|quá|nước|nước đi|chơi|đánh) tốt\b|\btốt (?:nhất|hơn|lắm)\b|\bấn tượng\b")       # lời khen, không phải quân Tốt hay Tượng
+UNITS = {"một": 1, "hai": 2, "ba": 3, "bốn": 4, "năm": 5, "sáu": 6, "bảy": 7, "bẩy": 7, "tám": 8, "chín": 9}
+DON_VI = {"tuổi", "nước", "ván", "trận", "vòng", "điểm", "quân", "ô", "lần", "giây", "phút", "giờ", "ngày", "tháng", "năm"}
+SE = r"(?:(?:đã|vừa|mới|đang|sẽ|sắp|lại|cũng) )*"
+THANG, THUA = r"(?:đi(?! đâu)|chiếu|thắng|ăn|bắt|lên|xuống|phong|giành|hạ|đánh bại)", r"(?:thua|bị)"
 
 
 def quantities(text: str) -> set[tuple[int, str]]:
-    """Các số được nói tới, viết bằng chữ hay chữ số, kèm chữ đứng ngay sau: "mười ba tuổi" = (13, "tuổi").
-    "năm" đứng một mình là đơn vị thời gian nên bỏ qua."""
+    """Các số được nói tới, viết bằng chữ hay chữ số, kèm đơn vị đứng ngay sau nếu có: "mười ba tuổi" = (13, "tuổi").
+    "năm" chỉ là số 5 khi đứng trước một đơn vị; "mười năm" là 10 năm, "mười lăm" mới là 15."""
     w, out, i = re.findall(r"\w+|[^\w\s]", SQUARE.sub(" ", text.lower())), set(), 0
-    don = lambda k: UNITS.get(w[k]) if k < len(w) else None
+    at = lambda k: w[k] if k < len(w) else ""
     while i < len(w):
-        if w[i].isdigit():
-            n, i = int(w[i]), i + 1
-        elif w[i] == "mười":
-            n, i = 10 + (don(i + 1) or 0), i + (2 if don(i + 1) else 1)
-        elif don(i) and i + 1 < len(w) and w[i + 1] == "mươi":
-            n, i = 10 * don(i) + (don(i + 2) or 0), i + (3 if don(i + 2) else 2)
-        elif don(i) and w[i] != "năm":
-            n, i = don(i), i + 1
+        n, k = None, i
+        if w[k].isdigit():
+            n, k = int(w[k]), k + 1
         else:
+            if at(k) in UNITS and at(k + 1) == "trăm":
+                n, k = 100 * UNITS[w[k]], k + 2
+                k += at(k) in ("linh", "lẻ")
+            if at(k) == "mười" or (at(k) in UNITS and at(k + 1) == "mươi"):
+                n, k = (n or 0) + (10 if w[k] == "mười" else 10 * UNITS[w[k]]), k + (1 if w[k] == "mười" else 2)
+                duoi = {**UNITS, "mốt": 1, "tư": 4, "lăm": 5, "năm": None}.get(at(k))
+                n, k = n + (duoi or 0), k + bool(duoi)
+            elif at(k) in UNITS and (n or w[k] != "năm" or at(k + 1) in DON_VI):
+                n, k = (n or 0) + UNITS[w[k]], k + 1
+        if n is None:
             i += 1
             continue
-        out.add((n, w[i] if i < len(w) and w[i].isalpha() else ""))
+        i = k
+        out.add((n, at(i) if at(i) in DON_VI else ""))
     return out
 
 
@@ -120,8 +129,8 @@ def numbers(text: str) -> set[int]:
 def lost_facts(text: str, heard: str) -> list[str]:
     """Ô cờ, quân, phe và số có trong câu mà máy nghe không ra: những chữ không được phép sai."""
     from quality_control.audio_v3 import normalize
-    chu, nghe, t = " ".join(normalize(heard)), heard.lower(), KHEN.sub(" ", text.lower())
-    out = [s for s in SQUARE.findall(t) if s not in SQUARE.findall(nghe) and " ".join(normalize(s)) not in chu]
+    chu, nghe, t = f" {' '.join(normalize(heard))} ", heard.lower(), KHEN.sub(" ", text.lower())
+    out = [s for s in SQUARE.findall(t) if s not in SQUARE.findall(nghe) and f" {' '.join(normalize(s))} " not in chu]
     out += sorted(set(WORDS.findall(t)) - set(WORDS.findall(nghe)))
     return out + [str(n) for n in sorted(numbers(text) - numbers(heard))]
 
@@ -148,12 +157,15 @@ def text_errors(sp: dict) -> list[str]:
     minh = {quan} | ({PIECES[chess.piece_symbol(m.promotion)]} if m.promotion else set())
     an = b.piece_type_at(m.to_square) or (chess.PAWN if b.is_en_passant(m) else None)
     bi_an = {PIECES[chess.piece_symbol(an)]} if an else set()
+    di, den = chess.square_name(m.from_square), chess.square_name(m.to_square)
     bad = []
     for s in all_texts(sp):
-        t = KHEN.sub(" ", s.lower())
-        bad += [f"sai ô {q}: {s}" for q in SQUARE.findall(t) if q != chess.square_name(m.to_square)]
+        t = re.sub(rf"\btừ (?:ô )?{di}\b", " ", KHEN.sub(" ", s.lower()))
+        if (n := re.search(r"chiếu hết (?:(?:trong|sau|ngay) )*([\w ]{1,20}?) nước", t)) and numbers(n[1] + " nước") - {1}:
+            bad.append(f"câu đố chỉ có một nước: {s}")
+        bad += [f"sai ô {q}: {s}" for q in SQUARE.findall(t) if q != den]
         bad += [f"sai quân {q}: {s}" for q in sorted((set(WORDS.findall(t)) - {"trắng", "đen", "vua"}) - minh - bi_an)]
-        sai = [rf"{lose} (?:đi|chiếu|thắng|ăn|bắt|lên|xuống|phong|giành)", rf"{win} (?:thua|bị)"] + ([] if quan == "vua" else [rf"vua {win}"])
+        sai = [rf"{lose} {SE}{THANG}", rf"{win} {SE}{THUA}"] + ([] if quan == "vua" else [rf"vua {win}", rf"vua (?:(?:lên|xuống|sang|về|đến|tới|ở|ô) )*{den}"])
         sai += [rf"{q} {lose}" for q in PIECES.values() if q != "vua" and q not in bi_an] + [rf"{q} {win}" for q in PIECES.values() if q != "vua" and q not in minh]
         bad += [f"sai phe: {s}" for q in sai if re.search(rf"\b{q}\b", t)]
     return bad
@@ -165,14 +177,28 @@ def source_errors(sp: dict) -> list[str]:
     doc = lambda p: json.loads((ROOT / p).read_text())
     e = next(x for x in doc("season03/selection.json")["episodes"] if x["ep"] == sp["ep"])
     kich_ban = " . ".join(x["text"] for x in doc(f"evidence/season03/scripts/{sp['ep']}.json")["lines"]); co = quantities(kich_ban)
+    an = doc(f"evidence/analysis/{e['game']}.json"); so = numbers(kich_ban) | numbers(str(an["meta"]["year"]))
     bad = [f"kịch bản của tập không có '{n} {dv}': {s}" for s in all_texts(sp) for n, dv in sorted(quantities(s))
-           if n != 1 and (n, dv) not in co and (dv or n not in numbers(kich_ban))]
-    an = doc(f"evidence/analysis/{e['game']}.json")
+           if n != 1 and (n, dv) not in co and (dv or n not in so)]
+    ho = [an["meta"][k].split()[-1].lower() for k in (("white", "black") if chess.Board(sp["fen"]).turn else ("black", "white"))]
+    bad += [f"sai người thắng: {s}" for s in all_texts(sp) if re.search(rf"\b(?:{ho[1]} {SE}{THANG}|{ho[0]} {SE}{THUA})\b", s.lower())]
     ho_so = json.dumps(an["meta"], ensure_ascii=False).lower()
     bad += [f"dòng tên ván có chữ lạ: {w}" for w in re.findall(r"\w+", sp["foot"].lower()) if w not in ho_so]
     b = chess.Board(sp["fen"]); ply = 2 * b.fullmove_number - (1 if b.turn else 0)
     loi = writer.validate([{"anchor": "ply", "ply": ply, "text": v["text"]} for v in sp["voice"]], an)
     return bad + [f"{x['kind']}: {x['text']}" for x in loi]
+
+
+def square_centre(name: str) -> tuple[float, float]:
+    """Tâm một ô trên khung hình, đo trên WCL099 ở góc 72 độ; từ 50 đến 72 độ chỉ lệch tối đa 14 điểm ảnh."""
+    return 100 + 125.1 * "abcdefgh".index(name[0]), 1479 - 124 * (int(name[1]) - 1)
+
+
+def hidden_action(sp: dict) -> list[str]:
+    """Ô đến của nước giải và ô Vua thua có nằm dưới cột nút hay dải tên kênh không."""
+    b = chess.Board(sp["fen"]); m = b.parse_san(sp["answer"])
+    o = {chess.square_name(q): square_centre(chess.square_name(q)) for q in (m.to_square, b.king(not b.turn))}
+    return [q for q, (x, y) in o.items() if (x > SAFE["right"] and y > SAFE["right_from"]) or y > SAFE["bottom"]]
 
 
 def preflight(sp: dict) -> None:
@@ -181,6 +207,8 @@ def preflight(sp: dict) -> None:
     g = answers(sp["fen"])
     if len(g) != 1 or sp["answer"] not in next(iter(g.values()), []):
         bad.append(f"câu đố phải có đúng một lời giải: {[x for v in g.values() for x in v]}")
+    if che := hidden_action(sp):
+        bad.append(f"giao diện YouTube che ô {che}: chọn câu đố khác")
     bad += [f"{k}: cần đúng {len(ys)} dòng tiêu đề" for k, ys in TITLE_Y.items() if len(sp[k]["title"]) != len(ys)]
     bad += [f"{k}: {'thiếu' if k in ('close', 'end') else 'không dùng'} camera" for k in TITLE_Y if bool(sp[k].get("camera")) != (k in ("close", "end"))]
     plan = ROOT / "work" / "episodes" / sp["ep"] / "v3" / "battle.json"

@@ -15,7 +15,7 @@ load = lambda p: json.loads(p.read_text())
 @pytest.mark.parametrize("p", SPECS, ids=lambda p: p.stem)
 def test_puzzle_has_exactly_one_answer(p):
     sp = load(p)
-    assert [v for v in SH.answers(sp["fen"]).values()] == [[sp["answer"]]] and Q.hidden_action(sp) == []
+    assert [v for v in SH.answers(sp["fen"]).values()] == [[sp["answer"]]] and SH.hidden_action(sp) == []
 
 
 @pytest.mark.parametrize("p", SPECS, ids=lambda p: p.stem)
@@ -82,7 +82,8 @@ def test_texts_only_name_the_mating_move_and_sourced_numbers(p):
 
 
 @pytest.mark.parametrize("line", ["Hậu trắng lên b7!", "Xe trắng lên d7!", "Đen đi, chiếu hết trong một nước.", "Vua trắng bị chiếu hết!", "Hậu đen lên d7!",
-                                  "Hậu trắng lên f5!", "Đáp án: Hậu f5!", "Đen thắng!", "Đen chiếu hết trong một nước.", "Vua trắng ngã xuống!", "Vua trắng đã bị chiếu hết!", "Trắng thua."])
+                                  "Hậu trắng lên f5!", "Đáp án: Hậu f5!", "Đen thắng!", "Đen chiếu hết trong một nước.", "Vua trắng ngã xuống!", "Vua trắng đã bị chiếu hết!", "Trắng thua.",
+                                  "Đen đã thắng!", "Đen vừa chiếu hết!", "Trắng đã thua!", "Đen hạ gục trắng!", "Đáp án: vua d7", "Trắng đi tốt d7!", "Chiếu hết trong năm nước!", "Chiếu hết trong hai nước!"])
 def test_a_wrong_square_piece_or_side_is_refused(line):
     sp = _spec(); sp["voice"] = [dict(sp["voice"][0], text=line)]
     assert SH.text_errors(sp)
@@ -119,6 +120,21 @@ def test_facts_must_be_heard():
 
 def test_numbers_are_read_from_words():
     assert SH.numbers("hai mươi lăm nước, năm 2004, ô d7, mười ba tuổi") == {25, 2004, 13}
+    assert SH.numbers("mười năm sau, hai mươi năm sau") == {10, 20} and SH.numbers("mười lăm nước, năm nước, tư thế") == {15, 5}
+    assert SH.numbers("hai trăm ván, một trăm linh ba nước, một trăm hai mươi tư ô") == {200, 103, 124}
+
+
+@pytest.mark.parametrize("line", ["Một nước đi ấn tượng!", "Carlsen đã chơi tốt!", "Vua đen đi đâu cũng bị bắt!", "Tư thế của vua đen thật buồn!",
+                                  "Năm 2004 Carlsen mới mười ba tuổi.", "Hậu trắng từ f5 lên d7!", "Carlsen thắng ra sao?", "Trắng đã thắng!"])
+def test_true_lines_are_not_refused(line):
+    sp = _spec(); sp["voice"] = [dict(sp["voice"][1], text=line)]
+    assert SH.text_errors(sp) == [] == SH.source_errors(sp)
+
+
+@pytest.mark.parametrize("line", ["Ernst thắng ra sao?", "Carlsen đã thua!"])
+def test_the_winner_is_named_right(line):
+    sp = _spec(); sp["end"] = dict(sp["end"], hook=line)
+    assert SH.source_errors(sp)
 
 
 def test_an_unsourced_number_is_refused():
@@ -135,12 +151,13 @@ def test_voice_must_fit_its_section():
 
 
 def test_action_under_the_buttons_is_reported():
-    assert Q.hidden_action({"fen": "7k/8/8/8/8/6n1/r5PP/7K b - - 0 1", "answer": "Ra1#"}) == ["h1"]
+    assert SH.hidden_action({"fen": "7k/8/8/8/8/6n1/r5PP/7K b - - 0 1", "answer": "Ra1#"}) == ["h1"]
 
 
 def test_a_bad_spec_stops_before_any_work():
-    for bad in ({"answer": "Qf4"}, {"move": dict(_spec()["move"], title=["A", "B"])}, {"close": {k: v for k, v in _spec()["close"].items() if k != "camera"}}):
-        with pytest.raises(ValueError):
+    for why, bad in (("đúng một lời giải", {"answer": "Qf4"}), ("move: cần đúng 1 dòng", {"move": dict(_spec()["move"], title=["A", "B"])}),
+                     ("close: thiếu camera", {"close": {k: v for k, v in _spec()["close"].items() if k != "camera"}})):
+        with pytest.raises(ValueError, match=why):
             SH.preflight(_spec(**bad))
 
 
@@ -233,4 +250,18 @@ def test_another_film_or_an_edited_spec_is_refused(film):
     film.write_bytes(b"other")
     with pytest.raises(SystemExit):
         Q.run(_spec(), film)
-    assert Q.run(_spec(), film, work=film.with_suffix(""))["scores"] is None      # bản sao đóng dấu: chỉ đo
+
+
+def test_a_marked_copy_keeps_the_scores_of_its_source(film, monkeypatch):
+    w = film.with_suffix(""); c = film.with_name("A_CVW1.mp4"); c.write_bytes(b"film+mark")
+    monkeypatch.setattr(Q, "same_picture", lambda a, b: True)
+    assert Q.run(_spec(), c, work=w)["verdict"] == "INCOMPLETE"                   # bản gốc chưa chấm
+    goc = Q.run(_spec(), film); p = film.parent / "evidence" / "qa" / "A_short.json"; cu = p.read_text()
+    r = Q.run(_spec(), c, work=w)
+    assert r["verdict"] == "PASS" and r["scores"] == goc["scores"] and r["judge"]["from"] == "A_short.json"
+    with pytest.raises(SystemExit):
+        Q.run(_spec(), film, work=w)                                             # chỉ rõ thư mục cũng không được chấm lại bản gốc
+    assert p.read_text() == cu
+    monkeypatch.setattr(Q, "same_picture", lambda a, b: False)
+    with pytest.raises(SystemExit):
+        Q.run(_spec(), c, work=w)
