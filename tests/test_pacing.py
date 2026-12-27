@@ -154,6 +154,16 @@ def test_pacing_gate_measures_the_plan(tmp_path, monkeypatch):
     (tmp_path / "episodes" / "T" / "narration.json").write_text(json.dumps(late))
     g = Q.gate_pacing("T")
     assert g["pass"] is False and "carry_over" in g["failed_checks"]
+    # a question/answer label on a move that is not a think moment is told, and measured, as an ordinary line of that move
+    n = next(q for q in pl if q["id"].startswith("P20_"))
+    relabel = [dict(l, anchor="reveal") if (l.get("id") or f"L{i + 1:03d}") == n["id"] else l for i, l in enumerate(lines)]
+    _write = tmp_path / "episodes" / "T"
+    (_write / "script.json").write_text(json.dumps({"lines": relabel}))
+    (_write / "narration.json").write_text(json.dumps(pl))
+    assert Q.gate_pacing("T")["pass"] is True
+    early = [dict(q, t=ep["pacing"]["plies"]["20"]["t0"] if "20" in ep["pacing"]["plies"] else ep["pacing"]["plies"][20]["t0"]) if q["id"] == n["id"] else q for q in pl]
+    (_write / "narration.json").write_text(json.dumps(early))
+    assert "before_landing" in Q.gate_pacing("T")["failed_checks"]
 
 
 def test_bed_stays_low_in_the_think_silence_and_unchanged_elsewhere():

@@ -1,7 +1,7 @@
 {
  "ep": "WCL056",
  "game": "WIJK1999_KASTOP",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T14:50:33Z",
@@ -105,10 +105,40 @@
    }
   },
   "qa": {
-   "started_utc": "2026-12-27T02:25:32Z",
+   "started_utc": "2026-12-27T02:40:59Z",
+   "finished_utc": "2026-12-27T02:42:25Z",
+   "wall_s": 86.3,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.3,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL056_v3.json",
+    "scores": {
+     "board_2d": 8.5,
+     "characters_3d": 7.5,
+     "combat": 7.5,
+     "camera": 8,
+     "lighting": 8,
+     "match_info": 8.5,
+     "composition": 8,
+     "mobile": 7.5,
+     "commentary": 8,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 8,
+     "editing": 8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T02:42:25Z",
    "done": false
   }
  },
  "created_utc": "2026-12-26T14:50:33Z",
- "updated_utc": "2026-12-27T02:25:32Z"
+ "updated_utc": "2026-12-27T02:42:25Z"
 }
