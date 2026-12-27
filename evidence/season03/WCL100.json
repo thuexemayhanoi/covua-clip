@@ -1,7 +1,7 @@
 {
  "ep": "WCL100",
  "game": "STP1895_LASPIL",
- "status": "RENDERED",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-27T05:27:55Z",
@@ -104,9 +104,35 @@
   },
   "qa": {
    "started_utc": "2026-12-27T07:44:40Z",
-   "done": false
+   "finished_utc": "2026-12-27T07:47:05Z",
+   "wall_s": 145.6,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.21,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL100_v3.json",
+    "scores": {
+     "board_2d": 8.24,
+     "characters_3d": 7.46,
+     "combat": 7.54,
+     "camera": 7.58,
+     "lighting": 7.66,
+     "match_info": 8.06,
+     "composition": 7.98,
+     "mobile": 7.3,
+     "commentary": 7.8,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8.2,
+     "history": 10.0,
+     "engine": 7.84,
+     "editing": 8.0
+    }
+   }
   }
  },
  "created_utc": "2026-12-27T05:27:55Z",
- "updated_utc": "2026-12-27T07:44:40Z"
+ "updated_utc": "2026-12-27T07:47:05Z"
 }
