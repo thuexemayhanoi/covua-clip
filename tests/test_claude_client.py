@@ -68,3 +68,13 @@ def test_session_route_exports_the_same_request_and_never_calls_the_api(tmp_path
     data, r = ask()
     assert data == {"score": 7.5} and r.cost_usd == 0 and r.model == cc.SESSION_MODEL
     assert json.loads((tmp_path / "ledger.jsonl").read_text().splitlines()[-1])["model"] == cc.SESSION_MODEL
+
+
+def test_the_session_judge_is_only_ever_corrected_downwards():
+    from quality_control import qa_v3 as Q
+    import json
+    d = json.loads(Q.SESSION_BIAS.read_text())
+    for k, b in d["bias"].items():
+        assert abs(b - sum(c["session"][k] - c["api"][k] for c in d["controls"]) / len(d["controls"])) < 0.001
+        assert Q.session_score(k, 7.5) <= 7.5 and Q.session_score(k, 7.5) <= 7.5 - b + 1e-9 or b < 0
+    assert Q.session_score("mobile", 7.8) == 6.9          # WCL100: just under, not rounded up
