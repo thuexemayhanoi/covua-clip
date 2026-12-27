@@ -1,7 +1,7 @@
 {
  "ep": "WCL083",
  "game": "URSROW1970_LARSPA",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:45:22Z",
@@ -88,9 +88,64 @@
   },
   "render": {
    "started_utc": "2026-12-27T02:09:18Z",
-   "done": false
+   "finished_utc": "2026-12-27T02:48:45Z",
+   "wall_s": 2367.4,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL083/WCL083_MASTER_1080p.mp4",
+    "battle_wall_s": 1374.4,
+    "ui_wall_s": 634.2,
+    "composite_wall_s": 353.1,
+    "bytes": 330519923,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-27T02:48:45Z",
+   "finished_utc": "2026-12-27T03:08:30Z",
+   "wall_s": 1184.2,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 7.9,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL083_v3.json",
+    "scores": {
+     "board_2d": 7.5,
+     "characters_3d": 7,
+     "combat": 7.5,
+     "camera": 7.5,
+     "lighting": 7.5,
+     "match_info": 7.5,
+     "composition": 7.5,
+     "mobile": 7.5,
+     "commentary": 7.5,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 7.5,
+     "history": 10.0,
+     "engine": 7,
+     "editing": 7.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T03:08:30Z",
+   "finished_utc": "2026-12-27T03:19:26Z",
+   "wall_s": 656.3,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL083",
+    "duration_s": 957.91,
+    "files": 16,
+    "master_sha256": "d78a80937e1a2b5da78d669da08570d9fbf83b4942747726edbb75b515fdc260",
+    "chapters": 6,
+    "seo_title": "Larsen thử khai cuộc A01 ở Belgrade 1970: thí Mã và Xe trước Spassky"
+   }
   }
  },
  "created_utc": "2026-12-26T09:45:22Z",
- "updated_utc": "2026-12-27T02:09:18Z"
+ "updated_utc": "2026-12-27T03:19:26Z",
+ "copyright": "PENDING_MARK"
 }
