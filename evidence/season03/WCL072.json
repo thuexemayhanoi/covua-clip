@@ -1,7 +1,7 @@
 {
  "ep": "WCL072",
  "game": "MM1997_G6",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:56:35Z",
@@ -89,9 +89,64 @@
   },
   "render": {
    "started_utc": "2026-12-27T02:09:03Z",
-   "done": false
+   "finished_utc": "2026-12-27T02:57:13Z",
+   "wall_s": 2890.7,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL072/WCL072_MASTER_1080p.mp4",
+    "battle_wall_s": 1973.2,
+    "ui_wall_s": 594.4,
+    "composite_wall_s": 312.3,
+    "bytes": 341569354,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-27T02:57:13Z",
+   "finished_utc": "2026-12-27T03:14:07Z",
+   "wall_s": 1013.3,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 7.97,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL072_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 7,
+     "combat": 7,
+     "camera": 7.5,
+     "lighting": 7.5,
+     "match_info": 7.5,
+     "composition": 7.5,
+     "mobile": 7,
+     "commentary": 7.5,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 7.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T03:14:07Z",
+   "finished_utc": "2026-12-27T03:27:43Z",
+   "wall_s": 816.4,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL072",
+    "duration_s": 1000.17,
+    "files": 16,
+    "master_sha256": "612b792138a94b42ef45c04aabcd9c8f4f260ac2cf40ae84c0d2251127a73c37",
+    "chapters": 6,
+    "seo_title": "Kasparov vs Deep Blue 1997 ván 6: thời khắc nước 17 quyết định trận đấu"
+   }
   }
  },
  "created_utc": "2026-12-26T09:56:35Z",
- "updated_utc": "2026-12-27T02:09:03Z"
+ "updated_utc": "2026-12-27T03:27:43Z",
+ "copyright": "PENDING_MARK"
 }
