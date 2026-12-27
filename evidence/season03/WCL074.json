@@ -1,7 +1,7 @@
 {
  "ep": "WCL074",
  "game": "DORT2010_LEKLE",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:39:42Z",
@@ -82,9 +82,64 @@
   },
   "render": {
    "started_utc": "2026-12-26T21:33:29Z",
-   "done": false
+   "finished_utc": "2026-12-26T23:51:03Z",
+   "wall_s": 8254.5,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL074/WCL074_MASTER_1080p.mp4",
+    "battle_wall_s": 6318.6,
+    "ui_wall_s": 1032.9,
+    "composite_wall_s": 718.7,
+    "bytes": 374907348,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-26T23:51:03Z",
+   "finished_utc": "2026-12-27T00:11:57Z",
+   "wall_s": 1253.3,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.3,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL074_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 7.5,
+     "combat": 7.5,
+     "camera": 7.5,
+     "lighting": 8,
+     "match_info": 8.5,
+     "composition": 8,
+     "mobile": 7.5,
+     "commentary": 8,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 8.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T00:11:57Z",
+   "finished_utc": "2026-12-27T00:28:44Z",
+   "wall_s": 1007.0,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL074",
+    "duration_s": 1395.78,
+    "files": 16,
+    "master_sha256": "3e751f20bd7fe2aac27d980075b9638a1946d4434fd986eb6bfb0ec61dae04cf",
+    "chapters": 9,
+    "seo_title": "Lê Quang Liêm vs Peter Leko: Caro-Kann và những nước cờ quyết định tại Dortmund 2010"
+   }
   }
  },
  "created_utc": "2026-12-26T09:39:42Z",
- "updated_utc": "2026-12-26T21:33:29Z"
+ "updated_utc": "2026-12-27T00:28:44Z",
+ "copyright": "PENDING_MARK"
 }
