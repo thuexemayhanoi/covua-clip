@@ -10,6 +10,8 @@ Phiên gốc: `session_011a4uftqitS6AijGQ4emAri`, nhánh `claude/upbeat-einstein
 | D | WCL060, WCL065, WCL070, WCL075, WCL080, WCL085, WCL090, WCL095, WCL100 | `claude/s03-nhom-d` |
 | E | WCL061, WCL066, WCL071, WCL076, WCL081, WCL086, WCL091, WCL096 | `claude/s03-nhom-e` |
 
+**27/12/2026 03:00 UTC:** phiên gốc xong WCL051–056 nên nhận dựng, chấm, giao thay **WCL097** (nhóm A), **WCL099** (nhóm C), **WCL100** (nhóm D). Các nhóm bỏ ba tập này khỏi hàng đợi.
+
 ## Tiền API
 
 Trần cộng dồn của chủ repo là **88,93 USD** cho **tất cả** các phiên: 68,93 cũ, thêm 20 USD ngày 26/12/2026. Chủ repo nhắn "Duyệt cấp thêm 10$ cho Nâng cấp" (17:46 UTC), "Duyệt cấp cho 15$" (17:48, ở phiên nhóm D), rồi chốt "Tóm lại cấp bạn thêm 20$ phân phối nhé"; phiên gốc hiểu 20 USD là số gộp của cả ba tin.
