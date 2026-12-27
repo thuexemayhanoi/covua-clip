@@ -32,3 +32,22 @@ def test_level_check_also_works_for_a_line_at_the_start_of_the_film():
     assert level_gap(a, a, sr, [(0.7, 5.5), (12.0, 14.0)]) == 0
     assert level_gap(a, a / 2, sr, [(0.7, 5.5)]) == pytest.approx(6.02, abs=0.01)
     with pytest.raises(SystemExit): level_gap(a[:6 * sr], a[:6 * sr], sr, [(0.7, 5.5)])
+
+
+def test_the_take_heard_correctly_wins_over_the_one_closest_in_length():
+    from season03.sua_loi import choose
+    ds = [(3.0, 0.6, "a"), (3.4, 0.6, "b"), (3.2, 0.6, "c"), (9.0, 0.6, "d")]
+    assert choose(ds, 3.5, 3.0, {"a": 0.8, "b": 1.0, "c": 1.0, "d": 1.0})[2] == "c"
+
+
+def test_a_film_over_the_send_limit_never_reuses_the_old_send_copy(tmp_path, monkeypatch):
+    from season03 import sua_loi as L
+    d = tmp_path / "WCL001"; d.mkdir(); film = d / "WCL001_FILM_1080p_v2.mp4"; film.write_bytes(b"moi" * 10)
+    (d / "WCL001_SEND_1080p.mp4").write_bytes(b"cu")
+    def nen(ep, mp4):
+        out = L.S.DELIV / ep / f"{ep}_SEND_1080p.mp4"; assert not out.exists(); out.write_bytes(mp4.read_bytes()[:9]); return {"file": out.name}
+    monkeypatch.setattr(L.S, "DELIV", tmp_path); monkeypatch.setattr(L.S, "send_copy", nen)
+    monkeypatch.setattr(L.S, "SEND_MAX", 100); assert L.ban_gui("WCL001", 2, film) == film
+    monkeypatch.setattr(L.S, "SEND_MAX", 10); ra = L.ban_gui("WCL001", 2, film)
+    assert ra.name == "WCL001_SEND_1080p_v2.mp4" and ra.read_bytes() == b"moimoimoi" and L.S.DELIV == tmp_path
+    assert (d / "WCL001_SEND_1080p.mp4").read_bytes() == b"cu"
