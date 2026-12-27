@@ -1,7 +1,7 @@
 {
  "ep": "WCL099",
  "game": "WIJK2004_CARERN",
- "status": "RENDERED",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-27T04:07:05Z",
@@ -105,9 +105,39 @@
   },
   "qa": {
    "started_utc": "2026-12-27T07:35:27Z",
+   "finished_utc": "2026-12-27T07:38:05Z",
+   "wall_s": 158.3,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.16,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL099_v3.json",
+    "scores": {
+     "board_2d": 8.14,
+     "characters_3d": 7.46,
+     "combat": 7.34,
+     "camera": 7.68,
+     "lighting": 7.76,
+     "match_info": 8.16,
+     "composition": 7.98,
+     "mobile": 7.2,
+     "commentary": 7.6,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 8.3,
+     "history": 10.0,
+     "engine": 8.04,
+     "editing": 7.8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T07:44:09Z",
    "done": false
   }
  },
  "created_utc": "2026-12-27T04:07:05Z",
- "updated_utc": "2026-12-27T07:35:27Z"
+ "updated_utc": "2026-12-27T07:44:09Z"
 }
