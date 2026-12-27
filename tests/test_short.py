@@ -91,7 +91,7 @@ def test_facts_must_be_heard():
 
 def test_captions_never_overlap_on_screen():
     vo = [{"text": "Trắng đi, chiếu hết trong một nước. Bạn thấy không?", "t": 0.12, "seconds": 2.56}, {"text": "Hậu trắng lên d7!", "t": 5.0, "seconds": 1.36}]
-    c = SH.captions(vo)
+    c = SH.captions(vo, SH.cuts(_spec()))
     assert len(c) == 3 and all(x["t1"] <= y["t0"] for x, y in zip(c, c[1:])) and c[-1]["t1"] > 6.3
 
 
@@ -132,3 +132,12 @@ def test_slices_of_other_frames_are_not_reused(tmp_path, monkeypatch):
     for a in (0, 5):
         R.layer_slices(plan, "arena", tmp_path / "s", a, a + 10, 1)
     assert len(set(keys)) == 2
+
+
+def test_a_caption_ends_at_the_cut_and_speech_may_not_cross_it():
+    cut = SH.cuts(_spec()); het = cut["close"][1] / SH.FPS
+    v = {"text": "Vua đen bị chiếu hết!", "seconds": 1.4}
+    assert SH.captions([dict(v, t=het - 1.45)], cut)[-1]["t1"] == round(het, 3)
+    for t in (het - 1.0, cut["clash"][0] / SH.FPS + 0.1):
+        with pytest.raises(ValueError):
+            SH.captions([dict(v, t=t)], cut)
