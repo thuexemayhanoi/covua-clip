@@ -1,7 +1,7 @@
 {
  "ep": "WCL097",
  "game": "LIN1998_TOPSHI",
- "status": "RENDERED",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-27T02:50:24Z",
@@ -104,9 +104,54 @@
     "bytes": 345914346,
     "draft_unmarked": true
    }
+  },
+  "qa": {
+   "started_utc": "2026-12-27T07:38:58Z",
+   "finished_utc": "2026-12-27T07:41:37Z",
+   "wall_s": 158.7,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.26,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL097_v3.json",
+    "scores": {
+     "board_2d": 8.34,
+     "characters_3d": 7.26,
+     "combat": 7.24,
+     "camera": 7.68,
+     "lighting": 7.86,
+     "match_info": 8.36,
+     "composition": 8.08,
+     "mobile": 7.2,
+     "commentary": 7.8,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8.3,
+     "history": 10.0,
+     "engine": 8.34,
+     "editing": 8.0
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T07:44:09Z",
+   "finished_utc": "2026-12-27T07:54:52Z",
+   "wall_s": 643.0,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL097",
+    "duration_s": 1221.91,
+    "files": 17,
+    "master_sha256": "4829e16e02c65012317ab7d393c6a7e7a54b9cfb2922e0c58dee6d2abcf63b6a",
+    "chapters": 9,
+    "seo_title": "Topalov đấu Shirov, Linares 1998: nước 47 được gọi là hay nhất mọi thời đại"
+   }
   }
  },
  "created_utc": "2026-12-27T02:50:24Z",
- "updated_utc": "2026-12-27T05:12:59Z",
- "review_reason": "QA FAIL: sound 9.25"
+ "updated_utc": "2026-12-27T07:54:52Z",
+ "review_reason": "QA FAIL: sound 9.25",
+ "copyright": "PENDING_MARK"
 }
