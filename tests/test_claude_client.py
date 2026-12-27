@@ -41,3 +41,30 @@ def test_vietnamese_text_estimate_stays_high():
     # Counted on the ASCII-escaped JSON, so Vietnamese letters weigh six characters each.
     assert est == len(json.dumps(block)) // 3
     assert est > len(json.dumps(block, ensure_ascii=False)) // 3
+
+
+def test_session_route_exports_the_same_request_and_never_calls_the_api(tmp_path, monkeypatch):
+    """CLAUDE_QUA_PHIEN=1: the request waits in work/phien, the agent's answer is validated, cost 0, no API model named."""
+    import json
+
+    import pytest
+    from commentary import claude_client as cc
+    monkeypatch.setenv("CLAUDE_QUA_PHIEN", "1")
+    monkeypatch.setattr(cc, "CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(cc, "SESSION_DIR", tmp_path / "phien")
+    monkeypatch.setattr(cc, "LEDGER", tmp_path / "ledger.jsonl")
+    monkeypatch.setattr(cc, "_client", lambda: pytest.fail("the API was called"))
+    schema = {"type": "object", "properties": {"score": {"type": "number"}}, "required": ["score"], "additionalProperties": False}
+    (tmp_path / "a.jpg").write_bytes(b"anh")
+    ask = lambda: cc.ask_json("vision_qa_v3", "HE", [{"type": "text", "text": "Khung 0:"}, cc.image_block(tmp_path / "a.jpg")], schema)
+    with pytest.raises(cc.ApiUnavailable, match="waiting for the session"):
+        ask()
+    d = next((tmp_path / "phien").iterdir())
+    assert (d / "image_00.jpg").read_bytes() == b"anh" and "image_00.jpg" in (d / "user.md").read_text()
+    (d / "answer.json").write_text('{"score": "bay"}')
+    with pytest.raises(Exception):
+        ask()
+    (d / "answer.json").write_text('{"score": 7.5}')
+    data, r = ask()
+    assert data == {"score": 7.5} and r.cost_usd == 0 and r.model == cc.SESSION_MODEL
+    assert json.loads((tmp_path / "ledger.jsonl").read_text().splitlines()[-1])["model"] == cc.SESSION_MODEL
