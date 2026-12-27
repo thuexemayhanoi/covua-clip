@@ -22,6 +22,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import time
@@ -597,7 +598,7 @@ SEO_SYSTEM = (
     "ván đấu và tình huống chiến thuật, tối đa 95 ký tự; không tiết lộ người thắng trong tiêu đề và chữ thumbnail; "
     "thumbnail_text tối đa 4 từ, viết hoa, dễ đọc; mô tả 900-1600 ký tự gồm tóm tắt bối cảnh, những gì người xem sẽ học, ghi chú "
     "phương pháp (kỳ phổ lịch sử giữ nguyên, engine chỉ phân tích, đấu trường 3D là minh họa hư cấu), nguồn kỳ phổ; "
-    "không chèn chương (hệ thống tự thêm); từ khóa chính 1 cụm, từ khóa liên quan 12-20 cụm; hashtag 3-6; bình luận ghim 1-3 câu; "
+    "không chèn chương (hệ thống tự thêm); từ khóa chính 1 cụm, từ khóa liên quan 12-20 cụm; hashtag 3-6, chỉ gồm tên người, giải, khai cuộc của ván này hoặc chủ đề cờ vua, viết đúng chính tả như trong FACTS; bình luận ghim 1-3 câu; "
     "câu hỏi tương tác 1 câu. Không emoji quá 2. score_note là tỉ số SAU ván này (không phải trước ván)."
 )
 SEO_SCHEMA = {
@@ -636,6 +637,17 @@ def seo(ep: str, ch: list[tuple[float, str]], duration: float) -> dict:
     return data
 
 
+def thumbnail_ply(plies: list[dict], think: list[int], text: str) -> dict:
+    """The move whose position the thumbnail shows. When the words name a move number ("NƯỚC 18 QUYẾT ĐỊNH") it is that
+    move, a think moment first (group D, WCL070: the picture was move 11); otherwise the first think moment."""
+    m = re.search(r"nước\s+(?:thứ\s+)?(\d+)", text.lower())
+    if m:
+        named = [p for p in plies if (p["ply"] + 1) // 2 == int(m.group(1))]
+        if named:
+            return next((p for p in named if p["ply"] in think), named[0])
+    return next((p for p in plies if p["ply"] in think), plies[len(plies) // 2])
+
+
 def thumbnail(ep: str, mp4: Path, text: str, out: Path) -> None:
     """1280x720: a frame from the first think moment (before the answer is shown) with the episode text and the two
     names. The result is never shown on the thumbnail."""
@@ -644,7 +656,7 @@ def thumbnail(ep: str, mp4: Path, text: str, out: Path) -> None:
     sc = json.loads((WORK / "episodes" / ep / "script.json").read_text())
     plies = [p for p in e["plies"] if p.get("t0", -1) >= 0]
     think = sc.get("think") or []
-    tp = next((p for p in plies if p["ply"] in think), plies[len(plies) // 2])
+    tp = thumbnail_ply(plies, think, text)
     t = max(1.0, tp["t0"] - 2.0)
     frame = out.with_suffix(".frame.png")
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{t:.2f}", "-i", str(mp4), "-frames:v", "1",
