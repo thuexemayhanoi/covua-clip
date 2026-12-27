@@ -58,9 +58,10 @@ def takes(sua: list[dict], out: Path, voice: str) -> dict[str, list[tuple[float,
     """Thu mỗi câu nhiều bản (hạt giống khác nhau); trả về (giây, đỉnh, tệp)."""
     out.mkdir(parents=True, exist_ok=True)
     ds = [{"id": f"{x['id']}_{k}", "text": x["new"]} for x in sua for k in range(BAN_THU)]
-    save(out / "lines.json", ds)
-    subprocess.run([str(S.ROOT / ".cache/tts/venv/bin/python"), "tts/vieneu_tts.py", "--lines", str(out / "lines.json"), "--out", str(out),
-                    "--voice", voice], cwd=S.ROOT, check=True, stdout=subprocess.DEVNULL)
+    if not ((out / "lines.json").exists() and load(out / "lines.json") == ds and all((out / f"{d['id']}.wav").exists() for d in ds)):
+        save(out / "lines.json", ds)
+        subprocess.run([str(S.ROOT / ".cache/tts/venv/bin/python"), "tts/vieneu_tts.py", "--lines", str(out / "lines.json"), "--out", str(out),
+                        "--voice", voice], cwd=S.ROOT, check=True, stdout=subprocess.DEVNULL)
     kq = {}
     for d in ds:
         x, sr = sf.read(out / f"{d['id']}.wav")
@@ -68,12 +69,32 @@ def takes(sua: list[dict], out: Path, voice: str) -> dict[str, list[tuple[float,
     return kq
 
 
-def choose(ds: list[tuple[float, float, Path]], slot: float, goc: float) -> tuple[float, float, Path]:
-    """Bản không vỡ đỉnh, nằm gọn trong chỗ của câu cũ, dài gần câu cũ nhất."""
+def hear(sua: list[dict], thu: dict, out: Path) -> dict[Path, float]:
+    """Máy nghe từng bản thu (cùng bộ nghe với QA): độ khớp với câu mới, 1 là nghe đúng từng chữ."""
+    from quality_control import audio_v3
+    cau, segs, khuc, t, sr = {x["id"]: x["new"] for x in sua}, [], [], 0.5, None
+    for i, ds in thu.items():
+        for s, _, tep in ds:
+            x, sr = sf.read(tep); im = np.zeros(sr)
+            segs.append({"id": tep.stem, "t0": round(t, 3), "t1": round(t + s, 3)}); khuc += [x, im]; t += s + 1.0
+    gop = out / "tat_ca.wav"
+    sf.write(gop, np.concatenate([np.zeros(int(sr * 0.5)), *khuc]), sr)
+    kq = audio_v3.run_asr(gop, segs, out)
+    if kq.get("skipped"):
+        raise SystemExit(f"cần máy nghe để chọn bản thu: {kq['skipped']}")
+    nghe = {x["id"]: x["text"] for x in kq["lines"]}
+    diem = {tep: audio_v3.accuracy(cau[i], nghe.get(tep.stem, "")) for i, ds in thu.items() for _, _, tep in ds}
+    for tep, d in diem.items():
+        print(f"  {tep.stem} khớp {d:.2f}: {nghe.get(tep.stem, '')}")
+    return diem
+
+
+def choose(ds: list[tuple[float, float, Path]], slot: float, goc: float, khop: dict | None = None) -> tuple[float, float, Path]:
+    """Bản không vỡ đỉnh, nằm gọn trong chỗ của câu cũ; máy nghe rõ nhất trước, rồi dài gần câu cũ nhất."""
     ok = [d for d in ds if d[1] < 0.985 and d[0] <= slot]
     if not ok:
         raise SystemExit(f"không bản thu nào vừa {slot:.2f} giây: {[(round(a, 2), round(b, 2)) for a, b, _ in ds]}; rút ngắn câu")
-    return min(ok, key=lambda d: abs(d[0] - goc))
+    return min(ok, key=lambda d: (-round((khop or {}).get(d[2], 0), 3), abs(d[0] - goc)))
 
 
 def splice(cu: np.ndarray, moi: np.ndarray, sr: int, cua: list[tuple[float, float]], mo: float = 0.05) -> np.ndarray:
@@ -107,7 +128,7 @@ def version(ep: str) -> tuple[str, int]:
     return f"{ep}_v{n}", n
 
 
-def dung(ep: str, sua: list[dict], workers: int, bang_moi: bool = False) -> None:
+def dung(ep: str, sua: list[dict], workers: int, bang_moi: bool = False, lam_lai: bool = False) -> None:
     ban, n = version(ep)
     goc, d = S.WORK / "episodes" / ep, S.WORK / "episodes" / ban
     moi, cu_film = S.DELIV / ep / f"{ep}_MASTER_1080p_v{n}.mp4", S.master_path(ep)
@@ -117,6 +138,12 @@ def dung(ep: str, sua: list[dict], workers: int, bang_moi: bool = False) -> None
     for p in (goc, cu_film, lop / "layer.mp4"):
         if not p.exists():
             raise SystemExit(f"thiếu {p}")
+    if lam_lai and d.exists() and not (S.DELIV / ep / f"{ep}_FILM_1080p_v{n}.mp4").exists():   # bản chưa giao: cất đi, không xóa
+        import time
+        dau = f"cat_{int(time.time())}_"
+        for p in (d, moi, S.WORK / "render" / f"{ban}_v3_ui", S.WORK / S._S["dir"] / "drafts" / f"{ban}.mp4"):
+            if p.exists():
+                p.rename(p.with_name(dau + p.name)); print("cất", p.name, "->", dau + p.name)
     if d.exists() or moi.exists():
         raise SystemExit(f"{d} hoặc {moi} đã có: không ghi đè")
     e, ui = load(goc / "episode.json"), load(goc / "v3" / (f"ui_v{n - 1}.json" if n > 2 else "ui.json"))
@@ -129,20 +156,21 @@ def dung(ep: str, sua: list[dict], workers: int, bang_moi: bool = False) -> None
         if sc["lines"][vi[x["id"]]]["text"] != x["old"]:
             raise SystemExit(f"{x['id']}: câu cũ không khớp kịch bản: {sc['lines'][vi[x['id']]]['text']!r}")
     thu = takes(sua, S.WORK / "episodes" / f"{ban}_thu", next(iter(man.values()))["voice"])
+    khop = hear(sua, thu, S.WORK / "episodes" / f"{ban}_thu")
     shutil.copytree(goc, d)
     cua = []
     for x in sua:
         i, t, g = x["id"], tN[x["id"]], man[x["id"]]["seconds"]
         slot = next(m for m in moc if m > t + 1e-6) - t - 0.2
-        s, dinh, tep = choose(thu[i], max(slot, g), g)
+        s, dinh, tep = choose(thu[i], max(slot, g), g, khop)
         shutil.copy(tep, d / "tts" / f"{i}.wav")
-        man[i] = {**man[i], "seconds": round(s, 3), "words": len(x["new"].split()), "rate_wps": round(len(x["new"].split()) / s, 2), "retake": tep.name}
+        man[i] = {**man[i], "seconds": round(s, 3), "words": len(x["new"].split()), "rate_wps": round(len(x["new"].split()) / s, 2), "retake": tep.name, "heard": round(khop[tep], 3)}
         man[i].pop("key", None)
         e["hud"]["captions"] = swap_captions(e["hud"]["captions"], x["old"], x["new"], t, s)
         sc["lines"][vi[i]]["text"] = x["new"]
         sc.setdefault("edits", []).append({"index": vi[i], "old": x["old"], "new": x["new"], "why": x["why"], "version": n})
         cua.append((t - 0.1, t + max(s, g) + 0.35))
-        print(i, f"{g:.2f}s -> {s:.2f}s, chỗ {slot:.2f}s, đỉnh {dinh:.2f}", x["new"])
+        print(i, f"{g:.2f}s -> {s:.2f}s, chỗ {slot:.2f}s, đỉnh {dinh:.2f}, bản {tep.stem}, máy nghe khớp {khop[tep]:.2f}", x["new"])
     for x in narr:
         x["wav"] = str(d / "tts" / Path(x["wav"]).name)
     ui["captions"] = held(e)
@@ -249,13 +277,14 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ep", required=True); ap.add_argument("--sua"); ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--chot", action="store_true", help="nhận bản nháp đã dựng xong mà chưa qua chốt hình")
+    ap.add_argument("--lam-lai", action="store_true", help="cất bản _v<n> chưa giao rồi dựng lại; bản thu cũ được dùng lại nếu câu không đổi")
     ap.add_argument("--bang-moi", action="store_true", help="bảng thông tin được phép mang kiểu mới; bàn 3D vẫn phải y nguyên")
     ap.add_argument("--qa", action="store_true"); ap.add_argument("--giao", action="store_true")
     a = ap.parse_args()
     if not re.fullmatch(r"WCL\d{3}", a.ep):
         raise SystemExit(a.ep)
     if a.sua:
-        dung(a.ep, load(Path(a.sua)), a.workers, a.bang_moi)
+        dung(a.ep, load(Path(a.sua)), a.workers, a.bang_moi, a.lam_lai)
     if a.chot:
         chot(a.ep, a.bang_moi)
     if a.qa:

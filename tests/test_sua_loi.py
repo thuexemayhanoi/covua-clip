@@ -32,3 +32,9 @@ def test_level_check_also_works_for_a_line_at_the_start_of_the_film():
     assert level_gap(a, a, sr, [(0.7, 5.5), (12.0, 14.0)]) == 0
     assert level_gap(a, a / 2, sr, [(0.7, 5.5)]) == pytest.approx(6.02, abs=0.01)
     with pytest.raises(SystemExit): level_gap(a[:6 * sr], a[:6 * sr], sr, [(0.7, 5.5)])
+
+
+def test_the_take_heard_correctly_wins_over_the_one_closest_in_length():
+    from season03.sua_loi import choose
+    ds = [(3.0, 0.6, "a"), (3.4, 0.6, "b"), (3.2, 0.6, "c"), (9.0, 0.6, "d")]
+    assert choose(ds, 3.5, 3.0, {"a": 0.8, "b": 1.0, "c": 1.0, "d": 1.0})[2] == "c"
