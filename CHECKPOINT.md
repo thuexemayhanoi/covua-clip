@@ -271,6 +271,8 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - **WCL070 đạt (nhóm D, 23:08 UTC):** trung bình 8,2, thấp nhất 7,5.
 - Ảnh bìa có chữ "NƯỚC N ..." nay chiếu đúng thế trước nước N (trước đó lấy khoảnh khắc nghĩ đầu tiên: WCL052 và WCL070 sai). Đã làm lại ảnh WCL052; nhóm D đã làm lại ảnh WCL070 và sửa hai hashtag sai (WCL070, WCL065), 23:12 UTC.
 - **WCL076 đạt (nhóm E, 23:28 UTC, chấm lần đầu):** trung bình 8,27, thấp nhất là cảnh đánh 7,2.
+- **WCL081 trượt (nhóm E, 27/12 01:00 UTC):** trung bình 7,86, riêng cảnh đánh 6,5. Lỗi thật ở mã chung: lúc trúng đòn, nạn nhân đã văng khỏi ô bị ăn nên ô đích gần như trống.
+- **Sửa pha ăn quân (27/12, `web/arena`):** nạn nhân ngã ngay trên ô bị ăn (đẩy lùi tối đa 0,46 ô, trước là 1,1); quân đánh vẫn nhắm vào ô đích, đứng xa hơn và chỉ bước vào khi nạn nhân đã mờ; mũi kiếm Tốt dừng ở thân nạn nhân; ô cận cảnh lùi ra để thấy trọn hai quân; giáp bớt chói. Chấm thử một lần trên khung WCL054, trước khi chỉnh ô cận cảnh và độ chói: cảnh đánh 7,0, chưa có điểm phim thật.
 - **WCL054 đạt (27/12 00:35 UTC, chấm lần đầu):** trung bình 8,03, thấp nhất là cảnh đánh 7,0.
 - **WCL074 đạt (nhóm C, 27/12 00:29 UTC, chấm lần đầu):** trung bình 8,30, thấp nhất 7,5.
 - **WCL069 đạt (nhóm C, 23:50 UTC):** lần 1 trượt vì lời bình 6,5; thay 8 câu rồi chấm lại được trung bình 8,24, thấp nhất 7,4 (lời bình 7,8). Báo cáo lần 1: `evidence/qa/WCL069_r1_v3.json` trên nhánh nhóm C.
