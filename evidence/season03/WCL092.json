@@ -1,7 +1,7 @@
 {
  "ep": "WCL092",
  "game": "HAST1922_BOGALE",
- "status": "RENDERED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T10:41:40Z",
@@ -101,8 +101,41 @@
     "bytes": 335408945,
     "draft_unmarked": true
    }
+  },
+  "qa": {
+   "started_utc": "2026-12-27T09:33:40Z",
+   "finished_utc": "2026-12-27T09:47:45Z",
+   "wall_s": 844.4,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": 8.09,
+    "failed": [
+     "combat"
+    ],
+    "unchecked": [],
+    "report": "evidence/qa/WCL092_v3.json",
+    "scores": {
+     "board_2d": 8.34,
+     "characters_3d": 7.06,
+     "combat": 6.74,
+     "camera": 7.68,
+     "lighting": 7.56,
+     "match_info": 8.26,
+     "composition": 7.98,
+     "mobile": 7.2,
+     "commentary": 7.7,
+     "sound": 10.0,
+     "voice": 8.5,
+     "subtitles": 8.3,
+     "history": 10.0,
+     "engine": 8.24,
+     "editing": 7.8
+    }
+   }
   }
  },
  "created_utc": "2026-12-26T10:41:40Z",
- "updated_utc": "2026-12-27T09:32:05Z"
+ "updated_utc": "2026-12-27T09:47:45Z",
+ "review_reason": "QA FAIL: combat 6.74"
 }
