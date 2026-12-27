@@ -47,7 +47,8 @@ _S = {"S01": {"dir": "season01", "legends": "chess_database/world_championship/l
       # QL (QL01-QL30): Lê Quang Liêm against Magnus Carlsen, made like Season 03; titles and keywords come from the matrix
       "QL": {"dir": "hub_quang_liem", "legends": "chess_database/hub_quang_liem/legends.json", "pacing": "season03",
              "qa": "production_season_03", "ui": "3.2", "opening": True, "effort": "low", "world": "steel", "no": 4,
-             "matrix": "hub_quang_liem/games.json"}}[SEASON]
+             "matrix": "hub_quang_liem/games.json",
+             "plan": {"phone": 2, "vua": True}}}[SEASON]      # large right column; the close-up frames both fighters (QA QL01: combat 6.74)
 SEL = json.loads((ROOT / _S["dir"] / "selection.json").read_text())
 LEGENDS = {g["id"]: g for g in json.loads((ROOT / _S["legends"]).read_text())["games"]}
 WORK = ROOT / "work"
@@ -238,7 +239,7 @@ def config(ep: str) -> dict:
                      "địa danh hay giai thoại nào khác:\n" + "\n".join(f"- {f}" for f in facts + ([score] if score else [])))
     else:
         style.append("Không có dữ kiện lịch sử nào được phép dùng ngoài META, biên bản ván và số liệu engine.")
-    meta = {"kicker": SERIES, "event": g["event_vi"], "line2": f"{site} · {g['year']} · {rnd.split(', ')[-1] if rnd else ''}".strip(" ·"),
+    meta = {"kicker": SERIES, "event": g["event_vi"], "line2": f"{short_site(site)} · {g['year']} · {rnd.split(', ')[-1] if rnd else ''}".strip(" ·"),
             "line3": f"Toàn bộ ván đấu, {n_moves} nước", "white": {"name": w, "tag": "Trắng"}, "black": {"name": bl, "tag": "Đen"},
             "engine_label": "STOCKFISH 19 · PHÂN TÍCH", "source_note": f"historical_archive/verification/{e['game']}.json",
             "env3d": e["env3d"]}
@@ -297,6 +298,7 @@ def script(ep: str) -> dict:
     (ep_dir / "v3").mkdir(parents=True, exist_ok=True)
     (ep_dir / "v3" / "meta.json").write_text(json.dumps(c["meta"], ensure_ascii=False, indent=1))
     built = B.build(ep_dir, c["game"], c["meta"], theme="v31_jade" if UI_VERSION == "3.2" else "v31_sage", ui_version=UI_VERSION)
+    season_plan(ep_dir / "v3")
     sc = json.loads((ep_dir / "script.json").read_text())
     return {"duration_s": info["duration_s"], "lines": info["lines"], "words": info["words"], "extended": extended,
             "outro_audit_fixes": len((sc.get("outro_audit") or {}).get("fixes", [])),
@@ -990,8 +992,25 @@ def lines_sha(ep: str) -> str | None:
 
 
 def plan_sig() -> str:
-    """The code that turns a voiced script into the render plan (layout, captions, timings)."""
-    return hashlib.sha256((ROOT / "cinematic_engine" / "broadcast.py").read_bytes()).hexdigest()[:16]
+    """The code that turns a voiced script into the render plan (layout, captions, timings), and the season's plan options."""
+    sig = hashlib.sha256((ROOT / "cinematic_engine" / "broadcast.py").read_bytes()).hexdigest()[:16]
+    return sig + (":" + json.dumps(_S["plan"], sort_keys=True) if _S.get("plan") else "")
+
+
+def short_site(site: str) -> str:
+    """With the large right column "Trực tuyến (chess24)" shrinks the whole line: name the server alone (the narration says it was online)."""
+    m = re.fullmatch(r"Trực tuyến \(([^()]+)\)", site)
+    return m.group(1) if m and _S.get("plan") else site
+
+
+def season_plan(v3: Path) -> None:
+    """Options that earlier seasons switched on film by film: layout.phone (ui.json) and canCanh.vua (battle.json)."""
+    opt = _S.get("plan") or {}
+    for name, key, field, value in (("ui.json", "layout", "phone", opt.get("phone")), ("battle.json", "canCanh", "vua", opt.get("vua"))):
+        if value:
+            plan = json.loads((v3 / name).read_text())
+            plan[key][field] = value
+            (v3 / name).write_text(json.dumps(plan, ensure_ascii=False))
 
 
 def reopen_edited_script(st: dict) -> bool:

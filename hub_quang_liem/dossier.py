@@ -47,10 +47,20 @@ def source_name(src: str) -> str:
     return (L.SRC / "web" / f"{name}.txt").read_text().split("\n", 1)[0]
 
 
+def level(checks: list[dict]) -> str:
+    """Two independent records with the same moves (measured by hub_quang_liem.cross_check), or the single record it rests on."""
+    same = sum(c["status"] in ("identical", "original_record") for c in checks)
+    archives = sum(c["status"] == "identical" for c in checks)
+    if any(c["status"] == "different" for c in checks):
+        return "sources_differ"
+    return "two_sources_identical" if archives and same >= 2 else "single_record"
+
+
 def build() -> dict:
     eps = {e["code"]: e for e in json.loads((HUB / "games.json").read_text())["episodes"]}
     sel = {e["ep"]: e["game"] for e in json.loads((HUB / "selection.json").read_text())["episodes"]}
     results = {k: e["result"] for k, e in eps.items()}
+    compared = json.loads((HUB / "cross_checks.json").read_text())
     pages: dict[str, str] = {}
     out, verif = [], L.ROOT / "historical_archive" / "verification"
     for code, (event, nature, facts) in GAMES.items():
@@ -60,12 +70,12 @@ def build() -> dict:
         if L.sha256_bytes(" ".join(L.uci_list(game)).encode()) != g["moves_sha256"]:
             raise RuntimeError(f"{code}: moves differ from games.json")
         rows = [{"vi": vi, "evidence": q, "source": source_name(s), "verified": check(s, q, results, pages)} for s, vi, q in facts]
-        checks = [{"source": u, "status": "listed"} for u in g["sources"][1:]]
+        checks = compared.get(gid, [])
         rec = {"id": gid, "category": "head_to_head", "event": event, "event_vi": event, "year": int(g["date"][:4]), "site": g["site"],
                "phase": "classical", "format_vi": g["format_vi"], "game_no": None, "nature_vi": nature, "round": game.headers.get("Round"),
                "date": g["date"], "white": g["white"], "black": g["black"], "result": g["result"], "eco": g["eco"], "plies": g["plies"],
                "moves_sha256": g["moves_sha256"], "pgn_path": str(p.relative_to(L.ROOT)), "pgn_sha256": L.sha256_file(p),
-               "primary_source": g["sources"][0], "cross_checks": checks, "verification_level": g["source_level"],
+               "primary_source": g["sources"][0], "cross_checks": checks, "verification_level": level(checks),
                "legality": L.legality(game), "match_score_from_source": {}, "facts": rows, "record_note": None, "license": L.LICENSE_NOTE}
         out.append(rec)
         (verif / f"{gid}.json").write_text(json.dumps({k: rec[k] for k in (
