@@ -134,10 +134,28 @@
    }
   },
   "deliver": {
-   "started_utc": "2026-12-27T08:58:54Z",
-   "done": false
+   "started_utc": "2026-12-27T09:08:57Z",
+   "finished_utc": "2026-12-27T09:08:59Z",
+   "wall_s": 2.5,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL094",
+    "duration_s": 1025.27,
+    "files": 15,
+    "master_sha256": "5159a0b83636b5acdf68ea4838ab35ff9d11b5e10ce8382ca7048ebfe6d46c1e",
+    "chapters": 8,
+    "seo_title": "Richard Réti vs Alexander Alekhine 1925: Xe lao xuống e3 ở Baden-Baden"
+   }
   }
  },
  "created_utc": "2026-12-26T10:14:22Z",
- "updated_utc": "2026-12-27T08:58:54Z"
+ "updated_utc": "2026-12-27T09:08:59Z",
+ "errors": [
+  {
+   "utc": "2026-12-27T09:08:34Z",
+   "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/c132723f46ade426",
+   "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1026, in run_ep\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 166, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1026, in <lambda>\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n                                               ~~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 831, in deliver\n    s = seo(ep, ch, dur)\n  File \"/home/user/covua-clip/season01/run.py\", line 629, in seo\n    data, r = cc.ask_json(\"seo\", SEO_SYSTEM, \"FACTS:\\n\" + json.dumps(facts, ensure_ascii=False, indent=1), SEO_SCHEMA,\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          max_tokens=6000, effort=\"low\", label=f\"seo:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 280, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 219, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 181, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/c132723f46ade426\n"
+  }
+ ],
+ "copyright": "PENDING_MARK"
 }
