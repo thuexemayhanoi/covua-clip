@@ -95,7 +95,7 @@ def version(ep: str) -> tuple[str, int]:
     return f"{ep}_v{n}", n
 
 
-def dung(ep: str, sua: list[dict], workers: int) -> None:
+def dung(ep: str, sua: list[dict], workers: int, bang_moi: bool = False) -> None:
     ban, n = version(ep)
     goc, d = S.WORK / "episodes" / ep, S.WORK / "episodes" / ban
     moi, cu_film = S.DELIV / ep / f"{ep}_MASTER_1080p_v{n}.mp4", S.master_path(ep)
@@ -162,12 +162,27 @@ def dung(ep: str, sua: list[dict], workers: int) -> None:
     tam.unlink(missing_ok=True)
     R.composite(Path(lay["video"]), lop / "layer.mp4", ui["layout"]["hole"], wav, d / "subtitles.srt", tam, ui["duration"], preset="faster",
                 draft=True, can=ui.get("can_canh"))
+    print(json.dumps({"level_diff_db": round(max(lech), 2)}))
+    chot(ep, bang_moi)
+
+
+def chot(ep: str, bang_moi: bool = False) -> None:
+    """So bản nháp với phim đã giao rồi mới nhận. bang_moi: tập dựng trước khi bảng thông tin đổi kiểu (26/12/2026) nên bảng vẽ lại mang
+    kiểu mới, như season03.relabel; khi đó chỉ bàn 3D phải y nguyên, độ lệch cả khung vẫn đo và ghi vào sua_loi.json."""
+    ban, n = version(ep)
+    d, tam, moi = S.WORK / "episodes" / ban, S.WORK / S._S["dir"] / "drafts" / f"{ban}.mp4", S.DELIV / ep / f"{ep}_MASTER_1080p_v{n}.mp4"
+    if moi.exists() or not tam.exists():
+        raise SystemExit(f"cần có {tam} và chưa có {moi}")
+    ghi, ui = load(d / "sua_loi.json"), load(d / "v3" / "ui.json")
+    cu_film, cua = S.DELIV / ep / ghi["from"], ghi["windows"]
     ngoai = [t for t in (ui["duration"] * k / 25 for k in range(1, 25)) if not any(p - 4 <= t <= q + 4 for p, q in cua)]
     lech_hinh = max(panel_diff(cu_film, tam, t, [0, 0, 1920, 1080]) for t in ngoai)
-    if lech_hinh > 1.5:
-        raise SystemExit(f"hình ngoài các câu sửa lệch {lech_hinh:.2f}: dừng, bản nháp ở {tam}")
+    ban3d = max(panel_diff(cu_film, tam, t, ui["layout"]["hole"]) for t in ngoai)
+    if (ban3d if bang_moi else lech_hinh) > 1.5:
+        raise SystemExit(f"hình ngoài các câu sửa lệch {lech_hinh:.2f}, bàn 3D lệch {ban3d:.2f}: dừng, bản nháp ở {tam}")
+    save(d / "sua_loi.json", {**ghi, "new_panel_style": bang_moi, "frame_diff_max": round(lech_hinh, 3), "board_diff_max": round(ban3d, 3)}, indent=1)
     shutil.move(str(tam), moi)
-    print(json.dumps({"master": str(moi), "picture_diff_max": round(lech_hinh, 3), "level_diff_db": round(max(lech), 2)}, ensure_ascii=False))
+    print(json.dumps({"master": str(moi), "picture_diff_max": round(lech_hinh, 3), "board_diff_max": round(ban3d, 3), "new_panel_style": bang_moi}, ensure_ascii=False))
 
 
 def ban_moi(ep: str) -> tuple[str, int, Path]:
@@ -221,12 +236,16 @@ def giao(ep: str) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ep", required=True); ap.add_argument("--sua"); ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--chot", action="store_true", help="nhận bản nháp đã dựng xong mà chưa qua chốt hình")
+    ap.add_argument("--bang-moi", action="store_true", help="bảng thông tin được phép mang kiểu mới; bàn 3D vẫn phải y nguyên")
     ap.add_argument("--qa", action="store_true"); ap.add_argument("--giao", action="store_true")
     a = ap.parse_args()
     if not re.fullmatch(r"WCL\d{3}", a.ep):
         raise SystemExit(a.ep)
     if a.sua:
-        dung(a.ep, load(Path(a.sua)), a.workers)
+        dung(a.ep, load(Path(a.sua)), a.workers, a.bang_moi)
+    if a.chot:
+        chot(a.ep, a.bang_moi)
     if a.qa:
         qa(a.ep)
     if a.giao:
