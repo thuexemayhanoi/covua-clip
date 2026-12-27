@@ -1,7 +1,7 @@
 {
  "ep": "WCL095",
  "game": "SANR1930_ALENIM",
- "status": "RENDERED",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T20:31:37Z",
@@ -104,9 +104,50 @@
   },
   "qa": {
    "started_utc": "2026-12-27T09:06:05Z",
-   "done": false
+   "finished_utc": "2026-12-27T09:07:44Z",
+   "wall_s": 98.6,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.27,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL095_v3.json",
+    "scores": {
+     "board_2d": 8.54,
+     "characters_3d": 7.46,
+     "combat": 7.44,
+     "camera": 7.68,
+     "lighting": 7.86,
+     "match_info": 8.36,
+     "composition": 8.08,
+     "mobile": 7.3,
+     "commentary": 7.6,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8.2,
+     "history": 10.0,
+     "engine": 8.14,
+     "editing": 7.9
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T09:07:44Z",
+   "finished_utc": "2026-12-27T09:17:49Z",
+   "wall_s": 605.1,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL095",
+    "duration_s": 1004.01,
+    "files": 16,
+    "master_sha256": "eb829624457ec326689ca708fcc519a7f013b8b40f790812388df652b3de3954",
+    "chapters": 6,
+    "seo_title": "Alekhine vs Nimzowitsch, San Remo 1930: Khẩu súng Alekhine ra đời"
+   }
   }
  },
  "created_utc": "2026-12-26T20:31:37Z",
- "updated_utc": "2026-12-27T09:06:05Z"
+ "updated_utc": "2026-12-27T09:17:49Z",
+ "copyright": "PENDING_MARK"
 }
