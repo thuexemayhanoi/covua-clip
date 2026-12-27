@@ -1,7 +1,7 @@
 {
  "ep": "WCL099",
  "game": "WIJK2004_CARERN",
- "status": "VERIFIED",
+ "status": "RENDERING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-27T04:07:05Z",
@@ -49,9 +49,51 @@
   },
   "script": {
    "started_utc": "2026-12-27T04:07:05Z",
+   "finished_utc": "2026-12-27T04:17:59Z",
+   "wall_s": 654.2,
+   "done": true,
+   "result": {
+    "duration_s": 998.773,
+    "lines": 196,
+    "words": 2772,
+    "extended": [],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.2375028,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      16,
+      35,
+      43,
+      53
+     ],
+     "target_s": 1116.0,
+     "nonspeech_s": 264.2,
+     "target_words": 3821,
+     "planned_s": 998.773
+    },
+    "dropped_lines": 2,
+    "built": {
+     "events": 57,
+     "duration": 998.773,
+     "battle_shots": 1,
+     "arrows": 5
+    }
+   },
+   "lines_sha": "5d2bdcacd83a81d0",
+   "plan_sig": "a3b4158292f1af38"
+  },
+  "render": {
+   "started_utc": "2026-12-27T04:17:59Z",
    "done": false
   }
  },
  "created_utc": "2026-12-27T04:07:05Z",
- "updated_utc": "2026-12-27T04:07:05Z"
+ "updated_utc": "2026-12-27T04:17:59Z"
 }
