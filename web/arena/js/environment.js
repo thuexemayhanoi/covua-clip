@@ -207,6 +207,28 @@ function colosseum(group, rnd, flames) {
   return { crowd: crowdU };
 }
 
+// Board view of the left panel looks down on the floor behind the board: a processional carpet between braziers and
+// two standards fills it, instead of a bare field of sand.
+function boardStage(group, flames, night) {
+  const z0 = -6.9, L = night ? 5.4 : 15;   // night hall: up to the middle column, it has its own fires and banners
+  const flat = (w, x, y, c) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, L).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: c, roughness: 0.95 }));
+    m.position.set(x, y, z0 - L / 2); m.receiveShadow = true; group.add(m);
+  };
+  flat(3.4, 0, -0.9, 0x9a1418);
+  for (const x of [-1.5, 1.5]) flat(0.16, x, -0.89, 0xe0b04a);
+  if (night) return;
+  for (const z of [-8.1, -11.6]) for (const x of [-2.7, 2.7]) brazier(group, x, z, flames, 1.1);
+  const wood = new THREE.MeshStandardMaterial({ color: 0x4a2e19, roughness: 0.7 }), trim = new THREE.MeshStandardMaterial({ color: 0xe0b04a, roughness: 0.5, metalness: 0.2, side: THREE.DoubleSide });
+  for (const x of [-4.9, 4.9]) {
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 4.6, 10), wood); pole.position.set(x, 1.38, -9.3); pole.castShadow = true;
+    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.2, 8).rotateZ(Math.PI / 2), trim); bar.position.set(x, 3.45, -9.2);
+    const cloth = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 3.0), new THREE.MeshStandardMaterial({ color: 0x4a2480, roughness: 0.9, side: THREE.DoubleSide })); cloth.position.set(x, 1.9, -9.12); cloth.rotation.x = -0.14; cloth.castShadow = true;
+    const hem = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.2), trim); hem.position.set(x, 0.45, -8.9); hem.rotation.x = -0.14;
+    group.add(pole, bar, cloth, hem);
+  }
+}
+
 function columnRing(group, radius, n, height, mat, rnd, broken = false) {
   const shaft = new THREE.CylinderGeometry(0.42, 0.48, 1, 16);
   const cap = new THREE.BoxGeometry(1.2, 0.35, 1.2);
@@ -314,7 +336,7 @@ function gold(g, x, y, w, h) {
   gr.addColorStop(0, '#f3d98a'); gr.addColorStop(0.5, '#b98a34'); gr.addColorStop(1, '#6e4c18');
   g.fillStyle = gr; g.fillRect(x, y, w, h);
 }
-function operaHouse(group, rnd, flames) {
+function operaHouse(group, rnd, flames, { boardStage = false } = {}) {
   // polished parquet stage floor
   const wood = noiseCanvas(512, 131, (u, v, fbm) => {
     const plank = Math.floor(v * 4) % 2 ? 0.92 : 1.0;
@@ -369,7 +391,7 @@ function operaHouse(group, rnd, flames) {
   for (let i = 0; i < cp.count; i++) cp.setZ(i, Math.sin(cp.getX(i) * 2.6) * 0.32 + Math.sin(cp.getX(i) * 7.1) * 0.08);
   curtainG.computeVertexNormals();
   const curtainM = new THREE.MeshPhysicalMaterial({ color: 0x8a0f16, roughness: 0.85, sheen: 1, sheenRoughness: 0.35, sheenColor: new THREE.Color(0xff8a7a), side: THREE.DoubleSide });
-  const curtain = new THREE.Mesh(curtainG, curtainM); curtain.position.set(0, 7.1, -19.5); group.add(curtain);
+  const curtain = new THREE.Mesh(curtainG, curtainM); curtain.position.set(0, 7.1, boardStage ? -7.7 : -19.5); group.add(curtain);
   const goldM = new THREE.MeshStandardMaterial({ color: 0xc9a24a, metalness: 1, roughness: 0.32 });
   for (const sx of [-1, 1]) {
     const col = new THREE.Mesh(new THREE.BoxGeometry(1.4, 16, 1.2), goldM); col.position.set(sx * 15.6, 7.1, -19.2); group.add(col);
@@ -377,8 +399,8 @@ function operaHouse(group, rnd, flames) {
   const lintel = new THREE.Mesh(new THREE.BoxGeometry(33, 1.6, 1.2), goldM); lintel.position.set(0, 15.4, -19.2); group.add(lintel);
   // dark coffered ceiling with a gold ring, and a crystal chandelier over the board
   const ceil = new THREE.Mesh(new THREE.CircleGeometry(26, 64), new THREE.MeshStandardMaterial({ color: 0x24140c, roughness: 0.8, side: THREE.DoubleSide }));
-  ceil.rotation.x = Math.PI / 2; ceil.position.y = 14.8; group.add(ceil);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(9, 0.25, 8, 96), goldM); ring.rotation.x = Math.PI / 2; ring.position.y = 14.6; group.add(ring);
+  ceil.rotation.x = Math.PI / 2; ceil.position.y = 14.8; if (!boardStage) group.add(ceil);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(9, 0.25, 8, 96), goldM); ring.rotation.x = Math.PI / 2; ring.position.y = 14.6; if (!boardStage) group.add(ring);
   const crystal = new THREE.MeshStandardMaterial({ color: 0xfff4dc, emissive: 0xffd9a0, emissiveIntensity: 2.2, roughness: 0.2 });
   const chand = new THREE.Group(); chand.position.set(0, 11.2, 0);
   for (const [rr, yy, n] of [[1.6, 0, 18], [1.1, 0.6, 12], [0.6, 1.15, 8]]) {
@@ -389,7 +411,16 @@ function operaHouse(group, rnd, flames) {
     }
   }
   const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 3.6, 8), goldM); stem.position.y = 3.0; chand.add(stem);
-  group.add(chand);
+  if (!boardStage) group.add(chand);   // board view: the lens is above the ceiling, no roof and no chandelier
+  if (boardStage) {
+    // board view of the left panel: the curtain comes down right behind the dais, with a gold fringe and two candelabra
+    const fg = new THREE.PlaneGeometry(30, 0.5, 160, 1), fp = fg.attributes.position;
+    for (let i = 0; i < fp.count; i++) fp.setZ(i, cp.getZ(i % 161) + 0.03);
+    fg.computeVertexNormals();
+    const fringe = new THREE.Mesh(fg, new THREE.MeshStandardMaterial({ color: 0xe0b04a, roughness: 0.5, metalness: 0.25, side: THREE.DoubleSide }));
+    fringe.position.set(0, -0.65, -7.7); group.add(fringe);
+    for (const x of [-3.9, 3.9]) candelabrum(group, x, -6.9, goldM, crystal);
+  }
   // footlight candelabra at the dais corners (warm practical lights in the frame)
   for (const [x, z] of [[7.2, 7.2], [-7.2, 7.2], [7.2, -7.2], [-7.2, -7.2]]) candelabrum(group, x, z, goldM, crystal);
   return { crowd: crowdU };
@@ -492,7 +523,8 @@ export function buildEnvironment(scene, renderer, name = 'colosseum', tune = {})
 
   dais(group);
   const builders = { colosseum, temple, fortress, ruins, night: nightHall, opera: operaHouse };
-  const extra = builders[E.kind](group, rnd, flames) || {};
+  const extra = builders[E.kind](group, rnd, flames, tune) || {};
+  if (tune.boardStage && E.kind !== 'opera') boardStage(group, flames, E.kind === 'night');
   scene.add(group);
   return {
     def: E, group, key, flames, crowd: extra.crowd || null,

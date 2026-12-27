@@ -2,14 +2,17 @@
 import * as THREE from 'three';
 import { FILES, sqToXZ, mulberry32 } from './util.js';
 
-function marbleSquares(size = 2048, seed = 7) {
+const MARBLE = { light: ['#d9c49c', '#d4bf96', '#dcc8a2'], dark: ['#2e4a3b', '#2a4536', '#33503f'] };   // travertine, verde antico
+// board view of the left panel: cream and brown wood, both army colours stand out on both squares (grain runs along the files)
+const WOOD = { light: ['#ecd9b0', '#e8d3a8', '#efddb8'], dark: ['#8a5a36', '#855533', '#90603b'], grain: true };
+
+function boardSquares(kind = MARBLE, size = 2048, seed = 7) {
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const g = c.getContext('2d');
   const s = size / 8;
   const rnd = mulberry32(seed);
-  const light = ['#d9c49c', '#d4bf96', '#dcc8a2'];   // travertine
-  const dark = ['#2e4a3b', '#2a4536', '#33503f'];   // verde antico
+  const { light, dark } = kind;
   for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
     const isLight = (r + f) % 2 === 1;  // a1 dark
     const pal = isLight ? light : dark;
@@ -19,7 +22,13 @@ function marbleSquares(size = 2048, seed = 7) {
     // veins
     g.save();
     g.beginPath(); g.rect(f * s, (7 - r) * s, s, s); g.clip();
-    for (let v = 0; v < 5; v++) {
+    for (let v = 0; kind.grain && v < 34; v++) {
+      g.strokeStyle = isLight ? `rgba(150,105,55,${0.05 + rnd() * 0.12})` : `rgba(45,22,8,${0.06 + rnd() * 0.18})`;
+      g.lineWidth = 0.8 + rnd() * 2.6;
+      const x = f * s + rnd() * s, y = (7 - r) * s, k = (rnd() - 0.5) * s * 0.12;
+      g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + k, y + s * 0.33, x - k, y + s * 0.66, x + k * 0.5, y + s); g.stroke();
+    }
+    for (let v = 0; !kind.grain && v < 5; v++) {
       g.strokeStyle = isLight ? `rgba(150,135,110,${0.10 + rnd() * 0.18})` : `rgba(200,225,205,${0.06 + rnd() * 0.12})`;
       g.lineWidth = 0.6 + rnd() * 2.2;
       g.beginPath();
@@ -88,7 +97,7 @@ function coordLabels() {
   return grp;
 }
 
-export function buildBoard() {
+export function buildBoard(kind = 'marble') {
   const group = new THREE.Group();
   group.name = 'board';
   const frame = new THREE.Mesh(new THREE.BoxGeometry(9, 0.16, 9),
@@ -102,7 +111,7 @@ export function buildBoard() {
   frame.receiveShadow = true;
   group.add(frame);
   const squares = new THREE.Mesh(new THREE.PlaneGeometry(8, 8),
-    new THREE.MeshStandardMaterial({ map: marbleSquares(), roughness: 0.5, metalness: 0.0, envMapIntensity: 0.18 }));
+    new THREE.MeshStandardMaterial({ map: boardSquares(kind === 'wood' ? WOOD : MARBLE), roughness: 0.5, metalness: 0.0, envMapIntensity: 0.18 }));
   squares.rotation.x = -Math.PI / 2;
   squares.position.y = 0.002;
   squares.receiveShadow = true;
@@ -178,5 +187,7 @@ export function buildBoard() {
     }
   }
   function hideCoords() { for (const sp of coords.children) sp.visible = false; }
-  return { group, setOverlays, nearCoords, hideCoords };
+  // board view: file letters on the near edge, rank numbers on the left edge, like the 2D board in the middle
+  function viewCoords() { for (const sp of coords.children) sp.visible = sp.userData.fileEdge === 1 || sp.userData.rankEdge === -1; }
+  return { group, setOverlays, nearCoords, hideCoords, viewCoords };
 }

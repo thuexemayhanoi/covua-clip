@@ -284,3 +284,36 @@ def test_paced_whoosh_ends_before_the_clash():
     end = 2.0 - M.WHOOSH_LEAD_S + len(w) / M.SR
     assert end <= 2.0 - 0.05          # a clean gap before the clash attack
     assert M.WHOOSH_GAIN < 0.8         # under the clash (placed at 0.8)
+
+
+def test_left_panel_shows_the_whole_board_by_default(monkeypatch):
+    monkeypatch.delenv("COVUA_LEFT3D", raising=False)
+    ep, an, ev = _setup()
+    ep["calm_stride"] = 2
+    for env in ("opera_house", "colosseum", "night_hall"):
+        b = B.battle_plan(ep, ev, env)
+        assert b["boardView"] is True and b["env"] == env and (b["width"], b["height"]) == (528, 902)
+        assert [(s["shot"], s["t0"], s["t1"]) for s in b["shots"]] == [("bt_board", 0, ep["duration"])]
+        assert not b.get("ghostOccluders") and Q3.gate_camera(b)["pass"]
+    # repeated frames only while nothing moves: never during a move, a blow or the camera's way back after a capture
+    assert b["calmStride"] == 2 and b["calm"]
+    for a, z in b["calm"]:
+        assert z - a > 0.4
+        for p in ep["plies"]:
+            busy = B.impact_time(p) + 2.45 if p.get("capture") else p["t1"]
+            assert z <= p["t0"] or a >= busy, (a, z, p["san"])
+
+
+def test_left_panel_close_shots_stay_available_for_old_videos(monkeypatch):
+    ep, an, ev = _setup()
+    old = B.battle_plan(ep, ev, view="can")
+    assert "boardView" not in old and old["ghostOccluders"] and old["shots"] == B.battle_shots(ep, ev)
+    monkeypatch.setenv("COVUA_LEFT3D", "can")
+    assert B.battle_plan(ep, ev) == old
+    monkeypatch.setenv("COVUA_LEFT3D", "gan")
+    try:
+        B.battle_plan(ep, ev)
+    except ValueError as e:
+        assert "COVUA_LEFT3D" in str(e)
+    else:
+        raise AssertionError("a typo must not silently pick a view")

@@ -18,6 +18,7 @@ export const SHOT_TYPES = {
   dolly_in: { vi: 'Đẩy máy vào ô then chốt', board: true },
   king_close: { vi: 'Cận cảnh Vua (chiếu / chiếu hết)', board: false },
   crowd_sweep: { vi: 'Lia khán đài', board: false },
+  bt_board: { vi: 'Ô trái video dài: trọn bàn, máy cao đứng yên (boardView.js)', board: true },
   bt_track: { vi: 'V3: bám theo chiến binh (3/4 phía trước)', board: false },
   bt_duel: { vi: 'V3: hai người qua vai trong đòn đánh', board: false },
   bt_hero: { vi: 'V3: góc thấp tôn vinh người thắng', board: false },

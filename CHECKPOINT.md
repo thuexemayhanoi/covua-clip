@@ -222,3 +222,9 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - Đã xoá mã nội bộ WCLxxx khỏi tiêu đề, mô tả và hashtag. Metadata ghi `full_video: true`, trạng thái REVIEW, CVW1 PENDING_MARK.
 - Drive: thư mục "HUYỀN THOẠI KỲ ĐÀI THẾ GIỚI – SEO ĐỦ 50 TRẬN" (1IBZq1JyaOhKGxEiscZgNsJcUXH0TkOi5): SRT/THUMBNAIL/SEO_JSON mỗi thư mục 50 file. Sheet danh mục 1a3rB4A6-VO4ybfZ-C7HqE4gGz6c6onAmxsDHF_fmCYI gồm 2 tab: SEO_50_TRAN (có link file) và SEO_CHI_TIET.
 - Chạy lại: `python3 season02/seo50_pack.py`.
+
+## Góc bàn cờ cho ô 3D bên trái (2026-12-22)
+- Ô trái video dài trước đây quay sát từng chiến binh và cắt cảnh liên tục nên không theo dõi được ván cờ. Nay mặc định là một góc cao đứng yên, thấy trọn bàn (`web/arena/js/boardView.js`), cùng kiểu với `cotuong-clip`.
+- Đã đo: 12/12 nước ăn quân ván Opera khớp thời điểm va chạm (lệch dưới 1 ms); góc cũ (`COVUA_LEFT3D=can`) cho ảnh giống hệt từng byte so với trước khi sửa. Dựng một khung khoảng 0,69 s (góc cũ 0,56 s) trên máy 2 nhân.
+- Đã nhìn bằng mắt 6 bối cảnh, nước thường, ăn quân, chiếu, nhập thành, chiếu hết và mẫu 11,5 s. Chưa dựng lại tập nào, chưa chạy lại QA; MP4 đã giao giữ nguyên.
+- Shorts 9:16 không đổi: vốn đã dùng `broadcast_white` thấy trọn bàn.

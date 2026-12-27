@@ -29,6 +29,7 @@ jobs:
           cd web && npm ci
           for f in arena/js/*.js broadcast/js/*.js; do node --check "$f"; done
           node --check ../renderer/capture.mjs
+          node --test tests/*.test.mjs
       - name: Master Matrix builds
         run: python -m automation.master_matrix
       - name: No secrets or heavy media tracked
