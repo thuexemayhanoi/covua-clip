@@ -23,7 +23,7 @@ from cinematic_engine.v3_render import impact_times, layer_slices
 ROOT = Path(__file__).resolve().parents[1]
 W, H, FPS = 1080, 1920, 30
 BOARD = (50, 420, 980, 1060)                    # x, y, w, h: chừa trên cho tên kênh, dưới và phải cho nút của YouTube
-CLASH = (7.8, 16, 16)                           # intro từ giây 7,8: 16 khung nhịp thường tới lúc chạm kiếm, 16 khung chậm một nửa
+CLASH = (7.8, 16, 11)                           # intro từ giây 7,8: 16 khung nhịp thường tới lúc chạm kiếm, 11 khung chậm một nửa (cảnh kế bắt đầu ở 8,52)
 NEN, VANG = (6, 24, 20), (255, 214, 74)
 
 
@@ -54,8 +54,32 @@ def picture(sp: dict, work: Path, workers: int) -> dict:
     n3 = round(sp["answer"]["until"] * FPS) - n1 - n2
     k = round(CLASH[0] * 60)
     out = {"a": layer_slices(plan, "arena", work / "a", f1, f1 + n1, workers), "b": layer_slices(ip, "intro", work / "b", k, k + 2 * CLASH[1] + CLASH[2], workers),
-           "c": layer_slices(plan, "arena", work / "c", f2, f2 + n3, workers), "n": (n1, n2, n3)}
+           "n": (n1, n2, n3)}
+    z = sp["answer"].get("zoom")
+    if z:                                       # vẽ to sẵn để lúc phóng vào không bị mờ
+        to = 2 * round(1.5 * BOARD[2] / 2), 2 * round(1.5 * BOARD[3] / 2)
+        plan = work / "battle_to.json"; plan.write_text(json.dumps(b | {"width": to[0], "height": to[1]}))
+    out["c"] = layer_slices(plan, "arena", work / "c", f2, f2 + n3, workers)
+    if z:
+        out["c"] = push_in(out["c"], work / "c_phong.mp4", to, z, (n1 + n2) / FPS)
     return out
+
+
+def push_in(src: Path, dst: Path, size: tuple[int, int], z: dict, t_start: float) -> Path:
+    """Máy tiến chậm vào chỗ Vua bị chiếu hết; cắt theo tọa độ lẻ nên không giật."""
+    w, h = size
+    rd = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(src), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    wr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{BOARD[2]}x{BOARD[3]}", "-r", str(FPS), "-i", "-", *intro.VIDEO, str(dst)], stdin=subprocess.PIPE)
+    i = 0
+    while len(raw := rd.stdout.read(w * h * 3)) == w * h * 3:
+        u = np.clip((t_start + i / FPS - z["t0"]) / (z["t1"] - z["t0"]), 0, 1); k = 1 + (z["scale"] - 1) * u * u * (3 - 2 * u)
+        bw, bh = w / k, h / k
+        x, y = np.clip(w * z["center"][0] - bw / 2, 0, w - bw), np.clip(h * z["center"][1] - bh / 2, 0, h - bh)
+        wr.stdin.write(Image.frombuffer("RGB", (w, h), raw).resize(BOARD[2:], Image.LANCZOS, box=(x, y, x + bw, y + bh)).tobytes()); i += 1
+    wr.stdin.close()
+    if wr.wait() or rd.wait():
+        raise RuntimeError("push_in: ffmpeg")
+    return dst
 
 
 def voices(sp: dict, work: Path) -> list[dict]:
@@ -108,6 +132,10 @@ def build(sp: dict, out: Path, workers: int) -> None:
     d.text((W / 2, y + h + 62), sp["foot"], font=font(40, "SemiBold"), fill=(214, 196, 140), anchor="mm"); nen.save(work / "nen.png")
     lop = [(text_png(work / "de.png", sp["puzzle"]["title"], 100, 120, VANG), 0, t1)]
     lop += [(text_png(work / f"td{i}.png", q["text"], 100, 120, VANG), q["t0"], q["t1"]) for i, q in enumerate(sp["titles"])]
+    che = Image.new("RGBA", (W, H)); ImageDraw.Draw(che).rectangle((0, y + h + 6, x - 1, y + h + 22), fill=NEN + (255,)); che.save(work / "che.png")
+    if e := sp.get("end"):                      # ảnh bìa của video dài thay cho bàn cờ
+        im = Image.new("RGBA", (W, H)); im.paste(Image.new("RGB", (w, h), NEN), (x, y)); bia = Image.open(ROOT / e["image"]).convert("RGB")
+        bia = bia.resize((w, round(bia.height * w / bia.width)), Image.LANCZOS); im.paste(bia, (x, y + (h - bia.height) // 2 - 60)); im.save(work / "cuoi.png"); lop.append((work / "cuoi.png", e["t0"], T))
     lop.append((text_png(work / "ten.png", ["CỜ VUA 3D"], 160, 1420, VANG, "Black", 9), t1 + CLASH[1] / FPS, t2))
     caps = [c for v in vo for c in caption_chunks(v["text"], v["t"], v["seconds"], max_words=8)]
     for i, c in enumerate(caps):
@@ -117,7 +145,7 @@ def build(sp: dict, out: Path, workers: int) -> None:
         cmd += ["-i", str(pic[k])]
     for p, *_ in lop:
         cmd += ["-loop", "1", "-framerate", str(FPS), "-i", str(p)]
-    cmd += ["-i", str(wav)]
+    cmd += ["-loop", "1", "-framerate", str(FPS), "-i", str(work / "che.png"), "-i", str(wav)]
     # đoạn chạm kiếm dựng ở 60 khung: nửa đầu lấy cách khung (nhịp thường), nửa sau lấy đủ (chậm một nửa)
     g = [f"[1:v]setpts=PTS-STARTPTS[a]", f"[2:v]select='lt(n,{2 * CLASH[1]})*not(mod(n,2))+gte(n,{2 * CLASH[1]})',setpts=N/({FPS}*TB)+{t1}/TB[b]",
          f"[3:v]setpts=PTS-STARTPTS+{t2}/TB[c]",
@@ -127,8 +155,8 @@ def build(sp: dict, out: Path, workers: int) -> None:
     for i, (_, a, z) in enumerate(lop):
         g.append(f"[{v}][{4 + i}:v]overlay=0:0:enable='gte(t,{a - 0.001})*lt(t,{z - 0.001})'[w{i}]"); v = f"w{i}"
     # thanh thời gian của câu đố
-    g.append(f"color=c=0xFFD64A:s={w}x12:r={FPS}[tg];[{v}][tg]overlay=x='{x}-{w}*t/{t1}':y={y + h + 8}:shortest=0:enable='lt(t,{t1 - 0.001})'[q];[q]setsar=1,format=yuv420p[out]")
-    subprocess.run([*cmd, "-filter_complex", ";".join(g), "-map", "[out]", "-map", f"{4 + len(lop)}:a", *intro.VIDEO, *intro.AUDIO, "-t", str(T), "-movflags", "+faststart", str(out)], check=True)
+    g.append(f"color=c=0xFFD64A:s={w}x12:r={FPS}[tg];[{v}][tg]overlay=x='{x}-{w}*t/{t1}':y={y + h + 8}:shortest=0:enable='lt(t,{t1 - 0.001})'[q0];[q0][{4 + len(lop)}:v]overlay=0:0:enable='lt(t,{t1 - 0.001})'[q];[q]setsar=1,format=yuv420p[out]")
+    subprocess.run([*cmd, "-filter_complex", ";".join(g), "-map", "[out]", "-map", f"{5 + len(lop)}:a", *intro.VIDEO, *intro.AUDIO, "-t", str(T), "-movflags", "+faststart", str(out)], check=True)
     print(json.dumps({"out": str(out), "captions": caps}, ensure_ascii=False))
 
 
