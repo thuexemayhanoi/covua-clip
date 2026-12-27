@@ -26,7 +26,7 @@ CATEGORIES = {
     "hook": "ba giây đầu: hiểu ngay câu đố là gì, có muốn xem tiếp không",
     "board": "bàn cờ: nhận ra từng quân, Vua bị vây ở đâu, ô và tọa độ rõ, vệt nước đi rõ",
     "characters_3d": "quân thép 3D: hình khối, chi tiết giáp, vật liệu, nhận ra vai trò quân",
-    "climax": "cao trào: nước chiếu hết và cú ngã của Vua đen (qua các khung 'fall')",
+    "climax": "cao trào: nước chiếu hết và cú ngã của Vua thua (qua các khung 'fall')",
     "camera": "máy quay: góc, cỡ cảnh, quân chính không bị che hay cắt mất",
     "lighting": "ánh sáng và vật liệu",
     "composition": "bố cục khung dọc: cân đối, không trống trải, không chật, phân cấp thị giác",
@@ -65,7 +65,7 @@ def mates_in_one(fen: str) -> list[str]:
 
 
 def unsafe(layout: list[dict]) -> list[str]:
-    """Các dòng chữ quan trọng nằm dưới giao diện của YouTube."""
+    """Các dòng chữ quan trọng nằm dưới giao diện của YouTube. Phần trang trí (decor) được phép bị che, và báo riêng."""
     s, bad = SH.SAFE, []
     for q in layout:
         x0, y0, x1, y1 = q["box"]
@@ -79,13 +79,13 @@ def picks(sp: dict) -> list[tuple[str, float]]:
     T, roi = sp["seconds"], landing(sp)
     out = [("section", (a + b) / 2 / SH.FPS) for a, b in SH.cuts(sp).values()]
     out += [("even", T * (i + 0.5) / 6) for i in range(6)] + [("fall", roi + d) for d in (0.15, 0.7, 1.4)]
-    return out + [("phone", T * 0.1), ("phone", T * 0.65)]
+    return [(k, min(t, T - 0.1)) for k, t in out + [("phone", T * 0.1), ("phone", T * 0.65)]]
 
 
 def landing(sp: dict) -> float:
     """Giây trên Short lúc quân chiếu hết tới ô."""
     b = json.loads((ROOT / "work" / "episodes" / sp["ep"] / "v3" / "battle.json").read_text())
-    p = next(q for q in b["plies"] if sp["move"]["from"] <= q["t0"] <= sp["move"]["from"] + 1)
+    p = SH.mating_ply(sp, b)
     return SH.cuts(sp)["move"][0] / SH.FPS + p["t1"] - sp["move"]["from"]
 
 
@@ -98,8 +98,10 @@ def gates(sp: dict, video: Path, work: Path) -> dict:
                          "size": [v["width"], v["height"]], "frames": int(v["nb_frames"]), "seconds": float(pr["format"]["duration"])}}
     mates = mates_in_one(sp["fen"])
     out["puzzle"] = {"pass": mates == [sp["answer"]], "mates_in_one": mates}
-    layout = json.loads((work / "layout.json").read_text()); bad = unsafe(layout)
-    out["safe_area"] = {"pass": not bad, "texts": len(layout), "outside": bad}
+    layout = json.loads((work / "layout.json").read_text()); bad = unsafe([q for q in layout if not q.get("decor")])
+    out["safe_area"] = {"pass": not bad, "texts": len(layout), "outside": bad, "decor_covered": unsafe([q for q in layout if q.get("decor")])}
+    err = SH.text_errors(sp); SH.mating_ply(sp, json.loads((ROOT / "work" / "episodes" / sp["ep"] / "v3" / "battle.json").read_text()))
+    out["chess_text"] = {"pass": not err, "wrong": err}
     caps = json.loads((work / "captions.json").read_text())
     cps = [round(len(c["text"]) / (c["t1"] - c["t0"]), 1) for c in caps]
     out["captions"] = {"pass": max(cps) <= 21 and all(x["t1"] <= y["t0"] + 1e-6 for x, y in zip(caps, caps[1:])), "chars_per_second": cps}
@@ -111,11 +113,12 @@ def gates(sp: dict, video: Path, work: Path) -> dict:
     if r.get("skipped"):
         out["speech"] = {"pass": None, "skipped": r["skipped"]}
     else:
-        rows = [{"id": x["id"], "text": x["text"], "heard": h["text"], "match": round(A.accuracy(x["text"], h["text"]), 2)} for x, h in zip(sp["voice"], r["lines"])]
-        out["speech"] = {"pass": min(q["match"] for q in rows) >= 0.6, "lines": rows}      # tên riêng và "mười ba" viết thành 13 bị tính là lệch
+        rows = [{"id": x["id"], "text": x["text"], "heard": h["text"], "match": round(A.accuracy(x["text"], h["text"]), 2),
+                 "facts_lost": sorted(SH.facts(x["text"]) - SH.facts(h["text"]))} for x, h in zip(sp["voice"], r["lines"])]
+        out["speech"] = {"pass": all(q["match"] >= SH.MATCH_MIN and not q["facts_lost"] for q in rows), "lines": rows}     # ô cờ, quân và phe phải nghe đúng từng chữ
     c = SH.cuts(sp)["clash"][0] / SH.FPS + SH.CLASH[1] / SH.FPS
-    row = A.sfx_sync(A.decode(video), [{"what": "hai Vua chạm kiếm", "t": c}])[0]
-    out["sync"] = {"pass": bool(row.get("in_sync")), **row}
+    rows = A.sfx_sync(A.decode(video), [{"what": "hai Vua chạm kiếm", "t": round(c, 3)}, {"what": "Vua thua chạm đất", "t": round(landing(sp) + SH.FALL, 3)}])
+    out["sync"] = {"pass": all(r.get("in_sync") for r in rows), "hits": rows}
     return out
 
 
@@ -152,6 +155,8 @@ def final_scores(j: dict) -> dict | None:
     from commentary.claude_client import SESSION_MODEL
     if "scores" not in j:
         return None
+    if la := {k: v["score"] for k, v in j["scores"].items() if not 0 <= v["score"] <= 10}:
+        raise ValueError(f"điểm ngoài thang 0-10: {la}")
     return {k: {"score": score(k, v["score"]) if j["model"] == SESSION_MODEL else v["score"], "raw": v["score"], "issues": v["issues"]} for k, v in j["scores"].items()}
 
 
@@ -160,25 +165,30 @@ def verdict(g: dict, scores: dict | None) -> tuple[str, list[str]]:
     return ("FAIL" if bad else "INCOMPLETE" if scores is None or any(v["pass"] is None for v in g.values()) else "PASS"), bad
 
 
-def run(sp: dict, video: Path, vision: bool = True) -> dict:
-    work = video.with_suffix("")
+def run(sp: dict, video: Path, vision: bool = True, work: Path | None = None) -> dict:
+    """work: thư mục dựng của phim (mặc định cùng tên với phim; bản đã đóng dấu CVW1 thì chỉ rõ thư mục của bản gốc)."""
+    work = work or video.with_suffix("")
+    if json.loads((work / "spec.json").read_text()) != sp:
+        raise SystemExit("kịch bản đã đổi sau khi dựng phim này: dựng lại rồi mới QA")
+    p, sha = ROOT / "evidence" / "qa" / f"{video.stem}_short.json", hashlib.sha256(video.read_bytes()).hexdigest()
+    if p.exists() and json.loads(p.read_text()).get("scores"):
+        raise SystemExit(f"{p.name}: phim này đã chấm rồi, mỗi bản dựng chỉ chấm một lần")
     g = gates(sp, video, work)
     j = judge(sp, video, work) if vision and all(v["pass"] is not False for v in g.values()) else {"skipped": "chưa chấm: cổng đo chưa đạt hoặc tắt phần nhìn"}
     sc = final_scores(j)
     ver, bad = verdict(g, sc)
-    out = {"ep": sp["ep"], "kind": "short", "sha256": hashlib.sha256(video.read_bytes()).hexdigest(), "minimum": MINIMUM, "verdict": ver, "failed": bad,
+    out = {"ep": sp["ep"], "kind": "short", "video": video.name, "sha256": sha, "spec_sha256": hashlib.sha256(json.dumps(sp, sort_keys=True).encode()).hexdigest(), "minimum": MINIMUM, "verdict": ver, "failed": bad,
            "mean": round(sum(v["score"] for v in sc.values()) / len(sc), 2) if sc else None, "gates": g, "scores": sc,
            "judge": {k: v for k, v in j.items() if k != "scores"}, "copyright_mark": "PENDING_MARK"}
-    p = ROOT / "evidence" / "qa" / f"{sp['ep']}_short.json"
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     return out
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--spec", required=True); ap.add_argument("--video", required=True); ap.add_argument("--vision", type=int, default=1)
+    ap.add_argument("--spec", required=True); ap.add_argument("--video", required=True); ap.add_argument("--vision", type=int, default=1); ap.add_argument("--work")
     a = ap.parse_args()
-    r = run(json.loads(Path(a.spec).read_text()), Path(a.video).resolve(), bool(a.vision))
+    r = run(json.loads(Path(a.spec).read_text()), Path(a.video).resolve(), bool(a.vision), Path(a.work).resolve() if a.work else None)
     print(json.dumps({"verdict": r["verdict"], "failed": r["failed"], "mean": r["mean"], "gates": {k: v["pass"] for k, v in r["gates"].items()},
                       "scores": {k: v["score"] for k, v in (r["scores"] or {}).items()}, "judge": r["judge"].get("skipped")}, ensure_ascii=False, indent=1))
 

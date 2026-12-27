@@ -7,10 +7,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import chess
 import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -28,6 +30,8 @@ CLASH = (7.8, 16, 11)                           # intro từ giây 7,8: 16 khung
 VANG, TOI = (255, 214, 74), (12, 6, 3)
 # Giao diện YouTube đè lên Short: thanh trên, tên kênh và tiêu đề ở dưới, cột nút bên phải từ khoảng y = 1060 (đo trên app, 10–12/2026).
 # Chữ quan trọng phải nằm trong vùng này; bàn cờ và nền được phép tràn ra.
+FALL = 1.25                                     # Vua chạm đất sau nước chiếu hết chừng này giây (choreo.js, audio/steel.py)
+MATCH_MIN = 0.6                                 # máy nghe khớp thấp hơn thì không dùng; tên riêng và "mười ba" viết thành 13 vẫn bị tính lệch
 SAFE = {"top": 190, "bottom": 1530, "right": 890, "right_from": 1060}
 
 
@@ -40,7 +44,7 @@ def text(im: Image.Image, s: str, y: int, size: int, color=VANG, weight: str = "
     while d.textlength(s, font=font(size, weight)) > W - 70:
         size -= 2
     d.text((W / 2, y), s, font=font(size, weight), fill=color, anchor="mm", stroke_width=stroke, stroke_fill=(10, 5, 2))
-    return [round(v) for v in d.textbbox((W / 2, y), s, font=font(size, weight), anchor="mm")]
+    return [round(v) for v in d.textbbox((W / 2, y), s, font=font(size, weight), anchor="mm", stroke_width=stroke)]
 
 
 def pill(im: Image.Image, s: str, y: int, size: int = 58) -> list[int]:
@@ -79,12 +83,51 @@ def cuts(sp: dict) -> dict[str, tuple[int, int]]:
     return {"puzzle": (0, a), "clash": (a, b), "move": (b, c), "close": (c, e), "end": (e, z)}
 
 
+PIECES = {"K": "vua", "Q": "hậu", "R": "xe", "B": "tượng", "N": "mã", "": "tốt"}
+FACT = re.compile(r"\b(?:[a-h][1-8]|trắng|đen|vua|hậu|xe|tượng|mã|tốt)\b")
+
+
+def facts(text: str) -> set[str]:
+    """Ô cờ, quân và phe được nhắc tới: những chữ không được phép sai hay nghe nhầm."""
+    return set(FACT.findall(text.lower()))
+
+
+def text_errors(sp: dict) -> list[str]:
+    """Chữ và lời đọc của Short chỉ được nói về nước chiếu hết của câu đố: đúng ô, đúng quân, đúng phe."""
+    b = chess.Board(sp["fen"]); m = b.parse_san(sp["answer"]); quan = PIECES[chess.piece_symbol(b.piece_type_at(m.from_square)).upper().replace("P", "")]
+    di, bi = ("trắng", "đen") if b.turn else ("đen", "trắng")
+    duoc = {chess.square_name(m.from_square), chess.square_name(m.to_square), quan, "vua", di, bi}
+    bad = []
+    for s in [*(x for k in ("puzzle", "move", "close", "end") for x in sp[k]["title"]), sp["end"]["hook"], *(v["text"] for v in sp["voice"])]:
+        t = s.lower()
+        bad += [f"{q}: {s}" for q in facts(s) - duoc]
+        bad += [f"sai phe: {s}" for sai in (f"{bi} đi", f"{quan} {bi}" if quan != "vua" else f"vua {di} bị", f"vua {di} bị") if re.search(rf"\b{sai}\b", t)]
+    return bad
+
+
+def mating_ply(sp: dict, battle: dict) -> dict:
+    """Nước chiếu hết của Short trong ván; báo lỗi nếu kịch bản lệch ván hoặc một đoạn câu đố chiếu cảnh quân đang đi."""
+    P = battle["plies"]
+    i = next((i for i, q in enumerate(P) if sp["move"]["from"] <= q["t0"] <= sp["move"]["from"] + 1), None)
+    if i is None:
+        raise ValueError(f"không có nước nào bắt đầu trong một giây sau {sp['move']['from']}")
+    p, yen = P[i], P[i - 1]["t1"] if i else 0.0
+    if (p["fen_before"], p["san"]) != (sp["fen"], sp["answer"]):
+        raise ValueError(f"kịch bản Short lệch ván: {p['fen_before']} {p['san']}")
+    c = cuts(sp)
+    for k in ("puzzle", "end"):
+        a = sp[k]["from"]; z = a + (c[k][1] - c[k][0]) / FPS
+        if a < yen or z > p["t0"]:
+            raise ValueError(f"đoạn {k} ({a:.2f}-{z:.2f}) phải nằm trong lúc bàn cờ đứng yên trước nước giải ({yen:.2f}-{p['t0']:.2f})")
+    if sp["move"]["from"] < yen or p["t1"] > sp["move"]["from"] + (c["move"][1] - c["move"][0]) / FPS:
+        raise ValueError("đoạn move phải chứa trọn nước giải")
+    return p
+
+
 def picture(sp: dict, work: Path, workers: int) -> dict[str, Path]:
     b = json.loads((ROOT / "work" / "episodes" / sp["ep"] / "v3" / "battle.json").read_text())
     b.pop("canCanh", None); b["calmStride"] = 1
-    p = next(q for q in b["plies"] if sp["move"]["from"] <= q["t0"] <= sp["move"]["from"] + 1)
-    if (p["fen_before"], p["san"]) != (sp["fen"], sp["answer"]):
-        raise ValueError(f"kịch bản Short lệch ván: {p['fen_before']} {p['san']}")
+    mating_ply(sp, b)
     b["boardView"] |= {"elev": sp.get("elev", b["boardView"]["elev"])}
     cut = cuts(sp); t0 = {"puzzle": sp["puzzle"]["from"], "move": sp["move"]["from"], "end": sp["end"]["from"]}
     t0["close"] = t0["move"] + (cut["close"][0] - cut["move"][0]) / FPS                       # cảnh gần nối đúng nhịp với cảnh bàn
@@ -96,7 +139,7 @@ def picture(sp: dict, work: Path, workers: int) -> dict[str, Path]:
             f = round(CLASH[0] * 60); out[k] = layer_slices(plan, "intro", work / k, f, f + 2 * CLASH[1] + CLASH[2], workers); continue
         may = sp[k].get("camera")
         w, h = (W, H) if may else BOARD
-        plan.write_text(json.dumps(b | {"width": w, "height": h} | ({"mayRieng": may} if may else {})))
+        plan.write_text(json.dumps(b | {"width": w, "height": h} | ({"mayRieng": [m | {"t": m["t"] + t0[k]} for m in may]} if may else {})))
         f = round(t0[k] * FPS); out[k] = layer_slices(plan, "arena", work / k, f, f + y - x, workers)
     return out
 
@@ -108,26 +151,32 @@ def compose(sp: dict, pic: dict[str, Path], caps: list[dict], wav: Path, work: P
     list(dau)                                   # đọc hết để ffmpeg kết thúc sạch
     mask = np.full((BOARD[1], BOARD[0]), 255, np.uint8); mask[:FADE] = (np.clip((np.arange(FADE) - 14) / (FADE - 14), 0, 1) * 255).astype(np.uint8)[:, None]; mask = Image.fromarray(mask)
     chu, vi_tri = {}, []                        # vi_tri: khung của từng dòng chữ quan trọng, để QA đo vùng an toàn
-    for k, ys in (("puzzle", (270,)), ("move", (270,)), ("close", (285, 470)), ("end", (285, 440))):
+    for k, ys in (("puzzle", (274,)), ("move", (274,)), ("close", (285, 475)), ("end", (285, 440))):
         a = la()
         if k == "close":
             shade(a, 0, 640, 0.6, 0.0); shade(a, 1350, H, 0.0, 0.75)
         if k == "end":
             shade(a, 0, 640, 0.8, 0.1); shade(a, 1250, H, 0.0, 0.8)
         for s, y in zip(sp[k]["title"], ys):
-            vi_tri.append({"where": k, "text": s, "box": text(a, s, y, {"close": 146, "end": 136}.get(k, 122))})
+            vi_tri.append({"where": k, "text": s, "box": text(a, s, y, {"close": 138, "end": 136}.get(k, 122))})
         if k in ("puzzle", "move"):
-            text(a, sp["foot"], 1685, 46, (226, 205, 150), "Bold", 3)
+            vi_tri.append({"where": k, "text": sp["foot"], "decor": True, "box": text(a, sp["foot"], 1672, 46, (226, 205, 150), "Bold", 3)})
+        vi_tri.append({"where": k, "text": "CỜ VUA 3D", "decor": True, "box": text(a, "—  CỜ VUA 3D  —", 118, 54, (226, 205, 150), "ExtraBold", 3)})   # lấp dải trên, nơi YouTube đặt thanh nút
         chu[k] = a
     ten = la(); vi_tri.append({"where": "clash", "text": "CỜ VUA 3D", "box": text(ten, "CỜ VUA 3D", 1380, 122, stroke=9)})
     bia = Image.open(ROOT / sp["end"]["image"]).convert("RGB"); bia = bia.resize((1000, round(bia.height * 1000 / bia.width)), Image.LANCZOS)
-    the = la(); ImageDraw.Draw(the).rounded_rectangle((32, 872, 1048, 888 + bia.height), 18, fill=VANG); the.paste(bia, (40, 880))
-    vi_tri.append({"where": "end", "text": sp["end"]["hook"], "box": pill(the, sp["end"]["hook"], 940 + bia.height)})
+    the, moc = la(), SAFE["bottom"] - 56        # câu mời nằm sát đáy vùng an toàn, ảnh bìa ngay trên nó
+    y = moc - 50 - 18 - bia.height; ImageDraw.Draw(the).rounded_rectangle((32, y - 8, 1048, y + bia.height + 8), 18, fill=VANG); the.paste(bia, (40, y))
+    vi_tri += [{"where": "end", "text": "ảnh bìa video dài", "decor": True, "box": [32, y - 8, 1048, y + bia.height + 8]}, {"where": "end", "text": sp["end"]["hook"], "box": pill(the, sp["end"]["hook"], moc)}]
     for c in caps:
-        c["im"] = la(); vi_tri.append({"where": "caption", "text": c["text"], "box": pill(c["im"], c["text"], 1400 if c["t0"] * FPS >= cut["close"][0] else 392)})
+        k = next(k for k, (a, z) in cut.items() if a <= c["t0"] * FPS < z)
+        if k in ("clash", "end") or c["t1"] * FPS > cut[k][1]:
+            raise ValueError(f"phụ đề vắt qua chỗ cắt cảnh: {c}")
+        c["im"] = la(); vi_tri.append({"where": "caption", "text": c["text"], "box": pill(c["im"], c["text"], 1400 if k == "close" else 398)})
     (work / "layout.json").write_text(json.dumps(vi_tri, ensure_ascii=False, indent=1))
+    tam = out.with_suffix(".part.mp4")          # xong mới đổi tên, để lần dựng hỏng không chặn lần sau
     wr = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(wav),
-                           "-map", "0:v", "-map", "1:a", "-vf", "setsar=1,format=yuv420p", *intro.VIDEO, *intro.AUDIO, "-t", str(sp["seconds"]), "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
+                           "-map", "0:v", "-map", "1:a", "-vf", "setsar=1,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", *intro.VIDEO, *intro.AUDIO, "-t", str(sp["seconds"]), "-movflags", "+faststart", str(tam)], stdin=subprocess.PIPE)
     n = 0
     for k, (x, y) in cut.items():
         src = frames(pic[k], (W, H) if k == "clash" or sp[k].get("camera") else BOARD)
@@ -148,7 +197,7 @@ def compose(sp: dict, pic: dict[str, Path], caps: list[dict], wav: Path, work: P
             if k == "end":                      # ảnh bìa trượt lên trong 0,3 giây
                 u = min(1, (i + 1) / 9); im.alpha_composite(the, (0, round(900 * (1 - u) ** 3)))
             for c in caps:
-                if c["t0"] <= n / FPS < c["t1"] + 0.12:
+                if c["t0"] <= n / FPS < c["t1"]:
                     im.alpha_composite(c["im"])
             wr.stdin.write(im.convert("RGB").tobytes()); n += 1
         if n != y:
@@ -156,13 +205,26 @@ def compose(sp: dict, pic: dict[str, Path], caps: list[dict], wav: Path, work: P
     wr.stdin.close()
     if wr.wait():
         raise RuntimeError("ffmpeg")
+    tam.replace(out)
 
 
 def voices(sp: dict, work: Path) -> list[dict]:
     from season03 import sua_loi as L
     ds = [{"id": v["id"], "new": v["text"]} for v in sp["voice"]]
     thu = L.takes(ds, work / "thu", "Thiện Minh"); khop = L.hear(ds, thu, work / "thu")
-    return [dict(v, seconds=c[0], wav=str(c[2]), heard=khop[c[2]]) for v in sp["voice"] for c in [L.choose(thu[v["id"]], v["slot"], v["slot"] * 0.85, khop)]]
+    out = [dict(v, seconds=c[0], wav=str(c[2]), heard=khop[c[2]]) for v in sp["voice"] for c in [L.choose(thu[v["id"]], v["slot"], v["slot"] * 0.85, khop)]]
+    if kem := [v["id"] for v in out if v["heard"] < MATCH_MIN]:
+        raise SystemExit(f"máy nghe không rõ {kem}: đổi câu dài hơn hoặc dễ đọc hơn")
+    return out
+
+
+def captions(vo: list[dict]) -> list[dict]:
+    """Phụ đề đúng như lúc hiện trên hình: nán lại 0,12 giây nhưng không bao giờ đè lên câu kế."""
+    from cinematic_engine.produce import caption_chunks
+    cs = [{k: c[k] for k in ("t0", "t1", "text")} for v in vo if v.get("caption", True) for c in caption_chunks(v["text"], v["t"], v["seconds"], max_words=v.get("words", 8))]
+    for c, sau in zip(cs, [*cs[1:], None]):
+        c["t1"] = round(min(c["t1"] + 0.12, sau["t0"] if sau else 1e9), 3)
+    return cs
 
 
 def sound(sp: dict, vo: list[dict], work: Path) -> Path:
@@ -192,17 +254,19 @@ def sound(sp: dict, vo: list[dict], work: Path) -> Path:
 
 
 def build(sp: dict, out: Path, workers: int) -> None:
-    from cinematic_engine.produce import caption_chunks
     if out.exists():
         raise FileExistsError(out)
+    if loi := text_errors(sp):
+        raise ValueError(f"chữ của Short sai với thế cờ: {loi}")
     work = out.with_suffix(""); work.mkdir(parents=True, exist_ok=True)
+    (work / "spec.json").write_text(json.dumps(sp, ensure_ascii=False, indent=1))
     vo = voices(sp, work)
     print([(v["id"], round(v["seconds"], 2), round(v["heard"], 2)) for v in vo])
     with ThreadPoolExecutor(1) as ex:
         tieng = ex.submit(sound, sp, vo, work)
         pic = picture(sp, work, workers)
         wav = tieng.result()
-    caps = [c for v in vo if v.get("caption", True) for c in caption_chunks(v["text"], v["t"], v["seconds"], max_words=v.get("words", 8))]
+    caps = captions(vo)
     compose(sp, pic, caps, wav, work, out)
     caps = [{k: c[k] for k in ("t0", "t1", "text")} for c in caps]
     (work / "captions.json").write_text(json.dumps(caps, ensure_ascii=False, indent=1))

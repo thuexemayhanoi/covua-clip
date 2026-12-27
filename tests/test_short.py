@@ -65,3 +65,70 @@ def test_the_session_judge_is_recognised_and_corrected():
     assert ss["mobile"] == {"score": 6.6, "raw": 7.5, "issues": []} and ss["hook"]["score"] == 7.0
     assert all(v["score"] == 7.5 for v in Q.final_scores(raw | {"model": "api"}).values())
     assert Q.final_scores({"skipped": "x"}) is None
+
+
+def _spec(**k):
+    sp = json.loads(SPECS[0].read_text()); sp.update(k)
+    return sp
+
+
+@pytest.mark.parametrize("p", SPECS, ids=lambda p: p.stem)
+def test_texts_only_name_the_mating_move(p):
+    assert SH.text_errors(load(p)) == []
+
+
+@pytest.mark.parametrize("line", ["Hậu trắng lên b7!", "Xe trắng lên d7!", "Đen đi, chiếu hết trong một nước.", "Vua trắng bị chiếu hết!", "Hậu đen lên d7!"])
+def test_a_wrong_square_piece_or_side_is_refused(line):
+    sp = _spec(); sp["voice"] = [dict(sp["voice"][0], text=line)]
+    assert SH.text_errors(sp)
+
+
+def test_facts_must_be_heard():
+    assert SH.facts("Hậu trắng lên d7!") - SH.facts("Hậu trắng lên D7.") == set()
+    assert SH.facts("Hậu trắng lên d7!") - SH.facts("Hậu trắng lên b7") == {"d7"}
+    assert SH.facts("Vua đen bị chiếu hết!") - SH.facts("vua trắng bị chiếu hết") == {"đen"}
+
+
+def test_captions_never_overlap_on_screen():
+    vo = [{"text": "Trắng đi, chiếu hết trong một nước. Bạn thấy không?", "t": 0.12, "seconds": 2.56}, {"text": "Hậu trắng lên d7!", "t": 5.0, "seconds": 1.36}]
+    c = SH.captions(vo)
+    assert len(c) == 3 and all(x["t1"] <= y["t0"] for x, y in zip(c, c[1:])) and c[-1]["t1"] > 6.3
+
+
+def _battle(sp):
+    return {"plies": [{"t0": 901.3, "t1": 902.3, "fen_before": "x", "san": "Rf6"}, {"t0": 909.803, "t1": 912.803, "fen_before": sp["fen"], "san": sp["answer"]}]}
+
+
+def test_the_puzzle_must_be_shot_while_the_board_is_still():
+    sp = _spec(); assert SH.mating_ply(sp, _battle(sp))["san"] == sp["answer"]
+    for k, a in (("puzzle", 867.0), ("puzzle", 908.0), ("end", 901.5)):
+        with pytest.raises(ValueError):
+            SH.mating_ply(dict(sp, **{k: dict(sp[k], **{"from": a})}), _battle(sp))
+    with pytest.raises(ValueError):
+        SH.mating_ply(dict(sp, move=dict(sp["move"], **{"from": 700.0})), _battle(sp))
+
+
+def test_stroke_counts_as_part_of_the_letters():
+    im = Image.new("RGBA", (SH.W, SH.H)); a = SH.text(im, "ĐÁP ÁN", 274, 122)
+    assert abs(a[1] - im.getbbox()[1]) <= 2 and abs(a[3] - im.getbbox()[3]) <= 2
+
+
+def test_scores_outside_the_scale_are_refused():
+    with pytest.raises(ValueError):
+        Q.final_scores({"model": "api", "scores": {k: {"score": 95, "issues": []} for k in Q.CATEGORIES}})
+
+
+def test_the_short_judge_is_the_same_model_as_for_long_films():
+    from commentary.claude_client import MODEL_FOR
+    assert MODEL_FOR["vision_qa_short"] == MODEL_FOR["vision_qa_v3"]
+
+
+def test_slices_of_other_frames_are_not_reused(tmp_path, monkeypatch):
+    from cinematic_engine import v3_render as R
+    keys = []
+    monkeypatch.setattr(R, "_segment", lambda plan, page, d, i, a, b, crf, preset, key: keys.append(key))
+    monkeypatch.setattr(R.subprocess, "run", lambda *a, **k: None)
+    plan = tmp_path / "p.json"; plan.write_text("{}")
+    for a in (0, 5):
+        R.layer_slices(plan, "arena", tmp_path / "s", a, a + 10, 1)
+    assert len(set(keys)) == 2

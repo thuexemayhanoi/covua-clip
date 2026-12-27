@@ -39,6 +39,7 @@ MODEL_FOR = {
     "storyboard": "claude-opus-5-5",
     "vision_qa": "claude-opus-5-5",
     "vision_qa_v3": "claude-opus-5-5",
+    "vision_qa_short": "claude-opus-5-5",
     "fact_check": "claude-haiku-5-5",
     "seo": "claude-haiku-5-5",
     "simple": "claude-haiku-5-5",

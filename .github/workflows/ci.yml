@@ -14,8 +14,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
-      - name: Install FFmpeg for copyright video integration tests
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install FFmpeg (copyright video tests) and the Inter font (Short layout tests)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-inter
       - name: Rules, tactics, tournament tests (Stockfish-dependent perft is skipped when the engine is not built)
         env:
           OPENBLAS_NUM_THREADS: "1"
