@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import subprocess
 from pathlib import Path
@@ -531,6 +532,16 @@ def _grab(video: Path, t: float, out: Path, size: str) -> Path:
     return out
 
 
+SESSION_BIAS = Path(__file__).with_name("session_judge_bias.json")
+
+
+def session_score(key: str, raw: float) -> float:
+    """The session's judge (CLAUDE_QUA_PHIEN) is more lenient than the API judge: its measured mean excess on films the API judge
+    had scored (session_judge_bias.json) is taken off, never added. Rounded down, so rounding never makes a pass."""
+    bias = json.loads(SESSION_BIAS.read_text())["bias"][key]
+    return math.floor((raw - max(0.0, bias)) * 100 + 1e-6) / 100
+
+
 def judge(video: Path, ep_id: str, tl: dict, battle: dict, window: tuple[float, float] | None = None) -> dict:
     """window (t0, t1): the video is a cut of the episode; frames are sampled by the same rules inside it, and only
     the lines and shots of the window are given."""
@@ -658,6 +669,8 @@ def run(ep_id: str, video: Path, game_id: str, vision: bool = True, profile_name
             js = (jd.get("scores") or {}).get(key)
             score, src = (js["score"], "claude_vision") if js else (None, None)
         cats[key] = {"name": name, "score": score, "score_source": src, "gates": gl, "issues": issues}
+        if src == "claude_vision" and jd.get("model") == "claude-code-session":
+            cats[key] |= {"score": session_score(key, score), "raw_score": score, "score_source": "claude_code_session"}
     tech_fail = [k for k, v in tech.items() if v.get("pass") is False]
     prof = profile(profile_name)
     verdicts = {name: verdict_for(cats, profile(name), tech_fail) for name in ("basic", "broadcast", "production_season_01", "production_season_02", "production_season_03")}
