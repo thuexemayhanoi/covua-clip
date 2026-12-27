@@ -727,6 +727,8 @@ def thumbnail_32(ep: str, frame, text: str):
     ws = text.upper().split()
     cuts = [[ws]] + [[ws[:i], ws[i:]] for i in range(1, len(ws))] + \
         [[ws[:i], ws[i:j], ws[j:]] for i in range(1, len(ws)) for j in range(i + 1, len(ws))]
+    # "NƯỚC 17" stays on one line (WCL100: "NƯỚC / 17 QUYẾT / ĐỊNH")
+    cuts = [ls for ls in cuts if not any(p[-1] == "NƯỚC" and q[0].isdigit() for p, q in zip(ls, ls[1:]))]
     size, lines = max(((min(min(fit(" ".join(l), 150).size for l in ls), 400 // len(ls) * 100 // 122), [" ".join(l) for l in ls]) for ls in cuts),
                       key=lambda v: v[0])
     f = ImageFont.truetype(path, size)

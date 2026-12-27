@@ -4,6 +4,9 @@
 
 Chỉ dùng khi thay đổi mã chỉ ảnh hưởng tới lúc ăn quân. Đoạn cũ được nhận lại khi đúng là dựng từ cùng battle.json với mã ở
 commit đó (so khóa băm) và không chạm cửa sổ ăn quân nào; mọi đoạn khác bị render_layer dựng lại như thường.
+
+--vua: bật máy cận cảnh tự canh khung (canCanh.vua trong battle.json, web/arena/js/main.js) cho riêng tập này rồi dựng lại các
+đoạn có ăn quân. Bản battle.json trước đó được giữ ở battle_truoc_vua.json để tính khóa của các đoạn cũ.
 """
 from __future__ import annotations
 
@@ -41,9 +44,21 @@ def keep(plan: dict, i: int, seg: int) -> bool:
     return not any(a < t1 and b > t0 for t0, t1 in capture_windows(plan))
 
 
-def restamp(ep: str, commit: str, seg: int = 240) -> dict:
-    p = WORK / "episodes" / ep / "v3" / "battle.json"; plan = json.loads(p.read_text()); d = WORK / "render" / f"{ep}_v3_battle"
-    cu, moi = key_at(commit, p, seg), _render_key(p, PAGE, seg, CRF, PRESET)
+def bat_vua(p: Path) -> Path:
+    """Đặt canCanh.vua trong battle.json; trả về tệp kế hoạch cũ (chưa có cờ). Chạy lại nhiều lần vẫn đúng."""
+    cu = p.with_name("battle_truoc_vua.json"); plan = json.loads(p.read_text())
+    if plan.get("canCanh", {}).get("vua") is True:
+        if not cu.exists(): raise SystemExit(f"{p}: cờ vua đã bật nhưng thiếu {cu.name}")
+        return cu
+    if not plan.get("canCanh"): raise SystemExit(f"{p}: tập này không có ô cận cảnh")
+    shutil.copy2(p, cu); plan["canCanh"]["vua"] = True; p.write_text(json.dumps(plan, ensure_ascii=False))
+    return cu
+
+
+def restamp(ep: str, commit: str, seg: int = 240, vua: bool = False) -> dict:
+    p = WORK / "episodes" / ep / "v3" / "battle.json"; d = WORK / "render" / f"{ep}_v3_battle"
+    cu_plan = bat_vua(p) if vua else p; plan = json.loads(p.read_text())
+    cu, moi = key_at(commit, cu_plan, seg), _render_key(p, PAGE, seg, CRF, PRESET)
     giu = dung_lai = la = 0
     for f in sorted(d.glob("seg_*.done")):
         x = json.loads(f.read_text())
@@ -73,10 +88,10 @@ def set_aside(ep: str, master: Path, state: Path, qa: Path) -> dict:
 
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("--ep", required=True); a.add_argument("--from-commit", required=True); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("--ep", required=True); a.add_argument("--from-commit", required=True); a.add_argument("--vua", action="store_true"); a = a.parse_args()
     from season01 import run as S
     st = json.loads(S.state_path(a.ep).read_text()) if S.state_path(a.ep).exists() else {"stages": {}}
     if st["stages"].get("deliver", {}).get("done"): raise SystemExit(f"{a.ep} đã giao: không dựng lại, không ghi đè")
-    r = restamp(a.ep, a.from_commit)
+    r = restamp(a.ep, a.from_commit, vua=a.vua)
     if r["kept"]: r |= set_aside(a.ep, S.master_path(a.ep), S.state_path(a.ep), ROOT / "evidence" / "qa" / f"{a.ep}_v3.json")
     print(json.dumps(r, ensure_ascii=False))
