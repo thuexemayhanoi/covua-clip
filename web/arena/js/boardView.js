@@ -278,7 +278,7 @@ export class BoardView {
       for (const m of ch.meshes || []) if (m.material !== ch.net && !(ch.net && m.material[0] === ch.net)) m.castShadow = op > 0.5;   // quân tan đi thì bóng cũng đi
       let nong = 0;
       for (const a of choreo.actions[id] || []) if (this.thep && a.kind === 'victim' && t >= a.tImpact && t < a.tImpact + 0.45) {   // trúng đòn: giáp loé nóng đỏ rồi nguội
-        nong = 1.25 * (1 - smooth(seg(t, a.tImpact + 0.08, a.tImpact + 0.45)));
+        nong = 0.8 * (1 - smooth(seg(t, a.tImpact + 0.08, a.tImpact + 0.45)));
       }
       if (this.thep) {
         for (const s of ['primary', 'mane']) ch.materials[s].userData.nong.value.set(0, ({ p: 0.42, n: 0.62 }[ch.type] ?? 0.56), 0.16, nong);
