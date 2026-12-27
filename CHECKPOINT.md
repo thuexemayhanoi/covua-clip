@@ -271,7 +271,7 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - **WCL070 đạt (nhóm D, 23:08 UTC):** trung bình 8,2, thấp nhất 7,5.
 - Ảnh bìa có chữ "NƯỚC N ..." nay chiếu đúng thế trước nước N (trước đó lấy khoảnh khắc nghĩ đầu tiên: WCL052 và WCL070 sai). Đã làm lại ảnh WCL052; nhóm D đã làm lại ảnh WCL070 và sửa hai hashtag sai (WCL070, WCL065), 23:12 UTC.
 - **WCL076 đạt (nhóm E, 23:28 UTC, chấm lần đầu):** trung bình 8,27, thấp nhất là cảnh đánh 7,2.
-- **WCL055 đạt (phiên gốc):** trung bình 8,29, thấp nhất 7,3 (điện thoại, lời bình); đang đóng gói. **WCL067 đạt (nhóm A):** trung bình 8,03; cảnh đánh và điện thoại vừa đúng 7; một câu hơi sai còn lại: "Mã d7 trở về f6" (Mã này chưa từng ở f6).
+- **WCL055 đạt (phiên gốc):** trung bình 8,29, thấp nhất 7,3 (điện thoại, lời bình); đã giao 01:50 UTC. Ảnh bìa làm lại theo nước 39.Qe4+ (chữ "nước đi quyết định" không có số nước nên máy lấy nước 18). **WCL067 đạt (nhóm A):** trung bình 8,03; cảnh đánh và điện thoại vừa đúng 7; một câu hơi sai còn lại: "Mã d7 trở về f6" (Mã này chưa từng ở f6).
 - **WCL078 đạt (nhóm B):** trung bình 8,12; quân 3D, cảnh đánh, điện thoại đều vừa đúng 7. **WCL075 đạt (nhóm D):** trung bình 8,17, điện thoại vừa đúng 7.
 - Tên giải và địa điểm cùng xuống hai dòng thì ô cận cảnh cắt ngang dòng "Cơ hội Trắng" (WCL078): nay dòng này chờ hết pha đánh mới hiện.
 - **WCL081 trượt (nhóm E, 27/12 01:00 UTC):** trung bình 7,86, riêng cảnh đánh 6,5. Lỗi thật ở mã chung: lúc trúng đòn, nạn nhân đã văng khỏi ô bị ăn nên ô đích gần như trống.
