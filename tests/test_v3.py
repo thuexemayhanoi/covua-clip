@@ -467,6 +467,20 @@ def test_every_steel_capture_stands_out_from_its_own_approach():
         assert min(r["rise_db"] for r in rows) >= 9 and all(r["in_sync"] for r in rows), (k, rows)
 
 
+def test_the_elephant_roar_leaves_the_steel_band_to_the_clash():
+    """WCL079 move 28…Bxg4: the brass of the trumpet covered the clash (5.0 dB of rise in the mix, QA needs 6)."""
+    import numpy as np
+    from audio import steel
+    from quality_control import audio_v3 as A
+    ply = {"ply": 56, "t0": 3.0, "t1": 5.4, "capture": {"id": "B"}, "moves": [{"id": "A", "from": "c8", "to": "g4"}]}
+    x = steel.sfx({"duration": 9, "pieces": [{"id": "A", "type": "b"}, {"id": "B", "type": "n"}],
+                   "plies": [{"t0": -1, "t1": -1, "moves": []}] * 55 + [ply]}, {56: 4.5})
+    row = A.sfx_sync(x.astype("float32"), [{"t": 4.5}], steel.SR)[0]
+    assert row["in_sync"] and row["rise_db"] >= 10                        # 8.0 before
+    cry, rms = steel.trumpet(5), lambda y: 20 * np.log10(np.sqrt((y ** 2).mean()))
+    assert abs(rms(steel._roar(cry)) - rms(cry)) < 1                      # still as loud a roar
+
+
 def test_a_variation_that_was_really_played_is_not_labelled_as_not_the_game():
     """WCL062: the panel said "not the real game" over moves 12-13 exactly as they were played."""
     from cinematic_engine import broadcast as B
