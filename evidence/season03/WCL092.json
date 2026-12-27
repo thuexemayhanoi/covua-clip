@@ -1,7 +1,7 @@
 {
  "ep": "WCL092",
  "game": "HAST1922_BOGALE",
- "status": "REVIEW",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T10:41:40Z",
@@ -87,9 +87,75 @@
    },
    "lines_sha": "5491d113fd6fda2f",
    "plan_sig": "a3b4158292f1af38"
+  },
+  "render": {
+   "started_utc": "2026-12-27T09:56:11Z",
+   "finished_utc": "2026-12-27T10:23:42Z",
+   "wall_s": 1650.4,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL092/WCL092_MASTER_1080p.mp4",
+    "battle_wall_s": 885.0,
+    "ui_wall_s": 482.7,
+    "composite_wall_s": 277.4,
+    "bytes": 334669152,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-27T10:24:53Z",
+   "finished_utc": "2026-12-27T10:36:52Z",
+   "wall_s": 719.6,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.1,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL092_v3.json",
+    "scores": {
+     "board_2d": 8.14,
+     "characters_3d": 7.36,
+     "combat": 7.04,
+     "camera": 7.68,
+     "lighting": 7.76,
+     "match_info": 8.16,
+     "composition": 7.98,
+     "mobile": 7.1,
+     "commentary": 7.8,
+     "sound": 10.0,
+     "voice": 8.5,
+     "subtitles": 8.2,
+     "history": 10.0,
+     "engine": 8.14,
+     "editing": 7.6
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T10:44:11Z",
+   "finished_utc": "2026-12-27T10:44:13Z",
+   "wall_s": 2.2,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL092",
+    "duration_s": 1070.57,
+    "files": 17,
+    "master_sha256": "e3a0d94edfa1eb3d574535a13f9e81d0142848a66f1bd56dd9a472914f8d3070",
+    "chapters": 7,
+    "seo_title": "Bogoljubow vs Alekhine, Hastings 1922: Tốt thông phong Hậu ở nước 33"
+   }
   }
  },
  "created_utc": "2026-12-26T10:41:40Z",
- "updated_utc": "2026-12-27T09:47:45Z",
- "review_reason": "QA FAIL: combat 6.74"
+ "updated_utc": "2026-12-27T10:44:13Z",
+ "review_reason": "QA FAIL: combat 6.74",
+ "errors": [
+  {
+   "utc": "2026-12-27T10:43:49Z",
+   "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/e59eead786ec96f0",
+   "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1028, in run_ep\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 166, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1028, in <lambda>\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n                                               ~~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 833, in deliver\n    s = seo(ep, ch, dur)\n  File \"/home/user/covua-clip/season01/run.py\", line 629, in seo\n    data, r = cc.ask_json(\"seo\", SEO_SYSTEM, \"FACTS:\\n\" + json.dumps(facts, ensure_ascii=False, indent=1), SEO_SCHEMA,\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          max_tokens=6000, effort=\"low\", label=f\"seo:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 280, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 219, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 181, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/e59eead786ec96f0\n"
+  }
+ ],
+ "copyright": "PENDING_MARK"
 }

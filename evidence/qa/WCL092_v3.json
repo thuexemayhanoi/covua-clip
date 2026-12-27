@@ -25,7 +25,7 @@
    "audio_rate": 48000,
    "audio_channels": 2,
    "duration_s": 1060.57,
-   "size_mb": 335.4,
+   "size_mb": 334.7,
    "faststart": true,
    "problems": [],
    "pass": true
@@ -2816,7 +2816,7 @@
   }
  },
  "judge": {
-  "summary": "Giao diện phát sóng rõ ràng, thông tin và phụ đề đọc tốt cả ở 480p, khoảng dừng đố người xem không lộ nước. Điểm yếu chính là pha chiến đấu cứng và che khuất nhau, quân 3D nhìn từ trên cao chồng lấp và mất chi tiết, lời bình lặp số liệu máy, cùng nhịp hình đơn điệu với một góc máy suốt phim.",
+  "summary": "Giao diện phát sóng rõ ràng, thông tin và phụ đề dễ đọc, khung suy nghĩ không lộ nước sắp đi. Điểm yếu là pha đánh chồng lấn khó đọc trên bàn chính, quân 3D che nhau theo cột do góc cao, một cảnh máy duy nhất suốt phim và lời bình lặp cụm từ, số liệu.",
   "cost_usd": 0.0,
   "model": "claude-code-session",
   "frames": [
@@ -2885,7 +2885,7 @@
  "categories": {
   "board_2d": {
    "name": "2D Board Readability",
-   "score": 8.34,
+   "score": 8.14,
    "score_source": "claude_code_session",
    "gates": {
     "moves": true,
@@ -2893,43 +2893,44 @@
     "layout": true
    },
    "issues": [
-    "Bàn rõ, quân tách màu tốt, có tọa độ và ô Vua bị chiếu viền đỏ, nhưng ô xuất phát đổi sắc giữa ô sáng (vàng nhạt) và ô tối (xanh ô-liu chìm), khó thấy ở khung 5, 6 và 11",
-    "Huy hiệu sao/?! nằm đè góc ô, che một phần quân bên cạnh (d7 ở khung 5)",
-    "Quân trắng viền mảnh trên ô kem, tương phản kém hơn quân đen"
+    "Quân đen trên ô xanh đậm tương phản thấp, viền mảnh (khung 5, 6: Tượng d7, Mã f6)",
+    "Màu ô đi và ô đến không nhất quán: ô đi khi vàng nét đứt, khi xanh ô liu gần chìm vào ô xanh (khung 0, 4, 6, 11)",
+    "Huy hiệu sao hoặc ?! ở góc ô đè sang ô và quân bên cạnh (khung 3, 5)"
    ],
-   "raw_score": 8.6,
+   "raw_score": 8.4,
    "min": 7.0,
    "pass": true
   },
   "characters_3d": {
    "name": "3D Character Quality",
-   "score": 7.06,
+   "score": 7.36,
    "score_source": "claude_code_session",
    "gates": {},
    "issues": [
-    "Quân thép viền vàng/cam có giáp và vai trò nhận ra được, nhưng nhìn từ trên cao gần như chỉ thấy đầu và đế tròn, mất mặt và chi tiết giáp",
-    "Tốt, Tượng và Xe đều chung khối thân chuông, thiếu khác biệt về dáng",
-    "Quân đen tối, chi tiết thân dính thành mảng; bề mặt còn giống đồ chơi dựng máy hơn là thép trung cổ thật"
+    "Quân đều là khối tiện tròn gắn giáp, chi tiết mặt và giáp gần như không đọc được ở máy chính",
+    "Tốt đen và Tượng, Tốt trắng và Tượng có dáng gần nhau khi nhìn từ trên; Tốt có mũ sừng dễ nhầm quân lớn",
+    "Vương miện Hậu và áo choàng tím, đỏ bão hòa phẳng, lệch chất thép của phần còn lại"
    ],
-   "raw_score": 7.4,
+   "raw_score": 7.7,
    "min": 7.0,
    "pass": true
   },
   "combat": {
    "name": "Combat Animation",
-   "score": 6.74,
+   "score": 7.04,
    "score_source": "claude_code_session",
    "gates": {
     "sync": true
    },
    "issues": [
-    "Có tia lửa, vệt kiếm, nạn nhân ngã nghiêng và nóng đỏ, nhưng nhân vật là khối cứng nghiêng cả thân, thiếu tư thế tay chân và lực đòn",
-    "Quân giao chiến phóng to, đè lên quân lân cận và ô khác (khung 0 che b2/c1, khung 2-3 che vùng c3-e3), khó hiểu pha đánh ở ô nào",
-    "Ô cận cảnh khung 0 và 2 cắt mất hoặc chồng lấp nạn nhân, vũ khí và điểm chạm không rõ"
+    "Khung 2: quân ăn và nạn nhân chồng lên nhau, khó biết ai đánh ai trên bàn chính",
+    "Quân phóng to đột ngột, tràn ra 2-3 ô và che quân lân cận (khung 0, 1, 3)",
+    "Va chạm diễn ra lệch khỏi ô đích c4, d2",
+    "Phản ứng nạn nhân chủ yếu là nghiêng ngả và lóe sáng; thân cứng, ít biểu cảm. Ô cận cảnh giúp rõ hơn nhưng nhỏ"
    ],
-   "raw_score": 7.0,
+   "raw_score": 7.3,
    "min": 7.0,
-   "pass": false
+   "pass": true
   },
   "camera": {
    "name": "Cinematic Camera",
@@ -2939,9 +2940,9 @@
     "camera": true
    },
    "issues": [
-    "Góc đứng yên, thấy trọn 8x8, nhưng quân cao đè lên quân hàng sau: cụm g1-g2-g3 ở khung 2, 3, 5 chồng thành một cột",
-    "Hậu c3 và Tốt c4, Hậu h5 và Tốt h6 dính nhau ở khung 5, phải nhìn bàn 2D mới chắc",
-    "Đầu quân ở hàng 8 vượt khỏi viền bàn, sát mép trên khung"
+    "Góc rất cao làm quân chồng theo cột: g1-g2-g3 và h5-h6 ở khung 5, g1-g2-g3 ở khung 10",
+    "Quân cao che ô phía sau, đầu quân hàng dưới lấn lên hàng trên nên khó xác định ô",
+    "Góc gần thẳng đứng làm giảm chiều sâu điện ảnh"
    ],
    "raw_score": 8.0,
    "min": 7.0,
@@ -2949,31 +2950,31 @@
   },
   "lighting": {
    "name": "Lighting / Materials",
-   "score": 7.56,
+   "score": 7.76,
    "score_source": "claude_code_session",
    "gates": {},
    "issues": [
-    "Bóng đổ và phản chiếu kim loại có khối, nhưng ánh sáng phẳng, đều, thiếu nhấn vào vùng giao tranh",
-    "Quân đen thiếu ánh viền, chìm khi đứng trên ô nâu",
-    "Vân gỗ mặt bàn và ô xanh đánh dấu bão hòa cao, trông như lớp phủ chứ không ăn theo ánh sáng cảnh"
+    "Quân đen bóng tối, mất chi tiết khối, chỉ còn viền cam",
+    "Bóng đổ dài loang sang ô bên, làm rối hàng quân đông (khung 0, 4)",
+    "Ánh sáng đều, ít không khí; ô xanh dương phẳng, không hòa vào mặt gỗ"
    ],
-   "raw_score": 7.7,
+   "raw_score": 7.9,
    "min": 7.0,
    "pass": true
   },
   "match_info": {
    "name": "Match Info UI",
-   "score": 8.26,
+   "score": 8.16,
    "score_source": "claude_code_session",
    "gates": {
     "spoilers": true
    },
    "issues": [
-    "Đủ giải, năm, địa điểm, vòng, nước đi kèm diễn giải tiếng Việt, nhưng danh sách chỉ hiện ba nước gần nhất",
-    "Dòng diễn giải nước đi co cỡ chữ khác nhau giữa các khung (khung 0 nhỏ hơn khung 1)",
-    "Không có tên khai cuộc hay kết quả/bối cảnh kỳ thủ trên bảng"
+    "Không có năm sinh, quốc tịch hay tên khai cuộc của hai kỳ thủ trên bảng",
+    "Dòng diễn giải nước đi nhỏ và đổi cỡ giữa các khung (khung 0 nhỏ hơn khung 1)",
+    "Ký hiệu nước đi dùng nhiều kiểu chữ: serif, mono, sans"
    ],
-   "raw_score": 8.5,
+   "raw_score": 8.4,
    "min": 7.0,
    "pass": true
   },
@@ -2985,9 +2986,9 @@
     "layout": true
    },
    "issues": [
-    "Ba cột rõ ràng, bàn 3D là trọng tâm, nhưng cột phải dày chữ ở trên và để khoảng trống giữa nhãn nước đi với biểu đồ",
-    "Hàng quân bị ăn chạm sát nhãn TRẮNG và mép bàn 2D, khung tên bên dưới chật (khung 7, 10)",
-    "Dải phụ đề phía dưới trống nhiều khi chỉ có một câu ngắn"
+    "Hàng quân bị bắt của Trắng dính sát, chạm nhãn TRẮNG và tên (khung 6, 7, 11)",
+    "Cột phải dày chữ ở trên nhưng để trống một khoảng giữa nhãn và biểu đồ",
+    "Cùng một nước đi lặp ở tiêu đề, danh sách, dòng Stockfish và phụ đề (khung 0-3)"
    ],
    "raw_score": 8.2,
    "min": 7.0,
@@ -2995,35 +2996,36 @@
   },
   "mobile": {
    "name": "Mobile Readability",
-   "score": 7.2,
+   "score": 7.1,
    "score_source": "claude_code_session",
    "gates": {
     "layout": true
    },
    "issues": [
-    "Ở 480p nước đi, điểm số và phụ đề vẫn đọc tốt, nhưng dòng diễn giải nước, nhãn đen/trắng và số đếm quân bị ăn nhỏ",
-    "Quân 3D chồng nhau ở cụm g1-g3 và c3-c4 càng khó tách trên màn hình nhỏ",
-    "Huy hiệu ?! trên bàn 2D rất nhỏ"
+    "Ở 480p dòng diễn giải nước đi, nhãn ĐEN/TRẮNG và tên giải khá nhỏ",
+    "Quân 3D chồng nhau thành cụm khó đọc ở cánh Vua (khung 8)",
+    "Số đếm quân bị bắt và huy hiệu ?! nhỏ trên màn hình điện thoại"
    ],
-   "raw_score": 8.1,
+   "raw_score": 8.0,
    "min": 7.0,
    "pass": true
   },
   "commentary": {
    "name": "Chess Commentary",
-   "score": 7.7,
+   "score": 7.8,
    "score_source": "claude_code_session",
    "gates": {
     "commentary": true,
     "pacing": true
    },
    "issues": [
-    "Đúng diễn biến cờ và có cao trào ở c1=Hậu, Hậu e2, nhưng cụm 'nước duy nhất giữ thế' lặp quá nhiều và nghe sai sắc thái khi Đen đang thắng rõ",
-    "Liên tục đọc 'lợi thế X tốt', 'cơ hội thắng X phần trăm', khô và như đọc số máy",
-    "Nhiều nước trung cuộc chỉ thuật lại quân đi đâu, không giải thích ý đồ (ply 69, 77, 83, 99-103)",
-    "Ẩn dụ mũi giáo, thành lũy, đạo quân lặp dày; ply 94 vừa khen xuất sắc vừa nói máy ưu tiên nước khác nên giảm lực cao trào"
+    "Cụm 'nước duy nhất giữ thế' lặp quá nhiều, lại dùng cả khi Đen đang thắng rõ nên nghe máy móc",
+    "Đọc số lợi thế tốt và phần trăm cơ hội thắng dày đặc",
+    "Nhiều câu chỉ đọc lại nước đi, nhất là ply 79-93 và tàn cuộc 99-105",
+    "Ẩn dụ 'nữ tướng', 'voi chiến', 'kỵ binh', 'thành lũy' lặp lại",
+    "Ply 67-68: nói Mã vào e1 rồi bắt Tốt e3 là mơ hồ, từ e1 Mã không đánh e3"
    ],
-   "raw_score": 7.9,
+   "raw_score": 8.0,
    "min": 7.0,
    "pass": true
   },
@@ -3056,16 +3058,17 @@
   },
   "subtitles": {
    "name": "Subtitle Quality",
-   "score": 8.3,
+   "score": 8.2,
    "score_source": "claude_code_session",
    "gates": {
     "subtitles": true
    },
    "issues": [
-    "Chữ lớn, một dòng, tương phản cao và không che bàn, nhưng khi ăn quân phụ đề chuyển thành nhãn ký hiệu kèm diễn giải, lặp lại nội dung cột phải",
-    "Nhãn ở khung 4 mờ hơn lúc chuyển, đọc kém trong khoảnh khắc đó"
+    "Lúc ăn quân phụ đề chỉ là ký hiệu và tên nước, trùng với cột phải",
+    "Khung 4 chữ bị mờ khi chuyển, tương phản giảm",
+    "Hộp phụ đề đổi bề rộng liên tục theo câu"
    ],
-   "raw_score": 8.8,
+   "raw_score": 8.7,
    "min": 7.0,
    "pass": true
   },
@@ -3083,23 +3086,23 @@
   },
   "engine": {
    "name": "Engine Analysis",
-   "score": 8.24,
+   "score": 8.14,
    "score_source": "claude_code_session",
    "gates": {
     "engine": true
    },
    "issues": [
-    "Có thanh đánh giá, số, độ sâu, xác suất, nước máy chọn, nhãn và biểu đồ, nhưng độ sâu chỉ 13-21, thấp và dao động so với chuẩn phát sóng",
-    "Không hiện biến chính, chỉ một nước gợi ý",
-    "Thanh nằm ngang mất nhãn TRẮNG khi Đen ưu thế; lúc cận cảnh thì mất biểu đồ"
+    "Không hiện biến chính nhiều nước, chỉ một nước đề xuất",
+    "Độ sâu dao động 13-21, khá nông ở các thế then chốt (khung 10, 11: 13)",
+    "Nhãn TRẮNG trên thanh biến mất khi phần trắng hẹp; biểu đồ không có thang số hay mốc nước"
    ],
-   "raw_score": 8.5,
+   "raw_score": 8.4,
    "min": 7.0,
    "pass": true
   },
   "editing": {
    "name": "Video Editing",
-   "score": 7.8,
+   "score": 7.6,
    "score_source": "claude_code_session",
    "gates": {
     "sync": true,
@@ -3107,26 +3110,24 @@
     "pacing": true
    },
    "issues": [
-    "Một cảnh máy duy nhất suốt hơn 17 phút, chỉ có ô cận cảnh làm đổi nhịp, dễ đơn điệu",
-    "Lúc va chạm (khung 0-3) bàn 2D đã hiện xong nước ăn trong khi 3D còn đang đánh, hai bàn lệch pha",
-    "Khoảng dừng hỏi người xem có đếm ngược và không lộ nước, nhưng cả ba lần dùng cùng một khuôn"
+    "Danh sách cảnh chỉ có một cảnh bt_board suốt 1060 giây, dễ đơn điệu",
+    "Khung 4: Tượng trên bàn 2D đã rời f8 trong khi Tượng 3D còn đứng ở f8, lệch nhịp",
+    "Đa dạng hình ảnh chỉ đến từ ô cận cảnh nhỏ khi ăn quân; đoạn mở đầu và tàn cuộc thiếu điểm nhấn dựng"
    ],
-   "raw_score": 7.8,
+   "raw_score": 7.6,
    "min": 7.0,
    "pass": true
   }
  },
- "mean": 8.09,
- "failed": [
-  "combat"
- ],
+ "mean": 8.1,
+ "failed": [],
  "unchecked": [],
- "verdict": "FAIL",
+ "verdict": "PASS",
  "profiles": {
   "basic": {
    "profile": "basic",
    "label": "V3 BASIC PRODUCTION (chủ repo duyệt 2026-12-17)",
-   "mean": 8.09,
+   "mean": 8.1,
    "mean_min": 7.5,
    "minimums": {
     "board_2d": 8.0,
@@ -3169,7 +3170,7 @@
   "broadcast": {
    "profile": "broadcast",
    "label": "Mục tiêu phát sóng 8,5 (để dành cho V4)",
-   "mean": 8.09,
+   "mean": 8.1,
    "mean_min": null,
    "minimums": {
     "board_2d": 8.5,
@@ -3225,7 +3226,7 @@
   "production_season_01": {
    "profile": "production_season_01",
    "label": "PRODUCTION_SEASON_01 — Huyền Thoại Kỳ Đài Thế Giới (chủ repo đặt 2026-12-18)",
-   "mean": 8.09,
+   "mean": 8.1,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 8.0,
@@ -3268,7 +3269,7 @@
   "production_season_02": {
    "profile": "production_season_02",
    "label": "PRODUCTION_SEASON_02 — Huyền Thoại Kỳ Đài Thế Giới, 1 ván 1 video 20-60 phút (chủ kênh đặt 2026-12-19)",
-   "mean": 8.09,
+   "mean": 8.1,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 8.0,
@@ -3311,7 +3312,7 @@
   "production_season_03": {
    "profile": "production_season_03",
    "label": "Season 03: mọi hạng mục từ 7 trở lên (chủ repo, 25/12/2026)",
-   "mean": 8.09,
+   "mean": 8.1,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 7.0,
@@ -3333,7 +3334,7 @@
    "category_pass": {
     "board_2d": true,
     "characters_3d": true,
-    "combat": false,
+    "combat": true,
     "camera": true,
     "lighting": true,
     "match_info": true,
@@ -3347,11 +3348,9 @@
     "engine": true,
     "editing": true
    },
-   "failed": [
-    "combat"
-   ],
+   "failed": [],
    "unchecked": [],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   }
  },
  "copyright": {
