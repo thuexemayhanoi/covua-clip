@@ -714,7 +714,9 @@ function rightPanelBody(g, t, k) {
   // a forced mate is the information itself; a mate-in-1 search reports a meaningless max depth
   // depth beside the evaluation; the win chance on its own line under them, so a long "+12.5" never touches it
   if (info.depth && !isMate && !(L.names && et.tb)) g.fillText(`độ sâu ${info.depth}`, x + w, y + (L.names ? 4 : 10));
-  if (info.win != null && !isMate) {
+  // tên giải và địa điểm cùng xuống hai dòng thì dòng này chạm ô cận cảnh: chờ hết pha đánh (nhóm B, WCL078)
+  const biChe = L.names && canCanhAt(t) && y + 53 + 48 > S.bc.can_canh.rect[1];
+  if (info.win != null && !isMate && !biChe) {
     g.textAlign = 'left';   // V3.2: "Trắng thắng 16%" bị đọc thành kết quả ván (QA WCL063) nên ghi là cơ hội
     if (L.names) fitText(g, et.tb ? 'theo bảng tàn cuộc' : `Cơ hội Trắng ${info.win}%`, x, y + 53, w, et.tb ? 38 : 42, 'Inter', 'bold');
     else g.fillText(et.tb ? 'Tàn cuộc đã rõ kết quả' : `Trắng thắng ${info.win}%`, x, y + 60);

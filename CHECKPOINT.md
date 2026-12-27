@@ -254,7 +254,7 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - WCL051 đạt QA 8,2/10, thấp nhất 7,5 (`evidence/qa/WCL051_v3.json`; hai vòng trước không đạt, giữ ở `_r1`, `_r2`). Phim đã gửi trong phiên gốc, gói SEO ở `seo/season03/WCL051/`. Chưa đóng dấu CVW1 (`PENDING_MARK`).
 - `season03/PILOT_PASS` đã có: phiên gốc dựng WCL052–056, năm nhóm dựng phần của mình và gửi phim trong phiên của nhóm (chủ repo chọn cách này).
 
-### Mùa 3, 27/12/2026 00:35 UTC: 21/50 tập đạt (WCL051, 052, 053, 054, 057, 058, 059, 060, 061, 062, 063, 064, 065, 066, 068, 069, 070, 071, 073, 074, 076); bộ quân và cảnh đánh mới đã được chủ repo đồng ý lúc 16:49 UTC
+### Mùa 3, 27/12/2026 01:13 UTC: 23/50 tập đạt (WCL051, 052, 053, 054, 057, 058, 059, 060, 061, 062, 063, 064, 065, 066, 068, 069, 070, 071, 073, 074, 075, 076, 078); bộ quân và cảnh đánh mới đã được chủ repo đồng ý lúc 16:49 UTC
 
 - Đạt QA và đã giao ở phiên của từng nhóm: WCL051 (8,2), WCL057 (8,13), WCL058 (8,03), WCL060 (8,23), WCL061 (8,0). Bốn tập sau có cảnh đánh đúng 7,0, sát ngưỡng.
 - Trượt ở bản cũ, phải dựng lại: WCL052 (cảnh đánh 6,6), WCL059 (6,5), WCL053 (cảnh đánh 6,5 và điện thoại 6,5), WCL063 (cảnh đánh 6,5 và tiếng Vua ăn quân; phần tiếng đã sửa ở 1d0167a).
@@ -271,6 +271,8 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - **WCL070 đạt (nhóm D, 23:08 UTC):** trung bình 8,2, thấp nhất 7,5.
 - Ảnh bìa có chữ "NƯỚC N ..." nay chiếu đúng thế trước nước N (trước đó lấy khoảnh khắc nghĩ đầu tiên: WCL052 và WCL070 sai). Đã làm lại ảnh WCL052; nhóm D đã làm lại ảnh WCL070 và sửa hai hashtag sai (WCL070, WCL065), 23:12 UTC.
 - **WCL076 đạt (nhóm E, 23:28 UTC, chấm lần đầu):** trung bình 8,27, thấp nhất là cảnh đánh 7,2.
+- **WCL078 đạt (nhóm B):** trung bình 8,12; quân 3D, cảnh đánh, điện thoại đều vừa đúng 7. **WCL075 đạt (nhóm D):** trung bình 8,17, điện thoại vừa đúng 7.
+- Tên giải và địa điểm cùng xuống hai dòng thì ô cận cảnh cắt ngang dòng "Cơ hội Trắng" (WCL078): nay dòng này chờ hết pha đánh mới hiện.
 - **WCL081 trượt (nhóm E, 27/12 01:00 UTC):** trung bình 7,86, riêng cảnh đánh 6,5. Lỗi thật ở mã chung: lúc trúng đòn, nạn nhân đã văng khỏi ô bị ăn nên ô đích gần như trống.
 - **Sửa pha ăn quân (27/12, `web/arena`):** nạn nhân ngã ngay trên ô bị ăn (đẩy lùi tối đa 0,46 ô, trước là 1,1); quân đánh vẫn nhắm vào ô đích, đứng xa hơn và chỉ bước vào khi nạn nhân đã mờ; mũi kiếm Tốt dừng ở thân nạn nhân; ô cận cảnh lùi ra để thấy trọn hai quân; giáp bớt chói. Chấm thử một lần trên khung WCL054, trước khi chỉnh ô cận cảnh và độ chói: cảnh đánh 7,0, chưa có điểm phim thật.
 - **WCL054 đạt (27/12 00:35 UTC, chấm lần đầu):** trung bình 8,03, thấp nhất là cảnh đánh 7,0.
