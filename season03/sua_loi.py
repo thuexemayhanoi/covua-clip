@@ -144,11 +144,14 @@ def dung(ep: str, sua: list[dict], workers: int) -> None:
     from audio import mixer
     wav = S.WORK / "audio" / f"{ban}.wav"
     mixer.build(e, narr, wav, impact_at=R.impact_times(d / "v3" / "timeline.json"))
-    ta = S.WORK / "audio" / f"{ban}_cu.wav"    # đúng tiếng của phim đã giao, không phải bản trộn còn trên máy
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(cu_film), "-map", "0:a:0", "-ar", "48000", str(ta)], check=True)
+    ta = S.WORK / "audio" / f"{ban}_cu.wav"    # đúng tiếng của phim đã giao; phim hai kênh, mỗi kênh nhỏ hơn bản trộn một kênh 3 dB
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(cu_film), "-map", "0:a:0", "-af", "pan=mono|c0=0.70711*FL+0.70711*FR", "-ar", "48000", str(ta)], check=True)
     (a, sr), (b, sr2) = sf.read(ta), sf.read(wav)
-    assert sr == sr2 == 48000
+    assert sr == sr2 == 48000 and a.ndim == b.ndim == 1
     db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
+    if (g := S.WORK / "audio" / f"{ep}.wav").exists():   # bản trộn gốc còn trên máy và đúng là tiếng của phim: dùng nó, khỏi nén hai lần
+        x = sf.read(g)[0]; k = min(len(x), len(a)); du = db(x[:k] - a[:k]) - db(a[:k])
+        print(f"bản trộn gốc so với phim: phần lệch {du:.0f} dB"); a = x if du < -20 else a
     lech = [abs(db(a[int((p - 3) * sr):int(p * sr)]) - db(b[int((p - 3) * sr):int(p * sr)])) for p, _ in cua]
     if max(lech) > 1.0:
         raise SystemExit(f"bản trộn mới lệch mức với phim cũ {max(lech):.2f} dB ngay trước câu sửa: dừng")
