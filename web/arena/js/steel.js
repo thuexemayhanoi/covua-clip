@@ -305,7 +305,7 @@ const donGoc = (type, moi) => {
   if (moi && type === 'p') {
     const dam = (tr, sp) => ({ ...tayP(-1.5, 0.02, NGANG, 0.02), spine: [sp * manh, 0.12, 0], root: [tr, 0, 0], 'upperarm.L': [0.7, 0, 0.75], 'cape.1': [-0.35, 0, 0], head: [-0.15, 0, 0] });
     return { name: 'dam', duration: 1, impact: 0.5, keys: [[0, {}], [0.28, { ...tayP(0.75, -1.5, 1.5, -0.1), spine: [-0.2 * manh, -0.5, 0], root: [-0.12, 0, 0], 'upperarm.L': [-0.9, 0, 0.2] }, { root: [0, 0, -0.1] }],
-      [0.5, dam(0.04, 0.42), { root: [0, 0, 0] }], [0.62, dam(0.06, 0.46), { root: [0, 0, 0.02] }], [0.84, dam(0.04, 0.42), { root: [0, 0, 0] }], [1, {}, { root: [0, 0, 0] }]] };
+      [0.5, dam(0.24, 0.42), { root: [0, 0, 0.16] }], [0.62, dam(0.26, 0.46), { root: [0, 0, 0.18] }], [0.84, dam(0.24, 0.42), { root: [0, 0, 0.16] }], [1, {}, { root: [0, 0, 0] }]] };
   }
   if (moi && (type === 'b' || type === 'k')) {
     const trai = (x) => type === 'k' ? { 'upperarm.L': [x, 0, -0.55], 'forearm.L': [-0.25, 0, 0] } : { 'upperarm.L': [0.55, 0, 0.6] };

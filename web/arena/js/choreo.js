@@ -8,7 +8,7 @@ import { clipOf, samplePose, blendPose, applyPose } from './clips.js';
 const FORWARD = { w: Math.PI, b: 0 };
 // strike distance: pedestals are 0.31-0.41 m in radius, so these keep a ~0.25 m gap between the two bases
 // (QA vision flagged bodies overlapping at the old 0.62-0.85); the bishop's blast is ranged and stands further off
-const REACH = { p: 1.12, n: 1.45, b: 1.3, r: 0.96, q: 1.1, k: 0.96 };   // the horse body is long: its head reached the victim at 1.15
+const REACH = { p: 0.92, n: 1.45, b: 1.3, r: 0.96, q: 1.1, k: 0.96 };   // the horse body is long: its head reached the victim at 1.15
 // 36 attack pairings (attacker x victim): strike distance adds the victim's body radius; knockback and
 // reaction strength = attacker weapon weight x victim mass. Every pair resolves to its own parameter set.
 const BODY = { p: 0.0, n: 0.2, b: 0.03, r: 0.06, q: 0.03, k: 0.05 };
@@ -64,7 +64,7 @@ const duongDanh = (A, P0, P, s) => A.clone().lerp(P0, s).addScaledVector(P.clone
 
 // Quân bị ăn ngã theo loại quân (QA WCL060: "nạn nhân ngã giống nhau"): Tốt văng xa, Mã đổ nghiêng, Xe nặng nên chỉ lật tại chỗ,
 // Hậu và Tượng xoay người rồi ngã. Hướng ngã chọn về phía trống để không đè lên quân bên cạnh. [góc ưa thích, văng xa tối đa (ô), độ xoay, giây ngã]
-export const KIEU_NGA = { p: [0, 0.46, 0.5, 0.26], n: [50, 0.28, 0.35, 0.3], b: [20, 0.3, 1.1, 0.3], r: [0, 0.22, 0, 0.36], q: [32, 0.28, 2.1, 0.32], k: [0, 0.22, 0, 0.36] };
+export const KIEU_NGA = { p: [0, 1.1, 0.5, 0.26], n: [50, 0.95, 0.35, 0.3], b: [20, 0.95, 1.1, 0.3], r: [0, 0.8, 0, 0.36], q: [32, 0.9, 2.1, 0.32], k: [0, 0.8, 0, 0.36] };
 export function huongNga(V, dir, khac, type) {
   let tot = null;
   for (const g of [0, 18, -18, 35, -35, 52, -52, 70, -70, 90, -90, 110, -110, 125, -125]) {
@@ -75,8 +75,8 @@ export function huongNga(V, dir, khac, type) {
     if (!tot || c < tot.c - 1e-9) tot = { c, h, goc: g * Math.PI / 180 };
   }
   // văng xa tới đâu còn trống: thân nằm dài khoảng 0,75 ô tính từ chân
-  tot.xa = 0.16;
-  for (let x = KIEU_NGA[type][1]; x > 0.16; x -= 0.06) {
+  tot.xa = 0.56;
+  for (let x = KIEU_NGA[type][1]; x > 0.56; x -= 0.06) {
     const D = [x, x + 0.7].map((s) => V.clone().addScaledVector(tot.h, s));
     if (D.every((q) => Math.max(Math.abs(q.x), Math.abs(q.z)) < 3.95 && khac.every((k) => Math.hypot(q.x - k.x, q.z - k.z) > 0.62))) { tot.xa = x; break; }
   }
@@ -290,9 +290,9 @@ export class Choreographer {
       const dir = V.clone().sub(A); const dist = dir.length(); dir.normalize();
       const reach = a.pair.reach;
       // bộ quân thép: trúng đòn là lao luôn vào ô của nạn nhân (QA WCL060: "đứng ô bên cạnh mà vung", hai quân dính nhau)
-      const vao = ch.type === 'r' ? 0.3 : 0.06;   // Tốt đâm từ xa: mũi kiếm tới, người đứng lại, không đè lên nạn nhân
-      const P = a.the ? a.the.P.clone().lerp(V.clone().addScaledVector(a.the.dir, -LAO), vao * easeOut(seg(tThat, a.tImpact, a.tImpact + 0.16)) + (1 - vao) * smooth(seg(tThat, a.tImpact + 0.42, a.tImpact + 0.68))) : dist > reach ? V.clone().addScaledVector(dir, -reach) : A.clone();
-      const face0 = yawTo(V.x - A.x, V.z - A.z), faceV = a.the ? yawTo(a.the.dir.x, a.the.dir.z) + 0.12 * a.the.gocNga * smooth(seg(tThat, a.tImpact, a.tImpact + 0.16)) : face0;   // vừa chém vừa xoay theo nạn nhân
+      const vao = ch.type === 'p' ? 0.05 : 0.4;   // Tốt đâm từ xa: mũi kiếm tới, người đứng lại, không đè lên nạn nhân
+      const P = a.the ? a.the.P.clone().lerp(V.clone().addScaledVector(a.the.dir, -LAO), vao * easeOut(seg(tThat, a.tImpact, a.tImpact + 0.16)) + (1 - vao) * smooth(seg(tThat, a.tImpact + 0.3, a.tImpact + 0.6))) : dist > reach ? V.clone().addScaledVector(dir, -reach) : A.clone();
+      const face0 = yawTo(V.x - A.x, V.z - A.z), faceV = a.the ? yawTo(a.the.dir.x, a.the.dir.z) + 0.75 * a.the.gocNga * smooth(seg(tThat, a.tImpact, a.tImpact + 0.16)) : face0;   // vừa chém vừa xoay theo nạn nhân
       const atk = clipOf(ch, 'attack');
       if (u < 0.1) {             // 1 anticipation: face the target
         st.pos = A; st.yaw = lerpAngle(base, face0, smooth(u / 0.1));
