@@ -243,6 +243,23 @@ def qa(ep: str) -> dict:
     return v
 
 
+def ban_gui(ep: str, n: int, film: Path) -> Path:
+    """Phim vừa giới hạn gửi thì dùng luôn; quá thì nén ra tệp riêng của bản này, không đụng (và không lấy nhầm) _SEND_ của bản cũ."""
+    if film.stat().st_size <= S.SEND_MAX:
+        return film
+    ra = film.with_name(f"{ep}_SEND_1080p_v{n}.mp4")
+    if ra.exists():
+        raise SystemExit(f"{ra} đã có: không ghi đè")
+    goc, S.DELIV = S.DELIV, film.parent / f"gui_v{n}"
+    try:
+        (S.DELIV / ep).mkdir(parents=True, exist_ok=True)
+        kq = S.send_copy(ep, film)
+        (S.DELIV / ep / kq["file"]).replace(ra)
+    finally:
+        S.DELIV = goc
+    return ra
+
+
 def giao(ep: str) -> None:
     ban, n, p = ban_moi(ep)
     v = load(S.ROOT / "evidence" / "qa" / f"{ban}_v3.json")["profiles"][S.QA_PROFILE]
@@ -256,6 +273,7 @@ def giao(ep: str) -> None:
     intro.attach(S.opening_file(), p, tmp, phu)
     tmp.with_suffix(".srt").unlink(missing_ok=True)
     tmp.replace(film)
+    film = ban_gui(ep, n, film)
     dur = float(S.ffprobe(film)["format"]["duration"])
     sub = d / f"{ep}_SUBTITLE_v{n}.srt"
     sub.write_text(intro.shift_srt(phu.read_text()))
