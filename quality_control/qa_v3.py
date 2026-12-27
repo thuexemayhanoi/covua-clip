@@ -289,6 +289,9 @@ def gate_pacing(ep_id: str) -> dict:
     P = {int(k): v for k, v in pace["plies"].items()}
     plies = sorted(P)
     think = {t["ply"]: t for t in pace["think"]}
+    # produce.py places an ask/reveal line of a move that is not a think moment as an ordinary line of that move, so it is
+    # measured by the ordinary rules: after the landing, done before the next move (WCL056, move 29.Ra7)
+    meta = {k: (dict(l, anchor="ply") if l["anchor"] in ("ask", "reveal") and l.get("ply") not in think else l) for k, l in meta.items()}
     eps = 0.02
     boundary = {n: (think[n]["ask_t0"] if n in think else P[n]["t0"]) for n in plies}
     spans = sorted(((x["t"], x["t"] + dur[x["id"]], x["id"]) for x in nar), key=lambda z: z[0])
