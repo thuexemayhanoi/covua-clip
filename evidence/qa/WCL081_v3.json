@@ -25,7 +25,7 @@
    "audio_rate": 48000,
    "audio_channels": 2,
    "duration_s": 938.3,
-   "size_mb": 280.8,
+   "size_mb": 281.0,
    "faststart": true,
    "problems": [],
    "pass": true
@@ -2520,8 +2520,8 @@
   }
  },
  "judge": {
-  "summary": "The broadcast follows the brief's layout and timing: the column proportions are correct, the 3D camera is fixed with White at the bottom, the 2D board stays in sync, and the 'think' frames leak nothing. The historical content and moves are accurate. However, it falls short of release quality in several areas. The combat effects are templated, swords pass through bodies, and attacker and victim are hard to tell apart. The high camera hides armour detail and lets tall pieces block one another. The Stockfish chart and evaluation bar are confusing and inconsistent. The commentary is padded, repetitive and leans on reading out engine percentages. Secondary text is hard to read at 480p. The overall level is about 7.5, below the 8.5 release threshold.",
-  "cost_usd": 0.2585264,
+  "summary": "The layout follows the 3-column spec, the right panel carries complete match information, and the think frames do not reveal the upcoming move. Engine labels and the capture inset are clear ideas. Main weaknesses: the 3D camera is not high enough, so pieces cover each other along one file in the late game. The steel pieces have little detail and flat lighting. Combat effects are thin and repetitive. Small text in the right column is unreadable at 480p. Subtitles at captures show notation instead of the spoken commentary. The commentary has accurate chess content but repeats and drags on several moves. Overall it is close to, but not yet at, release quality.",
+  "cost_usd": 0.270904,
   "model": "claude-opus-5-5",
   "frames": [
    {
@@ -2597,11 +2597,12 @@
     "layout": true
    },
    "issues": [
-    "The green star badge on the destination square (d4 in frames 0–1, c6 in frames 2–3, b7 in frame 7) covers part of the piece and spills onto the neighbouring square. It is a stronger mark than the move highlight itself.",
-    "The origin-square highlight is a faint olive tint (c5 in frame 0, c1 in frame 5, c5 in frame 10) that barely stands out on dark-green squares. At 480p it is almost invisible.",
-    "No sampled frame shows a checked king, so the king-in-check highlight cannot be verified, even though the game has several checks (12.Qa4+, 22.Nxd7+, 29...d4+, 32.Rf7+).",
-    "The file/rank coordinates sit outside the board in small type. At 854x480 (frames 8–9) the letters a–h are about 9px tall.",
-    "The captured-material rows are icon clusters (♛♝♞2♟3) that are hard to count at small size. The material difference (+3, +1) is shown inconsistently: present in frames 0 and 2, absent in frames 5–7."
+    "Black pieces are drawn as dark silhouettes. On the dark green squares their contrast is weaker than the white pieces, most noticeably in the 854x480 frames (Khung 8, 9).",
+    "The origin-square highlight uses an olive colour that is barely distinguishable from the dark green squares (c5 in Khung 0, c1 in Khung 5, c5 in Khung 10).",
+    "The green star badge on the destination square covers the top corner of the piece (d4 in Khung 0, c6 in Khung 2).",
+    "The a–h and 1–8 coordinates are thin and small, and become hard to read at 480p.",
+    "The 2D board uses yellow for the last move while the 3D board uses blue for the same move. The inconsistent colour code makes the two boards harder to cross-reference.",
+    "None of the sample frames shows a check, so the king-in-check highlight cannot be verified, even though the game contains several checks (Qa4+, Nxd7+, d4+, Rf7+)."
    ],
    "min": 7.0,
    "pass": true
@@ -2612,11 +2613,10 @@
    "score_source": "claude_vision",
    "gates": {},
    "issues": [
-    "The fixed high camera shows mostly the tops of the pieces. Faces, helmets and armour details are almost invisible on the main board and appear only in the small inset.",
-    "From above, pawns and bishops are hard to tell apart. In frame 6 the white bishop on d3 and the white pawn on f3 have nearly identical silhouettes.",
-    "Piece identity depends heavily on decorative colour (purple sash for queens, red for kings, orange battlements for rooks). The armour shapes themselves add little to role recognition.",
-    "Black pieces are black metal with thin gold trim that blends into dark squares. In frames 5–7 the black pieces on e6/e7/f7 are hard to separate.",
-    "The style is plastic toy-like (high-gloss, rounded shapes), not clearly the 'medieval steel statue' style required."
+    "The pieces look more like chess pieces wearing helmets than medieval steel warriors. From the high camera angle, faces and armour details are almost invisible.",
+    "Black pieces are dark with thin gold trim. On rank 7–8 they merge together, and rook, bishop and pawn look alike when they stand close (Khung 5: e7, e6, f7).",
+    "King and queen are told apart mainly by the purple/red gem colour and a small top detail. On a small screen, Kd2 and Ke8 (Khung 7) are hard to distinguish from other pieces.",
+    "The steel material is uniform across all piece types, with no differentiation by role such as heavy armour for rooks or robes for bishops."
    ],
    "min": 7.0,
    "pass": true
@@ -2629,57 +2629,56 @@
     "sync": true
    },
    "issues": [
-    "In frame 0 (3...cxd4) the action happens around c4/d3, not on d4. The black pawn tilts back as if it were the one being hit, so attacker and victim are hard to tell apart.",
-    "The swords pass straight through the target's body (frames 2 and 3) with no convincing contact point, only an orange spark effect.",
-    "Victim reactions are just tilting or falling (frames 1 and 2) with no stagger or weight. Every capture uses the same template, with the same spark effect and sword angle.",
-    "At the moment of impact the attacking piece covers neighbouring squares (in frame 2 the white knight covers d7/d6), briefly losing the position.",
-    "The close-up inset is too small (about 220x135px in the 960 frame) and the action in it is cut off. Frames 1 and 3 show a sword and a half-cropped piece, which does not tell the 'main exchange' clearly."
+    "The strike consists of a thin white sword line plus a few sparks, so the impact feels weak. In Khung 3 the sword barely reaches the victim.",
+    "The attacker is often not in position on the target square. In Khung 3 the b7 pawn strikes the c6 knight from its starting square, and in Khung 0 the c5 pawn lunges from d5, so it reads as striking at a distance.",
+    "Every victim reacts with the same backward tilt and spark burst (Khung 0–3). There is no variation by piece type or by the value of the captured piece.",
+    "The main 3D board is shot from directly above, which flattens the strikes. Only the corner close-up inset conveys the action, and that inset is very small."
    ],
    "min": 7.0,
    "pass": false
   },
   "camera": {
    "name": "Cinematic Camera",
-   "score": 7.5,
+   "score": 7,
    "score_source": "claude_vision",
    "gates": {
     "camera": true
    },
    "issues": [
-    "The camera holds still and always shows the full 8x8 with White at the bottom, but the perspective is steep enough that tall pieces cover the square behind them. In frame 7 the white king on d2 covers the bishop on d3, and the black knight d5 / rook d6 / rook d7 column runs together.",
-    "The tops of the rank-8 pieces touch the top border of the frame (frames 0–3), leaving no headroom.",
-    "The file letters on the 3D board are partly hidden by the rank-1 pieces (frames 0–4), and the rank numbers on the left edge are very small.",
-    "There is only a single 'bt_board' shot for 938 seconds. That meets the brief, but at peak moments (32.Rf7+, 33...Nxb4) the main board offers no emphasis beyond the blue highlight."
+    "The pieces are tall and the angle is not high enough, so they overlap heavily on a single file. In Khung 7 and 11, d6, d5, d4, d3 and d2 are stacked on top of each other and the position on the d-file is almost unreadable.",
+    "Rank 2 pieces cover the base of rank 1 pieces in the opening (Khung 0–4): a1 and h1 are only visible as tops.",
+    "The tops of rank 8 pieces (king and queen crowns) sit almost against the top edge of the 3D frame, leaving no breathing room.",
+    "Pieces lean in perspective, so the square a piece occupies is ambiguous (Khung 6: the d6 rook appears to straddle d6/d7)."
    ],
    "min": 7.0,
    "pass": true
   },
   "lighting": {
    "name": "Lighting / Materials",
-   "score": 7.5,
+   "score": 7,
    "score_source": "claude_vision",
    "gates": {},
    "issues": [
-    "The light is fairly flat and even across the whole board, with little depth. Shadows are soft but short and do not help separate pieces in dense areas.",
-    "There are strong specular highlights on the silver pieces and gold trim, but the black pieces lack rim light and fade into dark squares (frames 5–7).",
-    "The bright saturated blue highlight squares clash with the warm wood tones and lack the soft emissive glow seen in professional productions.",
-    "The wood texture is uniform and somewhat CG, with no wear or variation, so the material feels low-budget."
+    "The lighting is flat and even, with no key light to model the steel shapes. Black pieces lack rim light and dissolve against the dark squares.",
+    "Contact shadows are faint and pieces look like they float, especially rank 8 pieces.",
+    "The metallic sheen looks the same on every piece, giving a plastic or toy appearance rather than cold forged steel.",
+    "The wooden board is brighter than the black pieces, so visual attention goes to the board instead of the pieces."
    ],
    "min": 7.0,
    "pass": true
   },
   "match_info": {
    "name": "Match Info UI",
-   "score": 7.8,
+   "score": 8,
    "score_source": "claude_vision",
    "gates": {
     "spoilers": true
    },
    "issues": [
-    "The title 'Chung kết Ứng viên 1971' wraps awkwardly, leaving '1971' alone on line 2.",
-    "The right panel does not show the two player names. Viewers must look at the left column.",
-    "The game result, score of the match and date are missing; the panel shows only 'Ván 7'.",
-    "The move list shows only 3 rows, too short to follow context, and white and black move numbers are not visually separated."
+    "The title line \"Chung kết Ứng viên 1971\" wraps, leaving \"1971\" alone on its own line and wasting vertical space.",
+    "The location line \"Buenos Aires, Argentina · Ván 7\" is too small and the yellow-on-dark text has weak contrast.",
+    "The move list shows only the last 3 moves, so there is not enough context for viewers who join mid-game.",
+    "The move description (e.g. \"Mã d4 ăn Mã c6\") is repeated verbatim in the subtitle, duplicating information."
    ],
    "min": 7.0,
    "pass": true
@@ -2692,46 +2691,46 @@
     "layout": true
    },
    "issues": [
-    "The 30/45/25 column split is correct, but the empty space is unbalanced. The bottom chart box on the right is almost empty (frames 4–7), with just a thin line and two labels.",
-    "The bottom player box on the left has a large empty area (frame 0, y≈390–450) and is inconsistent: sometimes it has a gold border, sometimes not (frames 0 and 1 vs 5).",
-    "The bottom strip (12%) holds only a small centred subtitle box with dark empty space on both sides, which wastes the area.",
-    "The channel title 'ĐẤU TRƯỜNG CỜ VUA 3D' and the hierarchy between panels are weak. Every panel uses the same dark-green background and thin border, so the eye is not drawn to the 3D board."
+    "The right column is crowded with too many text lines in a narrow strip. In contrast, the graph box below it is mostly empty (Khung 4, 5, 6).",
+    "The left column has a large empty strip below the 2D board, and the player boxes switch between highlighted and unhighlighted borders, which looks inconsistent.",
+    "The subtitle bar is large but holds only one short line during impacts, wasting screen area.",
+    "Visual hierarchy is weak: the yellow move notation, the green/yellow labels and the eval number all compete for attention."
    ],
    "min": 7.0,
    "pass": true
   },
   "mobile": {
    "name": "Mobile Readability",
-   "score": 7,
+   "score": 6.5,
    "score_source": "claude_vision",
    "gates": {
     "layout": true
    },
    "issues": [
-    "At 854x480 (frames 8–9) the 2D pieces are only about 16–18px. Black pieces on dark-green squares are hard to read, and the origin highlight disappears.",
-    "The captured-material icons and counts next to the names are about 10px, unreadable on a phone.",
-    "The evaluation chart line is barely visible at 480p, and the 'ĐEN/TRẮNG' labels are small.",
-    "The coordinates on the 3D board are almost unreadable. The yellow 'THIẾU CHÍNH XÁC ?!' label is fairly small.",
-    "Large type (current move, +1.3, subtitles) is readable. Secondary text such as 'Buenos Aires, Argentina · Ván 7' is about 9px."
+    "At 854x480 the location line, the \"Máy chọn\" line and the move list are about 10–13px tall, too small to read on a phone (Khung 8, 9).",
+    "The captured-piece icons and counts beside the names are tiny and the numbers are hard to read.",
+    "The 2D board coordinates and the dark pieces on dark green squares are barely legible at 480p.",
+    "The ĐEN/TRẮNG graph has no scale, so at 480p it is just an unreadable thin line.",
+    "Small 3D pieces overlap and become hard to tell apart on a phone."
    ],
    "min": 7.0,
-   "pass": true
+   "pass": false
   },
   "commentary": {
    "name": "Chess Commentary",
-   "score": 7.8,
+   "score": 7.5,
    "score_source": "claude_vision",
    "gates": {
     "commentary": true,
     "pacing": true
    },
    "issues": [
-    "The moves and history check out against the real game Fischer–Petrosian 1971, game 7 (move order, 6.5–2.5, the 20-game streak). However, the commentary is labelled by ply, while the outro switches to move numbers ('nước 28', 'nước 30'), which can confuse viewers.",
-    "Many plies are padded and repetitive. Ply 24 has 7 lines saying roughly the same thing (queen trade versus block with the bishop). Ply 56 repeats 'Vua Trắng lên f3 cũng thiếu chính xác' after already saying it at ply 55. Ply 63 re-explains the fork just described.",
-    "Phrases like 'nước duy nhất giữ thế' and 'thiếu chính xác' recur constantly, turning the commentary into a list of engine labels.",
-    "Switching repeatedly between Mã/kỵ binh, Tượng/voi chiến and Xe/chiến xa within one sentence feels forced. 'Voi chiến' for the bishop is not a natural Vietnamese chess term.",
-    "Many lines just read out percentages and pawn units ('mất 10 phần trăm cơ hội thắng', 'khoảng một tốt rưỡi') rather than explaining the plan, which is dry.",
-    "The intro hook 'không Hậu, không đòn chớp nhoáng' is misleading: queens are still on for the first 13 moves."
+    "Ply 24 (Qd7) runs 7 sentences that repeat the same idea (keeping the queen vs. blocking with the bishop), which slows the pace.",
+    "Several lines restate what was just said: ply 56 \"Ngay trước đó, Vua Trắng lên f3…\", ply 63 \"Nước trước, Mã d5…\", and ply 65 \"Vua đen lui e8 là nước tốt nhất\" said out of order after Rb7.",
+    "Calling the bishop \"voi chiến\" alongside \"Tượng\" in the same text sounds unnatural in Vietnamese (\"Voi chiến Trắng ra d3\").",
+    "\"Cơ hội thắng của Đen 43%\" conflates expected score with winning chances and ignores the draw.",
+    "Many lines are still notation read aloud (\"Mã c3 ăn Hậu ở a4\", \"Xe a1 sang c1\") with no idea behind the move.",
+    "The 13-line intro before the first move is too long. \"Trung cuộc bùng nổ\" for the quiet move Re5 is overdramatic, and the ply 66 source note is distracting."
    ],
    "min": 7.0,
    "pass": true
@@ -2770,10 +2769,9 @@
     "subtitles": true
    },
    "issues": [
-    "The two-line subtitle in frame 4 nearly touches the bottom edge of the frame (y≈537/540), with no safe margin.",
-    "When there is no commentary, the subtitle shows dry notation ('15. Be3 Tượng c1 lên e3'), which duplicates the right panel and adds nothing.",
-    "The font is fairly small for mobile (about 22px at 540p, 19px at 480p), while the bottom strip still has plenty of unused space.",
-    "The subtitle box width changes with each sentence, so its position and size jump between lines."
+    "At impact moments (Khung 0–3, 5, 6) the subtitle shows notation plus a description instead of the spoken commentary, so it is out of sync with the TTS track and duplicates the right panel.",
+    "The subtitle box changes width and shape from frame to frame (narrow one-line box vs. wide two-line box), which looks unstable.",
+    "The yellow notation and white text at the same size create no clear hierarchy."
    ],
    "min": 7.0,
    "pass": true
@@ -2792,24 +2790,24 @@
   },
   "engine": {
    "name": "Engine Analysis",
-   "score": 7,
+   "score": 7.5,
    "score_source": "claude_vision",
    "gates": {
     "engine": true
    },
    "issues": [
-    "The evaluation chart is confusing: the top is labelled 'ĐEN' but the line rises toward it as White's advantage grows (frame 7, +5.7). This looks inverted, or at least needs a clearer axis.",
-    "The evaluation bar behaves inconsistently. At +5.7 (frame 7) the 'ĐEN' label disappears, and at +4.2 (frame 11) it is squeezed against the right edge.",
-    "The depth of 15–18 is shallow for a 'Stockfish' label. No best line (PV) is shown, only one 'Máy chọn' move.",
-    "Move labels are not applied consistently. Frame 4 (4...a6) has 'NƯỚC TỐT NHẤT ★', but frames 0–3 have none. Frame 5 shows 'Máy chọn: 15. Bf4' without a label saying how much the move lost.",
-    "The line '+0.3 độ sâu 17' crowds the evaluation number and the depth together with no visual separation. 'Cơ hội Trắng' does not say it is a win probability."
+    "The horizontal eval bar is thin and its scale is unclear. When White is clearly winning (Khung 7), the ĐEN label disappears and the bar loses its reference point.",
+    "The graph puts ĐEN on top and TRẮNG at the bottom, the opposite of the usual convention. It has no axis, no move markers and no indicator of the current position.",
+    "\"Cơ hội Trắng\" is not explained (expected score vs. win probability).",
+    "Only one engine-preferred move (\"Máy chọn\") is shown, with no evaluation for that line and no top-3 list. Depth varies (15–18) without explanation.",
+    "The colour labels (NƯỚC TỐT NHẤT, THIẾU CHÍNH XÁC, NƯỚC DUY NHẤT GIỮ THẾ) are good, but Be3 in Khung 5 is not the engine's choice yet carries no label at all."
    ],
    "min": 7.0,
    "pass": true
   },
   "editing": {
    "name": "Video Editing",
-   "score": 7.8,
+   "score": 8,
    "score_source": "claude_vision",
    "gates": {
     "sync": true,
@@ -2817,18 +2815,19 @@
     "pacing": true
    },
    "issues": [
-    "The 2D and 3D boards stay in sync and the 'think' frames (10, 11) do not leak the upcoming move. The panel shows only the last move and a countdown, which meets the requirement.",
-    "A single camera for all 938 seconds makes the visual rhythm monotonous over a 15-minute video. The only variation is the small inset.",
-    "The capture inset swaps in abruptly in place of the chart, with no visible transition, and the chart box disappears and reappears.",
-    "The ask line includes the hint 'Chỉ một nước giữ được thế' while the panel still shows 'NƯỚC TỐT NHẤT ★' for the previous move. This creates two competing pieces of information during the silent pause."
+    "A single static camera shot runs for the whole 938s. Rhythm depends entirely on overlays and the capture inset, so the long endgame stretches feel monotonous.",
+    "The capture close-up inset is too small to work as a real cutaway. It needs a short zoom or a full-screen replay for key captures.",
+    "The 3D last-move highlight (blue, covering both origin and destination) does not match the 2D highlight (yellow), which weakens the sense that the two boards are synchronised.",
+    "The think frames correctly hide the upcoming move (Khung 10, 11 show only the previous move's arrow) — no spoiler error."
    ],
    "min": 7.0,
    "pass": true
   }
  },
- "mean": 7.86,
+ "mean": 7.8,
  "failed": [
-  "combat"
+  "combat",
+  "mobile"
  ],
  "unchecked": [],
  "verdict": "FAIL",
@@ -2836,7 +2835,7 @@
   "basic": {
    "profile": "basic",
    "label": "V3 BASIC PRODUCTION (chủ repo duyệt 2026-12-17)",
-   "mean": 7.86,
+   "mean": 7.8,
    "mean_min": 7.5,
    "minimums": {
     "board_2d": 8.0,
@@ -2863,7 +2862,7 @@
     "lighting": true,
     "match_info": true,
     "composition": true,
-    "mobile": true,
+    "mobile": false,
     "commentary": true,
     "sound": true,
     "voice": true,
@@ -2873,6 +2872,7 @@
     "editing": true
    },
    "failed": [
+    "mobile",
     "subtitles"
    ],
    "unchecked": [],
@@ -2881,7 +2881,7 @@
   "broadcast": {
    "profile": "broadcast",
    "label": "Mục tiêu phát sóng 8,5 (để dành cho V4)",
-   "mean": 7.86,
+   "mean": 7.8,
    "mean_min": null,
    "minimums": {
     "board_2d": 8.5,
@@ -2937,7 +2937,7 @@
   "production_season_01": {
    "profile": "production_season_01",
    "label": "PRODUCTION_SEASON_01 — Huyền Thoại Kỳ Đài Thế Giới (chủ repo đặt 2026-12-18)",
-   "mean": 7.86,
+   "mean": 7.8,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 8.0,
@@ -2964,7 +2964,7 @@
     "lighting": true,
     "match_info": true,
     "composition": true,
-    "mobile": true,
+    "mobile": false,
     "commentary": true,
     "sound": true,
     "voice": true,
@@ -2974,6 +2974,7 @@
     "editing": true
    },
    "failed": [
+    "mobile",
     "subtitles"
    ],
    "unchecked": [],
@@ -2982,7 +2983,7 @@
   "production_season_02": {
    "profile": "production_season_02",
    "label": "PRODUCTION_SEASON_02 — Huyền Thoại Kỳ Đài Thế Giới, 1 ván 1 video 20-60 phút (chủ kênh đặt 2026-12-19)",
-   "mean": 7.86,
+   "mean": 7.8,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 8.0,
@@ -3009,7 +3010,7 @@
     "lighting": true,
     "match_info": true,
     "composition": true,
-    "mobile": true,
+    "mobile": false,
     "commentary": true,
     "sound": true,
     "voice": true,
@@ -3019,6 +3020,7 @@
     "editing": true
    },
    "failed": [
+    "mobile",
     "subtitles"
    ],
    "unchecked": [],
@@ -3027,7 +3029,7 @@
   "production_season_03": {
    "profile": "production_season_03",
    "label": "Season 03: mọi hạng mục từ 7 trở lên (chủ repo, 25/12/2026)",
-   "mean": 7.86,
+   "mean": 7.8,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 7.0,
@@ -3054,7 +3056,7 @@
     "lighting": true,
     "match_info": true,
     "composition": true,
-    "mobile": true,
+    "mobile": false,
     "commentary": true,
     "sound": true,
     "voice": true,
@@ -3064,7 +3066,8 @@
     "editing": true
    },
    "failed": [
-    "combat"
+    "combat",
+    "mobile"
    ],
    "unchecked": [],
    "verdict": "FAIL"
