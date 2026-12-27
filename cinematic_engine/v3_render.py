@@ -154,7 +154,11 @@ def run(ep_id: str, workers: int = 3, seg: int = 240, out: Path | None = None, d
     ui = json.loads(ui_plan.read_text())
     audio = WORK / "audio" / f"{ep_id}.wav"
     narr_p = ep_dir / "narration.json"
-    # the mix is rebuilt when the narration, the episode timing or the master timeline is newer than it
+    report = {"ep": ep_id, "layers": {}}
+    report["layers"]["battle"] = render_layer(battle_plan, "arena", WORK / "render" / f"{ep_id}_v3_battle", workers, seg, crf=16)
+    report["layers"]["ui"] = render_layer(ui_plan, "broadcast", WORK / "render" / f"{ep_id}_v3_ui", workers, seg, crf=14)
+    # mixed after the pictures: a sound fix made during those hours is in the film (WCL097 carried a mix older than the fix).
+    # The mix is rebuilt when the narration, the episode timing or the master timeline is newer than it
     tl_p = v3 / "timeline.json"
     # ... or when the sound code is newer (WCL066: the king's clash was fixed, the film still carried the old mix)
     deps = [narr_p, ep_dir / "episode.json", tl_p, *sorted((ROOT / "audio").glob("*.py"))]
@@ -164,9 +168,6 @@ def run(ep_id: str, workers: int = 3, seg: int = 240, out: Path | None = None, d
         ep = json.loads((ep_dir / "episode.json").read_text())
         narr = json.loads((ep_dir / "narration.json").read_text())
         mixer.build(ep, narr, audio, impact_at=impact_times(tl_p))
-    report = {"ep": ep_id, "layers": {}}
-    report["layers"]["battle"] = render_layer(battle_plan, "arena", WORK / "render" / f"{ep_id}_v3_battle", workers, seg, crf=16)
-    report["layers"]["ui"] = render_layer(ui_plan, "broadcast", WORK / "render" / f"{ep_id}_v3_ui", workers, seg, crf=14)
     srt = ep_dir / "subtitles.srt"
     report["composite"] = composite(Path(report["layers"]["ui"]["video"]), Path(report["layers"]["battle"]["video"]),
                                     ui["layout"]["hole"], audio, srt if srt.exists() else None, out, ui["duration"],

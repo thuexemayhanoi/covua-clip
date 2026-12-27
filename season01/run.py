@@ -1004,7 +1004,8 @@ def run_ep(ep: str, workers: int = 4, vision: bool = True, until: str = "deliver
             save_state(st)
         if last < 2:
             return st
-        st["status"] = "RENDERING"; save_state(st)
+        if not st["stages"].get("render", {}).get("done"):
+            st["status"] = "RENDERING"; save_state(st)
         stage(st, "render", "RENDERED", lambda: render(ep, workers))
         if last < 3:
             return st
@@ -1018,6 +1019,8 @@ def run_ep(ep: str, workers: int = 4, vision: bool = True, until: str = "deliver
             save_state(st)
             if _S.get("opening"):      # Season 03: the owner gets only what passed (every item 7/10 or more)
                 return st
+        else:
+            st["status"] = "QA_PASS"   # also when the stage was done in an earlier run (WCL052, 054 and 080 stayed at RENDERING)
         if last < 4:
             return st
         stage(st, "deliver", st["status"], lambda: deliver(ep))
