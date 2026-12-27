@@ -1,7 +1,7 @@
 {
  "ep": "WCL100",
  "game": "STP1895_LASPIL",
- "status": "RENDERED",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-27T05:27:55Z",
@@ -89,20 +89,65 @@
    "plan_sig": "a3b4158292f1af38"
   },
   "render": {
-   "started_utc": "2026-12-27T05:52:40Z",
-   "finished_utc": "2026-12-27T06:55:10Z",
-   "wall_s": 3750.1,
+   "started_utc": "2026-12-27T07:07:18Z",
+   "finished_utc": "2026-12-27T07:24:13Z",
+   "wall_s": 1014.6,
    "done": true,
    "result": {
     "out": "out/WORLD_CHESS_LEGENDS_S03/WCL100/WCL100_MASTER_1080p.mp4",
-    "battle_wall_s": 3026.2,
-    "ui_wall_s": 411.7,
-    "composite_wall_s": 218.4,
-    "bytes": 323641579,
+    "battle_wall_s": null,
+    "ui_wall_s": 605.4,
+    "composite_wall_s": 402.9,
+    "bytes": 324764720,
     "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-27T07:44:40Z",
+   "finished_utc": "2026-12-27T07:47:05Z",
+   "wall_s": 145.6,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.21,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL100_v3.json",
+    "scores": {
+     "board_2d": 8.24,
+     "characters_3d": 7.46,
+     "combat": 7.54,
+     "camera": 7.58,
+     "lighting": 7.66,
+     "match_info": 8.06,
+     "composition": 7.98,
+     "mobile": 7.3,
+     "commentary": 7.8,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8.2,
+     "history": 10.0,
+     "engine": 7.84,
+     "editing": 8.0
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T07:47:28Z",
+   "finished_utc": "2026-12-27T07:57:14Z",
+   "wall_s": 586.2,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL100",
+    "duration_s": 972.33,
+    "files": 17,
+    "master_sha256": "a64b7b51dc2d6484ff51917619c2e5d834ac6c14b27ebdcee5194219558969bc",
+    "chapters": 7,
+    "seo_title": "Lasker đấu Pillsbury, St. Petersburg 1895: nhà vô địch thế giới trước chàng trai 22 tuổi"
    }
   }
  },
  "created_utc": "2026-12-27T05:27:55Z",
- "updated_utc": "2026-12-27T06:55:10Z"
+ "updated_utc": "2026-12-27T07:57:14Z",
+ "copyright": "PENDING_MARK"
 }
