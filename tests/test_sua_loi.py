@@ -24,3 +24,11 @@ def test_take_must_fit_the_old_slot_and_not_clip():
     ds = [(3.0, 1.0, "vo"), (3.9, 0.6, "dai"), (2.6, 0.7, "ngan"), (2.9, 0.7, "vua")]
     assert choose(ds, 3.5, 3.0)[2] == "vua"
     with pytest.raises(SystemExit): choose(ds, 2.0, 3.0)
+
+
+def test_level_check_also_works_for_a_line_at_the_start_of_the_film():
+    from season03.sua_loi import level_gap
+    sr = 1000; a = np.random.default_rng(1).normal(0, 0.1, 20 * sr)
+    assert level_gap(a, a, sr, [(0.7, 5.5), (12.0, 14.0)]) == 0
+    assert level_gap(a, a / 2, sr, [(0.7, 5.5)]) == pytest.approx(6.02, abs=0.01)
+    with pytest.raises(SystemExit): level_gap(a[:6 * sr], a[:6 * sr], sr, [(0.7, 5.5)])
