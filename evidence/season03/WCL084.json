@@ -1,7 +1,7 @@
 {
  "ep": "WCL084",
  "game": "USCH1963_BYRFIS",
- "status": "REVIEW",
+ "status": "RENDERING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:55:10Z",
@@ -100,54 +100,14 @@
     "bytes": 323110909,
     "draft_unmarked": true
    }
-  },
-  "qa": {
-   "started_utc": "2026-12-27T05:05:29Z",
-   "finished_utc": "2026-12-27T05:29:39Z",
-   "wall_s": 1450.2,
-   "done": true,
-   "result": {
-    "verdict": "FAIL",
-    "mean": null,
-    "failed": [
-     "subtitles"
-    ],
-    "unchecked": [
-     "board_2d",
-     "characters_3d",
-     "combat",
-     "camera",
-     "lighting",
-     "match_info",
-     "composition",
-     "mobile",
-     "commentary",
-     "engine",
-     "editing",
-     "mean"
-    ],
-    "report": "evidence/qa/WCL084_v3.json",
-    "scores": {
-     "board_2d": null,
-     "characters_3d": null,
-     "combat": null,
-     "camera": null,
-     "lighting": null,
-     "match_info": null,
-     "composition": null,
-     "mobile": null,
-     "commentary": null,
-     "sound": 10.0,
-     "voice": 10.0,
-     "subtitles": null,
-     "history": 10.0,
-     "engine": null,
-     "editing": null
-    }
-   }
   }
  },
  "created_utc": "2026-12-26T09:55:10Z",
- "updated_utc": "2026-12-27T05:29:39Z",
- "review_reason": "QA FAIL: subtitles None"
+ "updated_utc": "2026-12-27T05:55:25Z",
+ "caption_fixes": [
+  {
+   "utc": "2026-12-27T05:55:25Z",
+   "note": "một câu phụ đề hiện thêm 0,03 s (21,07 xuống dưới 21 ký tự/giây); vẽ lại một đoạn bảng"
+  }
+ ]
 }
