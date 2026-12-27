@@ -1,7 +1,7 @@
 {
  "ep": "WCL091",
  "game": "NY1918_CAPMAR",
- "status": "RENDERED",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:56:03Z",
@@ -103,8 +103,49 @@
     "bytes": 310447917,
     "draft_unmarked": true
    }
+  },
+  "qa": {
+   "started_utc": "2026-12-27T07:13:22Z",
+   "finished_utc": "2026-12-27T07:15:18Z",
+   "wall_s": 115.6,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.23,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL091_v3.json",
+    "scores": {
+     "board_2d": 8.34,
+     "characters_3d": 7.36,
+     "combat": 7.34,
+     "camera": 7.78,
+     "lighting": 7.76,
+     "match_info": 8.36,
+     "composition": 8.08,
+     "mobile": 7.2,
+     "commentary": 7.8,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 8.3,
+     "history": 10.0,
+     "engine": 8.14,
+     "editing": 8.0
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T07:15:18Z",
+   "done": false
   }
  },
  "created_utc": "2026-12-26T09:56:03Z",
- "updated_utc": "2026-12-27T05:02:30Z"
+ "updated_utc": "2026-12-27T07:23:19Z",
+ "errors": [
+  {
+   "utc": "2026-12-27T07:23:19Z",
+   "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/e13bf0983c4daa79",
+   "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1026, in run_ep\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 166, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1026, in <lambda>\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n                                               ~~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 831, in deliver\n    s = seo(ep, ch, dur)\n  File \"/home/user/covua-clip/season01/run.py\", line 629, in seo\n    data, r = cc.ask_json(\"seo\", SEO_SYSTEM, \"FACTS:\\n\" + json.dumps(facts, ensure_ascii=False, indent=1), SEO_SCHEMA,\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          max_tokens=6000, effort=\"low\", label=f\"seo:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 280, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 219, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 181, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/e13bf0983c4daa79\n"
+  }
+ ]
 }
