@@ -1,7 +1,7 @@
 {
  "ep": "WCL082",
  "game": "ZUR1953_GELEUW",
- "status": "RENDERED",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T10:19:25Z",
@@ -103,9 +103,39 @@
   },
   "qa": {
    "started_utc": "2026-12-27T07:12:43Z",
+   "finished_utc": "2026-12-27T08:15:06Z",
+   "wall_s": 3742.4,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.34,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL082_v3.json",
+    "scores": {
+     "board_2d": 8.34,
+     "characters_3d": 7.66,
+     "combat": 7.54,
+     "camera": 7.68,
+     "lighting": 8.06,
+     "match_info": 8.46,
+     "composition": 8.18,
+     "mobile": 7.3,
+     "commentary": 7.8,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8.3,
+     "history": 10.0,
+     "engine": 8.34,
+     "editing": 8.0
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T08:15:06Z",
    "done": false
   }
  },
  "created_utc": "2026-12-26T10:19:25Z",
- "updated_utc": "2026-12-27T07:12:43Z"
+ "updated_utc": "2026-12-27T08:15:06Z"
 }
