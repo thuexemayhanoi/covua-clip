@@ -1,7 +1,7 @@
 {
  "ep": "WCL094",
  "game": "BAD1925_RETALE",
- "status": "RENDERED",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T10:14:22Z",
@@ -105,9 +105,39 @@
   },
   "qa": {
    "started_utc": "2026-12-27T08:35:05Z",
+   "finished_utc": "2026-12-27T08:58:54Z",
+   "wall_s": 1428.4,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.29,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL094_v3.json",
+    "scores": {
+     "board_2d": 8.34,
+     "characters_3d": 7.46,
+     "combat": 7.34,
+     "camera": 7.98,
+     "lighting": 7.86,
+     "match_info": 8.46,
+     "composition": 8.18,
+     "mobile": 7.2,
+     "commentary": 7.8,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8.3,
+     "history": 10.0,
+     "engine": 8.04,
+     "editing": 7.9
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T08:58:54Z",
    "done": false
   }
  },
  "created_utc": "2026-12-26T10:14:22Z",
- "updated_utc": "2026-12-27T08:35:05Z"
+ "updated_utc": "2026-12-27T08:58:54Z"
 }
