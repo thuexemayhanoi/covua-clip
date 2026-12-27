@@ -88,6 +88,55 @@ function overlaysAt(t) {
   return out;
 }
 
+// Máy cận cảnh tự canh khung (canCanh.vua, bật riêng từng tập; WCL092 trượt cảnh đánh vì ô này cắt mất nạn nhân): đo thân và vũ khí
+// của cả hai quân ở vài mốc quanh lúc trúng đòn, thử các hướng nhìn phía trước bàn, lấy hướng mà hai quân ít che nhau nhất rồi đứng
+// vừa đủ xa để thấy trọn cả hai. Mỗi pha đánh chỉ tính một lần, máy không giật.
+function diemThan(id, buoc = 9) {
+  const out = [], v = new THREE.Vector3();
+  S.chars[id].object.updateMatrixWorld(true);
+  S.chars[id].object.traverseVisible((o) => {
+    if (!o.isMesh || !o.geometry?.attributes.position) return;
+    o.skeleton?.update();
+    for (let i = 0, n = o.geometry.attributes.position.count; i < n; i += buoc) out.push(o.getVertexPosition(i, v).clone().applyMatrix4(o.matrixWorld));
+  });
+  return out;
+}
+function datMayVua(f, cam, C, t, k) {
+  const { choreo, view, camera } = S, nho = (S.mayVua ||= new Map());
+  if (!nho.has(f)) {
+    const tI = choreo.actions[f.a].find((a) => a.kind === 'attack' && a.t0 === f.t0).tImpact;
+    const mau = [0, 0.1, 0.18, 0.28].map((d) => { choreo.apply(tI + d); view.frame(camera, tI + d, choreo); return [diemThan(f.a), diemThan(f.v)]; });
+    choreo.apply(t); view.frame(camera, t, choreo);
+    const moi = mau.flat(2), hop = new THREE.Box3().setFromPoints(moi), giua = hop.getCenter(new THREE.Vector3());
+    const tg = Math.tan(cam.fov * Math.PI / 360), le = 0.95, q = new THREE.Vector3();
+    let tot = null;
+    for (let g = -100; g <= 100; g += 8) for (const cao of [0.36, 0.5, 0.64]) {
+      const h = new THREE.Vector3(Math.sin(g * Math.PI / 180) * Math.cos(cao), Math.sin(cao), Math.cos(g * Math.PI / 180) * Math.cos(cao));
+      const nhin = giua.clone(); let xa = 6, bien;
+      const chieu = (p) => { q.copy(p).applyMatrix4(cam.matrixWorldInverse); return [q.x / (-q.z * tg * cam.aspect), q.y / (-q.z * tg)]; };
+      for (let l = 0; l < 5; l++) {   // dời tâm nhìn rồi lùi máy tới khi mọi điểm nằm trong khung
+        cam.position.copy(nhin).addScaledVector(h, xa); cam.lookAt(nhin); cam.updateMatrixWorld(true);
+        bien = [9, -9, 9, -9]; for (const p of moi) { const [x, y] = chieu(p); bien = [Math.min(bien[0], x), Math.max(bien[1], x), Math.min(bien[2], y), Math.max(bien[3], y)]; }
+        const px = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), py = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+        nhin.addScaledVector(px, (bien[0] + bien[1]) / 2 * xa * tg * cam.aspect).addScaledVector(py, (bien[2] + bien[3]) / 2 * xa * tg);
+        xa *= Math.max((bien[1] - bien[0]) / 2, (bien[3] - bien[2]) / 2) / le;
+      }
+      let che = 0;   // phần hai quân đè lên nhau trong khung, dù quân nào đứng trước
+      for (const [A, V] of mau.slice(1)) {
+        const [oA, oV] = [A, V].map((ds) => new Set(ds.map((p) => { const [x, y] = chieu(p); return `${Math.round(x * 22)},${Math.round(y * 14)}`; })));
+        let chung = 0; for (const m of oV) if (oA.has(m)) chung++;
+        che += chung / Math.min(oA.size, oV.size) / 3;
+      }
+      const c = 1.4 * che + 0.11 * xa + 0.001 * Math.abs(g);
+      if (!tot || c < tot.c) tot = { c, che, xa, g, cao, h: h.clone(), nhin: nhin.clone() };
+    }
+    nho.set(f, tot);
+  }
+  const m = nho.get(f); S.mayVuaCuoi = { g: m.g, cao: m.cao, xa: +m.xa.toFixed(2), che: +m.che.toFixed(3) };
+  cam.position.copy(m.nhin).addScaledVector(m.h, m.xa * (1.06 - 0.06 * k)); cam.lookAt(m.nhin); cam.updateMatrixWorld(true);
+  return m.nhin.clone();
+}
+
 // Ô cận cảnh (giao diện 3.2): lúc ăn quân, một máy thứ hai đứng ngang hai quân đang đánh. Máy chính vẫn đứng yên, thấy trọn bàn.
 // Hình nằm ở dải thêm vào dưới đáy lớp 3D; bước ghép cắt dải đó đặt vào cột phải. Ngoài các cửa sổ thời gian, dải để đen.
 function canCanh(t, chinh) {
@@ -102,6 +151,7 @@ function canCanh(t, chinh) {
   const cam = (S.camCan ||= new THREE.PerspectiveCamera(26, C.w / C.h, 0.1, 200)), k = clamp((t - cua[0]) / (cua[1] - cua[0]));
   const huong = ngang.clone().multiplyScalar(Math.cos(0.52)).addScaledVector(truc, -0.12).setY(Math.sin(0.52)).normalize();
   cam.position.copy(tam).setY(0.6).addScaledVector(huong, (S.chars[f.a].type === 'p' && S.chars[f.v].type === 'p' ? 5.7 : 6.5) - 0.45 * k); cam.lookAt(tam.x, 0.62, tam.z); cam.updateMatrixWorld(true);
+  if (C.vua) Object.assign(tam, datMayVua(f, cam, C, t, k));
   // quân khác đứng giữa máy và hai quân đang đánh thì không vẽ trong ô này
   const an = [], D = cam.position.clone().sub(tam).setY(0).normalize();
   for (const [id, ch] of Object.entries(S.chars)) {
@@ -146,7 +196,7 @@ window.renderAt = function (t, quality = 0.9) {
   if (S.ep.canCanh && S.view) out = canCanh(t, out);
   const cov = director.boardCoverage();
   window.lastStats = { t, shot: s.shot, boardInside: cov.inside, boardArea: cov.area, triangles: renderer.info.render.triangles, calls: renderer.info.render.calls,
-    cam: camera.position.toArray().map(v => +v.toFixed(2)), ghosts,
+    cam: camera.position.toArray().map(v => +v.toFixed(2)), ghosts, ...(S.mayVuaCuoi && { mayVua: S.mayVuaCuoi }),
     subj: [s.params?.piece, s.params?.victim].filter(Boolean).map(id => S.chars[id]?.object.position.toArray().map(v => +v.toFixed(2))) };
   return out.toDataURL('image/jpeg', quality);
 };

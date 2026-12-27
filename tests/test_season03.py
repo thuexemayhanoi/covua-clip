@@ -169,6 +169,17 @@ def test_reuse_keeps_only_segments_without_captures():
     assert [keep(plan, i, 240) for i in range(6)] == [True, True, False, False, True, True]   # đoạn 8 giây; đoạn 3 còn 0,9 giây sau cú ăn
 
 
+def test_full_figure_close_up_is_switched_on_for_one_episode_only(tmp_path):
+    from cinematic_engine.reuse_segments import bat_vua
+    p = tmp_path / "battle.json"; goc = {"fps": 30, "canCanh": {"w": 434, "h": 264, "cua": [[1, 2, 1]]}, "plies": []}
+    p.write_text(json.dumps(goc))
+    for _ in range(2):   # chạy lại không đổi thêm gì, kế hoạch cũ vẫn là bản chưa có cờ
+        assert json.loads(bat_vua(p).read_text()) == goc
+        assert json.loads(p.read_text()) == {**goc, "canCanh": {**goc["canCanh"], "vua": True}}
+    p.write_text(json.dumps({"plies": []}))
+    with pytest.raises(SystemExit): bat_vua(p)
+
+
 def test_pin_label_only_for_a_real_pin_made_by_the_move():
     from cinematic_engine.broadcast import shown_pin
     pin = lambda **e: {"type": "pin", "evidence": e}

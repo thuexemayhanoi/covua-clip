@@ -505,9 +505,9 @@ function playerBlock(g, side, meta, toMove, lost, pos) {
   const step = Math.min(sz * 0.58, (w - 140) / Math.max(1, capt.length));
   if (S.L.names) {   // V3.2: mỗi loại một hình kèm số lượng, không xếp chồng: ở cỡ điện thoại mới phân biệt được quân
     const nhom = new Map(); capt.forEach(p => nhom.set(p, (nhom.get(p) || 0) + 1));
-    const rong = [...nhom.values()].reduce((a, n) => a + (n > 1 ? 98 : 66), 0), co = Math.min(1, (w - 104) / Math.max(1, rong));
+    const [b1, b2] = S.L.phone ? [80, 116] : [66, 98], rong = [...nhom.values()].reduce((a, n) => a + (n > 1 ? b2 : b1), 0), co = Math.min(1, (w - 104) / Math.max(1, rong));
     let cx = x + 6; g.fillStyle = th.text; g.textAlign = 'left';
-    for (const [p, n] of nhom) { g.drawImage(pieceImage31(p, opp, sz, th.P31), cx, r2 - sz * co / 2, sz * co, sz * co); if (n > 1) { g.font = `800 ${Math.round(38 * co)}px Inter`; g.fillText(`${n}`, cx + 74 * co, r2 + 4); } cx += (n > 1 ? 98 : 66) * co; }
+    for (const [p, n] of nhom) { g.drawImage(pieceImage31(p, opp, sz, th.P31), cx, r2 - sz * co / 2, sz * co, sz * co); if (n > 1) { g.font = `800 ${Math.round(38 * co)}px Inter`; g.fillText(`${n}`, cx + 74 * co, r2 + 4); } cx += (n > 1 ? b2 : b1) * co; }
   } else
   capt.forEach((p, i) => g.drawImage(pieceImage31(p, opp, sz, th.P31), x + 10 + i * step, r2 - sz / 2));
   if (lead > 0) { g.fillStyle = th.accent; g.font = 'bold 42px Inter'; g.textAlign = 'right'; g.fillText(`+${lead}`, x + w - 16, r2 + 1); }
@@ -571,8 +571,18 @@ function dongPhu(giai, l2) {
   if (duoi.length > 14) { if (duoi.startsWith('Ván giao hữu')) duoi = 'Ván giao hữu'; else if (duoi.includes(noi.split(',')[0])) duoi = ''; }
   return [noi, giai.includes(nam) ? '' : nam, duoi.replace(/^ván/, 'Ván')].filter(Boolean).join(' · ');
 }
+// L.phone (WCL100, chủ repo 27/12/2026: "dễ xem trên điện thoại"): cột phải bớt dòng, chữ to hơn. Không đổi dữ kiện nào.
+function dongPhuTo(giai, l2) {
+  const [noi, ...con] = dongPhu(giai, l2).split(' · '), [tp, ...nuoc] = noi.split(', ');
+  return [nuoc.length && giai.includes(tp) ? nuoc.join(', ') : noi, ...con].join(' · ');
+}
 function eventBlock(g, x, y, w) {
   const { th, bc } = S;
+  if (S.L.phone) {
+    g.textAlign = 'left'; g.textBaseline = 'top'; y -= 8; g.fillStyle = th.text;
+    for (const d of wrapWords(g, bc.meta.event, w, '800 42px Inter', 2)) { fitText(g, d, x, y, w, 42, 'Inter', '800'); y += 47; }
+    g.fillStyle = th.accent; fitText(g, dongPhuTo(bc.meta.event, bc.meta.line2 || ''), x, y, w, 42, 'Inter', '700'); return y + 49;
+  }
   g.textAlign = 'left'; g.textBaseline = 'top';
   if (S.L.names) {   // V3.2: tên giải to, tối đa hai dòng, thay cho dòng tên loạt phim nhỏ
     g.fillStyle = th.text; const ds = wrapWords(g, bc.meta.event, w, '800 36px Inter', 2);
@@ -643,22 +653,30 @@ function rightPanelBody(g, t, k) {
   // between the 3D warrior setting off and the 2D piece landing the move is announced as in progress
   const inProgress = ev && t < (ev.anim_t1 ?? ev.impact_time);
   g.fillStyle = inProgress ? '#ff8f6b' : th.accent; g.font = `bold ${L.names ? 27 : 22}px Inter`;
-  g.fillText(inProgress ? 'ĐANG ĐI ▸' : 'NƯỚC ĐI', x, y); y += L.names ? 33 : 30;
+  // L.phone: không có dòng nhãn nhỏ; nước đang đi tô cam, đi xong tô trắng
+  if (!L.phone) { g.fillText(inProgress ? 'ĐANG ĐI ▸' : 'NƯỚC ĐI', x, y); y += L.names ? 33 : 30; }
   if (ev) {
-    g.fillStyle = th.text; g.font = `bold 52px ${th.titleFont}`; g.fillText(mvNum(ev), x, y);
+    g.fillStyle = L.phone && inProgress ? '#ff8f6b' : th.text; let c0 = L.phone ? 60 : 52; g.font = `bold ${c0}px ${th.titleFont}`;
+    while (L.phone && c0 > 44 && g.measureText(mvNum(ev)).width > w - 62) g.font = `bold ${--c0}px ${th.titleFont}`;   // chừa chỗ cho huy hiệu
+    g.fillText(mvNum(ev), x, y - (L.phone ? 4 : 0));
     const lbKey = t >= ev.impact_time ? (ev.mate ? 'mate' : ev.label) : null;
     if (lbKey && LABEL[lbKey] && ['brilliant', 'great', 'mistake', 'blunder', 'inaccuracy', 'mate'].includes(lbKey)) {
       const tw = g.measureText(mvNum(ev)).width;
       badge(g, x + tw + (L.names ? 38 : 32), y + 28, L.names ? 29 : 22, LABEL[lbKey]);
     }
     y += 62;
-    g.fillStyle = th.text; fitText(g, ev.vi, x, y, w, L.names ? 35 : 28, 'Inter', L.names ? '600' : ''); y += L.names ? 47 : 40;
+    g.fillStyle = th.text; if (L.phone) y += 4; fitText(g, L.phone ? ev.vi.replace(/, chiếu Vua$/, ', chiếu') : ev.vi, x, y, w, L.phone ? 42 : L.names ? 35 : 28, 'Inter', L.names ? '600' : ''); y += L.phone ? 55 : L.names ? 47 : 40;
   } else {
     const f = bc.events[0];
     const wait = bc.meta.waiting || (f ? `${f.color === 'w' ? 'Trắng' : 'Đen'} chuẩn bị đi nước ${Math.ceil(f.ply / 2)}` : 'Chuẩn bị');
+    if (L.phone) {   // "Toàn bộ ván đấu, 33 nước" thành hai dòng chữ to
+      g.fillStyle = th.text; for (const d of wrapWords(g, wait, w, 'bold 42px Inter', 2)) { fitText(g, d, x, y + 2, w, 42, 'Inter', 'bold'); y += 48; }
+      g.fillStyle = th.dim; for (const d of (bc.meta.line3 || '').split(', ').filter(Boolean)) { fitText(g, d, x, y + 6, w, 38, 'Inter', '600'); y += 45; }
+      y += 18;
+    } else {
     g.fillStyle = th.text; fitText(g, wait, x, y + 6, w, 32, 'Inter', 'bold');
     if (bc.meta.line3) { g.fillStyle = th.dim; fitText(g, bc.meta.line3, x, y + 50, w, 26, 'Inter', ''); }
-    y += 102;
+    y += 102; }
   }
   const upto = ev ? ev.ply : 0;
   const pre = bc.prior || [];
@@ -666,6 +684,7 @@ function rightPanelBody(g, t, k) {
   // (QA V3 BASIC: 33 px rows were 7-9 px tall on a phone)
   let rows = [...pre, ...bc.events.filter(e => e.ply <= upto).map(e => ({ ply: e.ply, san: e.san }))].slice(-6);
   while (rows.length && rows[0].ply % 2 === 0 && rows.length > 5) rows = rows.slice(1);
+  if (L.phone) { const so = [...new Set(rows.map(r => Math.ceil(r.ply / 2)))].slice(-2); rows = rows.filter(r => so.includes(Math.ceil(r.ply / 2))); }   // hai nước gần nhất
   const to = L.names, hang = to ? 49 : 44; g.font = `700 ${to ? 42 : 37}px "JetBrains Mono"`;   // V3.2: QA WCL051 r2, danh sách nước nhỏ ở 480p
   let ry = y;
   for (let i = 0; i < rows.length; i++) {
@@ -689,7 +708,7 @@ function rightPanelBody(g, t, k) {
   if (L.names) { fitText(g, ref ? `STOCKFISH · ${mvNum(ref)}` : 'STOCKFISH · ĐẦU VÁN', x, y - 4, w, 36, 'Inter', 'bold'); y += 37; }
   else { fitText(g, ref ? `${engLabel} · SAU ${mvNum(ref)}` : `${engLabel} · TRƯỚC NƯỚC ${first ? Math.ceil(first.ply / 2) : 1}`, x, y, w, 22, 'Inter', 'bold'); y += 32; }
   const et = evalText(evNow);
-  const barH = 46;
+  const barH = L.phone ? 54 : 46;
   g.fillStyle = '#16121a'; roundRect(g, x, y, w, barH, 8); g.fill();
   g.fillStyle = '#f2eadb'; roundRect(g, x, y, Math.max(8, w * et.frac), barH, 8); g.fill();
   g.strokeStyle = th.panelEdge; g.lineWidth = 1.5; roundRect(g, x, y, w, barH, 8); g.stroke();
@@ -699,12 +718,12 @@ function rightPanelBody(g, t, k) {
   // V3.2: hai khấc nhỏ ở mép trên và dưới; vạch vàng cắt ngang thanh bị đọc nhầm là ranh giới Trắng/Đen (chấm thử WCL053)
   else { g.fillStyle = '#8f8a7c'; g.fillRect(x + w / 2 - 1.5, y, 3, 9); g.fillRect(x + w / 2 - 1.5, y + barH - 9, 3, 9); }
   // V3.1: the side labels in the bar are 24 px (18 px read as 8 px on a 480p phone: QA V31EP001)
-  g.font = L.names ? '800 32px Inter' : S.v31 ? 'bold 24px Inter' : 'bold 18px Inter'; g.textBaseline = 'middle';
-  g.fillStyle = '#2a2224'; g.textAlign = 'left'; if (et.frac > (L.names ? 0.34 : 0.27)) g.fillText('TRẮNG', x + 10, y + barH / 2 + 1);
+  g.font = L.phone ? '800 40px Inter' : L.names ? '800 32px Inter' : S.v31 ? 'bold 24px Inter' : 'bold 18px Inter'; g.textBaseline = 'middle';
+  g.fillStyle = '#2a2224'; g.textAlign = 'left'; if (et.frac > (L.phone ? 0.4 : L.names ? 0.34 : 0.27)) g.fillText('TRẮNG', x + 10, y + barH / 2 + 1);
   g.fillStyle = '#e9e2d4'; g.textAlign = 'right'; if (et.frac < (L.names ? 0.78 : 0.83)) g.fillText('ĐEN', x + w - 10, y + barH / 2 + 1);
   g.textAlign = 'left'; g.textBaseline = 'top';
   y += barH + 10;
-  g.fillStyle = et.mate != null ? th.accent : th.text; g.font = et.tb ? 'bold 40px Inter' : 'bold 50px Inter'; g.fillText(et.txt, x, et.tb ? y + 6 : y);
+  g.fillStyle = et.mate != null ? th.accent : th.text; g.font = et.tb ? 'bold 40px Inter' : 'bold 50px Inter'; if (!(L.phone && et.txt === '—')) g.fillText(et.txt, x, et.tb ? y + 6 : y);
   const y0e = y;
   const isMate = evNow && (evNow.mate || evNow.mated);
   // (the "▲ x nghiêng về" change line was dropped: at 480p it was unreadable and read as a second evaluation)
@@ -768,6 +787,11 @@ function rightPanelBody(g, t, k) {
   S.panelCard = !!(think || pv || res) && !!L.graph && L.graph[0] >= L.left_w;   // the card takes the graph's place
   if (think && !res) {
     thinkCard(g, t, think, x, w, bottom);
+  } else if (pv && !res && L.phone) {   // bốn nước chia hai dòng, chữ to
+    const nc = pv.text.split(' '), nua = Math.ceil(nc.length / 2), ds = [nc.slice(0, nua).join(' '), nc.slice(nua).join(' ')].filter(Boolean);
+    let py = Math.max(y + 2, bottom - 80 - 60 * ds.length);
+    g.fillStyle = '#8fd0ff'; for (const d of ['BIẾN PHÂN TÍCH –', 'KHÔNG PHẢI VÁN THẬT']) { fitText(g, d, x, py, w, 36, 'Inter', 'bold'); py += 39; }
+    g.fillStyle = '#ffffff'; for (const d of ds) { fitText(g, d, x, py + 4, w, 56, '"JetBrains Mono"', '700'); py += 60; }
   } else if (pv && !res) {
     // V3.2: cột chật (tên giải hai dòng, đủ các nhãn) thì khối này gọn lại, dòng nước không đè lên viền đáy (nhóm B, WCL058)
     const to = L.names, hep = to && y + 6 + 134 > bottom, py = hep ? y : Math.max(y + 6, bottom - (to ? 148 : 128)), c1 = hep ? 29 : 32;
@@ -776,7 +800,15 @@ function rightPanelBody(g, t, k) {
     g.fillStyle = to ? '#ffffff' : '#9fd0ff'; fitText(g, pv.text, x, py + (to ? (hep ? 65 : 82) : 58), w, to ? (hep ? 40 : 44) : 25, '"JetBrains Mono"', to ? '700' : '');
   } else if (res) {
     const a = clamp((t - res.t0) / 0.4) * clamp((res.t1 - t) / 0.4);
-    const ry2 = bottom - 128;
+    const ry2 = bottom - (L.phone ? 176 : 128);
+    if (L.phone) {   // tên hai bên và tỉ số tách dòng
+      const m = (res.sub || '').match(/^(.*?)\s+(1-0|0-1|½-½|1\/2-1\/2)\s+(.*)$/), ds = m ? [`${m[1]}  ${m[2].split('-')[0]}`, `${m[3]}  ${m[2].split('-')[1]}`] : wrapWords(g, res.sub || '', w, '700 38px Inter', 2);
+      g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(0,0,0,0.55)'; roundRect(g, x - 8, ry2, w + 16, 176, 10); g.fill();
+      g.strokeStyle = th.accent; g.lineWidth = 2; roundRect(g, x - 8, ry2, w + 16, 176, 10); g.stroke();
+      g.fillStyle = th.accent; fitText(g, res.title, x + w / 2, ry2 + 12, w, 50, th.titleFont, 'bold', 'center');
+      g.fillStyle = th.text; ds.forEach((d, i) => fitText(g, d, x + w / 2, ry2 + 76 + i * 46, w - 8, 38, 'Inter', '700', 'center'));
+      g.restore(); return;
+    }
     g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(0,0,0,0.55)'; roundRect(g, x - 8, ry2, w + 16, 128, 10); g.fill();
     g.strokeStyle = th.accent; g.lineWidth = 2; roundRect(g, x - 8, ry2, w + 16, 128, 10); g.stroke();
     g.fillStyle = th.accent; fitText(g, res.title, x + w / 2, ry2 + 14, w, 40, th.titleFont, 'bold', 'center');
@@ -827,7 +859,7 @@ function bieuDo(g, t, x, y, w, h, pts) {
   g.fillStyle = th.accent; g.fillRect(x, Y(0.5) - 1.5, w, 3); g.restore();
   g.strokeStyle = th.panelEdge; g.lineWidth = 1.5; roundRect(g, x, y, w, h, 8); g.stroke();
   g.fillStyle = th.accent; g.strokeStyle = '#04100d'; g.lineWidth = 3; g.beginPath(); g.arc(Math.min(xe, x + w - 11), clamp(Y(last.f), y + 11, y + h - 11), 10, 0, Math.PI * 2); g.fill(); g.stroke();
-  g.font = '800 32px Inter'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 6;
+  g.font = `800 ${S.L.phone ? 38 : 32}px Inter`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 6;
   for (const [s, yy, mau, vien] of [['ĐEN', y + 24, '#e9e2d4', '#16121a'], ['TRẮNG', y + h - 22, '#2a2224', '#f2eadb']]) { g.strokeStyle = vien; g.strokeText(s, x + 12, yy); g.fillStyle = mau; g.fillText(s, x + 12, yy); }
 }
 function evalGraph(g, t, x, y, w, h) {
