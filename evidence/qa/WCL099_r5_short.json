@@ -1,0 +1,313 @@
+{
+ "ep": "WCL099",
+ "kind": "short",
+ "video": "WCL099_r5.mp4",
+ "sha256": "4600a25808986c1c080848fba10698009798b2e6023dfe9bfba1e4be71bec997",
+ "spec_sha256": "c0b004dc49a3c53d555c3aa3f4b42d0295f19645cc833e8e2fd95b30adb55207",
+ "minimum": 7.0,
+ "verdict": "PASS",
+ "failed": [],
+ "mean": 7.38,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 450,
+   "seconds": 15.0
+  },
+  "puzzle": {
+   "pass": true,
+   "mates_in_one": [
+    "Qd7#"
+   ]
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 21,
+   "outside": [],
+   "decor_covered": [
+    "puzzle: CARLSEN – ERNST · 2004 [250, 1652, 831, 1692]",
+    "puzzle: CỜ VUA 3D [308, 83, 771, 142]",
+    "move: CARLSEN – ERNST · 2004 [250, 1652, 831, 1692]",
+    "move: CỜ VUA 3D [308, 83, 771, 142]",
+    "close: CỜ VUA 3D [308, 83, 771, 142]",
+    "end: CỜ VUA 3D [308, 83, 771, 142]",
+    "end: ảnh bìa video dài [32, 836, 1048, 1414]"
+   ]
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    19.5,
+    17.7,
+    11.8,
+    15.0,
+    17.5,
+    13.8
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.4,
+   "true_peak_db": -5.0,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": true,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Trắng đi, chiếu hết trong một nước. Bạn thấy không?",
+     "heard": "Trắng đi chiếu hết trong một nước, bạn thấy không?",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S2",
+     "text": "Hậu trắng lên d7!",
+     "heard": "Hậu trắng lên D7.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Vua đen bị chiếu hết!",
+     "heard": "Vua đen bị chiếu hết.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Khi đó Magnus Carlsen mới mười ba tuổi.",
+     "heard": "Khi đó, Magnus Carlson mới 13 tuổi.",
+     "match": 0.62,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Xem cả ván trên kênh nhé!",
+     "heard": "Xem cả ván trên kênh nhé!",
+     "match": 1.0,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 3.733,
+     "found": true,
+     "rise_db": 6.8,
+     "offset_ms": -8.0,
+     "in_sync": true
+    },
+    {
+     "what": "Vua thua chạm đất",
+     "t": 8.553,
+     "found": true,
+     "rise_db": 10.2,
+     "offset_ms": -3.0,
+     "in_sync": true
+    }
+   ]
+  }
+ },
+ "scores": {
+  "hook": {
+   "score": 7.5,
+   "raw": 8.0,
+   "issues": [
+    "Tiêu đề 'CHIẾU HẾT 1 NƯỚC?' cùng thanh đếm lùi giúp hiểu câu đố ngay, nhưng phụ đề ngay bên dưới lặp gần nguyên ý, tốn chỗ mà không thêm sức hút.",
+    "Yếu tố hút nhất (Carlsen 13 tuổi) không xuất hiện trong ba giây đầu; chỉ có dòng nhỏ 'CARLSEN – ERNST · 2004' nằm ở vùng bị giao diện YouTube che.",
+    "Vệt xanh g6-f6 của nước đen vừa đi không được giải thích, dễ bị hiểu nhầm là gợi ý.",
+    "Các khung 1,25s, 1,50s và 1,60s chỉ khác thanh đếm; trên bàn không có chuyển động nào giữ mắt."
+   ]
+  },
+  "board": {
+   "score": 7.34,
+   "raw": 7.6,
+   "issues": [
+    "Cột f chồng bốn quân liền nhau (Xe f8, Vua f7, Xe f6, Hậu trắng f5): Xe f6 che chân Vua đen, vương miện Hậu trắng đè lên Xe f6, nên đúng vùng quan trọng nhất lại khó tách quân nhất.",
+    "Trong lúc đố, Vua đen f7 không được đánh dấu; ô đỏ chỉ hiện sau khi có đáp án.",
+    "Hàng chữ a-h nằm ở khoảng y=1043/1280, rơi vào vùng giao diện YouTube che phía dưới; quân ở hàng 1 cũng sát mép vùng này.",
+    "Lời giải không chỉ ra Xe g3 khóa cột g, nên người xem không thấy vì sao Vua hết đường chạy.",
+    "Bù lại vệt nước f5-d7 và hai ô xanh đọc rất rõ, thế cờ đúng FEN."
+   ]
+  },
+  "characters_3d": {
+   "score": 7.46,
+   "raw": 7.8,
+   "issues": [
+    "Nhìn từ trên xuống, Vua đen và Xe đen có thân, viền đồng và đầu dạng tháp gần giống nhau; chỉ còn dấu thập và khăn đỏ để phân biệt.",
+    "Tay và mặt quân là khối trụ, khối cầu trơn, chi tiết giáp ít, trông gần đồ chơi hơn là giáp thép.",
+    "Áo choàng Vua đen khi ngã là mảng hồng nhạt cứng, mép nhọn, không giống vải.",
+    "Tạo hình quân trong intro (mặt có mũi, râu khối tròn, màu nâu bóng) khác bộ quân trên bàn, thiếu nhất quán."
+   ]
+  },
+  "climax": {
+   "score": 7.24,
+   "raw": 7.5,
+   "issues": [
+    "Vua nghiêng ở 8,0s và đã nằm ở 8,7s, đọc được ngay, nhưng không thấy hiệu ứng va chạm (bụi, tia lửa, rung) nên cú ngã thiếu sức nặng.",
+    "Hậu trắng, quân chiếu hết, đứng xa phía sau và bị Xe f6 che phần lớn thân; quan hệ Hậu chiếu Vua yếu trong cận cảnh.",
+    "Xe g3 góp phần chiếu hết không có trong khung.",
+    "Sau khi ngã, các khung từ 8,7s tới 11,25s gần như giữ nguyên, cao trào bị nguội.",
+    "Thân Vua nằm nghiêng có vẻ kê hờ trên bàn, chỗ tiếp xúc chưa thuyết phục."
+   ]
+  },
+  "camera": {
+   "score": 7.08,
+   "raw": 7.4,
+   "issues": [
+    "Cận cảnh đặt Xe đen f6 ở tiền cảnh, to ngang Vua và che Hậu trắng; mắt bị kéo vào quân phụ.",
+    "Tốt đen bên trái bị mép khung cắt dở; máy trôi dần khiến quân này và vệt xanh càng bị cắt thêm (11,25s).",
+    "Vua ngã về bên phải, vương miện tới sát x=680/720, nằm gần vùng nút bấm của YouTube.",
+    "Chuyển động máy trong cận cảnh rất nhỏ, không đẩy vào Vua lúc ngã.",
+    "Intro cắt hai Vua ở hai mép khung."
+   ]
+  },
+  "lighting": {
+   "score": 7.36,
+   "raw": 7.5,
+   "issues": [
+    "Nền cận cảnh là mảng nâu xám phẳng, giáp mảng đen bằng một đường cắt cứng ngay sau tiêu đề, lộ cảnh dựng chưa có không gian.",
+    "Thép đen có phản chiếu và viền sáng tốt, nhưng cả Vua lẫn hai Xe đều sáng như nhau; không có đèn nhấn vào Vua thua.",
+    "Bóng đổ dài của các quân cột f chồng lên nhau và lên ô g6-g8, làm bàn nhìn từ trên bị rối.",
+    "Intro ngả trắng, nhạt tương phản ở 3,75s, lệch hẳn tông tối của phần còn lại."
+   ]
+  },
+  "composition": {
+   "score": 7.28,
+   "raw": 7.5,
+   "issues": [
+    "Khung câu đố phân cấp rõ: tiêu đề, phụ đề, bàn cờ; nhưng phần dưới bàn là mảng nền mờ trống, tên ván nằm trong vùng bị che.",
+    "Cận cảnh dồn quân vào dải giữa, khoảng một phần ba dưới chỉ là ô cờ trống và nền tối.",
+    "Dòng 'CỜ VUA 3D' ở y=79/1280 nằm trong vùng giao diện che phía trên.",
+    "Cảnh mời xem chật: tiêu đề hai dòng, thẻ video, phụ đề và các đầu quân ló ra sau thẻ tranh nhau chú ý; phụ đề dính sát mép dưới thẻ."
+   ]
+  },
+  "mobile": {
+   "score": 7.1,
+   "raw": 8.0,
+   "issues": [
+    "Tiêu đề và phụ đề đọc tốt ở 360x640.",
+    "Ở cỡ điện thoại, chồng Xe-Vua-Xe-Hậu trên cột f dính thành một khối, phải nhìn kỹ mới ra Vua đen ở f7.",
+    "Tên ván và hàng chữ a-h nằm trong vùng giao diện che phía dưới, thực tế có thể không đọc được.",
+    "Ở khung cận cảnh, Hậu trắng nhỏ và bị che, khó nhận ra quân nào đang chiếu."
+   ]
+  },
+  "commentary": {
+   "score": 7.6,
+   "raw": 7.8,
+   "issues": [
+    "Đúng cờ, gọn, tự nhiên; nhưng không có câu nào giải thích vì sao hết đường chạy (Xe g3 khóa cột g, hai Xe đen chặn chính Vua mình).",
+    "'Khi đó Magnus Carlsen...' thiếu mốc: lời đọc chưa hề nhắc ván đấu hay năm 2004 nên chữ 'khi đó' bị hụt.",
+    "'Vua đen bị chiếu hết!' lặp lại điều chữ lớn và hình đã nói, và tới sau khi Vua đã nằm.",
+    "Lời mời 'Xem cả ván trên kênh nhé!' chung chung, chưa nêu lý do phải xem."
+   ]
+  },
+  "subtitles": {
+   "score": 7.5,
+   "raw": 8.0,
+   "issues": [
+    "Chữ trắng trên nền đen viền vàng, tương phản cao, không đè lên quân chính.",
+    "Câu cuối bị ngắt thành 'Khi đó Magnus Carlsen', đọc riêng thì cụt nghĩa.",
+    "Phụ đề cảnh cuối 'Carlsen thắng ra sao?' không khớp lời đọc 'Xem cả ván trên kênh nhé!'.",
+    "Chữ lớn ghi 'D7' còn phụ đề ghi 'd7'; ký hiệu ô thiếu nhất quán.",
+    "Vị trí phụ đề nhảy từ trên bàn xuống dưới quân giữa các đoạn; dòng 'HẬU D7' không viền còn 'CHIẾU HẾT!' có viền dày."
+   ]
+  },
+  "editing": {
+   "score": 7.7,
+   "raw": 7.7,
+   "issues": [
+    "Thứ tự câu đố, intro, lời giải, Vua ngã, mời xem hợp lý và intro chỉ 0,9 giây.",
+    "Intro chen giữa câu đố và đáp án với bối cảnh rừng thông, trời hoàng hôn khác hẳn, tạo cú ngắt mạch đúng lúc đang tò mò; tên kênh hiện hai lần trong cùng khung.",
+    "Đoạn cận cảnh dài 5,2 giây; Vua đã nằm từ 8,7s và các khung tới 11,25s chỉ khác nhau do máy trôi nhẹ, là chỗ chùng nhất của video 15 giây.",
+    "Sang cảnh mời xem, Vua đen lại đứng thẳng sau khi vừa ngã, lỗi liền mạch.",
+    "Cảnh cuối chỉ có 2,3 giây để đọc nhiều lớp chữ (tiêu đề hai dòng, thẻ video, phụ đề)."
+   ]
+  }
+ },
+ "judge": {
+  "summary": "Short rõ ràng, đúng cờ, chữ lớn dễ đọc và câu đố hiểu được ngay. Điểm yếu chính: cột f chồng bốn quân đúng chỗ quan trọng nhất, cận cảnh để Xe đen che Hậu trắng và giữ hình gần như tĩnh trong nhiều giây sau cú ngã, nền cận cảnh phẳng, tên ván và hàng tọa độ a-h rơi vào vùng giao diện YouTube, lời đọc không nói vì sao Vua hết đường chạy. Dùng được nhưng chưa tới mức 8,5 của bản phát hành chuyên nghiệp.",
+  "model": "claude-code-session",
+  "cost_usd": 0.0,
+  "frames": [
+   {
+    "kind": "section",
+    "t": 1.6
+   },
+   {
+    "kind": "section",
+    "t": 3.65
+   },
+   {
+    "kind": "section",
+    "t": 5.8
+   },
+   {
+    "kind": "section",
+    "t": 10.12
+   },
+   {
+    "kind": "section",
+    "t": 13.87
+   },
+   {
+    "kind": "even",
+    "t": 1.25
+   },
+   {
+    "kind": "even",
+    "t": 3.75
+   },
+   {
+    "kind": "even",
+    "t": 6.25
+   },
+   {
+    "kind": "even",
+    "t": 8.75
+   },
+   {
+    "kind": "even",
+    "t": 11.25
+   },
+   {
+    "kind": "even",
+    "t": 13.75
+   },
+   {
+    "kind": "fall",
+    "t": 7.45
+   },
+   {
+    "kind": "fall",
+    "t": 8.0
+   },
+   {
+    "kind": "fall",
+    "t": 8.7
+   },
+   {
+    "kind": "phone",
+    "t": 1.5
+   },
+   {
+    "kind": "phone",
+    "t": 9.75
+   }
+  ]
+ },
+ "copyright_mark": "PENDING_MARK"
+}
