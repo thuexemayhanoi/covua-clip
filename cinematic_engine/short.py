@@ -6,6 +6,7 @@ cận cảnh Vua ngã, mời xem video dài. Bàn thép vẽ lại từ kế ho�
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -30,6 +31,7 @@ CLASH = (7.8, 16, 11)                           # intro từ giây 7,8: 16 khung
 VANG, TOI = (255, 214, 74), (12, 6, 3)
 # Giao diện YouTube đè lên Short: thanh trên, tên kênh và tiêu đề ở dưới, cột nút bên phải từ khoảng y = 1060 (đo trên app, 10–12/2026).
 # Chữ quan trọng phải nằm trong vùng này; bàn cờ và nền được phép tràn ra.
+TITLE_Y = {"puzzle": (274,), "move": (274,), "close": (285, 475), "end": (285, 440)}     # tâm từng dòng tiêu đề
 FALL = 1.25                                     # Vua chạm đất sau nước chiếu hết chừng này giây (choreo.js, audio/steel.py)
 MATCH_MIN = 0.6                                 # máy nghe khớp thấp hơn thì không dùng; tên riêng và "mười ba" viết thành 13 vẫn bị tính lệch
 SAFE = {"top": 190, "bottom": 1530, "right": 890, "right_from": 1060}
@@ -83,26 +85,118 @@ def cuts(sp: dict) -> dict[str, tuple[int, int]]:
     return {"puzzle": (0, a), "clash": (a, b), "move": (b, c), "close": (c, e), "end": (e, z)}
 
 
-PIECES = {"K": "vua", "Q": "hậu", "R": "xe", "B": "tượng", "N": "mã", "": "tốt"}
-FACT = re.compile(r"\b(?:[a-h][1-8]|trắng|đen|vua|hậu|xe|tượng|mã|tốt)\b")
+PIECES = {"k": "vua", "q": "hậu", "r": "xe", "b": "tượng", "n": "mã", "p": "tốt"}
+WORDS = re.compile(r"\b(?:trắng|đen|vua|hậu|xe|tượng|mã|tốt)\b")
+SQUARE = re.compile(r"\b[a-h][1-8]\b")
+KHEN = re.compile(r"\b(?:rất|quá|đi|nước) tốt\b|\btốt (?:nhất|hơn|lắm)\b")          # "tốt" là khen, không phải quân Tốt
+UNITS = {"một": 1, "mốt": 1, "hai": 2, "ba": 3, "bốn": 4, "tư": 4, "năm": 5, "lăm": 5, "sáu": 6, "bảy": 7, "bẩy": 7, "tám": 8, "chín": 9}
 
 
-def facts(text: str) -> set[str]:
-    """Ô cờ, quân và phe được nhắc tới: những chữ không được phép sai hay nghe nhầm."""
-    return set(FACT.findall(text.lower()))
+def quantities(text: str) -> set[tuple[int, str]]:
+    """Các số được nói tới, viết bằng chữ hay chữ số, kèm chữ đứng ngay sau: "mười ba tuổi" = (13, "tuổi").
+    "năm" đứng một mình là đơn vị thời gian nên bỏ qua."""
+    w, out, i = re.findall(r"\w+|[^\w\s]", SQUARE.sub(" ", text.lower())), set(), 0
+    don = lambda k: UNITS.get(w[k]) if k < len(w) else None
+    while i < len(w):
+        if w[i].isdigit():
+            n, i = int(w[i]), i + 1
+        elif w[i] == "mười":
+            n, i = 10 + (don(i + 1) or 0), i + (2 if don(i + 1) else 1)
+        elif don(i) and i + 1 < len(w) and w[i + 1] == "mươi":
+            n, i = 10 * don(i) + (don(i + 2) or 0), i + (3 if don(i + 2) else 2)
+        elif don(i) and w[i] != "năm":
+            n, i = don(i), i + 1
+        else:
+            i += 1
+            continue
+        out.add((n, w[i] if i < len(w) and w[i].isalpha() else ""))
+    return out
+
+
+def numbers(text: str) -> set[int]:
+    return {n for n, _ in quantities(text)}
+
+
+def lost_facts(text: str, heard: str) -> list[str]:
+    """Ô cờ, quân, phe và số có trong câu mà máy nghe không ra: những chữ không được phép sai."""
+    from quality_control.audio_v3 import normalize
+    chu, nghe, t = " ".join(normalize(heard)), heard.lower(), KHEN.sub(" ", text.lower())
+    out = [s for s in SQUARE.findall(t) if s not in SQUARE.findall(nghe) and " ".join(normalize(s)) not in chu]
+    out += sorted(set(WORDS.findall(t)) - set(WORDS.findall(nghe)))
+    return out + [str(n) for n in sorted(numbers(text) - numbers(heard))]
+
+
+def answers(fen: str) -> dict[tuple[int, int], list[str]]:
+    """Mọi nước chiếu hết ngay, gộp theo ô đi và ô đến: phong Hậu hay phong Xe ở cùng một ô là một lời giải."""
+    b, out = chess.Board(fen), {}
+    for m in list(b.legal_moves):
+        san = b.san(m); b.push(m)
+        if b.is_checkmate():
+            out.setdefault((m.from_square, m.to_square), []).append(san)
+        b.pop()
+    return out
+
+
+def all_texts(sp: dict) -> list[str]:
+    return [*(x for k in ("puzzle", "move", "close", "end") for x in sp[k]["title"]), sp["end"]["hook"], *(v["text"] for v in sp["voice"])]
 
 
 def text_errors(sp: dict) -> list[str]:
-    """Chữ và lời đọc của Short chỉ được nói về nước chiếu hết của câu đố: đúng ô, đúng quân, đúng phe."""
-    b = chess.Board(sp["fen"]); m = b.parse_san(sp["answer"]); quan = PIECES[chess.piece_symbol(b.piece_type_at(m.from_square)).upper().replace("P", "")]
-    di, bi = ("trắng", "đen") if b.turn else ("đen", "trắng")
-    duoc = {chess.square_name(m.from_square), chess.square_name(m.to_square), quan, "vua", di, bi}
+    """Chữ và lời đọc của Short chỉ được nói về nước chiếu hết của câu đố: đúng ô đến, đúng quân, đúng phe thắng."""
+    b = chess.Board(sp["fen"]); m = b.parse_san(sp["answer"]); quan = PIECES[chess.piece_symbol(b.piece_type_at(m.from_square))]
+    win, lose = ("trắng", "đen") if b.turn else ("đen", "trắng")
+    minh = {quan} | ({PIECES[chess.piece_symbol(m.promotion)]} if m.promotion else set())
+    an = b.piece_type_at(m.to_square) or (chess.PAWN if b.is_en_passant(m) else None)
+    bi_an = {PIECES[chess.piece_symbol(an)]} if an else set()
     bad = []
-    for s in [*(x for k in ("puzzle", "move", "close", "end") for x in sp[k]["title"]), sp["end"]["hook"], *(v["text"] for v in sp["voice"])]:
-        t = s.lower()
-        bad += [f"{q}: {s}" for q in facts(s) - duoc]
-        bad += [f"sai phe: {s}" for sai in (f"{bi} đi", f"{quan} {bi}" if quan != "vua" else f"vua {di} bị", f"vua {di} bị") if re.search(rf"\b{sai}\b", t)]
+    for s in all_texts(sp):
+        t = KHEN.sub(" ", s.lower())
+        bad += [f"sai ô {q}: {s}" for q in SQUARE.findall(t) if q != chess.square_name(m.to_square)]
+        bad += [f"sai quân {q}: {s}" for q in sorted((set(WORDS.findall(t)) - {"trắng", "đen", "vua"}) - minh - bi_an)]
+        sai = [rf"{lose} (?:đi|chiếu|thắng|ăn|bắt|lên|xuống|phong|giành)", rf"{win} (?:thua|bị)"] + ([] if quan == "vua" else [rf"vua {win}"])
+        sai += [rf"{q} {lose}" for q in PIECES.values() if q != "vua" and q not in bi_an] + [rf"{q} {win}" for q in PIECES.values() if q != "vua" and q not in minh]
+        bad += [f"sai phe: {s}" for q in sai if re.search(rf"\b{q}\b", t)]
     return bad
+
+
+def source_errors(sp: dict) -> list[str]:
+    """Số liệu phải có trong kịch bản đã kiểm nguồn của tập; tên và năm khớp hồ sơ ván; lời đọc qua cùng bộ kiểm với phim dài."""
+    from commentary import writer
+    doc = lambda p: json.loads((ROOT / p).read_text())
+    e = next(x for x in doc("season03/selection.json")["episodes"] if x["ep"] == sp["ep"])
+    kich_ban = " . ".join(x["text"] for x in doc(f"evidence/season03/scripts/{sp['ep']}.json")["lines"]); co = quantities(kich_ban)
+    bad = [f"kịch bản của tập không có '{n} {dv}': {s}" for s in all_texts(sp) for n, dv in sorted(quantities(s))
+           if n != 1 and (n, dv) not in co and (dv or n not in numbers(kich_ban))]
+    an = doc(f"evidence/analysis/{e['game']}.json")
+    ho_so = json.dumps(an["meta"], ensure_ascii=False).lower()
+    bad += [f"dòng tên ván có chữ lạ: {w}" for w in re.findall(r"\w+", sp["foot"].lower()) if w not in ho_so]
+    b = chess.Board(sp["fen"]); ply = 2 * b.fullmove_number - (1 if b.turn else 0)
+    loi = writer.validate([{"anchor": "ply", "ply": ply, "text": v["text"]} for v in sp["voice"]], an)
+    return bad + [f"{x['kind']}: {x['text']}" for x in loi]
+
+
+def preflight(sp: dict) -> None:
+    """Kiểm mọi thứ kiểm được trước khi thu giọng và dựng hình."""
+    bad = text_errors(sp) + source_errors(sp)
+    g = answers(sp["fen"])
+    if len(g) != 1 or sp["answer"] not in next(iter(g.values()), []):
+        bad.append(f"câu đố phải có đúng một lời giải: {[x for v in g.values() for x in v]}")
+    bad += [f"{k}: cần đúng {len(ys)} dòng tiêu đề" for k, ys in TITLE_Y.items() if len(sp[k]["title"]) != len(ys)]
+    bad += [f"{k}: {'thiếu' if k in ('close', 'end') else 'không dùng'} camera" for k in TITLE_Y if bool(sp[k].get("camera")) != (k in ("close", "end"))]
+    plan = ROOT / "work" / "episodes" / sp["ep"] / "v3" / "battle.json"
+    bad += [f"thiếu tệp {p}" for p in (ROOT / sp["end"]["image"], plan) if not p.exists()]
+    if bad:
+        raise ValueError("kịch bản Short chưa dùng được:\n- " + "\n- ".join(bad))
+    mating_ply(sp, json.loads(plan.read_text()))
+
+
+def check_voice(vo: list[dict], cut: dict[str, tuple[int, int]]) -> None:
+    """Theo độ dài thật của giọng: không đọc trong intro, không vắt qua chỗ cắt cảnh hay hết phim, không chồng câu."""
+    for v, sau in zip(vo, [*vo[1:], None]):
+        z = v["t"] + v["seconds"]
+        k = next((k for k, (a, b) in cut.items() if a / FPS <= v["t"] < b / FPS), None)
+        if k in (None, "clash") or z > cut[k][1] / FPS + 1e-6 or (sau and z > sau["t"] + 1e-6):
+            raise ValueError(f"câu {v['id']} đặt sai chỗ: {v['t']:.2f}-{z:.2f} giây, đoạn {k}")
 
 
 def mating_ply(sp: dict, battle: dict) -> dict:
@@ -148,21 +242,23 @@ def compose(sp: dict, pic: dict[str, Path], caps: list[dict], wav: Path, work: P
     cut = cuts(sp); la = lambda: Image.new("RGBA", (W, H))
     dau = frames(pic["end"], (W, H)); nen = next(dau).filter(ImageFilter.GaussianBlur(26)).point(lambda v: int(v * 0.55)).convert("RGBA")
     shade(nen, 0, 520, 0.8, 0.1); shade(nen, 1560, H, 0.0, 0.5); nen = nen.convert("RGB")
-    list(dau)                                   # đọc hết để ffmpeg kết thúc sạch
+    for _ in dau:                               # đọc hết để ffmpeg kết thúc sạch
+        pass
     mask = np.full((BOARD[1], BOARD[0]), 255, np.uint8); mask[:FADE] = (np.clip((np.arange(FADE) - 14) / (FADE - 14), 0, 1) * 255).astype(np.uint8)[:, None]; mask = Image.fromarray(mask)
     chu, vi_tri = {}, []                        # vi_tri: khung của từng dòng chữ quan trọng, để QA đo vùng an toàn
-    for k, ys in (("puzzle", (274,)), ("move", (274,)), ("close", (285, 475)), ("end", (285, 440))):
+    for k, ys in TITLE_Y.items():
         a = la()
         if k == "close":
             shade(a, 0, 640, 0.6, 0.0); shade(a, 1350, H, 0.0, 0.75)
         if k == "end":
             shade(a, 0, 640, 0.8, 0.1); shade(a, 1250, H, 0.0, 0.8)
-        for s, y in zip(sp[k]["title"], ys):
+        for s, y in zip(sp[k]["title"], ys, strict=True):
             vi_tri.append({"where": k, "text": s, "box": text(a, s, y, {"close": 138, "end": 136}.get(k, 122))})
         if k in ("puzzle", "move"):
             vi_tri.append({"where": k, "text": sp["foot"], "decor": True, "box": text(a, sp["foot"], 1672, 46, (226, 205, 150), "Bold", 3)})
         vi_tri.append({"where": k, "text": "CỜ VUA 3D", "decor": True, "box": text(a, "—  CỜ VUA 3D  —", 118, 54, (226, 205, 150), "ExtraBold", 3)})   # lấp dải trên, nơi YouTube đặt thanh nút
         chu[k] = a
+    vi_tri.append({"where": "puzzle", "text": "thanh thời gian", "decor": True, "box": [0, BOARD_Y + BOARD[1], W, BOARD_Y + BOARD[1] + 12]})
     ten = la(); vi_tri.append({"where": "clash", "text": "CỜ VUA 3D", "box": text(ten, "CỜ VUA 3D", 1380, 116, stroke=9)})
     bia = Image.open(ROOT / sp["end"]["image"]).convert("RGB"); bia = bia.resize((1000, round(bia.height * 1000 / bia.width)), Image.LANCZOS)
     the, moc = la(), SAFE["bottom"] - 56        # câu mời nằm sát đáy vùng an toàn, ảnh bìa ngay trên nó
@@ -208,10 +304,13 @@ def compose(sp: dict, pic: dict[str, Path], caps: list[dict], wav: Path, work: P
 def voices(sp: dict, work: Path) -> list[dict]:
     from season03 import sua_loi as L
     ds = [{"id": v["id"], "new": v["text"]} for v in sp["voice"]]
-    thu = L.takes(ds, work / "thu", "Thiện Minh"); khop = L.hear(ds, thu, work / "thu")
+    thu, chu = L.takes(ds, work / "thu", "Thiện Minh"), {}
+    khop = L.hear(ds, thu, work / "thu", chu); cau = {d["id"]: d["new"] for d in ds}
+    mat = {p: lost_facts(cau[i], chu[p]) for i, q in thu.items() for *_, p in q}
+    khop = {p: k - (1.0 if mat[p] else 0.0) for p, k in khop.items()}       # nghe sai ô, quân, phe hay số thì chỉ dùng khi không còn bản nào
     out = [dict(v, seconds=c[0], wav=str(c[2]), heard=khop[c[2]]) for v in sp["voice"] for c in [L.choose(thu[v["id"]], v["slot"], v["slot"] * 0.85, khop)]]
     if kem := [v["id"] for v in out if v["heard"] < MATCH_MIN]:
-        raise SystemExit(f"máy nghe không rõ {kem}: đổi câu dài hơn hoặc dễ đọc hơn")
+        raise SystemExit(f"không bản thu nào nghe rõ và đúng: {kem}; đổi câu dài hơn hoặc dễ đọc hơn")
     return out
 
 
@@ -260,19 +359,19 @@ def sound(sp: dict, vo: list[dict], work: Path) -> Path:
 def build(sp: dict, out: Path, workers: int) -> None:
     if out.exists():
         raise FileExistsError(out)
-    if loi := text_errors(sp):
-        raise ValueError(f"chữ của Short sai với thế cờ: {loi}")
+    preflight(sp)
     work = out.with_suffix(""); work.mkdir(parents=True, exist_ok=True)
     (work / "spec.json").write_text(json.dumps(sp, ensure_ascii=False, indent=1))
     vo = voices(sp, work)
     print([(v["id"], round(v["seconds"], 2), round(v["heard"], 2)) for v in vo])
-    caps = captions(vo, cuts(sp))               # sai nhịp thì dừng ngay, trước khi dựng hình
+    check_voice(vo, cuts(sp)); caps = captions(vo, cuts(sp))      # sai nhịp thì dừng ngay, trước khi dựng hình
     with ThreadPoolExecutor(1) as ex:
         tieng = ex.submit(sound, sp, vo, work)
         pic = picture(sp, work, workers)
         wav = tieng.result()
     compose(sp, pic, caps, wav, work, out)
     caps = [{k: c[k] for k in ("t0", "t1", "text")} for c in caps]
+    (work / "film.json").write_text(json.dumps({"sha256": hashlib.sha256(out.read_bytes()).hexdigest()}))
     (work / "captions.json").write_text(json.dumps(caps, ensure_ascii=False, indent=1))
     print(json.dumps({"out": str(out), "captions": caps}, ensure_ascii=False))
 

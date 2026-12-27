@@ -69,8 +69,8 @@ def takes(sua: list[dict], out: Path, voice: str) -> dict[str, list[tuple[float,
     return kq
 
 
-def hear(sua: list[dict], thu: dict, out: Path) -> dict[Path, float]:
-    """Máy nghe từng bản thu (cùng bộ nghe với QA): độ khớp với câu mới, 1 là nghe đúng từng chữ."""
+def hear(sua: list[dict], thu: dict, out: Path, chu: dict[Path, str] | None = None) -> dict[Path, float]:
+    """Máy nghe từng bản thu (cùng bộ nghe với QA): độ khớp với câu mới, 1 là nghe đúng từng chữ. chu: nhận lại chữ nghe được."""
     from quality_control import audio_v3
     cau, segs, khuc, t, sr = {x["id"]: x["new"] for x in sua}, [], [], 0.5, None
     for i, ds in thu.items():
@@ -84,6 +84,8 @@ def hear(sua: list[dict], thu: dict, out: Path) -> dict[Path, float]:
         raise SystemExit(f"cần máy nghe để chọn bản thu: {kq['skipped']}")
     nghe = {x["id"]: x["text"] for x in kq["lines"]}
     diem = {tep: audio_v3.accuracy(cau[i], nghe.get(tep.stem, "")) for i, ds in thu.items() for _, _, tep in ds}
+    if chu is not None:
+        chu.update({tep: nghe.get(tep.stem, "") for tep in diem})
     for tep, d in diem.items():
         print(f"  {tep.stem} khớp {d:.2f}: {nghe.get(tep.stem, '')}")
     return diem

@@ -15,6 +15,7 @@ import subprocess
 from pathlib import Path
 
 import chess
+import numpy as np
 
 from cinematic_engine import short as SH
 from quality_control import qa as Q
@@ -54,14 +55,29 @@ SCHEMA = {
 }
 
 
-def mates_in_one(fen: str) -> list[str]:
-    b, out = chess.Board(fen), []
-    for m in list(b.legal_moves):
-        san = b.san(m); b.push(m)
-        if b.is_checkmate():
-            out.append(san)
-        b.pop()
-    return out
+def square_centre(name: str) -> tuple[float, float]:
+    """Tâm một ô trên khung hình, đo trên WCL099 ở góc 72 độ (BoardView giữ ô vuông nên các góc khác lệch không đáng kể)."""
+    return 100 + 125.1 * "abcdefgh".index(name[0]), 1479 - 124 * (int(name[1]) - 1)
+
+
+def hidden_action(sp: dict) -> list[str]:
+    """Ô đến của nước giải và ô Vua thua có nằm dưới cột nút hay dải tên kênh không."""
+    b = chess.Board(sp["fen"]); m = b.parse_san(sp["answer"]); s, bad = SH.SAFE, []
+    for q in (m.to_square, b.king(not b.turn)):
+        x, y = square_centre(chess.square_name(q))
+        if (x > s["right"] and y > s["right_from"]) or y > s["bottom"]:
+            bad.append(chess.square_name(q))
+    return bad
+
+
+def seen_hits(sp: dict, video: Path) -> dict[str, float]:
+    """Đo trên hình, không dựa vào hằng số của bộ dựng: khung chớp sáng lúc hai Vua chạm kiếm, và khung Vua thua hết đổ."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vf", "scale=270:480,format=gray", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+    v = np.frombuffer(raw, np.uint8).reshape(-1, 480, 270).astype(np.float32); c = SH.cuts(sp)
+    a, z = c["clash"]; sang = np.diff(v[a:z].mean((1, 2))); chop = a + 1 + int(sang.argmax())
+    a, z = c["close"]; dong = np.abs(np.diff(v[a:min(z, a + 75), 130:340], axis=0)).mean((1, 2))      # bỏ vùng chữ; Vua đổ xong trong 2,5 giây đầu
+    dinh = int(np.convolve(dong, np.ones(5) / 5, "same").argmax()); im = dinh + int((dong[dinh:] < 0.3 * dong[dinh]).argmax())
+    return {"hai Vua chạm kiếm": chop / SH.FPS, "Vua thua chạm đất": (a + im) / SH.FPS}
 
 
 def unsafe(layout: list[dict]) -> list[str]:
@@ -96,11 +112,12 @@ def gates(sp: dict, video: Path, work: Path) -> dict:
     out = {"container": {"pass": (v["width"], v["height"], v["codec_name"], a["codec_name"], int(v["nb_frames"])) == (SH.W, SH.H, "h264", "aac", n)
                          and abs(float(pr["format"]["duration"]) - sp["seconds"]) < 0.06,
                          "size": [v["width"], v["height"]], "frames": int(v["nb_frames"]), "seconds": float(pr["format"]["duration"])}}
-    mates = mates_in_one(sp["fen"])
-    out["puzzle"] = {"pass": mates == [sp["answer"]], "mates_in_one": mates}
+    mates = list(SH.answers(sp["fen"]).values()); che = hidden_action(sp)
+    out["puzzle"] = {"pass": len(mates) == 1 and sp["answer"] in mates[0], "mates_in_one": mates}
+    out["action_visible"] = {"pass": not che, "covered_squares": che}
     layout = json.loads((work / "layout.json").read_text()); bad = unsafe([q for q in layout if not q.get("decor")])
     out["safe_area"] = {"pass": not bad, "texts": len(layout), "outside": bad, "decor_covered": unsafe([q for q in layout if q.get("decor")])}
-    err = SH.text_errors(sp); SH.mating_ply(sp, json.loads((ROOT / "work" / "episodes" / sp["ep"] / "v3" / "battle.json").read_text()))
+    err = SH.text_errors(sp) + SH.source_errors(sp); SH.mating_ply(sp, json.loads((ROOT / "work" / "episodes" / sp["ep"] / "v3" / "battle.json").read_text()))
     out["chess_text"] = {"pass": not err, "wrong": err}
     caps = json.loads((work / "captions.json").read_text())
     cps = [round(len(c["text"]) / (c["t1"] - c["t0"]), 1) for c in caps]
@@ -114,11 +131,12 @@ def gates(sp: dict, video: Path, work: Path) -> dict:
         out["speech"] = {"pass": None, "skipped": r["skipped"]}
     else:
         rows = [{"id": x["id"], "text": x["text"], "heard": h["text"], "match": round(A.accuracy(x["text"], h["text"]), 2),
-                 "facts_lost": sorted(SH.facts(x["text"]) - SH.facts(h["text"]))} for x, h in zip(sp["voice"], r["lines"])]
-        out["speech"] = {"pass": all(q["match"] >= SH.MATCH_MIN and not q["facts_lost"] for q in rows), "lines": rows}     # ô cờ, quân và phe phải nghe đúng từng chữ
-    c = SH.cuts(sp)["clash"][0] / SH.FPS + SH.CLASH[1] / SH.FPS
-    rows = A.sfx_sync(A.decode(video), [{"what": "hai Vua chạm kiếm", "t": round(c, 3)}, {"what": "Vua thua chạm đất", "t": round(landing(sp) + SH.FALL, 3)}])
-    out["sync"] = {"pass": all(r.get("in_sync") for r in rows), "hits": rows}
+                 "facts_lost": SH.lost_facts(x["text"], h["text"])} for x, h in zip(sp["voice"], r["lines"])]
+        out["speech"] = {"pass": all(q["match"] >= SH.MATCH_MIN and not q["facts_lost"] for q in rows), "lines": rows}     # ô cờ, quân, phe và số phải nghe đúng từng chữ
+    rows = A.sfx_sync(A.decode(video), [{"what": k, "t": round(t, 3)} for k, t in seen_hits(sp, video).items()])
+    # mốc lấy từ hình: chớp sáng chính xác tới một khung; "hết đổ" chậm hơn lúc chạm đất vài khung nên cho tiếng tới sớm hơn 0,12 giây
+    ok = [r["found"] and (-40 if "kiếm" in r["what"] else -120) <= r["offset_ms"] <= 60 for r in rows]
+    out["sync"] = {"pass": all(ok), "hits": rows}
     return out
 
 
@@ -166,18 +184,23 @@ def verdict(g: dict, scores: dict | None) -> tuple[str, list[str]]:
 
 
 def run(sp: dict, video: Path, vision: bool = True, work: Path | None = None) -> dict:
-    """work: thư mục dựng của phim (mặc định cùng tên với phim; bản đã đóng dấu CVW1 thì chỉ rõ thư mục của bản gốc)."""
-    work = work or video.with_suffix("")
+    """work: thư mục dựng của phim (mặc định cùng tên với phim). Bản sao đã đóng dấu CVW1 thì chỉ rõ thư mục của bản gốc: chỉ đo lại,
+    không chấm hình lần nữa."""
+    ban_sao, work = work is not None, work or video.with_suffix("")
     if json.loads((work / "spec.json").read_text()) != sp:
         raise SystemExit("kịch bản đã đổi sau khi dựng phim này: dựng lại rồi mới QA")
     p, sha = ROOT / "evidence" / "qa" / f"{video.stem}_short.json", hashlib.sha256(video.read_bytes()).hexdigest()
-    if p.exists() and json.loads(p.read_text()).get("scores"):
-        raise SystemExit(f"{p.name}: phim này đã chấm rồi, mỗi bản dựng chỉ chấm một lần")
+    goc = json.loads((work / "film.json").read_text())["sha256"]
+    if sha != goc and not ban_sao:
+        raise SystemExit("tệp phim không phải bản mà thư mục dựng này tạo ra")
+    cu = [q for q in p.parent.glob("*_short.json") for r in [json.loads(q.read_text())] if r.get("scores") and {r["sha256"], r.get("source_sha256")} & {sha, goc}]
+    if cu and not ban_sao:
+        raise SystemExit(f"{cu[0].name}: phim này đã chấm rồi, mỗi bản dựng chỉ chấm một lần")
     g = gates(sp, video, work)
-    j = judge(sp, video, work) if vision and all(v["pass"] is not False for v in g.values()) else {"skipped": "chưa chấm: cổng đo chưa đạt hoặc tắt phần nhìn"}
+    j = judge(sp, video, work) if vision and not ban_sao and all(v["pass"] is True for v in g.values()) else {"skipped": "chưa chấm: cổng đo chưa đạt đủ, tắt phần nhìn, hoặc là bản sao đóng dấu"}
     sc = final_scores(j)
     ver, bad = verdict(g, sc)
-    out = {"ep": sp["ep"], "kind": "short", "video": video.name, "sha256": sha, "spec_sha256": hashlib.sha256(json.dumps(sp, sort_keys=True).encode()).hexdigest(), "minimum": MINIMUM, "verdict": ver, "failed": bad,
+    out = {"ep": sp["ep"], "kind": "short", "video": video.name, "sha256": sha, "source_sha256": goc, "spec_sha256": hashlib.sha256(json.dumps(sp, sort_keys=True).encode()).hexdigest(), "minimum": MINIMUM, "verdict": ver, "failed": bad,
            "mean": round(sum(v["score"] for v in sc.values()) / len(sc), 2) if sc else None, "gates": g, "scores": sc,
            "judge": {k: v for k, v in j.items() if k != "scores"}, "copyright_mark": "PENDING_MARK"}
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")

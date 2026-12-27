@@ -15,7 +15,7 @@ load = lambda p: json.loads(p.read_text())
 @pytest.mark.parametrize("p", SPECS, ids=lambda p: p.stem)
 def test_puzzle_has_exactly_one_answer(p):
     sp = load(p)
-    assert Q.mates_in_one(sp["fen"]) == [sp["answer"]]
+    assert [v for v in SH.answers(sp["fen"]).values()] == [[sp["answer"]]] and Q.hidden_action(sp) == []
 
 
 @pytest.mark.parametrize("p", SPECS, ids=lambda p: p.stem)
@@ -42,7 +42,11 @@ def test_text_under_the_youtube_interface_is_reported(box):
 
 
 def test_two_mates_are_reported():
-    assert len(Q.mates_in_one("6k1/5ppp/8/8/8/8/8/QR4K1 w - - 0 1")) == 2
+    assert len(SH.answers("6k1/5ppp/8/8/8/8/8/QR4K1 w - - 0 1")) == 2
+
+
+def test_two_promotions_on_one_square_are_one_answer():
+    assert [sorted(v) for v in SH.answers("6k1/P4ppp/8/8/8/8/8/6K1 w - - 0 1").values()] == [["a8=Q#", "a8=R#"]]
 
 
 def test_verdict_needs_every_gate_and_every_score():
@@ -68,25 +72,76 @@ def test_the_session_judge_is_recognised_and_corrected():
 
 
 def _spec(**k):
-    sp = json.loads(SPECS[0].read_text()); sp.update(k)
+    sp = load(SH.ROOT / "season03" / "shorts" / "WCL099.json"); sp.update(k)
     return sp
 
 
 @pytest.mark.parametrize("p", SPECS, ids=lambda p: p.stem)
-def test_texts_only_name_the_mating_move(p):
-    assert SH.text_errors(load(p)) == []
+def test_texts_only_name_the_mating_move_and_sourced_numbers(p):
+    assert SH.text_errors(load(p)) == [] and SH.source_errors(load(p)) == []
 
 
-@pytest.mark.parametrize("line", ["Hậu trắng lên b7!", "Xe trắng lên d7!", "Đen đi, chiếu hết trong một nước.", "Vua trắng bị chiếu hết!", "Hậu đen lên d7!"])
+@pytest.mark.parametrize("line", ["Hậu trắng lên b7!", "Xe trắng lên d7!", "Đen đi, chiếu hết trong một nước.", "Vua trắng bị chiếu hết!", "Hậu đen lên d7!",
+                                  "Hậu trắng lên f5!", "Đáp án: Hậu f5!", "Đen thắng!", "Đen chiếu hết trong một nước.", "Vua trắng ngã xuống!", "Vua trắng đã bị chiếu hết!", "Trắng thua."])
 def test_a_wrong_square_piece_or_side_is_refused(line):
     sp = _spec(); sp["voice"] = [dict(sp["voice"][0], text=line)]
     assert SH.text_errors(sp)
 
 
+def _only(fen, answer, line):
+    return SH.text_errors(_spec(fen=fen, answer=answer, voice=[{"id": "S", "t": 0, "slot": 1, "text": line}], **{k: {"title": [], "hook": ""} for k in ("puzzle", "move", "close", "end")}))
+
+
+def test_black_may_give_mate():
+    fen, a = "6k1/8/8/8/8/8/r4PPP/1r4K1 b - - 0 1", None
+    a = next(iter(SH.answers("1r4k1/8/8/8/8/8/5PPP/6K1 b - - 0 1").values()))[0]
+    fen = "1r4k1/8/8/8/8/8/5PPP/6K1 b - - 0 1"
+    assert a == "Rb1#" and not _only(fen, a, "Đen đi, xe đen xuống b1, vua trắng bị chiếu hết!") and not _only(fen, a, "Đen thắng!")
+    assert _only(fen, a, "Trắng thắng!") and _only(fen, a, "Vua đen bị chiếu hết!") and _only(fen, a, "Trắng đi")
+
+
+def test_promotion_and_capture_may_be_told():
+    p = "6k1/P4ppp/8/8/8/8/8/6K1 w - - 0 1"
+    assert not _only(p, "a8=Q#", "Tốt trắng phong hậu ở a8, chiếu hết!") and _only(p, "a8=Q#", "Tốt trắng phong mã")
+    c = "6k1/5p1p/7Q/8/8/3B4/8/6K1 w - - 0 1"
+    assert "Qxh7#" not in sum(SH.answers(c).values(), []) or not _only(c, "Qxh7#", "Hậu trắng ăn tốt đen ở h7!")
+    c = "5rk1/5ppp/8/7Q/8/3B4/8/6K1 w - - 0 1"
+    assert SH.answers(c) and not _only(c, "Qxh7#", "Hậu trắng ăn tốt đen ở h7, chiếu hết!")
+    assert not _only(c, "Qxh7#", "Nước đi tốt nhất là gì?")
+
+
 def test_facts_must_be_heard():
-    assert SH.facts("Hậu trắng lên d7!") - SH.facts("Hậu trắng lên D7.") == set()
-    assert SH.facts("Hậu trắng lên d7!") - SH.facts("Hậu trắng lên b7") == {"d7"}
-    assert SH.facts("Vua đen bị chiếu hết!") - SH.facts("vua trắng bị chiếu hết") == {"đen"}
+    assert SH.lost_facts("Hậu trắng lên d7!", "Hậu trắng lên D 7.") == [] == SH.lost_facts("Xe trắng về c1", "xe trắng về xê một")
+    assert SH.lost_facts("Hậu trắng lên d7!", "Hậu trắng lên b7") == ["d7"]
+    assert SH.lost_facts("Vua đen bị chiếu hết!", "vua trắng bị chiếu hết") == ["đen"]
+    assert SH.lost_facts("mới mười ba tuổi", "mới 13 tuổi") == [] and SH.lost_facts("mới mười ba tuổi", "mới mười bảy tuổi") == ["13"]
+
+
+def test_numbers_are_read_from_words():
+    assert SH.numbers("hai mươi lăm nước, năm 2004, ô d7, mười ba tuổi") == {25, 2004, 13}
+
+
+def test_an_unsourced_number_is_refused():
+    sp = _spec(); sp["voice"] = [dict(sp["voice"][3], text="Khi đó Magnus Carlsen mới mười hai tuổi.")]
+    assert SH.source_errors(sp)
+
+
+def test_voice_must_fit_its_section():
+    cut = SH.cuts(_spec()); v = {"id": "S", "seconds": 1.0}
+    SH.check_voice([dict(v, t=0.1), dict(v, t=1.1), dict(v, t=13.9)], cut)
+    for ds in ([dict(v, t=3.3)], [dict(v, t=2.9)], [dict(v, t=14.6)], [dict(v, t=0.1), dict(v, t=0.9)]):
+        with pytest.raises(ValueError):
+            SH.check_voice(ds, cut)
+
+
+def test_action_under_the_buttons_is_reported():
+    assert Q.hidden_action({"fen": "7k/8/8/8/8/6n1/r5PP/7K b - - 0 1", "answer": "Ra1#"}) == ["h1"]
+
+
+def test_a_bad_spec_stops_before_any_work():
+    for bad in ({"answer": "Qf4"}, {"move": dict(_spec()["move"], title=["A", "B"])}, {"close": {k: v for k, v in _spec()["close"].items() if k != "camera"}}):
+        with pytest.raises(ValueError):
+            SH.preflight(_spec(**bad))
 
 
 def test_captions_never_overlap_on_screen():
@@ -141,3 +196,41 @@ def test_a_caption_ends_at_the_cut_and_speech_may_not_cross_it():
     for t in (het - 1.0, cut["clash"][0] / SH.FPS + 0.1):
         with pytest.raises(ValueError):
             SH.captions([dict(v, t=t)], cut)
+
+
+@pytest.fixture
+def film(tmp_path, monkeypatch):
+    """Một bản dựng giả: đủ tệp để thử sổ sách của QA mà không dựng phim."""
+    import hashlib
+    monkeypatch.setattr(Q, "ROOT", tmp_path); (tmp_path / "evidence" / "qa").mkdir(parents=True)
+    v, w = tmp_path / "A.mp4", tmp_path / "A"; w.mkdir(); v.write_bytes(b"film")
+    (w / "spec.json").write_text(json.dumps(_spec())); (w / "film.json").write_text(json.dumps({"sha256": hashlib.sha256(b"film").hexdigest()}))
+    ok = {"scores": {k: {"score": 8, "issues": []} for k in Q.CATEGORIES}, "model": "api"}
+    monkeypatch.setattr(Q, "judge", lambda *a: ok)
+    monkeypatch.setattr(Q, "gates", lambda *a: {"speech": {"pass": True}})
+    return v
+
+
+def test_one_judging_per_film_even_under_another_name(film):
+    assert Q.run(_spec(), film)["verdict"] == "PASS"
+    with pytest.raises(SystemExit):
+        Q.run(_spec(), film)
+    b = film.with_name("B.mp4"); b.write_bytes(film.read_bytes()); film.with_suffix("").rename(b.with_suffix(""))
+    with pytest.raises(SystemExit):
+        Q.run(_spec(), b)
+
+
+def test_a_missing_measurement_does_not_use_up_the_judging(film, monkeypatch):
+    monkeypatch.setattr(Q, "gates", lambda *a: {"speech": {"pass": None}})
+    assert Q.run(_spec(), film)["verdict"] == "INCOMPLETE"
+    monkeypatch.setattr(Q, "gates", lambda *a: {"speech": {"pass": True}})
+    assert Q.run(_spec(), film)["verdict"] == "PASS"
+
+
+def test_another_film_or_an_edited_spec_is_refused(film):
+    with pytest.raises(SystemExit):
+        Q.run(_spec(seconds=14.0), film)
+    film.write_bytes(b"other")
+    with pytest.raises(SystemExit):
+        Q.run(_spec(), film)
+    assert Q.run(_spec(), film, work=film.with_suffix(""))["scores"] is None      # bản sao đóng dấu: chỉ đo
