@@ -134,3 +134,5 @@ Một khung được tính là *đọc được* khi `inside ≥ 0.5` và `area 
 - Góc máy 60° từ 26/12/2026 (trước đó 57°): WCL053 trượt mục máy quay 6,5 vì quân hàng 1 che Tốt hàng 2. Đã thử 62–66°: đỡ che hơn nhưng quân dẹt, khó nhận mặt. Quân trên bàn phóng to ở `CO_BAN` (`boardView.js`), Tốt nhiều nhất; mở màn giữ cỡ cũ.
 - Mỗi loại một đòn (`steel.js`, chỉ khi `moi`): Tốt đứng xa đâm thẳng, Tượng bổ chùy và Vua bổ kiếm hai tay với vệt dựng đứng, Mã chém ngang, Hậu hai nhát, Xe húc. Nhịp va chạm không đổi.
 - Chưa làm: bản dọc 9:16.
+
+**Ô cận cảnh tự canh khung (`canCanh.vua`, 27/12/2026).** Bật riêng từng tập. Máy đo thân và vũ khí của cả hai quân quanh lúc trúng đòn, chọn hướng nhìn phía trước bàn mà hai quân ít đè nhau nhất, đứng vừa đủ xa để thấy trọn cả hai. Mỗi pha tính một lần. Máy chính không đổi.
