@@ -1,7 +1,7 @@
 {
  "ep": "WCL085",
  "game": "CAND1965_TALLAR",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T19:58:03Z",
@@ -92,9 +92,66 @@
   },
   "render": {
    "started_utc": "2026-12-27T03:59:32Z",
-   "done": false
+   "finished_utc": "2026-12-27T05:23:14Z",
+   "wall_s": 5021.6,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL085/WCL085_MASTER_1080p.mp4",
+    "battle_wall_s": 4162.4,
+    "ui_wall_s": 471.8,
+    "composite_wall_s": 255.3,
+    "bytes": 321987959,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-27T05:23:14Z",
+   "finished_utc": "2026-12-27T05:34:30Z",
+   "wall_s": 676.1,
+   "done": true,
+   "result": {
+    "verdict": "FAIL",
+    "mean": null,
+    "failed": [
+     "sound"
+    ],
+    "unchecked": [
+     "board_2d",
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "match_info",
+     "composition",
+     "mobile",
+     "commentary",
+     "subtitles",
+     "engine",
+     "editing",
+     "mean"
+    ],
+    "report": "evidence/qa/WCL085_v3.json",
+    "scores": {
+     "board_2d": null,
+     "characters_3d": null,
+     "combat": null,
+     "camera": null,
+     "lighting": null,
+     "match_info": null,
+     "composition": null,
+     "mobile": null,
+     "commentary": null,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": null,
+     "history": 10.0,
+     "engine": null,
+     "editing": null
+    }
+   }
   }
  },
  "created_utc": "2026-12-26T19:58:03Z",
- "updated_utc": "2026-12-27T03:59:32Z"
+ "updated_utc": "2026-12-27T05:34:30Z",
+ "review_reason": "QA FAIL: sound 10.0"
 }
