@@ -1,0 +1,2870 @@
+{
+ "id": "WCL093",
+ "episode": "WCL093",
+ "game_id": "COP1923_SAMNIM",
+ "video": "out/WORLD_CHESS_LEGENDS_S03/WCL093/WCL093_MASTER_1080p.mp4",
+ "profile": {
+  "name": "production_season_03",
+  "label": "Season 03: mọi hạng mục từ 7 trở lên (chủ repo, 25/12/2026)",
+  "mean_min": 7.0,
+  "default_min": 7.0,
+  "min": {}
+ },
+ "technical": {
+  "container": {
+   "codec": "h264",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "color_primaries": "bt709",
+   "color_transfer": "bt709",
+   "color_space": "bt709",
+   "audio_codec": "aac",
+   "audio_rate": 48000,
+   "audio_channels": 2,
+   "duration_s": 968.4,
+   "size_mb": 338.5,
+   "faststart": true,
+   "problems": [],
+   "pass": true
+  },
+  "black_freeze": {
+   "black_segments": [],
+   "freeze_segments_s": [],
+   "pass": true
+  }
+ },
+ "gates": {
+  "moves": {
+   "plies": 50,
+   "illegal_or_mismatch": [],
+   "chain_breaks": [],
+   "pass": true
+  },
+  "record": {
+   "source": {
+    "plies": 50,
+    "final_fen": "6k1/3q2p1/p2bp2p/3p1r2/1p1Pp3/3bQ1PP/PP1B1rB1/1N2R1RK w - - 0 26",
+    "result": "0-1",
+    "kind": "historical",
+    "record": "historical_archive/verification/COP1923_SAMNIM.json",
+    "level": "two_sources_identical",
+    "sha_matches": true,
+    "legal": true,
+    "pass": true
+   },
+   "episode_plies": [
+    1,
+    50
+   ],
+   "full_game": true,
+   "contiguous": true,
+   "moves_differing_from_record": [],
+   "pass": true
+  },
+  "sync": {
+   "captures": [
+    {
+     "ply": 17,
+     "san": "cxd5",
+     "timeline_impact": 222.239,
+     "measured_3d_impact": 222.2395,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 18,
+     "san": "cxd5",
+     "timeline_impact": 243.988,
+     "measured_3d_impact": 243.9885,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 25,
+     "san": "Nxc6",
+     "timeline_impact": 347.053,
+     "measured_3d_impact": 347.05295,
+     "delta_ms": 0.0
+    },
+    {
+     "ply": 26,
+     "san": "Bxc6",
+     "timeline_impact": 380.623,
+     "measured_3d_impact": 380.623,
+     "delta_ms": 0.0
+    },
+    {
+     "ply": 40,
+     "san": "fxe4",
+     "timeline_impact": 718.617,
+     "measured_3d_impact": 718.617,
+     "delta_ms": 0.0
+    },
+    {
+     "ply": 41,
+     "san": "Qxh5",
+     "timeline_impact": 754.026,
+     "measured_3d_impact": 754.0264999999999,
+     "delta_ms": 0.5
+    },
+    {
+     "ply": 42,
+     "san": "Rxf2",
+     "timeline_impact": 774.437,
+     "measured_3d_impact": 774.43728,
+     "delta_ms": 0.3
+    }
+   ],
+   "worst_3d_ms": 0.5,
+   "worst_2d_ms": 0.0,
+   "tolerance_ms": 33.3,
+   "pass": true
+  },
+  "subtitles": {
+   "frames_with_caption": 23519,
+   "font_px": [
+    47,
+    54
+   ],
+   "max_lines": 2,
+   "captions": 300,
+   "max_chars_per_s": 20.4,
+   "limits": "2 lines, 42-54 px, <= 21 chars/s",
+   "pass": true
+  },
+  "commentary": {
+   "lines": 199,
+   "words": 2857,
+   "validation_issues": [],
+   "decimals_or_percent": [],
+   "line_outside_its_move": [],
+   "source": {
+    "model": "claude-opus-5-5",
+    "cost_usd": 0.21726279999999998,
+    "cached": false
+   },
+   "edits": [
+    {
+     "index": 14,
+     "old": "Tốt trắng tiến lên d4, chiếm lấy trung tâm. Trắng nhỉnh chừng nửa tốt nhỏ, gần như cân bằng.",
+     "new": "Tốt trắng tiến lên d4, chiếm lấy trung tâm. Trắng có lợi thế rất nhỏ, gần như cân bằng.",
+     "why": "câu cũ khó hiểu"
+    },
+    {
+     "index": 24,
+     "old": "Biến phân tích: Đen phát triển Tượng e7, hai bên nhập thành rồi Đen đẩy Tốt d5, một thế trận vững chãi.",
+     "new": "Biến phân tích: Đen phát triển Tượng e7, hai bên nhập thành rồi Trắng đẩy Tốt d5 tranh chấp trung tâm.",
+     "why": "bên đẩy d5 trong biến là Trắng"
+    },
+    {
+     "index": 30,
+     "old": "Trắng cũng nhập thành cánh Vua. Hai bên cân bằng, Trắng nhỉnh chừng nửa tốt nhỏ.",
+     "new": "Trắng cũng nhập thành cánh Vua. Hai bên cân bằng, Trắng có lợi thế rất nhỏ.",
+     "why": "câu cũ khó hiểu"
+    },
+    {
+     "index": 36,
+     "old": "Tượng trắng lên f4, voi chiến nhắm vào đường chéo cánh Hậu đen.",
+     "new": "Tượng trắng lên f4, voi chiến đứng sau lưng Mã e5.",
+     "why": "Mã e5 chắn đường chéo"
+    },
+    {
+     "index": 51,
+     "old": "Hậu đen lên d7, nối hai Xe và nhìn về phía cánh Vua.",
+     "new": "Hậu đen lên d7, nối hai Xe trên hàng cuối.",
+     "why": "Tốt e6 chắn hướng cánh Vua"
+    },
+    {
+     "index": 101,
+     "old": "Biến phân tích: Tốt a3, hai bên đổi Tốt ở b4, rồi Vua trắng lui h1.",
+     "new": "Biến phân tích: Tốt a3, Đen đẩy Tốt a5, hai bên đổi Tốt ở b4, rồi Vua trắng lui h1.",
+     "why": "đủ biến máy"
+    },
+    {
+     "index": 33,
+     "old": "Tốt c đen lên c6, củng cố Tốt d5. Trắng hơn khoảng nửa tốt.",
+     "new": "Tốt c đen lên c6, củng cố Tốt d5. Lợi thế của Trắng khoảng nửa tốt.",
+     "why": "điểm máy chấm, tránh hiểu nhầm là quân số"
+    },
+    {
+     "index": 52,
+     "old": "Vua trắng bước sang h2. Nước này thiếu chính xác, Đen giờ hơn khoảng một tốt.",
+     "new": "Vua trắng bước sang h2. Nước này thiếu chính xác, lợi thế của Đen giờ khoảng một tốt.",
+     "why": "điểm máy chấm, tránh hiểu nhầm là quân số"
+    },
+    {
+     "index": 67,
+     "old": "Đen vẫn hơn khoảng một tốt.",
+     "new": "Lợi thế của Đen vẫn khoảng một tốt.",
+     "why": "điểm máy chấm, tránh hiểu nhầm là quân số"
+    },
+    {
+     "index": 77,
+     "old": "Đen hơn khoảng một tốt. Các quân đen dần khép vòng vây.",
+     "new": "Lợi thế của Đen khoảng một tốt. Các quân đen dần khép vòng vây.",
+     "why": "điểm máy chấm, tránh hiểu nhầm là quân số"
+    },
+    {
+     "index": 79,
+     "old": "Trắng muốn phá thế, nhưng cánh Vua trắng bị mở ra. Đen giờ hơn khoảng hai tốt rưỡi.",
+     "new": "Trắng muốn phá thế, nhưng cánh Vua trắng bị mở ra. Lợi thế của Đen giờ khoảng hai tốt rưỡi.",
+     "why": "điểm máy chấm, tránh hiểu nhầm là quân số"
+    },
+    {
+     "index": 90,
+     "old": "Đen hơn gần ba tốt, cơ hội thắng 75 phần trăm.",
+     "new": "Lợi thế của Đen gần ba tốt, cơ hội thắng 75 phần trăm.",
+     "why": "điểm máy chấm, tránh hiểu nhầm là quân số"
+    },
+    {
+     "index": 91,
+     "old": "Hậu trắng ăn Mã ở h5. Trắng hơn một quân, nhưng Đen vẫn hơn ba tốt.",
+     "new": "Hậu trắng ăn Mã ở h5. Trắng hơn một quân, nhưng lợi thế của Đen vẫn hơn ba tốt.",
+     "why": "điểm máy chấm, tránh hiểu nhầm là quân số"
+    },
+    {
+     "index": 95,
+     "old": "Đen hơn khoảng ba tốt rưỡi, cơ hội thắng 79 phần trăm.",
+     "new": "Lợi thế của Đen khoảng ba tốt rưỡi, cơ hội thắng 79 phần trăm.",
+     "why": "điểm máy chấm, tránh hiểu nhầm là quân số"
+    },
+    {
+     "index": 99,
+     "old": "Nhưng đây là nước thiếu chính xác. Đen giờ hơn tới năm tốt.",
+     "new": "Nhưng đây là nước thiếu chính xác. Lợi thế của Đen giờ hơn tới năm tốt.",
+     "why": "điểm máy chấm, tránh hiểu nhầm là quân số"
+    },
+    {
+     "index": 104,
+     "old": "Vua trắng lui về h1, thoát khỏi đòn ghim. Đen hơn khoảng sáu tốt.",
+     "new": "Vua trắng lui về h1, thoát khỏi đòn ghim. Lợi thế của Đen khoảng sáu tốt.",
+     "why": "điểm máy chấm, tránh hiểu nhầm là quân số"
+    },
+    {
+     "index": 24,
+     "old": "Biến phân tích: Đen phát triển Tượng e7, hai bên nhập thành rồi Trắng đẩy Tốt d5 tranh chấp trung tâm.",
+     "new": "Máy muốn Đen phát triển và nhập thành trước, rồi mới quyết định ở trung tâm.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 37,
+     "old": "Biến phân tích, chưa xảy ra: Đen đưa Mã b8 sang d7 để thách đổi kỵ binh e5.",
+     "new": "Đen có thể đưa Mã còn lại ra thách đổi ngay kỵ binh e5.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 38,
+     "old": "Trắng phát triển Tượng f4, còn Đen phá trung tâm bằng Tốt c5.",
+     "new": "Cả hai bên đều đang chạy đua để mở trung tâm theo ý mình.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 43,
+     "old": "Biến phân tích: Đen ăn Tốt c4, Mã e5 ăn lại, Tượng đen sang a6 gây sức ép.",
+     "new": "Nếu vậy, Trắng dựng được trung tâm rộng, còn Đen phải tìm cách đánh vào nó từ hai bên.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 47,
+     "old": "Biến phân tích: Trắng đưa Tượng ra g5 nhắm Mã f6, Đen phát triển Mã sang d7.",
+     "new": "Cả hai bên giờ đều muốn đưa Xe vào cột c trước.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 48,
+     "old": "Sau đó Xe đen chiếm c8, tranh giành cột vừa mở.",
+     "new": "Ai chiếm được cột ấy trước sẽ có tiếng nói ở cánh Hậu.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 53,
+     "old": "Biến phân tích: Mã c6, Hậu trắng lên d3, Xe đen chiếm c8.",
+     "new": "Ra quân trước, Xe đen sẽ sớm có mặt trên cột c.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 60,
+     "old": "Trắng nhích lên hơn khoảng nửa tốt.",
+     "new": "Lợi thế nhích nhẹ về phía Trắng.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 63,
+     "old": "Biến phân tích: Mã trắng lui b1 tìm đường mới, Hậu đen sang b6 rồi a7.",
+     "new": "Máy muốn Mã trắng chủ động rút về, tìm một ô đứng không bị Tốt đuổi.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 64,
+     "old": "Đó là cách Đen tìm chỗ đứng tốt hơn cho nữ tướng.",
+     "new": "Còn Đen sẽ tìm chỗ đứng tốt hơn cho nữ tướng.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 70,
+     "old": "Biến phân tích: Đen đáp lại bằng Mã ăn d4, sau loạt đổi quân, Tượng đen ăn ở g2.",
+     "new": "Khi ấy trung tâm nổ tung, nhiều quân bị đổi và hai bên vẫn ngang sức.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 78,
+     "old": "Biến phân tích: Trắng có thể nhảy Mã e4, đổi quân ở trung tâm rồi Xe ăn ở c6, Đen đáp lại bằng Hậu ăn ở d4.",
+     "new": "Nếu Trắng lao Mã vào e4 để đổi quân, Đen đáp trả ở d4 và không bên nào hơn.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 79,
+     "old": "Kết quả biến ấy vẫn cân bằng, hai bên chia đều cơ hội.",
+     "new": "Thế cân bằng vì vậy vẫn được giữ, hai bên chia đều cơ hội.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 88,
+     "old": "Biến phân tích: Mã b1, Đen đẩy Tốt a5, Mã trắng sang d2, Hậu trắng ra e3.",
+     "new": "Từ d2, kỵ binh sẽ giữ được trung tâm mà không bị Tốt đen đuổi.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 99,
+     "old": "Biến phân tích: sau Tốt b4, Mã trắng phải lui b1, Đen tiếp tục đẩy Tốt a5 và giữ thế chủ động.",
+     "new": "Khi Mã trắng phải lùi, Đen có thể dồn Tốt cánh Hậu và giữ thế chủ động.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 103,
+     "old": "Bạn sẽ chọn tốc độ hay sự vững chắc? Hãy để lại ý kiến bên dưới.",
+     "new": "Thành lũy thì chắc, nhưng đối phương cũng có thêm thời gian.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 106,
+     "old": "Biến phân tích: Mã b1, Đen đẩy Tốt a5, Hậu trắng sang f3 hướng về cánh Vua.",
+     "new": "Khi ấy Hậu trắng còn có thể sang f3, nhìn về cánh Vua.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 114,
+     "old": "Biến phân tích: Đen có thể đưa Tượng a4, Trắng đáp Hậu e1, Đen tiếp tục đẩy Tốt a5.",
+     "new": "Kế hoạch tiếp theo của Đen là đưa Tượng tới a4 đuổi Hậu, rồi dồn Tốt cánh Hậu.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 120,
+     "old": "Biến phân tích: Tượng a4, Trắng lên Hậu e1, Đen đẩy Tốt a5, giữ áp lực cánh Hậu.",
+     "new": "Dù chọn ô nào, Tượng đen cũng đang ép các quân trắng phải lùi.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 127,
+     "old": "Biến phân tích: Tốt a3, Đen giữ bằng Tốt a5, Tượng trắng sang f3 đuổi Mã h5.",
+     "new": "Ý đồ là mở đường thở ở cánh Hậu, đồng thời để Tượng ra f3 đuổi Mã h5.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 133,
+     "old": "Biến phân tích: Tốt a5, Trắng đẩy a3, rồi Đen mới đưa Tượng lên d6.",
+     "new": "Khác biệt chỉ là thứ tự: dồn Tốt cánh Hậu trước, đưa Tượng ra sau.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 142,
+     "old": "Biến phân tích: sau Tượng f3, Trắng đưa Tượng f4 đổi voi chiến ô đen, thế cờ khép kín hơn nhiều.",
+     "new": "Từ đó, Trắng đổi được voi chiến ô đen của đối phương và thế cờ khép kín hơn nhiều.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 151,
+     "old": "Biến phân tích: Hậu trắng ăn Mã h5, Xe đen ăn f2, Vua trắng phải lui h1 rồi Tượng đen vào d3.",
+     "new": "Trắng có thể ăn Mã, nhưng Xe đen sẽ phá vào f2 và Vua trắng lâm nguy.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 155,
+     "old": "Đây là lúc thành lũy f5 năm xưa biến thành mũi tấn công!",
+     "new": "Đây là lúc thành lũy f5 ban nãy biến thành mũi tấn công!",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 164,
+     "old": "Biến phân tích: Vua trắng lui h1, Xe a8 sang f8, rồi Xe đen ăn tiếp Tốt b2.",
+     "new": "Đòn tiếp theo là đưa nốt Xe a8 sang cột f, rồi hai Xe cùng quét hàng hai.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 172,
+     "old": "Biến phân tích: Tốt a3, Đen đẩy Tốt a5, hai bên đổi Tốt ở b4, rồi Vua trắng lui h1.",
+     "new": "Máy muốn Trắng mở cánh Hậu để có chút phản công, thay vì để Hậu tấn công một mình.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 183,
+     "old": "Biến phân tích: Hậu trắng lui b3, Tượng đen sang a4 tiếp tục truy đuổi.",
+     "new": "Hậu trắng khi ấy sẽ bị đuổi hết ô này tới ô khác.",
+     "why": "chuỗi nước khô hoặc trùng ý, đổi thành câu giải thích"
+    },
+    {
+     "index": 29,
+     "old": "Tượng trắng về g2, che chắn cho Mã f3 và đối đầu trực diện với Tượng b7.",
+     "new": "Tượng trắng ra g2, che chắn cho Mã f3 và đối đầu trực diện với Tượng b7.",
+     "why": "sai hướng đi của quân"
+    },
+    {
+     "index": 30,
+     "old": "Tượng đen lui e7, chuẩn bị nhập thành an toàn.",
+     "new": "Tượng đen ra e7, chuẩn bị nhập thành an toàn.",
+     "why": "sai hướng đi của quân"
+    }
+   ],
+   "pass": true
+  },
+  "layout": {
+   "columns_pct": [
+    29.9,
+    45.2,
+    24.9
+   ],
+   "subtitle_bar_pct": 12.0,
+   "battle_panel": [
+    582,
+    14,
+    852,
+    922
+   ],
+   "board_px": 524,
+   "square_px": 65.5,
+   "square_px_at": {
+    "1080p": 65.5,
+    "720p": 43.7,
+    "480p": 29.1
+   },
+   "white_at_bottom": true,
+   "pass": true
+  },
+  "contrast": {
+   "theme": "v31_jade",
+   "worst_piece_vs_square": {
+    "white": 5.55,
+    "black": 4.93
+   },
+   "min_required": 3.0,
+   "pass": true
+  },
+  "spoilers": {
+   "result_cards_before_final_move": [],
+   "pv_label": "BIẾN PHÂN TÍCH (chưa xảy ra)",
+   "eval_graph": "only plies already played (axis grows with the game)",
+   "pass": true
+  },
+  "camera": {
+   "shots": 1,
+   "kinds": [
+    "bt_board"
+   ],
+   "longest_s": 968.37,
+   "longest_idle_s": 0,
+   "mean_s": 968.37,
+   "pass": true
+  },
+  "engine": {
+   "engine": "Stockfish 19",
+   "settings": {
+    "nodes": 2000000,
+    "multipv": 3,
+    "critical_nodes": 15000000,
+    "decisive_nodes": 40000000,
+    "syzygy": true,
+    "thresholds": {
+     "inaccuracy": 5.0,
+     "mistake": 10.0,
+     "blunder": 15.0,
+     "only_move_gap": 15.0,
+     "brilliant_max_loss": 2.0
+    }
+   },
+   "min_nodes": 2000069,
+   "depth_range": [
+    12,
+    21
+   ],
+   "labels_from_engine": [
+    "best",
+    "blunder",
+    "good",
+    "great",
+    "inaccuracy"
+   ],
+   "panel_matches_analysis": true,
+   "pass": true
+  },
+  "history": {
+   "level": "two_sources_identical",
+   "facts_verified": "6/6",
+   "record": "historical_archive/verification/COP1923_SAMNIM.json",
+   "pass": true
+  },
+  "pacing": {
+   "profile": "season03",
+   "duration_s": 968.367,
+   "plies": 50,
+   "think_moments": 2,
+   "seconds_per_ply": 16.81,
+   "voice_wps_mean": 3.99,
+   "duration_window_s": [
+    900.0,
+    2400.0
+   ],
+   "duration_in_window": true,
+   "carry_over": [],
+   "before_landing": [],
+   "reveal_off_move": [],
+   "pause_out_of_range": [],
+   "rest_out_of_range": [],
+   "reveal_over_landing": [],
+   "board_not_still": [],
+   "think": [
+    {
+     "ply": 26,
+     "question_s": 5.28,
+     "silence_s": 7.7,
+     "reveal_before_move_s": 0.01,
+     "problems": []
+    },
+    {
+     "ply": 40,
+     "question_s": 4.08,
+     "silence_s": 7.7,
+     "reveal_before_move_s": 0.73,
+     "problems": []
+    }
+   ],
+   "speech_overlaps": [],
+   "speedup": [],
+   "rate_out_of_window": [],
+   "failed_checks": [],
+   "pass": true
+  },
+  "loudness": {
+   "pass": true,
+   "integrated_lufs": -14.3,
+   "lra_lu": 2.1,
+   "true_peak_dbtp": -4.5,
+   "lra": 2.1
+  },
+  "av_sync": {
+   "pass": true,
+   "lead_ms_max": 40,
+   "lag_ms_max": 60,
+   "rule": "EBU R37",
+   "captures": [
+    {
+     "ply": 17,
+     "t": 222.239,
+     "found": true,
+     "rise_db": 28.3,
+     "offset_ms": -4.0,
+     "in_sync": true
+    },
+    {
+     "ply": 18,
+     "t": 243.988,
+     "found": true,
+     "rise_db": 25.3,
+     "offset_ms": -3.0,
+     "in_sync": true
+    },
+    {
+     "ply": 25,
+     "t": 347.053,
+     "found": true,
+     "rise_db": 10.9,
+     "offset_ms": -3.0,
+     "in_sync": true
+    },
+    {
+     "ply": 26,
+     "t": 380.623,
+     "found": true,
+     "rise_db": 21.7,
+     "offset_ms": -3.0,
+     "in_sync": true
+    },
+    {
+     "ply": 40,
+     "t": 718.617,
+     "found": true,
+     "rise_db": 30.3,
+     "offset_ms": -7.0,
+     "in_sync": true
+    },
+    {
+     "ply": 41,
+     "t": 754.026,
+     "found": true,
+     "rise_db": 21.0,
+     "offset_ms": -6.0,
+     "in_sync": true
+    },
+    {
+     "ply": 42,
+     "t": 774.437,
+     "found": true,
+     "rise_db": 16.9,
+     "offset_ms": -7.0,
+     "in_sync": true
+    }
+   ]
+  },
+  "no_clipping": {
+   "pass": true,
+   "clipped_samples": 0
+  },
+  "voice_lines": {
+   "pass": true,
+   "no_overlap": true,
+   "every_line_heard": true,
+   "overlaps": []
+  }
+ },
+ "audio": {
+  "sound": {
+   "loudness": {
+    "integrated_lufs": -14.3,
+    "lra_lu": 2.1,
+    "true_peak_dbtp": -4.5,
+    "pass": true,
+    "lra": 2.1
+   },
+   "sfx": [
+    {
+     "ply": 17,
+     "t": 222.239,
+     "found": true,
+     "rise_db": 28.3,
+     "offset_ms": -4.0,
+     "in_sync": true
+    },
+    {
+     "ply": 18,
+     "t": 243.988,
+     "found": true,
+     "rise_db": 25.3,
+     "offset_ms": -3.0,
+     "in_sync": true
+    },
+    {
+     "ply": 25,
+     "t": 347.053,
+     "found": true,
+     "rise_db": 10.9,
+     "offset_ms": -3.0,
+     "in_sync": true
+    },
+    {
+     "ply": 26,
+     "t": 380.623,
+     "found": true,
+     "rise_db": 21.7,
+     "offset_ms": -3.0,
+     "in_sync": true
+    },
+    {
+     "ply": 40,
+     "t": 718.617,
+     "found": true,
+     "rise_db": 30.3,
+     "offset_ms": -7.0,
+     "in_sync": true
+    },
+    {
+     "ply": 41,
+     "t": 754.026,
+     "found": true,
+     "rise_db": 21.0,
+     "offset_ms": -6.0,
+     "in_sync": true
+    },
+    {
+     "ply": 42,
+     "t": 774.437,
+     "found": true,
+     "rise_db": 16.9,
+     "offset_ms": -7.0,
+     "in_sync": true
+    }
+   ],
+   "clipped_samples": 0,
+   "silence_gaps": [],
+   "music_audible_pct": 100.0,
+   "ducking_db": 10.9,
+   "stems": {
+    "voice_frames": 11679,
+    "voice_to_bed_db_median": 13.5,
+    "voice_to_bed_db_p10": 1.0,
+    "ducking_db": 10.9,
+    "music_audible_pct": 100.0
+   },
+   "score": 10.0,
+   "penalties": [],
+   "gates": {
+    "loudness": true,
+    "sfx_sync": true,
+    "no_clipping": true
+   }
+  },
+  "voice": {
+   "lines": [
+    {
+     "id": "L001",
+     "t": 0.8,
+     "ref": "Có những ván cờ kết thúc không bằng một nước đi quyết định. Mà bằng sự im lặng ngột ngạt, khi đối thủ không còn nước nào tốt để đi.",
+     "rate": 4.41,
+     "asr": "Có những ván cờ kết thúc không bằng một nước đi quyết định, mà bằng sự im lặn ngột ngạt khi đối thủ không có nước nào tốt để đi.",
+     "accuracy": 0.933
+    },
+    {
+     "id": "L002",
+     "t": 7.95,
+     "ref": "Làm sao một đạo quân thép có thể bị trói chặt đến thế, khi trên bàn cờ chưa hề có cuộc tàn sát lớn nào?",
+     "rate": 4.4,
+     "asr": "Làm sao một đạo quân thép có thể bị trói chặt đến thế khi trên bàn cờ chưa hề có cuộc tàn sát lớn nào?",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L003",
+     "t": 13.98,
+     "ref": "Hôm nay, chúng ta cùng đi tìm câu trả lời.",
+     "rate": 4.46,
+     "asr": "Hôm nay, chúng ta cùng đi tìm câu trả lời.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L004",
+     "t": 16.57,
+     "ref": "Ván đấu diễn ra ở Copenhagen, Đan Mạch, tháng 3 năm 1923, tại giải Copenhagen 1923.",
+     "rate": 3.06,
+     "asr": "Ván đấu diễn ra ở Copenhagen, Đan Mạch tháng 3 năm 1923 tại giải Copenhagen 1923.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L005",
+     "t": 24.12,
+     "ref": "Cầm quân Trắng là Friedrich Sämisch. Cầm quân Đen là Aron Nimzowitsch.",
+     "rate": 3.79,
+     "asr": "Cầm quân trắng là Piszczyk Femip, cầm quân đen là Aronimzovic.",
+     "accuracy": 0.667
+    },
+    {
+     "id": "L006",
+     "t": 28.95,
+     "ref": "Sämisch từng làm thợ đóng sách trước khi chơi cờ chuyên nghiệp.",
+     "rate": 4.39,
+     "asr": "Semit từng làm thợ đóng sách trước khi chơi cờ chuyên nghiệp.",
+     "accuracy": 0.917
+    },
+    {
+     "id": "L007",
+     "t": 32.26,
+     "ref": "Nimzowitsch là gương mặt hàng đầu của trường phái siêu hiện đại, tác giả cuốn Hệ thống của tôi.",
+     "rate": 4.3,
+     "asr": "Nghiêm Dô Vích là gương mặt hàng đầu của trường phái siêu hiện đại tác giả cuốn hệ thống của tôi.",
+     "accuracy": 0.842
+    },
+    {
+     "id": "L008",
+     "t": 37.49,
+     "ref": "Và chính ông đã vô địch giải Copenhagen năm ấy.",
+     "rate": 4.39,
+     "asr": "và chính ông đã vô địch giải Copenhagen năm ấy.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L009",
+     "t": 40.8,
+     "ref": "Ván cờ này mang một cái tên lẫy lừng: Zugzwang bất tử.",
+     "rate": 3.87,
+     "asr": "Ván cờ này mang một cái tên lấy lừng, xúc ích văng bất tử.",
+     "accuracy": 0.667
+    },
+    {
+     "id": "L010",
+     "t": 44.51,
+     "ref": "Theo Nimzowitsch, tên gọi ấy bắt nguồn từ giới cờ Đan Mạch.",
+     "rate": 4.49,
+     "asr": "Theo nhìn Jovic, tên gọi ấy bắt nguồn từ dưới cờ Đan Mạch.",
+     "accuracy": 0.75
+    },
+    {
+     "id": "L011",
+     "t": 47.98,
+     "ref": "Nhưng Andrew Soltis phản đối cách gọi này, vì cuối ván Đen còn có đòn dọa bắt Hậu.",
+     "rate": 4.39,
+     "asr": "Nhưng Andy Jusson tiết phản đối cách gọi này vì cuối ván đen còn có đòn dọa bắt hậu.",
+     "accuracy": 0.833
+    },
+    {
+     "id": "L012",
+     "t": 52.89,
+     "ref": "Đây là ván cờ do chính hai kỳ thủ thật chơi. Engine chỉ được dùng để phân tích sau ván.",
+     "rate": 3.97,
+     "asr": "Đây là ván cờ do chính hai kỳ thủ thật chơi. Engine chỉ được dùng để phân tích sau ván.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L013",
+     "t": 58.28,
+     "ref": "Khai cuộc thuộc hệ thống Tốt Hậu, Trắng sẽ đưa Tượng lên g2, một thế trận khép kín và kiên nhẫn.",
+     "rate": 3.92,
+     "asr": "Khai cuộc thuộc hệ thống tốt hậu, trắng sẽ đưa tượng lên G2, một thế trận khép kín và kiên nhẫn.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L014",
+     "t": 63.99,
+     "ref": "Hai hàng giáp thép đã đứng vào vị trí. Trận chiến bắt đầu.",
+     "rate": 4.39,
+     "asr": "Hai hàng giáp thép đã đứng vào vị trí, trận chiến bắt đầu.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L015",
+     "t": 70.14,
+     "ref": "Tốt trắng tiến lên d4, chiếm lấy trung tâm. Trắng có lợi thế rất nhỏ, gần như cân bằng.",
+     "rate": 4.03,
+     "asr": "Tốt trắng tiến lên B4, chiếm lấy trung tâm. Trắng có lợi thế rất nhỏ, gần như cân bằng.",
+     "accuracy": 0.95
+    },
+    {
+     "id": "L016",
+     "t": 78.21,
+     "ref": "Mã đen nhảy f6, kỵ binh đầu tiên ra trận, kiểm soát ô e4.",
+     "rate": 3.72,
+     "asr": "Má đen nhảy F6, kỵ binh đầu tiên ra trận, kiểm soát ô E4.",
+     "accuracy": 0.938
+    },
+    {
+     "id": "L017",
+     "t": 85.16,
+     "ref": "Tốt c tiến lên c4, mở rộng mặt trận cánh Hậu.",
+     "rate": 4.17,
+     "asr": "Tốt C tiến lên C4, mở rộng mặt trận cánh hậu.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L018",
+     "t": 90.92,
+     "ref": "Tốt e đen lên e6, mở đường cho Tượng ô đen.",
+     "rate": 3.82,
+     "asr": "Tốt Eden lên E6, mở đường cho tựa Oden.",
+     "accuracy": 0.583
+    },
+    {
+     "id": "L019",
+     "t": 97.15,
+     "ref": "Mã trắng nhảy f3, phát triển tự nhiên về phía Vua.",
+     "rate": 3.72,
+     "asr": "Hóa trắng nhảy F3 phát triển tự nhiên về phía vua.",
+     "accuracy": 0.917
+    },
+    {
+     "id": "L020",
+     "t": 103.13,
+     "ref": "Tốt b đen lên b6, chuẩn bị đưa voi chiến ra đường chéo dài.",
+     "rate": 3.8,
+     "asr": "Tốt B đèn lên B6, chuẩn bị đưa voi chiến ra đường chéo dài.",
+     "accuracy": 0.933
+    },
+    {
+     "id": "L021",
+     "t": 109.83,
+     "ref": "Tốt g trắng lên g3, Trắng sẽ dựng Tượng ở g2 để đối đầu trên đường chéo.",
+     "rate": 3.79,
+     "asr": "Tốt gửa trắng lên G3, trắng sẽ dựng tượng ở G2 để đối đầu trên đường chéo.",
+     "accuracy": 0.947
+    },
+    {
+     "id": "L022",
+     "t": 117.5,
+     "ref": "Tượng đen lên b7, voi chiến đứng trấn đường chéo lớn.",
+     "rate": 3.62,
+     "asr": "Thượng đen lên B7, vòi chiến đứng chấn đường chéo lớn.",
+     "accuracy": 0.75
+    },
+    {
+     "id": "L023",
+     "t": 120.89,
+     "ref": "Nó ghim tương đối Mã f3, vì phía sau là Xe h1 trên cùng một đường chéo.",
+     "rate": 3.73,
+     "asr": "Mẫu ghim tương đối mạng F3 vì phía sau là xe H1 trên cùng một đường chéo.",
+     "accuracy": 0.895
+    },
+    {
+     "id": "L024",
+     "t": 125.8,
+     "ref": "Engine thích đưa Tượng lên e7 trước hơn một chút, nhưng cơ hội thắng không hề suy suyển.",
+     "rate": 4.09,
+     "asr": "Engine thích đưa tượng lên E7 trước hơn một chút, nhưng cơ hội thắng không hề suy xuyển.",
+     "accuracy": 0.947
+    },
+    {
+     "id": "L025",
+     "t": 130.55,
+     "ref": "Máy muốn Đen phát triển và nhập thành trước, rồi mới quyết định ở trung tâm.",
+     "rate": 4.08,
+     "asr": "Máy muốn đen phát triển và nhập thành trước, rồi mới quyết định ở trung tâm.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L026",
+     "t": 134.82,
+     "ref": "Hai voi chiến sẽ sớm nhìn nhau qua cùng một trục đường chéo dài.",
+     "rate": 4.38,
+     "asr": "Hai vòi chiến sẽ sớm nhìn nhau qua cùng một trục đường chéo dài.",
+     "accuracy": 0.929
+    },
+    {
+     "id": "X001",
+     "t": 138.37,
+     "ref": "Tốt b6 vừa rồi đã mở lối cho voi chiến này.",
+     "rate": 4.17,
+     "asr": "Tốc B6 vừa rồi đã mở lối cho voi chiến này.",
+     "accuracy": 0.917
+    },
+    {
+     "id": "X002",
+     "t": 141.36,
+     "ref": "Đen không vội chiếm trung tâm bằng Tốt, mà khống chế nó từ xa.",
+     "rate": 4.17,
+     "asr": "Đèn không vội chiếm trung tâm bằng tốt mà khống chế nó từ xa.",
+     "accuracy": 0.929
+    },
+    {
+     "id": "X003",
+     "t": 145.07,
+     "ref": "Đó là tinh thần siêu hiện đại, trường phái mà Nimzowitsch là gương mặt hàng đầu.",
+     "rate": 4.5,
+     "asr": "Đó là tinh thần siêu hiện đại, trường phái mà Nimzovic là gương mặt hàng đầu.",
+     "accuracy": 0.938
+    },
+    {
+     "id": "L027",
+     "t": 152.66,
+     "ref": "Tượng trắng ra g2, che chắn cho Mã f3 và đối đầu trực diện với Tượng b7.",
+     "rate": 3.79,
+     "asr": "Tượng trắng da G2 che chắn cho má F3 và đối đầu trực diện với tượng B7.",
+     "accuracy": 0.9
+    },
+    {
+     "id": "L028",
+     "t": 160.33,
+     "ref": "Tượng đen ra e7, chuẩn bị nhập thành an toàn.",
+     "rate": 3.79,
+     "asr": "Tượng đen ra E7, chuẩn bị nhập thành an toàn.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L029",
+     "t": 166.42,
+     "ref": "Mã trắng ra c3, thêm một kỵ binh tranh chấp trung tâm.",
+     "rate": 3.75,
+     "asr": "Má trắng ra C3, thêm một kỵ binh tranh chấp trung tâm.",
+     "accuracy": 0.923
+    },
+    {
+     "id": "L030",
+     "t": 173.62,
+     "ref": "Đen nhập thành cánh Vua. Vua lui vào sau thành lũy Tốt.",
+     "rate": 4.17,
+     "asr": "Đèn nhập thành cánh vua, vua lùi vào sau thành lũy tốt",
+     "accuracy": 0.833
+    },
+    {
+     "id": "L031",
+     "t": 180.6,
+     "ref": "Trắng cũng nhập thành cánh Vua. Hai bên cân bằng, Trắng có lợi thế rất nhỏ.",
+     "rate": 4.17,
+     "asr": "Trắng cũng nhập hành cánh vua, hai bên cân bằng, trắng có lợi thế rất nhỏ.",
+     "accuracy": 0.938
+    },
+    {
+     "id": "L032",
+     "t": 187.73,
+     "ref": "Tốt d đen lên d5, cắm chốt chặn ngay giữa trung tâm.",
+     "rate": 3.95,
+     "asr": "Tốt đề đèn lên đề nằm, cắm chút chặt ngay giữa trung tâm.",
+     "accuracy": 0.538
+    },
+    {
+     "id": "L033",
+     "t": 194.12,
+     "ref": "Mã trắng nhảy lên e5. Kỵ binh tiến vào tiền đồn, đồng thời mở đường chéo cho Tượng g2.",
+     "rate": 3.89,
+     "asr": "Mã trắng nhảy lên E5, kỹ binh tiến vào tiền đồn, đồng thời mở đường chéo cho tượng G2.",
+     "accuracy": 0.952
+    },
+    {
+     "id": "X004",
+     "t": 199.35,
+     "ref": "Engine cũng chọn đúng nước này cho Trắng.",
+     "rate": 3.7,
+     "asr": "Engine cũng chọn đúng nước này cho trắng.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X005",
+     "t": 201.86,
+     "ref": "Đen có thể đưa Mã còn lại ra thách đổi ngay kỵ binh e5.",
+     "rate": 4.07,
+     "asr": "Đèn có thể đưa mã còn lại ra thách đổi ngay kỵ binh E5.",
+     "accuracy": 0.933
+    },
+    {
+     "id": "X006",
+     "t": 205.65,
+     "ref": "Cả hai bên đều đang chạy đua để mở trung tâm theo ý mình.",
+     "rate": 4.49,
+     "asr": "Cả hai bên đều đang chạy đua để mở trung tâm theo ý mình.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X007",
+     "t": 209.12,
+     "ref": "Một kỵ binh thép đứng giữa chiến trường, nhìn thẳng vào hàng giáp đen.",
+     "rate": 4.07,
+     "asr": "Một kỵ binh thép đứng giữa chiến trường nhìn thẳng vào hàng giáp đen.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L034",
+     "t": 215.68,
+     "ref": "Tốt c đen lên c6, củng cố Tốt d5. Lợi thế của Trắng khoảng nửa tốt.",
+     "rate": 3.64,
+     "asr": "Tốt xe đen lên C6, củng cố tốt D5, lợi thế của trắng khoảng nửa tốt.",
+     "accuracy": 0.944
+    },
+    {
+     "id": "L035",
+     "t": 223.039,
+     "ref": "Tốt c trắng ăn sang d5. Nước đổi này hơi thiếu chính xác, thế cờ trở về cân bằng.",
+     "rate": 3.83,
+     "asr": "Tốt xe trắng ăn sang B5, nước đội này hơi thiếu chính xác, thế cờ trở về cân bằng.",
+     "accuracy": 0.85
+    },
+    {
+     "id": "X008",
+     "t": 228.349,
+     "ref": "Engine muốn Tốt e tiến e4, mở rộng thế trung tâm.",
+     "rate": 3.44,
+     "asr": "Engine muốn tốt E tiến E4, mở rộng thế trung tâm.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X009",
+     "t": 231.899,
+     "ref": "Nếu vậy, Trắng dựng được trung tâm rộng, còn Đen phải tìm cách đánh vào nó từ hai bên.",
+     "rate": 4.48,
+     "asr": "Nếu vậy, trắng dựng được trung tâm rộng, còn đen phải tìm cách đánh vào nó từ hai bên.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X010",
+     "t": 236.489,
+     "ref": "Đổi ở d5, Trắng tự tay xóa đi áp lực trung tâm, mất 6 phần trăm cơ hội thắng.",
+     "rate": 4.09,
+     "asr": "Đổi ở D5, trắng tự tay xóa đi áp lực trung tâm, mất 6% cơ hội thắng.",
+     "accuracy": 0.9
+    },
+    {
+     "id": "L036",
+     "t": 244.788,
+     "ref": "Tốt c đen ăn lại ở d5. Cột c đã mở toang.",
+     "rate": 3.85,
+     "asr": "Tốt xe đèn ăn lại ở D5, cột xe đã mở toan.",
+     "accuracy": 0.692
+    },
+    {
+     "id": "X011",
+     "t": 248.258,
+     "ref": "Ăn bằng Tốt c, Đen giữ cấu trúc vững và một Tốt d5 chắc chắn.",
+     "rate": 3.75,
+     "asr": "Ăn bằng tốt C, đèn giữ cấu trúc vững và một tốt D5 chắc chắn.",
+     "accuracy": 0.938
+    },
+    {
+     "id": "X012",
+     "t": 252.608,
+     "ref": "Cả hai bên giờ đều muốn đưa Xe vào cột c trước.",
+     "rate": 4.41,
+     "asr": "Cả hai bên giờ đều muốn đưa xe vào cột xe trước.",
+     "accuracy": 0.917
+    },
+    {
+     "id": "X013",
+     "t": 255.678,
+     "ref": "Ai chiếm được cột ấy trước sẽ có tiếng nói ở cánh Hậu.",
+     "rate": 4.64,
+     "asr": "Ai chiếm được cột ấy trước sẽ có tiếng nói ở cánh hậu",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X014",
+     "t": 258.828,
+     "ref": "Hai hàng Tốt giờ đối xứng, như hai bức tường thành soi bóng vào nhau.",
+     "rate": 4.36,
+     "asr": "Hai hạng tốt giờ đối xứng như hai bức tượng thành soi bóng vào nhau.",
+     "accuracy": 0.867
+    },
+    {
+     "id": "L037",
+     "t": 266.039,
+     "ref": "Tượng trắng lên f4, voi chiến đứng sau lưng Mã e5.",
+     "rate": 3.53,
+     "asr": "Tượng trắng lên F4, voi chiến đứng sau lưng má E5.",
+     "accuracy": 0.923
+    },
+    {
+     "id": "L038",
+     "t": 272.179,
+     "ref": "Tốt a đen lên a6, chuẩn bị đẩy Tốt b tiến lên.",
+     "rate": 3.75,
+     "asr": "Tốt A đen lên A6, chuẩn bị đẩy tốt B tiến lên.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X015",
+     "t": 275.729,
+     "ref": "Engine thích Mã b8 ra c6 hơn, phát triển quân trước đã.",
+     "rate": 3.33,
+     "asr": "Engine Thigma B8 ra C6 hơn, phát triển quân trước đã.",
+     "accuracy": 0.857
+    },
+    {
+     "id": "X016",
+     "t": 279.679,
+     "ref": "Ra quân trước, Xe đen sẽ sớm có mặt trên cột c.",
+     "rate": 4.05,
+     "asr": "Ra quần trước, xe đèn sẽ sớm có mặt trên cột C.",
+     "accuracy": 0.833
+    },
+    {
+     "id": "X017",
+     "t": 282.989,
+     "ref": "Đen mất 3 phần trăm cơ hội thắng, cái giá nhỏ cho một kế hoạch dài hơi.",
+     "rate": 4.25,
+     "asr": "Đen mất 3% cơ hội thắng, gây giá nhỏ cho một kế hoạch dài hơi.",
+     "accuracy": 0.824
+    },
+    {
+     "id": "X018",
+     "t": 287.339,
+     "ref": "Kỵ binh b8 vẫn còn đứng trong doanh trại, chờ lệnh xuất trận.",
+     "rate": 3.87,
+     "asr": "Kỷ binh B8 vẫn còn đứng trong doanh trại, chờ lệnh xuất trận.",
+     "accuracy": 0.929
+    },
+    {
+     "id": "L039",
+     "t": 294.003,
+     "ref": "Xe trắng sang c1, chiến xa chiếm lấy cột c vừa mở.",
+     "rate": 3.75,
+     "asr": "Xe trắng sang C1, chiến xa chiếm lấy cột C vừa mở.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X019",
+     "t": 297.553,
+     "ref": "Engine hoàn toàn đồng tình với lựa chọn này.",
+     "rate": 3.75,
+     "asr": "Engine hoàn toàn đồng tình với lựa chọn này.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X020",
+     "t": 300.303,
+     "ref": "Lúc này Xe c1 còn đứng sau Mã c3, cột c chưa thật sự thông.",
+     "rate": 3.91,
+     "asr": "Lúc này, xe C1 còn đứng sau mã C3, cột C chưa thật sự thông.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X021",
+     "t": 304.493,
+     "ref": "Nhưng chiến xa đã vào vị trí, chờ ngày đường tiến mở ra.",
+     "rate": 4.28,
+     "asr": "Nhưng chiến xa đã vào vị trí, chờ ngày đường tiến mở ra.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X022",
+     "t": 307.883,
+     "ref": "Lợi thế nhích nhẹ về phía Trắng.",
+     "rate": 3.98,
+     "asr": "Lợi thế nhích nhẹ về phía trắng",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L040",
+     "t": 312.763,
+     "ref": "Tốt b đen tiến b5, giành không gian ở cánh Hậu.",
+     "rate": 3.72,
+     "asr": "Tốt bề đen tiến B5 dành không gian ở cánh hậu.",
+     "accuracy": 0.833
+    },
+    {
+     "id": "X023",
+     "t": 316.073,
+     "ref": "Tốt b5 mang theo lời đe dọa tiến tiếp, đuổi Mã c3 khỏi chỗ đứng.",
+     "rate": 3.75,
+     "asr": "Tốt B5 mang theo lời đe dọa tiến tiếp, đuổi mã C3 khỏi chỗ đứng.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X024",
+     "t": 320.423,
+     "ref": "Máy muốn Mã trắng chủ động rút về, tìm một ô đứng không bị Tốt đuổi.",
+     "rate": 4.35,
+     "asr": "Máy muốn mã trắng chủ động rút về, tìm một ô đứng không bị tốt đuổi.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X025",
+     "t": 324.453,
+     "ref": "Còn Đen sẽ tìm chỗ đứng tốt hơn cho nữ tướng.",
+     "rate": 4.04,
+     "asr": "Content sẽ tìm chỗ đứng tốt hơn cho nữ tướng.",
+     "accuracy": 0.818
+    },
+    {
+     "id": "X026",
+     "t": 327.523,
+     "ref": "Cánh Hậu đen bắt đầu dàn hàng giáo, chậm rãi nhưng chắc chắn.",
+     "rate": 4.06,
+     "asr": "Cánh hậu đen bắt đầu dàn hàng ráo, chậm rãi nhưng chắc chắn.",
+     "accuracy": 0.923
+    },
+    {
+     "id": "L041",
+     "t": 334.154,
+     "ref": "Hậu trắng lên b3, nữ tướng gây áp lực lên d5 và cánh Hậu đen.",
+     "rate": 3.75,
+     "asr": "Hậu trắng lên B3, nữ tướng gây áp lực lên D5 và cánh hậu đen.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L042",
+     "t": 341.504,
+     "ref": "Mã đen ra c6, thách thức trực tiếp kỵ binh ở e5.",
+     "rate": 3.57,
+     "asr": "Má đen ra C6, thách thức trực tiếp kỵ binh ở E5.",
+     "accuracy": 0.929
+    },
+    {
+     "id": "L043",
+     "t": 347.853,
+     "ref": "Mã trắng ăn Mã ở c6. Kỵ binh đổi kỵ binh.",
+     "rate": 3.72,
+     "asr": "Má trắng ăn má ở C6, kỵ binh đổi kỵ binh.",
+     "accuracy": 0.833
+    },
+    {
+     "id": "X027",
+     "t": 351.163,
+     "ref": "Engine thích Mã c3 ăn Tốt d5 hơn.",
+     "rate": 3.12,
+     "asr": "Engine Thigma C3 ăn tốt D5 hơn.",
+     "accuracy": 0.8
+    },
+    {
+     "id": "X028",
+     "t": 354.073,
+     "ref": "Khi ấy trung tâm nổ tung, nhiều quân bị đổi và hai bên vẫn ngang sức.",
+     "rate": 4.35,
+     "asr": "Khi ấy trung tâm nổ tung, nhiều quân bị đổi và hai bên vẫn ngàn sức.",
+     "accuracy": 0.938
+    },
+    {
+     "id": "X029",
+     "t": 358.103,
+     "ref": "Chênh lệch chỉ 1 phần trăm cơ hội thắng.",
+     "rate": 4.33,
+     "asr": "Trênh lệch chỉ 1% cơ hội thắng",
+     "accuracy": 0.667
+    },
+    {
+     "id": "X030",
+     "t": 360.533,
+     "ref": "Nhưng đổi ở c6, Trắng trao đi kỵ binh tiền đồn mạnh nhất của mình.",
+     "rate": 4.08,
+     "asr": "Binh đổi ở C6, trắng trao đi kỵ binh tiền đồn mạnh nhất của mình.",
+     "accuracy": 0.938
+    },
+    {
+     "id": "L044",
+     "t": 365.513,
+     "ref": "Đến lượt Đen. Chỉ có một cách giữ thế đứng vững. Nếu là các bạn, các bạn sẽ đáp trả thế nào?",
+     "rate": 4.17,
+     "asr": "Đến lượt đèn, chỉ có một cách giữ thế đứng vững, nếu là các bạn, các bạn sẽ đáp trả thế nào.",
+     "accuracy": 0.955
+    },
+    {
+     "id": "L045",
+     "t": 378.743,
+     "ref": "Và Đen chọn đúng nước duy nhất!",
+     "rate": 4.17,
+     "asr": "và đen chọn đúng nước duy nhất.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L046",
+     "t": 381.423,
+     "ref": "Tượng b7 ăn lại Mã ở c6. Đây là nước đi duy nhất giữ được thế cân bằng.",
+     "rate": 3.95,
+     "asr": "Tượng B7 An lại mã ở C6, đây là nước đi duy nhất giữ được thế cân bằng.",
+     "accuracy": 0.95
+    },
+    {
+     "id": "L047",
+     "t": 386.333,
+     "ref": "Voi chiến không chỉ lấy lại quân, mà còn chặn cột c trước chiến xa trắng.",
+     "rate": 3.92,
+     "asr": "Vòi chiến không chỉ lấy lại quân, mà còn chặn cột xê trước chiến sa trắng.",
+     "accuracy": 0.875
+    },
+    {
+     "id": "L048",
+     "t": 390.763,
+     "ref": "Nếu chậm trễ, Tốt d5 và cánh Hậu đen sẽ chịu áp lực rất nặng.",
+     "rate": 3.83,
+     "asr": "Nếu chậm trễ, tốt D5 và cánh hậu đèn sẽ chịu áp lực rất nặng.",
+     "accuracy": 0.938
+    },
+    {
+     "id": "L049",
+     "t": 395.033,
+     "ref": "Nếu Trắng lao Mã vào e4 để đổi quân, Đen đáp trả ở d4 và không bên nào hơn.",
+     "rate": 4.09,
+     "asr": "Nếu trắng lau mã vào E4 để đổi quân, đen đáp trả ở D4 và không bên nào hơn.",
+     "accuracy": 0.952
+    },
+    {
+     "id": "L050",
+     "t": 400.023,
+     "ref": "Thế cân bằng vì vậy vẫn được giữ, hai bên chia đều cơ hội.",
+     "rate": 4.38,
+     "asr": "thế cân bằng vì vậy vẫn được giữ, hai bên chia đều cơ hội.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X031",
+     "t": 403.573,
+     "ref": "Sau loạt đổi này, mỗi bên chỉ còn đúng một kỵ binh.",
+     "rate": 4.05,
+     "asr": "Sau loạt đổi này, mỗi bên chỉ còn đúng một kỵ binh.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X032",
+     "t": 406.883,
+     "ref": "Khai cuộc khép lại. Trung cuộc thuộc về voi chiến và chiến xa.",
+     "rate": 3.96,
+     "asr": "Thải cuộc khép lại, Trung Quốc thuộc về voi chiến và chiến xa.",
+     "accuracy": 0.846
+    },
+    {
+     "id": "X033",
+     "t": 410.513,
+     "ref": "Tượng c6 giờ vừa giữ cột c, vừa che chắn Tốt d5.",
+     "rate": 3.57,
+     "asr": "Lượng C6G vừa giữ cột C vừa che chắn tốt điên 5.",
+     "accuracy": 0.643
+    },
+    {
+     "id": "L051",
+     "t": 418.493,
+     "ref": "Tốt h trắng lên h3, ngăn quân đen nhảy vào g4. Cán cân bắt đầu nghiêng nhẹ về Đen.",
+     "rate": 3.96,
+     "asr": "Thốt H trắng lên H3, ngăn quân đen nhảy vào G4, cán cân bắt đầu nghiêng nhẹ về đen.",
+     "accuracy": 0.952
+    },
+    {
+     "id": "L052",
+     "t": 426.353,
+     "ref": "Hậu đen lên d7, nối hai Xe trên hàng cuối.",
+     "rate": 3.68,
+     "asr": "Hậu đen lên D7, nối hai xe trên hàng cuối.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L053",
+     "t": 432.163,
+     "ref": "Vua trắng bước sang h2. Nước này thiếu chính xác, lợi thế của Đen giờ khoảng một tốt.",
+     "rate": 3.88,
+     "asr": "Vua trắng bước sang H2, nước này thiếu chính xác lợi thế của danger khoảng 1 tốt.",
+     "accuracy": 0.895
+    },
+    {
+     "id": "L054",
+     "t": 437.153,
+     "ref": "Vị vua rời khỏi góc thành, tự đặt mình lên một đường chéo nguy hiểm.",
+     "rate": 4.26,
+     "asr": "Vì vua rời khỏi góc thành, tự đặt mình lên một đường chéo nguy hiểm.",
+     "accuracy": 0.933
+    },
+    {
+     "id": "X034",
+     "t": 441.023,
+     "ref": "Engine muốn Mã c3 lui b1, để vòng sang d2 tìm vị trí mới.",
+     "rate": 3.57,
+     "asr": "Engine muốn mã C3 lùi B1 để vòng sang D2 tìm vị trí mới.",
+     "accuracy": 0.941
+    },
+    {
+     "id": "X035",
+     "t": 445.293,
+     "ref": "Từ d2, kỵ binh sẽ giữ được trung tâm mà không bị Tốt đen đuổi.",
+     "rate": 4.17,
+     "asr": "Từ D2, Kỵ Bình sẽ giữ được trung tâm mà không bị tốt đen đuổi.",
+     "accuracy": 0.938
+    },
+    {
+     "id": "X036",
+     "t": 449.243,
+     "ref": "Tốt h3 cộng thêm Vua h2 khiến cánh Vua trắng trở nên cứng nhắc.",
+     "rate": 3.65,
+     "asr": "Bốt hát 3 cộng thêm vua hát 2 khiến cánh vua trắng trở nên cứng nhắc.",
+     "accuracy": 0.938
+    },
+    {
+     "id": "X037",
+     "t": 453.433,
+     "ref": "Cơ hội thắng của Trắng tụt xuống 42 phần trăm.",
+     "rate": 3.68,
+     "asr": "Cơ hội thắng của trắng tụt xuống 42%.",
+     "accuracy": 0.8
+    },
+    {
+     "id": "L055",
+     "t": 460.103,
+     "ref": "Mã đen nhảy h5, kỵ binh lao về cánh Vua, đuổi Tượng f4.",
+     "rate": 3.46,
+     "asr": "Má đen nhảy H5, kỵ binh lao về cánh vua, đuổi tựa F4.",
+     "accuracy": 0.867
+    },
+    {
+     "id": "X038",
+     "t": 464.213,
+     "ref": "Đây chính là nước engine mong muốn.",
+     "rate": 3.5,
+     "asr": "Đây chính là nước Enjin mong muốn.",
+     "accuracy": 0.857
+    },
+    {
+     "id": "X039",
+     "t": 466.563,
+     "ref": "Kỵ binh ở rìa bàn thường bị chê, nhưng ở đây nó có mục tiêu rõ ràng.",
+     "rate": 4.52,
+     "asr": "Kỵ binh ở Diệp Bàn thường bị chê, nhưng ở đây nó có mục tiêu rõ ràng.",
+     "accuracy": 0.941
+    },
+    {
+     "id": "X040",
+     "t": 470.673,
+     "ref": "Cơ hội thắng của Đen lên 58 phần trăm.",
+     "rate": 3.63,
+     "asr": "Cơ hội thắng của đen lên 58%.",
+     "accuracy": 0.778
+    },
+    {
+     "id": "L056",
+     "t": 476.584,
+     "ref": "Tượng trắng lui về d2. Voi chiến phải nhường lại không gian.",
+     "rate": 3.66,
+     "asr": "Tượng trắng lui về D2, vòi chiến phải nhường lại không gian.",
+     "accuracy": 0.923
+    },
+    {
+     "id": "L057",
+     "t": 483.054,
+     "ref": "Tốt f đen tiến f5. Nước đi này thiếu chính xác, thế cờ trở lại cân bằng.",
+     "rate": 3.73,
+     "asr": "Tốt ép đen tiến ép 5, nước đi này thiếu chính xác, kế cờ trở lại cân bằng.",
+     "accuracy": 0.944
+    },
+    {
+     "id": "L058",
+     "t": 487.964,
+     "ref": "Đen đánh mất khoảng 8 phần trăm cơ hội thắng.",
+     "rate": 4.31,
+     "asr": "Đen đánh mất khoảng 8% cơ hội thắng.",
+     "accuracy": 0.8
+    },
+    {
+     "id": "L059",
+     "t": 490.634,
+     "ref": "Engine muốn Tốt b tiến b4 ngay, đẩy Mã c3 đi khỏi vị trí.",
+     "rate": 3.65,
+     "asr": "Engine muốn tốt B tiến B4 ngay, đẩy mã C3 đi khỏi vị trí.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L060",
+     "t": 494.824,
+     "ref": "Khi Mã trắng phải lùi, Đen có thể dồn Tốt cánh Hậu và giữ thế chủ động.",
+     "rate": 4.34,
+     "asr": "Khi mã trắng phải lùi, đen có thể dồn tốt cánh hậu và giữ thế chủ động.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L061",
+     "t": 499.094,
+     "ref": "Dù vậy, bức tường Tốt f5 vẫn siết chặt ô e4, một kiểu thành lũy rất Nimzowitsch.",
+     "rate": 3.77,
+     "asr": "Dù vậy, bức tưởng tốt F5 vẫn siết chặt ô E4, một kiểu thành lũy rất nimzovic.",
+     "accuracy": 0.895
+    },
+    {
+     "id": "X041",
+     "t": 504.484,
+     "ref": "Tác giả cuốn Hệ thống của tôi chọn dựng thành lũy, đổi lại một chút tốc độ.",
+     "rate": 4.25,
+     "asr": "Tác giả cuốn hệ thống của tôi trọn dựng thành lũy, đổi lại một chút tốc độ.",
+     "accuracy": 0.941
+    },
+    {
+     "id": "X042",
+     "t": 508.834,
+     "ref": "Cái giá là tiến công cánh Hậu chậm đi một nhịp.",
+     "rate": 4.91,
+     "asr": "Cái giá là tiến công cánh hậu chậm đi một nhịp.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X043",
+     "t": 511.424,
+     "ref": "Thành lũy thì chắc, nhưng đối phương cũng có thêm thời gian.",
+     "rate": 4.05,
+     "asr": "Thành lũy thì chắc, nhưng đối phương cũng có thêm thời gian.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L062",
+     "t": 518.315,
+     "ref": "Hậu trắng lui về d1. Lại thiếu chính xác, Đen lấy lại ưu thế khoảng nửa tốt.",
+     "rate": 4.09,
+     "asr": "Hậu trắng lui về D1, lại thiếu chính xác, đen lấy lại yêu thế khoảng nửa tốt.",
+     "accuracy": 0.944
+    },
+    {
+     "id": "X044",
+     "t": 522.825,
+     "ref": "Engine lại muốn Mã c3 lui b1, chủ động trước khi bị đuổi.",
+     "rate": 3.53,
+     "asr": "Engine lại muốn mã C3 lùi B1, chủ động trước khi bị đuổi.",
+     "accuracy": 0.933
+    },
+    {
+     "id": "X045",
+     "t": 526.855,
+     "ref": "Khi ấy Hậu trắng còn có thể sang f3, nhìn về cánh Vua.",
+     "rate": 3.96,
+     "asr": "Khi ấy hậu trắng còn có thể sang F3 nhìn về cánh vua.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X046",
+     "t": 530.485,
+     "ref": "Hậu lui d1 thì bị động, Trắng mất 7 phần trăm cơ hội thắng.",
+     "rate": 4.38,
+     "asr": "Hậu lui D1 thì bị động, trắng mất 7% cơ hội thắng.",
+     "accuracy": 0.867
+    },
+    {
+     "id": "L063",
+     "t": 537.305,
+     "ref": "Tốt b đen tiến b4, đúng kế hoạch đã chờ sẵn, tấn công Mã c3.",
+     "rate": 3.61,
+     "asr": "Tốt bề đèn tiến B4 đúng kế hoạch đã chở sẵn tấn công mã C3.",
+     "accuracy": 0.824
+    },
+    {
+     "id": "X047",
+     "t": 541.815,
+     "ref": "Đây đúng là nước engine đã chỉ ra một nhịp trước.",
+     "rate": 3.93,
+     "asr": "Đây đúng là nước engine đã chỉ ra một nghiệp trước.",
+     "accuracy": 0.909
+    },
+    {
+     "id": "X048",
+     "t": 544.965,
+     "ref": "Mã c3 bị đuổi, và ô e4 sắp mất một người canh giữ.",
+     "rate": 3.61,
+     "asr": "Mã C3 bị đuổi và ô E4 sắp mất một người canh giữ.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X049",
+     "t": 548.915,
+     "ref": "Lợi thế của Đen gần một tốt, cơ hội thắng 58 phần trăm.",
+     "rate": 3.87,
+     "asr": "Lợi thế của đen gần một tốt, cơ hội thắng 58%.",
+     "accuracy": 0.846
+    },
+    {
+     "id": "L064",
+     "t": 555.725,
+     "ref": "Mã trắng lui về b1. Đây là nước duy nhất giữ thế cho Trắng.",
+     "rate": 3.98,
+     "asr": "Mã trắng lui về B1, đây là nước duy nhất giữ thế cho trắng.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L065",
+     "t": 559.595,
+     "ref": "Các ô khác đều để kỵ binh bị bao vây hoặc mất thế. Lui về hàng cuối là chỗ an toàn nhất.",
+     "rate": 4.37,
+     "asr": "Cao khác đều để kỵ binh bị bao vây hoặc mất thế. Lui về hàng cuối là chỗ an toàn nhất.",
+     "accuracy": 0.909
+    },
+    {
+     "id": "L066",
+     "t": 564.985,
+     "ref": "Kế hoạch tiếp theo của Đen là đưa Tượng tới a4 đuổi Hậu, rồi dồn Tốt cánh Hậu.",
+     "rate": 4.09,
+     "asr": "Kế hoạch tiếp theo của đen là đưa tượng tới A4 đuổi hậu, rồi dồn tốt cánh hậu.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L067",
+     "t": 569.735,
+     "ref": "Kỵ binh trắng rút về sát hàng cuối. Cánh Hậu trắng gần như bị dồn vào góc.",
+     "rate": 4.25,
+     "asr": "Thị binh trắng rút về sát hàng cuối, cánh hậu trắng gần như bị rồn vào góc.",
+     "accuracy": 0.882
+    },
+    {
+     "id": "L068",
+     "t": 574.085,
+     "ref": "Lợi thế của Đen vẫn khoảng một tốt.",
+     "rate": 4.55,
+     "asr": "Lợi thế của đen vẫn khoảng một tốt.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X050",
+     "t": 576.195,
+     "ref": "Sau mười tám nước, kỵ binh trắng quay về đúng ô xuất phát.",
+     "rate": 4.17,
+     "asr": "Sau 18 nước, kỵ binh trắng quay về đúng ổ xuất phát.",
+     "accuracy": 0.769
+    },
+    {
+     "id": "L069",
+     "t": 583.905,
+     "ref": "Tượng đen lên b5, tạo đòn ghim tương đối lên Tốt e2, vì Xe f1 đứng phía sau.",
+     "rate": 3.69,
+     "asr": "Tượng đen lên B5 tạo đòn Vim tương đối lên tốt E2 vì xe F1 đứng phía sau.",
+     "accuracy": 0.952
+    },
+    {
+     "id": "L070",
+     "t": 589.135,
+     "ref": "Engine thích Tượng a4 hơn, nhưng chênh lệch chỉ 2 phần trăm cơ hội thắng.",
+     "rate": 4.08,
+     "asr": "Engine thích tượng A4 hơn nhưng tranh lệch chỉ 2% cơ hội thắng.",
+     "accuracy": 0.812
+    },
+    {
+     "id": "L071",
+     "t": 593.165,
+     "ref": "Dù chọn ô nào, Tượng đen cũng đang ép các quân trắng phải lùi.",
+     "rate": 4.07,
+     "asr": "Dù chọn ô nào, tượng đen cũng đang ép các quân trắng phải lùi.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L072",
+     "t": 596.955,
+     "ref": "Voi chiến đen đã vòng sang sườn, nhắm thẳng vào hàng quân trắng.",
+     "rate": 4.28,
+     "asr": "Vòi chiến đen đã vòng sang sườn nhắm thẳng vào hàng quân trắng.",
+     "accuracy": 0.923
+    },
+    {
+     "id": "X051",
+     "t": 600.345,
+     "ref": "Tượng rời c6, để cột c mở hẳn cho Xe trắng.",
+     "rate": 3.72,
+     "asr": "Tượng rời C6 để cột C mở hẳn cho xe trắng.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X052",
+     "t": 603.655,
+     "ref": "Đen chấp nhận điều đó để đưa voi chiến vào thế tấn công.",
+     "rate": 4.28,
+     "asr": "Đèm chấp nhận điều đó để đưa voi chiến vào thế tấn công.",
+     "accuracy": 0.923
+    },
+    {
+     "id": "X053",
+     "t": 607.045,
+     "ref": "Lợi thế của Đen vẫn khoảng một tốt.",
+     "rate": 4.0,
+     "asr": "Lợi thế của đen vẫn khoảng một tốt.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L073",
+     "t": 612.569,
+     "ref": "Xe trắng chuyển sang g1, rời khỏi đường ghim và chuẩn bị bảo vệ cánh Vua.",
+     "rate": 3.85,
+     "asr": "Xe trắng chuyển sang G1, rời khỏi đường ghim và chuẩn bị bảo vệ cánh vua.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X054",
+     "t": 617.079,
+     "ref": "Engine muốn Tốt a3, đánh thẳng vào Tốt b4.",
+     "rate": 3.12,
+     "asr": "Engine muốn tốt A3, đánh thẳng vào tốt B4.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X055",
+     "t": 620.309,
+     "ref": "Ý đồ là mở đường thở ở cánh Hậu, đồng thời để Tượng ra f3 đuổi Mã h5.",
+     "rate": 4.25,
+     "asr": "Ý đồ là mở đường thở ở cánh hậu, đồng thời để tượng ra F3 đuổi mã H5.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X056",
+     "t": 624.899,
+     "ref": "Xe g1 thoát được ghim, nhưng đứng thụ động sau Tượng g2.",
+     "rate": 3.66,
+     "asr": "Xe G1 thoát được ghim, nhưng đứng thù động sau tượng G2.",
+     "accuracy": 0.929
+    },
+    {
+     "id": "X057",
+     "t": 628.529,
+     "ref": "Trắng mất 4 phần trăm, lợi thế của Đen giờ hơn một tốt.",
+     "rate": 4.28,
+     "asr": "Trắng mất 4%, lợi thế của Danger hơn một tốt.",
+     "accuracy": 0.692
+    },
+    {
+     "id": "L074",
+     "t": 634.825,
+     "ref": "Tượng đen lên d6, ghim Tốt g3 vào Vua ở h2.",
+     "rate": 3.44,
+     "asr": "Tượng đen lên D6, ghim tốt gửa 3 vào vua ở H2.",
+     "accuracy": 0.929
+    },
+    {
+     "id": "L075",
+     "t": 638.375,
+     "ref": "Vua trắng bước sang h2 trước đó giờ phải trả giá, Tốt g3 không thể nhúc nhích.",
+     "rate": 3.79,
+     "asr": "Vua Trắng bước sang H2 trước đó giờ phải trả giá, tốt G3 không thể nhúc nhích.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L076",
+     "t": 643.205,
+     "ref": "Engine nghiêng về Tốt a5 trước, chỉ hơn 2 phần trăm cơ hội thắng.",
+     "rate": 3.8,
+     "asr": "Đàn dìn nghiêng về tốt A5 trước, chỉ hơn 2% cơ hội thắng.",
+     "accuracy": 0.733
+    },
+    {
+     "id": "L077",
+     "t": 647.235,
+     "ref": "Khác biệt chỉ là thứ tự: dồn Tốt cánh Hậu trước, đưa Tượng ra sau.",
+     "rate": 4.36,
+     "asr": "khác biệt chỉ là thứ tự dồn tốt cánh hậu trước đưa tượng ra sau.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L078",
+     "t": 651.025,
+     "ref": "Lợi thế của Đen khoảng một tốt. Các quân đen dần khép vòng vây.",
+     "rate": 4.07,
+     "asr": "Lợi thế của đen khoảng một tốt, các quần đen dần khép vòng vây.",
+     "accuracy": 0.929
+    },
+    {
+     "id": "X058",
+     "t": 654.815,
+     "ref": "Đường chéo từ d6 qua e5, f4 tới g3 giờ trống trơn.",
+     "rate": 3.19,
+     "asr": "Đường chéo từ D6 qua E5, F4 tới G3 giờ trống trơn.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X059",
+     "t": 658.925,
+     "ref": "Voi chiến d6 và kỵ binh h5 cùng dồn mắt vào Tốt g3.",
+     "rate": 3.46,
+     "asr": "Gọi chiến D6 và kỵ binh H5 cùng rồn mắt vào tốt G3",
+     "accuracy": 0.875
+    },
+    {
+     "id": "X060",
+     "t": 663.035,
+     "ref": "Áp lực không ồn ào, nhưng từng mắt xích đang siết lại.",
+     "rate": 3.95,
+     "asr": "Áp lực không ồn ào, nhưng từng mắt xích đang xiết lại.",
+     "accuracy": 0.917
+    },
+    {
+     "id": "L079",
+     "t": 669.777,
+     "ref": "Trắng vừa mắc một sai lầm nghiêm trọng, làm thế cờ lệch hẳn về phía Đen.",
+     "rate": 4.35,
+     "asr": "Trắng vừa móc một sai lầm nghiêm trọng làm thế cờ lệch hạnh về phía đen.",
+     "accuracy": 0.875
+    },
+    {
+     "id": "L080",
+     "t": 673.807,
+     "ref": "Trắng muốn phá thế, nhưng cánh Vua trắng bị mở ra. Lợi thế của Đen giờ khoảng hai tốt rưỡi.",
+     "rate": 4.31,
+     "asr": "Trắng muốn phá thế, nhưng cánh vua trắng bị mở ra, lợi thế của đen giờ khoảng 2 tốt rưỡi.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L081",
+     "t": 678.797,
+     "ref": "Trắng mất 16 phần trăm cơ hội thắng chỉ trong một nước.",
+     "rate": 4.17,
+     "asr": "Trắng mất 16% cơ hội thắng chỉ trong một nước.",
+     "accuracy": 0.833
+    },
+    {
+     "id": "L082",
+     "t": 682.027,
+     "ref": "Engine chỉ ra Tượng f3, giữ chặt phòng tuyến.",
+     "rate": 3.21,
+     "asr": "Engine chỉ ra cựa F3, giữ chặt phòng tuyến.",
+     "accuracy": 0.9
+    },
+    {
+     "id": "L083",
+     "t": 685.177,
+     "ref": "Từ đó, Trắng đổi được voi chiến ô đen của đối phương và thế cờ khép kín hơn nhiều.",
+     "rate": 4.32,
+     "asr": "Từ đó, trắng đổi được voi chiến ô đen của đối phương và thế cờ khép kín hơn nhiều.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L084",
+     "t": 689.927,
+     "ref": "Cổng thành vừa mở ra. Và quân đen đang đứng ngay bên ngoài.",
+     "rate": 4.39,
+     "asr": "Cộng thành vừa mở ra và quân đen đang đứng ngay bên ngoài.",
+     "accuracy": 0.923
+    },
+    {
+     "id": "X061",
+     "t": 693.237,
+     "ref": "Nước đi còn mở đường chéo từ Hậu d1 thẳng tới Mã h5.",
+     "rate": 4.17,
+     "asr": "Ngước đi còn mở đường chéo từ hậu D1 thẳng tới mã H5.",
+     "accuracy": 0.933
+    },
+    {
+     "id": "X062",
+     "t": 696.707,
+     "ref": "Trông như một đòn phản công, nhưng cơ hội thắng của Trắng chỉ còn 27 phần trăm.",
+     "rate": 3.79,
+     "asr": "Trông như một đòn phản công, nhưng cơ hội thắng của trắng chỉ còn 27%.",
+     "accuracy": 0.882
+    },
+    {
+     "id": "L085",
+     "t": 703.987,
+     "ref": "Đến lượt Đen. Chỉ có một nước giữ được thế mạnh. Các bạn sẽ chọn nước nào?",
+     "rate": 4.17,
+     "asr": "Đến lượt đen, chỉ có một nước giữ được thế mạnh, các bạn sẽ chọn nước nào.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L086",
+     "t": 716.017,
+     "ref": "Đen đánh thẳng vào trung tâm, bất chấp tất cả!",
+     "rate": 4.17,
+     "asr": "Đèn đánh thăng vào trung tâm bất chấp tất cả.",
+     "accuracy": 0.8
+    },
+    {
+     "id": "L087",
+     "t": 719.417,
+     "ref": "Tốt f ăn Tốt ở e4. Đây là nước duy nhất giữ được lợi thế.",
+     "rate": 4.36,
+     "asr": "Tốt ép ăn tốt ở E4, đây là nước duy nhất giữ được lợi thế.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L088",
+     "t": 723.207,
+     "ref": "Đen để Mã h5 đứng đó, chấp nhận trao kỵ binh để mở toang cột f.",
+     "rate": 4.17,
+     "asr": "Đen để mã H5 đứng đó, chấp nhận trao kỵ binh để mở toàn cột ép.",
+     "accuracy": 0.941
+    },
+    {
+     "id": "L089",
+     "t": 727.397,
+     "ref": "Cột f giờ thông thoáng, chiến xa đen nhắm thẳng vào f2.",
+     "rate": 3.85,
+     "asr": "Cột FZ thông thoáng, chiến sa đen nhắm thẳng vào F2.",
+     "accuracy": 0.769
+    },
+    {
+     "id": "L090",
+     "t": 730.867,
+     "ref": "Trắng có thể ăn Mã, nhưng Xe đen sẽ phá vào f2 và Vua trắng lâm nguy.",
+     "rate": 4.17,
+     "asr": "Trắng có thể ăn mã, nhưng xe đen sẽ phá vào F2 và vua trắng lâm nguy.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L091",
+     "t": 735.297,
+     "ref": "Lợi thế của Đen gần ba tốt, cơ hội thắng 75 phần trăm.",
+     "rate": 3.87,
+     "asr": "Lợi thế của đen gần 3 tốt, cơ hội thắng 75%.",
+     "accuracy": 0.846
+    },
+    {
+     "id": "X063",
+     "t": 739.007,
+     "ref": "Tốt e4 giờ cắm sâu, chặn luôn đường chéo của Tượng g2.",
+     "rate": 3.57,
+     "asr": "Tốt e 4 giờ cắm sâu, chặn luôn đường chéo của tượng G2.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X064",
+     "t": 742.717,
+     "ref": "Đen sẵn sàng để mất kỵ binh, đổi lấy Tốt e4 và một cột f mở.",
+     "rate": 3.92,
+     "asr": "Đèn sẵn sàng để mất kỵ binh, đổi lấy tốt E4 vào một cột FM.",
+     "accuracy": 0.765
+    },
+    {
+     "id": "X065",
+     "t": 747.147,
+     "ref": "Đây là lúc thành lũy f5 ban nãy biến thành mũi tấn công!",
+     "rate": 4.17,
+     "asr": "Đây là lúc thành lý F-5 banh ấy biến thành mũi tấn công.",
+     "accuracy": 0.786
+    },
+    {
+     "id": "L092",
+     "t": 754.826,
+     "ref": "Hậu trắng ăn Mã ở h5. Trắng hơn một quân, nhưng lợi thế của Đen vẫn hơn ba tốt.",
+     "rate": 4.24,
+     "asr": "Hậu trắng ăn mã ở H5, trắng hơn 1 quân, nhưng lợi thế của đen vẫn hơn 3 tốt.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L093",
+     "t": 759.656,
+     "ref": "Nữ tướng trắng đã đi quá xa khỏi đội hình phòng thủ.",
+     "rate": 4.55,
+     "asr": "Nữ tướng trắng đã đi quá xa khỏi đội hình phòng thủ.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X066",
+     "t": 762.646,
+     "ref": "Engine cũng chọn ăn Mã ngay lập tức.",
+     "rate": 3.85,
+     "asr": "Engine cũng chọn anh mã ngay lập tức.",
+     "accuracy": 0.875
+    },
+    {
+     "id": "X067",
+     "t": 765.076,
+     "ref": "Nhưng Hậu h5 giờ nằm xa, còn Tốt f2 chỉ trơ trọi trước cột f.",
+     "rate": 3.99,
+     "asr": "Nhưng hậu H5G nằm xa, còn tốt F2 chỉ chưa chọi trước cột F.",
+     "accuracy": 0.706
+    },
+    {
+     "id": "X068",
+     "t": 769.186,
+     "ref": "Hơn quân trên giấy chưa chắc là hơn thế trên bàn cờ.",
+     "rate": 4.17,
+     "asr": "Hơn quân trên giấy chưa chắc là hơn thế trên bàn cờ.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L094",
+     "t": 775.237,
+     "ref": "Xe đen ăn Tốt ở f2! Chiến xa phá vào hàng thành của Trắng.",
+     "rate": 3.89,
+     "asr": "Xe đen ăn tốt ở F2 chiến xa phá vào hàng thành của trắng.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L095",
+     "t": 779.187,
+     "ref": "Xe f2 ghim Tượng g2 vào Vua ở h2. Voi chiến trắng bị trói chặt.",
+     "rate": 3.61,
+     "asr": "Xe ép hai ghim tượng G2 vào vua ở H2, vòi chiến trắng bị trói chặt.",
+     "accuracy": 0.944
+    },
+    {
+     "id": "L096",
+     "t": 783.697,
+     "ref": "Lợi thế của Đen khoảng ba tốt rưỡi, cơ hội thắng 79 phần trăm.",
+     "rate": 3.65,
+     "asr": "Lợi thế của đen khoảng 3 tốt rưỡi, cơ hội thắng 79%.",
+     "accuracy": 0.857
+    },
+    {
+     "id": "L097",
+     "t": 787.887,
+     "ref": "Đòn tiếp theo là đưa nốt Xe a8 sang cột f, rồi hai Xe cùng quét hàng hai.",
+     "rate": 3.95,
+     "asr": "Đòn tiếp theo là đưa nốt xe A8 sang cột F, rồi 2 xe cùng quét hàng 2.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L098",
+     "t": 792.797,
+     "ref": "Hai chiến xa đen sắp xếp hàng trên cột f như một mũi giáo thép.",
+     "rate": 4.36,
+     "asr": "Hai chiến sa đen sắp xếp hàng trên cột ép như một mũi ráo thép.",
+     "accuracy": 0.867
+    },
+    {
+     "id": "X069",
+     "t": 796.587,
+     "ref": "Không quân trắng nào ăn lại được Xe f2.",
+     "rate": 4.02,
+     "asr": "Không quân trắng nào ăn lại được CF-2",
+     "accuracy": 0.8
+    },
+    {
+     "id": "X070",
+     "t": 799.177,
+     "ref": "Đen thiếu một kỵ binh, nhưng có hai Tốt và thế công áp đảo.",
+     "rate": 4.49,
+     "asr": "Đèn thiếu một kỵ binh, nhưng có hai tốt và thế công áp đảo.",
+     "accuracy": 0.929
+    },
+    {
+     "id": "X071",
+     "t": 802.647,
+     "ref": "Chiến xa thép đã đứng trong sân thành đối phương!",
+     "rate": 3.91,
+     "asr": "Chiến xa thép đã đứng trong sân thành đối phương.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L099",
+     "t": 808.927,
+     "ref": "Hậu trắng sang g5, ghim Tốt g7 vào Vua ở g8.",
+     "rate": 3.44,
+     "asr": "Hậu trắng sang G5, dìm tốt G7 và vua ở G8.",
+     "accuracy": 0.857
+    },
+    {
+     "id": "L100",
+     "t": 812.477,
+     "ref": "Nhưng đây là nước thiếu chính xác. Lợi thế của Đen giờ hơn tới năm tốt.",
+     "rate": 4.65,
+     "asr": "Nhưng đây là nước thiếu chính xác, lợi thế của Danzer hơn tới năm tốt.",
+     "accuracy": 0.875
+    },
+    {
+     "id": "L101",
+     "t": 816.267,
+     "ref": "Engine muốn Trắng đẩy Tốt a3 để gỡ áp lực cánh Hậu.",
+     "rate": 3.95,
+     "asr": "Engine muốn trắng đẩy tốt A3 để gỡ áp lực cánh hậu.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L102",
+     "t": 819.657,
+     "ref": "Máy muốn Trắng mở cánh Hậu để có chút phản công, thay vì để Hậu tấn công một mình.",
+     "rate": 4.32,
+     "asr": "Máy muốn trắng mở cánh hậu để có chút phản công, thay vì để hậu tấn công một mình.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L103",
+     "t": 824.407,
+     "ref": "Nữ tướng trắng đơn độc tấn công, trong khi cả hàng quân phía sau đứng bất động.",
+     "rate": 4.43,
+     "asr": "Nữ tướng trắng đơn độc tấn công, trong khi cả hàng quân phía sau đứng bất động.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X072",
+     "t": 828.597,
+     "ref": "Hậu g5 trông hung hăng, nhưng không quân nào tiếp ứng.",
+     "rate": 4.04,
+     "asr": "ậu gờ Nam Trung hung hăng nhưng không quân nào tiếp ứng.",
+     "accuracy": 0.75
+    },
+    {
+     "id": "X073",
+     "t": 831.667,
+     "ref": "Cơ hội thắng của Trắng chỉ còn 14 phần trăm.",
+     "rate": 4.03,
+     "asr": "Cơ hội thắng của trắng chỉ còn 14%.",
+     "accuracy": 0.8
+    },
+    {
+     "id": "X074",
+     "t": 834.497,
+     "ref": "Ván cờ bước vào giai đoạn quyết định.",
+     "rate": 4.55,
+     "asr": "Ván cờ bước vào giai đoạn quyết định.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L104",
+     "t": 841.057,
+     "ref": "Xe a8 sang f8. Hai chiến xa đen giờ cùng đứng trên cột f.",
+     "rate": 3.72,
+     "asr": "Xe A8 sang F8, hai chiến sa đen giờ cùng đứng trên cột F.",
+     "accuracy": 0.938
+    },
+    {
+     "id": "L105",
+     "t": 847.837,
+     "ref": "Vua trắng lui về h1, thoát khỏi đòn ghim. Lợi thế của Đen khoảng sáu tốt.",
+     "rate": 3.92,
+     "asr": "Vua trắng lui về H1, thoát khỏi đòn ghim, lợi thế của đen khoảng 6 tốt.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L106",
+     "t": 855.289,
+     "ref": "Xe f8 lên f5, đuổi Hậu trắng khỏi g5.",
+     "rate": 3.04,
+     "asr": "Xe F8 lên F5 đuổi hậu trắng khỏi G5.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L107",
+     "t": 861.68,
+     "ref": "Hậu trắng lui về e3, cố chặn trước các quân đen.",
+     "rate": 3.72,
+     "asr": "Hậu trắng lui về E3, cố chặn trước các quân đen.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L108",
+     "t": 867.971,
+     "ref": "Tượng đen vào d3, voi chiến đóng chốt sâu trong lòng trận địa Trắng.",
+     "rate": 3.72,
+     "asr": "Cựa đen vào D3, voi chiến đóng chút sâu trong lòng trận địa trắng.",
+     "accuracy": 0.867
+    },
+    {
+     "id": "X075",
+     "t": 872.081,
+     "ref": "Engine thích Xe f2 sang e2 hơn, tấn công thẳng Hậu e3.",
+     "rate": 3.26,
+     "asr": "Engine thích xe F2 sang E2 hơn, tấn công thẳng hậu E3.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X076",
+     "t": 876.111,
+     "ref": "Hậu trắng khi ấy sẽ bị đuổi hết ô này tới ô khác.",
+     "rate": 4.64,
+     "asr": "Hậu trắng khi ấy sẽ bị đuổi hết ô này tới ô khác.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "X077",
+     "t": 879.261,
+     "ref": "Từ d3, voi chiến canh giữ ô f1, chặn Xe trắng chen vào cột f.",
+     "rate": 3.61,
+     "asr": "Từ D3, voi chiến canh giữ UF1 trận xe trắng chen vào cột F.",
+     "accuracy": 0.765
+    },
+    {
+     "id": "X078",
+     "t": 883.771,
+     "ref": "Chênh lệch chỉ 3 phần trăm, Đen vẫn giữ 90 phần trăm cơ hội thắng.",
+     "rate": 4.08,
+     "asr": "Tranh lệch chỉ 3%, đen vẫn giữ 90% cơ hội thắng.",
+     "accuracy": 0.667
+    },
+    {
+     "id": "L109",
+     "t": 890.777,
+     "ref": "Xe c1 sang e1. Trắng gom quân phòng thủ, nhưng thế trận đã quá nặng nề.",
+     "rate": 3.7,
+     "asr": "Xe C1 sang E1, trắng gom quân phòng thủ nhưng thế trận đã quá nặng nề.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L110",
+     "t": 898.117,
+     "ref": "Tốt h đen lên h6, một nước chờ điềm tĩnh, mở ô thở cho Vua.",
+     "rate": 4.08,
+     "asr": "Tốt hát đen lên hát 6, một nước chờ điểm tĩnh, mở ô thở cho vua.",
+     "accuracy": 0.938
+    },
+    {
+     "id": "L111",
+     "t": 902.147,
+     "ref": "Đen chẳng cần vội. Mọi quân trắng đều bị trói, và mỗi nước đi tiếp chỉ làm thế cờ tệ thêm.",
+     "rate": 4.17,
+     "asr": "Đen chẳng cần vội, mọi quân trắng đều bị chói và mỗi nước đi tiếp chỉ làm thế cờ tệ thêm.",
+     "accuracy": 0.952
+    },
+    {
+     "id": "L112",
+     "t": 909.087,
+     "ref": "Và tại đây, Friedrich Sämisch đầu hàng. Aron Nimzowitsch giành chiến thắng với quân Đen.",
+     "rate": 4.1,
+     "asr": "Và tại đây, Petsit Ziksemit đầu hàng, Aron Nimzovic giành chiến thắng với quân đen.",
+     "accuracy": 0.8
+    },
+    {
+     "id": "L113",
+     "t": 914.317,
+     "ref": "Không có cuộc tổng công kích nào kết thúc ván cờ. Chỉ là một đạo quân bị siết chặt đến mức không còn nước tốt.",
+     "rate": 4.6,
+     "asr": "Không có cuộc tổng công kích nào kết thúc ván cờ, chỉ là một đạo quân bị siết chặt đến mức không có nước tốt.",
+     "accuracy": 0.96
+    },
+    {
+     "id": "L114",
+     "t": 920.107,
+     "ref": "Sai lầm lớn nhất của ván là Tốt trắng lao lên e4, khiến Trắng mất 16 phần trăm cơ hội thắng.",
+     "rate": 3.92,
+     "asr": "Sai lầm lớn nhất của ván là tốt trắng lao lên E4, khiến trắng mất 16% cơ hội thắng.",
+     "accuracy": 0.909
+    },
+    {
+     "id": "L115",
+     "t": 925.817,
+     "ref": "Trước đó, Vua bước sang h2 và Hậu lui d1 đều là những nước thiếu chính xác.",
+     "rate": 4.01,
+     "asr": "Trước đó, vua bước sang H2 và hậu lui D1 đều là những nước thiếu chính xác.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L116",
+     "t": 930.407,
+     "ref": "Bài học thứ nhất: Vua đứng ở h2 đã bị Tượng d6 ghim Tốt g3. Đừng đặt Vua trên đường chéo của đối phương.",
+     "rate": 3.95,
+     "asr": "Bài học thứ nhất, vua đứng ở H2 đã bị tượng D6 Gim tốt G3. Đừng đặt vua trên đường chéo của đối phương.",
+     "accuracy": 0.963
+    },
+    {
+     "id": "L117",
+     "t": 936.837,
+     "ref": "Bài học thứ hai: Tốt e4 phá thế vội vàng đã mở cột f cho Đen. Phá thế khi chưa sẵn sàng là tự mở cổng thành.",
+     "rate": 4.02,
+     "asr": "Bài học thứ 2, tốt E 4 phá thế vội vàng đã mở cột F cho đen, phá thế khi chưa sẵn sàng là tự mở cổng hành.",
+     "accuracy": 0.964
+    },
+    {
+     "id": "L118",
+     "t": 943.907,
+     "ref": "Bài học thứ ba: Tốt f ăn ở e4 cho thấy một cột mở cho Xe có thể đáng giá hơn cả một Mã.",
+     "rate": 4.23,
+     "asr": "Bài học thứ 3, tốt ép ăn ở E4 cho thấy một cột mở cho xe có thể đáng giá hơn cả một mã.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L119",
+     "t": 949.937,
+     "ref": "Bài học thứ tư: Tốt h6 nhắc rằng khi đối phương bị trói, một nước chờ điềm tĩnh còn mạnh hơn mọi đòn tấn công.",
+     "rate": 4.06,
+     "asr": "Bài học thứ 4, tốt hát 6 nhắc rằng, khi đối phương bị chói, một nước trời điểm tĩnh còn mạnh hơn mọi đòn tấn công.",
+     "accuracy": 0.846
+    },
+    {
+     "id": "L120",
+     "t": 956.447,
+     "ref": "Theo các bạn, Trắng có thể cứu thế cờ nếu chọn Tượng f3 thay vì Tốt e4? Hãy để lại ý kiến bên dưới.",
+     "rate": 4.05,
+     "asr": "Theo các bạn, trắng có thể cứu thế cờ nếu chọn tượng F3 thay vì tốt E4. Hãy để lại ý kiến bên dưới.",
+     "accuracy": 1.0
+    },
+    {
+     "id": "L121",
+     "t": 962.717,
+     "ref": "Đăng ký kênh để cùng xem những trận chiến thép tiếp theo.",
+     "rate": 4.29,
+     "asr": "Đoàn ký kênh để cùng xem những trận chiến thép tiếp theo.",
+     "accuracy": 0.917
+    }
+   ],
+   "asr_model": "faster-whisper large-v3-turbo",
+   "asr_revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+   "asr_skipped": null,
+   "rate_outside": [],
+   "clipped_lines": [],
+   "overlaps": [],
+   "asr_accuracy_median": 0.938,
+   "asr_accuracy_mean": 0.916,
+   "lines_below_half": [],
+   "voice_to_bed_db_median": 13.5,
+   "voice_to_bed_db_p10": 1.0,
+   "score": 10.0,
+   "penalties": [],
+   "gates": {
+    "no_overlap": true,
+    "every_line_heard": true
+   },
+   "tts": "VieNeu-TTS v3 Turbo (Apache-2.0), preset 'Thiện Minh'"
+  }
+ },
+ "judge": {
+  "summary": "Giao diện ba cột rõ ràng, thông tin trận và engine đọc tốt, bàn 2D chính xác và khung suy nghĩ không lộ nước sắp đi. Điểm yếu là quân 3D chồng che nhau theo cột, pha đánh dính khối ở máy chính, một cảnh máy tĩnh suốt 16 phút, phụ đề cắt giữa cụm từ và lời bình lặp công thức engine.",
+  "cost_usd": 0.0,
+  "model": "claude-code-session",
+  "frames": [
+   {
+    "kind": "impact",
+    "t": 222.39,
+    "file": "work/qa/WCL093_v3/imp_0.jpg"
+   },
+   {
+    "kind": "impact",
+    "t": 244.14,
+    "file": "work/qa/WCL093_v3/imp_1.jpg"
+   },
+   {
+    "kind": "impact",
+    "t": 347.2,
+    "file": "work/qa/WCL093_v3/imp_2.jpg"
+   },
+   {
+    "kind": "impact",
+    "t": 380.77,
+    "file": "work/qa/WCL093_v3/imp_3.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 121.05,
+    "file": "work/qa/WCL093_v3/even_0.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 363.15,
+    "file": "work/qa/WCL093_v3/even_1.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 605.25,
+    "file": "work/qa/WCL093_v3/even_2.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 847.35,
+    "file": "work/qa/WCL093_v3/even_3.jpg"
+   },
+   {
+    "kind": "480p",
+    "t": 363.15,
+    "file": "work/qa/WCL093_v3/m480_0.jpg"
+   },
+   {
+    "kind": "480p",
+    "t": 605.25,
+    "file": "work/qa/WCL093_v3/m480_1.jpg"
+   },
+   {
+    "kind": "think",
+    "t": 374.64,
+    "file": "work/qa/WCL093_v3/think_0.jpg"
+   },
+   {
+    "kind": "think",
+    "t": 711.92,
+    "file": "work/qa/WCL093_v3/think_1.jpg"
+   }
+  ]
+ },
+ "categories": {
+  "board_2d": {
+   "name": "2D Board Readability",
+   "score": 8.34,
+   "score_source": "claude_code_session",
+   "gates": {
+    "moves": true,
+    "contrast": true,
+    "layout": true
+   },
+   "issues": [
+    "Màu highlight ô xuất phát không nhất quán: vàng nhạt có viền đứt trên ô sáng nhưng thành xanh rêu tối, khó thấy trên ô đậm (e5 ở khung 5, h2 ở khung 7)",
+    "Huy hiệu ?!, sao và ! nằm lệch góc, lấn sang ô và quân bên cạnh (che một phần quân e6/e5 ở khung 0 và 1)",
+    "Bàn 2D không có mũi tên nước đi, khung hình được cấp cũng không có tình huống chiếu để kiểm chứng ô Vua bị chiếu"
+   ],
+   "raw_score": 8.6,
+   "min": 7.0,
+   "pass": true
+  },
+  "characters_3d": {
+   "name": "3D Character Quality",
+   "score": 7.66,
+   "score_source": "claude_code_session",
+   "gates": {},
+   "issues": [
+    "Tốt, Xe, Tượng dùng chung thân hình trụ tròn đế rộng, nhìn từ trên chỉ còn phân biệt bằng phần đầu",
+    "Mặt nhân vật gần như không đọc được; ô cận cảnh cũng chỉ thấy mũ và khối giáp",
+    "Quân đen viền cam dày chi tiết, ở cỡ nhỏ dễ rối và lẫn Tốt với Xe",
+    "Vua và Hậu nhìn từ trên chủ yếu là mảng vải đỏ/tím với vương miện, tỷ lệ hơi đồ chơi"
+   ],
+   "raw_score": 8.0,
+   "min": 7.0,
+   "pass": true
+  },
+  "combat": {
+   "name": "Combat Animation",
+   "score": 7.34,
+   "score_source": "claude_code_session",
+   "gates": {
+    "sync": true
+   },
+   "issues": [
+    "Quân tấn công và nạn nhân phóng to rồi chồng lên nhau thành một khối ở máy chính, khó tách đòn đánh (khung 0, 2)",
+    "Khung 3: Tượng nhìn từ đỉnh đầu, không đọc được tư thế đòn đánh nếu không có ô cận cảnh",
+    "Nạn nhân ngã cứng nguyên khối như tượng đổ, không có phản ứng tay chân",
+    "Ô cận cảnh nhỏ, cắt mất một phần nạn nhân (mép phải khung 0, mép trái khung 3)"
+   ],
+   "raw_score": 7.6,
+   "min": 7.0,
+   "pass": true
+  },
+  "camera": {
+   "name": "Cinematic Camera",
+   "score": 7.68,
+   "score_source": "claude_code_session",
+   "gates": {
+    "camera": true
+   },
+   "issues": [
+    "Góc cao đứng yên thấy trọn 8x8, nhưng quân cao đè lên hàng phía sau: cột d từ d4 tới d7 dính thành một chuỗi ở khung 7 và 11",
+    "Vua g1/h2 che Tượng, Tốt đứng ngay trước (khung 2, 6), phải nhìn bàn 2D mới chắc thế cờ",
+    "Hàng 8 nhô ra ngoài viền trên của bàn, sát mép khung"
+   ],
+   "raw_score": 8.0,
+   "min": 7.0,
+   "pass": true
+  },
+  "lighting": {
+   "name": "Lighting / Materials",
+   "score": 7.96,
+   "score_source": "claude_code_session",
+   "gates": {},
+   "issues": [
+    "Thép trắng có nhiều đốm sáng gắt, mất chi tiết trên giáp",
+    "Quân đen chìm khối ở phần thân, chỉ còn viền cam nổi",
+    "Ánh sáng phẳng và giống nhau suốt phim, bóng đổ dài sẫm lấn sang ô bên cạnh"
+   ],
+   "raw_score": 8.1,
+   "min": 7.0,
+   "pass": true
+  },
+  "match_info": {
+   "name": "Match Info UI",
+   "score": 8.46,
+   "score_source": "claude_code_session",
+   "gates": {
+    "spoilers": true
+   },
+   "issues": [
+    "Danh sách nước đi chỉ hiện ba nước gần nhất",
+    "Ký hiệu quân kiểu tiếng Anh (Nxc6, Bb5) lẫn với chú giải tiếng Việt",
+    "Năm chỉ nằm trong tên giải, không có vòng đấu hay kết quả"
+   ],
+   "raw_score": 8.7,
+   "min": 7.0,
+   "pass": true
+  },
+  "composition": {
+   "name": "Visual Composition",
+   "score": 8.18,
+   "score_source": "claude_code_session",
+   "gates": {
+    "layout": true
+   },
+   "issues": [
+    "Cột phải dày chữ với nhiều cỡ và màu, trong khi dải phụ đề hai bên trống",
+    "Khoảng trống lơ lửng giữa dòng máy chọn và biểu đồ hoặc biến phân tích (khung 5, 6, 7)",
+    "Bàn 2D chạm sát mép cột, ô tên kỳ thủ trên có khoảng trống thừa khi chưa có quân bị ăn"
+   ],
+   "raw_score": 8.4,
+   "min": 7.0,
+   "pass": true
+  },
+  "mobile": {
+   "name": "Mobile Readability",
+   "score": 7.2,
+   "score_source": "claude_code_session",
+   "gates": {
+    "layout": true
+   },
+   "issues": [
+    "Ở 854x480 dòng địa điểm, tên ván và nhãn biến phân tích nhỏ, phải nhìn kỹ",
+    "Nhãn TRẮNG/ĐEN cạnh tên và trên thanh đánh giá rất nhỏ",
+    "Quân đen 3D chồng nhau, khó đọc trên màn nhỏ"
+   ],
+   "raw_score": 8.1,
+   "min": 7.0,
+   "pass": true
+  },
+  "commentary": {
+   "name": "Chess Commentary",
+   "score": 8.0,
+   "score_source": "claude_code_session",
+   "gates": {
+    "commentary": true,
+    "pacing": true
+   },
+   "issues": [
+    "Lặp công thức \"Engine muốn/thích...\" và \"mất N phần trăm cơ hội thắng\" gần như ở mọi nước, nghe như báo cáo",
+    "Hình ảnh voi chiến, chiến xa, kỵ binh, nữ tướng, thành lũy dùng quá dày",
+    "Một số nước khai cuộc bị kéo dài với ý trùng nhau (nước 4...Bb7, 10.Rc1), trong khi đoạn then chốt 22...Raf8 đến 24.Qe3 chỉ có một câu mỗi nước",
+    "Vài câu gượng: \"cơ hội thắng không hề suy suyển\", \"dồn mắt vào Tốt g3\"",
+    "Kết ván chưa chỉ cụ thể vì sao từng quân Trắng hết nước đi, dù đó là điểm đặc sắc của ván"
+   ],
+   "raw_score": 8.2,
+   "min": 7.0,
+   "pass": true
+  },
+  "sound": {
+   "name": "Sound Design",
+   "score": 10.0,
+   "score_source": "rubric_measured_audio",
+   "gates": {
+    "loudness": true,
+    "av_sync": true,
+    "no_clipping": true
+   },
+   "issues": [],
+   "min": 7.0,
+   "pass": true
+  },
+  "voice": {
+   "name": "Vietnamese Voice",
+   "score": 10.0,
+   "score_source": "rubric_measured_audio",
+   "gates": {
+    "voice_lines": true
+   },
+   "issues": [],
+   "min": 7.0,
+   "pass": true
+  },
+  "subtitles": {
+   "name": "Subtitle Quality",
+   "score": 8.0,
+   "score_source": "claude_code_session",
+   "gates": {
+    "subtitles": true
+   },
+   "issues": [
+    "Câu bị cắt giữa cụm từ: \"Nó ghim tương đối Mã f3, vì phía sau\" và \"binh tiền đồn mạnh nhất của mình.\" (tách đôi từ kỵ binh)",
+    "Chỉ dùng một dòng ngắn dù dải còn chỗ, khiến câu bị chia vụn"
+   ],
+   "raw_score": 8.5,
+   "min": 7.0,
+   "pass": true
+  },
+  "history": {
+   "name": "Historical Accuracy",
+   "score": 10.0,
+   "score_source": "rubric",
+   "gates": {
+    "record": true,
+    "history": true
+   },
+   "issues": [],
+   "min": 7.0,
+   "pass": true
+  },
+  "engine": {
+   "name": "Engine Analysis",
+   "score": 8.34,
+   "score_source": "claude_code_session",
+   "gates": {
+    "engine": true
+   },
+   "issues": [
+    "Biến phân tích chỉ một nước \"Bf3\" ở khung 6, quá ngắn để hữu ích",
+    "Nhãn TRẮNG biến mất trên thanh khi Trắng kém (khung 7, 11)",
+    "Độ sâu 14-21 dao động và khá thấp so với phân tích chuyên nghiệp",
+    "Biểu đồ thế trận không có trục hay mốc nước đi"
+   ],
+   "raw_score": 8.6,
+   "min": 7.0,
+   "pass": true
+  },
+  "editing": {
+   "name": "Video Editing",
+   "score": 7.9,
+   "score_source": "claude_code_session",
+   "gates": {
+    "sync": true,
+    "camera": true,
+    "pacing": true
+   },
+   "issues": [
+    "Toàn phim 968 giây chỉ một cảnh bt_board, nhịp hình đơn điệu; biến hóa duy nhất là ô cận cảnh nhỏ",
+    "Nhiều nước dừng rất lâu trên cùng một thế cờ tĩnh khi lời bình kéo dài",
+    "Lúc va chạm bàn 2D đã ở thế sau nước đi trong khi bàn 3D còn đang đánh, lệch nhịp nhẹ"
+   ],
+   "raw_score": 7.9,
+   "min": 7.0,
+   "pass": true
+  }
+ },
+ "mean": 8.34,
+ "failed": [],
+ "unchecked": [],
+ "verdict": "PASS",
+ "profiles": {
+  "basic": {
+   "profile": "basic",
+   "label": "V3 BASIC PRODUCTION (chủ repo duyệt 2026-12-17)",
+   "mean": 8.34,
+   "mean_min": 7.5,
+   "minimums": {
+    "board_2d": 8.0,
+    "characters_3d": 6.0,
+    "combat": 6.0,
+    "camera": 6.0,
+    "lighting": 6.5,
+    "match_info": 7.0,
+    "composition": 7.0,
+    "mobile": 7.0,
+    "commentary": 7.0,
+    "sound": 7.0,
+    "voice": 7.0,
+    "subtitles": 8.0,
+    "history": 7.0,
+    "engine": 7.0,
+    "editing": 7.0
+   },
+   "category_pass": {
+    "board_2d": true,
+    "characters_3d": true,
+    "combat": true,
+    "camera": true,
+    "lighting": true,
+    "match_info": true,
+    "composition": true,
+    "mobile": true,
+    "commentary": true,
+    "sound": true,
+    "voice": true,
+    "subtitles": true,
+    "history": true,
+    "engine": true,
+    "editing": true
+   },
+   "failed": [],
+   "unchecked": [],
+   "verdict": "PASS"
+  },
+  "broadcast": {
+   "profile": "broadcast",
+   "label": "Mục tiêu phát sóng 8,5 (để dành cho V4)",
+   "mean": 8.34,
+   "mean_min": null,
+   "minimums": {
+    "board_2d": 8.5,
+    "characters_3d": 8.5,
+    "combat": 8.5,
+    "camera": 8.5,
+    "lighting": 8.5,
+    "match_info": 8.5,
+    "composition": 8.5,
+    "mobile": 8.5,
+    "commentary": 8.5,
+    "sound": 8.5,
+    "voice": 8.5,
+    "subtitles": 8.5,
+    "history": 8.5,
+    "engine": 8.5,
+    "editing": 8.5
+   },
+   "category_pass": {
+    "board_2d": false,
+    "characters_3d": false,
+    "combat": false,
+    "camera": false,
+    "lighting": false,
+    "match_info": false,
+    "composition": false,
+    "mobile": false,
+    "commentary": false,
+    "sound": true,
+    "voice": true,
+    "subtitles": false,
+    "history": true,
+    "engine": false,
+    "editing": false
+   },
+   "failed": [
+    "board_2d",
+    "characters_3d",
+    "combat",
+    "camera",
+    "lighting",
+    "match_info",
+    "composition",
+    "mobile",
+    "commentary",
+    "subtitles",
+    "engine",
+    "editing"
+   ],
+   "unchecked": [],
+   "verdict": "FAIL"
+  },
+  "production_season_01": {
+   "profile": "production_season_01",
+   "label": "PRODUCTION_SEASON_01 — Huyền Thoại Kỳ Đài Thế Giới (chủ repo đặt 2026-12-18)",
+   "mean": 8.34,
+   "mean_min": 7.0,
+   "minimums": {
+    "board_2d": 8.0,
+    "characters_3d": 6.0,
+    "combat": 6.0,
+    "camera": 6.0,
+    "lighting": 6.0,
+    "match_info": 7.0,
+    "composition": 7.0,
+    "mobile": 7.0,
+    "commentary": 7.0,
+    "sound": 7.0,
+    "voice": 7.0,
+    "subtitles": 8.0,
+    "history": 7.0,
+    "engine": 7.0,
+    "editing": 7.0
+   },
+   "category_pass": {
+    "board_2d": true,
+    "characters_3d": true,
+    "combat": true,
+    "camera": true,
+    "lighting": true,
+    "match_info": true,
+    "composition": true,
+    "mobile": true,
+    "commentary": true,
+    "sound": true,
+    "voice": true,
+    "subtitles": true,
+    "history": true,
+    "engine": true,
+    "editing": true
+   },
+   "failed": [],
+   "unchecked": [],
+   "verdict": "PASS"
+  },
+  "production_season_02": {
+   "profile": "production_season_02",
+   "label": "PRODUCTION_SEASON_02 — Huyền Thoại Kỳ Đài Thế Giới, 1 ván 1 video 20-60 phút (chủ kênh đặt 2026-12-19)",
+   "mean": 8.34,
+   "mean_min": 7.0,
+   "minimums": {
+    "board_2d": 8.0,
+    "characters_3d": 6.0,
+    "combat": 6.0,
+    "camera": 6.0,
+    "lighting": 6.0,
+    "match_info": 7.0,
+    "composition": 7.0,
+    "mobile": 7.0,
+    "commentary": 7.0,
+    "sound": 7.0,
+    "voice": 7.0,
+    "subtitles": 8.0,
+    "history": 7.0,
+    "engine": 7.0,
+    "editing": 7.0
+   },
+   "category_pass": {
+    "board_2d": true,
+    "characters_3d": true,
+    "combat": true,
+    "camera": true,
+    "lighting": true,
+    "match_info": true,
+    "composition": true,
+    "mobile": true,
+    "commentary": true,
+    "sound": true,
+    "voice": true,
+    "subtitles": true,
+    "history": true,
+    "engine": true,
+    "editing": true
+   },
+   "failed": [],
+   "unchecked": [],
+   "verdict": "PASS"
+  },
+  "production_season_03": {
+   "profile": "production_season_03",
+   "label": "Season 03: mọi hạng mục từ 7 trở lên (chủ repo, 25/12/2026)",
+   "mean": 8.34,
+   "mean_min": 7.0,
+   "minimums": {
+    "board_2d": 7.0,
+    "characters_3d": 7.0,
+    "combat": 7.0,
+    "camera": 7.0,
+    "lighting": 7.0,
+    "match_info": 7.0,
+    "composition": 7.0,
+    "mobile": 7.0,
+    "commentary": 7.0,
+    "sound": 7.0,
+    "voice": 7.0,
+    "subtitles": 7.0,
+    "history": 7.0,
+    "engine": 7.0,
+    "editing": 7.0
+   },
+   "category_pass": {
+    "board_2d": true,
+    "characters_3d": true,
+    "combat": true,
+    "camera": true,
+    "lighting": true,
+    "match_info": true,
+    "composition": true,
+    "mobile": true,
+    "commentary": true,
+    "sound": true,
+    "voice": true,
+    "subtitles": true,
+    "history": true,
+    "engine": true,
+    "editing": true
+   },
+   "failed": [],
+   "unchecked": [],
+   "verdict": "PASS"
+  }
+ },
+ "copyright": {
+  "marked": false,
+  "note": "no CVW1 sidecar: this file is unmarked; mark a copy to a new MP4 before release"
+ }
+}

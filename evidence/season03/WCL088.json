@@ -1,7 +1,7 @@
 {
  "ep": "WCL088",
  "game": "AMS1889_LASBAU",
- "status": "REVIEW",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:53:04Z",
@@ -97,51 +97,41 @@
    }
   },
   "qa": {
-   "started_utc": "2026-12-27T04:31:29Z",
-   "finished_utc": "2026-12-27T04:43:16Z",
-   "wall_s": 707.4,
+   "started_utc": "2026-12-27T07:27:35Z",
+   "finished_utc": "2026-12-27T07:30:15Z",
+   "wall_s": 160.3,
    "done": true,
    "result": {
-    "verdict": "INCOMPLETE",
-    "mean": null,
+    "verdict": "PASS",
+    "mean": 8.26,
     "failed": [],
-    "unchecked": [
-     "board_2d",
-     "characters_3d",
-     "combat",
-     "camera",
-     "lighting",
-     "match_info",
-     "composition",
-     "mobile",
-     "commentary",
-     "subtitles",
-     "engine",
-     "editing",
-     "mean"
-    ],
+    "unchecked": [],
     "report": "evidence/qa/WCL088_v3.json",
     "scores": {
-     "board_2d": null,
-     "characters_3d": null,
-     "combat": null,
-     "camera": null,
-     "lighting": null,
-     "match_info": null,
-     "composition": null,
-     "mobile": null,
-     "commentary": null,
+     "board_2d": 8.34,
+     "characters_3d": 7.36,
+     "combat": 7.24,
+     "camera": 7.68,
+     "lighting": 7.76,
+     "match_info": 8.46,
+     "composition": 7.98,
+     "mobile": 7.2,
+     "commentary": 7.6,
      "sound": 10.0,
      "voice": 10.0,
-     "subtitles": null,
+     "subtitles": 8.3,
      "history": 10.0,
-     "engine": null,
-     "editing": null
+     "engine": 8.04,
+     "editing": 8.0
     }
    }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T07:30:15Z",
+   "done": false
   }
  },
  "created_utc": "2026-12-26T09:53:04Z",
- "updated_utc": "2026-12-27T04:43:16Z",
+ "updated_utc": "2026-12-27T07:30:15Z",
  "review_reason": "QA INCOMPLETE: "
 }
