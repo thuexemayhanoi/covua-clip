@@ -108,7 +108,7 @@ def sound(sp: dict, vo: list[dict], work: Path) -> Path:
             y = np.interp(np.arange(int(len(y) * S.SR / sr)) * sr / S.SR, np.arange(len(y)), y)
         y = y / (np.sqrt((y[np.abs(y) > 0.02] ** 2).mean()) + 1e-9) * 0.13
         intro._put(voice, y, v["t"], 1.0)
-    mix = voice + mixer.duck(bed.astype(np.float32), voice.astype(np.float32), depth_db=9.0) + mixer.duck(fx.astype(np.float32), voice.astype(np.float32), depth_db=5.0)
+    mix = voice + mixer.duck(0.55 * bed.astype(np.float32), voice.astype(np.float32), depth_db=9.0) + mixer.duck(0.8 * fx.astype(np.float32), voice.astype(np.float32), depth_db=10.0)
     m = int(0.35 * S.SR); mix[-m:] *= np.linspace(1, 0, m)
     sf.write(work / "raw.wav", mix / max(1.0, np.abs(mix).max() / 0.98), S.SR, subtype="FLOAT")
     print(json.dumps(mixer.master_for_aac(work / "raw.wav", work / "short.wav")))
