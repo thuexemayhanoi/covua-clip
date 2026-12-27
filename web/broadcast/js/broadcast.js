@@ -490,7 +490,7 @@ function playerBlock(g, side, meta, toMove, lost, pos) {
   if (toMove) { g.strokeStyle = th.accent; g.lineWidth = 3; roundRect(g, x, y, w, h, 9); g.stroke(); }
   const r1 = y + (side === 'b' ? 33 : h - 33), r2 = y + (side === 'b' ? h - 34 : 34);
   const tag = side === 'w' ? 'TRẮNG' : 'ĐEN';
-  g.font = 'bold 23px Inter'; const tw = g.measureText(tag).width + 24;
+  g.font = `bold ${S.L.phone === 2 ? 31 : 23}px Inter`; const tw = g.measureText(tag).width + 24;
   g.fillStyle = side === 'w' ? '#f4ecd8' : '#141014'; roundRect(g, x + 14, r1 - 20, tw, 40, 7); g.fill();
   g.strokeStyle = th.accent; g.lineWidth = 1.5; roundRect(g, x + 14, r1 - 20, tw, 40, 7); g.stroke();
   g.fillStyle = side === 'w' ? '#1a140c' : '#f4ecd8'; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -576,12 +576,14 @@ function dongPhuTo(giai, l2) {
   const [noi, ...con] = dongPhu(giai, l2).split(' · '), [tp, ...nuoc] = noi.split(', ');
   return [nuoc.length && giai.includes(tp) ? nuoc.join(', ') : noi, ...con].join(' · ');
 }
+// L.phone = 2 (WCL081): dòng địa điểm quá dài thì bỏ tên nước để chữ không co nhỏ; nhãn TRẮNG/ĐEN cạnh tên to hơn
+const dongPhuVua = (g, d, w) => { g.font = '700 42px Inter'; return g.measureText(d).width > w * 1.25 ? d.replace(/, [^,·]+(?= ·|$)/, '') : d; };
 function eventBlock(g, x, y, w) {
   const { th, bc } = S;
   if (S.L.phone) {
     g.textAlign = 'left'; g.textBaseline = 'top'; y -= 8; g.fillStyle = th.text;
     for (const d of wrapWords(g, bc.meta.event, w, '800 42px Inter', 2)) { fitText(g, d, x, y, w, 42, 'Inter', '800'); y += 47; }
-    g.fillStyle = th.accent; fitText(g, dongPhuTo(bc.meta.event, bc.meta.line2 || ''), x, y, w, 42, 'Inter', '700'); return y + 49;
+    g.fillStyle = th.accent; const dp = dongPhuTo(bc.meta.event, bc.meta.line2 || ''); fitText(g, S.L.phone === 2 ? dongPhuVua(g, dp, w) : dp, x, y, w, 42, 'Inter', '700'); return y + 49;
   }
   g.textAlign = 'left'; g.textBaseline = 'top';
   if (S.L.names) {   // V3.2: tên giải to, tối đa hai dòng, thay cho dòng tên loạt phim nhỏ
