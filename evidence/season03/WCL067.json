@@ -1,7 +1,7 @@
 {
  "ep": "WCL067",
  "game": "CAP2010_KARSON",
- "status": "RENDERED",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:16:13Z",
@@ -109,9 +109,50 @@
   },
   "qa": {
    "started_utc": "2026-12-27T00:20:40Z",
-   "done": false
+   "finished_utc": "2026-12-27T00:58:00Z",
+   "wall_s": 2239.2,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.03,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL067_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 7.5,
+     "combat": 7,
+     "camera": 7.5,
+     "lighting": 7.5,
+     "match_info": 8,
+     "composition": 8,
+     "mobile": 7,
+     "commentary": 7.5,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 7.5,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T00:58:00Z",
+   "finished_utc": "2026-12-27T01:29:40Z",
+   "wall_s": 1900.4,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL067",
+    "duration_s": 1763.37,
+    "files": 16,
+    "master_sha256": "6c27ab42fcebb322bd01c3f165d1009c59bdd8fb6068ff7cb7cd0c7fed899482",
+    "chapters": 11,
+    "seo_title": "Karpov vs Nguyễn Ngọc Trường Sơn 2010: Phòng thủ Slav và các thời khắc quyết định"
+   }
   }
  },
  "created_utc": "2026-12-26T09:16:13Z",
- "updated_utc": "2026-12-27T00:20:40Z"
+ "updated_utc": "2026-12-27T01:29:40Z",
+ "copyright": "PENDING_MARK"
 }
