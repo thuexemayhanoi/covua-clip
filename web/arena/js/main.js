@@ -172,6 +172,15 @@ function canCanh(t, chinh) {
   return c;
 }
 
+// Máy riêng cho Short dọc (plan.mayRieng = [{t, pos, tgt, fov}]): nhìn gần quân thép, đi êm giữa các mốc. Video dài không bật.
+function datMayRieng(t) {
+  const { camera, H, fx, view } = S, M = S.ep.mayRieng, i = Math.max(0, M.findLastIndex((m) => t >= m.t)), a = M[i], b = M[i + 1] || a;
+  const k = a === b ? 0 : clamp((t - a.t) / (b.t - a.t)), u = k * k * (3 - 2 * k), giua = (x, y) => x.map((v, j) => v + (y[j] - v) * u);
+  camera.position.set(...giua(a.pos, b.pos)); camera.fov = a.fov + (b.fov - a.fov) * u; camera.near = 0.1;
+  camera.lookAt(new THREE.Vector3(...giua(a.tgt, b.tgt))); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
+  fx.setScale(H, camera.fov); if (view.bui) view.bui.visible = false; if (view.sao) view.sao.quaternion.copy(camera.quaternion);
+}
+
 window.renderAt = function (t, quality = 0.9) {
   const { renderer, scene, camera, director, env, board, fx, choreo, hud } = S;
   env.update(t);
@@ -186,7 +195,8 @@ window.renderAt = function (t, quality = 0.9) {
   else director.apply(s.shot, u, s.t1 - s.t0, s.params || {}, ctx);
   const hidden = S.ep.ghostOccluders && !S.view ? ghostOccluders(s.params || {}) : [];
   const ghosts = hidden.length;
-  if (S.view) board.viewCoords();
+  if (S.view && S.ep.mayRieng) { datMayRieng(t); board.hideCoords(); }
+  else if (S.view) board.viewCoords();
   else if (S.ep.coords === 'near') board.nearCoords(camera.position);
   else if (S.ep.coords === 'none') board.hideCoords();
   renderer.render(scene, camera);
