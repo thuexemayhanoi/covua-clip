@@ -88,6 +88,18 @@ def splice(cu: np.ndarray, moi: np.ndarray, sr: int, cua: list[tuple[float, floa
     return out
 
 
+def level_gap(cu: np.ndarray, moi: np.ndarray, sr: int, cua: list[tuple[float, float]]) -> float:
+    """Độ lệch mức lớn nhất (dB) của hai bản trộn, đo 3 giây ngay trước mỗi câu sửa; câu ở đầu phim thì đo 3 giây ngay sau câu."""
+    db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
+    kq = []
+    for p, q in cua:
+        lat = slice(int((p - 3) * sr), int(p * sr)) if p >= 3 else slice(int(q * sr), int((q + 3) * sr))
+        if min(len(cu[lat]), len(moi[lat])) < sr:
+            raise SystemExit(f"không đủ tiếng để so mức quanh giây {p:.2f}: dừng")
+        kq.append(abs(db(cu[lat]) - db(moi[lat])))
+    return float(max(kq))
+
+
 def version(ep: str) -> tuple[str, int]:
     n = 2
     while (S.DELIV / ep / f"{ep}_FILM_1080p_v{n}.mp4").exists():
@@ -152,9 +164,9 @@ def dung(ep: str, sua: list[dict], workers: int, bang_moi: bool = False) -> None
     if (g := S.WORK / "audio" / f"{ep}.wav").exists():   # bản trộn gốc còn trên máy và đúng là tiếng của phim: dùng nó, khỏi nén hai lần
         x = sf.read(g)[0]; k = min(len(x), len(a)); du = db(x[:k] - a[:k]) - db(a[:k])
         print(f"bản trộn gốc so với phim: phần lệch {du:.0f} dB"); a = x if du < -20 else a
-    lech = [abs(db(a[int((p - 3) * sr):int(p * sr)]) - db(b[int((p - 3) * sr):int(p * sr)])) for p, _ in cua]
-    if max(lech) > 1.0:
-        raise SystemExit(f"bản trộn mới lệch mức với phim cũ {max(lech):.2f} dB ngay trước câu sửa: dừng")
+    lech = level_gap(a, b, sr, cua)
+    if not lech <= 1.0:                       # NaN cũng dừng
+        raise SystemExit(f"bản trộn mới lệch mức với phim cũ {lech:.2f} dB cạnh câu sửa: dừng")
     sf.write(wav, splice(a, b, sr, cua), sr, subtype="PCM_24")
     # hình
     lay = R.render_layer(d / "v3" / "ui.json", "broadcast", S.WORK / "render" / f"{ban}_v3_ui", workers, 240, crf=14)
@@ -162,7 +174,7 @@ def dung(ep: str, sua: list[dict], workers: int, bang_moi: bool = False) -> None
     tam.unlink(missing_ok=True)
     R.composite(Path(lay["video"]), lop / "layer.mp4", ui["layout"]["hole"], wav, d / "subtitles.srt", tam, ui["duration"], preset="faster",
                 draft=True, can=ui.get("can_canh"))
-    print(json.dumps({"level_diff_db": round(max(lech), 2)}))
+    print(json.dumps({"level_diff_db": round(lech, 2)}))
     chot(ep, bang_moi)
 
 
