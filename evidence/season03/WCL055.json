@@ -1,7 +1,7 @@
 {
  "ep": "WCL055",
  "game": "OSLO2022_CARLE",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T13:35:19Z",
@@ -100,9 +100,39 @@
   },
   "qa": {
    "started_utc": "2026-12-27T00:31:28Z",
+   "finished_utc": "2026-12-27T01:23:09Z",
+   "wall_s": 3100.6,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.29,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL055_v3.json",
+    "scores": {
+     "board_2d": 8.2,
+     "characters_3d": 8,
+     "combat": 7.8,
+     "camera": 8.2,
+     "lighting": 8,
+     "match_info": 8,
+     "composition": 8,
+     "mobile": 7.3,
+     "commentary": 7.3,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 8,
+     "editing": 7.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T01:23:09Z",
    "done": false
   }
  },
  "created_utc": "2026-12-26T13:35:19Z",
- "updated_utc": "2026-12-27T00:31:28Z"
+ "updated_utc": "2026-12-27T01:23:09Z"
 }
