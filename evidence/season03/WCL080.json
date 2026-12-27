@@ -1,7 +1,7 @@
 {
  "ep": "WCL080",
  "game": "ZUR1953_EUWGEL",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T19:21:23Z",
@@ -92,9 +92,60 @@
   },
   "render": {
    "started_utc": "2026-12-27T02:58:05Z",
+   "finished_utc": "2026-12-27T03:25:08Z",
+   "wall_s": 1622.6,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL080/WCL080_MASTER_1080p.mp4",
+    "battle_wall_s": 345.4,
+    "ui_wall_s": 821.0,
+    "composite_wall_s": 437.4,
+    "bytes": 392194254,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-27T03:25:08Z",
+   "finished_utc": "2026-12-27T03:48:10Z",
+   "wall_s": 1381.5,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.13,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL080_v3.json",
+    "scores": {
+     "board_2d": 8.0,
+     "characters_3d": 7.5,
+     "combat": 7.5,
+     "camera": 8.0,
+     "lighting": 7.8,
+     "match_info": 8.3,
+     "composition": 8.0,
+     "mobile": 7.3,
+     "commentary": 7.8,
+     "sound": 10.0,
+     "voice": 8.0,
+     "subtitles": 8.4,
+     "history": 10.0,
+     "engine": 7.3,
+     "editing": 8.0
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T03:48:10Z",
    "done": false
   }
  },
  "created_utc": "2026-12-26T19:21:23Z",
- "updated_utc": "2026-12-27T02:58:05Z"
+ "updated_utc": "2026-12-27T03:59:21Z",
+ "errors": [
+  {
+   "utc": "2026-12-27T03:59:21Z",
+   "error": "ApiUnavailable: API error 400: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiRZWRZ2ahZyAZZCVsZbq, path: /v1/messages, type: invalid_request_error)",
+   "trace": "ic/_base_client.py\", line 1472, in _request\n    raise self._make_status_error_from_response(response) from None\nanthropic.BadRequestError: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiRZWRZ2ahZyAZZCVsZbq, path: /v1/messages, type: invalid_request_error)\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1023, in run_ep\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 166, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1023, in <lambda>\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n                                               ~~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 831, in deliver\n    s = seo(ep, ch, dur)\n  File \"/home/user/covua-clip/season01/run.py\", line 629, in seo\n    data, r = cc.ask_json(\"seo\", SEO_SYSTEM, \"FACTS:\\n\" + json.dumps(facts, ensure_ascii=False, indent=1), SEO_SCHEMA,\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          max_tokens=6000, effort=\"low\", label=f\"seo:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 242, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 212, in ask\n    raise ApiUnavailable(f\"API error {e.status_code}: {e.message}\") from e\ncommentary.claude_client.ApiUnavailable: API error 400: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiRZWRZ2ahZyAZZCVsZbq, path: /v1/messages, type: invalid_request_error)\n"
+  }
+ ]
 }
