@@ -1,7 +1,7 @@
 {
  "ep": "WCL098",
  "game": "WIJK2013_AROANA",
- "status": "FIXING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T10:07:08Z",
@@ -100,10 +100,54 @@
     "bytes": 312932264,
     "draft_unmarked": true
    }
+  },
+  "qa": {
+   "started_utc": "2026-12-27T07:38:43Z",
+   "finished_utc": "2026-12-27T07:50:19Z",
+   "wall_s": 696.0,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.22,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL098_v3.json",
+    "scores": {
+     "board_2d": 8.34,
+     "characters_3d": 7.36,
+     "combat": 7.44,
+     "camera": 7.68,
+     "lighting": 7.76,
+     "match_info": 8.36,
+     "composition": 8.08,
+     "mobile": 7.1,
+     "commentary": 7.5,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8.2,
+     "history": 10.0,
+     "engine": 8.14,
+     "editing": 7.8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T07:57:01Z",
+   "finished_utc": "2026-12-27T07:57:03Z",
+   "wall_s": 2.1,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL098",
+    "duration_s": 929.51,
+    "files": 15,
+    "master_sha256": "a339fcf520460e379b9c7cb14d86d6705c0b87fab75ec3ca5a558cdc2787f472",
+    "chapters": 7,
+    "seo_title": "Aronian – Anand 2013: Ván cờ để đời ở Wijk aan Zee"
+   }
   }
  },
  "created_utc": "2026-12-26T10:07:08Z",
- "updated_utc": "2026-12-27T06:59:15Z",
+ "updated_utc": "2026-12-27T07:57:03Z",
  "audio_fixes": [
   {
    "utc": "2026-12-27T06:59:15Z",
@@ -123,5 +167,13 @@
     }
    ]
   }
- ]
+ ],
+ "errors": [
+  {
+   "utc": "2026-12-27T07:56:30Z",
+   "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/4acf4bb6a18e93b9",
+   "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1026, in run_ep\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 166, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1026, in <lambda>\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n                                               ~~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 831, in deliver\n    s = seo(ep, ch, dur)\n  File \"/home/user/covua-clip/season01/run.py\", line 629, in seo\n    data, r = cc.ask_json(\"seo\", SEO_SYSTEM, \"FACTS:\\n\" + json.dumps(facts, ensure_ascii=False, indent=1), SEO_SCHEMA,\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          max_tokens=6000, effort=\"low\", label=f\"seo:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 280, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 219, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 181, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/4acf4bb6a18e93b9\n"
+  }
+ ],
+ "copyright": "PENDING_MARK"
 }
