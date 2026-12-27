@@ -1,7 +1,7 @@
 {
  "ep": "WCL077",
  "game": "HIST_EVERGREEN",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T10:07:56Z",
@@ -84,9 +84,64 @@
   },
   "render": {
    "started_utc": "2026-12-27T03:36:14Z",
-   "done": false
+   "finished_utc": "2026-12-27T04:58:40Z",
+   "wall_s": 4946.5,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL077/WCL077_MASTER_1080p.mp4",
+    "battle_wall_s": 3806.2,
+    "ui_wall_s": 669.5,
+    "composite_wall_s": 358.5,
+    "bytes": 323489454,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-27T04:58:40Z",
+   "finished_utc": "2026-12-27T05:17:19Z",
+   "wall_s": 1118.9,
+   "done": true,
+   "result": {
+    "verdict": "INCOMPLETE",
+    "mean": null,
+    "failed": [],
+    "unchecked": [
+     "board_2d",
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "match_info",
+     "composition",
+     "mobile",
+     "commentary",
+     "subtitles",
+     "engine",
+     "editing",
+     "mean"
+    ],
+    "report": "evidence/qa/WCL077_v3.json",
+    "scores": {
+     "board_2d": null,
+     "characters_3d": null,
+     "combat": null,
+     "camera": null,
+     "lighting": null,
+     "match_info": null,
+     "composition": null,
+     "mobile": null,
+     "commentary": null,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": null,
+     "history": 10.0,
+     "engine": null,
+     "editing": null
+    }
+   }
   }
  },
  "created_utc": "2026-12-26T10:07:56Z",
- "updated_utc": "2026-12-27T03:36:14Z"
+ "updated_utc": "2026-12-27T05:17:19Z",
+ "review_reason": "QA INCOMPLETE: "
 }
