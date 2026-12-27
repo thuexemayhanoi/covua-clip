@@ -23,29 +23,36 @@ from cinematic_engine.v3_render import impact_times, layer_slices
 ROOT = Path(__file__).resolve().parents[1]
 W, H, FPS = 1080, 1920, 30
 BOARD = (1080, 1168)                            # bàn rộng hết chiều ngang màn hình
-BOARD_Y, FADE = 335, 60                         # mép trên của lớp bàn; dải tối phía trên bàn tan dần vào nền
+BOARD_Y, FADE = 435, 60                         # mép trên của lớp bàn; dải tối phía trên bàn tan dần vào nền
 CLASH = (7.8, 16, 11)                           # intro từ giây 7,8: 16 khung nhịp thường tới lúc chạm kiếm, 11 khung chậm một nửa (cảnh kế bắt đầu ở 8,52)
 VANG, TOI = (255, 214, 74), (12, 6, 3)
+# Giao diện YouTube đè lên Short: thanh trên, tên kênh và tiêu đề ở dưới, cột nút bên phải từ khoảng y = 1060 (đo trên app, 10–12/2026).
+# Chữ quan trọng phải nằm trong vùng này; bàn cờ và nền được phép tràn ra.
+SAFE = {"top": 190, "bottom": 1530, "right": 890, "right_from": 1060}
 
 
 def font(size: int, weight: str) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(f"/usr/share/fonts/opentype/inter/Inter-{weight}.otf", size)
 
 
-def text(im: Image.Image, s: str, y: int, size: int, color=VANG, weight: str = "Black", stroke: int = 8) -> None:
+def text(im: Image.Image, s: str, y: int, size: int, color=VANG, weight: str = "Black", stroke: int = 8) -> list[int]:
     d = ImageDraw.Draw(im)
     while d.textlength(s, font=font(size, weight)) > W - 70:
         size -= 2
     d.text((W / 2, y), s, font=font(size, weight), fill=color, anchor="mm", stroke_width=stroke, stroke_fill=(10, 5, 2))
+    return [round(v) for v in d.textbbox((W / 2, y), s, font=font(size, weight), anchor="mm")]
 
 
-def pill(im: Image.Image, s: str, y: int, size: int = 58) -> None:
+def pill(im: Image.Image, s: str, y: int, size: int = 58) -> list[int]:
+    """Phụ đề trong khung; ở nửa dưới màn hình thì hẹp lại để không chui xuống cột nút."""
     d = ImageDraw.Draw(im)
-    while d.textlength(s, font=font(size, "Bold")) > W - 130:
+    rong = 2 * (SAFE["right"] - W // 2) if y + 50 > SAFE["right_from"] else W - 60
+    while d.textlength(s, font=font(size, "Bold")) > rong - 70:
         size -= 2
     w = d.textlength(s, font=font(size, "Bold")) / 2 + 34
     d.rounded_rectangle((W / 2 - w, y - 50, W / 2 + w, y + 50), 22, fill=TOI + (238,), outline=VANG, width=4)
     d.text((W / 2, y), s, font=font(size, "Bold"), fill="white", anchor="mm")
+    return [round(W / 2 - w), y - 50, round(W / 2 + w), y + 50]
 
 
 def shade(im: Image.Image, y0: int, y1: int, k0: float, k1: float) -> None:
@@ -75,6 +82,10 @@ def cuts(sp: dict) -> dict[str, tuple[int, int]]:
 def picture(sp: dict, work: Path, workers: int) -> dict[str, Path]:
     b = json.loads((ROOT / "work" / "episodes" / sp["ep"] / "v3" / "battle.json").read_text())
     b.pop("canCanh", None); b["calmStride"] = 1
+    p = next(q for q in b["plies"] if sp["move"]["from"] <= q["t0"] <= sp["move"]["from"] + 1)
+    if (p["fen_before"], p["san"]) != (sp["fen"], sp["answer"]):
+        raise ValueError(f"kịch bản Short lệch ván: {p['fen_before']} {p['san']}")
+    b["boardView"] |= {"elev": sp.get("elev", b["boardView"]["elev"])}
     cut = cuts(sp); t0 = {"puzzle": sp["puzzle"]["from"], "move": sp["move"]["from"], "end": sp["end"]["from"]}
     t0["close"] = t0["move"] + (cut["close"][0] - cut["move"][0]) / FPS                       # cảnh gần nối đúng nhịp với cảnh bàn
     out = {}
@@ -92,26 +103,29 @@ def picture(sp: dict, work: Path, workers: int) -> dict[str, Path]:
 
 def compose(sp: dict, pic: dict[str, Path], caps: list[dict], wav: Path, work: Path, out: Path) -> None:
     cut = cuts(sp); la = lambda: Image.new("RGBA", (W, H))
-    nen = next(frames(pic["end"], (W, H))).filter(ImageFilter.GaussianBlur(26)).point(lambda v: int(v * 0.55)).convert("RGBA")
-    shade(nen, 0, 420, 0.75, 0.05); shade(nen, 1500, H, 0.0, 0.5); nen = nen.convert("RGB")
+    dau = frames(pic["end"], (W, H)); nen = next(dau).filter(ImageFilter.GaussianBlur(26)).point(lambda v: int(v * 0.55)).convert("RGBA")
+    shade(nen, 0, 520, 0.8, 0.1); shade(nen, 1560, H, 0.0, 0.5); nen = nen.convert("RGB")
+    list(dau)                                   # đọc hết để ffmpeg kết thúc sạch
     mask = np.full((BOARD[1], BOARD[0]), 255, np.uint8); mask[:FADE] = (np.clip((np.arange(FADE) - 14) / (FADE - 14), 0, 1) * 255).astype(np.uint8)[:, None]; mask = Image.fromarray(mask)
-    chu = {}
-    for k, ys in (("puzzle", (125, 290)), ("move", (125, 290)), ("close", (170, 392)), ("end", (180, 345))):
+    chu, vi_tri = {}, []                        # vi_tri: khung của từng dòng chữ quan trọng, để QA đo vùng an toàn
+    for k, ys in (("puzzle", (270,)), ("move", (270,)), ("close", (285, 470)), ("end", (285, 440))):
         a = la()
         if k == "close":
-            shade(a, 0, 560, 0.5, 0.0); shade(a, 1350, H, 0.0, 0.75)
+            shade(a, 0, 640, 0.6, 0.0); shade(a, 1350, H, 0.0, 0.75)
         if k == "end":
-            shade(a, 0, 620, 0.8, 0.2); shade(a, 1250, H, 0.0, 0.8)
+            shade(a, 0, 640, 0.8, 0.1); shade(a, 1250, H, 0.0, 0.8)
         for s, y in zip(sp[k]["title"], ys):
-            text(a, s, y, 165 if k == "close" else 150 if k == "end" else 128)
+            vi_tri.append({"where": k, "text": s, "box": text(a, s, y, {"close": 146, "end": 136}.get(k, 122))})
         if k in ("puzzle", "move"):
-            text(a, sp["foot"], 1700, 46, (226, 205, 150), "Bold", 3)
+            text(a, sp["foot"], 1685, 46, (226, 205, 150), "Bold", 3)
         chu[k] = a
-    ten = la(); text(ten, "CỜ VUA 3D", 1420, 160, stroke=9)
+    ten = la(); vi_tri.append({"where": "clash", "text": "CỜ VUA 3D", "box": text(ten, "CỜ VUA 3D", 1380, 122, stroke=9)})
     bia = Image.open(ROOT / sp["end"]["image"]).convert("RGB"); bia = bia.resize((1000, round(bia.height * 1000 / bia.width)), Image.LANCZOS)
-    the = la(); ImageDraw.Draw(the).rounded_rectangle((32, 1022, 1048, 1038 + bia.height), 18, fill=VANG); the.paste(bia, (40, 1030)); pill(the, sp["end"]["hook"], 1105 + bia.height, 54)
+    the = la(); ImageDraw.Draw(the).rounded_rectangle((32, 872, 1048, 888 + bia.height), 18, fill=VANG); the.paste(bia, (40, 880))
+    vi_tri.append({"where": "end", "text": sp["end"]["hook"], "box": pill(the, sp["end"]["hook"], 940 + bia.height)})
     for c in caps:
-        c["im"] = la(); pill(c["im"], c["text"], 1480 if c["t0"] * FPS >= cut["close"][0] else 1580)
+        c["im"] = la(); vi_tri.append({"where": "caption", "text": c["text"], "box": pill(c["im"], c["text"], 1400 if c["t0"] * FPS >= cut["close"][0] else 392)})
+    (work / "layout.json").write_text(json.dumps(vi_tri, ensure_ascii=False, indent=1))
     wr = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(wav),
                            "-map", "0:v", "-map", "1:a", "-vf", "setsar=1,format=yuv420p", *intro.VIDEO, *intro.AUDIO, "-t", str(sp["seconds"]), "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
     n = 0
@@ -188,9 +202,11 @@ def build(sp: dict, out: Path, workers: int) -> None:
         tieng = ex.submit(sound, sp, vo, work)
         pic = picture(sp, work, workers)
         wav = tieng.result()
-    caps = [c for v in vo if v.get("caption", True) for c in caption_chunks(v["text"], v["t"], v["seconds"], max_words=8)]
+    caps = [c for v in vo if v.get("caption", True) for c in caption_chunks(v["text"], v["t"], v["seconds"], max_words=v.get("words", 8))]
     compose(sp, pic, caps, wav, work, out)
-    print(json.dumps({"out": str(out), "captions": [{k: c[k] for k in ("t0", "t1", "text")} for c in caps]}, ensure_ascii=False))
+    caps = [{k: c[k] for k in ("t0", "t1", "text")} for c in caps]
+    (work / "captions.json").write_text(json.dumps(caps, ensure_ascii=False, indent=1))
+    print(json.dumps({"out": str(out), "captions": caps}, ensure_ascii=False))
 
 
 def main() -> None:
