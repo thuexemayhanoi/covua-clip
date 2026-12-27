@@ -1,0 +1,26 @@
+import numpy as np
+import pytest
+
+
+def test_only_the_wrong_line_changes_in_the_captions():
+    from cinematic_engine.produce import caption_chunks
+    from season03.sua_loi import swap_captions
+    a, b = "Vua đen lui về e8. Đây là nước đi duy nhất giữ thế.", "Vua đen bước sang e8. Đây là nước đi duy nhất giữ thế."
+    caps = caption_chunks("Câu trước.", 1.0, 1.5) + caption_chunks(a, 3.0, 3.0) + caption_chunks("Câu sau.", 7.0, 1.0)
+    moi = swap_captions(caps, a, b, 3.0, 3.1)
+    assert moi[0] == caps[0] and moi[-1] == caps[-1] and " ".join(c["text"] for c in moi[1:-1]) == b
+    with pytest.raises(SystemExit): swap_captions(caps, "Câu khác.", b, 3.0, 3.0)
+
+
+def test_sound_outside_the_fixed_line_stays_the_delivered_mix():
+    from season03.sua_loi import splice
+    sr = 1000; cu, moi = np.zeros((10 * sr, 2)), np.ones((10 * sr, 2))
+    x = splice(cu, moi, sr, [(4.0, 6.0)])
+    assert not x[:4 * sr].any() and not x[6 * sr + 1:].any() and (x[4100:5900] == 1).all()
+
+
+def test_take_must_fit_the_old_slot_and_not_clip():
+    from season03.sua_loi import choose
+    ds = [(3.0, 1.0, "vo"), (3.9, 0.6, "dai"), (2.6, 0.7, "ngan"), (2.9, 0.7, "vua")]
+    assert choose(ds, 3.5, 3.0)[2] == "vua"
+    with pytest.raises(SystemExit): choose(ds, 2.0, 3.0)
