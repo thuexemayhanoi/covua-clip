@@ -1,7 +1,7 @@
 {
  "ep": "WCL086",
  "game": "NICE1974_KARUNZ",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:50:10Z",
@@ -89,10 +89,65 @@
    "plan_sig": "a3b4158292f1af38"
   },
   "render": {
-   "started_utc": "2026-12-27T02:08:45Z",
-   "done": false
+   "started_utc": "2026-12-27T02:57:24Z",
+   "finished_utc": "2026-12-27T03:01:52Z",
+   "wall_s": 268.2,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL086/WCL086_MASTER_1080p.mp4",
+    "battle_wall_s": null,
+    "ui_wall_s": null,
+    "composite_wall_s": 246.4,
+    "bytes": 334040385,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-27T03:01:52Z",
+   "finished_utc": "2026-12-27T03:13:45Z",
+   "wall_s": 713.3,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.27,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL086_v3.json",
+    "scores": {
+     "board_2d": 8.5,
+     "characters_3d": 7.5,
+     "combat": 7.5,
+     "camera": 8,
+     "lighting": 8,
+     "match_info": 8.5,
+     "composition": 8,
+     "mobile": 7.5,
+     "commentary": 8,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 8.5,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 7.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T03:13:45Z",
+   "finished_utc": "2026-12-27T03:25:28Z",
+   "wall_s": 702.5,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL086",
+    "duration_s": 910.1,
+    "files": 16,
+    "master_sha256": "900104afdc9faeca80e3383ce50b3dfea07ba276d893db758e9d3dd421a42c62",
+    "chapters": 6,
+    "seo_title": "Karpov đấu Unzicker tại Olympiad Nice 1974: ván cờ C98 và thời khắc quyết định"
+   }
   }
  },
  "created_utc": "2026-12-26T09:50:10Z",
- "updated_utc": "2026-12-27T02:08:45Z"
+ "updated_utc": "2026-12-27T03:25:28Z",
+ "copyright": "PENDING_MARK"
 }
