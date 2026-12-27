@@ -1,7 +1,7 @@
 {
  "ep": "WCL077",
  "game": "HIST_EVERGREEN",
- "status": "REVIEW",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T10:07:56Z",
@@ -97,51 +97,40 @@
    }
   },
   "qa": {
-   "started_utc": "2026-12-27T04:58:40Z",
-   "finished_utc": "2026-12-27T05:17:19Z",
-   "wall_s": 1118.9,
+   "started_utc": "2026-12-27T07:12:57Z",
+   "finished_utc": "2026-12-27T07:18:37Z",
+   "wall_s": 339.7,
    "done": true,
    "result": {
-    "verdict": "INCOMPLETE",
-    "mean": null,
+    "verdict": "PASS",
+    "mean": 8.22,
     "failed": [],
-    "unchecked": [
-     "board_2d",
-     "characters_3d",
-     "combat",
-     "camera",
-     "lighting",
-     "match_info",
-     "composition",
-     "mobile",
-     "commentary",
-     "subtitles",
-     "engine",
-     "editing",
-     "mean"
-    ],
+    "unchecked": [],
     "report": "evidence/qa/WCL077_v3.json",
     "scores": {
-     "board_2d": null,
-     "characters_3d": null,
-     "combat": null,
-     "camera": null,
-     "lighting": null,
-     "match_info": null,
-     "composition": null,
-     "mobile": null,
-     "commentary": null,
+     "board_2d": 8.34,
+     "characters_3d": 7.26,
+     "combat": 7.34,
+     "camera": 7.38,
+     "lighting": 7.76,
+     "match_info": 8.16,
+     "composition": 7.98,
+     "mobile": 7.1,
+     "commentary": 8.0,
      "sound": 10.0,
      "voice": 10.0,
-     "subtitles": null,
+     "subtitles": 8.2,
      "history": 10.0,
-     "engine": null,
-     "editing": null
+     "engine": 7.94,
+     "editing": 7.9
     }
    }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T07:18:37Z",
+   "done": false
   }
  },
  "created_utc": "2026-12-26T10:07:56Z",
- "updated_utc": "2026-12-27T05:17:19Z",
- "review_reason": "QA INCOMPLETE: "
+ "updated_utc": "2026-12-27T07:18:37Z"
 }
