@@ -1,7 +1,7 @@
 {
  "ep": "WCL098",
  "game": "WIJK2013_AROANA",
- "status": "RENDERING",
+ "status": "FIXING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T10:07:08Z",
@@ -89,9 +89,39 @@
   },
   "render": {
    "started_utc": "2026-12-27T05:49:09Z",
-   "done": false
+   "finished_utc": "2026-12-27T06:56:44Z",
+   "wall_s": 4055.3,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL098/WCL098_MASTER_1080p.mp4",
+    "battle_wall_s": 3288.5,
+    "ui_wall_s": 449.9,
+    "composite_wall_s": 219.4,
+    "bytes": 312932264,
+    "draft_unmarked": true
+   }
   }
  },
  "created_utc": "2026-12-26T10:07:08Z",
- "updated_utc": "2026-12-27T05:49:09Z"
+ "updated_utc": "2026-12-27T06:59:15Z",
+ "audio_fixes": [
+  {
+   "utc": "2026-12-27T06:59:15Z",
+   "remix": true,
+   "superseded": "out/WORLD_CHESS_LEGENDS_S03/_superseded/WCL098_r1_audio",
+   "mp4": {
+    "integrated_lufs": -14.3,
+    "lra": 2.2,
+    "true_peak_dbtp": -3.9
+   },
+   "passes": [
+    {
+     "limiter_tp": -2.0,
+     "wav_tp": -2.0,
+     "aac_tp": -3.9,
+     "lufs": -14.3
+    }
+   ]
+  }
+ ]
 }
