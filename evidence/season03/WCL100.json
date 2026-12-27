@@ -1,7 +1,7 @@
 {
  "ep": "WCL100",
  "game": "STP1895_LASPIL",
- "status": "VERIFIED",
+ "status": "RENDERING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-27T05:27:55Z",
@@ -49,9 +49,50 @@
   },
   "script": {
    "started_utc": "2026-12-27T05:27:55Z",
+   "finished_utc": "2026-12-27T05:52:40Z",
+   "wall_s": 1484.6,
+   "done": true,
+   "result": {
+    "duration_s": 962.32,
+    "lines": 181,
+    "words": 2543,
+    "extended": [],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 1,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.2382868,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      23,
+      34,
+      46
+     ],
+     "target_s": 1138.0,
+     "nonspeech_s": 280.2,
+     "target_words": 3847,
+     "planned_s": 962.32
+    },
+    "dropped_lines": 1,
+    "built": {
+     "events": 66,
+     "duration": 962.32,
+     "battle_shots": 1,
+     "arrows": 7
+    }
+   },
+   "lines_sha": "369e150e9ca6e7e0",
+   "plan_sig": "a3b4158292f1af38"
+  },
+  "render": {
+   "started_utc": "2026-12-27T05:52:40Z",
    "done": false
   }
  },
  "created_utc": "2026-12-27T05:27:55Z",
- "updated_utc": "2026-12-27T05:27:55Z"
+ "updated_utc": "2026-12-27T05:52:40Z"
 }

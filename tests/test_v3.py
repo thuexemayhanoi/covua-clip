@@ -467,6 +467,34 @@ def test_every_steel_capture_stands_out_from_its_own_approach():
         assert min(r["rise_db"] for r in rows) >= 9 and all(r["in_sync"] for r in rows), (k, rows)
 
 
+def test_clipping_is_counted_on_the_channels_of_the_film_not_on_a_mono_fold(tmp_path):
+    """WCL085: two channels at 0.69 and 0.745 fold to 1.017 in ffmpeg's float mono; the film itself has no clipped sample."""
+    import numpy as np
+    import soundfile as sf
+    from quality_control import audio_v3 as A
+    t = np.arange(A.SR) / A.SR
+    for peak, clean in ((0.75, True), (1.0, False)):
+        x = peak * np.sin(2 * np.pi * 440 * t)
+        sf.write(tmp_path / "x.wav", np.stack([x, x], 1), A.SR, subtype="FLOAT")
+        assert (A.clipped_samples(tmp_path / "x.wav") == 0) == clean
+    assert np.abs(A.decode(tmp_path / "x.wav")).max() > 1.2               # the fold that gave the false alarm
+
+
+def test_the_queens_first_slash_is_the_steepest_sound_of_her_capture():
+    """WCL085 move 34…Qxc5: her own draw ran into the first clash, and the second slash was measured as the blow (+128 ms)."""
+    import numpy as np
+    from audio import steel
+    from quality_control import audio_v3 as A
+    plies = [{"ply": i + 1, "t0": 2 + 4 * i, "t1": 3.9 + 4 * i, "capture": {"id": "B"},
+              "moves": [{"id": "A", "from": "d4", "to": "e5"}]} for i in range(8)]
+    x = steel.sfx({"duration": 36, "pieces": [{"id": "A", "type": "q"}, {"id": "B", "type": "r"}], "plies": plies})
+    x = x / max(1.0, np.abs(x).max()) + np.random.default_rng(1).standard_normal(len(x)) * 0.004
+    d = np.diff(A._db(A.rms_frames(A.band(x.astype("float32"), 3000, 9000, steel.SR), 240, 480)))
+    for p in plies:
+        i = round(steel.impact_time(p, steel.ATTACK_IMPACT["q"]) / 0.005)
+        assert d[i - 8:i + 8].max() - d[i + 12:i + 30].max() >= 5, p["ply"]          # 2.1 at worst before
+
+
 def test_the_elephant_roar_leaves_the_steel_band_to_the_clash():
     """WCL079 move 28…Bxg4: the brass of the trumpet covered the clash (5.0 dB of rise in the mix, QA needs 6)."""
     import numpy as np
