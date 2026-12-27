@@ -254,7 +254,7 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - WCL051 đạt QA 8,2/10, thấp nhất 7,5 (`evidence/qa/WCL051_v3.json`; hai vòng trước không đạt, giữ ở `_r1`, `_r2`). Phim đã gửi trong phiên gốc, gói SEO ở `seo/season03/WCL051/`. Chưa đóng dấu CVW1 (`PENDING_MARK`).
 - `season03/PILOT_PASS` đã có: phiên gốc dựng WCL052–056, năm nhóm dựng phần của mình và gửi phim trong phiên của nhóm (chủ repo chọn cách này).
 
-### Mùa 3, 27/12/2026 03:21 UTC: 27/50 tập đạt (WCL051, 052, 053, 054, 055, 056, 057, 058, 059, 060, 061, 062, 063, 064, 065, 066, 067, 068, 069, 070, 071, 073, 074, 075, 076, 078, 083); bộ quân và cảnh đánh mới đã được chủ repo đồng ý lúc 16:49 UTC
+### Mùa 3, 27/12/2026 05:27 UTC: 31/50 tập đạt (WCL051, 052, 053, 054, 055, 056, 057, 058, 059, 060, 061, 062, 063, 064, 065, 066, 067, 068, 069, 070, 071, 072, 073, 074, 075, 076, 078, 079, 080, 083, 086); bộ quân và cảnh đánh mới đã được chủ repo đồng ý lúc 16:49 UTC
 
 - Đạt QA và đã giao ở phiên của từng nhóm: WCL051 (8,2), WCL057 (8,13), WCL058 (8,03), WCL060 (8,23), WCL061 (8,0). Bốn tập sau có cảnh đánh đúng 7,0, sát ngưỡng.
 - Trượt ở bản cũ, phải dựng lại: WCL052 (cảnh đánh 6,6), WCL059 (6,5), WCL053 (cảnh đánh 6,5 và điện thoại 6,5), WCL063 (cảnh đánh 6,5 và tiếng Vua ăn quân; phần tiếng đã sửa ở 1d0167a).
@@ -272,6 +272,13 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - Ảnh bìa có chữ "NƯỚC N ..." nay chiếu đúng thế trước nước N (trước đó lấy khoảnh khắc nghĩ đầu tiên: WCL052 và WCL070 sai). Đã làm lại ảnh WCL052; nhóm D đã làm lại ảnh WCL070 và sửa hai hashtag sai (WCL070, WCL065), 23:12 UTC.
 - **WCL076 đạt (nhóm E, 23:28 UTC, chấm lần đầu):** trung bình 8,27, thấp nhất là cảnh đánh 7,2.
 - **Tiếng voi rống (`audio/steel.py`, `_roar`):** WCL079 trượt cổng `av_sync` vì ở nước 28…Bxg4 tiếng rống lấn tiếng thép (nổi 5,0 dB, cần 6). Phần chói trên 2,8 kHz của tiếng rống nay được hạ bằng bộ lọc dốc; độ to giữ nguyên (chênh 0,2 dB). Đo trên phần tiếng động của WCL055, 056: 7 pha Tượng ăn quân nổi thêm 8–10 dB. Chỉ đổi tiếng, không đổi hình; phim đã giao giữ nguyên.
+- **API bị chặn từ khoảng 03:59 UTC (đã thử lại 04:11 ở phiên gốc, cùng lỗi 400):** hạn mức chi tiêu đặt trong tài khoản API đã hết, tự mở lại 01/01/2027 00:00 UTC, hoặc khi chủ repo nâng. Đây không phải `API_BUDGET_USD` (phiên gốc còn khoảng 1,97 USD). Dựng hình, giọng và các cổng đo máy vẫn chạy; chấm bằng giám khảo thì chờ, không thay bằng cách khác, không ghi PASS. Tập đã PASS mà thiếu SEO: viết `<TẬP>_SEO.json` trong phiên từ dữ kiện đã xác minh, ghi rõ nguồn.
+- **WCL079 đạt (nhóm C):** 7,97. Điểm hình lấy từ bộ nhớ đệm đúng yêu cầu cũ (hình không đổi), cổng tiếng đo lại trên phim mới. SEO viết trong phiên.
+- **Dựng xong, chờ API để chấm:** WCL077 (A), 084 (C), 088 (B), 097 (gốc).
+- **WCL097 (phiên gốc):** dựng xong; lượt đo đầu trượt `av_sync` ở nước 28…Bxe5 (5,4 dB) vì tiếng được trộn từ đầu buổi dựng, trước bản sửa voi rống. Đã trộn lại (05:13 UTC): 24/24 pha đạt, thấp nhất 8,2 dB, nước 28…Bxe5 lên 12,7 dB; hình giữ nguyên, chờ API để chấm. `v3_render.run` nay trộn tiếng sau khi vẽ xong hình.
+- **WCL080 đạt (nhóm D):** 8,13, chấm trước khi bị chặn.
+- **WCL072 đạt (nhóm A):** 7,97. Lỗi lọt vào phim đã giao: câu X051 ở nước 18 nói Tượng g3 sắp ăn Tốt f5, nhưng Tượng g3 đi ô đen, f5 là ô trắng. Chờ chủ repo quyết có làm bản `_v2` không (cùng WCL065).
+- **WCL086 đạt (nhóm E):** 8,27, chấm lần đầu.
 - **WCL083 đạt (nhóm B):** trung bình 7,9; quân 3D và engine vừa đúng 7.
 - **WCL056 đạt (phiên gốc):** trung bình 8,3, mọi mục từ 7,5; đã giao 02:50 UTC, ảnh bìa theo nước 25.Re7+. Lần đo đầu trượt cổng nhịp kể (`WCL056_r1_v3.json`): hai câu mang nhãn câu đố/đáp án ở nước 29.Ra7, nước không phải lúc đố. `produce.py` vốn xếp chúng như câu thường; `gate_pacing` nay đo theo đúng cách đó (có test, vẫn bắt lỗi khi câu nói trước lúc quân chạm ô). Phim và điểm giám khảo giữ nguyên, lấy từ bộ nhớ đệm.
 - **WCL055 đạt (phiên gốc):** trung bình 8,29, thấp nhất 7,3 (điện thoại, lời bình); đã giao 01:50 UTC. Ảnh bìa làm lại theo nước 39.Qe4+ (chữ "nước đi quyết định" không có số nước nên máy lấy nước 18). **WCL067 đạt (nhóm A):** trung bình 8,03; cảnh đánh và điện thoại vừa đúng 7; một câu hơi sai còn lại: "Mã d7 trở về f6" (Mã này chưa từng ở f6).
