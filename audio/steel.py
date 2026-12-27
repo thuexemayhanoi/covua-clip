@@ -172,6 +172,14 @@ def _before_blow(cry: np.ndarray, start: float, hit: float) -> np.ndarray:
     return x * np.clip(1 - (t - (hit - 0.3)) / 0.25, 0.12, 1)
 
 
+def _roar(x: np.ndarray) -> np.ndarray:
+    """The trumpet with its brass over 2.8 kHz held 18 dB down by a steep zero-phase filter. That band is where steel rings: the
+    clash rose only 5.0 dB in the mix (WCL079 move 28…Bxg4, needs 6). The gentle filter of _before_blow leaks there, so lowering
+    its top changes nothing; the roar keeps its loudness."""
+    low = S.signal.sosfiltfilt(S.signal.butter(4, 2800, btype="low", fs=SR, output="sos"), x)
+    return low + 0.12 * (x - low)
+
+
 def _put(out: np.ndarray, x: np.ndarray, t: float, gain: float) -> None:
     i = int(round(t * SR))
     if i < 0:
@@ -221,7 +229,7 @@ def sfx(ep: dict, impact_at: dict[int, float] | None = None) -> np.ndarray:
                         _put(out, S.hoof(seed + int(q * 100)), q, g)
                     _put(out, sword(seed), hit, 0.8)
                 elif k == "b":
-                    _put(out, _before_blow(trumpet(seed), hit - 1.2, hit), hit - 1.2, 0.78)
+                    _put(out, _before_blow(_roar(trumpet(seed)), hit - 1.2, hit), hit - 1.2, 0.78)
                     _put(out, sword(seed, 1.2), hit, 0.75)
                 elif k == "r":
                     _put(out, wheels(b - a + 0.25, seed), a, 0.6)

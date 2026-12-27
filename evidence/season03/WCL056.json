@@ -1,7 +1,7 @@
 {
  "ep": "WCL056",
  "game": "WIJK1999_KASTOP",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T14:50:33Z",
@@ -92,9 +92,64 @@
   },
   "render": {
    "started_utc": "2026-12-27T02:07:53Z",
-   "done": false
+   "finished_utc": "2026-12-27T02:25:04Z",
+   "wall_s": 1030.9,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL056/WCL056_MASTER_1080p.mp4",
+    "battle_wall_s": 782.6,
+    "ui_wall_s": null,
+    "composite_wall_s": 243.2,
+    "bytes": 340271116,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-27T02:40:59Z",
+   "finished_utc": "2026-12-27T02:42:25Z",
+   "wall_s": 86.3,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.3,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL056_v3.json",
+    "scores": {
+     "board_2d": 8.5,
+     "characters_3d": 7.5,
+     "combat": 7.5,
+     "camera": 8,
+     "lighting": 8,
+     "match_info": 8.5,
+     "composition": 8,
+     "mobile": 7.5,
+     "commentary": 8,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 8,
+     "editing": 8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T02:42:25Z",
+   "finished_utc": "2026-12-27T02:48:47Z",
+   "wall_s": 381.3,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL056",
+    "duration_s": 1095.79,
+    "files": 17,
+    "master_sha256": "3d6a3c40a45044d1b692509511cc08612ba0e10d2ee04b0f1c5ee0eadd7685aa",
+    "chapters": 9,
+    "seo_title": "Kasparov vs Topalov 1999: Đòn thí Xe và ván cờ bất tử tại Wijk aan Zee"
+   }
   }
  },
  "created_utc": "2026-12-26T14:50:33Z",
- "updated_utc": "2026-12-27T02:07:53Z"
+ "updated_utc": "2026-12-27T02:48:47Z",
+ "copyright": "PENDING_MARK"
 }

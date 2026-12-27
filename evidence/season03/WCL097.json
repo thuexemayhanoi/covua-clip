@@ -1,0 +1,101 @@
+{
+ "ep": "WCL097",
+ "game": "LIN1998_TOPSHI",
+ "status": "RENDERING",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-27T02:50:24Z",
+   "finished_utc": "2026-12-27T02:50:24Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "71f8bdc29bd4dd4ef33d703abeccc8935dec9d3ff1da4a61f518acb95574520c",
+    "moves_sha256": "67073b3345890ed253b7d1e16b1595ce5f00437b8dc75b962a9edc1f5a57c787",
+    "plies": 106,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/events/Linares1998.pgn",
+    "cross_checks": [
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/ChessNostalgia.com/1997-1998_part_02.pgn",
+      "status": "identical",
+      "common_plies": 106
+     },
+     {
+      "source": "https://github.com/rozim/ChessData/blob/HEAD/Npollock/GrandQj_part_05.pgn",
+      "status": "identical",
+      "common_plies": 106
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "8/4B3/6p1/8/p2p3P/1k5P/5K2/8 w - - 6 54",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 750.6
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-27T02:50:24Z",
+   "finished_utc": "2026-12-27T02:55:23Z",
+   "wall_s": 298.9,
+   "done": true,
+   "result": {
+    "duration_s": 1211.892,
+    "lines": 226,
+    "words": 2829,
+    "extended": [],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 0,
+    "script_source": {
+     "model": "claude-opus-5-5",
+     "cost_usd": 0.3711508,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      11,
+      52,
+      66,
+      86,
+      94,
+      104
+     ],
+     "target_s": 1608.0,
+     "nonspeech_s": 462.1,
+     "target_words": 5140,
+     "planned_s": 1211.892
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 106,
+     "duration": 1211.892,
+     "battle_shots": 1,
+     "arrows": 13
+    }
+   },
+   "lines_sha": "dfc3f779d2ab25de",
+   "plan_sig": "a3b4158292f1af38"
+  },
+  "render": {
+   "started_utc": "2026-12-27T02:55:34Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-27T02:50:24Z",
+ "updated_utc": "2026-12-27T02:55:34Z"
+}
