@@ -135,17 +135,28 @@
    }
   },
   "deliver": {
-   "started_utc": "2026-12-27T07:15:18Z",
-   "done": false
+   "started_utc": "2026-12-27T07:35:40Z",
+   "finished_utc": "2026-12-27T07:35:42Z",
+   "wall_s": 2.2,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL091",
+    "duration_s": 947.27,
+    "files": 15,
+    "master_sha256": "5daa604b22fe500dd3112a77834adb8808553c4d7d43457b3c4d835c0feb69c7",
+    "chapters": 8,
+    "seo_title": "Capablanca đấu Marshall, New York 1918: đòn tấn công Marshall lần đầu xuất trận"
+   }
   }
  },
  "created_utc": "2026-12-26T09:56:03Z",
- "updated_utc": "2026-12-27T07:23:19Z",
+ "updated_utc": "2026-12-27T07:35:42Z",
  "errors": [
   {
    "utc": "2026-12-27T07:23:19Z",
    "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/e13bf0983c4daa79",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1026, in run_ep\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 166, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1026, in <lambda>\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n                                               ~~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 831, in deliver\n    s = seo(ep, ch, dur)\n  File \"/home/user/covua-clip/season01/run.py\", line 629, in seo\n    data, r = cc.ask_json(\"seo\", SEO_SYSTEM, \"FACTS:\\n\" + json.dumps(facts, ensure_ascii=False, indent=1), SEO_SCHEMA,\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          max_tokens=6000, effort=\"low\", label=f\"seo:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 280, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 219, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 181, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/e13bf0983c4daa79\n"
   }
- ]
+ ],
+ "copyright": "PENDING_MARK"
 }
