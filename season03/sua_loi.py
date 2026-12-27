@@ -128,6 +128,18 @@ def version(ep: str) -> tuple[str, int]:
     return f"{ep}_v{n}", n
 
 
+def kiem_som(ban: str, game: str) -> None:
+    """Hai cổng QA chỉ cần kịch bản và mốc thời gian (nhịp nghỉ 1–3 giây, lời bình đúng dữ kiện), chạy trước khi dựng cho khỏi mất công."""
+    from quality_control import qa_v3
+    d = S.WORK / "episodes" / ban
+    cong = {"pacing": qa_v3.gate_pacing(ban),
+            "commentary": qa_v3.gate_commentary(ban, load(d / "v3" / "timeline.json"), load(S.ROOT / "evidence" / "analysis" / f"{game}.json"))}
+    hong = {k: {x: y for x, y in v.items() if isinstance(y, list) and y and x not in ("edits", "duration_window_s")} for k, v in cong.items() if v["pass"] is False}
+    if hong:
+        raise SystemExit(f"{ban} trượt trước khi dựng (chạy lại với --lam-lai sau khi sửa câu): {json.dumps(hong, ensure_ascii=False)[:900]}")
+    print("cổng kiểm sớm:", {k: v["pass"] for k, v in cong.items()})
+
+
 def dung(ep: str, sua: list[dict], workers: int, bang_moi: bool = False, lam_lai: bool = False) -> None:
     ban, n = version(ep)
     goc, d = S.WORK / "episodes" / ep, S.WORK / "episodes" / ban
@@ -180,6 +192,7 @@ def dung(ep: str, sua: list[dict], workers: int, bang_moi: bool = False, lam_lai
     link = S.WORK / "render" / f"{ban}_v3_battle"
     if not link.exists():
         link.symlink_to(lop, target_is_directory=True)
+    kiem_som(ban, S.config(ep)["game"])
     # tiếng
     from audio import mixer
     wav = S.WORK / "audio" / f"{ban}.wav"
