@@ -1,7 +1,7 @@
 {
  "ep": "WCL090",
  "game": "STP1914_LASCAP",
- "status": "REVIEW",
+ "status": "RENDERING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T20:15:13Z",
@@ -90,67 +90,11 @@
    "plan_sig": "a3b4158292f1af38"
   },
   "render": {
-   "started_utc": "2026-12-27T05:34:32Z",
-   "finished_utc": "2026-12-27T06:48:08Z",
-   "wall_s": 4415.8,
-   "done": true,
-   "result": {
-    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL090/WCL090_MASTER_1080p.mp4",
-    "battle_wall_s": 3454.7,
-    "ui_wall_s": 598.2,
-    "composite_wall_s": 255.2,
-    "bytes": 308963508,
-    "draft_unmarked": true
-   }
-  },
-  "qa": {
-   "started_utc": "2026-12-27T06:48:08Z",
-   "finished_utc": "2026-12-27T07:00:31Z",
-   "wall_s": 743.6,
-   "done": true,
-   "result": {
-    "verdict": "FAIL",
-    "mean": null,
-    "failed": [
-     "voice"
-    ],
-    "unchecked": [
-     "board_2d",
-     "characters_3d",
-     "combat",
-     "camera",
-     "lighting",
-     "match_info",
-     "composition",
-     "mobile",
-     "commentary",
-     "subtitles",
-     "engine",
-     "editing",
-     "mean"
-    ],
-    "report": "evidence/qa/WCL090_v3.json",
-    "scores": {
-     "board_2d": null,
-     "characters_3d": null,
-     "combat": null,
-     "camera": null,
-     "lighting": null,
-     "match_info": null,
-     "composition": null,
-     "mobile": null,
-     "commentary": null,
-     "sound": 10.0,
-     "voice": 6.5,
-     "subtitles": null,
-     "history": 10.0,
-     "engine": null,
-     "editing": null
-    }
-   }
+   "started_utc": "2026-12-27T07:25:00Z",
+   "done": false
   }
  },
  "created_utc": "2026-12-26T20:15:13Z",
- "updated_utc": "2026-12-27T07:00:31Z",
+ "updated_utc": "2026-12-27T07:25:00Z",
  "review_reason": "QA FAIL: voice 6.5"
 }
