@@ -100,12 +100,52 @@
    }
   },
   "qa": {
-   "started_utc": "2026-12-27T03:41:36Z",
-   "done": false
+   "started_utc": "2026-12-27T04:11:39Z",
+   "finished_utc": "2026-12-27T05:04:23Z",
+   "wall_s": 3163.3,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 7.97,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL079_v3.json",
+    "scores": {
+     "board_2d": 8,
+     "characters_3d": 7,
+     "combat": 7,
+     "camera": 8,
+     "lighting": 7.5,
+     "match_info": 8,
+     "composition": 7.5,
+     "mobile": 7,
+     "commentary": 7.5,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 7.5,
+     "history": 10.0,
+     "engine": 8,
+     "editing": 7.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T05:18:33Z",
+   "finished_utc": "2026-12-27T05:26:20Z",
+   "wall_s": 466.9,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_S03/WCL079",
+    "duration_s": 1152.19,
+    "files": 16,
+    "master_sha256": "3b44fb38872183a9915b09a78bf0d246476f7dc589258626ea58fff4fb16d02d",
+    "chapters": 10,
+    "seo_title": "Hou Yifan vs Borya Ider, Gibraltar 2017: Cú thí Mã ở nước 15 và trung cuộc dữ dội"
+   }
   }
  },
  "created_utc": "2026-12-26T09:48:18Z",
- "updated_utc": "2026-12-27T03:41:36Z",
+ "updated_utc": "2026-12-27T05:26:20Z",
  "review_reason": "QA FAIL: sound 9.25",
  "audio_fixes": [
   {
@@ -126,5 +166,13 @@
     }
    ]
   }
- ]
+ ],
+ "errors": [
+  {
+   "utc": "2026-12-27T05:17:47Z",
+   "error": "ApiUnavailable: API error 400: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiRfVLz7VDCmiR4TFac7j, path: /v1/messages, type: invalid_request_error)",
+   "trace": "ic/_base_client.py\", line 1472, in _request\n    raise self._make_status_error_from_response(response) from None\nanthropic.BadRequestError: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiRfVLz7VDCmiR4TFac7j, path: /v1/messages, type: invalid_request_error)\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1023, in run_ep\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 166, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1023, in <lambda>\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n                                               ~~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 831, in deliver\n    s = seo(ep, ch, dur)\n  File \"/home/user/covua-clip/season01/run.py\", line 629, in seo\n    data, r = cc.ask_json(\"seo\", SEO_SYSTEM, \"FACTS:\\n\" + json.dumps(facts, ensure_ascii=False, indent=1), SEO_SCHEMA,\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          max_tokens=6000, effort=\"low\", label=f\"seo:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 242, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 212, in ask\n    raise ApiUnavailable(f\"API error {e.status_code}: {e.message}\") from e\ncommentary.claude_client.ApiUnavailable: API error 400: 400 You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiRfVLz7VDCmiR4TFac7j, path: /v1/messages, type: invalid_request_error)\n"
+  }
+ ],
+ "copyright": "PENDING_MARK"
 }

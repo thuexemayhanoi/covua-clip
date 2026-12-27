@@ -859,11 +859,11 @@
    "pass": true,
    "integrated_lufs": -14.2,
    "lra_lu": 2.6,
-   "true_peak_dbtp": -3.3,
+   "true_peak_dbtp": -3.4,
    "lra": 2.6
   },
   "av_sync": {
-   "pass": false,
+   "pass": true,
    "lead_ms_max": 40,
    "lag_ms_max": 60,
    "rule": "EBU R37",
@@ -935,10 +935,10 @@
     {
      "ply": 56,
      "t": 600.104,
-     "found": false,
-     "rise_db": 5.0,
+     "found": true,
+     "rise_db": 14.1,
      "offset_ms": -4.0,
-     "in_sync": false
+     "in_sync": true
     },
     {
      "ply": 60,
@@ -952,7 +952,7 @@
      "ply": 61,
      "t": 661.742,
      "found": true,
-     "rise_db": 28.7,
+     "rise_db": 28.6,
      "offset_ms": -7.0,
      "in_sync": true
     },
@@ -984,7 +984,7 @@
      "ply": 87,
      "t": 894.255,
      "found": true,
-     "rise_db": 15.9,
+     "rise_db": 15.8,
      "offset_ms": -5.0,
      "in_sync": true
     },
@@ -992,7 +992,7 @@
      "ply": 90,
      "t": 940.634,
      "found": true,
-     "rise_db": 12.4,
+     "rise_db": 12.1,
      "offset_ms": -4.0,
      "in_sync": true
     },
@@ -1008,7 +1008,7 @@
      "ply": 98,
      "t": 1033.765,
      "found": true,
-     "rise_db": 35.2,
+     "rise_db": 35.4,
      "offset_ms": -5.0,
      "in_sync": true
     },
@@ -1016,7 +1016,7 @@
      "ply": 101,
      "t": 1069.556,
      "found": true,
-     "rise_db": 14.1,
+     "rise_db": 14.2,
      "offset_ms": -6.0,
      "in_sync": true
     }
@@ -1038,7 +1038,7 @@
    "loudness": {
     "integrated_lufs": -14.2,
     "lra_lu": 2.6,
-    "true_peak_dbtp": -3.3,
+    "true_peak_dbtp": -3.4,
     "pass": true,
     "lra": 2.6
    },
@@ -1110,10 +1110,10 @@
     {
      "ply": 56,
      "t": 600.104,
-     "found": false,
-     "rise_db": 5.0,
+     "found": true,
+     "rise_db": 14.1,
      "offset_ms": -4.0,
-     "in_sync": false
+     "in_sync": true
     },
     {
      "ply": 60,
@@ -1127,7 +1127,7 @@
      "ply": 61,
      "t": 661.742,
      "found": true,
-     "rise_db": 28.7,
+     "rise_db": 28.6,
      "offset_ms": -7.0,
      "in_sync": true
     },
@@ -1159,7 +1159,7 @@
      "ply": 87,
      "t": 894.255,
      "found": true,
-     "rise_db": 15.9,
+     "rise_db": 15.8,
      "offset_ms": -5.0,
      "in_sync": true
     },
@@ -1167,7 +1167,7 @@
      "ply": 90,
      "t": 940.634,
      "found": true,
-     "rise_db": 12.4,
+     "rise_db": 12.1,
      "offset_ms": -4.0,
      "in_sync": true
     },
@@ -1183,7 +1183,7 @@
      "ply": 98,
      "t": 1033.765,
      "found": true,
-     "rise_db": 35.2,
+     "rise_db": 35.4,
      "offset_ms": -5.0,
      "in_sync": true
     },
@@ -1191,7 +1191,7 @@
      "ply": 101,
      "t": 1069.556,
      "found": true,
-     "rise_db": 14.1,
+     "rise_db": 14.2,
      "offset_ms": -6.0,
      "in_sync": true
     }
@@ -1207,13 +1207,11 @@
     "ducking_db": 10.9,
     "music_audible_pct": 100.0
    },
-   "score": 9.25,
-   "penalties": [
-    "capture SFX not found at plies [56]: -0.75"
-   ],
+   "score": 10.0,
+   "penalties": [],
    "gates": {
     "loudness": true,
-    "sfx_sync": false,
+    "sfx_sync": true,
     "no_clipping": true
    }
   },
@@ -2088,8 +2086,8 @@
      "t": 632.104,
      "ref": "Engine cũng thích Tốt c ăn d6, với ý đồ đẩy Tốt f4 phá trung tâm Đen.",
      "rate": 3.79,
-     "asr": "Engine cũng thích tốt C&D6 với ý đồ đầy tốt F4 phá trung tâm đen.",
-     "accuracy": 0.895
+     "asr": "Engine cũng thích tốt CAND6 với ý đồ đầy tốt F4 phá trung tâm đen.",
+     "accuracy": 0.737
     },
     {
      "id": "L110",
@@ -2152,15 +2150,15 @@
      "t": 681.934,
      "ref": "Vua Đen tránh sang h7, an toàn sau hàng Tốt.",
      "rate": 3.68,
-     "asr": "Vua đen tránh xa H7, an toàn sau hàng tốt.",
-     "accuracy": 0.909
+     "asr": "Vua đèn tránh xa H7, an toàn sau hàng tốt.",
+     "accuracy": 0.818
     },
     {
      "id": "L118",
      "t": 688.325,
      "ref": "Hậu vào d5 bị chấm thiếu chính xác. Cán cân nghiêng về phía Đen, khoảng một tốt rưỡi.",
      "rate": 3.95,
-     "asr": "Hậu vào D5 bị chấm thiếu chính xác, cán cân nghiêng về phía đen khoảng một tốt rưỡi.",
+     "asr": "Hậu vào D năm bị chấm thiếu chính xác, cán cân nghiêng về phía đen khoảng một tốt rưỡi.",
      "accuracy": 1.0
     },
     {
@@ -2200,8 +2198,8 @@
      "t": 724.477,
      "ref": "Tốt h4 tiến tiếp. Mũi giáo Đen càng lúc càng gần.",
      "rate": 3.44,
-     "asr": "Tốt hát 4 tiếng tiếp, mũi ráo đen càng đúc càng gần.",
-     "accuracy": 0.75
+     "asr": "Tốt hát 4 tiến tiếp, mũi ráo đen càng đúc càng gần.",
+     "accuracy": 0.833
     },
     {
      "id": "L124",
@@ -2344,8 +2342,8 @@
      "t": 820.941,
      "ref": "Máy muốn Tốt a cứ tiến lên a4, vì Trắng không dễ gì chặn được nó.",
      "rate": 4.0,
-     "asr": "Máy muốn top A cứ tiến lên A4 vì trắng không dễ gì chặn được nó.",
-     "accuracy": 0.941
+     "asr": "Máy muốn tốt A cứ tiến lên A4 vì trắng không dễ gì chặn được nó.",
+     "accuracy": 1.0
     },
     {
      "id": "L142",
@@ -2376,8 +2374,8 @@
      "t": 842.215,
      "ref": "Đen sẽ ăn lại Xe kèm chiếu và đưa Tượng lên f4, nhưng Trắng vẫn còn chống đỡ được.",
      "rate": 4.03,
-     "asr": "Đèn sẽ ăn lại xe kèm chiếu và đưa tượng lên F4, nhưng trắng vẫn còn chống đỡ được.",
-     "accuracy": 0.95
+     "asr": "Đen sẽ ăn lại xe kèm chiếu và đưa tượng lên F4, nhưng trắng vẫn còn chống đỡ được.",
+     "accuracy": 1.0
     },
     {
      "id": "L146",
@@ -2400,7 +2398,7 @@
      "t": 857.415,
      "ref": "Tốt h dồn Vua Trắng vào góc bàn cờ.",
      "rate": 3.88,
-     "asr": "Tốt hát rồn vua trắng vào góc bàn cờ.",
+     "asr": "Tốt hát ruồn vua trắng vào góc bàn cờ.",
      "accuracy": 0.889
     },
     {
@@ -2528,8 +2526,8 @@
      "t": 941.434,
      "ref": "Mã h2 ăn Xe f1. Chiến xa Trắng gục ngã.",
      "rate": 3.47,
-     "asr": "Má hát 2 ăn xe F1, chiến xa trắng cục ngã.",
-     "accuracy": 0.833
+     "asr": "Má hát 2 an xe F1, chiến xa trắng cục ngã.",
+     "accuracy": 0.75
     },
     {
      "id": "L165",
@@ -2616,8 +2614,8 @@
      "t": 1005.235,
      "ref": "Hậu chiếu tiếp ở h7.",
      "rate": 3.29,
-     "asr": "Hậu chứ tiếp ở H7",
-     "accuracy": 0.833
+     "asr": "Hồ chứa tiếp ở H7",
+     "accuracy": 0.667
     },
     {
      "id": "L176",
@@ -2728,8 +2726,8 @@
      "t": 1089.586,
      "ref": "Vua Đen về g4. Trắng không còn cách nào cứu vãn.",
      "rate": 3.82,
-     "asr": "Vua đen về G4, trắng không còn cách nào cứu ván.",
-     "accuracy": 0.917
+     "asr": "Vua đen về G4, trắng không còn cách nào cứu vãn.",
+     "accuracy": 1.0
     },
     {
      "id": "L190",
@@ -2744,8 +2742,8 @@
      "t": 1099.736,
      "ref": "Một ván cờ kéo dài 52 nước, với những cú đổi quân dữ dội ở trung cuộc.",
      "rate": 4.17,
-     "asr": "một phán cờ kéo dài 52 nước với những cú đổi quân dữ dội ở Trung Quốc.",
-     "accuracy": 0.882
+     "asr": "một ván cờ kéo dài 52 nước với những cú đổi quân dữ dội ở Trung Quốc.",
+     "accuracy": 0.941
     },
     {
      "id": "L192",
@@ -2776,8 +2774,8 @@
      "t": 1120.816,
      "ref": "Bài học thứ ba: quân địch đã xâm nhập như Mã f3 cần được loại bỏ ngay khi có thể.",
      "rate": 4.46,
-     "asr": "Bài học thứ 3, quân địch đã xâm nhập nhưng mã F3 cần được loại bỏ ngay khi có thể.",
-     "accuracy": 0.952
+     "asr": "Bài học thứ 3, quân địch đã xâm nhập nhưng mà F3 cần được loại bỏ ngay khi có thể.",
+     "accuracy": 0.905
     },
     {
      "id": "L196",
@@ -2814,7 +2812,7 @@
    ],
    "overlaps": [],
    "asr_accuracy_median": 0.933,
-   "asr_accuracy_mean": 0.917,
+   "asr_accuracy_mean": 0.916,
    "lines_below_half": [],
    "voice_to_bed_db_median": 13.8,
    "voice_to_bed_db_p10": 1.3,
@@ -2831,7 +2829,7 @@
  },
  "judge": {
   "summary": "Gói phát sóng đầy đủ thành phần và nhìn chung chính xác về cờ: bàn 2D có tọa độ và highlight, máy 3D đứng yên thấy trọn bàn, panel Stockfish có số, độ sâu, xác suất và nhãn, các khung think không lộ nước sắp đi. Tuy vậy vẫn dưới chuẩn broadcast hàng đầu ở bốn điểm. Thứ nhất, quân 3D Tốt và Tượng Đen khó phân biệt, đòn đánh yếu lực và sai vị trí ô. Thứ hai, có bóng đổ lạ và thép đen phẳng. Thứ ba, chữ nhỏ ở 480p, phụ đề fade tương phản thấp và lệch với lời TTS ở khung impact. Thứ tư, lời bình lặp công thức và có chỗ mâu thuẫn ô (h6). Mức hiện tại gần ngưỡng phát hành nhưng cần sửa các điểm trên.",
-  "cost_usd": 0.20534239999999998,
+  "cost_usd": 0.0,
   "model": "claude-opus-5-5",
   "frames": [
    {
@@ -3038,18 +3036,16 @@
   },
   "sound": {
    "name": "Sound Design",
-   "score": 9.25,
+   "score": 10.0,
    "score_source": "rubric_measured_audio",
    "gates": {
     "loudness": true,
-    "av_sync": false,
+    "av_sync": true,
     "no_clipping": true
    },
-   "issues": [
-    "capture SFX not found at plies [56]: -0.75"
-   ],
+   "issues": [],
    "min": 7.0,
-   "pass": false
+   "pass": true
   },
   "voice": {
    "name": "Vietnamese Voice",
@@ -3125,17 +3121,15 @@
    "pass": true
   }
  },
- "mean": 7.92,
- "failed": [
-  "sound"
- ],
+ "mean": 7.97,
+ "failed": [],
  "unchecked": [],
- "verdict": "FAIL",
+ "verdict": "PASS",
  "profiles": {
   "basic": {
    "profile": "basic",
    "label": "V3 BASIC PRODUCTION (chủ repo duyệt 2026-12-17)",
-   "mean": 7.92,
+   "mean": 7.97,
    "mean_min": 7.5,
    "minimums": {
     "board_2d": 8.0,
@@ -3164,7 +3158,7 @@
     "composition": true,
     "mobile": true,
     "commentary": true,
-    "sound": false,
+    "sound": true,
     "voice": true,
     "subtitles": false,
     "history": true,
@@ -3172,7 +3166,6 @@
     "editing": true
    },
    "failed": [
-    "sound",
     "subtitles"
    ],
    "unchecked": [],
@@ -3181,7 +3174,7 @@
   "broadcast": {
    "profile": "broadcast",
    "label": "Mục tiêu phát sóng 8,5 (để dành cho V4)",
-   "mean": 7.92,
+   "mean": 7.97,
    "mean_min": null,
    "minimums": {
     "board_2d": 8.5,
@@ -3210,7 +3203,7 @@
     "composition": false,
     "mobile": false,
     "commentary": false,
-    "sound": false,
+    "sound": true,
     "voice": true,
     "subtitles": false,
     "history": true,
@@ -3227,7 +3220,6 @@
     "composition",
     "mobile",
     "commentary",
-    "sound",
     "subtitles",
     "engine",
     "editing"
@@ -3238,7 +3230,7 @@
   "production_season_01": {
    "profile": "production_season_01",
    "label": "PRODUCTION_SEASON_01 — Huyền Thoại Kỳ Đài Thế Giới (chủ repo đặt 2026-12-18)",
-   "mean": 7.92,
+   "mean": 7.97,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 8.0,
@@ -3267,7 +3259,7 @@
     "composition": true,
     "mobile": true,
     "commentary": true,
-    "sound": false,
+    "sound": true,
     "voice": true,
     "subtitles": false,
     "history": true,
@@ -3275,7 +3267,6 @@
     "editing": true
    },
    "failed": [
-    "sound",
     "subtitles"
    ],
    "unchecked": [],
@@ -3284,7 +3275,7 @@
   "production_season_02": {
    "profile": "production_season_02",
    "label": "PRODUCTION_SEASON_02 — Huyền Thoại Kỳ Đài Thế Giới, 1 ván 1 video 20-60 phút (chủ kênh đặt 2026-12-19)",
-   "mean": 7.92,
+   "mean": 7.97,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 8.0,
@@ -3313,7 +3304,7 @@
     "composition": true,
     "mobile": true,
     "commentary": true,
-    "sound": false,
+    "sound": true,
     "voice": true,
     "subtitles": false,
     "history": true,
@@ -3321,7 +3312,6 @@
     "editing": true
    },
    "failed": [
-    "sound",
     "subtitles"
    ],
    "unchecked": [],
@@ -3330,7 +3320,7 @@
   "production_season_03": {
    "profile": "production_season_03",
    "label": "Season 03: mọi hạng mục từ 7 trở lên (chủ repo, 25/12/2026)",
-   "mean": 7.92,
+   "mean": 7.97,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 7.0,
@@ -3359,18 +3349,16 @@
     "composition": true,
     "mobile": true,
     "commentary": true,
-    "sound": false,
+    "sound": true,
     "voice": true,
     "subtitles": true,
     "history": true,
     "engine": true,
     "editing": true
    },
-   "failed": [
-    "sound"
-   ],
+   "failed": [],
    "unchecked": [],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   }
  },
  "copyright": {
