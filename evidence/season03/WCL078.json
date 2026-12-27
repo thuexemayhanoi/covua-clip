@@ -1,7 +1,7 @@
 {
  "ep": "WCL078",
  "game": "STP1896_PILLAS",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-26T09:38:26Z",
@@ -91,9 +91,53 @@
   },
   "render": {
    "started_utc": "2026-12-26T22:58:32Z",
+   "finished_utc": "2026-12-27T00:36:12Z",
+   "wall_s": 5860.4,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_S03/WCL078/WCL078_MASTER_1080p.mp4",
+    "battle_wall_s": 4575.6,
+    "ui_wall_s": 736.6,
+    "composite_wall_s": 405.2,
+    "bytes": 335530084,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-27T00:36:12Z",
+   "finished_utc": "2026-12-27T00:55:12Z",
+   "wall_s": 1139.4,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.12,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/WCL078_v3.json",
+    "scores": {
+     "board_2d": 8.3,
+     "characters_3d": 7,
+     "combat": 7,
+     "camera": 7.5,
+     "lighting": 7.5,
+     "match_info": 8.5,
+     "composition": 7.5,
+     "mobile": 7,
+     "commentary": 8,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": 8,
+     "history": 10.0,
+     "engine": 7.5,
+     "editing": 8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-27T00:55:12Z",
    "done": false
   }
  },
  "created_utc": "2026-12-26T09:38:26Z",
- "updated_utc": "2026-12-26T22:58:32Z"
+ "updated_utc": "2026-12-27T00:55:12Z"
 }
