@@ -65,3 +65,20 @@ def test_season_plan_switches_on_the_large_column_and_the_framed_close_up(tmp_pa
     assert json.loads((tmp_path / "battle.json").read_text())["boardView"] == {"set": "steel", "chien": 2, "elev": 71}
     assert R.plan_for("QL02")["elev"] == 66 and R.plan_for("QL02")["phone"] == 2
     assert R.plan_sig("QL04") != sig and R.short_site("Trực tuyến (chess24)") == "chess24" and R.short_site("Oslo, Na Uy") == "Oslo, Na Uy"
+
+
+def test_composite_accepts_portrait_windows(tmp_path):
+    """The final overlay step reads windows with and without the portrait mark (a real, tiny ffmpeg run)."""
+    import subprocess
+    from cinematic_engine import v3_render as R
+    ui, battle, out = tmp_path / "ui.mp4", tmp_path / "battle.mp4", tmp_path / "out.mp4"
+    for f, colour, size in ((ui, "black", "320x180"), (battle, "white", "160x140")):
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", f"color={colour}:s={size}:r=30:d=3", str(f)], check=True)
+    can = {"rect": [240, 100, 60, 40], "cua": [[0.2, 0.8], [1.5, 2.5, 1]]}
+    R.composite(ui, battle, [40, 0, 160, 100], None, None, out, 3.0, preset="ultrafast", draft=True, can=can)
+
+    def luma(t):
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(t), "-i", str(out), "-frames:v", "1", "-vf", "crop=20:20:260:110",
+                              "-f", "rawvideo", "-pix_fmt", "gray", "-"], check=True, capture_output=True).stdout
+        return sum(raw) / len(raw)
+    assert luma(0.5) > 200 and luma(2.0) > 200 and luma(1.1) < 40

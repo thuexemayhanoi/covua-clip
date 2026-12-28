@@ -111,7 +111,7 @@ def composite(ui: Path, battle: Path, hole: list[int], audio: Path | None, srt: 
     graph = f"[1:v]scale={w}:{h}:flags=lanczos,setsar=1[b];[0:v][b]overlay={x}:{y}:eof_action=repeat,format=yuv420p[v]"
     if can and can["cua"]:      # the close-up strip under the 3D panel goes into the right column while a capture plays
         cx, cy, cw, ch = can["rect"]
-        on = "+".join(f"between(t,{a - 0.002:.3f},{b + 0.002:.3f})" for a, b in can["cua"])
+        on = "+".join(f"between(t,{a - 0.002:.3f},{b + 0.002:.3f})" for a, b, *_ in can["cua"])
         graph = (f"[1:v]setsar=1,split[s1][s2];[s1]crop={w}:{h}:0:0[b];[s2]crop={cw}:{ch}:0:{h}[c];[0:v][b]overlay={x}:{y}:eof_action=repeat[m];"
                  f"[m][c]overlay={cx}:{cy}:eof_action=repeat:enable='{on}',format=yuv420p[v]")
     cmd += ["-filter_complex", graph, "-map", "[v]"]
