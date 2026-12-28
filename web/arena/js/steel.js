@@ -350,11 +350,12 @@ const SLOTS = ['primary', 'cape', 'mane', 'trim', 'slit', 'glow'];
 // thép rèn: vết búa nhỏ trên mặt giáp, tính từ toạ độ gốc của quân nên không trôi khi quân cử động
 function ren(m) {
   m.userData.nong = { value: new THREE.Vector4(0, 0.5, 0.2, 0) };   // chỗ trúng đòn nóng đỏ: x, y, z gốc và độ nóng (0 = nguội)
+  m.userData.vai = { value: 0 };   // 1 = vải nhung có nếp gấp (áo Vua, Hậu ở cảnh đánh bản 2)
   m.onBeforeCompile = (s) => {
-    s.uniforms.uNong = m.userData.nong; s.uniforms.uVien = (m.userData.vien ||= { value: new THREE.Color(0, 0, 0) });
+    s.uniforms.uNong = m.userData.nong; s.uniforms.uVai = m.userData.vai; s.uniforms.uVien = (m.userData.vien ||= { value: new THREE.Color(0, 0, 0) });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vGoc;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvGoc = position;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vGoc; uniform vec4 uNong; uniform vec3 uVien;')
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 d = vGoc - uNong.xyz; float h = uNong.w * min(1.0, 1.35 * exp(-dot(d, d) * 48.0)); diffuseColor.rgb *= 1.0 - 0.92 * min(1.0, h); totalEmissiveRadiance += vec3(1.25, 0.24, 0.02) * h + vec3(0.6, 0.55, 0.2) * h * h * h * h; float w = 1.0 - abs(dot(normalize(normal), normalize(vViewPosition))); totalEmissiveRadiance += uVien * w * w * w; }')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vGoc; uniform vec4 uNong; uniform vec3 uVien; uniform float uVai;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ float nep = 0.5 + 0.5 * sin(atan(vGoc.x, vGoc.z) * 19.0 + 1.6 * sin(vGoc.y * 6.0)); float to = uVai * (0.62 * nep * nep - 0.12); diffuseColor.rgb *= 1.0 - to; totalEmissiveRadiance *= 1.0 - max(0.0, to); }\n{ vec3 d = vGoc - uNong.xyz; float h = uNong.w * min(1.0, 1.35 * exp(-dot(d, d) * 48.0)); diffuseColor.rgb *= 1.0 - 0.92 * min(1.0, h); totalEmissiveRadiance += vec3(1.25, 0.24, 0.02) * h + vec3(0.6, 0.55, 0.2) * h * h * h * h; float w = 1.0 - abs(dot(normalize(normal), normalize(vViewPosition))); totalEmissiveRadiance += uVien * w * w * w; }')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n{ vec3 q = vGoc * 74.0; q += 1.3 * sin(q.yzx * 0.43); normal = normalize(normal + 0.034 * vec3(sin(q.x + 1.7 * cos(q.y)), sin(q.y + 1.9 * cos(q.z)), sin(q.z + 1.5 * cos(q.x)))); }');
   };
   m.customProgramCacheKey = () => 'thep-ren';

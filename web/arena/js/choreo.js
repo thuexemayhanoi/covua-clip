@@ -33,8 +33,8 @@ const VICTIM_GONE = 0.85;   // victim opacity reaches 0 (fraction of the capture
 
 // Hit-stop: both warriors freeze for HS seconds at the moment of impact, then catch up over CU seconds, so the
 // blow reads as a heavy contact while every later key (dissolve, occupy, square change) keeps its original time.
-const HS = 0.09, CU = 0.18;
-export function hitStop(t, ti) {
+const CU = 0.18;
+export function hitStop(t, ti, HS = 0.09) {
   if (t < ti) return t;
   if (t < ti + HS) return ti;
   if (t < ti + HS + CU) return ti + (t - ti - HS) * (HS + CU) / CU;
@@ -45,13 +45,13 @@ export function hitStop(t, ti) {
 // swings out to the side instead, where neither it nor the falling victim meets another piece, and where the two stand
 // side by side for the camera. Pure function of the position, so every render of a move is the same.
 const GOC_DANH = [0, 12, -12, 24, -24, 36, -36, 48, -48, 60, -60, 72, -72].map((g) => g * Math.PI / 180);
-export function theDanh(A, V, reach, khac, nhay = false) {
+export function theDanh(A, V, reach, khac, nhay = false, canh = 0.9) {
   const d = V.clone().sub(A).setY(0).normalize(), P0 = V.clone().addScaledVector(d, -Math.min(reach, V.distanceTo(A)));
   const cham = (x, z, r) => khac.reduce((s, q) => s + Math.max(0, r - Math.hypot(x - q.x, z - q.z)), 0);
   let tot = null;
   for (const g of GOC_DANH) {
     const h = d.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), g), P = V.clone().addScaledVector(h, -reach);
-    let c = 14 * cham(P.x, P.z, 0.84) + 0.45 * Math.abs(g) - 0.9 * Math.abs(h.x) - 0.25 * h.z;   // and rather with its face to the camera
+    let c = 14 * cham(P.x, P.z, 0.84) + 0.45 * Math.abs(g) - canh * Math.abs(h.x) - 0.25 * h.z;   // and rather with its face to the camera
     for (const s of [0.5, 0.9, 1.3]) c += 1.1 * cham(V.x + h.x * s, V.z + h.z * s, 0.8);           // where the victim falls
     for (const [q, m] of [[P, 3.75], [V.clone().addScaledVector(h, 0.8), 3.95]]) c += 9 * Math.max(0, Math.abs(q.x) - m, Math.abs(q.z) - m);                              // cả hai quân ở trong khung hình
     if (!nhay) for (const s of [0.6, 0.75, 0.9]) { const q = duongDanh(A, P0, P, s); c += 2 * cham(q.x, q.z, 0.8); }
@@ -142,9 +142,9 @@ export class Choreographer {
           this._push(mv.id, a);
           if (this.chars[mv.id].thep) {
             const khac = ep.pieces.filter((p) => p.id !== mv.id && p.id !== P.capture.id && this.lifetimes[p.id].gone > P.t0 && this.lifetimes[p.id].born <= P.t0).map((p) => sqToVec(this.squareAt(p.id, P.t0)));
-            a.pair = { ...a.pair, reach: a.pair.reach * (this.chien2 ? 1.28 : 1.4) };   // hai quân to lên lúc giao đấu nên đứng xa nhau hơn một chút
-            a.the = theDanh(sqToVec(mv.from), sqToVec(P.capture.square), a.pair.reach, khac, type === 'n');
-            const ng = huongNga(sqToVec(P.capture.square), a.the.dir, khac, victim.type); a.the.nga = ng.h; a.the.gocNga = ng.goc; a.the.xa = ng.xa;
+            a.pair = { ...a.pair, reach: a.pair.reach * (this.chien2 ? { p: 1.62, b: 1.3, n: 1.3, r: 1.3 }[type] ?? 1.6 : 1.4) };   // hai quân to lên lúc giao đấu nên đứng xa nhau hơn một chút
+            a.the = theDanh(sqToVec(mv.from), sqToVec(P.capture.square), a.pair.reach, khac, type === 'n', this.chien2 ? 1.8 : 0.9);
+            const ng = huongNga(sqToVec(P.capture.square), a.the.dir, khac, victim.type); a.the.nga = ng.h; a.the.gocNga = ng.goc; a.the.xa = this.chien2 ? Math.min(ng.xa, 0.66) : ng.xa;
             this.giaoDau.push({ a: mv.id, v: P.capture.id, t0: a.t0, t1: a.t1, V: sqToVec(P.capture.square), P: new THREE.Vector3(a.the.P.x, 0, a.the.P.z), N: sqToVec(P.capture.square).addScaledVector(ng.h, ng.xa + 0.35) });
           }
           const tImpact = a.t0 + (a.t1 - a.t0) * (ATTACK_WIN[0] + (ATTACK_WIN[1] - ATTACK_WIN[0]) * clipOf(this.chars[mv.id], 'attack').impact);
@@ -220,7 +220,7 @@ export class Choreographer {
     for (const a of this.actions[id]) if (t >= a.t0 && t <= a.t1) act = a;
     // lingering hold actions (alert / yield / victory) are active across their window
     // hit-stop holds the attacker on its blow; the victim is not frozen: its recoil starts on the impact frame
-    if (act) pose = this._evalAction(ch, act, act.tImpact !== undefined && act.kind !== 'victim' ? hitStop(t, act.tImpact) : t, st, pose, t);
+    if (act) pose = this._evalAction(ch, act, act.tImpact !== undefined && act.kind !== 'victim' ? hitStop(t, act.tImpact, this.chien2 ? 0.2 : 0.09) : t, st, pose, t);
     st.pose = pose;
     return st;
   }
@@ -291,9 +291,9 @@ export class Choreographer {
       const dir = V.clone().sub(A); const dist = dir.length(); dir.normalize();
       const reach = a.pair.reach;
       // bộ quân thép: trúng đòn là lao luôn vào ô của nạn nhân (QA WCL060: "đứng ô bên cạnh mà vung", hai quân dính nhau)
-      const vao = ch.type === 'p' ? 0.05 : 0.4;   // Tốt đâm từ xa: mũi kiếm tới, người đứng lại, không đè lên nạn nhân
+      const vao = this.chien2 ? 0 : ch.type === 'p' ? 0.05 : 0.4;   // Tốt đâm từ xa: mũi kiếm tới, người đứng lại, không đè lên nạn nhân
       const P = a.the ? a.the.P.clone().lerp(V.clone().addScaledVector(a.the.dir, -LAO), vao * easeOut(seg(tThat, a.tImpact, a.tImpact + 0.16)) + (1 - vao) * smooth(seg(tThat, a.tImpact + 0.3, a.tImpact + 0.6))) : dist > reach ? V.clone().addScaledVector(dir, -reach) : A.clone();
-      const face0 = yawTo(V.x - A.x, V.z - A.z), faceV = a.the ? yawTo(a.the.dir.x, a.the.dir.z) + 0.75 * a.the.gocNga * smooth(seg(tThat, a.tImpact, a.tImpact + 0.16)) : face0;   // vừa chém vừa xoay theo nạn nhân
+      const face0 = yawTo(V.x - A.x, V.z - A.z), faceV = a.the ? yawTo(a.the.dir.x, a.the.dir.z) + (this.chien2 ? 0 : 0.75) * a.the.gocNga * smooth(seg(tThat, a.tImpact, a.tImpact + 0.16)) : face0;   // vừa chém vừa xoay theo nạn nhân
       const atk = clipOf(ch, 'attack');
       if (u < 0.1) {             // 1 anticipation: face the target
         st.pos = A; st.yaw = lerpAngle(base, face0, smooth(u / 0.1));
@@ -339,11 +339,12 @@ export class Choreographer {
       // the hit reads on screen within a few frames: snapped back from the blow (lean in 0.06 s), thrown back and
       // lifted off its feet a little, arms flung (react clip at full weight), then the defeat (QA V3 lần 7: "không
       // thấy nạn nhân phản ứng" at impact + 0.15 s)
-      const kb = a.the ? a.the.xa * easeOut(seg(t, tI, tI + 0.19)) : 2.6 * a.pair.knock * easeOut(seg(t, tI, tI + 0.32));
+      const kb = this.chien2 && a.the ? a.the.xa * (0.2 * easeOut(seg(t, tI, tI + 0.1)) + 0.8 * smooth(seg(t, tI + 0.26, tI + 0.62)))   // bản 2: trúng đòn còn đứng tại ô, gập người rồi mới ngã
+        : a.the ? a.the.xa * easeOut(seg(t, tI, tI + 0.19)) : 2.6 * a.pair.knock * easeOut(seg(t, tI, tI + 0.32));
       const leanMax = (a.the ? 0.12 : 0.58) * a.pair.react;
       st.lean = leanMax * easeOut(seg(t, tI, tI + (a.the ? 0.12 : 0.06)));
       if (t < rEnd) {
-        st.pos = V.clone().addScaledVector(away, kb); st.pos.y = (a.the ? 0.24 : 0.09) * Math.sin(Math.PI * seg(t, tI, tI + 0.3));
+        st.pos = V.clone().addScaledVector(away, kb); st.pos.y = (this.chien2 ? 0 : a.the ? 0.24 : 0.09) * Math.sin(Math.PI * seg(t, tI, tI + 0.3));
         return blendPose(idlePose, samplePose(react, (0.25 + 0.75 * seg(t, tI, rEnd)) * react.duration * 0.6), 1);
       }
       const tGone = a.t0 + D * VICTIM_GONE;   // fully faded before the attacker steps onto the square
@@ -383,9 +384,9 @@ export class Choreographer {
   batNguoi(id, ch, t) {
     for (const a of this.actions[id]) {
       if (a.kind !== 'victim' || t < a.tImpact || t > a.t1) continue;
-      const s = t - a.tImpact, bat = smooth(seg(s, 0, 0.08)), lac = Math.sin(15 * s) * Math.exp(-5.5 * s), ben = hashStr(id) % 2 ? 1 : -1, B = ch.bones;
-      (B.spine || B.chest)?.rotateX(-0.42 * bat); B.chest?.rotateY(ben * (0.5 * bat + 0.25 * lac));
-      B.head?.rotateX(-0.5 * bat - 0.4 * lac); B.head?.rotateZ(ben * (0.32 * bat + 0.3 * lac));
+      const s = t - a.tImpact, bat = smooth(seg(s, 0, 0.07)) * (1 - 0.75 * smooth(seg(s, 0.3, 0.75))), lac = Math.sin(15 * s) * Math.exp(-5.5 * s), ben = hashStr(id) % 2 ? 1 : -1, B = ch.bones;
+      (B.spine || B.chest)?.rotateX(-0.34 * bat); B.chest?.rotateY(ben * (0.45 * bat + 0.2 * lac));
+      B.head?.rotateX(-0.3 * bat - 0.35 * lac); B.head?.rotateZ(ben * (0.32 * bat + 0.3 * lac));
       B['upperarm.L']?.rotateZ(0.7 * bat + 0.4 * lac); B['upperarm.R']?.rotateZ(-0.7 * bat - 0.4 * lac);
     }
   }

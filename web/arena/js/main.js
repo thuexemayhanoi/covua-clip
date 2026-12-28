@@ -105,7 +105,7 @@ function datMayVua(f, cam, C, t, k) {
   const { choreo, view, camera } = S, nho = (S.mayVua ||= new Map());
   if (!nho.has(f)) {
     const tI = choreo.actions[f.a].find((a) => a.kind === 'attack' && a.t0 === f.t0).tImpact;
-    const mau = [0, 0.1, 0.18, 0.28].map((d) => { choreo.apply(tI + d); view.frame(camera, tI + d, choreo); return [diemThan(f.a), diemThan(f.v)]; });
+    const mau = (S.view.giap ? [0, 0.1, 0.2, 0.5] : [0, 0.1, 0.18, 0.28]).map((d) => { choreo.apply(tI + d); view.frame(camera, tI + d, choreo); return [diemThan(f.a), diemThan(f.v)]; });
     choreo.apply(t); view.frame(camera, t, choreo);
     const moi = mau.flat(2), hop = new THREE.Box3().setFromPoints(moi), giua = hop.getCenter(new THREE.Vector3());
     const tg = Math.tan(cam.fov * Math.PI / 360), le = 0.95, q = new THREE.Vector3();
