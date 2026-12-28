@@ -48,7 +48,8 @@ _S = {"S01": {"dir": "season01", "legends": "chess_database/world_championship/l
       "QL": {"dir": "hub_quang_liem", "legends": "chess_database/hub_quang_liem/legends.json", "pacing": "season03",
              "qa": "production_season_03", "ui": "3.2", "opening": True, "effort": "low", "world": "steel", "no": 4,
              "matrix": "hub_quang_liem/games.json",
-             "one_pass": True, "plan": {"phone": 2, "vua": True, "chien": 2, "elev": 66}}}[SEASON]      # large right column; the close-up frames both fighters; second version of the fight (QA QL01: combat 6.74, then 6.94)
+             "one_pass": True, "plan": {"phone": 2, "vua": True, "chien": 2, "elev": 71},
+             "plan_ep": {"QL02": {"elev": 66}, "QL03": {"elev": 66}}}}[SEASON]      # large right column; the close-up frames both fighters; second version of the fight (QA QL01: combat 6.74, then 6.94)
 SEL = json.loads((ROOT / _S["dir"] / "selection.json").read_text())
 LEGENDS = {g["id"]: g for g in json.loads((ROOT / _S["legends"]).read_text())["games"]}
 WORK = ROOT / "work"
@@ -298,7 +299,7 @@ def script(ep: str) -> dict:
     (ep_dir / "v3").mkdir(parents=True, exist_ok=True)
     (ep_dir / "v3" / "meta.json").write_text(json.dumps(c["meta"], ensure_ascii=False, indent=1))
     built = B.build(ep_dir, c["game"], c["meta"], theme="v31_jade" if UI_VERSION == "3.2" else "v31_sage", ui_version=UI_VERSION)
-    season_plan(ep_dir / "v3")
+    season_plan(ep_dir / "v3", ep)
     sc = json.loads((ep_dir / "script.json").read_text())
     return {"duration_s": info["duration_s"], "lines": info["lines"], "words": info["words"], "extended": extended,
             "outro_audit_fixes": len((sc.get("outro_audit") or {}).get("fixes", [])),
@@ -511,7 +512,7 @@ def render(ep: str, workers: int) -> dict:
     sp = WORK / "episodes" / ep / "script.json"
     stamp = {"game": by_ep(ep)["game"], "script_sha256": hashlib.sha256(sp.read_bytes()).hexdigest() if sp.exists() else None}
     if _S.get("plan"):
-        stamp["plan"] = json.dumps(_S["plan"], sort_keys=True)      # QL02: the rebuild with a new plan reused the old picture
+        stamp["plan"] = json.dumps(plan_for(ep), sort_keys=True)      # QL02: the rebuild with a new plan reused the old picture
     if out.exists():
         old = json.loads(stamp_p.read_text()) if stamp_p.exists() else None
         if old == stamp:
@@ -993,10 +994,15 @@ def lines_sha(ep: str) -> str | None:
     return hashlib.sha256(json.dumps([[l.get("id"), l["text"]] for l in json.loads(sp.read_text())["lines"]], ensure_ascii=False).encode()).hexdigest()[:16]
 
 
-def plan_sig() -> str:
+def plan_for(ep: str) -> dict:
+    """The season's plan options, with the film's own ones on top (QL04: at 66 degrees full columns hid each other, camera 6.98)."""
+    return {**(_S.get("plan") or {}), **(_S.get("plan_ep") or {}).get(ep, {})}
+
+
+def plan_sig(ep: str) -> str:
     """The code that turns a voiced script into the render plan (layout, captions, timings), and the season's plan options."""
     sig = hashlib.sha256((ROOT / "cinematic_engine" / "broadcast.py").read_bytes()).hexdigest()[:16]
-    return sig + (":" + json.dumps(_S["plan"], sort_keys=True) if _S.get("plan") else "")
+    return sig + (":" + json.dumps(plan_for(ep), sort_keys=True) if _S.get("plan") else "")
 
 
 def short_site(site: str) -> str:
@@ -1005,9 +1011,9 @@ def short_site(site: str) -> str:
     return m.group(1) if m and _S.get("plan") else site
 
 
-def season_plan(v3: Path) -> None:
+def season_plan(v3: Path, ep: str) -> None:
     """Options that earlier seasons switched on film by film: layout.phone (ui.json), canCanh.vua, boardView.chien and boardView.elev (battle.json)."""
-    opt = _S.get("plan") or {}
+    opt = plan_for(ep)
     for name, key, field, value in (("ui.json", "layout", "phone", opt.get("phone")), ("battle.json", "canCanh", "vua", opt.get("vua")), ("battle.json", "boardView", "chien", opt.get("chien")), ("battle.json", "boardView", "elev", opt.get("elev"))):
         if value:
             plan = json.loads((v3 / name).read_text())
@@ -1026,7 +1032,7 @@ def reopen_edited_script(st: dict) -> bool:
     else:       # voiced before the hash was kept: the file's time tells
         t = dt.datetime.fromisoformat(rec["finished_utc"].replace("Z", "+00:00")).timestamp()
         changed = sha is not None and (WORK / "episodes" / st["ep"] / "script.json").stat().st_mtime > t + 2
-    if _S.get("opening") and rec.get("plan_sig") != plan_sig() and not st["stages"].get("render", {}).get("done"):
+    if _S.get("opening") and rec.get("plan_sig") != plan_sig(st["ep"]) and not st["stages"].get("render", {}).get("done"):
         changed = True      # Season 03: planned with an older layout and not rendered yet, so plan again (the voice is cached)
     if changed:
         for k in ("script", "render", "qa"):
@@ -1049,7 +1055,7 @@ def run_ep(ep: str, workers: int = 4, vision: bool = True, until: str = "deliver
         stage(st, "script", "VOICE_READY", lambda: script(ep))
         rec = st["stages"].get("script")
         if rec and not rec.get("lines_sha"):
-            rec["lines_sha"], rec["plan_sig"] = lines_sha(ep), plan_sig()
+            rec["lines_sha"], rec["plan_sig"] = lines_sha(ep), plan_sig(ep)
             save_state(st)
         if last < 2:
             return st
