@@ -86,6 +86,7 @@ function thepMoi(ch) {
   }
 }
 
+const VIEN_DANH = new THREE.Color(1.7, 1.25, 0.35), VIEN_TRUNG = new THREE.Color(1.6, 0.34, 0.12);
 const CO_BAN = { p: 1.2, n: 1.08, b: 1.08, r: 1.06, q: 1.06, k: 1.06 };
 export class BoardView {
   constructor(ep, chars, scene, fx, opts = {}) {
@@ -342,7 +343,8 @@ export class BoardView {
       if (ch.net) ch.net.opacity = op;
       for (const m of [...Object.values(ch.materials), ch.net]) if (m) m.transparent = op < 1;
       for (const m of ch.meshes || []) if (m.material !== ch.net && !(ch.net && m.material[0] === ch.net)) m.castShadow = op > 0.5;   // quân tan đi thì bóng cũng đi
-      let nong = 0;
+      let nong = 0, danh = 0, sangV = 0;
+      if (this.giap) for (const a of choreo.actions[id] || []) if (a.the && t > a.t0 && t < a.t1) { const D = a.t1 - a.t0; danh = a.kind === 'attack' ? 1 : -1; sangV = smooth(seg(t, a.t0 + 0.1 * D, a.t0 + 0.3 * D)) * (1 - smooth(seg(t, a.t0 + 0.76 * D, a.t0 + 0.92 * D))); }
       for (const a of choreo.actions[id] || []) if (this.thep && a.kind === 'victim' && t >= a.tImpact && t < a.tImpact + 0.45) {   // trúng đòn: giáp loé nóng đỏ rồi nguội
         nong = (this.giap ? 0.12 : 1.25) * (1 - smooth(seg(t, a.tImpact + 0.08, a.tImpact + 0.45)));
       }
@@ -351,7 +353,11 @@ export class BoardView {
         ch.bong.visible = op > 0.05; ch.bong.material.opacity = 0.72 * op * this.dungYen(id, t, choreo.actions[id]) * (1 - Math.min(1, ch.object.position.y * 1.2)); ch.bong.position.set(ch.object.position.x + 0.05, 0.026, ch.object.position.z + 0.04); ch.bong.scale.setScalar(ch.object.scale.x);
       }
       if (this.giap) { const w = this.dungYen(id, t, choreo.actions[id]); ch.bones.head?.rotateX(-0.3 * w); if (ch.type !== 'n') ch.bones.chest?.rotateX(-0.12 * w); }   // ngửa mặt về máy đặt cao: thấy mặt nạ và ngực giáp
-      if (ch.vuKhi) rutVuKhi(ch, this.rut(t, choreo.actions[id]), CO_VU_KHI[ch.type] * (this.giap && ch.type !== 'r' ? 0.8 : 1));
+      if (ch.vuKhi) rutVuKhi(ch, this.rut(t, choreo.actions[id]), CO_VU_KHI[ch.type] * (this.giap && ch.type !== 'r' ? (danh > 0 ? 1.12 : 0.8) : 1));
+      if (this.giap) for (const s of ['primary', 'mane', 'cape']) {   // viền sáng lúc giao đấu: vàng là quân đánh, đỏ cam là quân trúng đòn; nhìn từ trên biết ngay ai đánh ai
+        const v = ch.materials[s].userData.vien?.value; if (!v) continue;
+        const goc = (ch.vienGoc ||= {}); goc[s] ||= v.clone(); v.copy(goc[s]); if (sangV) v.lerp(danh > 0 ? VIEN_DANH : VIEN_TRUNG, 0.85 * sangV);
+      }
       this.nga(ch, ch.xoay * this.dungYen(id, t, choreo.actions[id]), t, choreo);
     }
   }

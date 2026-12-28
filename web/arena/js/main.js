@@ -127,7 +127,7 @@ function datMayVua(f, cam, C, t, k) {
         let chung = 0; for (const m of oV) if (oA.has(m)) chung++;
         che += chung / Math.min(oA.size, oV.size) / 3;
       }
-      const c = 1.4 * che + 0.11 * xa + 0.001 * Math.abs(g);
+      const c = (S.view.giap ? 2.8 : 1.4) * che + 0.11 * xa + 0.001 * Math.abs(g);
       if (!tot || c < tot.c) tot = { c, che, xa, g, cao, h: h.clone(), nhin: nhin.clone() };
     }
     nho.set(f, tot);

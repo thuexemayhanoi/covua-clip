@@ -118,7 +118,18 @@ export class Choreographer {
       const gan = 1 - smooth(seg(Math.min(X.distanceTo(g.V), X.distanceTo(g.P), X.distanceTo(g.N)), 1.0, 1.7));
       k = Math.max(k, gan * smooth(seg(t, g.t0 + 0.08 * D, g.t0 + 0.3 * D)) * (1 - smooth(seg(t, g.t0 + 0.8 * D, g.t1))));
     }
-    return 1 - (this.chien2 ? 0.1 : 0.32) * k;
+    return 1 - (this.chien2 ? 0.22 : 0.32) * k;
+  }
+
+  // bản 2: quân ngoài cuộc đứng sát thì lùi khỏi chỗ đánh chừng một phần tư ô rồi về lại (QA QL03: "hai quân chồng thành một khối với quân bên cạnh")
+  ne(id, t, pos) {
+    for (const g of this.giaoDau) {
+      if (t <= g.t0 || t >= g.t1 || g.a === id || g.v === id) continue;
+      const D = g.t1 - g.t0, X = sqToVec(this.squareAt(id, g.t0)), gan = [g.V, g.P, g.N].reduce((a, b) => (X.distanceTo(b) < X.distanceTo(a) ? b : a)), xa = X.distanceTo(gan);
+      const k = (1 - smooth(seg(xa, 0.95, 1.6))) * smooth(seg(t, g.t0 + 0.08 * D, g.t0 + 0.3 * D)) * (1 - smooth(seg(t, g.t0 + 0.8 * D, g.t1))), h = X.clone().sub(gan).setY(0);
+      if (k <= 0 || h.lengthSq() < 1e-4) continue;
+      h.normalize().multiplyScalar(0.26 * k); pos.x = clamp(pos.x + h.x, -3.62, 3.62); pos.z = clamp(pos.z + h.z, -3.62, 3.62);
+    }
   }
 
   _push(id, a) { (this.actions[id] ||= []).push(a); }
@@ -142,7 +153,7 @@ export class Choreographer {
           this._push(mv.id, a);
           if (this.chars[mv.id].thep) {
             const khac = ep.pieces.filter((p) => p.id !== mv.id && p.id !== P.capture.id && this.lifetimes[p.id].gone > P.t0 && this.lifetimes[p.id].born <= P.t0).map((p) => sqToVec(this.squareAt(p.id, P.t0)));
-            a.pair = { ...a.pair, reach: a.pair.reach * (this.chien2 ? { p: 1.62, b: 1.52, n: 1.3, r: 1.3 }[type] ?? 1.6 : 1.4) };   // hai quân to lên lúc giao đấu nên đứng xa nhau hơn một chút
+            a.pair = { ...a.pair, reach: a.pair.reach * (this.chien2 ? { p: 1.95, b: 1.78, n: 1.62, r: 1.42 }[type] ?? 1.9 : 1.4) };   // hai quân to lên lúc giao đấu nên đứng xa nhau hơn một chút
             a.the = theDanh(sqToVec(mv.from), sqToVec(P.capture.square), a.pair.reach, khac, type === 'n', this.chien2 ? 1.8 : 0.9);
             const ng = huongNga(sqToVec(P.capture.square), a.the.dir, khac, victim.type); a.the.nga = ng.h; a.the.gocNga = ng.goc; a.the.xa = this.chien2 ? Math.min(ng.xa, 0.66) : ng.xa;
             this.giaoDau.push({ a: mv.id, v: P.capture.id, t0: a.t0, t1: a.t1, V: sqToVec(P.capture.square), P: new THREE.Vector3(a.the.P.x, 0, a.the.P.z), N: sqToVec(P.capture.square).addScaledVector(ng.h, ng.xa + 0.35) });
@@ -339,7 +350,7 @@ export class Choreographer {
       // the hit reads on screen within a few frames: snapped back from the blow (lean in 0.06 s), thrown back and
       // lifted off its feet a little, arms flung (react clip at full weight), then the defeat (QA V3 lần 7: "không
       // thấy nạn nhân phản ứng" at impact + 0.15 s)
-      const kb = this.chien2 && a.the ? a.the.xa * ((a.att === 'r' ? 0.45 : 0.2) * easeOut(seg(t, tI, tI + 0.1)) + (a.att === 'r' ? 0.55 : 0.8) * smooth(seg(t, tI + 0.26, tI + 0.62)))   // bản 2: trúng đòn còn đứng tại ô, gập người rồi mới ngã
+      const kb = this.chien2 && a.the ? a.the.xa * ((a.att === 'r' ? 0.45 : a.att === 'n' ? 0.4 : 0.26) * easeOut(seg(t, tI, tI + 0.1)) + (a.att === 'r' ? 0.55 : a.att === 'n' ? 0.6 : 0.74) * smooth(seg(t, tI + 0.26, tI + 0.62)))   // bản 2: trúng đòn còn đứng tại ô, gập người rồi mới ngã
         : a.the ? a.the.xa * easeOut(seg(t, tI, tI + 0.19)) : 2.6 * a.pair.knock * easeOut(seg(t, tI, tI + 0.32));
       const leanMax = (a.the ? 0.12 : 0.58) * a.pair.react;
       st.lean = leanMax * easeOut(seg(t, tI, tI + (a.the ? 0.12 : 0.06)));
@@ -387,7 +398,7 @@ export class Choreographer {
       if (a.tImpact === undefined || t > a.t1) continue;
       const s = t - a.tImpact, B = ch.bones, than = B.spine || B.chest;
       if (a.kind === 'attack') {
-        const k = smooth(seg(s, -0.14, 0)) * (1 - smooth(seg(s, 0.3, 0.62))), g = { p: 0.12, n: 0.3, b: 0.3, r: 0.1, q: 0.32, k: 0.26 }[ch.type];
+        const k = smooth(seg(s, -0.14, 0)) * (1 - smooth(seg(s, 0.3, 0.62))), g = { p: 0.16, n: 0.12, b: 0.24, r: 0.1, q: 0.28, k: 0.24 }[ch.type];
         if (k > 0) { B.root?.rotateX(0.55 * g * k); than?.rotateX(0.6 * g * k); B['hand.R']?.rotateX(-0.95 * g * k); }   // cổ tay bù lại để lưỡi vẫn chĩa vào nạn nhân
         continue;
       }
@@ -407,7 +418,7 @@ export class Choreographer {
       const st = this.stateAt(id, t);
       ch.object.visible = st.visible;
       if (!st.visible) continue;
-      ch.object.position.copy(st.pos);
+      ch.object.position.copy(st.pos); if (this.chien2 && ch.thep) this.ne(id, t, ch.object.position);
       ch.object.rotation.y = st.yaw;
       ch.object.scale.setScalar(Math.max(0.0001, st.scale * (ch.thep ? this.phong(id, t) * this.nhuong(id, t) : 1)));
       applyPose(ch, st.pose);
