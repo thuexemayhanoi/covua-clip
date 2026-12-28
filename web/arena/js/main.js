@@ -54,7 +54,7 @@ window.setup = async function (ep) {
 
   const chars = {};
   for (const p of ep.pieces || []) {
-    const ch = thep ? buildSteel(p.type, p.color, true) : ep.boardView ? buildMedieval(p.type, p.color) : buildCharacter(p.type, p.color, { lods: ep.lods !== false });
+    const ch = thep ? buildSteel(p.type, p.color, ep.boardView.chien === 2 ? 2 : true) : ep.boardView ? buildMedieval(p.type, p.color) : buildCharacter(p.type, p.color, { lods: ep.lods !== false });
     ch.id = p.id;
     chars[p.id] = ch;
     scene.add(ch.object);
@@ -157,7 +157,8 @@ function canCanh(t, chinh) {
   for (const [id, ch] of Object.entries(S.chars)) {
     if (!ch.object.visible || id === f.a || id === f.v) continue;
     const q = ch.object.position.clone().sub(tam).setY(0), truoc = q.dot(D), lech = q.clone().addScaledVector(D, -truoc).length();
-    if (truoc > 0.25 && lech < 2.6) { ch.object.visible = false; an.push(ch.object); if (ch.bong?.visible) { ch.bong.visible = false; an.push(ch.bong); } }
+    const gan = S.view.giap && ch.object.position.distanceTo(cam.position) < Math.max(S.chars[f.a].object.position.distanceTo(cam.position), S.chars[f.v].object.position.distanceTo(cam.position)) + 0.25 && lech < 3.2;   // bản 2: quân ngoài cuộc không chắn hai quân đang đánh
+    if (gan || (truoc > 0.25 && lech < 2.6)) { ch.object.visible = false; an.push(ch.object); if (ch.bong?.visible) { ch.bong.visible = false; an.push(ch.bong); } }
   }
   board.hideCoords(); if (S.view.sao) S.view.sao.quaternion.copy(cam.quaternion);
   // cỡ hạt tính theo máy này; mây bụi quay mặt về máy chính nên bỏ

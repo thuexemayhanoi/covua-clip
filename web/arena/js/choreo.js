@@ -385,7 +385,7 @@ export class Choreographer {
     for (const a of this.actions[id]) {
       if (a.kind !== 'victim' || t < a.tImpact || t > a.t1) continue;
       const s = t - a.tImpact, bat = smooth(seg(s, 0, 0.07)) * (1 - 0.75 * smooth(seg(s, 0.3, 0.75))), lac = Math.sin(15 * s) * Math.exp(-5.5 * s), ben = hashStr(id) % 2 ? 1 : -1, B = ch.bones;
-      (B.spine || B.chest)?.rotateX(-0.34 * bat); B.chest?.rotateY(ben * (0.45 * bat + 0.2 * lac));
+      (B.spine || B.chest)?.rotateX(-0.2 * bat); B.chest?.rotateY(ben * (0.45 * bat + 0.2 * lac));
       B.head?.rotateX(-0.3 * bat - 0.35 * lac); B.head?.rotateZ(ben * (0.32 * bat + 0.3 * lac));
       B['upperarm.L']?.rotateZ(0.7 * bat + 0.4 * lac); B['upperarm.R']?.rotateZ(-0.7 * bat - 0.4 * lac);
     }

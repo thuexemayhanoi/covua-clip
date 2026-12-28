@@ -184,7 +184,7 @@ export class BoardView {
       if (a.kind === 'victim') {
         const [, , vong, lau] = this.thep ? KIEU_NGA[ch.type] : [0, 0, 0, 0.42], u = seg(t, a.tImpact, a.tImpact + lau), s = Math.max(0, t - a.tImpact - lau);
         if (a.the) { lech = a.the.gocNga; xoay += (lech < 0 ? -1 : 1) * vong * (1 - (1 - u) * (1 - u)); }
-        if (this.giap) { nga -= 0.34 * (1 - (1 - seg(t, a.tImpact, a.tImpact + 0.08)) ** 2) + 1.08 * (seg(t, a.tImpact + 0.26, a.tImpact + 0.62) ** 2 - 0.08 * Math.abs(Math.sin(Math.max(0, t - a.tImpact - 0.62) * 12)) * Math.exp(-5 * Math.max(0, t - a.tImpact - 0.62)) * (t > a.tImpact + 0.62)); continue; }   // bản 2: đế chỉ bật nghiêng, thân gập; sau đó mới đổ
+        if (this.giap) { nga -= 0.5 * (1 - (1 - seg(t, a.tImpact, a.tImpact + 0.08)) ** 2) + 0.92 * (seg(t, a.tImpact + 0.26, a.tImpact + 0.62) ** 2 - 0.08 * Math.abs(Math.sin(Math.max(0, t - a.tImpact - 0.62) * 12)) * Math.exp(-5 * Math.max(0, t - a.tImpact - 0.62)) * (t > a.tImpact + 0.62)); continue; }   // bản 2: đế chỉ bật nghiêng, thân gập; sau đó mới đổ
         nga -= 1.42 * ((this.thep ? 0.55 * u + 0.45 * u * u : u * u) - 0.1 * Math.abs(Math.sin(s * 12)) * Math.exp(-5 * s));
       } else if (a.kind === 'hold' && a.clip === 'yield') {
         const P = this.plies.find(q => q.mate && q.kingId === ch.id);
@@ -267,8 +267,8 @@ export class BoardView {
       const k = seg(s, 0, 0.42); this.vong.visible = k < 1; this.vong.position.copy(V).setY(0.045); this.vong.scale.setScalar(0.35 + 0.85 * (1 - (1 - k) * (1 - k))); this.vong.material.opacity = 0.75 * (1 - k);
       const het = 1 - smooth(seg(t, a.t0 + 0.7 * D, a.t0 + 0.84 * D)); if (!v.vuKhi || v.type === 'r' || het <= 0) return;
       if (!P.vk) { P.vk = v.vuKhi.clone(); P.vk.traverse((o) => { if (o.isMesh) o.castShadow = true; }); this.roiVK.add(P.vk); }
-      const h = a.the.nga.clone().applyAxisAngle(TREN, hashStr(P.capture.id) % 2 ? 0.9 : -0.9), G = 8, y0 = 0.62 * v.height, vy = 2.3, roi = (vy + Math.sqrt(vy * vy + 2 * G * (y0 - 0.07))) / G, q = Math.min(s, roi), con = roi - q;
-      P.vk.visible = true; P.vk.position.set(trong(V.x + h.x * (0.42 + 1.1 * q)), Math.max(0.07, y0 + vy * q - 0.5 * G * q * q), trong(V.z + h.z * (0.42 + 1.1 * q)));
+      const h = a.the.nga.clone().applyAxisAngle(TREN, hashStr(P.capture.id) % 2 ? 1.3 : -1.3), G = 8, y0 = 0.62 * v.height, vy = 2.3, roi = (vy + Math.sqrt(vy * vy + 2 * G * (y0 - 0.07))) / G, q = Math.min(s, roi), con = roi - q;
+      P.vk.visible = true; P.vk.position.set(trong(V.x + h.x * (0.5 + 1.6 * q)), Math.max(0.07, y0 + vy * q - 0.5 * G * q * q), trong(V.z + h.z * (0.5 + 1.6 * q)));
       P.vk.rotation.set(Math.PI / 2 + con * 6.5, Math.atan2(h.x, h.z) + con * 4, 0, 'YXZ'); P.vk.scale.setScalar(Math.max(0.001, 1.15 * CO_VU_KHI[v.type] * 0.75 * het));
       return;
     }
@@ -284,9 +284,9 @@ export class BoardView {
       const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), O = new THREE.Vector3(), C = new THREE.Vector3(), E = new THREE.Euler();
       this.giap.visible = true;
       for (let i = 0; i < SO_GIAP; i++) {
-        const g = goc + (i / (SO_GIAP - 1) - 0.5) * 3.6 + 0.4 * (ngau(i, 11) - 0.5), v0 = 1.1 + 1.3 * ngau(i, 12), vy = 1.3 + 1.7 * ngau(i, 13), roi = (vy + Math.sqrt(vy * vy + 2 * G * (y0 - 0.05))) / G;
+        const g = goc + (i / (SO_GIAP - 1) - 0.5) * 3.6 + 0.4 * (ngau(i, 11) - 0.5), v0 = 1.5 + 1.4 * ngau(i, 12), vy = 1.3 + 1.7 * ngau(i, 13), roi = (vy + Math.sqrt(vy * vy + 2 * G * (y0 - 0.05))) / G;
         const xa = s < roi ? v0 * s : v0 * roi + 0.22 * v0 * (1 - Math.exp(-6 * (s - roi))), nay = Math.max(0, s - roi), y = s < roi ? y0 + vy * s - 0.5 * G * s * s : 0.05 + 0.16 * Math.abs(Math.sin(nay * 11)) * Math.exp(-6 * nay);
-        O.set(trong(V.x + a.the.nga.x * 0.3 + Math.sin(g) * xa), y, trong(V.z + a.the.nga.z * 0.3 + Math.cos(g) * xa));
+        O.set(trong(V.x + a.the.nga.x * 0.15 + Math.sin(g) * (0.34 + xa)), y, trong(V.z + a.the.nga.z * 0.15 + Math.cos(g) * (0.34 + xa)));
         const q = Math.min(s, roi + 0.15); E.set(1.5 * Math.PI / 3 + (roi + 0.15 - q) * (7 + 5 * ngau(i, 14)), 6 * ngau(i, 15) + (roi + 0.15 - q) * 6, (roi + 0.15 - q) * 5); Q.setFromEuler(E);
         C.setScalar((1.15 + 0.7 * ngau(i, 16)) * het); this.giap.setMatrixAt(i, M.compose(O, Q, C)); this.giap.setColorAt(i, v.materials[i % 3 === 2 ? 'trim' : 'primary'].color);
       }

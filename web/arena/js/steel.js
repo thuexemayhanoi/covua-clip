@@ -82,7 +82,8 @@ class Tuong extends RigBuilder {
     });
     // đai lưng và các gân vàng chạy dọc tà giáp: chia thân trơn thành từng tấm giáp
     const duong = mem(ho, 22), bk = (y) => { for (let i = 1; i < duong.length; i++) if (duong[i][1] >= y) { const [a, b] = [duong[i - 1], duong[i]]; return THREE.MathUtils.lerp(a[0], b[0], (y - a[1]) / Math.max(1e-6, b[1] - a[1])); } return duong.at(-1)[0]; };
-    const yDai = { k: 0.47, q: 0.42, b: 0.42, n: 0.36, p: 0.34, r: 0.36 }[this.type];
+    this.bk = bk;
+    const yDai = this.yDai = { k: 0.47, q: 0.42, b: 0.42, n: 0.36, p: 0.34, r: 0.36 }[this.type];
     this.torus('trim', 'spine', [0, yDai, 0], bk(yDai) + 0.004, 0.0125, { seg: 34, rot: [PI / 2, 0, 0] });
     if (this.type === 'r') this.torus('trim', 'chest', [0, 0.68, 0], bk(0.68) + 0.003, 0.011, { seg: 34, rot: [PI / 2, 0, 0] });
     for (let i = 0; i < 8; i++) {
@@ -106,6 +107,7 @@ class Tuong extends RigBuilder {
     }
   }
   mat(tam, r, y0 = 0.42, y1 = 0.56, rong = 0.95) {               // khe mắt tối và hai đốm sáng trên mặt cầu bán kính r
+    this.matMui = { tam, r, y0, y1, rong };
     this.dat('slit', new THREE.SphereGeometry(r * 1.012, 24, 6, PI / 2 - rong, 2 * rong, PI * y0, PI * (y1 - y0)).translate(...tam), 'head');
     const th = PI * (y0 + y1) / 2;
     for (const a of [-0.36, 0.36]) this.ball('glow', 'head', [tam[0] + Math.sin(a) * Math.sin(th) * r * 1.02, tam[1] + Math.cos(th) * r * 1.02, tam[2] + Math.cos(a) * Math.sin(th) * r * 1.02], r * 0.105, { seg: 9 });
@@ -261,6 +263,37 @@ const THEM = {
   },
 };
 
+// Cảnh đánh bản 2 (moi === 2): giáp vai hai lớp, găng tay loe, rãnh tấm giáp quanh váy, sống mũi, gờ mày và mắt xếch.
+// Giám khảo QL02, QL03: "tay là ống trơn, mặt chỉ là khoảng đen với hai chấm sáng, thân ít chi tiết giáp".
+function giapThem(R) {
+  const { vai, khuyu, ban } = R.K.tay, xe = R.type === 'r';
+  for (const [s, k] of [['L', 1], ['R', -1]]) {
+    const S = V(vai[0] * k, vai[1], vai[2]), E = V(khuyu[0] * k, khuyu[1], khuyu[2]), H = V(ban[0] * k, ban[1] + (xe ? 0.03 * k : 0), ban[2] + (xe ? 0.03 * k : 0));
+    [[0.098, 0.0], [0.082, 0.3]].forEach(([r, u], i) => {        // hai lớp chỏm, lớp dưới nhỏ hơn
+      const M = new THREE.Matrix4().compose(S.clone().lerp(E, u).add(V(0.014 * k, -0.004, 0)), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, -0.55 * k)), V(1.06, 0.86, 1.08));
+      R.dat('primary', new THREE.SphereGeometry(r, 18, 8, 0, 2 * PI, 0, PI * 0.5).applyMatrix4(M), `upperarm.${s}`);
+      R.dat('trim', new THREE.TorusGeometry(r, 0.0115 - 0.002 * i, 7, 24).rotateX(PI / 2).applyMatrix4(M), `upperarm.${s}`);
+    });
+    const d = H.clone().sub(E).normalize(), q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d), loe = new THREE.LatheGeometry([[0.05, 0], [0.079, -0.066], [0.083, -0.062], [0.057, 0.006]].map(([r, y]) => new THREE.Vector2(r, y)), 18);
+    R.dat('primary', lat(loe).applyQuaternion(q).translate(...E.clone().lerp(H, 0.84).toArray()), `forearm.${s}`);
+    R.dat('trim', new THREE.TorusGeometry(0.08, 0.008, 6, 22).rotateX(PI / 2).applyQuaternion(q).translate(...E.clone().lerp(H, 0.84).addScaledVector(d, -0.063).toArray()), `forearm.${s}`);
+    R.ball('trim', `forearm.${s}`, E.clone().toArray(), 0.03, { seg: 9 });
+    for (let i = 0; i < 4; i++) { const g = V((i - 1.5) * 0.024, 0, 0).applyQuaternion(q); R.ball('primary', `hand.${s}`, H.clone().addScaledVector(d, 0.045).add(g).add(V(0, 0.018, 0)).toArray(), 0.0185, { seg: 7 }); }   // đốt ngón tay
+  }
+  for (const y of [0.205, 0.255, 0.305]) if (y < R.yDai - 0.03) {   // rãnh tối và hàng đinh: váy giáp ghép từ nhiều tấm
+    R.torus('slit', y < 0.23 ? 'root' : 'hips', [0, y, 0], R.bk(y) + 0.0005, 0.0055, { seg: 40, rot: [PI / 2, 0, 0] });
+    for (let i = 0; i < 8; i++) { const a = i / 8 * 2 * PI, r = R.bk(y - 0.022) + 0.002; R.ball('trim', y < 0.23 ? 'root' : 'hips', [Math.sin(a) * r, y - 0.022, Math.cos(a) * r], 0.0095, { seg: 6 }); }
+  }
+  R.torus('primary', 'spine', [0, R.yDai + 0.035, 0], R.bk(R.yDai + 0.035) + 0.006, 0.02, { seg: 34, rot: [PI / 2, 0, 0] });   // vòng bụng dày che chỗ gập
+  R.ball('trim', 'spine', [0, R.yDai, R.bk(R.yDai) + 0.012], 0.03, { seg: 12, scale: [1.15, 1, 0.5] });
+  if (R.matMui) {
+    const { tam: c, r, y0, y1, rong } = R.matMui, tren = (a, th, k) => V(c[0] + Math.sin(a) * Math.sin(th) * r * k, c[1] + Math.cos(th) * r * k, c[2] + Math.cos(a) * Math.sin(th) * r * k), th = PI * (y0 + y1) / 2;
+    R.dat('trim', ong(Array.from({ length: 7 }, (_, i) => tren(0, PI * (y0 - 0.05 + (y1 - y0 + 0.14) * i / 6), 1.06)), 0.0135, 16), 'head');
+    R.dat('primary', ong(Array.from({ length: 15 }, (_, i) => { const a = (i / 14 - 0.5) * 2 * rong; return tren(a, PI * (y0 + 0.022 * Math.max(0, 1 - Math.abs(a) * 2.2)), 1.055); }), 0.0175, 34), 'head');
+    for (const a of [-0.38, 0.38]) R.ball('glow', 'head', tren(a, th + 0.02, 1.03).toArray(), r * 0.17, { seg: 12, scale: [1.25, 0.62, 0.5], rot: [0, a, 0.42 * Math.sign(a)] });
+  }
+}
+
 // ---------------------------------------------------------------- vũ khí trong tay phải: gốc ở nắm tay, lưỡi hướng lên +y
 function kiem(dai, rong, canCo, thep, vang) {
   const g = new THREE.Group(), L = new THREE.Shape(); L.moveTo(-rong, 0); L.lineTo(-rong * 0.8, dai * 0.84); L.lineTo(0, dai); L.lineTo(rong * 0.8, dai * 0.84); L.lineTo(rong, 0); L.closePath();
@@ -396,7 +429,7 @@ const CO = 1.1;                                                  // cỡ quân t
 const KHO = {};
 // moi: bộ dấu nhận quân và màu thép của bàn đấu; mở màn 10 giây vẫn dùng bản đã duyệt
 export function buildSteel(type, color, moi = false) {
-  const kho = (KHO[moi ? type + color : type] ||= (() => { const R = new Tuong(type); DUNG[type](R); if (moi) THEM[type]?.(R, color); return R; })());
+  const kho = (KHO[moi ? type + color + (moi === 2 ? '2' : '') : type] ||= (() => { const R = new Tuong(type); DUNG[type](R); if (moi) THEM[type]?.(R, color); if (moi === 2) giapThem(R); return R; })());
   const materials = moi ? vatLieu2(type, color) : vatLieu(color), skeleton = kho.buildSkeleton(), mesh = kho.buildMesh(skeleton, materials, moi ? SLOTS2 : SLOTS), meshes = [mesh];
   const object = new THREE.Group(), holder = new THREE.Group(); object.name = color + type; object.add(holder);
   const khung = new THREE.Group(); khung.scale.setScalar(CO * CO_LOAI[type]); khung.add(skeleton.bones[0], mesh); holder.add(khung);
