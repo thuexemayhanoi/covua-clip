@@ -507,7 +507,7 @@ function playerBlock(g, side, meta, toMove, lost, pos) {
     const nhom = new Map(); capt.forEach(p => nhom.set(p, (nhom.get(p) || 0) + 1));
     const [b1, b2] = S.L.phone ? [80, 116] : [66, 98], rong = [...nhom.values()].reduce((a, n) => a + (n > 1 ? b2 : b1), 0), co = Math.min(S.L.phone === 2 ? 0.8 : 1, (w - 104) / Math.max(1, rong));   // phone 2: hàng quân bị ăn không chạm nhãn TRẮNG/ĐEN
     let cx = x + 6; g.fillStyle = th.text; g.textAlign = 'left';
-    for (const [p, n] of nhom) { g.drawImage(pieceImage31(p, opp, sz, th.P31), cx, r2 - sz * co / 2, sz * co, sz * co); if (n > 1) { g.font = `800 ${Math.round(38 * co)}px Inter`; g.fillText(`${n}`, cx + 74 * co, r2 + 4); } cx += (n > 1 ? b2 : b1) * co; }
+    for (const [p, n] of nhom) { g.drawImage(pieceImage31(p, opp, sz, th.P31), cx, r2 - sz * co / 2, sz * co, sz * co); if (n > 1) { g.font = `800 ${S.L.phone === 2 ? Math.round(50 * co) : Math.round(38 * co)}px Inter`; g.fillText(`${n}`, cx + 74 * co, r2 + 4); } cx += (n > 1 ? b2 : b1) * co; }
   } else
   capt.forEach((p, i) => g.drawImage(pieceImage31(p, opp, sz, th.P31), x + 10 + i * step, r2 - sz / 2));
   if (lead > 0) { g.fillStyle = th.accent; g.font = 'bold 42px Inter'; g.textAlign = 'right'; g.fillText(`+${lead}`, x + w - 16, r2 + 1); }
@@ -767,12 +767,21 @@ function rightPanelBody(g, t, k) {
     // "good"/"excellent" next to "engine prefers X" reads as a contradiction: the preference alone is shown
     const soft = ['good', 'excellent'].includes(ref.label) && ref.best_san && ref.best_san !== ref.san;
     if (lb && ref.label !== 'book' && !soft) {
-      const txt = `${lb.vi}  ${lb.sym}`;
-      let fs = L.names ? 31 : 27; g.font = `bold ${fs}px Inter`;
+      let txt = `${lb.vi}  ${lb.sym}`;
+      // phone 2 (giám khảo QL02, QL03, QL07: nhãn này quá nhỏ trên điện thoại): chữ 40 px, dài thì xuống hai dòng nếu cột còn chỗ
+      const day = (H - L.sub_h - 22) / k, ban = thinkAt(t) || (bc.pv_blocks || []).some(b => t >= b.t0 && t <= b.t1) || (bc.cards || []).some(c => t >= c.t0 && t <= c.t1);
+      g.font = 'bold 40px Inter';
+      if (L.phone === 2 && !ban && g.measureText(txt).width > (w - 28) * 1.18 && y + 104 + 132 < day) {
+        const hai = wrapWords(g, txt, w - 28, 'bold 40px Inter', 2), pw2 = Math.max(...hai.map(d => g.measureText(d).width)) + 28;
+        g.fillStyle = lb.col; roundRect(g, x, y - 3, pw2, 98, 8); g.fill();
+        g.fillStyle = '#ffffff'; hai.forEach((d, i) => g.fillText(d, x + 14, y + 4 + 44 * i)); y += 106;
+      } else {
+      if (L.phone === 2) txt = txt.replace(/ GIỮ THẾ/i, '');      // một dòng thì rút gọn để chữ vẫn to
+      let fs = L.phone === 2 ? 40 : L.names ? 31 : 27; g.font = `bold ${fs}px Inter`;
       while (g.measureText(txt).width > w - 28 && fs > 18) { fs -= 1; g.font = `bold ${fs}px Inter`; }
       const pw = g.measureText(txt).width + 28;
       g.fillStyle = lb.col; roundRect(g, x, y - 3, pw, fs + 14, 8); g.fill();
-      g.fillStyle = '#ffffff'; g.fillText(txt, x + 14, y + 4); y += fs + 22;
+      g.fillStyle = '#ffffff'; g.fillText(txt, x + 14, y + 4); y += fs + 22; }
       // the evidence behind "only move": the engine's second choice in the same position (QA V3 BASIC: "+8.6 and
       // only move?" looked implausible without a number)
       if (ref.label === 'great' && ref.second_gap != null && !S.L.names) {
@@ -1034,7 +1043,7 @@ window.renderAt = function (t, quality = 0.92) {
     g.strokeStyle = S.th.accent; g.lineWidth = 5; roundRect(g, cx - 2.5, cy - 2.5, cw + 5, ch + 5, 4); g.stroke(); g.restore();
   } else if (S.L.graph && !S.panelCard) {
     // the graph keeps its place; under a long panel text it starts lower, and it gives way when no room is left
-    const [ex, ey, ew, eh] = S.L.graph, y0 = Math.max(ey, S.panelEnd + 10), left = ey + eh - y0;
+    const [ex, ey, ew, eh] = S.L.graph, y0 = Math.max(S.L.phone === 2 ? ey - 66 : ey, S.panelEnd + 10), left = ey + eh - y0;
     if (ex < S.L.left_w || left >= 110) evalGraph(g, t, ex, ex < S.L.left_w ? ey : y0, ew, ex < S.L.left_w ? eh : left);
   }
   if (S.L.event) eventBlock(g, ...S.L.event);
