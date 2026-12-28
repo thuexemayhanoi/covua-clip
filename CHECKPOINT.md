@@ -326,7 +326,7 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 ## Loạt Lê Quang Liêm – Carlsen (cập nhật 28/12/2026)
 
 - **QL02:** đạt QA (trung bình 8,04, mục thấp nhất 7,00), đã giao, SEO ở `seo/hub_quang_liem/QL02/`.
-- **QL03:** trượt ba lần, chưa giao. Lần 1 pha đánh 6,94; lần 2 nhân vật 6,96; lần 3 (bộ quân bản 2, máy 71 độ) nhân vật 6,96, các mục khác đạt (`evidence/qa/QL03_r3_giam_khao.json`, điểm thô). Đang dựng bản 4: dáng người rõ hơn từ trên cao (`dangNguoi`) và ô chân dung quân vừa đi ở mỗi nước (`chan_dung`, `add_portraits`).
+- **QL03:** đạt QA ở bản dựng thứ tư (trung bình 8,17; thấp nhất: điện thoại 7,30, pha đánh 7,34, máy quay 7,38, nhân vật 7,46), đã giao 28/12, SEO ở `seo/hub_quang_liem/QL03/`. Ba bản trước trượt: pha đánh 6,94; nhân vật 6,96; nhân vật 6,96. Bản đạt có dáng người rõ hơn từ trên cao (`dangNguoi`) và ô chân dung quân vừa đi (`chan_dung`, `add_portraits`); các tập sau dùng đúng bản này.
 - **Độ nhiễu của giám khảo:** 25 lượt chấm loạt QL có điểm thô nhân vật từ 7,2 đến 8,0 trong khi ngưỡng thô là 7,34. Chưa đổi cách chấm; chờ chủ repo quyết.
 - **Bộ quân bản 2 (28/12):** sửa theo lời chê của giám khảo: Mã Trắng tối lẫn phe, mặt Hậu không rõ, váy giáp rối. Chấm thử sau khi sửa (không phải điểm chính thức): QL03 nhân vật 7,16, pha đánh 7,24, máy quay 7,68; QL04 lần lượt 7,36, 7,44, 7,68. Sau lần chấm thử đó còn chỉnh thêm màu Mã Đen, chưa chấm lại.
 - **Góc máy:** từ QL03 dùng 71 độ; ở 66 độ QL04 chấm thử máy quay 6,98 vì quân cùng cột che nhau.

@@ -1,7 +1,7 @@
 {
  "ep": "QL03",
  "game": "QL20201124_126",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-27T18:11:37Z",
@@ -83,12 +83,66 @@
    "plan_sig": "01d7c0badab657d1:{\"chan_dung\": true, \"chien\": 2, \"elev\": 71, \"phone\": 2, \"vua\": true}"
   },
   "render": {
-   "started_utc": "2026-12-28T10:59:41Z",
-   "done": false
+   "started_utc": "2026-12-28T12:44:01Z",
+   "finished_utc": "2026-12-28T12:54:08Z",
+   "wall_s": 606.7,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_QL/QL03/QL03_MASTER_1080p.mp4",
+    "battle_wall_s": null,
+    "ui_wall_s": null,
+    "composite_wall_s": 598.5,
+    "bytes": 437661674,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-28T13:13:17Z",
+   "finished_utc": "2026-12-28T13:19:16Z",
+   "wall_s": 359.1,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.17,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/QL03_v3.json",
+    "scores": {
+     "board_2d": 8.04,
+     "characters_3d": 7.46,
+     "combat": 7.34,
+     "camera": 7.38,
+     "lighting": 7.66,
+     "match_info": 7.96,
+     "composition": 7.78,
+     "mobile": 7.3,
+     "commentary": 8.4,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8.1,
+     "history": 10.0,
+     "engine": 7.74,
+     "editing": 7.9
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-28T13:43:46Z",
+   "finished_utc": "2026-12-28T13:43:50Z",
+   "wall_s": 4.4,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_QL/QL03",
+    "duration_s": 1377.8,
+    "files": 18,
+    "master_sha256": "1efe9ee603fd54791853a6cde4e1c2d7585477d25e8fd203d3567d4c3ae92933",
+    "chapters": 7,
+    "seo_title": "Lê Quang Liêm lần đầu cầm hòa Carlsen | Skilling Open 2020"
+   }
   }
  },
  "created_utc": "2026-12-27T18:11:37Z",
- "updated_utc": "2026-12-28T10:59:41Z",
+ "updated_utc": "2026-12-28T13:43:50Z",
  "errors": [
   {
    "utc": "2026-12-27T18:11:37Z",
@@ -104,6 +158,18 @@
    "utc": "2026-12-27T18:46:55Z",
    "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/c71c93cf65fa2544",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1028, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 170, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1028, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 274, in script\n    audit_outro(ep, c)\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 367, in audit_outro\n    data, r = cc.ask_json(\"fact_check\", AUDIT_SYSTEM, \"ENGINE:\\n\" + json.dumps(engine, ensure_ascii=False) +\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          \"\\n\\nLINES:\\n\" + json.dumps(lines, ensure_ascii=False), AUDIT_SCHEMA,\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          model=\"claude-sonnet-5-5\", max_tokens=4000, effort=\"medium\", label=f\"outro_audit:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 281, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 220, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 182, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/c71c93cf65fa2544\n"
+  },
+  {
+   "utc": "2026-12-28T12:43:26Z",
+   "error": "ValueError: too many values to unpack (expected 2)",
+   "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1069, in run_ep\n    stage(st, \"render\", \"RENDERED\", lambda: render(ep, workers))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 172, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1069, in <lambda>\n    stage(st, \"render\", \"RENDERED\", lambda: render(ep, workers))\n                                            ~~~~~~^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 529, in render\n    rep = R.run(ep, workers=workers, seg=240, out=tmp, draft=True, composite_preset=\"faster\")\n  File \"/home/user/covua-clip/cinematic_engine/v3_render.py\", line 172, in run\n    report[\"composite\"] = composite(Path(report[\"layers\"][\"ui\"][\"video\"]), Path(report[\"layers\"][\"battle\"][\"video\"]),\n                          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                    ui[\"layout\"][\"hole\"], audio, srt if srt.exists() else None, out, ui[\"duration\"],\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                    preset=composite_preset, draft=draft, can=ui.get(\"can_canh\"))\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/cinematic_engine/v3_render.py\", line 114, in composite\n    on = \"+\".join(f\"between(t,{a - 0.002:.3f},{b + 0.002:.3f})\" for a, b in can[\"cua\"])\n  File \"/home/user/covua-clip/cinematic_engine/v3_render.py\", line 114, in <genexpr>\n    on = \"+\".join(f\"between(t,{a - 0.002:.3f},{b + 0.002:.3f})\" for a, b in can[\"cua\"])\n                                                                    ^^^^\nValueError: too many values to unpack (expected 2)\n"
+  },
+  {
+   "utc": "2026-12-28T13:43:26Z",
+   "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/b98919a4580e375c",
+   "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1086, in run_ep\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 172, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1086, in <lambda>\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n                                               ~~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 864, in deliver\n    s = seo(ep, ch, dur)\n  File \"/home/user/covua-clip/season01/run.py\", line 658, in seo\n    data, r = cc.ask_json(\"seo\", system, \"FACTS:\\n\" + json.dumps(facts, ensure_ascii=False, indent=1), SEO_SCHEMA,\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          max_tokens=6000, effort=\"low\", label=f\"seo:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 281, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 220, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 182, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/b98919a4580e375c\n"
   }
- ]
+ ],
+ "review_reason": "QA INCOMPLETE: ",
+ "copyright": "PENDING_MARK"
 }
