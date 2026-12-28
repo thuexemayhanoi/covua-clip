@@ -128,11 +128,21 @@
   },
   "deliver": {
    "started_utc": "2026-12-28T06:36:05Z",
-   "done": false
+   "finished_utc": "2026-12-28T07:04:33Z",
+   "wall_s": 1708.8,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_QL/QL02",
+    "duration_s": 1547.97,
+    "files": 14,
+    "master_sha256": "806d9465d2117926fcdde04be269b07e85df61c708e287a1d224961c697f46c5",
+    "chapters": 8,
+    "seo_title": "Quang Liêm thắng Carlsen ván quyết định | Oslo Esports Cup 2022"
+   }
   }
  },
  "created_utc": "2026-12-27T18:10:48Z",
- "updated_utc": "2026-12-28T06:36:05Z",
+ "updated_utc": "2026-12-28T07:04:33Z",
  "errors": [
   {
    "utc": "2026-12-27T18:10:48Z",
@@ -155,5 +165,6 @@
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1075, in run_ep\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 171, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1075, in <lambda>\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n                                               ~~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 863, in deliver\n    s = seo(ep, ch, dur)\n  File \"/home/user/covua-clip/season01/run.py\", line 657, in seo\n    data, r = cc.ask_json(\"seo\", system, \"FACTS:\\n\" + json.dumps(facts, ensure_ascii=False, indent=1), SEO_SCHEMA,\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          max_tokens=6000, effort=\"low\", label=f\"seo:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 281, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 220, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 182, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/2993cfbe70c8532c\n"
   }
  ],
- "review_reason": "QA INCOMPLETE: "
+ "review_reason": "QA INCOMPLETE: ",
+ "copyright": "PENDING_MARK"
 }
