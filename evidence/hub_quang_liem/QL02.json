@@ -1,7 +1,7 @@
 {
  "ep": "QL02",
  "game": "QL20220423_24",
- "status": "REVIEW",
+ "status": "RENDERING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-27T18:10:48Z",
@@ -42,9 +42,9 @@
    }
   },
   "script": {
-   "started_utc": "2026-12-28T00:08:17Z",
-   "finished_utc": "2026-12-28T00:08:19Z",
-   "wall_s": 1.8,
+   "started_utc": "2026-12-28T02:50:57Z",
+   "finished_utc": "2026-12-28T02:50:59Z",
+   "wall_s": 1.7,
    "done": true,
    "result": {
     "duration_s": 1537.938,
@@ -80,69 +80,19 @@
     }
    },
    "lines_sha": "0188e409c7b31874",
-   "plan_sig": "a3b4158292f1af38:{\"chien\": 2, \"phone\": 2, \"vua\": true}"
+   "plan_sig": "a3b4158292f1af38:{\"chien\": 2, \"elev\": 66, \"phone\": 2, \"vua\": true}"
   },
   "render": {
-   "started_utc": "2026-12-28T00:08:19Z",
-   "finished_utc": "2026-12-28T02:03:50Z",
-   "wall_s": 6931.1,
-   "done": false,
-   "result": {
-    "out": "out/WORLD_CHESS_LEGENDS_QL/QL02/QL02_MASTER_1080p.mp4",
-    "battle_wall_s": 5504.0,
-    "ui_wall_s": 933.3,
-    "composite_wall_s": 342.8,
-    "bytes": 492485598,
-    "draft_unmarked": true
-   }
+   "started_utc": "2026-12-28T02:52:02Z",
+   "done": false
   },
   "qa": {
-   "started_utc": "2026-12-28T02:03:50Z",
-   "finished_utc": "2026-12-28T02:37:24Z",
-   "wall_s": 2014.1,
-   "done": false,
-   "result": {
-    "verdict": "INCOMPLETE",
-    "mean": null,
-    "failed": [],
-    "unchecked": [
-     "board_2d",
-     "characters_3d",
-     "combat",
-     "camera",
-     "lighting",
-     "match_info",
-     "composition",
-     "mobile",
-     "commentary",
-     "subtitles",
-     "engine",
-     "editing",
-     "mean"
-    ],
-    "report": "evidence/qa/QL02_v3.json",
-    "scores": {
-     "board_2d": null,
-     "characters_3d": null,
-     "combat": null,
-     "camera": null,
-     "lighting": null,
-     "match_info": null,
-     "composition": null,
-     "mobile": null,
-     "commentary": null,
-     "sound": 10.0,
-     "voice": 9.0,
-     "subtitles": null,
-     "history": 10.0,
-     "engine": null,
-     "editing": null
-    }
-   }
+   "started_utc": "2026-12-28T02:50:59Z",
+   "done": false
   }
  },
  "created_utc": "2026-12-27T18:10:48Z",
- "updated_utc": "2026-12-28T02:37:24Z",
+ "updated_utc": "2026-12-28T02:52:02Z",
  "errors": [
   {
    "utc": "2026-12-27T18:10:48Z",

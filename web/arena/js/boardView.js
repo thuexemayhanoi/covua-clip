@@ -184,7 +184,7 @@ export class BoardView {
       if (a.kind === 'victim') {
         const [, , vong, lau] = this.thep ? KIEU_NGA[ch.type] : [0, 0, 0, 0.42], u = seg(t, a.tImpact, a.tImpact + lau), s = Math.max(0, t - a.tImpact - lau);
         if (a.the) { lech = a.the.gocNga; xoay += (lech < 0 ? -1 : 1) * vong * (1 - (1 - u) * (1 - u)); }
-        if (this.giap) { nga -= 0.5 * (1 - (1 - seg(t, a.tImpact, a.tImpact + 0.08)) ** 2) + 0.92 * (seg(t, a.tImpact + 0.26, a.tImpact + 0.62) ** 2 - 0.08 * Math.abs(Math.sin(Math.max(0, t - a.tImpact - 0.62) * 12)) * Math.exp(-5 * Math.max(0, t - a.tImpact - 0.62)) * (t > a.tImpact + 0.62)); continue; }   // bản 2: đế chỉ bật nghiêng, thân gập; sau đó mới đổ
+        if (this.giap) { const n0 = { p: 0.52, b: 0.4, k: 0.4, r: 0.72 }[a.att] ?? 0.45; nga -= n0 * (1 - (1 - seg(t, a.tImpact, a.tImpact + 0.08)) ** 2) + (1.42 - n0) * (seg(t, a.tImpact + 0.26, a.tImpact + 0.62) ** 2 - 0.08 * Math.abs(Math.sin(Math.max(0, t - a.tImpact - 0.62) * 12)) * Math.exp(-5 * Math.max(0, t - a.tImpact - 0.62)) * (t > a.tImpact + 0.62)); continue; }   // bản 2: đế chỉ bật nghiêng, thân gập; sau đó mới đổ
         nga -= 1.42 * ((this.thep ? 0.55 * u + 0.45 * u * u : u * u) - 0.1 * Math.abs(Math.sin(s * 12)) * Math.exp(-5 * s));
       } else if (a.kind === 'hold' && a.clip === 'yield') {
         const P = this.plies.find(q => q.mate && q.kingId === ch.id);
@@ -205,8 +205,8 @@ export class BoardView {
       k = smooth(seg(t, a.t0 + 0.12 * D, a.t0 + 0.34 * D)) * (1 - smooth(seg(t, a.t0 + 0.74 * D, a.t0 + 0.97 * D)));
       this.roi.position.set(V.x - 1.5, 11, V.z + 5); this.roi.target.position.copy(V); this.roi.target.updateMatrixWorld();
     }
-    for (const [d, i] of this.dens) d.intensity = i * (1 - 0.3 * k);
-    this.canhNen.environmentIntensity = this.nenEnv * (1 - 0.1 * k); this.roi.intensity = 1.7 * k;
+    for (const [d, i] of this.dens) d.intensity = i * (1 - (this.giap ? 0.62 : 0.3) * k);
+    this.canhNen.environmentIntensity = this.nenEnv * (1 - (this.giap ? 0.42 : 0.1) * k); this.roi.intensity = (this.giap ? 4.2 : 1.7) * k;   // bản 2: bàn cờ tối hẳn xuống, cặp đang đánh nằm trong vòng đèn
   }
 
   // Tia thép toé hình sao ở đúng điểm chạm, luôn quay mặt về máy; đòn của Xe to nhất.
@@ -263,11 +263,13 @@ export class BoardView {
     for (const P of this.plies) {
       if (!P.capture || t < P.t0 || t > P.t1) continue;
       const a = choreo.actions[P.moves[0].id].find(q => q.kind === 'attack' && q.t0 === P.t0), D = a.t1 - a.t0, s = t - a.tImpact, v = this.chars[P.capture.id], V = sqToVec(P.capture.square);
+      const loai = this.chars[P.moves[0].id].type;
       if (s < 0) return;
-      const k = seg(s, 0, 0.42); this.vong.visible = k < 1; this.vong.position.copy(V).setY(0.045); this.vong.scale.setScalar(0.35 + 0.85 * (1 - (1 - k) * (1 - k))); this.vong.material.opacity = 0.75 * (1 - k);
+      const k = seg(s, 0, loai === 'r' || loai === 'k' ? 0.55 : 0.42); this.vong.visible = k < 1; this.vong.material.color.set({ p: 0xffa860, n: 0xffe0b0, b: 0x7cc8ff, r: 0xff6a2a, q: 0xd08cff, k: 0xffe07a }[loai]);
+      this.vong.position.copy(V).setY(0.045); this.vong.scale.setScalar(0.35 + (loai === 'r' || loai === 'k' ? 1.2 : 0.85) * (1 - (1 - k) * (1 - k))); this.vong.material.opacity = 0.75 * (1 - k);
       const het = 1 - smooth(seg(t, a.t0 + 0.7 * D, a.t0 + 0.84 * D)); if (!v.vuKhi || v.type === 'r' || het <= 0) return;
       if (!P.vk) { P.vk = v.vuKhi.clone(); P.vk.traverse((o) => { if (o.isMesh) o.castShadow = true; }); this.roiVK.add(P.vk); }
-      const h = a.the.nga.clone().applyAxisAngle(TREN, hashStr(P.capture.id) % 2 ? 1.3 : -1.3), G = 8, y0 = 0.62 * v.height, vy = 2.3, roi = (vy + Math.sqrt(vy * vy + 2 * G * (y0 - 0.07))) / G, q = Math.min(s, roi), con = roi - q;
+      const h = a.the.dir.clone().applyAxisAngle(TREN, hashStr(P.capture.id) % 2 ? 0.75 : -0.75), G = 8, y0 = 0.62 * v.height, vy = 2.3, roi = (vy + Math.sqrt(vy * vy + 2 * G * (y0 - 0.07))) / G, q = Math.min(s, roi), con = roi - q;
       P.vk.visible = true; P.vk.position.set(trong(V.x + h.x * (0.5 + 1.6 * q)), Math.max(0.07, y0 + vy * q - 0.5 * G * q * q), trong(V.z + h.z * (0.5 + 1.6 * q)));
       P.vk.rotation.set(Math.PI / 2 + con * 6.5, Math.atan2(h.x, h.z) + con * 4, 0, 'YXZ'); P.vk.scale.setScalar(Math.max(0.001, 1.15 * CO_VU_KHI[v.type] * 0.75 * het));
       return;

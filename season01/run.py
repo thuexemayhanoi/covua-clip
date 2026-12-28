@@ -510,6 +510,8 @@ def render(ep: str, workers: int) -> dict:
     stamp_p = out.with_suffix(".stamp.json")
     sp = WORK / "episodes" / ep / "script.json"
     stamp = {"game": by_ep(ep)["game"], "script_sha256": hashlib.sha256(sp.read_bytes()).hexdigest() if sp.exists() else None}
+    if _S.get("plan"):
+        stamp["plan"] = json.dumps(_S["plan"], sort_keys=True)      # QL02: the rebuild with a new plan reused the old picture
     if out.exists():
         old = json.loads(stamp_p.read_text()) if stamp_p.exists() else None
         if old == stamp:

@@ -167,7 +167,9 @@ function canCanh(t, chinh) {
   S.fx.setScale(C.h, 26);
   const vien = Object.values(S.chars).flatMap((ch) => ['primary', 'mane', 'cape'].map((m) => ch.materials[m].userData.vien?.value).filter(Boolean)), cu = vien.map((v) => v.clone()); vien.forEach((v) => v.multiplyScalar(0.35));   // nhìn gần thì viền sáng dịu lại
   renderer.setViewport(0, 0, C.w, C.h); renderer.setScissor(0, 0, C.w, C.h); renderer.setScissorTest(true);
-  renderer.render(scene, cam);
+  const dXa = Math.max(...[f.a, f.v].map((i) => S.chars[i].object.position.distanceTo(cam.position)));
+  if (S.view.giap) scene.fog = new THREE.Fog(0x140d09, dXa + 0.55, dXa + 4.6);   // hậu cảnh chìm dần: hai quân đang đánh tách hẳn ra
+  renderer.render(scene, cam); scene.fog = null;
   g.drawImage(renderer.domElement, 0, H - C.h, C.w, C.h, 0, H, C.w, C.h);
   renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); S.fx.setScale(H, S.view.fov); vien.forEach((v, i) => v.copy(cu[i])); for (const o of an) o.visible = true;
   return c;
