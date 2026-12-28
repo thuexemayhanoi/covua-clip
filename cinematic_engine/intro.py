@@ -134,9 +134,10 @@ def shift_srt(text: str, seconds: float = SECONDS) -> str:
     return re.sub(r"(\d{2}):(\d{2}):(\d{2}),(\d{3})", move, text)
 
 
-def attach(opening: Path, episode: Path, out: Path, srt: Path | None = None) -> dict:
+def attach(opening: Path, episode: Path, out: Path, srt: Path | None = None, max_bytes: int | None = None) -> dict:
     """The opening in front of a finished 1080p30 episode. The episode file is only read: its QA and timeline stay valid, and
-    everything counted from its start (chapters, subtitles) moves by SECONDS in the new file."""
+    everything counted from its start (chapters, subtitles) moves by SECONDS in the new file.
+    max_bytes: aim the bitrate at this size when the usual quality would exceed it, so the film needs no second encode for sending."""
     if out.exists():
         raise FileExistsError(out)
     cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(opening), "-i", str(episode)]
@@ -151,7 +152,15 @@ def attach(opening: Path, episode: Path, out: Path, srt: Path | None = None) -> 
     cmd += ["-filter_complex", f"[0:v]{same}[a];[1:v]{same},fade=t=in:st=0:d=0.2[b];[0:a]{pcm}[c];[1:a]{pcm}[d];[a][c][b][d]concat=n=2:v=1:a=1[v][s]", "-map", "[v]", "-map", "[s]"]
     if srt:
         cmd += ["-map", "2:0", "-c:s", "mov_text", "-metadata:s:s:0", "language=vie"]
-    subprocess.run([*cmd, *VIDEO, *AUDIO, "-movflags", "+faststart", str(out)], check=True)
+    video = VIDEO
+    if max_bytes and episode.stat().st_size * 1.25 > max_bytes:
+        dur = SECONDS + float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(episode)],
+                                             check=True, capture_output=True, text=True).stdout)
+        rate = int(max_bytes * 8 / dur * 0.94) - 212_000
+        i = VIDEO.index("-crf")
+        video = [*VIDEO[:i], "-b:v", str(rate), "-maxrate", str(int(rate * 1.6)), "-bufsize", str(rate * 3), *VIDEO[i + 2:]]
+        video[video.index("-preset") + 1] = "fast"
+    subprocess.run([*cmd, *video, *AUDIO, "-movflags", "+faststart", str(out)], check=True)
     return {"out": str(out), "subtitles": str(out.with_suffix(".srt")) if srt else None, "shift_s": SECONDS}
 
 

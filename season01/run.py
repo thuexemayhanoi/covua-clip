@@ -48,7 +48,7 @@ _S = {"S01": {"dir": "season01", "legends": "chess_database/world_championship/l
       "QL": {"dir": "hub_quang_liem", "legends": "chess_database/hub_quang_liem/legends.json", "pacing": "season03",
              "qa": "production_season_03", "ui": "3.2", "opening": True, "effort": "low", "world": "steel", "no": 4,
              "matrix": "hub_quang_liem/games.json",
-             "plan": {"phone": 2, "vua": True, "chien": 2, "elev": 66}}}[SEASON]      # large right column; the close-up frames both fighters; second version of the fight (QA QL01: combat 6.74, then 6.94)
+             "one_pass": True, "plan": {"phone": 2, "vua": True, "chien": 2, "elev": 66}}}[SEASON]      # large right column; the close-up frames both fighters; second version of the fight (QA QL01: combat 6.74, then 6.94)
 SEL = json.loads((ROOT / _S["dir"] / "selection.json").read_text())
 LEGENDS = {g["id"]: g for g in json.loads((ROOT / _S["legends"]).read_text())["games"]}
 WORK = ROOT / "work"
@@ -826,7 +826,7 @@ def deliver(ep: str) -> dict:
     dur = float(probe["format"]["duration"])
     files = {}
     prev = d / f"{ep}_PREVIEW_720p.mp4"
-    if not prev.exists():
+    if not prev.exists() and not _S.get("one_pass"):
         subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(mp4), "-map", "0:v:0", "-map", "0:a:0",
                         "-vf", "scale=1280:720:flags=lanczos", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
                         "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
@@ -840,7 +840,7 @@ def deliver(ep: str) -> dict:
             tmp = d / f"{ep}_FILM.tmp.mp4"
             for x in (tmp, tmp.with_suffix(".srt")):
                 x.unlink(missing_ok=True)
-            intro.attach(opening_file(), mp4, tmp, ep_dir / "subtitles.srt")
+            intro.attach(opening_file(), mp4, tmp, ep_dir / "subtitles.srt", max_bytes=SEND_MAX if _S.get("one_pass") else None)
             tmp.with_suffix(".srt").replace(d / f"{ep}_SUBTITLE.srt")
             tmp.replace(film)
         got = float(ffprobe(film)["format"]["duration"])
