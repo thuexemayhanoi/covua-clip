@@ -1,7 +1,7 @@
 {
  "ep": "QL06",
  "game": "QL20221118_56",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-27T19:56:11Z",
@@ -85,11 +85,65 @@
   },
   "render": {
    "started_utc": "2026-12-28T18:30:47Z",
-   "done": false
+   "finished_utc": "2026-12-28T20:41:10Z",
+   "wall_s": 7823.7,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_QL/QL06/QL06_MASTER_1080p.mp4",
+    "battle_wall_s": 6139.1,
+    "ui_wall_s": 1087.7,
+    "composite_wall_s": 429.7,
+    "bytes": 460198038,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-28T21:06:18Z",
+   "finished_utc": "2026-12-28T21:13:50Z",
+   "wall_s": 451.9,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.24,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/QL06_v3.json",
+    "scores": {
+     "board_2d": 8.14,
+     "characters_3d": 7.46,
+     "combat": 7.34,
+     "camera": 7.88,
+     "lighting": 7.66,
+     "match_info": 8.06,
+     "composition": 8.08,
+     "mobile": 7.3,
+     "commentary": 8.2,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8.2,
+     "history": 10.0,
+     "engine": 7.94,
+     "editing": 7.8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-28T21:42:20Z",
+   "finished_utc": "2026-12-28T21:42:23Z",
+   "wall_s": 3.6,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_QL/QL06",
+    "duration_s": 1623.15,
+    "files": 14,
+    "master_sha256": "66f1d07fc7b2cb68304589e9fb93d32a0507519695e6a30e8c5a265088ed933f",
+    "chapters": 8,
+    "seo_title": "Quang Liêm hạ Carlsen ở cờ chớp tie-break | Bogo-Indian 2022"
+   }
   }
  },
  "created_utc": "2026-12-27T19:56:11Z",
- "updated_utc": "2026-12-28T18:30:47Z",
+ "updated_utc": "2026-12-28T21:42:23Z",
  "errors": [
   {
    "utc": "2026-12-27T19:56:11Z",
@@ -105,6 +159,13 @@
    "utc": "2026-12-27T20:14:16Z",
    "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/54cddff544fff61b",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1028, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 170, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1028, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 274, in script\n    audit_outro(ep, c)\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 367, in audit_outro\n    data, r = cc.ask_json(\"fact_check\", AUDIT_SYSTEM, \"ENGINE:\\n\" + json.dumps(engine, ensure_ascii=False) +\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          \"\\n\\nLINES:\\n\" + json.dumps(lines, ensure_ascii=False), AUDIT_SCHEMA,\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          model=\"claude-sonnet-5-5\", max_tokens=4000, effort=\"medium\", label=f\"outro_audit:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 281, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 220, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 182, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/54cddff544fff61b\n"
+  },
+  {
+   "utc": "2026-12-28T21:42:03Z",
+   "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/de7cc90dd91e6735",
+   "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1086, in run_ep\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 172, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1086, in <lambda>\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n                                               ~~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 864, in deliver\n    s = seo(ep, ch, dur)\n  File \"/home/user/covua-clip/season01/run.py\", line 658, in seo\n    data, r = cc.ask_json(\"seo\", system, \"FACTS:\\n\" + json.dumps(facts, ensure_ascii=False, indent=1), SEO_SCHEMA,\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          max_tokens=6000, effort=\"low\", label=f\"seo:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 281, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 220, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 182, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/de7cc90dd91e6735\n"
   }
- ]
+ ],
+ "review_reason": "QA INCOMPLETE: ",
+ "copyright": "PENDING_MARK"
 }
