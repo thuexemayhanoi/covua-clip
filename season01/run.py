@@ -48,7 +48,7 @@ _S = {"S01": {"dir": "season01", "legends": "chess_database/world_championship/l
       "QL": {"dir": "hub_quang_liem", "legends": "chess_database/hub_quang_liem/legends.json", "pacing": "season03",
              "qa": "production_season_03", "ui": "3.2", "opening": True, "effort": "low", "world": "steel", "no": 4,
              "matrix": "hub_quang_liem/games.json",
-             "plan": {"phone": 2, "vua": True}}}[SEASON]      # large right column; the close-up frames both fighters (QA QL01: combat 6.74)
+             "plan": {"phone": 2, "vua": True, "chien": 2}}}[SEASON]      # large right column; the close-up frames both fighters; second version of the fight (QA QL01: combat 6.74, then 6.94)
 SEL = json.loads((ROOT / _S["dir"] / "selection.json").read_text())
 LEGENDS = {g["id"]: g for g in json.loads((ROOT / _S["legends"]).read_text())["games"]}
 WORK = ROOT / "work"
@@ -1004,9 +1004,9 @@ def short_site(site: str) -> str:
 
 
 def season_plan(v3: Path) -> None:
-    """Options that earlier seasons switched on film by film: layout.phone (ui.json) and canCanh.vua (battle.json)."""
+    """Options that earlier seasons switched on film by film: layout.phone (ui.json), canCanh.vua and boardView.chien (battle.json)."""
     opt = _S.get("plan") or {}
-    for name, key, field, value in (("ui.json", "layout", "phone", opt.get("phone")), ("battle.json", "canCanh", "vua", opt.get("vua"))):
+    for name, key, field, value in (("ui.json", "layout", "phone", opt.get("phone")), ("battle.json", "canCanh", "vua", opt.get("vua")), ("battle.json", "boardView", "chien", opt.get("chien"))):
         if value:
             plan = json.loads((v3 / name).read_text())
             plan[key][field] = value

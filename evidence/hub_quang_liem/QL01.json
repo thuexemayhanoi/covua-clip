@@ -1,7 +1,7 @@
 {
  "ep": "QL01",
  "game": "QL20261222_5",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-27T18:11:15Z",
@@ -79,11 +79,67 @@
   },
   "render": {
    "started_utc": "2026-12-27T23:01:56Z",
-   "done": false
+   "finished_utc": "2026-12-27T23:50:45Z",
+   "wall_s": 2928.9,
+   "done": false,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_QL/QL01/QL01_MASTER_1080p.mp4",
+    "battle_wall_s": 985.8,
+    "ui_wall_s": 1119.7,
+    "composite_wall_s": 687.1,
+    "bytes": 421519350,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-27T23:50:45Z",
+   "finished_utc": "2026-12-28T00:04:14Z",
+   "wall_s": 808.2,
+   "done": false,
+   "result": {
+    "verdict": "FAIL",
+    "mean": null,
+    "failed": [
+     "history"
+    ],
+    "unchecked": [
+     "board_2d",
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "match_info",
+     "composition",
+     "mobile",
+     "commentary",
+     "subtitles",
+     "engine",
+     "editing",
+     "mean"
+    ],
+    "report": "evidence/qa/QL01_v3.json",
+    "scores": {
+     "board_2d": null,
+     "characters_3d": null,
+     "combat": null,
+     "camera": null,
+     "lighting": null,
+     "match_info": null,
+     "composition": null,
+     "mobile": null,
+     "commentary": null,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": null,
+     "history": 5.0,
+     "engine": null,
+     "editing": null
+    }
+   }
   }
  },
  "created_utc": "2026-12-27T18:11:15Z",
- "updated_utc": "2026-12-27T23:01:56Z",
+ "updated_utc": "2026-12-28T00:04:14Z",
  "errors": [
   {
    "utc": "2026-12-27T18:11:15Z",

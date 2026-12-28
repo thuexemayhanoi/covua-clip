@@ -37,15 +37,16 @@ def test_level_needs_two_records_with_the_same_moves():
 
 def test_season_plan_switches_on_the_large_column_and_the_framed_close_up(tmp_path, monkeypatch):
     from season01 import run as R
-    for n, d in (("ui.json", {"layout": {"names": True}}), ("battle.json", {"canCanh": {"w": 434}})):
+    for n, d in (("ui.json", {"layout": {"names": True}}), ("battle.json", {"canCanh": {"w": 434}, "boardView": {"set": "steel"}})):
         (tmp_path / n).write_text(json.dumps(d))
     before = [(tmp_path / n).read_bytes() for n in ("ui.json", "battle.json")]
     monkeypatch.setattr(R, "_S", {})
     sig = R.plan_sig(); R.season_plan(tmp_path)
     assert [(tmp_path / n).read_bytes() for n in ("ui.json", "battle.json")] == before      # other seasons stay as they were
     assert R.short_site("Trực tuyến (chess24)") == "Trực tuyến (chess24)"
-    monkeypatch.setattr(R, "_S", {"plan": {"phone": 2, "vua": True}})
+    monkeypatch.setattr(R, "_S", {"plan": {"phone": 2, "vua": True, "chien": 2}})
     R.season_plan(tmp_path)
     assert json.loads((tmp_path / "ui.json").read_text())["layout"] == {"names": True, "phone": 2}
     assert json.loads((tmp_path / "battle.json").read_text())["canCanh"] == {"w": 434, "vua": True}
+    assert json.loads((tmp_path / "battle.json").read_text())["boardView"] == {"set": "steel", "chien": 2}
     assert R.plan_sig() != sig and R.short_site("Trực tuyến (chess24)") == "chess24" and R.short_site("Oslo, Na Uy") == "Oslo, Na Uy"

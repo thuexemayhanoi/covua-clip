@@ -505,7 +505,7 @@ function playerBlock(g, side, meta, toMove, lost, pos) {
   const step = Math.min(sz * 0.58, (w - 140) / Math.max(1, capt.length));
   if (S.L.names) {   // V3.2: mỗi loại một hình kèm số lượng, không xếp chồng: ở cỡ điện thoại mới phân biệt được quân
     const nhom = new Map(); capt.forEach(p => nhom.set(p, (nhom.get(p) || 0) + 1));
-    const [b1, b2] = S.L.phone ? [80, 116] : [66, 98], rong = [...nhom.values()].reduce((a, n) => a + (n > 1 ? b2 : b1), 0), co = Math.min(1, (w - 104) / Math.max(1, rong));
+    const [b1, b2] = S.L.phone ? [80, 116] : [66, 98], rong = [...nhom.values()].reduce((a, n) => a + (n > 1 ? b2 : b1), 0), co = Math.min(S.L.phone === 2 ? 0.8 : 1, (w - 104) / Math.max(1, rong));   // phone 2: hàng quân bị ăn không chạm nhãn TRẮNG/ĐEN
     let cx = x + 6; g.fillStyle = th.text; g.textAlign = 'left';
     for (const [p, n] of nhom) { g.drawImage(pieceImage31(p, opp, sz, th.P31), cx, r2 - sz * co / 2, sz * co, sz * co); if (n > 1) { g.font = `800 ${Math.round(38 * co)}px Inter`; g.fillText(`${n}`, cx + 74 * co, r2 + 4); } cx += (n > 1 ? b2 : b1) * co; }
   } else

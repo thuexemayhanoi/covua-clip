@@ -93,6 +93,7 @@ export class Choreographer {
     this.actions = {};            // id -> [action]
     this.squares = {};            // id -> [[t, square]]
     this.lifetimes = {};          // id -> {born, gone}
+    this.chien2 = episode.boardView?.chien === 2;   // cảnh đánh bản 2 (QA QL01), bật theo kế hoạch dựng; không bật thì hình y như cũ
     for (const p of episode.pieces) {
       this.actions[p.id] = [];
       this.squares[p.id] = [[-1e9, p.square]];
@@ -105,7 +106,7 @@ export class Choreographer {
   phong(id, t) {
     let k = 0;
     for (const a of this.actions[id]) if (a.the) { const D = a.t1 - a.t0; k = Math.max(k, (a.kind === 'victim' ? 0.85 : 1) * smooth(seg(t, a.t0 + 0.1 * D, a.t0 + 0.33 * D)) * (1 - smooth(seg(t, a.t0 + 0.78 * D, a.t0 + 0.96 * D)))); }
-    return 1 + TO_LEN[this.chars[id].type] * k;
+    return 1 + TO_LEN[this.chars[id].type] * (this.chien2 ? 0.62 : 1) * k;   // bản 2: đã có ô cận cảnh, quân lớn vừa phải để không trùm lên ô bên cạnh
   }
 
   // bộ quân thép: quân đứng sát hai bên giao đấu thu nhỏ lại một chút trong lúc đánh để không che đòn; vẫn ở nguyên ô
@@ -117,7 +118,7 @@ export class Choreographer {
       const gan = 1 - smooth(seg(Math.min(X.distanceTo(g.V), X.distanceTo(g.P), X.distanceTo(g.N)), 1.0, 1.7));
       k = Math.max(k, gan * smooth(seg(t, g.t0 + 0.08 * D, g.t0 + 0.3 * D)) * (1 - smooth(seg(t, g.t0 + 0.8 * D, g.t1))));
     }
-    return 1 - 0.32 * k;
+    return 1 - (this.chien2 ? 0.1 : 0.32) * k;
   }
 
   _push(id, a) { (this.actions[id] ||= []).push(a); }
@@ -141,7 +142,7 @@ export class Choreographer {
           this._push(mv.id, a);
           if (this.chars[mv.id].thep) {
             const khac = ep.pieces.filter((p) => p.id !== mv.id && p.id !== P.capture.id && this.lifetimes[p.id].gone > P.t0 && this.lifetimes[p.id].born <= P.t0).map((p) => sqToVec(this.squareAt(p.id, P.t0)));
-            a.pair = { ...a.pair, reach: a.pair.reach * 1.4 };   // hai quân to lên lúc giao đấu nên đứng xa nhau hơn một chút
+            a.pair = { ...a.pair, reach: a.pair.reach * (this.chien2 ? 1.28 : 1.4) };   // hai quân to lên lúc giao đấu nên đứng xa nhau hơn một chút
             a.the = theDanh(sqToVec(mv.from), sqToVec(P.capture.square), a.pair.reach, khac, type === 'n');
             const ng = huongNga(sqToVec(P.capture.square), a.the.dir, khac, victim.type); a.the.nga = ng.h; a.the.gocNga = ng.goc; a.the.xa = ng.xa;
             this.giaoDau.push({ a: mv.id, v: P.capture.id, t0: a.t0, t1: a.t1, V: sqToVec(P.capture.square), P: new THREE.Vector3(a.the.P.x, 0, a.the.P.z), N: sqToVec(P.capture.square).addScaledVector(ng.h, ng.xa + 0.35) });
@@ -378,6 +379,17 @@ export class Choreographer {
     return idlePose;
   }
 
+  // bản 2: trúng đòn thì thân gập ngược, vai xoay, đầu giật rồi lắc; không đổ cứng nguyên khối (giám khảo QL01)
+  batNguoi(id, ch, t) {
+    for (const a of this.actions[id]) {
+      if (a.kind !== 'victim' || t < a.tImpact || t > a.t1) continue;
+      const s = t - a.tImpact, bat = smooth(seg(s, 0, 0.08)), lac = Math.sin(15 * s) * Math.exp(-5.5 * s), ben = hashStr(id) % 2 ? 1 : -1, B = ch.bones;
+      (B.spine || B.chest)?.rotateX(-0.42 * bat); B.chest?.rotateY(ben * (0.5 * bat + 0.25 * lac));
+      B.head?.rotateX(-0.5 * bat - 0.4 * lac); B.head?.rotateZ(ben * (0.32 * bat + 0.3 * lac));
+      B['upperarm.L']?.rotateZ(0.7 * bat + 0.4 * lac); B['upperarm.R']?.rotateZ(-0.7 * bat - 0.4 * lac);
+    }
+  }
+
   apply(t) {
     const info = [];
     for (const [id, ch] of Object.entries(this.chars)) {
@@ -390,6 +402,7 @@ export class Choreographer {
       applyPose(ch, st.pose);
       // a hit warrior leans away from the blow about its hips (the pedestal under it stays flat on the floor)
       if (st.lean) { const hb = ch.bones.hips || ch.bones['horse.body']; if (hb) hb.rotateX(-st.lean); }
+      if (this.chien2) this.batNguoi(id, ch, t);
       const glowCol = ch.materials.glow.color;
       for (const m of Object.values(ch.materials)) {
         m.opacity = st.opacity;
