@@ -78,7 +78,12 @@ function thepMoi(ch) {
   const m = ch.materials;
   m.blade.color.set(0xa9b4c4); m.blade.metalness = 0.88; m.blade.roughness = 0.3; m.blade.envMapIntensity = 2.0; m.blade.emissiveIntensity = 0.1;
   if (ch.color === 'b') { m.primary.color.set(0x5b6376); m.mane.color.set(0x414858); if (m.cape.metalness > 0.5) m.cape.color.set(0x474e5e); for (const s of ['primary', 'mane', 'cape']) m[s].userData.vien.value.multiplyScalar(1.3); }
-  if (m.cape.metalness < 0.5) { m.cape.color.set(ch.type === 'k' ? 0x9c1226 : 0x5e2ba0); m.cape.roughness = 0.82; m.cape.emissive.multiplyScalar(0.3); m.cape.userData.baseEmissive = m.cape.emissive.clone(); m.cape.userData.vai.value = 1; }   // nhung có nếp gấp, không còn mảng phẳng như nhựa
+  if (ch.color === 'w') for (const s of ['primary', 'mane', 'cape']) if (m[s].metalness > 0.5) {   // thép Trắng luôn sáng: trước đây có góc phản chiếu nền tối, Mã Trắng lẫn với Mã Đen
+    m[s].metalness = 0.88; m[s].roughness = 0.27; m[s].color.set(0xdde2ea); m[s].envMapIntensity = 1.6; m[s].emissive.set(0xdfe6f2); m[s].emissiveIntensity = 0.09; m[s].userData.baseEmissive = m[s].emissive.clone();
+  }
+  if (ch.type === 'n') { m.mane.color.copy(m.trim.color); m.mane.emissive.copy(m.trim.color); m.mane.emissiveIntensity = 0.12; m.mane.userData.baseEmissive = m.mane.emissive.clone(); m.mane.userData.vien.value.multiplyScalar(0.12); if (ch.color === 'b') m.primary.color.set(0x6d778c); }   // bờm màu viền của phe: từ trên cao nhận ra ngay đầu ngựa
+  if (ch.type === 'b') { m.cape.metalness = 0.1; m.cape.envMapIntensity = 0.8; m.cape.emissive.set(0x0f6e62); m.cape.emissiveIntensity = 0.22; }   // áo lễ xanh ngọc của giám mục, khác thân trơn của Tốt
+  if (m.cape.metalness < 0.5) { m.cape.color.set({ k: 0x9c1226, b: 0x0d6156 }[ch.type] ?? 0x5e2ba0); m.cape.roughness = 0.82; m.cape.emissive.multiplyScalar(0.3); m.cape.userData.baseEmissive = m.cape.emissive.clone(); m.cape.userData.vai.value = 1; }   // nhung có nếp gấp, không còn mảng phẳng như nhựa
   if (ch.vuKhi && 'pqkn'.includes(ch.type)) {
     const L = ch.vuKhi.children[0]; L.geometry.computeBoundingBox(); const b = L.geometry.boundingBox, w = b.max.x - b.min.x, h = b.max.y - b.min.y, d = b.max.z - b.min.z;
     const ranh = new THREE.Mesh(new THREE.BoxGeometry(w * 0.2, h * 0.66, d * 1.12).translate(0, b.min.y + h * 0.36, (b.max.z + b.min.z) / 2), new THREE.MeshStandardMaterial({ color: 0x3a4250, metalness: 0.7, roughness: 0.45 }));

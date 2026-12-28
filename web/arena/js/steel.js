@@ -280,12 +280,17 @@ function giapThem(R) {
     R.ball('trim', `forearm.${s}`, E.clone().toArray(), 0.03, { seg: 9 });
     for (let i = 0; i < 4; i++) { const g = V((i - 1.5) * 0.024, 0, 0).applyQuaternion(q); R.ball('primary', `hand.${s}`, H.clone().addScaledVector(d, 0.045).add(g).add(V(0, 0.018, 0)).toArray(), 0.0185, { seg: 7 }); }   // đốt ngón tay
   }
-  for (const y of [0.205, 0.255, 0.305]) if (y < R.yDai - 0.03) {   // rãnh tối và hàng đinh: váy giáp ghép từ nhiều tấm
+  for (const y of [0.25]) if (y < R.yDai - 0.03) {   // một rãnh tối và một hàng đinh: ba hàng làm váy giáp rối ở cỡ thật (QA QL03)
     R.torus('slit', y < 0.23 ? 'root' : 'hips', [0, y, 0], R.bk(y) + 0.0005, 0.0055, { seg: 40, rot: [PI / 2, 0, 0] });
     for (let i = 0; i < 8; i++) { const a = i / 8 * 2 * PI, r = R.bk(y - 0.022) + 0.002; R.ball('trim', y < 0.23 ? 'root' : 'hips', [Math.sin(a) * r, y - 0.022, Math.cos(a) * r], 0.0095, { seg: 6 }); }
   }
   R.torus('primary', 'spine', [0, R.yDai + 0.035, 0], R.bk(R.yDai + 0.035) + 0.006, 0.02, { seg: 34, rot: [PI / 2, 0, 0] });   // vòng bụng dày che chỗ gập
   R.ball('trim', 'spine', [0, R.yDai, R.bk(R.yDai) + 0.012], 0.03, { seg: 12, scale: [1.15, 1, 0.5] });
+  if (R.type === 'q') {                                          // mặt Hậu: má, môi và hai búi tóc bên thái dương, không còn là mảng tím dưới vương miện
+    const [x, y, z] = R.matMui.tam, k = R.matMui.r;
+    for (const a of [-1, 1]) R.ball('primary', 'head', [x + 0.052 * a, y - 0.032, z + k * 0.86], 0.034, { seg: 12 });
+    R.ball('trim', 'head', [x, y - 0.062, z + k * 0.93], 0.022, { seg: 10, scale: [1.5, 0.62, 0.8] });
+  }
   if (R.matMui) {
     const { tam: c, r, y0, y1, rong } = R.matMui, tren = (a, th, k) => V(c[0] + Math.sin(a) * Math.sin(th) * r * k, c[1] + Math.cos(th) * r * k, c[2] + Math.cos(a) * Math.sin(th) * r * k), th = PI * (y0 + y1) / 2;
     R.dat('trim', ong(Array.from({ length: 7 }, (_, i) => tren(0, PI * (y0 - 0.05 + (y1 - y0 + 0.14) * i / 6), 1.06)), 0.0135, 16), 'head');
@@ -423,6 +428,8 @@ function vatLieu2(type, color) {
 export const CAO = { k: 1.26, q: 1.12, b: 1.21, n: 1.15, r: 1.06, p: 0.86 };
 // ngả người ra sau một chút: nhìn từ máy đặt cao vẫn thấy khe mắt dưới vành mũ
 const NGA = { k: { chest: [-0.1, 0, 0], head: [-0.2, 0, 0] }, q: { chest: [-0.08, 0, 0], head: [-0.22, 0, 0] }, b: { chest: [-0.08, 0, 0], head: [-0.2, 0, 0] }, n: { chest: [-0.05, 0, 0] }, r: { chest: [-0.16, 0, 0] }, p: { chest: [-0.08, 0, 0], head: [-0.2, 0, 0] } };
+// bản 2: máy đặt cao 66-71 độ, ngẩng đầu nhiều hơn để thấy mặt chứ không chỉ thấy đỉnh mũ (QA QL03: nhân vật 6,96)
+const NGA2 = { k: { chest: [-0.12, 0, 0], head: [-0.42, 0, 0] }, q: { chest: [-0.12, 0, 0], head: [-0.5, 0, 0] }, b: { chest: [-0.12, 0, 0], head: [-0.44, 0, 0] }, n: { chest: [-0.1, 0, 0], head: [-0.12, 0, 0] }, r: { chest: [-0.24, 0, 0] }, p: { chest: [-0.12, 0, 0], head: [-0.4, 0, 0] } };
 // nhìn từ trên cao vẫn nhận ra vai: Tốt nhỏ hơn hẳn, đầu và mũ của các quân lớn to hơn thân
 const CO_LOAI = { p: 0.86, n: 1.02, b: 1.02, r: 1.03, q: 1.05, k: 1.09 }, DAU = { p: 1.05, n: 1.2, b: 1.2, r: 1, q: 1.3, k: 1.24 };
 const CO = 1.1;                                                  // cỡ quân trên ô cờ: đế rộng khoảng 0,81 ô
@@ -437,7 +444,7 @@ export function buildSteel(type, color, moi = false) {
   bones.head.scale.setScalar(DAU[type]);
   let vuKhi = null;
   if (VU_KHI[type]) { vuKhi = VU_KHI[type](materials.blade, materials.trim); vuKhi.visible = false; vuKhi.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; meshes.push(o); } }); (type === 'r' ? bones.chest : bones['hand.R']).add(vuKhi); }
-  return { object, holder, skeleton, bones, rest, meshes, materials, net: null, scale: CO, type, color, thep: true, height: CAO[type] * CO * CO_LOAI[type], stance: NGA[type], clips: dongTac(type, moi), offK: 1, stride: 1, vuKhi, sangTan: 0.22,   // tan đi mà vẫn giữ màu thép
+  return { object, holder, skeleton, bones, rest, meshes, materials, net: null, scale: CO, type, color, thep: true, height: CAO[type] * CO * CO_LOAI[type], stance: (moi === 2 ? NGA2 : NGA)[type], clips: dongTac(type, moi), offK: 1, stride: 1, vuKhi, sangTan: 0.22,   // tan đi mà vẫn giữ màu thép
    
     stats: [{ triangles: Math.round(kho.tris), vertices: mesh.geometry.attributes.position.count }] };
 }

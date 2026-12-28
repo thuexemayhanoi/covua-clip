@@ -49,7 +49,7 @@ _S = {"S01": {"dir": "season01", "legends": "chess_database/world_championship/l
              "qa": "production_season_03", "ui": "3.2", "opening": True, "effort": "low", "world": "steel", "no": 4,
              "matrix": "hub_quang_liem/games.json",
              "one_pass": True, "plan": {"phone": 2, "vua": True, "chien": 2, "elev": 71},
-             "plan_ep": {"QL02": {"elev": 66}, "QL03": {"elev": 66}}}}[SEASON]      # large right column; the close-up frames both fighters; second version of the fight (QA QL01: combat 6.74, then 6.94)
+             "plan_ep": {"QL02": {"elev": 66}}}}[SEASON]      # large right column; the close-up frames both fighters; second version of the fight (QA QL01: combat 6.74, then 6.94)
 SEL = json.loads((ROOT / _S["dir"] / "selection.json").read_text())
 LEGENDS = {g["id"]: g for g in json.loads((ROOT / _S["legends"]).read_text())["games"]}
 WORK = ROOT / "work"

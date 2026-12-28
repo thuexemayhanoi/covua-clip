@@ -322,3 +322,12 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - Các nhóm được gộp bản này từ 26/12/2026 16:55 UTC; tập trượt (052, 053, 059, 062, 063) dựng lại bằng bản mới.
 - Nhãn "không phải ván thật" hiện nhầm ở phim đã giao: WCL051 (3 chỗ), WCL058 (1), WCL060 (2). Sửa bằng `season03/relabel.py`.
 - Sổ chi phí bị ghi đè lúc 15:09 UTC, đã dựng lại 8 dòng từ `.cache/claude` (có `note`), tổng khớp 30,3097 USD mà chốt ngân sách in ra trước đó.
+
+## Loạt Lê Quang Liêm – Carlsen (cập nhật 28/12/2026)
+
+- **QL02:** đạt QA (trung bình 8,04, mục thấp nhất 7,00), đã giao, SEO ở `seo/hub_quang_liem/QL02/`.
+- **QL03:** trượt hai lần, chưa giao. Lần 1 pha đánh 6,94. Lần 2 pha đánh 7,14 nhưng nhân vật 6,96 (`evidence/qa/QL03_r2_giam_khao.json`, điểm thô chưa trừ độ lệch). Đang dựng lại cả phim bằng bộ quân mới.
+- **Bộ quân bản 2 (28/12):** sửa theo lời chê của giám khảo: Mã Trắng tối lẫn phe, mặt Hậu không rõ, váy giáp rối. Chấm thử sau khi sửa (không phải điểm chính thức): QL03 nhân vật 7,16, pha đánh 7,24, máy quay 7,68; QL04 lần lượt 7,36, 7,44, 7,68. Sau lần chấm thử đó còn chỉnh thêm màu Mã Đen, chưa chấm lại.
+- **Góc máy:** từ QL03 dùng 71 độ; ở 66 độ QL04 chấm thử máy quay 6,98 vì quân cùng cột che nhau.
+- **QL01:** trượt QA, chờ kho biên bản thứ hai (TWIC 1677) rồi dựng lại.
+- **Lời và giọng đọc:** xong QL01–QL13.
