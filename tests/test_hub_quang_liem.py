@@ -35,6 +35,20 @@ def test_level_needs_two_records_with_the_same_moves():
     assert level([same, same, diff]) == "sources_differ"
 
 
+def test_portraits_fill_only_free_moments_and_repeat_safely():
+    from cinematic_engine.broadcast import add_portraits
+    ply = lambda n, t, **k: {"ply": n, "t0": t, "t1": t + 1, "moves": [{"id": f"p{n}"}], "capture": None, "promotion": None, **k}
+    battle = {"fps": 30, "plies": [ply(1, 10), ply(2, 20, capture={"id": "x"}), ply(3, 30), ply(4, 40), ply(5, 50), ply(6, 53)],
+              "canCanh": {"cua": [[20, 21.25, 20]]}}
+    ui = {"can_canh": {"cua": [[20, 21.25]]}, "pv_blocks": [{"t0": 33, "t1": 36}], "think": [{"t0": 39, "t1": 45}], "cards": [{"t0": 60, "t1": 70}]}
+    add_portraits(ui, battle)
+    first = json.dumps([ui, battle]); add_portraits(ui, battle)
+    assert json.dumps([ui, battle]) == first
+    cua = battle["canCanh"]["cua"]
+    assert [c[2] for c in cua] == [10, 20, 30, 50, 53] and [len(c) for c in cua] == [4, 3, 4, 4, 4]     # ply 4 is in a "your move" panel
+    assert cua[2][1] <= 32.8 and cua[3][1] <= 52.7 and [len(c) for c in ui["can_canh"]["cua"]] == [3, 2, 3, 3, 3]
+
+
 def test_season_plan_switches_on_the_large_column_and_the_framed_close_up(tmp_path, monkeypatch):
     from season01 import run as R
     for n, d in (("ui.json", {"layout": {"names": True}}), ("battle.json", {"canCanh": {"w": 434}, "boardView": {"set": "steel"}})):

@@ -48,8 +48,8 @@ _S = {"S01": {"dir": "season01", "legends": "chess_database/world_championship/l
       "QL": {"dir": "hub_quang_liem", "legends": "chess_database/hub_quang_liem/legends.json", "pacing": "season03",
              "qa": "production_season_03", "ui": "3.2", "opening": True, "effort": "low", "world": "steel", "no": 4,
              "matrix": "hub_quang_liem/games.json",
-             "one_pass": True, "plan": {"phone": 2, "vua": True, "chien": 2, "elev": 71},
-             "plan_ep": {"QL02": {"elev": 66}}}}[SEASON]      # large right column; the close-up frames both fighters; second version of the fight (QA QL01: combat 6.74, then 6.94)
+             "one_pass": True, "plan": {"phone": 2, "vua": True, "chien": 2, "elev": 71, "chan_dung": True},
+             "plan_ep": {"QL02": {"elev": 66, "chan_dung": False}}}}[SEASON]      # large right column; the close-up frames both fighters; second version of the fight (QA QL01: combat 6.74, then 6.94)
 SEL = json.loads((ROOT / _S["dir"] / "selection.json").read_text())
 LEGENDS = {g["id"]: g for g in json.loads((ROOT / _S["legends"]).read_text())["games"]}
 WORK = ROOT / "work"
@@ -1019,6 +1019,11 @@ def season_plan(v3: Path, ep: str) -> None:
             plan = json.loads((v3 / name).read_text())
             plan[key][field] = value
             (v3 / name).write_text(json.dumps(plan, ensure_ascii=False))
+    if opt.get("chan_dung"):
+        from cinematic_engine.broadcast import add_portraits
+        ui, battle = (json.loads((v3 / n).read_text()) for n in ("ui.json", "battle.json"))
+        add_portraits(ui, battle)
+        (v3 / "ui.json").write_text(json.dumps(ui, ensure_ascii=False)); (v3 / "battle.json").write_text(json.dumps(battle, ensure_ascii=False))
 
 
 def reopen_edited_script(st: dict) -> bool:

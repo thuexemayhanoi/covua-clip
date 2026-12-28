@@ -750,7 +750,7 @@ function rightPanelBody(g, t, k) {
   }
   y = yb; }
   g.textAlign = 'left'; y += (info.win != null && !isMate) ? (L.names ? 101 : 108) : 70;
-  if (ref && !canCanhAt(t)) {   // đang chiếu ô cận cảnh thì nhãn đánh giá chờ hết pha đánh mới hiện, không bị che nửa dòng (QA WCL052)
+  if (ref && !(canCanhAt(t) && (!chanDungAt(t) || y + 96 > S.bc.can_canh.rect[1]))) {   // đang chiếu ô cận cảnh thì nhãn đánh giá chờ hết pha đánh mới hiện, không bị che nửa dòng (QA WCL052)
     // the engine's choice in the same position, written with its own move number so it never reads as the next move
     if (ref.best_san && ref.best_san !== ref.san) { g.fillStyle = '#a6f0bb'; fitText(g, `${L.names ? 'Máy chọn' : 'Engine thích hơn'}: ${mvNo(ref)} ${ref.best_san}`, x, y, w, L.names ? 40 : S.v31 ? 32 : 29, 'Inter', 'bold'); y += L.names ? 47 : S.v31 ? 41 : 38; }
     else if (ref.best_san && !(LABEL[ref.label] && ref.label !== 'book')) { g.fillStyle = '#7fd69a'; fitText(g, 'Engine: nước tốt nhất ✓', x, y, w, 26, 'Inter', 'bold'); y += 36; }
@@ -857,6 +857,7 @@ function thinkCard(g, t, w0, x, w, bottom) {
   }
   g.restore();
 }
+const chanDungAt = (t) => !!S.bc.can_canh?.cua.some(([a, b, c]) => c && t >= a && t <= b);   // ô chân dung quân vừa đi: nhãn đánh giá vẫn hiện nếu không bị che
 const canCanhAt = (t) => !!S.bc.can_canh && S.bc.can_canh.cua.some(([a, b]) => t >= a && t <= b);
 // V3.2: biểu đồ cho điện thoại, đọc như thanh đánh giá kéo theo thời gian: phần kem ở dưới là cơ hội của Trắng, phần tối ở trên là của
 // Đen. Không có số li ti ở trục; vạch vàng là thế cân bằng.

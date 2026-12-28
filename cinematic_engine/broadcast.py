@@ -543,6 +543,27 @@ def add_close_ups(ui: dict, battle: dict) -> None:
     ui["can_canh"] = {"rect": CLOSE_UP, "cua": [c[:2] for c in cua]}
 
 
+PORTRAIT_S = 3.4       # a portrait stays this long after the piece has arrived
+
+
+def add_portraits(ui: dict, battle: dict) -> None:
+    """The close-up window also shows the piece that has just moved: from above a piece is mostly a round base (QL03 failed
+    twice on this). Not while a card, an analysis line or a "your move" panel is up. Entries carry the piece id; safe to repeat."""
+    fps, plies = battle.get("fps", 30), battle["plies"]
+    shown = [c for c in battle["canCanh"]["cua"] if len(c) == 3]
+    busy = [(c["t0"] - 0.2, c["t1"] + 0.2) for k in ("cards", "pv_blocks", "think") for c in ui.get(k) or []] + [(c[0], c[1]) for c in shown]
+    for p, nxt in zip(plies, plies[1:] + [None]):
+        if p.get("capture") or p.get("promotion"):
+            continue
+        a, b = p["t0"], min([p["t1"] + PORTRAIT_S, *([nxt["t0"] - 0.3] if nxt else []), *(x for x, _ in busy if x > p["t0"])])
+        if b - p["t1"] < 1.2 or any(x < b and y > a for x, y in busy):
+            continue
+        shown.append([round(math.floor(a * fps) / fps, 4), round(math.floor(b * fps) / fps, 4), p["t0"], p["moves"][0]["id"]])
+    shown.sort()
+    battle["canCanh"]["cua"] = shown
+    ui["can_canh"]["cua"] = [[c[0], c[1], *([1] if len(c) == 4 else [])] for c in shown]
+
+
 def left3d_view() -> str:
     v = os.environ.get("COVUA_LEFT3D", "ban")
     if v not in ("ban", "can"):

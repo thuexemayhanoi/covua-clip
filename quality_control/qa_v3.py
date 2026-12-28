@@ -498,6 +498,7 @@ JUDGE_LAYOUT_32 = (JUDGE_SYSTEM[JUDGE_SYSTEM.index("Bố cục: "):JUDGE_SYSTEM.
                    "tích Stockfish; dưới 12% phụ đề. ")
 # the same factual description for plans with the capture close-up; scale and frame sampling are unchanged
 JUDGE_CLOSE_UP = ("dưới 12% phụ đề. ", "dưới 12% phụ đề. Lúc ăn quân, góc dưới cột phải có một ô cận cảnh chiếu chính pha đánh đó, thay chỗ biểu đồ. ")
+JUDGE_PORTRAIT = ("thay chỗ biểu đồ. ", "thay chỗ biểu đồ. Ngay sau mỗi nước thường, ô đó chiếu gần quân vừa đi trong vài giây rồi trả chỗ cho biểu đồ. ")
 CAT_HELP_32 = {"camera": "máy quay 3D: góc bàn cờ đứng yên, thấy rõ thế cờ, quân có bị che không"}
 JUDGE_SCHEMA = {
     "type": "object",
@@ -573,6 +574,8 @@ def judge(video: Path, ep_id: str, tl: dict, battle: dict, window: tuple[float, 
     system = JUDGE_SYSTEM.replace(*JUDGE_LAYOUT_32) if steel else JUDGE_SYSTEM
     if steel and (battle.get("canCanh") or {}).get("cua"):
         system = system.replace(*JUDGE_CLOSE_UP)
+        if any(len(c) == 4 for c in battle["canCanh"]["cua"]):
+            system = system.replace(*JUDGE_PORTRAIT)
     cats = {**CAT_HELP, **CAT_HELP_32} if steel else CAT_HELP
     content: list = [{"type": "text", "text": "Hạng mục cần chấm:\n" + "\n".join(f"- {k}: {v}" for k, v in cats.items())}]
     for i, (kind, t, f) in enumerate(frames):

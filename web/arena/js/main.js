@@ -139,19 +139,29 @@ function datMayVua(f, cam, C, t, k) {
 
 // Ô cận cảnh (giao diện 3.2): lúc ăn quân, một máy thứ hai đứng ngang hai quân đang đánh. Máy chính vẫn đứng yên, thấy trọn bàn.
 // Hình nằm ở dải thêm vào dưới đáy lớp 3D; bước ghép cắt dải đó đặt vào cột phải. Ngoài các cửa sổ thời gian, dải để đen.
+// Chân dung quân vừa đi (cua có thêm mã quân): máy thấp trước mặt, đi theo quân rồi vòng nhẹ và tiến gần. Từ trên cao quân chủ yếu là
+// đế tròn; ô này cho thấy mặt, tay và giáp ở mỗi nước, không chỉ lúc ăn quân.
+function datMayChanDung(id, cam, k) {
+  const ch = S.chars[id], p = ch.object.position, h = ch.height ?? 1.1, tam = new THREE.Vector3(p.x, 0, p.z), g = (p.x > 0 ? -1 : 1) * (0.5 - 0.22 * k);
+  const xa = (h * 0.62 + 0.12) / Math.tan(cam.fov * Math.PI / 360) * (1.08 - 0.1 * k), cao = 0.3;
+  cam.position.set(p.x + Math.sin(g) * Math.cos(cao) * xa, p.y + h * 0.5 + Math.sin(cao) * xa, p.z + Math.cos(g) * Math.cos(cao) * xa); cam.lookAt(p.x, p.y + h * 0.5, p.z); cam.updateMatrixWorld(true);
+  return tam;
+}
 function canCanh(t, chinh) {
   const { ep, W, H, renderer, scene, choreo, board } = S, C = ep.canCanh, c = (S.ghep ||= Object.assign(document.createElement('canvas'), { width: W, height: H + C.h })), g = c.getContext('2d');
   g.drawImage(chinh, 0, 0); g.fillStyle = '#000'; g.fillRect(0, H, W, C.h);
   const cua = C.cua.find(([a, b]) => t >= a && t <= b); if (!cua) return c;
-  const f = choreo.giaoDau.find((x) => Math.abs(x.t0 - cua[2]) < 1e-3); if (!f) return c;
+  const chan = cua[3], f = chan ? { a: chan, v: chan } : choreo.giaoDau.find((x) => Math.abs(x.t0 - cua[2]) < 1e-3); if (!f || (chan && !S.chars[chan]?.object.visible)) return c;
   // trục nhìn ngang: từ chỗ quân tấn công lao tới, đến chỗ nạn nhân đang ngã. Lấy thẳng P→N thì khi nạn nhân ngã quặt lại, hai quân
   // chồng lên nhau trong ô (WCL052, 19…Qxa1+)
-  const truc = f.V.clone().lerp(f.N, 0.6).sub(f.P.clone().lerp(f.V, 0.5)).setY(0), tam = f.V.clone().lerp(f.N, 0.42).lerp(f.P, 0.12); truc.normalize();
+  let tam, cam = (S.camCan ||= new THREE.PerspectiveCamera(26, C.w / C.h, 0.1, 200)); const k = clamp((t - cua[0]) / (cua[1] - cua[0]));
+  if (chan) tam = datMayChanDung(chan, cam, k); else {
+  const truc = f.V.clone().lerp(f.N, 0.6).sub(f.P.clone().lerp(f.V, 0.5)).setY(0); tam = f.V.clone().lerp(f.N, 0.42).lerp(f.P, 0.12); truc.normalize();
   let ngang = new THREE.Vector3(-truc.z, 0, truc.x); if (ngang.z < -0.05 || (Math.abs(ngang.z) <= 0.05 && ngang.x < 0)) ngang.negate();
-  const cam = (S.camCan ||= new THREE.PerspectiveCamera(26, C.w / C.h, 0.1, 200)), k = clamp((t - cua[0]) / (cua[1] - cua[0]));
   const huong = ngang.clone().multiplyScalar(Math.cos(0.52)).addScaledVector(truc, -0.12).setY(Math.sin(0.52)).normalize();
   cam.position.copy(tam).setY(0.6).addScaledVector(huong, (S.chars[f.a].type === 'p' && S.chars[f.v].type === 'p' ? 5.7 : 6.5) - 0.45 * k); cam.lookAt(tam.x, 0.62, tam.z); cam.updateMatrixWorld(true);
   if (C.vua) Object.assign(tam, datMayVua(f, cam, C, t, k));
+  }
   // quân khác đứng giữa máy và hai quân đang đánh thì không vẽ trong ô này
   const an = [], D = cam.position.clone().sub(tam).setY(0).normalize();
   for (const [id, ch] of Object.entries(S.chars)) {

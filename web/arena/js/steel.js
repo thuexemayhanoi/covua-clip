@@ -224,6 +224,15 @@ const DUNG = {
   },
 };
 
+// Bản 2: đế và váy thu nhỏ, vai nở ra, để từ trên cao thấy dáng người đội mũ chứ không phải một chiếc đĩa tròn (QA QL03 lần 3).
+function dangNguoi(R) {
+  for (const gs of Object.values(R.parts)) for (const g of gs) {
+    const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const y = p.getY(i), k = THREE.MathUtils.lerp(0.8, 1.13, THREE.MathUtils.smoothstep(y, 0.12, 0.46)) * THREE.MathUtils.lerp(1, 1 / 1.13, THREE.MathUtils.smoothstep(y, R.K.head - 0.06, R.K.head + 0.04)); p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); }
+    p.needsUpdate = true;   // giữ pháp tuyến cũ: tính lại thì hở đường nối của khối tiện
+  }
+}
+
 // Bàn đấu (không phải mở màn): thêm dấu nhận quân đọc được ở cỡ 45 điểm ảnh. QA WCL059: Vua và Hậu khó phân biệt, Tốt hai bên cùng hình.
 const THEM = {
   k(R) {                                                         // thập tự to và dày, hai đầu loe
@@ -436,7 +445,7 @@ const CO = 1.1;                                                  // cỡ quân t
 const KHO = {};
 // moi: bộ dấu nhận quân và màu thép của bàn đấu; mở màn 10 giây vẫn dùng bản đã duyệt
 export function buildSteel(type, color, moi = false) {
-  const kho = (KHO[moi ? type + color + (moi === 2 ? '2' : '') : type] ||= (() => { const R = new Tuong(type); DUNG[type](R); if (moi) THEM[type]?.(R, color); if (moi === 2) giapThem(R); return R; })());
+  const kho = (KHO[moi ? type + color + (moi === 2 ? '2' : '') : type] ||= (() => { const R = new Tuong(type); DUNG[type](R); if (moi) THEM[type]?.(R, color); if (moi === 2) { giapThem(R); dangNguoi(R); } return R; })());
   const materials = moi ? vatLieu2(type, color) : vatLieu(color), skeleton = kho.buildSkeleton(), mesh = kho.buildMesh(skeleton, materials, moi ? SLOTS2 : SLOTS), meshes = [mesh];
   const object = new THREE.Group(), holder = new THREE.Group(); object.name = color + type; object.add(holder);
   const khung = new THREE.Group(); khung.scale.setScalar(CO * CO_LOAI[type]); khung.add(skeleton.bones[0], mesh); holder.add(khung);
