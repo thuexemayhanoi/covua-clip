@@ -1,7 +1,7 @@
 {
  "ep": "QL23",
  "game": "QL20120709_10",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-28T21:24:38Z",
@@ -96,16 +96,71 @@
   },
   "render": {
    "started_utc": "2026-12-29T19:27:54Z",
-   "done": false
+   "finished_utc": "2026-12-29T22:40:31Z",
+   "wall_s": 11557.5,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_QL/QL23/QL23_MASTER_1080p.mp4",
+    "battle_wall_s": 9634.1,
+    "ui_wall_s": 1029.8,
+    "composite_wall_s": 638.5,
+    "bytes": 582861780,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-29T22:40:32Z",
+   "finished_utc": "2026-12-29T23:04:13Z",
+   "wall_s": 1421.1,
+   "done": true,
+   "result": {
+    "verdict": "INCOMPLETE",
+    "mean": null,
+    "failed": [],
+    "unchecked": [
+     "board_2d",
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "match_info",
+     "composition",
+     "mobile",
+     "commentary",
+     "subtitles",
+     "engine",
+     "editing",
+     "mean"
+    ],
+    "report": "evidence/qa/QL23_v3.json",
+    "scores": {
+     "board_2d": null,
+     "characters_3d": null,
+     "combat": null,
+     "camera": null,
+     "lighting": null,
+     "match_info": null,
+     "composition": null,
+     "mobile": null,
+     "commentary": null,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": null,
+     "history": 10.0,
+     "engine": null,
+     "editing": null
+    }
+   }
   }
  },
  "created_utc": "2026-12-28T21:24:38Z",
- "updated_utc": "2026-12-29T19:27:54Z",
+ "updated_utc": "2026-12-29T23:04:13Z",
  "errors": [
   {
    "utc": "2026-12-28T21:24:38Z",
    "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/a055e2c9cc22314d",
    "trace": "_S.get(\"effort\") else {}), env=c[\"env\"], event=c[\"event\"], title=c[\"title\"],\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     subtitle=c[\"subtitle\"], style_note=c[\"style\"], k_moments=10, pacing=PACING,\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     writer_opts={\"intro_rule\": INTRO_RULE, \"outro_rule\": OUTRO_RULE, \"world\": _S.get(\"world\"), \"max_tokens\": 64000})\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/cinematic_engine/produce.py\", line 471, in produce\n    script = writer.write_paced(sub_an, meta, [m[\"ply\"] for m in moments], think, target_words=target_words,\n                                style_note=style_note, label=ep_id, effort=effort, **(writer_opts or {}))\n  File \"/home/user/covua-clip/commentary/writer.py\", line 452, in write_paced\n    data, res = cc.ask_json(\"commentary\", system_for(world), ask, SCHEMA_PACED, max_tokens=max_tokens, effort=effort,\n                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                            label=label or \"commentary\")\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 281, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 220, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 182, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/a055e2c9cc22314d\n"
   }
- ]
+ ],
+ "review_reason": "QA INCOMPLETE: "
 }
