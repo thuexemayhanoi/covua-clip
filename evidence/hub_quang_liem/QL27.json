@@ -1,7 +1,7 @@
 {
  "ep": "QL27",
  "game": "QL20210828_37",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-29T05:18:34Z",
@@ -94,9 +94,64 @@
   },
   "render": {
    "started_utc": "2026-12-29T21:24:24Z",
-   "done": false
+   "finished_utc": "2026-12-29T23:42:06Z",
+   "wall_s": 8262.4,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_QL/QL27/QL27_MASTER_1080p.mp4",
+    "battle_wall_s": 6986.3,
+    "ui_wall_s": 728.5,
+    "composite_wall_s": 394.1,
+    "bytes": 507524751,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-29T23:42:06Z",
+   "finished_utc": "2026-12-29T23:58:31Z",
+   "wall_s": 984.9,
+   "done": true,
+   "result": {
+    "verdict": "INCOMPLETE",
+    "mean": null,
+    "failed": [],
+    "unchecked": [
+     "board_2d",
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "match_info",
+     "composition",
+     "mobile",
+     "commentary",
+     "subtitles",
+     "engine",
+     "editing",
+     "mean"
+    ],
+    "report": "evidence/qa/QL27_v3.json",
+    "scores": {
+     "board_2d": null,
+     "characters_3d": null,
+     "combat": null,
+     "camera": null,
+     "lighting": null,
+     "match_info": null,
+     "composition": null,
+     "mobile": null,
+     "commentary": null,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": null,
+     "history": 10.0,
+     "engine": null,
+     "editing": null
+    }
+   }
   }
  },
  "created_utc": "2026-12-29T05:18:34Z",
- "updated_utc": "2026-12-29T21:24:24Z"
+ "updated_utc": "2026-12-29T23:58:31Z",
+ "review_reason": "QA INCOMPLETE: "
 }
