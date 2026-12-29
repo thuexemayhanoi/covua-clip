@@ -25,7 +25,7 @@
    "audio_rate": 48000,
    "audio_channels": 2,
    "duration_s": 1326.47,
-   "size_mb": 421.5,
+   "size_mb": 449.2,
    "faststart": true,
    "problems": [],
    "pass": true
@@ -50,7 +50,7 @@
     "result": "0-1",
     "kind": "historical",
     "record": "historical_archive/verification/QL20261222_5.json",
-    "level": "single_record",
+    "level": "two_sources_identical",
     "sha_matches": true,
     "legal": true,
     "pass": true
@@ -291,10 +291,10 @@
    "pass": true
   },
   "history": {
-   "level": "single_record",
+   "level": "two_sources_identical",
    "facts_verified": "8/8",
    "record": "historical_archive/verification/QL20261222_5.json",
-   "pass": false
+   "pass": true
   },
   "pacing": {
    "profile": "season03",
@@ -2108,7 +2108,7 @@
   }
  },
  "judge": {
-  "skipped": "waiting for the session's answer: /home/user/covua-clip/work/phien/a2cd6c99cfc11708"
+  "skipped": "waiting for the session's answer: /home/user/covua-clip/work/phien/5c13d6f2cbe44243"
  },
  "categories": {
   "board_2d": {
@@ -2248,15 +2248,15 @@
   },
   "history": {
    "name": "Historical Accuracy",
-   "score": 5.0,
+   "score": 10.0,
    "score_source": "rubric",
    "gates": {
     "record": true,
-    "history": false
+    "history": true
    },
    "issues": [],
    "min": 7.0,
-   "pass": false
+   "pass": true
   },
   "engine": {
    "name": "Engine Analysis",
@@ -2284,9 +2284,7 @@
   }
  },
  "mean": null,
- "failed": [
-  "history"
- ],
+ "failed": [],
  "unchecked": [
   "board_2d",
   "characters_3d",
@@ -2302,7 +2300,7 @@
   "editing",
   "mean"
  ],
- "verdict": "FAIL",
+ "verdict": "INCOMPLETE",
  "profiles": {
   "basic": {
    "profile": "basic",
@@ -2339,13 +2337,11 @@
     "sound": true,
     "voice": true,
     "subtitles": null,
-    "history": false,
+    "history": true,
     "engine": null,
     "editing": null
    },
-   "failed": [
-    "history"
-   ],
+   "failed": [],
    "unchecked": [
     "board_2d",
     "characters_3d",
@@ -2361,7 +2357,7 @@
     "editing",
     "mean"
    ],
-   "verdict": "FAIL"
+   "verdict": "INCOMPLETE"
   },
   "broadcast": {
    "profile": "broadcast",
@@ -2398,13 +2394,11 @@
     "sound": true,
     "voice": true,
     "subtitles": null,
-    "history": false,
+    "history": true,
     "engine": null,
     "editing": null
    },
-   "failed": [
-    "history"
-   ],
+   "failed": [],
    "unchecked": [
     "board_2d",
     "characters_3d",
@@ -2420,7 +2414,7 @@
     "editing",
     "mean"
    ],
-   "verdict": "FAIL"
+   "verdict": "INCOMPLETE"
   },
   "production_season_01": {
    "profile": "production_season_01",
@@ -2457,13 +2451,11 @@
     "sound": true,
     "voice": true,
     "subtitles": null,
-    "history": false,
+    "history": true,
     "engine": null,
     "editing": null
    },
-   "failed": [
-    "history"
-   ],
+   "failed": [],
    "unchecked": [
     "board_2d",
     "characters_3d",
@@ -2479,7 +2471,7 @@
     "editing",
     "mean"
    ],
-   "verdict": "FAIL"
+   "verdict": "INCOMPLETE"
   },
   "production_season_02": {
    "profile": "production_season_02",
@@ -2516,13 +2508,11 @@
     "sound": true,
     "voice": true,
     "subtitles": null,
-    "history": false,
+    "history": true,
     "engine": null,
     "editing": null
    },
-   "failed": [
-    "history"
-   ],
+   "failed": [],
    "unchecked": [
     "board_2d",
     "characters_3d",
@@ -2538,7 +2528,7 @@
     "editing",
     "mean"
    ],
-   "verdict": "FAIL"
+   "verdict": "INCOMPLETE"
   },
   "production_season_03": {
    "profile": "production_season_03",
@@ -2575,13 +2565,11 @@
     "sound": true,
     "voice": true,
     "subtitles": null,
-    "history": false,
+    "history": true,
     "engine": null,
     "editing": null
    },
-   "failed": [
-    "history"
-   ],
+   "failed": [],
    "unchecked": [
     "board_2d",
     "characters_3d",
@@ -2597,7 +2585,7 @@
     "editing",
     "mean"
    ],
-   "verdict": "FAIL"
+   "verdict": "INCOMPLETE"
   }
  },
  "copyright": {

@@ -1,7 +1,7 @@
 {
  "ep": "QL01",
  "game": "QL20261222_5",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-29T05:04:47Z",
@@ -91,11 +91,25 @@
   },
   "render": {
    "started_utc": "2026-12-29T06:19:06Z",
+   "finished_utc": "2026-12-29T08:17:14Z",
+   "wall_s": 7087.9,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_QL/QL01/QL01_MASTER_1080p.mp4",
+    "battle_wall_s": 5643.4,
+    "ui_wall_s": 855.0,
+    "composite_wall_s": 457.5,
+    "bytes": 449207429,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-29T08:32:34Z",
    "done": false
   }
  },
  "created_utc": "2026-12-27T18:11:15Z",
- "updated_utc": "2026-12-29T06:19:06Z",
+ "updated_utc": "2026-12-29T08:32:34Z",
  "errors": [
   {
    "utc": "2026-12-27T18:11:15Z",
@@ -113,5 +127,5 @@
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1028, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 170, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1028, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 274, in script\n    audit_outro(ep, c)\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 367, in audit_outro\n    data, r = cc.ask_json(\"fact_check\", AUDIT_SYSTEM, \"ENGINE:\\n\" + json.dumps(engine, ensure_ascii=False) +\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          \"\\n\\nLINES:\\n\" + json.dumps(lines, ensure_ascii=False), AUDIT_SCHEMA,\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          model=\"claude-sonnet-5-5\", max_tokens=4000, effort=\"medium\", label=f\"outro_audit:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 281, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 220, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 182, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/c2e138e6402ce01b\n"
   }
  ],
- "review_reason": "QA FAIL: history 5.0"
+ "review_reason": "QA INCOMPLETE: "
 }
