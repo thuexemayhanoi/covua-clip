@@ -136,3 +136,11 @@ Một khung được tính là *đọc được* khi `inside ≥ 0.5` và `area 
 - Chưa làm: bản dọc 9:16.
 
 **Ô cận cảnh tự canh khung (`canCanh.vua`, 27/12/2026).** Bật riêng từng tập. Máy đo thân và vũ khí của cả hai quân quanh lúc trúng đòn, chọn hướng nhìn phía trước bàn mà hai quân ít đè nhau nhất, đứng vừa đủ xa để thấy trọn cả hai. Mỗi pha tính một lần. Máy chính không đổi.
+
+**Cảnh đánh và bộ quân bản 2 (`boardView.chien: 2`, từ QL03, 28/12/2026).** Quân lúc giao đấu phóng to vừa phải vì đã có ô cận cảnh; nạn nhân bật người rồi ngã, mảnh giáp mang màu của nó văng ra và nằm lại. Bộ quân thêm dáng người thấy rõ từ trên cao (`dangNguoi` trong `steel.js`). Không khai `chien` thì hình giữ như cũ.
+
+**Góc máy 71° cho loạt QL (`boardView.elev`).** Ở 66° bản thử QL04 bị 6,98 mục máy quay vì quân cùng cột che nhau. 71° dùng được là nhờ dáng người mới; bộ quân trước đó nhìn từ góc này bị dẹt.
+
+**Ô chân dung (`plan.chan_dung`, `broadcast.add_portraits`).** Ở nước đi không ăn quân, ô góc phải chiếu gần quân vừa đi vài giây rồi trả lại biểu đồ. Ô tự nhường khi có thẻ, biến phân tích, câu đố hoặc pha ăn quân.
+
+Các lựa chọn trên bật theo mùa ở `_S["QL"]["plan"]` trong `season01/run.py`; `plan_ep` đổi riêng từng tập.
