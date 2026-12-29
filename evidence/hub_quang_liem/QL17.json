@@ -1,7 +1,7 @@
 {
  "ep": "QL17",
  "game": "QL20221118_51",
- "status": "VOICE_READY",
+ "status": "RENDERING",
  "stages": {
   "verify": {
    "started_utc": "2026-12-28T12:23:52Z",
@@ -53,11 +53,55 @@
   },
   "script": {
    "started_utc": "2026-12-29T14:27:42Z",
+   "finished_utc": "2026-12-29T14:40:27Z",
+   "wall_s": 764.8,
+   "done": true,
+   "result": {
+    "duration_s": 1817.54,
+    "lines": 252,
+    "words": 5296,
+    "extended": [],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 5,
+    "script_source": {
+     "model": "claude-code-session",
+     "cost_usd": 0.0,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      38,
+      47,
+      56,
+      70,
+      81,
+      89
+     ],
+     "target_s": 1616.0,
+     "nonspeech_s": 465.7,
+     "target_words": 5160,
+     "planned_s": 1817.54
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 107,
+     "duration": 1817.54,
+     "battle_shots": 1,
+     "arrows": 13
+    }
+   },
+   "lines_sha": "ed9b21ef5f35bcdb",
+   "plan_sig": "dab02d00e0a6e743:{\"chan_dung\": true, \"chien\": 2, \"elev\": 71, \"phone\": 2, \"vua\": true}"
+  },
+  "render": {
+   "started_utc": "2026-12-29T14:40:40Z",
    "done": false
   }
  },
  "created_utc": "2026-12-28T12:23:52Z",
- "updated_utc": "2026-12-29T14:27:42Z",
+ "updated_utc": "2026-12-29T14:40:40Z",
  "errors": [
   {
    "utc": "2026-12-28T12:23:52Z",
