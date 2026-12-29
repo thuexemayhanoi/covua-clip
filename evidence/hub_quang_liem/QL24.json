@@ -1,7 +1,7 @@
 {
  "ep": "QL24",
  "game": "QL20120710_25",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-28T23:56:43Z",
@@ -93,9 +93,72 @@
   },
   "render": {
    "started_utc": "2026-12-29T17:43:21Z",
-   "done": false
+   "finished_utc": "2026-12-29T20:07:13Z",
+   "wall_s": 8632.6,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_QL/QL24/QL24_MASTER_1080p.mp4",
+    "battle_wall_s": 7134.5,
+    "ui_wall_s": 881.3,
+    "composite_wall_s": 461.7,
+    "bytes": 502736962,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-29T20:33:07Z",
+   "finished_utc": "2026-12-29T20:35:22Z",
+   "wall_s": 135.4,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.34,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/QL24_v3.json",
+    "scores": {
+     "board_2d": 8.14,
+     "characters_3d": 7.46,
+     "combat": 7.34,
+     "camera": 7.88,
+     "lighting": 7.76,
+     "match_info": 8.26,
+     "composition": 7.98,
+     "mobile": 7.3,
+     "commentary": 8.5,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": 8.3,
+     "history": 10.0,
+     "engine": 8.14,
+     "editing": 8.0
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-29T20:42:25Z",
+   "finished_utc": "2026-12-29T20:42:28Z",
+   "wall_s": 3.2,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_QL/QL24",
+    "duration_s": 1393.34,
+    "files": 14,
+    "master_sha256": "84cb1c21cf429d86b424f62b4f67e427d7fd493d4fadab095e2fb46b915b18ce",
+    "chapters": 7,
+    "seo_title": "Carlsen vs Lê Quang Liêm | Khai cuộc Anh, cờ chớp thế giới 2012"
+   }
   }
  },
  "created_utc": "2026-12-28T23:56:43Z",
- "updated_utc": "2026-12-29T17:43:21Z"
+ "updated_utc": "2026-12-29T20:42:28Z",
+ "review_reason": "QA INCOMPLETE: ",
+ "errors": [
+  {
+   "utc": "2026-12-29T20:42:00Z",
+   "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/a70373e6523abbf8",
+   "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1089, in run_ep\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 172, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1089, in <lambda>\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n                                               ~~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 867, in deliver\n    s = seo(ep, ch, dur)\n  File \"/home/user/covua-clip/season01/run.py\", line 658, in seo\n    data, r = cc.ask_json(\"seo\", system, \"FACTS:\\n\" + json.dumps(facts, ensure_ascii=False, indent=1), SEO_SCHEMA,\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          max_tokens=6000, effort=\"low\", label=f\"seo:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 281, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 220, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 182, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/a70373e6523abbf8\n"
+  }
+ ],
+ "copyright": "PENDING_MARK"
 }
