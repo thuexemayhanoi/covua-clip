@@ -1,7 +1,7 @@
 {
  "ep": "QL17",
  "game": "QL20221118_51",
- "status": "REVIEW",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-28T12:23:52Z",
@@ -111,11 +111,41 @@
   },
   "qa": {
    "started_utc": "2026-12-29T18:04:40Z",
+   "finished_utc": "2026-12-29T18:09:43Z",
+   "wall_s": 302.5,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.09,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/QL17_v3.json",
+    "scores": {
+     "board_2d": 8.24,
+     "characters_3d": 7.26,
+     "combat": 7.24,
+     "camera": 7.48,
+     "lighting": 7.16,
+     "match_info": 7.96,
+     "composition": 7.78,
+     "mobile": 7.2,
+     "commentary": 8.2,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8.1,
+     "history": 10.0,
+     "engine": 7.74,
+     "editing": 7.5
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-29T18:09:43Z",
    "done": false
   }
  },
  "created_utc": "2026-12-28T12:23:52Z",
- "updated_utc": "2026-12-29T18:04:40Z",
+ "updated_utc": "2026-12-29T18:09:43Z",
  "errors": [
   {
    "utc": "2026-12-28T12:23:52Z",
