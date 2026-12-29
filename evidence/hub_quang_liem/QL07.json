@@ -1,7 +1,7 @@
 {
  "ep": "QL07",
  "game": "QL20221118_57",
- "status": "RENDERING",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-27T22:23:52Z",
@@ -85,11 +85,65 @@
   },
   "render": {
    "started_utc": "2026-12-28T21:04:55Z",
-   "done": false
+   "finished_utc": "2026-12-28T23:12:58Z",
+   "wall_s": 7683.7,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_QL/QL07/QL07_MASTER_1080p.mp4",
+    "battle_wall_s": 6075.4,
+    "ui_wall_s": 977.1,
+    "composite_wall_s": 478.2,
+    "bytes": 489864619,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-28T23:28:34Z",
+   "finished_utc": "2026-12-28T23:34:51Z",
+   "wall_s": 377.2,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.15,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/QL07_v3.json",
+    "scores": {
+     "board_2d": 8.34,
+     "characters_3d": 7.06,
+     "combat": 7.44,
+     "camera": 7.38,
+     "lighting": 7.36,
+     "match_info": 8.16,
+     "composition": 7.88,
+     "mobile": 7.1,
+     "commentary": 8.3,
+     "sound": 10.0,
+     "voice": 9.0,
+     "subtitles": 8.2,
+     "history": 10.0,
+     "engine": 8.24,
+     "editing": 7.8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-29T00:01:52Z",
+   "finished_utc": "2026-12-29T00:01:56Z",
+   "wall_s": 4.2,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_QL/QL07",
+    "duration_s": 1557.8,
+    "files": 14,
+    "master_sha256": "a6723f2776800f83b4c4542806d4bae4f922c835bee429d5225773dbc940c8c1",
+    "chapters": 7,
+    "seo_title": "Vua cờ Magnus Carlsen thoát hiểm Armageddon trước Lê Quang Liêm"
+   }
   }
  },
  "created_utc": "2026-12-27T22:23:52Z",
- "updated_utc": "2026-12-28T21:04:55Z",
+ "updated_utc": "2026-12-29T00:01:56Z",
  "errors": [
   {
    "utc": "2026-12-27T22:23:52Z",
@@ -105,6 +159,13 @@
    "utc": "2026-12-27T22:40:04Z",
    "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/edfac16037d64266",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1028, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 170, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1028, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 274, in script\n    audit_outro(ep, c)\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 367, in audit_outro\n    data, r = cc.ask_json(\"fact_check\", AUDIT_SYSTEM, \"ENGINE:\\n\" + json.dumps(engine, ensure_ascii=False) +\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          \"\\n\\nLINES:\\n\" + json.dumps(lines, ensure_ascii=False), AUDIT_SCHEMA,\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          model=\"claude-sonnet-5-5\", max_tokens=4000, effort=\"medium\", label=f\"outro_audit:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 281, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 220, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 182, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/edfac16037d64266\n"
+  },
+  {
+   "utc": "2026-12-29T00:01:36Z",
+   "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/841d9a38b0e4bafa",
+   "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1086, in run_ep\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 172, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1086, in <lambda>\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n                                               ~~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 864, in deliver\n    s = seo(ep, ch, dur)\n  File \"/home/user/covua-clip/season01/run.py\", line 658, in seo\n    data, r = cc.ask_json(\"seo\", system, \"FACTS:\\n\" + json.dumps(facts, ensure_ascii=False, indent=1), SEO_SCHEMA,\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          max_tokens=6000, effort=\"low\", label=f\"seo:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 281, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 220, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 182, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/841d9a38b0e4bafa\n"
   }
- ]
+ ],
+ "review_reason": "QA INCOMPLETE: ",
+ "copyright": "PENDING_MARK"
 }

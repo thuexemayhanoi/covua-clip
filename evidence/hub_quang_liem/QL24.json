@@ -1,0 +1,61 @@
+{
+ "ep": "QL24",
+ "game": "QL20120710_25",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-28T23:56:43Z",
+   "finished_utc": "2026-12-28T23:56:43Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "39873f113cfa09c92fa20188844c8e3a5afbbfed4c7d6b228ab2c0c8e5a50846",
+    "moves_sha256": "d709faded98be70c62c23644194166a9396e0eb40d0fd31c7713816342aae82c",
+    "plies": 80,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/players/Carlsen.zip",
+    "cross_checks": [
+     {
+      "source": "https://www.pgnmentor.com/players/Carlsen.zip",
+      "status": "identical",
+      "common_plies": 80,
+      "date": "2012.07.10",
+      "result": "1-0"
+     },
+     {
+      "source": "https://theweekinchess.com/zips/twic923g.zip",
+      "status": "identical",
+      "common_plies": 80,
+      "date": "2012.07.10",
+      "result": "1-0"
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "5r1r/1p1kqR2/3p2Q1/2nBb3/p1P5/4B3/PPR3PP/7K w - - 9 41",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 536.5
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-28T23:56:43Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-28T23:56:43Z",
+ "updated_utc": "2026-12-28T23:56:43Z"
+}
