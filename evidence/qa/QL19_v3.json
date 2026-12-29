@@ -2316,106 +2316,215 @@
   }
  },
  "judge": {
-  "skipped": "waiting for the session's answer: /home/user/covua-clip/work/phien/9db81b392475b2b4"
+  "summary": "Giao diện ba cột rõ ràng, bàn 2D và 3D khớp thế cờ, khung suy nghĩ không lộ nước sắp đi, ô cận cảnh giúp thấy đòn đánh. Điểm yếu chính: quân 3D bị rút ngắn và che nhau từ góc cao, va chạm còn cứng, phụ đề ngắt giữa cụm nghĩa, không hiển thị nước đề xuất của Stockfish và một góc máy duy nhất suốt phim.",
+  "cost_usd": 0.0,
+  "model": "claude-code-session",
+  "frames": [
+   {
+    "kind": "impact",
+    "t": 153.01,
+    "file": "work/qa/QL19_v3/imp_0.jpg"
+   },
+   {
+    "kind": "impact",
+    "t": 225.42,
+    "file": "work/qa/QL19_v3/imp_1.jpg"
+   },
+   {
+    "kind": "impact",
+    "t": 244.89,
+    "file": "work/qa/QL19_v3/imp_2.jpg"
+   },
+   {
+    "kind": "impact",
+    "t": 273.63,
+    "file": "work/qa/QL19_v3/imp_3.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 177.31,
+    "file": "work/qa/QL19_v3/even_0.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 531.94,
+    "file": "work/qa/QL19_v3/even_1.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 886.56,
+    "file": "work/qa/QL19_v3/even_2.jpg"
+   },
+   {
+    "kind": "even",
+    "t": 1241.19,
+    "file": "work/qa/QL19_v3/even_3.jpg"
+   },
+   {
+    "kind": "480p",
+    "t": 531.94,
+    "file": "work/qa/QL19_v3/m480_0.jpg"
+   },
+   {
+    "kind": "480p",
+    "t": 886.56,
+    "file": "work/qa/QL19_v3/m480_1.jpg"
+   },
+   {
+    "kind": "think",
+    "t": 426.3,
+    "file": "work/qa/QL19_v3/think_0.jpg"
+   },
+   {
+    "kind": "think",
+    "t": 1289.16,
+    "file": "work/qa/QL19_v3/think_1.jpg"
+   }
+  ]
  },
  "categories": {
   "board_2d": {
    "name": "2D Board Readability",
-   "score": null,
-   "score_source": null,
+   "score": 8.34,
+   "score_source": "claude_code_session",
    "gates": {
     "moves": true,
     "contrast": true,
     "layout": true
    },
-   "issues": [],
+   "issues": [
+    "Dấu sao xanh nằm ở góc ô đích, lấn sang ô bên cạnh và chạm vào quân kế bên (khung 0, 1: che một phần quân ở e4/e5).",
+    "Ô xuất phát tô không đều: lúc ô liu tối trên ô xanh (e5, g7, d2), lúc vàng nhạt viền đứt trên ô sáng, nên khó nhận ra nước đi từ đâu.",
+    "Không khung nào có Vua đang bị chiếu nên chưa xác nhận được highlight ô Vua."
+   ],
+   "raw_score": 8.6,
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "characters_3d": {
    "name": "3D Character Quality",
-   "score": null,
-   "score_source": null,
+   "score": 7.46,
+   "score_source": "claude_code_session",
    "gates": {},
-   "issues": [],
+   "issues": [
+    "Nhìn từ trên cao nên quân bị rút ngắn, thân thành khối tròn; Tốt và Mã trắng gần như chỉ còn mũ và vai, khó nhận vai trò (Mã trắng ở b3, e4 trông như cục bạc).",
+    "Mặt Vua và Hậu đơn giản kiểu hoạt hình, mắt to, chưa hợp với chất thép trung cổ của phần giáp.",
+    "Quân đen nhiều chi tiết xanh thẫm và cam nhỏ, dễ rối khi đứng sát nhau ở hàng 7 và 8."
+   ],
+   "raw_score": 7.8,
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "combat": {
    "name": "Combat Animation",
-   "score": null,
-   "score_source": null,
+   "score": 7.54,
+   "score_source": "claude_code_session",
    "gates": {
     "sync": true
    },
-   "issues": [],
+   "issues": [
+    "Quân đòn và nạn nhân chồng lên nhau tại điểm va chạm (khung 0, 3), khó tách ai đánh ai ở bàn chính.",
+    "Phản ứng nạn nhân chủ yếu là ngã nghiêng cứng cả khối cùng đế; tay và thân ít biến dạng nên thiếu lực.",
+    "Tia lửa và vòng sáng lặp lại một kiểu ở cả bốn pha; ô cận cảnh nhỏ, nạn nhân ở khung 2 bị quân đứng sau làm rối."
+   ],
+   "raw_score": 7.8,
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "camera": {
    "name": "Cinematic Camera",
-   "score": null,
-   "score_source": null,
+   "score": 7.98,
+   "score_source": "claude_code_session",
    "gates": {
     "camera": true
    },
-   "issues": [],
+   "issues": [
+    "Quân hàng trên che quân phía sau khi đứng cùng cột: Tượng d7 che Hậu d8 (khung 2, 3, 10), Vua g1 lấn lên Tốt g2, Tốt d4 và d5 dính nhau (khung 4).",
+    "Quân ở hàng 8 nhô ra khỏi mép bàn, Vua h8 gần chạm viền trên khung (khung 6, 11).",
+    "Góc rất cao và đứng yên suốt hơn 23 phút nên rõ thế cờ nhưng ít chiều sâu."
+   ],
+   "raw_score": 8.3,
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "lighting": {
    "name": "Lighting / Materials",
-   "score": null,
-   "score_source": null,
+   "score": 7.86,
+   "score_source": "claude_code_session",
    "gates": {},
-   "issues": [],
+   "issues": [
+    "Ánh sáng đều và phẳng, bóng đổ dài về phía sau hơi gắt, cảnh thiếu không khí chiến trường.",
+    "Quân trắng dễ cháy sáng trên ô kem, quân đen chìm chi tiết trên ô nâu sẫm.",
+    "Lúc va chạm mặt bàn tối đi rồi sáng cục bộ, tông màu lệch rõ so với khung thường."
+   ],
+   "raw_score": 8.0,
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "match_info": {
    "name": "Match Info UI",
-   "score": null,
-   "score_source": null,
+   "score": 8.16,
+   "score_source": "claude_code_session",
    "gates": {
     "spoilers": true
    },
-   "issues": [],
+   "issues": [
+    "Tên giải bị ngắt dòng, chữ 2022 rơi riêng xuống dòng hai.",
+    "Không hiện vòng 4, ngày thi đấu, thể thức cờ nhanh hay hệ số của kỳ thủ.",
+    "Danh sách nước chỉ có hai dòng; nước đi lặp ở tiêu đề, danh sách, dòng Stockfish và thẻ phụ đề."
+   ],
+   "raw_score": 8.4,
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "composition": {
    "name": "Visual Composition",
-   "score": null,
-   "score_source": null,
+   "score": 7.98,
+   "score_source": "claude_code_session",
    "gates": {
     "layout": true
    },
-   "issues": [],
+   "issues": [
+    "Cột phải dày chữ ở nửa trên, còn khoảng trống giữa nhãn nước đi và ô câu hỏi ở khung 10, 11.",
+    "Khung tên của Trắng thừa khoảng trống khi chưa có quân bị bắt (khung 0, 4), hai khung trên dưới không cân.",
+    "Nhiều viền vàng mảnh và hộp cùng độ nổi làm phân cấp thị giác bị loãng."
+   ],
+   "raw_score": 8.2,
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "mobile": {
    "name": "Mobile Readability",
-   "score": null,
-   "score_source": null,
+   "score": 7.2,
+   "score_source": "claude_code_session",
    "gates": {
     "layout": true
    },
-   "issues": [],
+   "issues": [
+    "Ở 854x480, danh sách nước và dòng 'Tấn công mở' nhỏ, nét mảnh, khó đọc trên điện thoại.",
+    "Bàn 2D chỉ rộng khoảng 235 px, quân nhỏ; ký hiệu quân bị bắt và số đếm rất bé.",
+    "Quân 3D ở cỡ này khó phân biệt Tốt, Mã và Tượng nếu không nhìn bàn 2D."
+   ],
+   "raw_score": 8.1,
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "commentary": {
    "name": "Chess Commentary",
-   "score": null,
-   "score_source": null,
+   "score": 8.2,
+   "score_source": "claude_code_session",
    "gates": {
     "commentary": true,
     "pacing": true
    },
-   "issues": [],
+   "issues": [
+    "Cụm 'máy chấm', 'biến phân tích của máy', 'nhỉnh hơn khoảng nửa tốt' lặp quá dày, làm giọng kể khô ở trung cuộc.",
+    "Ẩn dụ quả lắc, voi chiến, chiến xa, nữ tướng dùng liên tục, đôi chỗ sáo.",
+    "Một số nước giải thích quá nhiều câu (ply 30, 42, 63), nhịp chậm; phần kết dài với bốn bài học nối tiếp."
+   ],
+   "raw_score": 8.4,
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "sound": {
    "name": "Sound Design",
@@ -2443,14 +2552,19 @@
   },
   "subtitles": {
    "name": "Subtitle Quality",
-   "score": null,
-   "score_source": null,
+   "score": 7.5,
+   "score_source": "claude_code_session",
    "gates": {
     "subtitles": true
    },
-   "issues": [],
+   "issues": [
+    "Ngắt dòng giữa cụm nghĩa: 'Hai phương án kế tiếp của máy đều để Trắng' (khung 5), 'chiến xa phía' (khung 6).",
+    "Khung 4 chữ xám mờ khi đang chuyển, tương phản yếu.",
+    "Khung hộp co giãn theo độ dài câu và xen kẽ với thẻ nước đi cùng vị trí nên mắt phải bắt lại."
+   ],
+   "raw_score": 8.0,
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "history": {
    "name": "Historical Accuracy",
@@ -2466,52 +2580,49 @@
   },
   "engine": {
    "name": "Engine Analysis",
-   "score": null,
-   "score_source": null,
+   "score": 7.74,
+   "score_source": "claude_code_session",
    "gates": {
     "engine": true
    },
-   "issues": [],
+   "issues": [
+    "Không thấy nước đề xuất hay biến chính của Stockfish trong khung nào, dù lời bình thường xuyên nhắc tới.",
+    "Biểu đồ gần như một đường phẳng, không có thang số hay mốc nước đi, ít giá trị thông tin.",
+    "Độ sâu dao động từ 16 đến 98 không giải thích; '+0.0' hiện dấu cộng thừa.",
+    "Lúc ăn quân, nhãn chất lượng nước đi chưa hiện ở cột phải trong khi bàn 2D đã có sao."
+   ],
+   "raw_score": 8.0,
    "min": 7.0,
-   "pass": null
+   "pass": true
   },
   "editing": {
    "name": "Video Editing",
-   "score": null,
-   "score_source": null,
+   "score": 7.9,
+   "score_source": "claude_code_session",
    "gates": {
     "sync": true,
     "camera": true,
     "pacing": true
    },
-   "issues": [],
+   "issues": [
+    "Toàn phim chỉ một cảnh máy 3D kéo dài 1418,5 giây, không có chuyển cảnh, dễ đơn điệu.",
+    "Bàn 2D đã hiện quân ở ô đích trong khi bàn 3D còn đang giao đòn (khung 0 đến 3), lệch nhau một nhịp.",
+    "Đoạn chiếu lặp ở cuối và nhiều câu giải thích trên bàn đứng yên khiến nhịp chùng."
+   ],
+   "raw_score": 7.9,
    "min": 7.0,
-   "pass": null
+   "pass": true
   }
  },
- "mean": null,
+ "mean": 8.26,
  "failed": [],
- "unchecked": [
-  "board_2d",
-  "characters_3d",
-  "combat",
-  "camera",
-  "lighting",
-  "match_info",
-  "composition",
-  "mobile",
-  "commentary",
-  "subtitles",
-  "engine",
-  "editing",
-  "mean"
- ],
- "verdict": "INCOMPLETE",
+ "unchecked": [],
+ "verdict": "PASS",
  "profiles": {
   "basic": {
    "profile": "basic",
    "label": "V3 BASIC PRODUCTION (chủ repo duyệt 2026-12-17)",
-   "mean": null,
+   "mean": 8.26,
    "mean_min": 7.5,
    "minimums": {
     "board_2d": 8.0,
@@ -2531,44 +2642,32 @@
     "editing": 7.0
    },
    "category_pass": {
-    "board_2d": null,
-    "characters_3d": null,
-    "combat": null,
-    "camera": null,
-    "lighting": null,
-    "match_info": null,
-    "composition": null,
-    "mobile": null,
-    "commentary": null,
+    "board_2d": true,
+    "characters_3d": true,
+    "combat": true,
+    "camera": true,
+    "lighting": true,
+    "match_info": true,
+    "composition": true,
+    "mobile": true,
+    "commentary": true,
     "sound": true,
     "voice": true,
-    "subtitles": null,
+    "subtitles": false,
     "history": true,
-    "engine": null,
-    "editing": null
+    "engine": true,
+    "editing": true
    },
-   "failed": [],
-   "unchecked": [
-    "board_2d",
-    "characters_3d",
-    "combat",
-    "camera",
-    "lighting",
-    "match_info",
-    "composition",
-    "mobile",
-    "commentary",
-    "subtitles",
-    "engine",
-    "editing",
-    "mean"
+   "failed": [
+    "subtitles"
    ],
-   "verdict": "INCOMPLETE"
+   "unchecked": [],
+   "verdict": "FAIL"
   },
   "broadcast": {
    "profile": "broadcast",
    "label": "Mục tiêu phát sóng 8,5 (để dành cho V4)",
-   "mean": null,
+   "mean": 8.26,
    "mean_min": null,
    "minimums": {
     "board_2d": 8.5,
@@ -2588,24 +2687,23 @@
     "editing": 8.5
    },
    "category_pass": {
-    "board_2d": null,
-    "characters_3d": null,
-    "combat": null,
-    "camera": null,
-    "lighting": null,
-    "match_info": null,
-    "composition": null,
-    "mobile": null,
-    "commentary": null,
+    "board_2d": false,
+    "characters_3d": false,
+    "combat": false,
+    "camera": false,
+    "lighting": false,
+    "match_info": false,
+    "composition": false,
+    "mobile": false,
+    "commentary": false,
     "sound": true,
     "voice": true,
-    "subtitles": null,
+    "subtitles": false,
     "history": true,
-    "engine": null,
-    "editing": null
+    "engine": false,
+    "editing": false
    },
-   "failed": [],
-   "unchecked": [
+   "failed": [
     "board_2d",
     "characters_3d",
     "combat",
@@ -2617,15 +2715,15 @@
     "commentary",
     "subtitles",
     "engine",
-    "editing",
-    "mean"
+    "editing"
    ],
-   "verdict": "INCOMPLETE"
+   "unchecked": [],
+   "verdict": "FAIL"
   },
   "production_season_01": {
    "profile": "production_season_01",
    "label": "PRODUCTION_SEASON_01 — Huyền Thoại Kỳ Đài Thế Giới (chủ repo đặt 2026-12-18)",
-   "mean": null,
+   "mean": 8.26,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 8.0,
@@ -2645,44 +2743,32 @@
     "editing": 7.0
    },
    "category_pass": {
-    "board_2d": null,
-    "characters_3d": null,
-    "combat": null,
-    "camera": null,
-    "lighting": null,
-    "match_info": null,
-    "composition": null,
-    "mobile": null,
-    "commentary": null,
+    "board_2d": true,
+    "characters_3d": true,
+    "combat": true,
+    "camera": true,
+    "lighting": true,
+    "match_info": true,
+    "composition": true,
+    "mobile": true,
+    "commentary": true,
     "sound": true,
     "voice": true,
-    "subtitles": null,
+    "subtitles": false,
     "history": true,
-    "engine": null,
-    "editing": null
+    "engine": true,
+    "editing": true
    },
-   "failed": [],
-   "unchecked": [
-    "board_2d",
-    "characters_3d",
-    "combat",
-    "camera",
-    "lighting",
-    "match_info",
-    "composition",
-    "mobile",
-    "commentary",
-    "subtitles",
-    "engine",
-    "editing",
-    "mean"
+   "failed": [
+    "subtitles"
    ],
-   "verdict": "INCOMPLETE"
+   "unchecked": [],
+   "verdict": "FAIL"
   },
   "production_season_02": {
    "profile": "production_season_02",
    "label": "PRODUCTION_SEASON_02 — Huyền Thoại Kỳ Đài Thế Giới, 1 ván 1 video 20-60 phút (chủ kênh đặt 2026-12-19)",
-   "mean": null,
+   "mean": 8.26,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 8.0,
@@ -2702,44 +2788,32 @@
     "editing": 7.0
    },
    "category_pass": {
-    "board_2d": null,
-    "characters_3d": null,
-    "combat": null,
-    "camera": null,
-    "lighting": null,
-    "match_info": null,
-    "composition": null,
-    "mobile": null,
-    "commentary": null,
+    "board_2d": true,
+    "characters_3d": true,
+    "combat": true,
+    "camera": true,
+    "lighting": true,
+    "match_info": true,
+    "composition": true,
+    "mobile": true,
+    "commentary": true,
     "sound": true,
     "voice": true,
-    "subtitles": null,
+    "subtitles": false,
     "history": true,
-    "engine": null,
-    "editing": null
+    "engine": true,
+    "editing": true
    },
-   "failed": [],
-   "unchecked": [
-    "board_2d",
-    "characters_3d",
-    "combat",
-    "camera",
-    "lighting",
-    "match_info",
-    "composition",
-    "mobile",
-    "commentary",
-    "subtitles",
-    "engine",
-    "editing",
-    "mean"
+   "failed": [
+    "subtitles"
    ],
-   "verdict": "INCOMPLETE"
+   "unchecked": [],
+   "verdict": "FAIL"
   },
   "production_season_03": {
    "profile": "production_season_03",
    "label": "Season 03: mọi hạng mục từ 7 trở lên (chủ repo, 25/12/2026)",
-   "mean": null,
+   "mean": 8.26,
    "mean_min": 7.0,
    "minimums": {
     "board_2d": 7.0,
@@ -2759,39 +2833,25 @@
     "editing": 7.0
    },
    "category_pass": {
-    "board_2d": null,
-    "characters_3d": null,
-    "combat": null,
-    "camera": null,
-    "lighting": null,
-    "match_info": null,
-    "composition": null,
-    "mobile": null,
-    "commentary": null,
+    "board_2d": true,
+    "characters_3d": true,
+    "combat": true,
+    "camera": true,
+    "lighting": true,
+    "match_info": true,
+    "composition": true,
+    "mobile": true,
+    "commentary": true,
     "sound": true,
     "voice": true,
-    "subtitles": null,
+    "subtitles": true,
     "history": true,
-    "engine": null,
-    "editing": null
+    "engine": true,
+    "editing": true
    },
    "failed": [],
-   "unchecked": [
-    "board_2d",
-    "characters_3d",
-    "combat",
-    "camera",
-    "lighting",
-    "match_info",
-    "composition",
-    "mobile",
-    "commentary",
-    "subtitles",
-    "engine",
-    "editing",
-    "mean"
-   ],
-   "verdict": "INCOMPLETE"
+   "unchecked": [],
+   "verdict": "PASS"
   }
  },
  "copyright": {
