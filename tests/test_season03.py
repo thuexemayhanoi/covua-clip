@@ -207,3 +207,4 @@ def test_thumbnail_shows_the_move_its_words_name():
     assert S.thumbnail_ply(plies, [16, 24], "NƯỚC 18 QUYẾT ĐỊNH")["ply"] == 35     # no think moment there: White's move 18
     assert S.thumbnail_ply(plies, [16, 24, 39], "KASPAROV VS DEEP BLUE")["ply"] == 16
     assert S.thumbnail_ply(plies, [16, 24, 39], "THẦN ĐỒNG 13 TUỔI")["ply"] == 16
+    assert S.thumbnail_ply(plies, [16, 24, 39], "CARLSEN BỎ LỠ CHIẾU HẾT", 35)["ply"] == 35     # the matrix names the move (QL09)
