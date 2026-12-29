@@ -734,6 +734,24 @@ def thumbnail(ep: str, mp4: Path, text: str, out: Path) -> None:
     im.convert("RGB").save(out, "JPEG", quality=92)
 
 
+THUMB_PAIRS = {("RUY", "LOPEZ"), ("BÓP", "NGHẸT"), ("HƠN", "TỐT"), ("VẪN", "THUA")}
+
+
+def thumb_cuts(text: str) -> list[list[list[str]]]:
+    """Every way to set the thumbnail words in one to three lines. A number stays with the word it names or counts, and a pair
+    stays whole, unless each half has a line to itself ("103 / NƯỚC!"). Seen: "NƯỚC / 17 QUYẾT / ĐỊNH" (WCL100), "VÁN / 1 CHUNG
+    / KẾT" (QL17), "THẮNG LẦN / 2 TRONG / NGÀY" (QL06)."""
+    ws = text.upper().split()
+    cuts = [[ws]] + [[ws[:i], ws[i:]] for i in range(1, len(ws))] + \
+        [[ws[:i], ws[i:j], ws[j:]] for i in range(1, len(ws)) for j in range(i + 1, len(ws))]
+
+    def parted(p: list[str], q: list[str]) -> bool:
+        a, b = p[-1], q[0].rstrip("!?")
+        pair = (a in ("NƯỚC", "VÁN", "LẦN") and b.isdigit()) or (a.isdigit() and b == "NƯỚC") or (a, b) in THUMB_PAIRS
+        return pair and len(p) + len(q) > 2
+    return [ls for ls in cuts if not any(parted(p, q) for p, q in zip(ls, ls[1:]))]
+
+
 def thumbnail_32(ep: str, frame, text: str):
     """V3.2: the steel board alone on the right, the words on a plain ground on the left. Text over the whole frame covered
     the players' names, the 2D board and the caption (group D, WCL060)."""
@@ -758,11 +776,7 @@ def thumbnail_32(ep: str, frame, text: str):
 
     d.text((36, 30), SERIES, font=fit(SERIES, 32), fill=(232, 196, 92))
     # the words in two or three lines, whichever gives the larger letters
-    ws = text.upper().split()
-    cuts = [[ws]] + [[ws[:i], ws[i:]] for i in range(1, len(ws))] + \
-        [[ws[:i], ws[i:j], ws[j:]] for i in range(1, len(ws)) for j in range(i + 1, len(ws))]
-    # "NƯỚC 17" stays on one line (WCL100: "NƯỚC / 17 QUYẾT / ĐỊNH")
-    cuts = [ls for ls in cuts if not any(p[-1] == "NƯỚC" and q[0].isdigit() for p, q in zip(ls, ls[1:]))]
+    cuts = thumb_cuts(text)
     size, lines = max(((min(min(fit(" ".join(l), 150).size for l in ls), 400 // len(ls) * 100 // 122), [" ".join(l) for l in ls]) for ls in cuts),
                       key=lambda v: v[0])
     f = ImageFont.truetype(path, size)

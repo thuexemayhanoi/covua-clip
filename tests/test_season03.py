@@ -208,3 +208,14 @@ def test_thumbnail_shows_the_move_its_words_name():
     assert S.thumbnail_ply(plies, [16, 24, 39], "KASPAROV VS DEEP BLUE")["ply"] == 16
     assert S.thumbnail_ply(plies, [16, 24, 39], "THẦN ĐỒNG 13 TUỔI")["ply"] == 16
     assert S.thumbnail_ply(plies, [16, 24, 39], "CARLSEN BỎ LỠ CHIẾU HẾT", 35)["ply"] == 35     # the matrix names the move (QL09)
+
+
+def test_thumbnail_keeps_a_number_with_its_word():
+    """QL17 was delivered as "VÁN / 1 CHUNG / KẾT", QL06 as "THẮNG LẦN / 2 TRONG / NGÀY"."""
+    from season01.run import thumb_cuts
+    lines = lambda t: [" / ".join(" ".join(l) for l in ls) for ls in thumb_cuts(t)]
+    assert "VÁN / 1 CHUNG / KẾT" not in lines("VÁN 1 CHUNG KẾT") and "VÁN 1 / CHUNG KẾT" in lines("VÁN 1 CHUNG KẾT")
+    assert "THẮNG LẦN / 2 TRONG / NGÀY" not in lines("THẮNG LẦN 2 TRONG NGÀY")
+    assert "NƯỚC / 17 QUYẾT / ĐỊNH" not in lines("NƯỚC 17 QUYẾT ĐỊNH")
+    assert "RÉTI 33 / NƯỚC" not in lines("RÉTI 33 NƯỚC") and "103 / NƯỚC!" in lines("103 NƯỚC!")
+    assert "RUY / LOPEZ BÓP / NGHẸT" not in lines("RUY LOPEZ BÓP NGHẸT") and "RUY LOPEZ / BÓP NGHẸT" in lines("RUY LOPEZ BÓP NGHẸT")
