@@ -1,0 +1,68 @@
+{
+ "ep": "QL26",
+ "game": "QL20210424_25",
+ "status": "VERIFIED",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-29T02:33:56Z",
+   "finished_utc": "2026-12-29T02:33:56Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "74ccff8cf95324bfc4936fab3eb7b7c46bd8d776c3169191877ca642d3461a6e",
+    "moves_sha256": "c03b1e4f5017cfddce3558dc881087db4ccbe1c008b323bfea048e3d8cd4e7d4",
+    "plies": 104,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/players/Carlsen.zip",
+    "cross_checks": [
+     {
+      "source": "https://www.pgnmentor.com/players/Carlsen.zip",
+      "status": "identical",
+      "common_plies": 104,
+      "date": "2021.04.24",
+      "result": "0-1"
+     },
+     {
+      "source": "https://theweekinchess.com/zips/twic1381g.zip",
+      "status": "identical",
+      "common_plies": 104,
+      "date": "2021.04.24",
+      "result": "0-1"
+     }
+    ],
+    "result": "0-1",
+    "result_consistent": true,
+    "final_fen": "8/8/1p6/pB4p1/bk2P1P1/6K1/8/8 w - - 0 53",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 528.6
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-29T02:48:47Z",
+   "done": false
+  }
+ },
+ "created_utc": "2026-12-29T02:33:56Z",
+ "updated_utc": "2026-12-29T02:48:47Z",
+ "errors": [
+  {
+   "utc": "2026-12-29T02:33:56Z",
+   "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/f146a824b479dfcf",
+   "trace": "_S.get(\"effort\") else {}), env=c[\"env\"], event=c[\"event\"], title=c[\"title\"],\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     subtitle=c[\"subtitle\"], style_note=c[\"style\"], k_moments=10, pacing=PACING,\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     writer_opts={\"intro_rule\": INTRO_RULE, \"outro_rule\": OUTRO_RULE, \"world\": _S.get(\"world\"), \"max_tokens\": 64000})\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/cinematic_engine/produce.py\", line 471, in produce\n    script = writer.write_paced(sub_an, meta, [m[\"ply\"] for m in moments], think, target_words=target_words,\n                                style_note=style_note, label=ep_id, effort=effort, **(writer_opts or {}))\n  File \"/home/user/covua-clip/commentary/writer.py\", line 452, in write_paced\n    data, res = cc.ask_json(\"commentary\", system_for(world), ask, SCHEMA_PACED, max_tokens=max_tokens, effort=effort,\n                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                            label=label or \"commentary\")\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 281, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 220, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 182, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/f146a824b479dfcf\n"
+  }
+ ]
+}
