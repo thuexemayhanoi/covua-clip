@@ -656,6 +656,21 @@ def hold_captions(caps: list[dict], duration: float, *, gap_s: float = 1.2, join
             a["t1"] = round(b["t0"] - 0.04, 3)
     if out:
         out[-1]["t1"] = round(max(out[-1]["t1"], duration - 0.2), 3)
+    return ease_fast(out, max_cps) if max_cps else out
+
+
+def ease_fast(caps: list[dict], max_cps: float, most_s: float = 0.25) -> list[dict]:
+    """A cue still faster than max_cps with no pause around it takes a moment from the slower cue beside it: only their shared
+    edge moves, by most_s at most, and the neighbour stays within max_cps too (QL10: 21.1 characters a second for one line)."""
+    out = [dict(c) for c in caps]
+    room = lambda c: c["t1"] - c["t0"] - len(c["text"]) / max_cps      # seconds to spare; negative: too fast
+    for i, c in enumerate(out):
+        for j, mine, theirs, way in ((i + 1, "t1", "t0", 1), (i - 1, "t0", "t1", -1)):
+            if room(c) >= 0 or not 0 <= j < len(out) or abs(out[j][theirs] - c[mine]) > 0.1:
+                continue
+            d = min(-room(c) + 0.002, room(out[j]), most_s)
+            if d > 0:
+                c[mine], out[j][theirs] = round(c[mine] + way * d, 3), round(out[j][theirs] + way * d, 3)
     return out
 
 

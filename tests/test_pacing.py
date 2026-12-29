@@ -189,3 +189,14 @@ def test_paced_captions_get_reading_time_from_the_pause_after_them():
     out = B.hold_captions(caps, 30.0, max_cps=20.5)
     assert all(len(c["text"]) / (c["t1"] - c["t0"]) <= 21.0 for c in out)
     assert out[0]["t0"] == 10.0 and out[1]["t1"] <= 16.0 - 0.3 + 1e-6 and out[2]["t0"] == 16.0
+
+
+def test_a_fast_cue_borrows_time_from_the_slower_cue_beside_it():
+    """QL10: 28 characters in 1.324 s (21.1 a second, limit 21) with cues on both sides and no pause."""
+    from cinematic_engine.broadcast import ease_fast
+    caps = [{"t0": 0.0, "t1": 2.28, "text": "x" * 44}, {"t0": 2.32, "t1": 3.644, "text": "y" * 28}, {"t0": 3.684, "t1": 5.6, "text": "z" * 34}]
+    out = ease_fast(caps, 20.5)
+    assert all(len(c["text"]) / (c["t1"] - c["t0"]) <= 20.5 for c in out) and caps[1]["t1"] == 3.644
+    assert out[0] == caps[0] and out[1]["t0"] == 2.32 and abs(out[2]["t0"] - out[1]["t1"] - 0.04) < 1e-6 and out[2]["t0"] - 3.684 < 0.1
+    alone = [{"t0": 0.0, "t1": 1.0, "text": "x" * 30}, {"t0": 2.0, "t1": 3.0, "text": "y"}]       # a pause beside it: nothing to borrow
+    assert ease_fast(alone, 20.5) == alone

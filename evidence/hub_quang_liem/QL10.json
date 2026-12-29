@@ -1,7 +1,7 @@
 {
  "ep": "QL10",
  "game": "QL20140619_71",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-28T02:47:51Z",
@@ -98,11 +98,66 @@
   },
   "render": {
    "started_utc": "2026-12-29T08:30:34Z",
-   "done": false
+   "finished_utc": "2026-12-29T11:31:51Z",
+   "wall_s": 10877.1,
+   "done": false,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_QL/QL10/QL10_MASTER_1080p.mp4",
+    "battle_wall_s": 8924.8,
+    "ui_wall_s": 1115.2,
+    "composite_wall_s": 579.6,
+    "bytes": 736629469,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-29T11:31:51Z",
+   "finished_utc": "2026-12-29T11:54:04Z",
+   "wall_s": 1333.1,
+   "done": false,
+   "result": {
+    "verdict": "FAIL",
+    "mean": null,
+    "failed": [
+     "subtitles"
+    ],
+    "unchecked": [
+     "board_2d",
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "match_info",
+     "composition",
+     "mobile",
+     "commentary",
+     "engine",
+     "editing",
+     "mean"
+    ],
+    "report": "evidence/qa/QL10_v3.json",
+    "scores": {
+     "board_2d": null,
+     "characters_3d": null,
+     "combat": null,
+     "camera": null,
+     "lighting": null,
+     "match_info": null,
+     "composition": null,
+     "mobile": null,
+     "commentary": null,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": null,
+     "history": 10.0,
+     "engine": null,
+     "editing": null
+    }
+   }
   }
  },
  "created_utc": "2026-12-28T02:47:51Z",
- "updated_utc": "2026-12-29T08:30:34Z",
+ "updated_utc": "2026-12-29T11:54:04Z",
  "errors": [
   {
    "utc": "2026-12-28T02:47:51Z",
@@ -119,5 +174,6 @@
    "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/8a0c7ff0c1697298",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1049, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 171, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1049, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 275, in script\n    audit_outro(ep, c)\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 369, in audit_outro\n    data, r = cc.ask_json(\"fact_check\", AUDIT_SYSTEM, \"ENGINE:\\n\" + json.dumps(engine, ensure_ascii=False) +\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          \"\\n\\nLINES:\\n\" + json.dumps(lines, ensure_ascii=False), AUDIT_SCHEMA,\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          model=\"claude-sonnet-5-5\", max_tokens=4000, effort=\"medium\", label=f\"outro_audit:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 281, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 220, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 182, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/8a0c7ff0c1697298\n"
   }
- ]
+ ],
+ "review_reason": "QA FAIL: subtitles None"
 }
