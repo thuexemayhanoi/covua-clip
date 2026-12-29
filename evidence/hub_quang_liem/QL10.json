@@ -1,7 +1,7 @@
 {
  "ep": "QL10",
  "game": "QL20140619_71",
- "status": "REVIEW",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-28T02:47:51Z",
@@ -112,11 +112,41 @@
   },
   "qa": {
    "started_utc": "2026-12-29T14:44:51Z",
+   "finished_utc": "2026-12-29T14:57:59Z",
+   "wall_s": 788.5,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.49,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/QL10_v3.json",
+    "scores": {
+     "board_2d": 8.44,
+     "characters_3d": 7.86,
+     "combat": 7.84,
+     "camera": 8.08,
+     "lighting": 8.16,
+     "match_info": 8.46,
+     "composition": 8.18,
+     "mobile": 7.5,
+     "commentary": 8.4,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": 8.4,
+     "history": 10.0,
+     "engine": 8.04,
+     "editing": 8.0
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-29T14:58:00Z",
    "done": false
   }
  },
  "created_utc": "2026-12-28T02:47:51Z",
- "updated_utc": "2026-12-29T14:44:51Z",
+ "updated_utc": "2026-12-29T14:58:00Z",
  "errors": [
   {
    "utc": "2026-12-28T02:47:51Z",
