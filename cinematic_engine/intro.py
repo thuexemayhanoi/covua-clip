@@ -158,7 +158,8 @@ def attach(opening: Path, episode: Path, out: Path, srt: Path | None = None, max
                                              check=True, capture_output=True, text=True).stdout)
         rate = int(max_bytes * 8 / dur * 0.94) - 212_000
         i = VIDEO.index("-crf")
-        video = [*VIDEO[:i], "-b:v", str(rate), "-maxrate", str(int(rate * 1.6)), "-bufsize", str(rate * 3), *VIDEO[i + 2:]]
+        # the opening moves far more than a still board: at the film's own rate it turns to blocks, so it gets a zone of its own
+        video = [*VIDEO[:i], "-b:v", str(rate), "-maxrate", "16M", "-bufsize", "24M", "-x264-params", f"zones=0,{SECONDS * FPS - 1},b=8", *VIDEO[i + 2:]]
         video[video.index("-preset") + 1] = "fast"
     subprocess.run([*cmd, *video, *AUDIO, "-movflags", "+faststart", str(out)], check=True)
     return {"out": str(out), "subtitles": str(out.with_suffix(".srt")) if srt else None, "shift_s": SECONDS}

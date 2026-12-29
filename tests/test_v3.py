@@ -434,6 +434,23 @@ def test_opening_is_attached_in_front_and_subtitles_move(tmp_path):
         I.attach(tmp_path / "o.mp4", tmp_path / "e.mp4", tmp_path / "x.mp4")
 
 
+def test_size_limited_film_gives_the_opening_its_own_share_of_data(tmp_path):
+    """QL08: under one flat rate the ten moving seconds of the opening turned to blocks."""
+    import subprocess
+
+    from cinematic_engine import intro as I
+    for n, src in (("o", "testsrc2=s=640x360:r=30:d=10,noise=alls=30:allf=t"), ("e", "color=c=gray:s=640x360:r=30:d=30,noise=alls=12:allf=t")):
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", src, "-f", "lavfi", "-i", "sine=300:d=30:r=48000", "-preset", "ultrafast", "-crf", "12",
+                        "-pix_fmt", "yuv420p", "-shortest", str(tmp_path / f"{n}.mp4")], check=True)
+    limit = 3_000_000
+    assert (tmp_path / "e.mp4").stat().st_size * 1.25 > limit
+    I.attach(tmp_path / "o.mp4", tmp_path / "e.mp4", tmp_path / "x.mp4", max_bytes=limit)
+    rows = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "packet=pts_time,size", "-of", "csv=p=0", str(tmp_path / "x.mp4")],
+                          check=True, capture_output=True, text=True).stdout.split()
+    size = [[int(r.split(",")[1]) for r in rows if (float(r.split(",")[0]) < I.SECONDS) == first] for first in (True, False)]
+    assert sum(size[0]) / len(size[0]) > 2 * sum(size[1]) / len(size[1])
+
+
 def test_composite_puts_the_close_up_in_its_box_only_while_a_capture_plays(tmp_path):
     """Battle layer = 3D panel (blue) with the close-up strip (red) under it; the strip may show only in its box and window."""
     import subprocess
