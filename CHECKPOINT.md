@@ -336,4 +336,4 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - **Bộ quân bản 2 (28/12):** sửa theo lời chê của giám khảo: Mã Trắng tối lẫn phe, mặt Hậu không rõ, váy giáp rối. Chấm thử sau khi sửa (không phải điểm chính thức): QL03 nhân vật 7,16, pha đánh 7,24, máy quay 7,68; QL04 lần lượt 7,36, 7,44, 7,68. Sau lần chấm thử đó còn chỉnh thêm màu Mã Đen, chưa chấm lại.
 - **Góc máy:** từ QL03 dùng 71 độ; ở 66 độ QL04 chấm thử máy quay 6,98 vì quân cùng cột che nhau.
 - **QL01:** trượt QA lần đầu vì chỉ có một nguồn biên bản. 29/12: The Week in Chess số 1677 có ván này, trùng cả 62 nước; đã mở lại, dựng sau QL09 bằng hình mới.
-- **Lời và giọng đọc:** xong QL01–QL26.
+- **Lời và giọng đọc:** xong QL01–QL27.

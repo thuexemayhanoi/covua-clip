@@ -1,0 +1,98 @@
+{
+ "ep": "QL27",
+ "game": "QL20210828_37",
+ "status": "VOICE_READY",
+ "stages": {
+  "verify": {
+   "started_utc": "2026-12-29T05:18:34Z",
+   "finished_utc": "2026-12-29T05:18:34Z",
+   "wall_s": 0.0,
+   "done": true,
+   "result": {
+    "pgn_sha256": "4810a4b3d874b2727088f800c01c9819cfe4eebbd63da0f905986a2069d458c9",
+    "moves_sha256": "6204fb96823fc9859e5667931b4da2e85c093e40dcfca2cb6ad225b07bb23737",
+    "plies": 85,
+    "legal": true,
+    "verification_level": "two_sources_identical",
+    "primary_source": "https://www.pgnmentor.com/players/Carlsen.zip",
+    "cross_checks": [
+     {
+      "source": "https://www.pgnmentor.com/players/Carlsen.zip",
+      "status": "identical",
+      "common_plies": 85,
+      "date": "2021.08.28",
+      "result": "1-0"
+     },
+     {
+      "source": "https://theweekinchess.com/zips/twic1399g.zip",
+      "status": "identical",
+      "common_plies": 85,
+      "date": "2021.08.28",
+      "result": "1-0"
+     }
+    ],
+    "result": "1-0",
+    "result_consistent": true,
+    "final_fen": "7k/6p1/1r1P3p/6p1/6P1/2nQ3P/5PK1/8 b - - 0 43",
+    "analysis_settings": {
+     "nodes": 2000000,
+     "multipv": 3,
+     "critical_nodes": 15000000,
+     "decisive_nodes": 40000000,
+     "syzygy": true,
+     "thresholds": {
+      "inaccuracy": 5.0,
+      "mistake": 10.0,
+      "blunder": 15.0,
+      "only_move_gap": 15.0,
+      "brilliant_max_loss": 2.0
+     }
+    },
+    "analysis_seconds": 409.2
+   }
+  },
+  "script": {
+   "started_utc": "2026-12-29T05:18:34Z",
+   "finished_utc": "2026-12-29T05:51:14Z",
+   "wall_s": 1959.3,
+   "done": true,
+   "result": {
+    "duration_s": 1483.48,
+    "lines": 205,
+    "words": 4384,
+    "extended": [],
+    "outro_audit_fixes": 0,
+    "fact_audit_fixes": 2,
+    "script_source": {
+     "model": "claude-code-session",
+     "cost_usd": 0.0,
+     "cached": false
+    },
+    "issues_final": 0,
+    "pacing": {
+     "profile": "season03",
+     "think": [
+      13,
+      61,
+      75
+     ],
+     "target_s": 1290.0,
+     "nonspeech_s": 340.6,
+     "target_words": 4258,
+     "planned_s": 1483.48
+    },
+    "dropped_lines": 0,
+    "built": {
+     "events": 85,
+     "duration": 1483.48,
+     "battle_shots": 1,
+     "arrows": 7
+    }
+   },
+   "lines_sha": "1b344cf2f172cfbb",
+   "plan_sig": "01d7c0badab657d1:{\"chan_dung\": true, \"chien\": 2, \"elev\": 71, \"phone\": 2, \"vua\": true}"
+  }
+ },
+ "created_utc": "2026-12-29T05:18:34Z",
+ "updated_utc": "2026-12-29T05:51:14Z"
+}
