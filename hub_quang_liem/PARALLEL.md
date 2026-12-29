@@ -5,9 +5,9 @@ Phiên gốc: `session_011a4uftqitS6AijGQ4emAri`, nhánh `claude/upbeat-einstein
 | Nhóm | Tập, làm đúng thứ tự | Nhánh đẩy |
 |---|---|---|
 | A | QL15, QL20, QL25 | `claude/ql-nhom-a` |
-| B | QL16, QL21 | `claude/ql-nhom-b` |
+| B | QL16, QL21, QL28 (nhận từ nhóm D 29/12) | `claude/ql-nhom-b` |
 | C | QL17, QL22, QL27 | `claude/ql-nhom-c` |
-| D | QL18, QL23, QL28 | `claude/ql-nhom-d` |
+| D | QL18, QL23 | `claude/ql-nhom-d` |
 | E | QL19, QL24, QL29, QL30 | `claude/ql-nhom-e` |
 
 **Không dùng khóa API**, chỉ dùng hạn mức của phiên (`CLAUDE_QUA_PHIEN=1`, `tap.sh` đã đặt sẵn). Lời của cả 16 tập đã viết và soát xong, nằm ở `evidence/hub_quang_liem/scripts/`: không viết lại, không sửa.
