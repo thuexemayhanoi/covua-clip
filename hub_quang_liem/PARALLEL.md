@@ -1,11 +1,11 @@
 # Loạt Lê Quang Liêm – Carlsen: chạy song song (chủ repo cho mở thêm 5 phiên riêng ngày 29/12/2026)
 
-Phiên gốc: `session_011a4uftqitS6AijGQ4emAri`, nhánh `claude/upbeat-einstein-a11sgw`, làm QL01–QL14.
+Phiên gốc: `session_011a4uftqitS6AijGQ4emAri`, nhánh `claude/upbeat-einstein-a11sgw`, làm QL01–QL14 và QL26 (nhận từ nhóm B lúc 21:33 ngày 29/12 vì máy gốc rảnh).
 
 | Nhóm | Tập, làm đúng thứ tự | Nhánh đẩy |
 |---|---|---|
 | A | QL15, QL20, QL25 | `claude/ql-nhom-a` |
-| B | QL16, QL21, QL26 | `claude/ql-nhom-b` |
+| B | QL16, QL21 | `claude/ql-nhom-b` |
 | C | QL17, QL22, QL27 | `claude/ql-nhom-c` |
 | D | QL18, QL23, QL28 | `claude/ql-nhom-d` |
 | E | QL19, QL24, QL29, QL30 | `claude/ql-nhom-e` |
