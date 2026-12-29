@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "hub_quang_liem"
 OUT = ROOT / "WORLD_CHESS_LEGENDS_QUANG_LIEM_CARLSEN_MATRIX.xlsx"
 BASE, PER_PLY = 11.07, 0.139        # đo từ 50 tập đã làm, cùng công thức với season03
-LEVEL = {"hai_kho": "Khớp từng nước ở 2 kho PGN", "ban_goc_va_kho": "Khớp bản gốc Chess.com và 2 kho PGN",
+LEVEL = {"hai_kho": "Khớp từng nước ở 2 kho PGN", "ban_goc_va_kho": "Khớp bản gốc Chess.com và kho PGN",
          "ban_goc": "Bản gốc Chess.com, chờ kho thứ hai"}
 OLD = [("WCL055", "Oslo 2022 ván 1: Quang Liêm thắng Carlsen, 39 nước", "Quang Liêm thắng Carlsen"),
        ("WCL061", "Dortmund 2010: Quang Liêm thắng Ponomariov", "Lê Quang Liêm hạ siêu đại kiện tướng"),
