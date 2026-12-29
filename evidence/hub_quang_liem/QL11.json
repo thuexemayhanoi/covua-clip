@@ -1,7 +1,7 @@
 {
  "ep": "QL11",
  "game": "QL20220423_22",
- "status": "RENDERED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-28T05:08:17Z",
@@ -107,12 +107,12 @@
    }
   },
   "qa": {
-   "started_utc": "2026-12-29T14:11:46Z",
+   "started_utc": "2026-12-29T14:41:31Z",
    "done": false
   }
  },
  "created_utc": "2026-12-28T05:08:17Z",
- "updated_utc": "2026-12-29T14:11:46Z",
+ "updated_utc": "2026-12-29T14:41:31Z",
  "errors": [
   {
    "utc": "2026-12-28T05:08:17Z",
@@ -129,5 +129,6 @@
    "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/03b581d2f24f0e72",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1049, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 171, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1049, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 275, in script\n    audit_outro(ep, c)\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 369, in audit_outro\n    data, r = cc.ask_json(\"fact_check\", AUDIT_SYSTEM, \"ENGINE:\\n\" + json.dumps(engine, ensure_ascii=False) +\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          \"\\n\\nLINES:\\n\" + json.dumps(lines, ensure_ascii=False), AUDIT_SCHEMA,\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          model=\"claude-sonnet-5-5\", max_tokens=4000, effort=\"medium\", label=f\"outro_audit:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 281, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 220, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 182, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/03b581d2f24f0e72\n"
   }
- ]
+ ],
+ "review_reason": "QA INCOMPLETE: "
 }
