@@ -1,7 +1,7 @@
 {
  "ep": "QL26",
  "game": "QL20210424_25",
- "status": "RENDERED",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-29T02:33:56Z",
@@ -109,17 +109,18 @@
    }
   },
   "qa": {
-   "started_utc": "2026-12-29T23:22:55Z",
+   "started_utc": "2026-12-29T23:39:51Z",
    "done": false
   }
  },
  "created_utc": "2026-12-29T02:33:56Z",
- "updated_utc": "2026-12-29T23:22:55Z",
+ "updated_utc": "2026-12-29T23:39:51Z",
  "errors": [
   {
    "utc": "2026-12-29T02:33:56Z",
    "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/f146a824b479dfcf",
    "trace": "_S.get(\"effort\") else {}), env=c[\"env\"], event=c[\"event\"], title=c[\"title\"],\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     subtitle=c[\"subtitle\"], style_note=c[\"style\"], k_moments=10, pacing=PACING,\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     writer_opts={\"intro_rule\": INTRO_RULE, \"outro_rule\": OUTRO_RULE, \"world\": _S.get(\"world\"), \"max_tokens\": 64000})\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/cinematic_engine/produce.py\", line 471, in produce\n    script = writer.write_paced(sub_an, meta, [m[\"ply\"] for m in moments], think, target_words=target_words,\n                                style_note=style_note, label=ep_id, effort=effort, **(writer_opts or {}))\n  File \"/home/user/covua-clip/commentary/writer.py\", line 452, in write_paced\n    data, res = cc.ask_json(\"commentary\", system_for(world), ask, SCHEMA_PACED, max_tokens=max_tokens, effort=effort,\n                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                            label=label or \"commentary\")\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 281, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 220, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 182, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/f146a824b479dfcf\n"
   }
- ]
+ ],
+ "review_reason": "QA INCOMPLETE: "
 }
