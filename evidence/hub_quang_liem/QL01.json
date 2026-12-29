@@ -1,11 +1,11 @@
 {
  "ep": "QL01",
  "game": "QL20261222_5",
- "status": "REVIEW",
+ "status": "VERIFIED",
  "stages": {
   "verify": {
-   "started_utc": "2026-12-27T18:11:15Z",
-   "finished_utc": "2026-12-27T18:11:15Z",
+   "started_utc": "2026-12-29T05:04:47Z",
+   "finished_utc": "2026-12-29T05:04:47Z",
    "wall_s": 0.0,
    "done": true,
    "result": {
@@ -13,9 +13,21 @@
     "moves_sha256": "1f8dcb85cea38456201e8a8a4fa15c3a0169c08d7232ab9717bdf4be752db1a3",
     "plies": 62,
     "legal": true,
-    "verification_level": "ban_goc",
+    "verification_level": "two_sources_identical",
     "primary_source": "https://www.chess.com/game/live/190464799644",
-    "cross_checks": [],
+    "cross_checks": [
+     {
+      "source": "https://www.chess.com/game/live/190464799644",
+      "status": "original_record"
+     },
+     {
+      "source": "https://theweekinchess.com/zips/twic1677g.zip",
+      "status": "identical",
+      "common_plies": 62,
+      "date": "2026.12.22",
+      "result": "0-1"
+     }
+    ],
     "result": "0-1",
     "result_consistent": true,
     "final_fen": "7k/pb3r2/5pQp/2p3p1/2p5/5qP1/P6P/R5K1 w - - 0 32",
@@ -139,7 +151,7 @@
   }
  },
  "created_utc": "2026-12-27T18:11:15Z",
- "updated_utc": "2026-12-28T00:04:14Z",
+ "updated_utc": "2026-12-29T05:04:47Z",
  "errors": [
   {
    "utc": "2026-12-27T18:11:15Z",
