@@ -351,6 +351,7 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - **QL25:** đạt QA 16/16, trung bình 8,24, thấp nhất điện thoại 7,20; dài 32:18; nhóm A đã giao trong phiên nhóm A 29/12, SEO ở `seo/hub_quang_liem/QL25/`. Nhóm A xong cả ba tập.
 - **QL23:** đạt QA 16/16, trung bình 8,31, thấp nhất điện thoại 7,20; dài 29:32; nhóm D đã giao trong phiên nhóm D 29/12, SEO ở `seo/hub_quang_liem/QL23/`. Nhóm D xong phần mình (QL18, QL23).
 - **QL29:** đạt QA 16/16, trung bình 8,34, thấp nhất điện thoại 7,20; dài 20:50; nhóm E đã giao trong phiên nhóm E 29/12, SEO ở `seo/hub_quang_liem/QL29/`.
+- **QL26:** đạt QA 16/16, trung bình 8,32, thấp nhất giao chiến 7,44; dài 29:30; đã giao 29/12, SEO ở `seo/hub_quang_liem/QL26/`. Phần dựng ở phiên gốc đã hết.
 - **Độ nhiễu của giám khảo:** 25 lượt chấm loạt QL có điểm thô nhân vật từ 7,2 đến 8,0 trong khi ngưỡng thô là 7,34. Chưa đổi cách chấm; chờ chủ repo quyết.
 - **Bộ quân bản 2 (28/12):** sửa theo lời chê của giám khảo: Mã Trắng tối lẫn phe, mặt Hậu không rõ, váy giáp rối. Chấm thử sau khi sửa (không phải điểm chính thức): QL03 nhân vật 7,16, pha đánh 7,24, máy quay 7,68; QL04 lần lượt 7,36, 7,44, 7,68. Sau lần chấm thử đó còn chỉnh thêm màu Mã Đen, chưa chấm lại.
 - **Góc máy:** từ QL03 dùng 71 độ; ở 66 độ QL04 chấm thử máy quay 6,98 vì quân cùng cột che nhau.
