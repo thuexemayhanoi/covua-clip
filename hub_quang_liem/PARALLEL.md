@@ -25,7 +25,8 @@ pip install -r requirements.txt; (cd web && npm ci); bash tts/setup_voice.sh; ba
 Mọi lệnh chạy từ gốc repo. Bước dài hơn 10 phút thì chạy bằng `nohup setsid … > tệp.log 2>&1 &`: lệnh nền thường bị ngắt sau 2 giờ.
 
 1. `hub_quang_liem/tap.sh chuan-bi QLxx`: giọng đọc và kế hoạch hình, khoảng 30–60 phút. Phải in `VOICE_READY`, `lời giữ nguyên: True`, phụ đề tối đa 21 chữ/giây, và không có dòng `CẦN TRẢ LỜI`.
-   Đang dựng một tập thì có thể chuẩn bị giọng cho tập kế, nhưng không dựng hai tập cùng lúc.
+   Chạy giọng **riêng**, lúc máy không dựng hình: một mình chỉ mất khoảng 10 phút, còn chạy chung với dựng hình thì nhóm D đo được chậm khoảng 14 lần và kéo chậm cả phần dựng.
+   Nếu lỡ đang chạy chung: `echo -15 > /proc/<pid của vieneu_tts.py>/autogroup` để giọng xong sớm (`renice` không có tác dụng giữa các `setsid`). Không dựng hai tập cùng lúc.
 2. `hub_quang_liem/tap.sh dung QLxx`: dựng hình (khoảng 2–3 giờ) rồi đo. Cần đủ 16/16 phép đo. Lần đầu trên máy còn dựng 10 giây mở màn ở bước đóng gói.
 3. Xem bằng mắt vài khung của `out/WORLD_CHESS_LEGENDS_QL/QLxx/QLxx_MASTER_1080p.mp4`.
 4. Chấm: đúng **một** agent mới (general-purpose), dùng nguyên văn lời giao dưới đây, chỉ thay đường dẫn. Không cho agent biết điểm cũ, mức đạt hay mong muốn. Không chấm lại để cầu may.
