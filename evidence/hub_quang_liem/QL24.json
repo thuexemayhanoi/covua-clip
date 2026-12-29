@@ -1,7 +1,7 @@
 {
  "ep": "QL24",
  "game": "QL20120710_25",
- "status": "RENDERING",
+ "status": "REVIEW",
  "stages": {
   "verify": {
    "started_utc": "2026-12-28T23:56:43Z",
@@ -93,9 +93,64 @@
   },
   "render": {
    "started_utc": "2026-12-29T17:43:21Z",
-   "done": false
+   "finished_utc": "2026-12-29T20:07:13Z",
+   "wall_s": 8632.6,
+   "done": true,
+   "result": {
+    "out": "out/WORLD_CHESS_LEGENDS_QL/QL24/QL24_MASTER_1080p.mp4",
+    "battle_wall_s": 7134.5,
+    "ui_wall_s": 881.3,
+    "composite_wall_s": 461.7,
+    "bytes": 502736962,
+    "draft_unmarked": true
+   }
+  },
+  "qa": {
+   "started_utc": "2026-12-29T20:07:14Z",
+   "finished_utc": "2026-12-29T20:24:55Z",
+   "wall_s": 1061.4,
+   "done": true,
+   "result": {
+    "verdict": "INCOMPLETE",
+    "mean": null,
+    "failed": [],
+    "unchecked": [
+     "board_2d",
+     "characters_3d",
+     "combat",
+     "camera",
+     "lighting",
+     "match_info",
+     "composition",
+     "mobile",
+     "commentary",
+     "subtitles",
+     "engine",
+     "editing",
+     "mean"
+    ],
+    "report": "evidence/qa/QL24_v3.json",
+    "scores": {
+     "board_2d": null,
+     "characters_3d": null,
+     "combat": null,
+     "camera": null,
+     "lighting": null,
+     "match_info": null,
+     "composition": null,
+     "mobile": null,
+     "commentary": null,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": null,
+     "history": 10.0,
+     "engine": null,
+     "editing": null
+    }
+   }
   }
  },
  "created_utc": "2026-12-28T23:56:43Z",
- "updated_utc": "2026-12-29T17:43:21Z"
+ "updated_utc": "2026-12-29T20:24:55Z",
+ "review_reason": "QA INCOMPLETE: "
 }
