@@ -1,7 +1,7 @@
 {
  "ep": "QL01",
  "game": "QL20261222_5",
- "status": "REVIEW",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-29T05:04:47Z",
@@ -105,11 +105,51 @@
   },
   "qa": {
    "started_utc": "2026-12-29T08:32:34Z",
-   "done": false
+   "finished_utc": "2026-12-29T08:39:06Z",
+   "wall_s": 392.1,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.24,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/QL01_v3.json",
+    "scores": {
+     "board_2d": 8.34,
+     "characters_3d": 7.26,
+     "combat": 7.34,
+     "camera": 7.68,
+     "lighting": 7.66,
+     "match_info": 8.16,
+     "composition": 7.98,
+     "mobile": 7.4,
+     "commentary": 8.2,
+     "sound": 10.0,
+     "voice": 9.5,
+     "subtitles": 8.2,
+     "history": 10.0,
+     "engine": 8.04,
+     "editing": 7.8
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-29T09:06:59Z",
+   "finished_utc": "2026-12-29T09:07:03Z",
+   "wall_s": 3.9,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_QL/QL01",
+    "duration_s": 1336.47,
+    "files": 14,
+    "master_sha256": "e2af00e73091dc804013b0933af172bebd26fe5adc17d6846864fe43e26787cb",
+    "chapters": 7,
+    "seo_title": "Quang Liêm thắng Carlsen: thí xe, dọa mat g2 | Titled Tuesday 2026"
+   }
   }
  },
  "created_utc": "2026-12-27T18:11:15Z",
- "updated_utc": "2026-12-29T08:32:34Z",
+ "updated_utc": "2026-12-29T09:07:03Z",
  "errors": [
   {
    "utc": "2026-12-27T18:11:15Z",
@@ -125,7 +165,13 @@
    "utc": "2026-12-27T18:57:31Z",
    "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/c2e138e6402ce01b",
    "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1028, in run_ep\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 170, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1028, in <lambda>\n    stage(st, \"script\", \"VOICE_READY\", lambda: script(ep))\n                                               ~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 274, in script\n    audit_outro(ep, c)\n    ~~~~~~~~~~~^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 367, in audit_outro\n    data, r = cc.ask_json(\"fact_check\", AUDIT_SYSTEM, \"ENGINE:\\n\" + json.dumps(engine, ensure_ascii=False) +\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          \"\\n\\nLINES:\\n\" + json.dumps(lines, ensure_ascii=False), AUDIT_SCHEMA,\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          model=\"claude-sonnet-5-5\", max_tokens=4000, effort=\"medium\", label=f\"outro_audit:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 281, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 220, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 182, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/c2e138e6402ce01b\n"
+  },
+  {
+   "utc": "2026-12-29T09:06:34Z",
+   "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/f78637c9217e0086",
+   "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1089, in run_ep\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 172, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1089, in <lambda>\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n                                               ~~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 867, in deliver\n    s = seo(ep, ch, dur)\n  File \"/home/user/covua-clip/season01/run.py\", line 658, in seo\n    data, r = cc.ask_json(\"seo\", system, \"FACTS:\\n\" + json.dumps(facts, ensure_ascii=False, indent=1), SEO_SCHEMA,\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          max_tokens=6000, effort=\"low\", label=f\"seo:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 281, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 220, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 182, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/f78637c9217e0086\n"
   }
  ],
- "review_reason": "QA INCOMPLETE: "
+ "review_reason": "QA INCOMPLETE: ",
+ "copyright": "PENDING_MARK"
 }
