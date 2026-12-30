@@ -112,7 +112,7 @@ export class BoardView {
       ...P,
       doan: P.moves.map(m => [sqToVec(m.from), sqToVec(m.to)]),
     }));
-    const oVuong = (c, op, thu) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), phang(c, op)); m.renderOrder = thu; m.visible = false; scene.add(m); return m; };
+    const oVuong = (c, op, thu) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), phang(c, op)); m.renderOrder = thu - 10; m.visible = false; scene.add(m); return m; };   // vẽ trước quân đang tan: quân mờ hết vẫn ghi độ sâu nên từng khoét mất một mảng ô xanh
     this.vet = [0, 1].map(() => {                                // nhập thành có hai quân cùng đi
       const hop = new THREE.Group(); hop.visible = false; scene.add(hop);
       const nen = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 1).rotateX(-Math.PI / 2).translate(0, 0, 0.5), phang(0x0c2348, 0.55));
