@@ -1,0 +1,366 @@
+{
+ "ep": "QL04",
+ "kind": "short_trailer",
+ "video": "QL04.mp4",
+ "sha256": "813630e6752319b41b4824e6801106f10300730292f47fe13359436512d54c02",
+ "minimum": 7.0,
+ "verdict": "FAIL",
+ "failed": [
+  "mobile"
+ ],
+ "mean": 7.52,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 1211,
+   "seconds": 40.366667,
+   "bytes": 6591589
+  },
+  "moves": {
+   "pass": true,
+   "wrong": []
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 52,
+   "outside": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    19.5,
+    16.9,
+    9.5,
+    13.4,
+    11.1,
+    13.7,
+    19.0,
+    14.6,
+    13.8,
+    15.8,
+    16.9,
+    16.0,
+    11.3,
+    16.4,
+    17.1,
+    14.3,
+    15.9,
+    16.2
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.3,
+   "true_peak_db": -4.9,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": true,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Vì sao Quang Liêm mất chiếc Xe này?",
+     "heard": "Vì sao Quang Liêm mất chiếc xe này?",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S2",
+     "text": "Olympiad, năm 2024. Lê Quang Liêm cầm quân trắng, gặp Magnus Carlsen.",
+     "heard": "Olympiad năm 2024, Lê Quang Liêm cầm quân trắng gặp Magnus Carlsen.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Tới lượt Đen. Ở đây có một ý tưởng rất táo bạo. Bạn thấy không?",
+     "heard": "Tới lượt đen, ở đây có một ý tưởng rất táo bạo, bạn thấy không?",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Xe đen ăn Tốt, mặc cho Vua trắng ăn lại!",
+     "heard": "Xe đen ăn tốt, mặc cho vua trắng ăn lại",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Vì sau đó Hậu đen chiếu Vua, và nhắm luôn chiếc Xe trắng.",
+     "heard": "vì sau đó hậu đen chú vua và nhắm luôn chiếc xe trắng.",
+     "match": 0.92,
+     "facts_lost": []
+    },
+    {
+     "id": "S6",
+     "text": "Hậu ăn Xe. Carlsen lấy lại đủ, còn lời một Tốt!",
+     "heard": "Hậu ăn xe, Carlson lấy lại đủ có lời một tốt.",
+     "match": 0.82,
+     "facts_lost": []
+    },
+    {
+     "id": "S7",
+     "text": "Quang Liêm còn chống trả rất lâu, tới nước 45 mới thua.",
+     "heard": "Quang Liêm còn chống trả rất lâu, tới nước 45 mới thua.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S8",
+     "text": "Đoạn sau còn gay cấn hơn. Xem phim dài trên kênh nhé!",
+     "heard": "Đoạn sau còn gây cấn hơn, xem phim dài trên kênh nhé.",
+     "match": 0.92,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "ăn quân, nửa nước 42",
+     "t": 18.184,
+     "found": true,
+     "rise_db": 36.6,
+     "offset_ms": -9.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "ăn quân, nửa nước 43",
+     "t": 22.142,
+     "found": true,
+     "rise_db": 22.0,
+     "offset_ms": -7.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": false
+    },
+    {
+     "what": "ăn quân, nửa nước 46",
+     "t": 29.358,
+     "found": true,
+     "rise_db": 25.2,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 3.133,
+     "found": true,
+     "rise_db": 17.5,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    }
+   ]
+  }
+ },
+ "scores": {
+  "hook": {
+   "score": 7.5,
+   "raw": 8.0,
+   "issues": [
+    "Khung 0: cú chém Hậu đen hạ Xe trắng rõ và có lực, nhưng phụ đề đang cắt vụn thành 'mất chiếc Xe này?', người lướt không bật tiếng không hiểu câu hỏi.",
+    "Chữ lớn 'CARLSEN HẠ XE!' nói luôn kết quả, cùng lúc với câu hỏi 'Vì sao...', làm giảm tò mò.",
+    "Từ 2,6 giây chuyển sang intro rừng thông không liên quan thế cờ, làm đứt đà của cú ra đòn ngay trong ba giây đầu."
+   ]
+  },
+  "board": {
+   "score": 7.54,
+   "raw": 7.8,
+   "issues": [
+    "Quân cao đè sang ô phía trên: Xe e1 che chân Mã e2, Vua f2 che một phần Tốt f3, Tượng d3 dính Tốt d4, Xe h5 dính Tốt h6; cột d và e bị rối.",
+    "Mã d6 và Mã e2 nhìn từ trên xuống là khối nằm ngang, khó nhận ra là Mã.",
+    "Khung 9 và 4: mũi tên chỉ nước của Vua trắng trong khi lời nói về Hậu đen; không có vệt từ e8 tới Vua hay tới Xe h5, nên đòn đôi không được vẽ ra.",
+    "Tọa độ a-h nằm sát mép dưới, rơi vào vùng giao diện YouTube che."
+   ]
+  },
+  "characters_3d": {
+   "score": 7.66,
+   "raw": 8.0,
+   "issues": [
+    "Hình khối tròn trơn kiểu đồ chơi, tay và đầu là cầu và trụ ghép; chi tiết giáp chủ yếu là viền vàng và đinh tán, thiếu vết xước hay khắc nổi.",
+    "Mặt Hậu đen chìm trong khối đen bóng, khó đọc nét mặt (khung 10, 15).",
+    "Tốt trắng nhìn từ sau lưng (khung 8, 12) thành cụm quả cầu, khó nhận ra vai trò quân."
+   ]
+  },
+  "climax": {
+   "score": 7.94,
+   "raw": 8.2,
+   "issues": [
+    "Khung 16: lúc va chạm Hậu đen cúi gập, chỉ thấy vương miện và đỉnh đầu, mất mặt và dáng của quân ra đòn; lưỡi kiếm đi sau Xe chứ không thấy chém trúng.",
+    "Khung 13: tia lửa và mảnh giáp tốt nhưng mũi thương của Xe đen bị che đúng lúc chạm, lực đâm chưa rõ.",
+    "Cú Hậu ăn Xe ở cao trào gần như lặp lại đúng cảnh mồi đầu phim, không có góc mới nên giảm bất ngờ."
+   ]
+  },
+  "camera": {
+   "score": 7.08,
+   "raw": 7.4,
+   "issues": [
+    "Khung 8: Xe đen, quân sắp ra đòn, bị khung chữ che mất phần đầu, các quân đen khác cũng bị cắt ngang ở mép trên.",
+    "Khung 10 và 17: thanh kiếm dựng thẳng che mặt Hậu đen; Xe trắng ngã sát mép dưới.",
+    "Khung 15: hai quân nhỏ và dạt hai bên, phía trên và bên phải là nền tối trống.",
+    "Các cảnh bàn cờ đều cùng một góc từ trên xuống đứng yên, không có đẩy máy vào vùng quyết định."
+   ]
+  },
+  "lighting": {
+   "score": 7.76,
+   "raw": 7.9,
+   "issues": [
+    "Cận cảnh Hậu ăn Xe có nền gần như đen và bàn tối dần ở mép, quân đen dễ chìm, chỉ nhờ viền sáng mới tách ra.",
+    "Trên bàn nhìn từ trên, bóng đổ dài và đậm lem sang ô bên cạnh, làm bẩn mặt ô.",
+    "Intro có ánh sáng hoàng hôn cháy trắng, tông màu khác hẳn phần còn lại."
+   ]
+  },
+  "composition": {
+   "score": 7.18,
+   "raw": 7.4,
+   "issues": [
+    "Bốn tầng chữ xếp chồng ở phần trên (tên kênh, tên kỳ thủ, chữ lớn, phụ đề) chật và chiếm khoảng một phần tư khung.",
+    "Dòng 'Olympiad cờ vua lần 45 · 2024' lặp lại thông tin và nằm trong vùng bị giao diện YouTube che; tên kênh trên cùng cũng vậy.",
+    "Dải mờ dưới cùng và một phần ba dưới của khung mời xem bỏ trống.",
+    "Khung cận cảnh bị cắt ngang gắt ở mép dưới, trông như dán ô ngang vào khung dọc."
+   ]
+  },
+  "mobile": {
+   "score": 6.9,
+   "raw": 7.8,
+   "issues": [
+    "Ở 360x640 chữ lớn và phụ đề đọc tốt, nhưng Tốt, Mã và Tượng chỉ còn là cụm nhỏ nhiều chi tiết, quân đen trên ô nâu khó phân biệt.",
+    "Xe trắng h5, mục tiêu của đòn, nằm sát mép phải gần cột nút của YouTube và không được tô sáng ở khung 19.",
+    "Chữ nhỏ trong thẻ mời xem ('HUYỀN THOẠI KỲ ĐÀI THẾ GIỚI', '2024') quá bé trên điện thoại."
+   ]
+  },
+  "commentary": {
+   "score": 7.9,
+   "raw": 8.1,
+   "issues": [
+    "Nội dung cờ đúng: Xe ăn Tốt e3, Vua ăn lại, Hậu chiếu e8 rồi ăn Xe h5, lời một Tốt; nhưng không nêu tên ô nào để người xem dò theo.",
+    "'Carlsen lấy lại đủ, còn lời một Tốt' hơi gượng và khó hiểu với người mới; nên nói rõ là lấy lại chiếc Xe đã thí.",
+    "'Có một ý tưởng rất táo bạo. Bạn thấy không?' chung chung, không gợi ý và không mời bình luận.",
+    "'Đoạn sau còn gay cấn hơn' là câu mời sáo, trong khi vừa tiết lộ Trắng thua ở nước 45."
+   ]
+  },
+  "subtitles": {
+   "score": 7.5,
+   "raw": 8.0,
+   "issues": [
+    "Khung 8, 12, 13: khung phụ đề đè lên các quân đen ở hàng trên, trong đó có đầu Xe đen.",
+    "Câu bị ngắt thành mẩu cụt như 'mất chiếc Xe này?' và 'gặp Magnus Carlsen.', mất nghĩa khi xem không tiếng.",
+    "Phụ đề dán sát ngay dưới chữ lớn, hai lớp chữ cạnh tranh nhau; dòng 'Carlsen lấy lại đủ, còn lời một Tốt!' gần chạm hai mép khung.",
+    "Chữ 'CHIẾU VUA!' hiện ở khung 9 khi Hậu đen vẫn đứng ở d8, chưa chiếu."
+   ]
+  },
+  "editing": {
+   "score": 7.8,
+   "raw": 7.8,
+   "issues": [
+    "Đoạn lời giải dài hơn 20 giây, chiếm nửa phim; quãng 19 đến 27 giây quay về bàn tĩnh làm nhịp chùng giữa hai cú ăn quân.",
+    "Nước Hậu chiếu e8, mấu chốt của đòn, không có cận cảnh và hình chậm hơn hoặc lệch với lời: khung 4 đã hiện Vua chạy về f2 khi lời còn nói về đòn chiếu nhắm Xe.",
+    "Intro khác hẳn bối cảnh, cắt vào đột ngột; hai dải đen trên dưới trông như lỗi khung.",
+    "Màn mời xem là thẻ tĩnh hơn 4 giây, dùng lại thế cờ cũ, dòng 'Ván cờ tiêu chuẩn duy nhất' khó hiểu và không kéo người bấm."
+   ]
+  }
+ },
+ "judge": {
+  "summary": "Short có cấu trúc trailer rõ, đòn thí Xe đúng cờ, hai cú ăn quân cận cảnh có lực và chữ lớn dễ đọc. Chưa ngang kênh hàng đầu vì nước Hậu chiếu mấu chốt thiếu cận cảnh và mũi tên lệch lời, phụ đề che đầu quân ở cảnh thí Xe, phần chữ phía trên chật, một số thông tin nằm trong vùng giao diện YouTube, và màn mời xem tĩnh, kém hấp dẫn.",
+  "model": "claude-code-session",
+  "cost_usd": 0.0,
+  "frames": [
+   {
+    "kind": "section",
+    "t": 1.3
+   },
+   {
+    "kind": "section",
+    "t": 3.05
+   },
+   {
+    "kind": "section",
+    "t": 6.55
+   },
+   {
+    "kind": "section",
+    "t": 12.67
+   },
+   {
+    "kind": "section",
+    "t": 25.92
+   },
+   {
+    "kind": "section",
+    "t": 38.23
+   },
+   {
+    "kind": "even",
+    "t": 3.36
+   },
+   {
+    "kind": "even",
+    "t": 10.09
+   },
+   {
+    "kind": "even",
+    "t": 16.82
+   },
+   {
+    "kind": "even",
+    "t": 23.55
+   },
+   {
+    "kind": "even",
+    "t": 30.28
+   },
+   {
+    "kind": "even",
+    "t": 37.0
+   },
+   {
+    "kind": "impact",
+    "t": 17.82
+   },
+   {
+    "kind": "impact",
+    "t": 18.32
+   },
+   {
+    "kind": "impact",
+    "t": 18.92
+   },
+   {
+    "kind": "impact",
+    "t": 29.0
+   },
+   {
+    "kind": "impact",
+    "t": 29.5
+   },
+   {
+    "kind": "impact",
+    "t": 30.1
+   },
+   {
+    "kind": "phone",
+    "t": 8.07
+   },
+   {
+    "kind": "phone",
+    "t": 26.24
+   }
+  ]
+ }
+}
