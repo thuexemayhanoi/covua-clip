@@ -132,9 +132,26 @@ function datMayVua(f, cam, C, t, k) {
       const c = (S.view.giap ? 2.8 : 1.4) * che + 0.11 * xa + 0.001 * Math.abs(g);
       if (!tot || c < tot.c) tot = { c, che, xa, g, cao, h: h.clone(), nhin: nhin.clone() };
     }
+    // C.on: cùng hướng nhìn đó, thêm một khung chặt hơn chỉ ôm hai quân lúc trúng đòn; máy áp vào khung này đúng nhịp va chạm
+    if (C.on) {
+      const sat = mau.flat(2), nhin = tot.nhin.clone(), px = new THREE.Vector3(), py = new THREE.Vector3(); let xa = tot.xa;
+      for (let l = 0; l < 7; l++) {
+        cam.position.copy(nhin).addScaledVector(tot.h, xa); cam.lookAt(nhin); cam.updateMatrixWorld(true);
+        const b = [9, -9, 9, -9]; for (const p of sat) { q.copy(p).applyMatrix4(cam.matrixWorldInverse); const x = q.x / (-q.z * tg * cam.aspect), y = q.y / (-q.z * tg); b[0] = Math.min(b[0], x); b[1] = Math.max(b[1], x); b[2] = Math.min(b[2], y); b[3] = Math.max(b[3], y); }
+        px.setFromMatrixColumn(cam.matrixWorld, 0); py.setFromMatrixColumn(cam.matrixWorld, 1);
+        nhin.addScaledVector(px, (b[0] + b[1]) / 2 * xa * tg * cam.aspect).addScaledVector(py, (b[2] + b[3]) / 2 * xa * tg);
+        xa *= Math.max((b[1] - b[0]) / 2, (b[3] - b[2]) / 2) / 0.95;
+      }
+      tot.sat = { nhin, xa: Math.min(xa, tot.xa), tI };
+    }
     nho.set(f, tot);
   }
   const m = nho.get(f); S.mayVuaCuoi = { g: m.g, cao: m.cao, xa: +m.xa.toFixed(2), che: +m.che.toFixed(3) };
+  if (m.sat) {
+    const x = clamp((t - m.sat.tI + 0.22) / 0.3), u = x * x * (3 - 2 * x), nhin = m.nhin.clone().lerp(m.sat.nhin, u);
+    cam.position.copy(nhin).addScaledVector(m.h, m.xa + (m.sat.xa - m.xa) * u); cam.lookAt(nhin); cam.updateMatrixWorld(true);
+    return nhin;
+  }
   cam.position.copy(m.nhin).addScaledVector(m.h, m.xa * (1.06 - 0.06 * k)); cam.lookAt(m.nhin); cam.updateMatrixWorld(true);
   return m.nhin.clone();
 }

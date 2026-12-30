@@ -118,6 +118,12 @@ def errors(sp: dict) -> list[str]:
     return bad
 
 
+def source(code: str) -> dict:
+    """Kế hoạch hình của phim dài, kèm số giây từ lúc quân bắt đầu đi tới lúc trúng đòn của từng nước ăn quân."""
+    ev = load(f"work/episodes/{code}/v3/timeline.json")["events"]
+    return load(f"work/episodes/{code}/v3/battle.json") | {"impact": {e["ply"]: e["impact_time"] - e["start_time"] for e in ev if e.get("captured_piece_id")}}
+
+
 def nang(q: str) -> int:
     """Độ dài đọc ước lượng của một đoạn chữ: thêm phần nghỉ ở dấu câu."""
     return len(q) + 5 * q.count(",") + 7 * sum(q.count(x) for x in ".!?")
@@ -132,7 +138,7 @@ def heading(sp: dict, i: int) -> str:
 def timeline(sp: dict, vo: list[dict], src: dict) -> dict:
     """Mốc giây của cả Short, theo độ dài thật của giọng và của từng nước."""
     P = {p["ply"]: p for p in src["plies"]}
-    t, plies, cua, sec = 0.0, {}, [], {}
+    t, plies, cua, sec, dam, trung = 0.0, {}, [], {}, src.get("impact", {}), {}
     for i, v in enumerate(vo):
         k = v["s"]
         if k not in sec:
@@ -154,7 +160,10 @@ def timeline(sp: dict, vo: list[dict], src: dict) -> dict:
                 if n == close[0] and not v.get("lead_in"):
                     v["t"] = max(v["t"], frame(a) - 0.1)
                 z = a + d + 0.85; quan = [] if p.get("capture") else [p["moves"][0]["id"]]
-                cua.append([round(math.floor(a * FPS) / FPS, 4), round(math.floor(z * FPS) / FPS, 4), round(a, 3), *quan]); q = z + 0.05
+                mo = a
+                if n in dam:                            # quân đi đường dài thì người xem vẫn thấy cả bàn, cận cảnh mở ra ngay trước cú đánh
+                    trung[n] = round(a + dam[n], 3); mo = max(a, trung[n] - 1.35)
+                cua.append([round(math.floor(mo * FPS) / FPS, 4), round(math.floor(z * FPS) / FPS, 4), round(a, 3), *quan]); q = z + 0.05
         t = max(v["t"] + v["seconds"], q - 0.1 if v.get("play") else 0) + GAP
         if k == "ask" and (i + 1 == len(vo) or vo[i + 1]["s"] != "ask"):
             t += THINK
@@ -164,7 +173,7 @@ def timeline(sp: dict, vo: list[dict], src: dict) -> dict:
             t += TAIL
         if i + 1 == len(vo) or vo[i + 1]["s"] != k:
             t = frame(t); sec[k][1] = t
-    return {"seconds": t, "sections": sec, "plies": plies, "cua": cua}
+    return {"seconds": t, "sections": sec, "plies": plies, "cua": cua, "impact": trung}
 
 
 def replay(src: dict, tl: dict, first: int) -> dict:
@@ -309,8 +318,8 @@ def captions(vo: list[dict], tl: dict) -> list[dict]:
 
 def hook_window(sp: dict, tl: dict) -> list[float]:
     """Cận cảnh dùng làm mồi: mặc định là nước chính, hook_ply để chọn cú ăn quân khác khi mồi không nên lộ đáp án."""
-    p = tl["plies"][sp.get("hook_ply", sp["key"])][0]
-    return next(c for c in tl["cua"] if abs(c[2] - p) < 2e-3)
+    n = sp.get("hook_ply", sp["key"]); p = tl["plies"][n][0]; c = next(c for c in tl["cua"] if abs(c[2] - p) < 2e-3)
+    return [max(c[0], tl["impact"][n] - 0.6) if n in tl["impact"] else c[0], *c[1:]]      # vào thẳng nhịp vung tay, không chờ quân đi tới
 
 
 def sound(sp: dict, vo: list[dict], tl: dict, src: dict, work: Path) -> Path:
@@ -448,7 +457,7 @@ def shrink(goc: Path, seconds: float, out: Path) -> None:
 
 def thumbnail(sp: dict, layer: Path, tl: dict, out: Path) -> None:
     """Ảnh bìa dọc: khung cận cảnh lúc ra đòn, tên danh thủ Việt Nam trên cùng, rồi câu móc."""
-    w = hook_window(sp, tl); f = grab(layer, round((w[0] + sp.get("cover", 1.15)) * FPS) - round(tl["sections"]["lead"][0] * FPS))
+    w = hook_window(sp, tl); n = sp.get("hook_ply", sp["key"]); f = grab(layer, round((tl["impact"][n] + 0.12 if n in tl["impact"] else w[0] + sp.get("cover", 1.15)) * FPS) - round(tl["sections"]["lead"][0] * FPS))
     im = backdrop(f.crop((0, 0, *BOARD))); can = f.crop((0, BOARD[1], BOARD[0], 2 * BOARD[1])).resize((1300, 1406), Image.LANCZOS).crop((110, 0, 1190, 1406))
     mask = np.full((1406, W), 255, np.uint8); k = np.clip(np.arange(160) / 160, 0, 1) * 255
     mask[:160] = k.astype(np.uint8)[:, None]; mask[-160:] = k[::-1].astype(np.uint8)[:, None]
@@ -465,7 +474,7 @@ def build(sp: dict, out: Path, workers: int, voice_only: bool = False) -> None:
         raise SystemExit("kịch bản chưa dùng được:\n- " + "\n- ".join(bad))
     work = out.with_suffix(""); work.mkdir(parents=True, exist_ok=True)
     (work / "spec.json").write_text(json.dumps(sp, ensure_ascii=False, indent=1))
-    src = load(f"work/episodes/{sp['code']}/v3/battle.json")
+    src = source(sp["code"])
     vo = speak(sp, src, work)
     if voice_only:
         return
