@@ -1,0 +1,370 @@
+{
+ "ep": "QL22",
+ "kind": "short_trailer",
+ "video": "QL22.mp4",
+ "sha256": "7ef04f59c025781c53519e4bcdab997f879f2d47048de3ff67f7d89ec939527f",
+ "minimum": 7.0,
+ "verdict": "PASS",
+ "failed": [],
+ "mean": 7.8,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 1077,
+   "seconds": 35.9,
+   "bytes": 6593708
+  },
+  "moves": {
+   "pass": true,
+   "wrong": []
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 56,
+   "outside": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    11.9,
+    11.8,
+    14.2,
+    11.5,
+    17.8,
+    17.0,
+    15.2,
+    19.5,
+    16.0,
+    17.5,
+    17.2,
+    11.9,
+    14.3,
+    13.3,
+    15.7,
+    12.7,
+    18.4,
+    17.8
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.3,
+   "true_peak_db": -4.9,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": true,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Xe ăn Xe, và Carlsen vượt lên!",
+     "heard": "Xe ăn xe và Carlson vượt lên.",
+     "match": 0.86,
+     "facts_lost": []
+    },
+    {
+     "id": "S2",
+     "text": "Airthings Masters, năm 2022. Lê Quang Liêm cầm quân đen, gặp Carlsen.",
+     "heard": "Air Things Masters năm 2022, Lê Quang Liêm cầm quân đen gặp Carlson.",
+     "match": 0.75,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Tốt trắng vừa chiếu, Vua đen phải lùi lại.",
+     "heard": "Tốt trắng vừa chiếu, vua đen phải lùi lại.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Tới lượt Trắng. Con Mã đen chỉ còn một quân đỡ. Bạn đánh thế nào?",
+     "heard": "Tới lượt trắng, con mã đen chỉ còn một quân đỡ, bạn đánh thế nào?",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Vua trắng tiến lên, nhắm thẳng vào con Mã!",
+     "heard": "Vua trắng tiến lên nhắm thẳng vào con mã.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S6",
+     "text": "Mã đen chạy, Xe trắng ăn luôn Xe đen!",
+     "heard": "Mã đèn chạy, xe trắng ăn luôn xe đen",
+     "match": 0.89,
+     "facts_lost": []
+    },
+    {
+     "id": "S7",
+     "text": "Đen ăn lại Xe, rồi Tượng trắng ăn thêm Tốt!",
+     "heard": "Đen ăn lại xe, rồi tượng trắng ăn thêm tốt",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S8",
+     "text": "Carlsen thắng sau 47 nước cờ.",
+     "heard": "Carson thắng sau 47 nước cờ.",
+     "match": 0.83,
+     "facts_lost": []
+    },
+    {
+     "id": "S9",
+     "text": "Xem trọn ván trong phim dài trên kênh nhé!",
+     "heard": "Xem trọn ván trong phim dài trên kênh nhé.",
+     "match": 1.0,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "ăn quân, nửa nước 61",
+     "t": 22.842,
+     "found": true,
+     "rise_db": 24.0,
+     "offset_ms": -7.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "ăn quân, nửa nước 62",
+     "t": 26.063,
+     "found": true,
+     "rise_db": 21.7,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": false
+    },
+    {
+     "what": "ăn quân, nửa nước 63",
+     "t": 28.096,
+     "found": true,
+     "rise_db": 22.3,
+     "offset_ms": -6.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 3.2,
+     "found": true,
+     "rise_db": 17.6,
+     "offset_ms": -10.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    }
+   ]
+  }
+ },
+ "scores": {
+  "hook": {
+   "score": 7.5,
+   "raw": 8.0,
+   "issues": [
+    "Khung 1,33s: Xe đen bật ngửa kèm tia lửa đọc được ngay, nhưng Xe trắng bị cắt mất mép trái nên cú đánh thiếu một nửa chủ thể",
+    "Câu 'Xe ăn Xe, và Carlsen vượt lên!' chỉ tường thuật, chưa tạo câu hỏi hay nghịch lý khiến người xem phải chờ",
+    "Phông phía trên quân là mảng tối trống, khung đầu chưa thật bùng nổ"
+   ]
+  },
+  "board": {
+   "score": 8.14,
+   "raw": 8.4,
+   "issues": [
+    "Góc gần thẳng đứng làm quân cao đè lên ô phía trên: Vua đen c6 che Tốt c7, Tượng c3 chạm Vua c4, Xe b2 che chân Mã b3",
+    "Mã nhìn từ trên (a4, b3, c1) khó nhận ra vì đầu ngựa bị bẹt",
+    "Chữ tọa độ nhỏ, nằm sát mép khung; mũi tên và ô tô màu thì rõ"
+   ]
+  },
+  "characters_3d": {
+   "score": 7.66,
+   "raw": 8.0,
+   "issues": [
+    "Quân có mũ, râu, áo choàng, đinh tán nên phân vai tốt ở cận cảnh, nhưng khối thân và bàn tay là các hình cầu trơn, giống đồ chơi hơn giáp thép",
+    "Viền áo choàng Vua trắng lởm chởm, đâm xuyên chân đế ở khung 18,87s và 19,37s",
+    "Có đường đen hở cắt ngang thân Xe và Vua trắng",
+    "Mã và Tốt ở góc trên xuống khó phân biệt nhanh"
+   ]
+  },
+  "climax": {
+   "score": 7.64,
+   "raw": 7.9,
+   "issues": [
+    "Cú Xe ăn Xe có chớp sáng, vòng lửa, quân đổ rồi tan, đọc rõ; nhưng Xe trắng gần như đứng yên, thiếu cảm giác lao tới và sức nặng",
+    "Nước quyết định Kc4 chỉ là Vua trượt lên, quay lưng về máy, không thấy con Mã b3 đang bị nhắm",
+    "Khung 23,57s sau cú ăn chỉ còn một Xe giữa bàn trống, hụt năng lượng"
+   ]
+  },
+  "camera": {
+   "score": 7.48,
+   "raw": 7.8,
+   "issues": [
+    "Cận cảnh Vua lúc đầu nhìn từ sau lưng, Vua trắng che một phần Vua đen là quân đối diện",
+    "Đầu Vua đen và Tượng đen bị mép trên khung cắt",
+    "Mồi mở đầu cắt mất phần trái Xe trắng; khung 22,47s lại quá rộng, hai Xe nhỏ giữa bàn",
+    "Các đoạn bàn cờ hoàn toàn đứng yên, không có đẩy máy nhẹ"
+   ]
+  },
+  "lighting": {
+   "score": 7.96,
+   "raw": 8.1,
+   "issues": [
+    "Phản chiếu thép và viền vàng tốt, nhưng phông cận cảnh gần như đen đặc, quân đen thiếu ánh viền tách nền",
+    "Trên bàn nhìn từ trên, bóng đổ dài và đậm lẫn vào ô nâu, gây rối quanh quân đen",
+    "Thép trắng ở cận cảnh Xe hơi xám phẳng"
+   ]
+  },
+  "composition": {
+   "score": 7.78,
+   "raw": 8.0,
+   "issues": [
+    "Phân cấp chữ, bàn, tên giải rõ và tránh được vùng giao diện YouTube dưới cùng",
+    "Phía trên có bốn tầng chữ chồng sát nhau, dòng 'CỜ VUA 3D' nằm trong vùng bị giao diện che",
+    "Cận cảnh Xe có khoảng tối trống lớn giữa phụ đề và quân",
+    "Màn kết để trống phần dưới thẻ phim, thẻ ghi 'KHAI CUỘC ANH' ít liên quan đến đòn vừa xem"
+   ]
+  },
+  "mobile": {
+   "score": 7.4,
+   "raw": 8.3,
+   "issues": [
+    "Ở 360x640 tiêu đề và phụ đề đọc tốt, vị trí quân và mũi tên rõ",
+    "Quân đen trên ô nâu thành khối tối nhiều chi tiết vụn; Mã b3 dính vào Xe b2, khó nhận ra đúng quân then chốt của câu đố",
+    "Số và chữ tọa độ nhỏ, sát mép"
+   ]
+  },
+  "commentary": {
+   "score": 8.2,
+   "raw": 8.4,
+   "issues": [
+    "Lời đọc khớp các nước trên hình, gọn và gợi ý 'chỉ còn một quân đỡ' đúng cờ",
+    "'nhắm thẳng vào con Mã' chưa nói rõ vì sao Mã chạy thì Xe b8 mất: cột b được mở; người mới khó hiểu",
+    "'Tốt trắng vừa chiếu, Vua đen phải lùi lại' và 'Carlsen thắng sau 47 nước cờ' khô, ít kéo người xem",
+    "Không nói vì sao hơn một Tốt lại dẫn tới thắng"
+   ]
+  },
+  "subtitles": {
+   "score": 8.0,
+   "raw": 8.5,
+   "issues": [
+    "Chữ trắng trên hộp đen viền vàng tương phản tốt, không đè lên quân chủ chốt; ở cận cảnh hộp sát ngay đỉnh vương miện",
+    "Chữ lớn đi trước hoặc lệch lời: 'XE ĂN XE!' khi phụ đề mới 'Mã đen chạy', 'TRẮNG HƠN TỐT' khi Đen vừa ăn lại Xe",
+    "'HAI VUA ĐỐI MẶT' hiện cùng câu giới thiệu kỳ thủ, trong lúc điểm chính trên bàn là Tốt chiếu Vua"
+   ]
+  },
+  "editing": {
+   "score": 8.0,
+   "raw": 8.0,
+   "issues": [
+    "Thứ tự mồi, intro dưới một giây, câu đố, lời giải, mời xem hợp lý, có thanh đếm giờ",
+    "Khung 7,18s, 7,73s và 8,97s giống hệt nhau: đoạn dẫn 8 giây đứng hình dễ mất người xem",
+    "Intro ban ngày với rừng cây hoạt hình lệch hẳn tông tối của phần chính và chen ngang đà của mồi",
+    "Sau cú Xe ăn Xe nhịp chùng, Đen ăn lại và Tượng ăn Tốt chỉ diễn trên bàn từ trên xuống"
+   ]
+  }
+ },
+ "judge": {
+  "summary": "Short có cấu trúc câu đố rõ, thế cờ và lời giải đúng, chữ lớn dễ đọc, cú Xe ăn Xe có lực. Điểm yếu: đoạn dẫn và dừng hỏi gần như đứng hình trên bàn nhìn từ trên xuống, nước quyết định Vua lên c4 quay từ sau lưng và không thấy con Mã bị nhắm, cận cảnh Xe còn trống phông, chữ lớn đôi lúc lệch với lời đọc, intro khác phong cách phần còn lại.",
+  "model": "claude-code-session",
+  "cost_usd": 0.0,
+  "frames": [
+   {
+    "kind": "section",
+    "t": 1.33
+   },
+   {
+    "kind": "section",
+    "t": 3.12
+   },
+   {
+    "kind": "section",
+    "t": 7.73
+   },
+   {
+    "kind": "section",
+    "t": 14.93
+   },
+   {
+    "kind": "section",
+    "t": 25.27
+   },
+   {
+    "kind": "section",
+    "t": 34.23
+   },
+   {
+    "kind": "even",
+    "t": 2.99
+   },
+   {
+    "kind": "even",
+    "t": 8.97
+   },
+   {
+    "kind": "even",
+    "t": 14.96
+   },
+   {
+    "kind": "even",
+    "t": 20.94
+   },
+   {
+    "kind": "even",
+    "t": 26.92
+   },
+   {
+    "kind": "even",
+    "t": 32.91
+   },
+   {
+    "kind": "impact",
+    "t": 18.87
+   },
+   {
+    "kind": "impact",
+    "t": 19.37
+   },
+   {
+    "kind": "impact",
+    "t": 19.97
+   },
+   {
+    "kind": "impact",
+    "t": 22.47
+   },
+   {
+    "kind": "impact",
+    "t": 22.97
+   },
+   {
+    "kind": "impact",
+    "t": 23.57
+   },
+   {
+    "kind": "phone",
+    "t": 7.18
+   },
+   {
+    "kind": "phone",
+    "t": 23.34
+   }
+  ]
+ }
+}
