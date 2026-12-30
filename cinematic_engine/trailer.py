@@ -41,7 +41,7 @@ GAP, THINK, TAIL, TOTAL = 0.22, 2.2, 0.9, (30.0, 55.0)
 CHAM = 75                                          # khung mỗi giây của cảnh quay chậm ở đoạn mồi: phát ở 30 thì chậm còn 0,4 lần
 DOC_NHANH = 19.5                                   # ký tự mỗi giây, trần của một dòng phụ đề
 ELEV = 80                                          # nhìn gần thẳng xuống để quân cao không che quân đứng sau
-NAMES_Y, TITLE_Y, CAP_Y = 219, 321, 432       # chừa đủ chỗ cho chữ hai dấu như Ấ, Ắ và dấu nặng
+NAMES_Y, TITLE_Y, CAP_Y = 223, 327, 435       # chừa đủ chỗ cho chữ hai dấu như Ấ, Ắ và dấu nặng
 TAKES = 4
 MAX_BYTES = 6_700_000                              # đường tải lên Google Drive nhận tối đa khoảng 7 MB một tệp
 
@@ -61,7 +61,7 @@ def frame(t: float) -> float:
 def names(im: Image.Image, g: dict) -> tuple[str, list[int]]:
     """Dòng tên hai kỳ thủ, tên danh thủ Việt Nam màu vàng."""
     last = lambda n: VN if "Quang" in n else n.split()[-1]
-    phan = [("Trắng: ", 0), (last(g["white"]), 1), ("  ·  Đen: ", 0), (last(g["black"]), 1)]; d, f = ImageDraw.Draw(im), SH.font(42, "ExtraBold")
+    phan = [("Trắng: ", 0), (last(g["white"]), 1), ("  ·  Đen: ", 0), (last(g["black"]), 1)]; d, f = ImageDraw.Draw(im), SH.font(50, "ExtraBold")
     x0 = x = (W - sum(d.textlength(q, font=f) for q, _ in phan)) / 2
     for q, _ in phan:
         d.text((x, NAMES_Y), q, font=f, fill=SH.VANG if q == VN else "white", anchor="lm", stroke_width=4, stroke_fill=(10, 5, 2)); x += d.textlength(q, font=f)
@@ -194,7 +194,7 @@ def board_layer(sp: dict, tl: dict, src: dict, work: Path, workers: int) -> Path
     b = replay(src, tl, sp["from"])
     b.update(width=BOARD[0], height=BOARD[1], fps=FPS, shots=[{"t0": 0, "t1": tl["seconds"], "shot": "bt_board", "params": {}}], calmStride=3,
              canCanh={"w": BOARD[0], "h": BOARD[1], "cua": tl["cua"], **{k: v for k, v in (src.get("canCanh") or {}).items() if k == "vua"}})
-    b["canCanh"]["vua"] = 1; b["canCanh"]["on"] = 1; b["boardView"] = {**b["boardView"], "elev": ELEV}
+    b["canCanh"]["vua"] = 1; b["canCanh"]["on"] = 1; b["boardView"] = {**b["boardView"], "elev": ELEV, "ten": 1}
     b["calm"] = [[a, z] for a, z in board_calm(b) if not any(x < z and y > a for x, y, *_ in tl["cua"])]
     plan = work / "board.json"; plan.write_text(json.dumps(b))
     a = round(tl["sections"]["lead"][0] * FPS)
@@ -395,8 +395,8 @@ def compose(sp: dict, tl: dict, caps: list[dict], layer: Path, clash: Path, cham
                 note(k, s, SH.text(a, s, y, 118))
         else:
             note(k, *names(a, g))
-            note(k, cau, SH.text(a, cau, TITLE_Y, 86))
-            note(k, "giải đấu", SH.text(a, f"{g['event_vi'].split(',')[0]} · {g['date'][:4]}", 1672, 44, (226, 205, 150), "Bold", 3), decor=True)
+            note(k, cau, SH.text(a, cau, TITLE_Y, 82))
+            note(k, "giải đấu", SH.text(a, f"{g['event_vi'].split(',')[0]} · {g['date'][:4]}", 1672, 54, (226, 205, 150), "Bold", 3), decor=True)
         chu[k] = a
     ten = Image.new("RGBA", (W, H)); note("clash", "CỜ VUA 3D", SH.text(ten, "CỜ VUA 3D", 1380, 116, stroke=9))
     bia = Image.open(ROOT / "seo/hub_quang_liem" / sp["code"] / f"{sp['code']}.jpg").convert("RGB"); bia = bia.resize((1000, round(bia.height * 1000 / bia.width)), Image.LANCZOS)
