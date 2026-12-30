@@ -1,0 +1,364 @@
+{
+ "ep": "QL08",
+ "kind": "short_trailer",
+ "video": "QL08.mp4",
+ "sha256": "87862555f698ba48932bc7d517f52db55a1f7371797de4ef8da59a31f9a6758e",
+ "minimum": 7.0,
+ "verdict": "PASS",
+ "failed": [],
+ "mean": 7.81,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 1060,
+   "seconds": 35.333333,
+   "bytes": 6618318
+  },
+  "moves": {
+   "pass": true,
+   "wrong": []
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 58,
+   "outside": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    15.0,
+    18.1,
+    10.9,
+    14.4,
+    13.4,
+    17.2,
+    16.2,
+    14.8,
+    18.7,
+    15.3,
+    13.5,
+    17.2,
+    17.8,
+    15.4,
+    15.4,
+    16.9,
+    10.3,
+    15.0,
+    19.1,
+    18.5
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.4,
+   "true_peak_db": -4.9,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": true,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Tượng ăn Tốt, và ván thua bỗng thành hòa!",
+     "heard": "Tượng ăn tốt và ván thua bỗng thành hòa.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S2",
+     "text": "Charity Cup, năm 2022. Lê Quang Liêm cầm quân trắng và sắp thua.",
+     "heard": "Charity Cup năm 2022, Lê Quang Liêm cầm quân trắng và sắp thua.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Tượng trắng bỏ Tốt nhà, quay sang nhắm Tốt đen.",
+     "heard": "Tượng trắng bỏ tốt nhà, quay sang nhắm tốt đen.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Tới lượt Đen. Tốt trắng đứng một mình. Ăn được không?",
+     "heard": "Tới lượt đen, tốt trắng đứng một mình, ăn được không?",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Carlsen ăn ngay! Đó là sai lầm lớn nhất của ván cờ.",
+     "heard": "Carson ăn ngay, đó là sai lầm lớn nhất của ván cờ.",
+     "match": 0.92,
+     "facts_lost": []
+    },
+    {
+     "id": "S6",
+     "text": "Vì Tượng trắng ăn lại Tốt, và đánh luôn vào Xe!",
+     "heard": "Thì tượng trắng ăn lại tốt và đánh luôn vào xe.",
+     "match": 0.91,
+     "facts_lost": []
+    },
+    {
+     "id": "S7",
+     "text": "Xe đen phải chạy, Vua trắng kịp lên giữ thành.",
+     "heard": "Xe đen phải chạy, vua trắng kịp lên giữ thành.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S8",
+     "text": "Ván cờ hòa. Có báo kể Carlsen đã đập bàn!",
+     "heard": "Quán cờ hòa có báo kể Khao Sơn đã đập bàn.",
+     "match": 0.7,
+     "facts_lost": []
+    },
+    {
+     "id": "S9",
+     "text": "Xem trọn ván trong phim dài trên kênh nhé!",
+     "heard": "Xem trọn ván trong phim dài trên kênh nhé",
+     "match": 1.0,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "ăn quân, nửa nước 166",
+     "t": 19.584,
+     "found": true,
+     "rise_db": 34.4,
+     "offset_ms": -9.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "ăn quân, nửa nước 167",
+     "t": 23.93,
+     "found": true,
+     "rise_db": 19.6,
+     "offset_ms": -5.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 3.133,
+     "found": true,
+     "rise_db": 18.5,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    }
+   ]
+  }
+ },
+ "scores": {
+  "hook": {
+   "score": 7.8,
+   "raw": 8.3,
+   "issues": [
+    "Cú vung chùy vào Tốt đen có lực và câu móc rõ mâu thuẫn, nhưng ở 1.3s phần đầu chùy bị thân Tốt che, khó thấy vật gì đang đánh",
+    "Tiêu đề 'QUANG LIÊM CỨU THUA!' và câu 'ván thua bỗng thành hòa' nói luôn kết quả, giảm tò mò",
+    "Bốn tầng chữ cùng lúc trên đầu khung cạnh tranh với cú đánh trong hai giây đầu"
+   ]
+  },
+  "board": {
+   "score": 7.54,
+   "raw": 7.8,
+   "issues": [
+    "Quân cao chồng lên nhau ở cột d (Tốt d5, Xe d4, Vua d3) và cột f (Tượng f3, Vua f2): thân Xe bị Vua che gần nửa, phải nhìn kỹ mới tách được",
+    "Mũi tên Tượng f3-h5 đè lên thập giá của Vua trắng ở f2",
+    "Số hàng và chữ cột nằm sát mép khung, số hàng dính viền trái",
+    "Khung 26.5s tô ô Xe nhưng chưa có mũi tên chỉ đường Tượng f7 đánh vào Xe d5, là ý chính của lời giải"
+   ]
+  },
+  "characters_3d": {
+   "score": 7.96,
+   "raw": 8.3,
+   "issues": [
+    "Tượng mũ giám mục, Xe tháp, Tốt mũ trụ dễ nhận vai trò, nhưng tay và khớp là các khối cầu, ống trơn trông như đồ chơi, giáp ít chi tiết bề mặt",
+    "Tốt đen khi ngã thành cụm cầu đen khó đọc hình",
+    "Chùy của Tượng biến mất ngay sau cú đánh (24.6s), tay nắm vào không khí"
+   ]
+  },
+  "climax": {
+   "score": 8.14,
+   "raw": 8.4,
+   "issues": [
+    "Hai cú ăn quân có tia lửa, vòng sóng, mảnh vỡ và quân ngã rõ, nhưng ở khung 24.07s mảnh vỡ và tay che điểm chạm",
+    "Sau cú đánh chỉ còn Tượng đứng một mình, câu 'đánh luôn vào Xe' không có Xe trong khung nên đòn đôi không được nhìn thấy",
+    "Tốt trắng ngã trở nên trong suốt khi tan, hơi giả"
+   ]
+  },
+  "camera": {
+   "score": 7.68,
+   "raw": 8.0,
+   "issues": [
+    "Tốt đen ở 24.07s bị dồn về góc trái dưới, kiếm bị cắt ở mép khung",
+    "Khung 24.6s Tượng đứng giữa nhiều ô trống, cỡ cảnh rộng và hụt lực sau cao trào",
+    "Cảnh thế cờ hoàn toàn từ trên xuống và đứng yên, mất cảm giác 3D",
+    "Intro cắt cụt hai quân lớn ở hai mép"
+   ]
+  },
+  "lighting": {
+   "score": 8.06,
+   "raw": 8.2,
+   "issues": [
+    "Kim loại bạc và viền vàng bắt sáng tốt, nhưng nền sau bàn gần như đen trống, thiếu chiều sâu",
+    "Quân đen ở góc nhìn từ trên chìm chi tiết, chỉ nhờ viền cam mới đọc được",
+    "Ánh sáng intro ban ngày phẳng, tông tím xanh lệch hẳn với phần còn lại"
+   ]
+  },
+  "composition": {
+   "score": 7.48,
+   "raw": 7.7,
+   "issues": [
+    "Khoảng một phần sáu dưới khung là nền mờ trống, chỉ có dòng 'Charity Cup · 2022'; vùng này tránh giao diện YouTube nhưng nhìn vẫn hụt",
+    "Phần đầu khung dồn bốn tầng chữ sát nhau, trong khi cảnh cận chỉ chiếm khoảng 58% chiều cao",
+    "Ranh giới cứng giữa cửa sổ cảnh và nền mờ ở mép dưới tạo cảm giác video ngang được chèn vào khung dọc",
+    "Cảnh mời xem trống gần một phần ba phía dưới"
+   ]
+  },
+  "mobile": {
+   "score": 7.3,
+   "raw": 8.2,
+   "issues": [
+    "Tiêu đề và phụ đề đọc tốt ở 360x640, nhưng cụm Xe d4 và Vua d3 dính thành một khối",
+    "Tọa độ bàn cờ nhỏ và sát mép",
+    "Dòng 'CỜ VUA 3D' nằm trong vùng giao diện trên cùng nên dễ bị che",
+    "Chữ phụ trên ảnh bìa phim dài ở cuối quá nhỏ khi xem điện thoại"
+   ]
+  },
+  "commentary": {
+   "score": 7.8,
+   "raw": 8.0,
+   "issues": [
+    "'Tượng trắng ăn lại Tốt' chưa chuẩn: Tượng ăn một Tốt khác ở f7, không phải ăn lại quân vừa ăn ở d5",
+    "'Tốt trắng đứng một mình. Ăn được không?' không nói rõ Tốt nào, trong khi trên bàn còn Tốt trắng g5",
+    "'Tượng trắng bỏ Tốt nhà' hơi gượng",
+    "Không giải thích vì sao thế cuối là thành trì hòa, người mới khó hiểu",
+    "Câu mời xem cuối chung chung, chưa có lý do cụ thể để bấm"
+   ]
+  },
+  "subtitles": {
+   "score": 8.0,
+   "raw": 8.5,
+   "issues": [
+    "Chữ to, tương phản cao, không đè quân, nhưng tiêu đề và phụ đề đôi khi lặp ý ('ĂN TỐT ĐƯỢC KHÔNG?' ngay trên 'Ăn được không?')",
+    "Hộp phụ đề sát ngay dưới tiêu đề, hai tầng tranh nhau sự chú ý",
+    "Câu dài 'Đó là sai lầm lớn nhất của ván cờ.' gần chạm hai mép khung"
+   ]
+  },
+  "editing": {
+   "score": 8.2,
+   "raw": 8.2,
+   "issues": [
+    "Thứ tự mồi, intro 0,9 giây, thế cờ, câu hỏi, lời giải, mời xem mạch lạc, nhưng mồi đã chiếu trước đúng cú Tượng ăn Tốt nên lộ một phần đáp án câu đố",
+    "Intro ban ngày với rừng thông khác hẳn tông tối của các đoạn kề, cắt cảnh hơi đột ngột",
+    "Đoạn dẫn 3.5-11.6s gần như bàn tĩnh, nhịp chùng; ở 8.8s tiêu đề đã nói Tượng nhắm Tốt mà hình vẫn là mũi tên nước Vua",
+    "Cảnh mời xem chỉ khoảng 3 giây với hình tĩnh"
+   ]
+  }
+ },
+ "judge": {
+  "summary": "Short có cấu trúc rõ, cú đánh cận cảnh có lực, chữ lớn dễ đọc và quân thép dễ nhận vai trò. Điểm yếu chính: quân chồng nhau ở cột d và f trên bàn nhìn từ trên, mồi và tiêu đề lộ trước kết quả, ý Tượng đánh vào Xe không được chỉ ra bằng hình, nói 'ăn lại Tốt' chưa chuẩn, khoảng trống phía dưới khung và đoạn dẫn hơi tĩnh. Chất lượng khá, sát mức phát hành nhưng chưa ngang các kênh hàng đầu.",
+  "model": "claude-code-session",
+  "cost_usd": 0.0,
+  "frames": [
+   {
+    "kind": "section",
+    "t": 1.3
+   },
+   {
+    "kind": "section",
+    "t": 3.05
+   },
+   {
+    "kind": "section",
+    "t": 7.55
+   },
+   {
+    "kind": "section",
+    "t": 14.35
+   },
+   {
+    "kind": "section",
+    "t": 24.6
+   },
+   {
+    "kind": "section",
+    "t": 33.72
+   },
+   {
+    "kind": "even",
+    "t": 2.94
+   },
+   {
+    "kind": "even",
+    "t": 8.83
+   },
+   {
+    "kind": "even",
+    "t": 14.72
+   },
+   {
+    "kind": "even",
+    "t": 20.61
+   },
+   {
+    "kind": "even",
+    "t": 26.5
+   },
+   {
+    "kind": "even",
+    "t": 32.39
+   },
+   {
+    "kind": "impact",
+    "t": 19.22
+   },
+   {
+    "kind": "impact",
+    "t": 19.72
+   },
+   {
+    "kind": "impact",
+    "t": 20.32
+   },
+   {
+    "kind": "impact",
+    "t": 23.57
+   },
+   {
+    "kind": "impact",
+    "t": 24.07
+   },
+   {
+    "kind": "impact",
+    "t": 24.67
+   },
+   {
+    "kind": "phone",
+    "t": 7.07
+   },
+   {
+    "kind": "phone",
+    "t": 22.97
+   }
+  ]
+ }
+}
