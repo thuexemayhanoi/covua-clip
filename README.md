@@ -64,6 +64,7 @@ Lệnh này chạy lần lượt: phân tích → kịch bản và lời bình �
 | `RESEARCH.md` | nguồn tham khảo và lý do chọn |
 | `AGENTS.md`, `SKILL.md` | hướng dẫn cho agent tiếp quản |
 | `MASTER_MATRIX.xlsx` | 100 video dài, 60 Shorts và trailer; trạng thái suy ra từ evidence |
+| `PHO_SAU_TU_100_MATRIX.xlsx`, `pho-sau-tu/` | loạt Shorts hoạt hình quân cờ: 100 tập, 740 tài sản, mã dựng thành phố và nhân vật |
 
 ## Không commit
 

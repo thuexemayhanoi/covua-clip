@@ -17,6 +17,7 @@ Mọi thành phần trong sản phẩm (video, âm thanh, mã) được liệt k
 | MOSS Audio Tokenizer Nano ONNX | HF `OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX` | Apache-2.0 | codec âm thanh cho TTS | Không | tts/model.sha256 |
 | numpy / scipy / soundfile / openpyxl / anthropic SDK | xem requirements.txt | BSD / BSD / BSD / MIT / MIT | âm thanh, xuất Excel, gọi Claude | Không | requirements.txt |
 | Font DejaVu Sans/Serif | hệ thống | Bitstream Vera / public domain | chữ trên màn hình (hỗ trợ tiếng Việt) | Không | — |
+| Font Baloo 2 (`@fontsource/baloo-2`) | 5.3.1 | SIL OFL 1.1 | chữ trong loạt Phố Sáu Tư | Không (npm, `pho-sau-tu/xuong/package-lock.json`) | pho-sau-tu/xuong/package.json |
 
 ## Tài sản do repo tự tạo
 

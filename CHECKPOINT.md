@@ -253,3 +253,9 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 
 - **Giọng của kênh (30/12/2026):** chủ repo chốt `Hải Đăng` cho mọi phim và Short mới, đặt ở `config/default.json`; phim đã giao (Mùa 1–3, QL01–QL30) giữ `Thiện Minh`. Tên giọng bị chặn trong mọi kịch bản và SEO (`tts/giong.py`, `tests/test_giong.py`). Số đo: `tts/GIONG_TRE.md`.
 - Phần làm Short (`cinematic_engine/trailer.py`, `short.py`) nằm ở nhánh `giong-tre-hai-dang`, đã dùng cùng giọng và cùng chốt chặn.
+
+## Phố Sáu Tư: loạt Shorts hoạt hình quân cờ (2026-12-31)
+- Matrix 100 tập và thống kê 740 tài sản: `PHO_SAU_TU_100_MATRIX.xlsx`, sinh bằng `python pho-sau-tu/matrix/lam_excel.py`, kiểm bằng `tests/test_pho_sau_tu.py`. Mã tập PST001 tới PST100.
+- Đã dựng: 96 tài sản (12 nhân vật chính, 12 nhà, phố ngày và đêm, quán trà), một phần: 41. Mã ở `pho-sau-tu/xuong/`. Cần làm: 595. Chờ duyệt: 8 giọng riêng cho nhân vật.
+- Đã làm đoạn thử 15 giây (MP4 gửi chủ kênh, không để trong repo). Chưa viết kịch bản, chưa dựng tập đầy đủ nào.
+- Chờ chủ kênh: duyệt giọng riêng cho nhân vật, tốc độ đọc cụ thể, và cho phép làm đợt 1 (12 tập).

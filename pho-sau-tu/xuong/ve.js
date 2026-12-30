@@ -1,0 +1,36 @@
+import * as THREE from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {CANH} from './canh.js';
+const Q=new URLSearchParams(location.search),W=+Q.get('w')||540,H=+Q.get('h')||675,N=+Q.get('n')||24,ten=Q.get('canh')||'dan';
+const R=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(W,H);document.body.appendChild(R.domElement);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.toneMapping=THREE.NoToneMapping;
+await document.fonts.load('800 60px "Baloo 2"','Phố Sáu Tư ẮỘỮ');await document.fonts.load('700 60px "Baloo 2"','ẮỘ');
+const S=new THREE.Scene(),K=await CANH[ten](S,W/H);
+// gộp lưới theo vật liệu
+S.updateMatrixWorld(true);{const m=new Map(),bo=[];S.traverse(o=>{if(o.isMesh&&!o.userData.giu){const kh=o.material.uuid+o.castShadow+o.receiveShadow;if(!m.has(kh))m.set(kh,[o.material,o.castShadow,o.receiveShadow,[]]);let g=o.geometry.clone();for(const k of Object.keys(g.attributes))if(!['position','normal'].includes(k)&&!(k==='uv'&&o.material.map))g.deleteAttribute(k);if(g.index)g=g.toNonIndexed();g.morphAttributes={};g.applyMatrix4(o.matrixWorld);if(o.matrixWorld.determinant()<0){const p=g.attributes.position.array,n=g.attributes.normal.array;for(let i=0;i<p.length;i+=9)for(let j=0;j<3;j++){let t=p[i+j];p[i+j]=p[i+3+j];p[i+3+j]=t;t=n[i+j];n[i+j]=n[i+3+j];n[i+3+j]=t}}m.get(kh)[3].push(g);bo.push(o)}});for(const o of bo)o.removeFromParent();
+let tri=0;for(const[mt,c,r,gs]of m.values()){const g=mergeGeometries(gs);tri+=g.attributes.position.count/3;const o=new THREE.Mesh(g,mt);o.castShadow=c&&!mt.transparent&&!mt.isMeshBasicMaterial;o.receiveShadow=r;o.frustumCulled=false;S.add(o)}window.tri=tri}
+// môi trường phản chiếu
+{const e=new THREE.Scene(),mt=new THREE.ShaderMaterial({side:THREE.BackSide,uniforms:{a:{value:new THREE.Color(...K.mt.tren)},b:{value:new THREE.Color(...K.mt.giua)},c:{value:new THREE.Color(...K.mt.duoi)}},vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 v;uniform vec3 a,b,c;void main(){float y=normalize(v).y;vec3 k=y>0.?mix(b,a,pow(y,.6)):mix(b,c,pow(-y,.5));gl_FragColor=vec4(k,1.);}'});e.add(new THREE.Mesh(new THREE.SphereGeometry(20,32,16),mt));
+for(const[p,s,i,c]of K.mt.den){const o=new THREE.Mesh(new THREE.PlaneGeometry(...s),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:2}));o.position.set(...p);o.lookAt(0,0,0);e.add(o)}S.environment=new THREE.PMREMGenerator(R).fromScene(e,.02).texture}
+const cam=K.cam,ray=()=>{let a,b;do{a=Math.random()*2-1;b=Math.random()*2-1}while(a*a+b*b>1);return[a,b]};
+const mkDir=(sz,b)=>{const l=new THREE.DirectionalLight(0xffffff,1);l.castShadow=true;l.shadow.mapSize.set(sz,sz);const c=l.shadow.camera;c.left=c.bottom=-b;c.right=c.top=b;c.near=.1;c.far=K.xa||60;l.shadow.bias=-.0004;l.shadow.normalBias=K.nb||.018;l.shadow.radius=1.5;S.add(l,l.target);return l};
+const nang=mkDir(2048,K.ban),troi=mkDir(1024,K.ban*(K.banT||1.1)),tam=K.tam,D=(K.xa||60)*.5;
+let pt=null;if(K.den?.length){pt=new THREE.PointLight(0xffffff,1,0,2);pt.castShadow=true;pt.shadow.mapSize.set(512,512);pt.shadow.camera.near=.05;pt.shadow.camera.far=30;pt.shadow.bias=-.002;pt.shadow.normalBias=.03;S.add(pt)}
+const F={type:THREE.FloatType,format:THREE.RGBAFormat,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter},ve=new THREE.WebGLRenderTarget(W,H,{...F,type:THREE.HalfFloatType,depthBuffer:true}),A=[0,1].map(()=>new THREE.WebGLRenderTarget(W,H,{...F,depthBuffer:false}));
+const oc=new THREE.OrthographicCamera(-1,1,1,-1,0,1),qs=new THREE.Scene(),qm=(f,u)=>new THREE.ShaderMaterial({uniforms:u,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:f,depthTest:false,depthWrite:false}),qq=new THREE.Mesh(new THREE.PlaneGeometry(2,2));qs.add(qq);
+const cong=qm('varying vec2 v;uniform sampler2D a,b;void main(){vec4 q=texture2D(b,v);gl_FragColor=texture2D(a,v)+vec4(min(q.rgb,vec3(14.)),1.);}',{a:{value:null},b:{value:ve.texture}});
+const ra=qm(`varying vec2 v;uniform sampler2D a;uniform float n,phoi,bh,vg;uniform vec2 px;uniform float loa;
+vec3 T(vec2 p){return texture2D(a,p).rgb/n;}
+vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+void main(){vec3 c=T(v);vec3 g=vec3(0.);float w=0.;for(int i=0;i<40;i++){float k=float(i)*2.39996,r=sqrt(float(i)+.5)/6.32;vec2 o=vec2(cos(k),sin(k))*r*px*loa;vec3 q=T(v+o);float e=exp(-r*r*2.5);g+=max(q-vec3(1.35),vec3(0.))*e;w+=e;}c+=g/w*.22;c*=phoi;c=aces(c*.82);float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,bh);c=pow(clamp(c,0.,1.),vec3(1./2.2));vec2 d=v-.5;c*=1.-vg*dot(d,d)*1.6;gl_FragColor=vec4(c,1.);}`,{a:{value:null},n:{value:1},phoi:{value:K.phoi||1},bh:{value:K.bh||1.16},vg:{value:K.vg??.35},px:{value:new THREE.Vector2(H/W,1)},loa:{value:K.loa||.04}});
+const goc=cam.position.clone(),nh=K.nhin,xx=new THREE.Vector3(),yy=new THREE.Vector3(),zz=new THREE.Vector3();cam.lookAt(nh);cam.updateMatrixWorld();cam.matrixWorld.extractBasis(xx,yy,zz);const f=K.net?K.net.clone().sub(goc).dot(zz.clone().negate()):10;
+let i=0;window.xong=0;window.buoc=(m=1)=>{for(let z=0;z<m&&i<N;z++,i++){
+ const[a,b]=ray(),sd=K.nang.huong.clone().normalize(),t=new THREE.Vector3(1,0,0).cross(sd).normalize(),u=sd.clone().cross(t),mem=K.nang.mem||.05;nang.position.copy(tam).addScaledVector(sd,D).addScaledVector(t,a*mem*D).addScaledVector(u,b*mem*D);nang.target.position.copy(tam);nang.color.set(K.nang.mau);nang.intensity=K.nang.do;
+ // ánh trời: lấy mẫu cosin trên bán cầu, dãy phân tán đều
+ const q1=(i*.754877666+.5)%1,q2=(i*.569840291+.25)%1,rr=Math.sqrt(q1*.96),ph=q2*2*Math.PI,dy=Math.sqrt(1-rr*rr);troi.position.set(tam.x+rr*Math.cos(ph)*D,tam.y+Math.max(.12,dy)*D,tam.z+rr*Math.sin(ph)*D);troi.target.position.copy(tam);troi.color.set(K.troi.mau);troi.intensity=K.troi.do*1/Math.max(.25,dy)**.5;
+ if(pt){const k=K.den[i%K.den.length],n=K.den.length;pt.position.set(k.p[0]+(Math.random()-.5)*k.r,k.p[1]+(Math.random()-.5)*k.r,k.p[2]+(Math.random()-.5)*k.r);pt.color.set(k.mau);pt.intensity=k.do*n}
+ const[l1,l2]=ray(),ap=K.khau||0;cam.position.copy(goc).addScaledVector(xx,l1*ap).addScaledVector(yy,l2*ap);cam.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xx,yy,zz));cam.setViewOffset(W,H,Math.random()-.5,Math.random()-.5,W,H);cam.updateProjectionMatrix();
+ const t2=Math.tan(cam.fov*Math.PI/360)*f;cam.projectionMatrix.elements[8]+=l1*ap/(t2*cam.aspect)*-1*-1*-1;cam.projectionMatrix.elements[9]+=-l2*ap/t2;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+ R.setRenderTarget(ve);R.render(S,cam);cong.uniforms.a.value=A[i%2].texture;qq.material=cong;R.setRenderTarget(A[(i+1)%2]);R.render(qs,oc)}
+ ra.uniforms.a.value=A[i%2].texture;ra.uniforms.n.value=i;qq.material=ra;R.setRenderTarget(null);R.render(qs,oc);R.getContext().finish();return i};
+window.chu=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(R.domElement,0,0);cam.position.copy(goc);cam.clearViewOffset();cam.updateProjectionMatrix();cam.updateMatrixWorld();K.chu?.(x,W,H,v=>{const p=v.clone().project(cam);return[(p.x+1)/2*W,(1-p.y)/2*H]});return c.toDataURL('image/png')};
+window.N=N;window.san=1;
