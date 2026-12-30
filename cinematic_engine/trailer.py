@@ -163,7 +163,7 @@ def timeline(sp: dict, vo: list[dict], src: dict) -> dict:
                 z = a + d + 0.85; quan = [] if p.get("capture") else [p["moves"][0]["id"]]
                 mo = a
                 if n in dam:                            # quân đi đường dài thì người xem vẫn thấy cả bàn, cận cảnh mở ra ngay trước cú đánh
-                    trung[n] = round(a + dam[n], 3); mo = max(a, trung[n] - 1.35)
+                    trung[n] = round(a + dam[n], 3); mo = max(a, trung[n] - 0.92)
                 cua.append([round(math.floor(mo * FPS) / FPS, 4), round(math.floor(z * FPS) / FPS, 4), round(a, 3), *quan]); q = z + 0.05
         t = max(v["t"] + v["seconds"], q - 0.1 if v.get("play") else 0) + GAP
         if k == "ask" and (i + 1 == len(vo) or vo[i + 1]["s"] != "ask"):
@@ -194,7 +194,7 @@ def board_layer(sp: dict, tl: dict, src: dict, work: Path, workers: int) -> Path
     b = replay(src, tl, sp["from"])
     b.update(width=BOARD[0], height=BOARD[1], fps=FPS, shots=[{"t0": 0, "t1": tl["seconds"], "shot": "bt_board", "params": {}}], calmStride=3,
              canCanh={"w": BOARD[0], "h": BOARD[1], "cua": tl["cua"], **{k: v for k, v in (src.get("canCanh") or {}).items() if k == "vua"}})
-    b["canCanh"]["vua"] = 1; b["canCanh"]["on"] = 1; b["boardView"] = {**b["boardView"], "elev": ELEV, "ten": 1}
+    b["canCanh"]["vua"] = 1; b["canCanh"]["on"] = 1; b["boardView"] = {**b["boardView"], "elev": ELEV, "ten": 1, "ro": 1}
     b["calm"] = [[a, z] for a, z in board_calm(b) if not any(x < z and y > a for x, y, *_ in tl["cua"])]
     plan = work / "board.json"; plan.write_text(json.dumps(b))
     a = round(tl["sections"]["lead"][0] * FPS)

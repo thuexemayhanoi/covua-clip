@@ -45,7 +45,7 @@ window.setup = async function (ep) {
   const thep = ep.boardView?.set === 'steel';
   const env = thep ? buildSteelStage(scene, renderer) : buildEnvironment(scene, renderer, ep.env || 'colosseum', { ...(ep.tune || {}), boardStage: !!ep.boardView });
   renderer.toneMappingExposure = ep.exposure || env.def.exposure;
-  const board = buildBoard(thep ? 'steel' : ep.boardView ? 'view' : 'marble', (thep && ep.boardView.vien) || 0.5);
+  const board = buildBoard(thep ? 'steel' : ep.boardView ? 'view' : 'marble', (thep && ep.boardView.vien) || 0.5, !!ep.boardView?.ro);
   scene.add(board.group);
   const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 6000);
   const director = new CameraDirector(camera, W / H);
@@ -107,7 +107,7 @@ function datMayVua(f, cam, C, t, k) {
     const tI = choreo.actions[f.a].find((a) => a.kind === 'attack' && a.t0 === f.t0).tImpact;
     const mau = (S.view.giap ? [0, 0.1, 0.2, 0.5] : [0, 0.1, 0.18, 0.28]).map((d) => { choreo.apply(tI + d); view.frame(camera, tI + d, choreo); return [diemThan(f.a), diemThan(f.v)]; });
     // C.on (chỉ Short): nhịp lấy đà trước cú đánh cũng phải nằm trọn trong khung
-    const da = C.on ? [-0.55, -0.4, -0.25, -0.12].flatMap((d) => { choreo.apply(tI + d); view.frame(camera, tI + d, choreo); return [[diemThan(f.a), diemThan(f.v)]]; }) : [];
+    const da = C.on ? [-0.85, -0.7, -0.55, -0.4, -0.25, -0.12].flatMap((d) => { choreo.apply(tI + d); view.frame(camera, tI + d, choreo); return [[diemThan(f.a), diemThan(f.v)]]; }) : [];
     choreo.apply(t); view.frame(camera, t, choreo);
     const moi = [...mau, ...da].flat(2), hop = new THREE.Box3().setFromPoints(moi), giua = hop.getCenter(new THREE.Vector3());
     const tg = Math.tan(cam.fov * Math.PI / 360), le = 0.95, q = new THREE.Vector3();
@@ -132,7 +132,7 @@ function datMayVua(f, cam, C, t, k) {
       const c = (S.view.giap ? 2.8 : 1.4) * che + 0.11 * xa + 0.001 * Math.abs(g);
       if (!tot || c < tot.c) tot = { c, che, xa, g, cao, h: h.clone(), nhin: nhin.clone() };
     }
-    // C.on: cùng hướng nhìn đó, bốn khung nối nhau. rong: lấy đà; cham: áp sát lúc trúng đòn; sat: nới ra theo quân thua ngã;
+    // C.on: cùng hướng nhìn đó, năm khung nối nhau. rong: từ lúc quân lao tới; gan: vung đòn; cham: áp sát lúc trúng đòn; sat: nới ra theo quân thua ngã;
     // sau: chỉ còn quân thắng. Mép trên chừa chỗ cho hộp phụ đề và dải tối (QL04: phụ đề cắt đầu Xe, máy áp sớm cắt quân đang ngã).
     if (C.on) {
       const TREN = 0.84, DUOI = -0.95, NGANG = 0.95, vM = S.chars[f.v].materials.primary;
@@ -155,14 +155,14 @@ function datMayVua(f, cam, C, t, k) {
       }
       choreo.apply(t); view.frame(camera, t, choreo);
       const rong = om(moi, tot.nhin, tot.xa), sat = om([...mau.flat(2), ...nga], tot.nhin, tot.xa), sau = om(thang, sat.nhin, sat.xa);
-      const cham = om(mau.slice(0, 3).flat(2), tot.nhin, tot.xa); Object.assign(tot, rong); tot.cham = cham; tot.sat = { ...sat, tI }; tot.sau = { nhin: sau.nhin, xa: Math.max(sau.xa, sat.xa * 0.66), t0: tI + Math.max(0.5, tan) };
+      const cham = om(mau.slice(0, 3).flat(2), tot.nhin, tot.xa), gan = om([...da.slice(3), mau[0]].flat(2), tot.nhin, tot.xa); Object.assign(tot, rong); tot.cham = cham; tot.gan = gan; tot.sat = { ...sat, tI }; tot.sau = { nhin: sau.nhin, xa: Math.max(sau.xa, sat.xa * 0.66), t0: tI + Math.max(0.5, tan) };
     }
     nho.set(f, tot);
   }
   const m = nho.get(f); S.mayVuaCuoi = { g: m.g, cao: m.cao, xa: +m.xa.toFixed(2), che: +m.che.toFixed(3) };
   if (m.sat) {
-    const em = (x) => x * x * (3 - 2 * x), u = em(clamp((t - m.sat.tI + 0.3) / 0.3)), w = em(clamp((t - m.sau.t0) / 0.9)), v = em(clamp((t - m.sat.tI - 0.14) / 0.3)), nhin = m.nhin.clone().lerp(m.cham.nhin, u).lerp(m.sat.nhin, v).lerp(m.sau.nhin, w);
-    cam.position.copy(nhin).addScaledVector(m.h, ((m.xa + (m.cham.xa - m.xa) * u) * (1 - v) + m.sat.xa * v) * (1 - w) + m.sau.xa * w); cam.lookAt(nhin); cam.updateMatrixWorld(true);
+    const em = (x) => x * x * (3 - 2 * x), u = em(clamp((t - m.sat.tI + 0.17) / 0.19)), w = em(clamp((t - m.sau.t0) / 0.9)), v = em(clamp((t - m.sat.tI - 0.14) / 0.3)), g = em(clamp((t - m.sat.tI + 0.7) / 0.32)), nhin = m.nhin.clone().lerp(m.gan.nhin, g).lerp(m.cham.nhin, u).lerp(m.sat.nhin, v).lerp(m.sau.nhin, w);
+    cam.position.copy(nhin).addScaledVector(m.h, (((m.xa + (m.gan.xa - m.xa) * g) * (1 - u) + m.cham.xa * u) * (1 - v) + m.sat.xa * v) * (1 - w) + m.sau.xa * w); cam.lookAt(nhin); cam.updateMatrixWorld(true);
     return nhin;
   }
   cam.position.copy(m.nhin).addScaledVector(m.h, m.xa * (1.06 - 0.06 * k)); cam.lookAt(m.nhin); cam.updateMatrixWorld(true);
@@ -199,7 +199,7 @@ function canCanh(t, chinh) {
   const chanMay = (id, ch) => {
     const q = ch.object.position.clone().sub(tam).setY(0), truoc = q.dot(D), lech = q.clone().addScaledVector(D, -truoc).length();
     const gan = S.view.giap && ch.object.position.distanceTo(cam.position) < Math.max(S.chars[f.a].object.position.distanceTo(cam.position), S.chars[f.v].object.position.distanceTo(cam.position)) + 0.25 && lech < 3.2;   // bản 2: quân ngoài cuộc không chắn hai quân đang đánh
-    return gan || (truoc > 0.25 && lech < 2.6);
+    return gan || (truoc > 0.25 && lech < 2.6) || (C.on && lech < 1.8 && truoc > -3.4);   // Short: cũng không vẽ quân đứng ngay sau lưng hai quân đang đánh, dính vào nhau thành một khối (QL04, Vua đen sau Hậu)
   };
   const ngoai = () => Object.entries(S.chars).filter(([id, ch]) => ch.object.visible && id !== f.a && id !== f.v);
   let co = null;   // C.on (chỉ Short): chốt một lần cho cả cửa sổ quân nào không vẽ, để không quân nào chớp hiện chớp mất giữa cảnh
@@ -215,6 +215,7 @@ function canCanh(t, chinh) {
   for (const [id, ch] of ngoai()) {
     if (co ? co.has(id) : chanMay(id, ch)) { ch.object.visible = false; an.push(ch.object); if (ch.bong?.visible) { ch.bong.visible = false; an.push(ch.bong); } }
   }
+  if (ep.boardView?.ro) for (const ch of Object.values(S.chars)) if (ch.color === 'b' && ch.bong?.visible) { ch.bong.visible = false; an.push(ch.bong); }   // quầng kem chỉ dành cho bàn nhìn từ trên
   board.hideCoords(); if (S.view.sao) S.view.sao.quaternion.copy(cam.quaternion);
   // cỡ hạt tính theo máy này; mây bụi quay mặt về máy chính nên bỏ
   if (S.view.bui?.visible) { S.view.bui.visible = false; an.push(S.view.bui); }
