@@ -173,7 +173,17 @@ function datMayVua(f, cam, C, t, k) {
 // Hình nằm ở dải thêm vào dưới đáy lớp 3D; bước ghép cắt dải đó đặt vào cột phải. Ngoài các cửa sổ thời gian, dải để đen.
 // Chân dung quân vừa đi (cua có thêm mã quân): máy thấp trước mặt, đi theo quân rồi vòng nhẹ và tiến gần. Từ trên cao quân chủ yếu là
 // đế tròn; ô này cho thấy mặt, tay và giáp ở mỗi nước, không chỉ lúc ăn quân.
-function datMayChanDung(id, cam, k) {
+function datMayChanDung(id, cam, k, C) {
+  if (C.on) {   // Short: đo quân thật (kể cả mũ, sừng, vũ khí), chừa mép trên cho phụ đề; lúc quân quay theo hướng đi thì máy vòng ra phía mặt nó
+    const ch = S.chars[id], p = ch.object.position, nho = (S.coChanDung ||= new Map());
+    if (!nho.has(id)) { let cao = 0, ngang = 0; for (const q of diemThan(id)) { cao = Math.max(cao, q.y - p.y); ngang = Math.max(ngang, Math.hypot(q.x - p.x, q.z - p.z)); } nho.set(id, { cao: cao + 0.06, ngang }); }
+    const { cao: c, ngang } = nho.get(id), P = S.view.plies.find((q) => q.moves.some((m) => m.id === id) && Math.abs(q.t0 - C.luc) < 1e-3), [u, v] = P.doan[P.moves.findIndex((m) => m.id === id)];
+    const em = (x) => x * x * (3 - 2 * x), g0 = (p.x > 0 ? -1 : 1) * 0.35, di = Math.atan2(v.x - u.x, v.z - u.z), ben = Math.sign(di) || Math.sign(g0), gT = Math.abs(di) > 3.0 ? Math.sign(g0) * 1.25 : Math.max(-1.25, Math.min(1.25, di - 0.45 * ben));
+    const w = em(clamp(k / 0.3)) * (1 - em(clamp((k - 0.68) / 0.3))), g = g0 + (gT - g0) * w, nang = 0.3, t = Math.tan(cam.fov * Math.PI / 360);
+    const nua = (c * Math.cos(nang) + 2 * ngang * Math.sin(nang)) / 2, xa = Math.max(nua / 0.84, ngang / 0.9 / cam.aspect) / t * (1.1 - 0.08 * k), y = p.y + c * 0.5 + 0.09 * nua;
+    cam.position.set(p.x + Math.sin(g) * Math.cos(nang) * xa, y + Math.sin(nang) * xa, p.z + Math.cos(g) * Math.cos(nang) * xa); cam.lookAt(p.x, y, p.z); cam.updateMatrixWorld(true);
+    return new THREE.Vector3(p.x, 0, p.z);
+  }
   const ch = S.chars[id], p = ch.object.position, h = ch.height ?? 1.1, tam = new THREE.Vector3(p.x, 0, p.z), g = (p.x > 0 ? -1 : 1) * (0.5 - 0.22 * k);
   const xa = (h * 0.62 + 0.12) / Math.tan(cam.fov * Math.PI / 360) * (1.08 - 0.1 * k), cao = 0.3;
   cam.position.set(p.x + Math.sin(g) * Math.cos(cao) * xa, p.y + h * 0.5 + Math.sin(cao) * xa, p.z + Math.cos(g) * Math.cos(cao) * xa); cam.lookAt(p.x, p.y + h * 0.5, p.z); cam.updateMatrixWorld(true);
@@ -186,8 +196,9 @@ function canCanh(t, chinh) {
   const chan = cua[3], f = chan ? { a: chan, v: chan } : choreo.giaoDau.find((x) => Math.abs(x.t0 - cua[2]) < 1e-3); if (!f || (chan && !S.chars[chan]?.object.visible)) return c;
   // trục nhìn ngang: từ chỗ quân tấn công lao tới, đến chỗ nạn nhân đang ngã. Lấy thẳng P→N thì khi nạn nhân ngã quặt lại, hai quân
   // chồng lên nhau trong ô (WCL052, 19…Qxa1+)
+  if (S.view.ro) { S.view.can = true; choreo.apply(t); S.view.frame(S.camera, t, choreo); }
   let tam, cam = (S.camCan ||= new THREE.PerspectiveCamera(26, C.w / C.h, 0.1, 200)); const k = clamp((t - cua[0]) / (cua[1] - cua[0]));
-  if (chan) tam = datMayChanDung(chan, cam, k); else {
+  if (chan) tam = datMayChanDung(chan, cam, k, { ...C, luc: cua[2] }); else {
   const truc = f.V.clone().lerp(f.N, 0.6).sub(f.P.clone().lerp(f.V, 0.5)).setY(0); tam = f.V.clone().lerp(f.N, 0.42).lerp(f.P, 0.12); truc.normalize();
   let ngang = new THREE.Vector3(-truc.z, 0, truc.x); if (ngang.z < -0.05 || (Math.abs(ngang.z) <= 0.05 && ngang.x < 0)) ngang.negate();
   const huong = ngang.clone().multiplyScalar(Math.cos(0.52)).addScaledVector(truc, -0.12).setY(Math.sin(0.52)).normalize();
@@ -227,7 +238,7 @@ function canCanh(t, chinh) {
   if (S.view.giap) scene.fog = new THREE.Fog(0x140d09, dXa + 0.55, dXa + 4.6);   // hậu cảnh chìm dần: hai quân đang đánh tách hẳn ra
   renderer.render(scene, cam); scene.fog = null;
   g.drawImage(renderer.domElement, 0, H - C.h, C.w, C.h, 0, H, C.w, C.h);
-  renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); S.fx.setScale(H, S.view.fov); vien.forEach((v, i) => v.copy(cu[i])); for (const o of an) o.visible = true;
+  renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); S.fx.setScale(H, S.view.fov); vien.forEach((v, i) => v.copy(cu[i])); for (const o of an) o.visible = true; S.view.can = false;
   return c;
 }
 
