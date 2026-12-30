@@ -399,7 +399,6 @@ def compose(sp: dict, tl: dict, caps: list[dict], layer: Path, clash: Path, cham
         else:
             note(k, *names(a, g))
             note(k, cau, SH.text(a, cau, TITLE_Y, 82))
-            note(k, "giải đấu", SH.text(a, f"{g['event_vi'].split(',')[0]} · {g['date'][:4]}", 1672, 54, (226, 205, 150), "Bold", 3), decor=True)
         chu[k] = a
     ten = Image.new("RGBA", (W, H)); note("clash", "CỜ VUA 3D", SH.text(ten, "CỜ VUA 3D", 1380, 116, stroke=9))
     bia = Image.open(ROOT / "seo/hub_quang_liem" / sp["code"] / f"{sp['code']}.jpg").convert("RGB"); bia = bia.resize((1000, round(bia.height * 1000 / bia.width)), Image.LANCZOS)
