@@ -93,19 +93,20 @@ function thepMoi(ch) {
 
 const VIEN_DANH = new THREE.Color(1.7, 1.25, 0.35), VIEN_TRUNG = new THREE.Color(1.6, 0.34, 0.12);
 const CO_RO = { p: 1.36, n: 1.24, b: 1.18, r: 1.1, q: 1.08, k: 1.08 };   // Short: Tốt, Mã, Tượng to thêm để nhận ra ở cỡ điện thoại
+const THAP = { n: 0.4, b: 0.38, r: 0.3, q: 0.3, k: 0.38 }, NGA_MA = 0.8;
 const CO_BAN = { p: 1.2, n: 1.08, b: 1.08, r: 1.06, q: 1.06, k: 1.06 };
 export class BoardView {
   constructor(ep, chars, scene, fx, opts = {}) {
     this.ep = ep; this.chars = chars; this.thep = opts.set === 'steel';
     scene.fog = null;                                             // máy đứng xa: sương của bối cảnh làm bạc màu bàn cờ
     this.elev = opts.elev ?? 52; this.fov = opts.fov ?? 11; this.day = opts.day ?? 0.86; this.mep = opts.vien ? 4 + opts.vien : 4.42;
-    this.ten = !!opts.ten; this.gian = opts.gian ?? 1 / Math.sin(this.elev * Math.PI / 180);
+    this.ten = !!opts.ten; this.ro = !!opts.ro; this.can = false; this.gian = opts.gian ?? 1 / Math.sin(this.elev * Math.PI / 180);
     for (const p of ep.pieces) {
       const ch = chars[p.id], cot = 'abcdefgh'.indexOf((p.square || ep.plies.find(q => q.promotion?.toId === p.id)?.promotion.square || 'a1')[0]);
       // Đứng yên thì cả hai phe quay mặt về người xem, Mã đứng nghiêng quay vào giữa bàn, để nhìn nhỏ vẫn nhận ra quân;
       // tính theo cột xuất phát nên cả ván không đổi bên.
       // Quân trên bàn đấu to hơn trong mở màn một chút, Tốt nhiều nhất, để ở cỡ điện thoại vẫn nhận ra (QA WCL053).
-      if (this.thep) ch.holder.scale.setScalar((opts.ro ? CO_RO : CO_BAN)[p.type]);
+      if (this.thep) ch.holder.scale.setScalar(ch.coBan = (opts.ro ? CO_RO : CO_BAN)[p.type]);
       if (this.thep && opts.chien === 2) thepMoi(ch);
       ch.xoay = (p.color === 'w' ? Math.PI : 0) + (p.type === 'n' ? (cot > 3 ? -1 : 1) * 1.35 : 0.28);
     }
@@ -209,6 +210,16 @@ export class BoardView {
     const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(h.z, 0, -h.x), Math.abs(nga)), mep = h.clone().multiplyScalar(0.4);
     ch.holder.position.copy(mep).sub(mep.clone().applyQuaternion(q));
     ch.holder.quaternion.copy(q).multiply(new THREE.Quaternion().setFromAxisAngle(TREN, xoay));
+    // Short, bàn nhìn từ trên: Mã ngả ra sau cho thấy trọn đầu ngựa nghiêng như hình trên bàn 2D; quân cao hạ thấp để không che quân đứng sau.
+    // Cảnh cận (this.can) thì mọi quân đứng thẳng, đúng cỡ (QL04 trượt mục điện thoại: Mã chỉ là khối kim loại nằm ngang, mũ Tượng che Tốt).
+    if (this.ro) {
+      const w = this.can ? 0 : 1 - Math.min(1, Math.abs(nga) * 3);
+      const co = ch.coBan * (ch.type === 'n' ? 1 - 0.1 * w : 1); ch.holder.scale.set(co, co * (1 - w * (THAP[ch.type] ?? 0)), co);
+      if (ch.type === 'n' && w > 0) {
+        const A = new THREE.Quaternion().setFromAxisAngle(TREN, -ch.object.rotation.y), n = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(-1, 0, 0), NGA_MA * w);
+        ch.holder.quaternion.premultiply(A.clone().multiply(n).multiply(A.clone().invert())); ch.holder.position.add(new THREE.Vector3(0, 0.26 * w, 0.27 * w).applyQuaternion(A));
+      }
+    }
   }
 
   roiDen(t, choreo) {
@@ -341,7 +352,8 @@ export class BoardView {
         v.hop.position.copy(q[0]).setY(0.03); v.hop.rotation.y = Math.atan2(q[1].x - q[0].x, q[1].z - q[0].z);
         const an = giao ? smooth(seg(t, den - 0.35, den - 0.12)) : 0;   // vào đòn thì vệt lam tắt, chỉ còn ô xuất phát: QA WCL060, vệt xuyên chân quân
         if (this.ten) {
-          const dai = Math.max(0, l - (giao ? 0.05 : 0.44 + 0.24 * (1 - smooth(seg(t, P.t0, den))))) + 0.3, huong = q[1].clone().sub(q[0]).setY(0).normalize(), u = 0.92 * (1 - an);   // từ giữa ô đi tới sát chân quân ở ô đến
+          const huong = q[1].clone().sub(q[0]).setY(0).normalize(), da = this.chars[P.moves[i].id].object.position.clone().sub(q[0]).setY(0).dot(huong);   // mũi tên đi sau lưng quân, không đè lên quân đang chạy
+          const dai = Math.max(0, Math.min(l - (giao ? 0.05 : 0.44), da - (t < den ? 0.62 : 0.44))) + 0.3, u = 0.92 * (1 - an);   // từ giữa ô đi tới sát chân quân ở ô đến
           v.hop.position.addScaledVector(huong, -0.3); v.hop.scale.z = 1; for (const m of v.hop.userData.than) { m.scale.z = Math.max(0.01, dai - 0.4); m.material.opacity = u; }
           v.hop.userData.dau.position.z = dai - 0.42; for (const m of v.hop.userData.dau.children) m.material.opacity = u;
           v.hop.visible = dai > 0.55 && an < 0.99;

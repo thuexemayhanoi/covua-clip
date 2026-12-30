@@ -186,6 +186,7 @@ function canCanh(t, chinh) {
   const chan = cua[3], f = chan ? { a: chan, v: chan } : choreo.giaoDau.find((x) => Math.abs(x.t0 - cua[2]) < 1e-3); if (!f || (chan && !S.chars[chan]?.object.visible)) return c;
   // trục nhìn ngang: từ chỗ quân tấn công lao tới, đến chỗ nạn nhân đang ngã. Lấy thẳng P→N thì khi nạn nhân ngã quặt lại, hai quân
   // chồng lên nhau trong ô (WCL052, 19…Qxa1+)
+  if (S.view.ro) { S.view.can = true; choreo.apply(t); S.view.frame(S.camera, t, choreo); }
   let tam, cam = (S.camCan ||= new THREE.PerspectiveCamera(26, C.w / C.h, 0.1, 200)); const k = clamp((t - cua[0]) / (cua[1] - cua[0]));
   if (chan) tam = datMayChanDung(chan, cam, k); else {
   const truc = f.V.clone().lerp(f.N, 0.6).sub(f.P.clone().lerp(f.V, 0.5)).setY(0); tam = f.V.clone().lerp(f.N, 0.42).lerp(f.P, 0.12); truc.normalize();
@@ -227,7 +228,7 @@ function canCanh(t, chinh) {
   if (S.view.giap) scene.fog = new THREE.Fog(0x140d09, dXa + 0.55, dXa + 4.6);   // hậu cảnh chìm dần: hai quân đang đánh tách hẳn ra
   renderer.render(scene, cam); scene.fog = null;
   g.drawImage(renderer.domElement, 0, H - C.h, C.w, C.h, 0, H, C.w, C.h);
-  renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); S.fx.setScale(H, S.view.fov); vien.forEach((v, i) => v.copy(cu[i])); for (const o of an) o.visible = true;
+  renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); S.fx.setScale(H, S.view.fov); vien.forEach((v, i) => v.copy(cu[i])); for (const o of an) o.visible = true; S.view.can = false;
   return c;
 }
 
