@@ -41,6 +41,6 @@ window.chu=f=>{const t=f/FPS,m=tl.moc,s=tl.canh;x.clearRect(0,0,1080,1920);
  nhan(t,m.veo-.03,m.haio+.02,'VÈO!',560,330,240,'#ffe14a','#e0291e',-.1);nhan(t,m.haio,s[4],'2 Ô!',540,330,260,'#ffffff','#e0291e',.05);
  nhan(t,m.bat,s[5],'BẮT!',540,350,290,'#ffffff','#e0291e',-.07);nhan(t,s[5]+.25,s[6],'BỊ BẮT = UỐNG TRÀ',540,560,108,'#ffe14a','#1f7a5c',-.03);
  nhan(t,m.hop1+.2,m.hop2+.16,'1 Ô',540,330,220,'#ffffff','#2f86dc',-.05);nhan(t,m.hop2+.2,s[7],'1 Ô NỮA',540,330,190,'#ffe14a','#2f86dc',.04);
- if(t>=m.ten){const k=nay((t-m.ten)/.22),k2=nay((t-m.ten-.12)/.22);vien('ĐI VỘI LÀ',540,1545,150,'#ffe14a','#150c2c','#150c2c',-.035,k);if(t>m.ten+.12)vien('BỊ BẮT!',540,1735,196,'#ffffff','#150c2c','#e0291e',-.035,k2)}
+ if(t>=m.ten){const k=nay((t-m.ten)/.22),k2=nay((t-m.ten-.12)/.22);vien('ĐI VỘI LÀ',540,1500,150,'#ffe14a','#150c2c','#150c2c',-.035,k);if(t>m.ten+.12)vien('BỊ BẮT!',540,1735,196,'#ffffff','#150c2c','#e0291e',-.035,k2)}
  return cv.toDataURL('image/png')};
 window.TK=Math.round(tl.dai*FPS);window.san=1;
