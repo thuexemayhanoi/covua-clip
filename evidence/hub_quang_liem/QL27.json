@@ -1,7 +1,7 @@
 {
  "ep": "QL27",
  "game": "QL20210828_37",
- "status": "REVIEW",
+ "status": "QA_PASS",
  "stages": {
   "verify": {
    "started_utc": "2026-12-29T05:18:34Z",
@@ -108,10 +108,58 @@
   },
   "qa": {
    "started_utc": "2026-12-29T23:59:31Z",
-   "done": false
+   "finished_utc": "2026-12-30T00:01:46Z",
+   "wall_s": 135.2,
+   "done": true,
+   "result": {
+    "verdict": "PASS",
+    "mean": 8.31,
+    "failed": [],
+    "unchecked": [],
+    "report": "evidence/qa/QL27_v3.json",
+    "scores": {
+     "board_2d": 8.04,
+     "characters_3d": 7.46,
+     "combat": 7.44,
+     "camera": 7.88,
+     "lighting": 7.86,
+     "match_info": 8.16,
+     "composition": 7.98,
+     "mobile": 7.1,
+     "commentary": 8.6,
+     "sound": 10.0,
+     "voice": 10.0,
+     "subtitles": 8.2,
+     "history": 10.0,
+     "engine": 7.94,
+     "editing": 8.0
+    }
+   }
+  },
+  "deliver": {
+   "started_utc": "2026-12-30T00:08:29Z",
+   "finished_utc": "2026-12-30T00:08:31Z",
+   "wall_s": 2.1,
+   "done": true,
+   "result": {
+    "dir": "out/WORLD_CHESS_LEGENDS_QL/QL27",
+    "duration_s": 1493.5,
+    "files": 14,
+    "master_sha256": "c88b19736c52bca340478cecb92fdfbf58a4331f74dc934d791e074202a81b36",
+    "chapters": 7,
+    "seo_title": "Vua cờ Carlsen thắng Quang Liêm bằng khai cuộc Ruy Lopez | 2021"
+   }
   }
  },
  "created_utc": "2026-12-29T05:18:34Z",
- "updated_utc": "2026-12-29T23:59:31Z",
- "review_reason": "QA INCOMPLETE: "
+ "updated_utc": "2026-12-30T00:08:31Z",
+ "review_reason": "QA INCOMPLETE: ",
+ "errors": [
+  {
+   "utc": "2026-12-30T00:08:09Z",
+   "error": "ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/63d1d49fb9bb0ea1",
+   "trace": "Traceback (most recent call last):\n  File \"/home/user/covua-clip/season01/run.py\", line 1103, in run_ep\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 172, in stage\n    res = fn()\n  File \"/home/user/covua-clip/season01/run.py\", line 1103, in <lambda>\n    stage(st, \"deliver\", st[\"status\"], lambda: deliver(ep))\n                                               ~~~~~~~^^^^\n  File \"/home/user/covua-clip/season01/run.py\", line 881, in deliver\n    s = seo(ep, ch, dur)\n  File \"/home/user/covua-clip/season01/run.py\", line 658, in seo\n    data, r = cc.ask_json(\"seo\", system, \"FACTS:\\n\" + json.dumps(facts, ensure_ascii=False, indent=1), SEO_SCHEMA,\n              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          max_tokens=6000, effort=\"low\", label=f\"seo:{ep}\")\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 281, in ask_json\n    r = ask(task, system, content, json_schema=schema, **kw)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 220, in ask\n    return _qua_phien(key, task, label, system, user_content, json_schema)\n  File \"/home/user/covua-clip/commentary/claude_client.py\", line 182, in _qua_phien\n    raise ApiUnavailable(f\"waiting for the session's answer: {d}\")\ncommentary.claude_client.ApiUnavailable: waiting for the session's answer: /home/user/covua-clip/work/phien/63d1d49fb9bb0ea1\n"
+  }
+ ],
+ "copyright": "PENDING_MARK"
 }
