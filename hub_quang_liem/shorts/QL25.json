@@ -1,7 +1,7 @@
 {
  "code": "QL25",
  "from": 117,
- "key": 125,
+ "key": 121,
  "titles": {
   "hook": "HAI TỐT, MỘT CON XE!",
   "lead": "HAI TỐT TRẮNG TIẾN",
@@ -17,7 +17,7 @@
  "lines": [
   {
    "s": "hook",
-   "text": "Một con Xe không đỡ nổi hai con Tốt!"
+   "text": "Xe đen ngã, vì không đỡ nổi hai Tốt!"
   },
   {
    "s": "lead",
@@ -41,16 +41,19 @@
   },
   {
    "s": "answer",
-   "text": "Tốt cột c! Hai Tốt trắng đứng ngang hàng, cùng cách đích một bước.",
+   "text": "Đẩy Tốt cột c! Giờ cả hai cùng cách đích một bước.",
    "play": [
-    121,
-    122
+    121
+   ],
+   "close": [
+    121
    ]
   },
   {
    "s": "answer",
    "text": "Tốt phong Hậu, và Xe đen phải ăn ngay!",
    "play": [
+    122,
     123,
     124
    ],
@@ -60,17 +63,13 @@
   },
   {
    "s": "answer",
-   "text": "Tượng trắng ăn lại Xe. Đen không còn gì để đỡ!",
+   "text": "Tượng trắng ăn lại Xe. Carlsen thắng sau 63 nước!",
    "play": [
     125
    ],
    "close": [
     125
    ]
-  },
-  {
-   "s": "answer",
-   "text": "Carlsen thắng sau 63 nước cờ!"
   },
   {
    "s": "end",
@@ -87,5 +86,6 @@
    "cờ tàn"
   ],
   "comment": "Bạn đẩy Tốt cột c hay Tốt cột f?"
- }
+ },
+ "hook_ply": 125
 }

@@ -1,0 +1,389 @@
+{
+ "ep": "QL02",
+ "kind": "short_trailer",
+ "video": "QL02.mp4",
+ "sha256": "79fa1c2eacebd53b4cef3c6390a56afa2b4630db3cb0123ef500c416e3bbeee9",
+ "minimum": 7.0,
+ "verdict": "FAIL",
+ "failed": [
+  "hook",
+  "board",
+  "mobile",
+  "commentary"
+ ],
+ "mean": 7.12,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 1242,
+   "seconds": 41.4,
+   "bytes": 6589251
+  },
+  "moves": {
+   "pass": true,
+   "wrong": []
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 46,
+   "outside": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    14.7,
+    15.6,
+    9.9,
+    15.6,
+    12.7,
+    18.0,
+    15.7,
+    16.9,
+    19.5,
+    12.8,
+    15.8,
+    17.6,
+    18.0,
+    16.9,
+    18.9,
+    15.9,
+    16.3,
+    14.2,
+    20.2,
+    17.7
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.3,
+   "true_peak_db": -4.9,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": true,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Một bước lùi Vua, và Carlsen mất cả ván quyết định!",
+     "heard": "Một bước lùi vua và Carlsen mất cả ván quyết định.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S2",
+     "text": "Oslo, năm 2022. Lê Quang Liêm cầm quân trắng, trận đấu đang hòa điểm.",
+     "heard": "Oslo năm 2022, Lê Quang liêm cẩm quân trắng, trận đấu đang hòa điểm.",
+     "match": 0.93,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Tốt đen lao xuống thật sâu. Rồi Vua đen lùi vào góc.",
+     "heard": "Tốt đen lao xuống thật sâu rồi vua đen lùi vào góc.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Tới lượt Trắng. Cơ hội vàng nằm ở đâu? Bạn chọn gì?",
+     "heard": "Tới lượt trắng, cơ hội vàng nằm ở đâu, bạn chọn gì?",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Xe ăn luôn Tốt đen! Mối lo lớn nhất của Trắng biến mất.",
+     "heard": "Xe ăn luôn tốt đen, mối lo lớn nhất của trắng biến mất.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S6",
+     "text": "Đen dồn quân phản công, nhưng quân trắng đứng quá vững.",
+     "heard": "Đen dồn quân phản công nhưng quân trắng đứng quá vững.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S7",
+     "text": "Hậu trắng ăn thêm Tốt, nhìn thẳng vào Xe đen.",
+     "heard": "Hậu trắng ăn thêm tốt, nhìn thẳng vào xe đen",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S8",
+     "text": "Xe trắng phóng tới hàng cuối, và Carlsen thua sau 42 nước!",
+     "heard": "Xe trắng phóng tới hàng cuối và Carlson thua sau 42 nước.",
+     "match": 0.92,
+     "facts_lost": []
+    },
+    {
+     "id": "S9",
+     "text": "Xem trọn ván trong phim dài trên kênh nhé!",
+     "heard": "Xem trọn ván trong phim dài trên kênh nhé.",
+     "match": 1.0,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "ăn quân, nửa nước 71",
+     "t": 5.63,
+     "found": true,
+     "rise_db": 31.6,
+     "offset_ms": -5.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": false
+    },
+    {
+     "what": "ăn quân, nửa nước 75",
+     "t": 19.142,
+     "found": true,
+     "rise_db": 20.5,
+     "offset_ms": -7.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "ăn quân, nửa nước 80",
+     "t": 28.892,
+     "found": true,
+     "rise_db": 21.5,
+     "offset_ms": -7.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": false
+    },
+    {
+     "what": "ăn quân, nửa nước 81",
+     "t": 32.063,
+     "found": true,
+     "rise_db": 17.4,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 4.0,
+     "found": true,
+     "rise_db": 17.7,
+     "offset_ms": -10.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    }
+   ]
+  }
+ },
+ "scores": {
+  "hook": {
+   "score": 6.5,
+   "raw": 7,
+   "issues": [
+    "Lời móc nói 'Một bước lùi Vua' nhưng khung 1,73s lại chiếu Hậu trắng đứng yên sau khi ăn quân; hình và lời không cùng một sự việc, người xem không thấy Vua lùi.",
+    "Tại 1,73s cú va chạm đã xong, Hậu đứng tĩnh giữa sân, không còn lực hay tia lửa nào để giữ người lướt.",
+    "Chữ lớn 'CARLSEN SẨY TAY!' và tên Carlsen có sức hút, nhưng không cho biết sai lầm là gì; phụ đề lại bắt đầu bằng mẩu câu 'và Carlsen...' nếu xem tắt tiếng."
+   ]
+  },
+  "board": {
+   "score": 6.94,
+   "raw": 7.2,
+   "issues": [
+    "Đúng lúc hỏi 'TRẮNG ĐI GÌ?' (15,5s và 17,25s), Tốt đen b3, tức mục tiêu của lời giải, bị Xe trắng b2 che gần hết thân dưới.",
+    "Quân cao chồng lên nhau theo cột: Hậu đen h7 che Vua h8, Tượng e5 che Hậu e6, Xe g4 che Tốt g5, Vua h3 che Tốt h4; phải nhìn kỹ mới đọc đủ thế cờ.",
+    "Vệt nước đi ngắn bị chính quân cờ che (b4-b3 chỉ còn một mẩu xanh, g7-h8 bị Vua và Hậu đen phủ); chỉ vệt b3-b8 là thật rõ.",
+    "Hàng chữ a-h nằm sát đáy bàn, rơi vào vùng giao diện YouTube che phía dưới."
+   ]
+  },
+  "characters_3d": {
+   "score": 7.66,
+   "raw": 8,
+   "issues": [
+    "Tượng và Mã nhìn từ trên xuống chỉ là khối đen bóng nhỏ, khó nhận vai trò hơn hẳn Xe, Hậu, Vua.",
+    "Thân quân trơn như đồ chơi nhựa mạ, giáp chủ yếu là viền vàng và đinh tán, thiếu vết khắc và chi tiết thép.",
+    "Tay Hậu trắng ôm lên đầu trông như hai ống thẳng, tư thế gượng; Xe trắng cận cảnh nhìn từ sau gần như không có mặt."
+   ]
+  },
+  "climax": {
+   "score": 7.24,
+   "raw": 7.5,
+   "issues": [
+    "Hai cú ăn quân có va chạm, tia lửa, vòng sóng tốt, nhưng Hậu ăn d6 lúc 32,2s hoàn toàn không có lời hay phụ đề vì câu đó đã đọc từ 26,7s.",
+    "Nước chốt Xe lên b8 khiến Đen đầu hàng chỉ thấy ở bàn nhìn từ trên, không có cận cảnh trong các khung được cung cấp, nên đỉnh cảm xúc thấp hơn cú ăn Tốt trước đó.",
+    "Khung 32,2s có các mảnh đen và nâu nhọn vỡ rời, kiếm và khiên Tốt chồng lên nhau, hơi rối."
+   ]
+  },
+  "camera": {
+   "score": 7.08,
+   "raw": 7.4,
+   "issues": [
+    "Khung 18,77s: Xe trắng, nhân vật chính của đòn, bị cắt mất phần bên trái khung.",
+    "Khung 31,7s: Hậu trắng bị cắt ở mép phải, thanh kiếm chạm mép trên vùng hình, còn Tốt đen quay lưng về máy.",
+    "Cảnh bàn cờ dùng một góc nhìn từ trên gần như cố định suốt phần lớn thời lượng, ít thay đổi cỡ cảnh."
+   ]
+  },
+  "lighting": {
+   "score": 7.86,
+   "raw": 8,
+   "issues": [
+    "Nền sau bàn ở cận cảnh gần như đen kịt, quân đen phía sau chìm vào nền, viền sáng yếu.",
+    "Bóng đổ trên bàn nhìn từ trên dài và chồng chéo ở góc phải, làm khu vực quân đen g-h thêm rối.",
+    "Tông sáng rực ngoài trời của intro lệch hẳn tông tối ấm của phần còn lại."
+   ]
+  },
+  "composition": {
+   "score": 7.08,
+   "raw": 7.3,
+   "issues": [
+    "Khối hình chỉ chiếm khoảng 58 phần trăm giữa khung; khoảng 210 điểm ảnh cuối (trên khung 1280) chỉ là nền mờ và một dòng tên giải.",
+    "Bốn tầng chữ dồn phía trên (tên kênh, hai đối thủ, chữ lớn, phụ đề) sát nhau và sát mép bàn, trong khi phía dưới trống.",
+    "Màn mời xem để trống gần một phần ba dưới, và ảnh phim dài chứa bàn cờ quá nhỏ.",
+    "Khối hình cận cảnh cắt thẳng ngang ở đáy, tạo cảm giác một video dán vào khung dọc."
+   ]
+  },
+  "mobile": {
+   "score": 6.7,
+   "raw": 7.6,
+   "issues": [
+    "Ở 360x640, các cụm chồng quân e5-e6, g4-g5-g6 và h7-h8 dính thành khối, khó phân biệt Tượng, Mã, Tốt đen.",
+    "Khung 26,91s: Tượng f4, Tốt f3 và Mã f2 nối thành một cột quân khó tách.",
+    "Dòng tên hai đối thủ và 'Oslo Esports Cup' khá nhỏ; dòng dưới còn bị giao diện YouTube che. Chữ lớn và phụ đề thì đọc tốt."
+   ]
+  },
+  "commentary": {
+   "score": 6.8,
+   "raw": 7,
+   "issues": [
+    "Lời mở đổ cho 'một bước lùi Vua' nhưng sau đó không giải thích vì sao lùi Vua là sai; lời giải chỉ là Xe ăn Tốt b3, người xem không thấy mối liên hệ.",
+    "'Hậu trắng ăn thêm Tốt' đọc trước nước đi trên hình khoảng 5 giây, lúc đó trên bàn là Tượng đen đang ăn Tốt trắng g5, dễ hiểu sai cờ.",
+    "'Đen dồn quân phản công, nhưng quân trắng đứng quá vững' chung chung; bỏ qua việc Đen ăn lại Tốt g5.",
+    "Không nói vì sao Xe tới hàng cuối là Đen thua, kết thúc thiếu lý lẽ.",
+    "'mất cả ván quyết định' và 'Cơ hội vàng nằm ở đâu? Bạn chọn gì?' hơi gượng, hai câu hỏi thừa một."
+   ]
+  },
+  "subtitles": {
+   "score": 7.5,
+   "raw": 8,
+   "issues": [
+    "Phụ đề nói Hậu ăn Tốt (26,9s-28s) trong khi hình là Tượng đen đi và ăn quân, chữ không khớp hình.",
+    "'QUÉT SẠCH!' treo suốt từ khoảng 18s đến sau 32s, qua cả các nước của Đen, nên mất tác dụng và phóng đại so với việc ăn một Tốt.",
+    "'THẾ CỜ CÂN BẰNG' vẫn giữ khi lời nói Tốt đen lao xuống; màn cuối chữ lớn và phụ đề lặp cùng một ý 'trên kênh'.",
+    "Hộp phụ đề nằm sát mép trên bàn, gần chạm đỉnh Xe f8 và Vua h8."
+   ]
+  },
+  "editing": {
+   "score": 7.0,
+   "raw": 7,
+   "issues": [
+    "Lời và nước đi lệch nhau: Tốt đen đã tới b3 lúc 8,75s nhưng lời đọc tới 10s, khi hình đã sang Xe trắng đi b2; Hậu ăn Tốt đọc 26,7s nhưng diễn ra khoảng 32s.",
+    "Từ khoảng 29,5s đến 34,2s không có lời, cú ăn quân thứ hai trôi qua trong im lặng lời đọc.",
+    "Đoạn lời giải dài 20 giây với tám nước đi liên tiếp, loãng nhịp so với phần còn lại; câu đố chỉ có một nước nhưng lời giải kéo quá xa.",
+    "Khoảng dừng hỏi chưa đầy 5 giây, trong đó lời đọc chiếm phần lớn, ít thời gian nghĩ.",
+    "Intro ngắn đúng mức nhưng phong cách rừng cây ngoài trời cắt ngang mạch từ cận cảnh sang bàn cờ."
+   ]
+  }
+ },
+ "judge": {
+  "summary": "Short có cấu trúc đúng (mồi, intro dưới một giây, câu đố, lời giải, mời xem), chữ lớn rõ, quân thép có cá tính và hai cú va chạm bắt mắt. Điểm yếu chính là lời đọc lệch với nước đi trên hình (Hậu ăn Tốt đọc sớm khoảng 5 giây, câu móc nói Vua lùi nhưng chiếu Hậu), Tốt b3 bị Xe che đúng lúc đặt câu hỏi, các quân chồng nhau trên điện thoại, và nước kết Xe b8 thiếu cận cảnh lẫn lời giải thích. Chưa đạt mức phát hành 8,5; nên chỉnh đồng bộ lời với hình và rút gọn đoạn lời giải trước.",
+  "model": "claude-code-session",
+  "cost_usd": 0.0,
+  "frames": [
+   {
+    "kind": "section",
+    "t": 1.73
+   },
+   {
+    "kind": "section",
+    "t": 3.92
+   },
+   {
+    "kind": "section",
+    "t": 8.75
+   },
+   {
+    "kind": "section",
+    "t": 15.5
+   },
+   {
+    "kind": "section",
+    "t": 27.97
+   },
+   {
+    "kind": "section",
+    "t": 39.73
+   },
+   {
+    "kind": "even",
+    "t": 3.45
+   },
+   {
+    "kind": "even",
+    "t": 10.35
+   },
+   {
+    "kind": "even",
+    "t": 17.25
+   },
+   {
+    "kind": "even",
+    "t": 24.15
+   },
+   {
+    "kind": "even",
+    "t": 31.05
+   },
+   {
+    "kind": "even",
+    "t": 37.95
+   },
+   {
+    "kind": "impact",
+    "t": 18.77
+   },
+   {
+    "kind": "impact",
+    "t": 19.27
+   },
+   {
+    "kind": "impact",
+    "t": 19.87
+   },
+   {
+    "kind": "impact",
+    "t": 31.7
+   },
+   {
+    "kind": "impact",
+    "t": 32.2
+   },
+   {
+    "kind": "impact",
+    "t": 32.8
+   },
+   {
+    "kind": "phone",
+    "t": 8.28
+   },
+   {
+    "kind": "phone",
+    "t": 26.91
+   }
+  ]
+ }
+}

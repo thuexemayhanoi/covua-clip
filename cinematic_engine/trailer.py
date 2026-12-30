@@ -35,7 +35,8 @@ LAYER = (BOARD[0], BOARD[1] * 2)               # nửa trên: cả bàn; nửa d
 VN = "Lê Quang Liêm"
 SECTIONS = ("hook", "lead", "ask", "answer", "end")
 CLASH = (SH.CLASH[1] + SH.CLASH[2]) / FPS
-GAP, THINK, TAIL, TOTAL = 0.22, 1.5, 0.9, (30.0, 55.0)
+GAP, THINK, TAIL, TOTAL = 0.22, 2.2, 0.9, (30.0, 55.0)
+ELEV = 80                                          # nhìn gần thẳng xuống để quân cao không che quân đứng sau
 NAMES_Y, TITLE_Y, CAP_Y = 219, 313, 422       # chừa đủ chỗ cho chữ hai dấu như Ấ, Ắ và dấu nặng
 TAKES = 4
 MAX_BYTES = 6_700_000                              # đường tải lên Google Drive nhận tối đa khoảng 7 MB một tệp
@@ -108,6 +109,8 @@ def errors(sp: dict) -> list[str]:
     bad += [f"thiếu tiêu đề {k}" for k in (*SECTIONS, "final") if not sp["titles"].get(k)]
     if sp.get("hook_ply", sp["key"]) not in [p for x in sp["lines"] for p in x.get("close", [])]:
         bad.append("mồi phải là một nước có cận cảnh")
+    bad += [f"câu móc dài quá 9 chữ: {x['text']}" for x in sp["lines"] if x["s"] == "hook" and len(x["text"].split()) > 9]
+    bad += [f"mỗi câu chỉ kể tối đa hai cận cảnh và năm nửa nước: {x['text']}" for x in sp["lines"] if len(x.get("play", [])) > 5 or len(x.get("close", [])) > 2]
     return bad
 
 
@@ -122,13 +125,16 @@ def timeline(sp: dict, vo: list[dict], src: dict) -> dict:
                 sec["clash"] = [frame(t), frame(t) + CLASH]; t = frame(t) + CLASH
             sec[k] = [frame(t), None]
         v["t"] = frame(t) + (0.12 if k in ("hook", "end") else 0.2)
-        q = v["t"] + 0.1
+        q, close = v["t"] + 0.1, v.get("close", [])
         for n in v.get("play", []):
-            p = P[n]; d = min(p["t1"] - p["t0"], 9 if p.get("capture") else 1.5 if p.get("check") else 1.05)
+            p = P[n]; nhanh = close and n < close[0]                                  # nước dẫn tới cận cảnh thì đi nhanh, giọng chờ tới đúng cú đánh
+            d = min(p["t1"] - p["t0"], 9 if p.get("capture") else 1.5 if p.get("check") else 0.85 if nhanh else 1.05)
             a = math.ceil(q * FPS) / FPS + 0.004
             plies[n] = [round(a, 3), round(a + d, 3)]
             q = a + d + 0.12
-            if n in v.get("close", []):
+            if n in close:
+                if n == close[0]:
+                    v["t"] = max(v["t"], frame(a) - 0.1)
                 z = a + d + 0.85; quan = [] if p.get("capture") else [p["moves"][0]["id"]]
                 cua.append([round(math.floor(a * FPS) / FPS, 4), round(math.floor(z * FPS) / FPS, 4), round(a, 3), *quan]); q = z + 0.05
         t = max(v["t"] + v["seconds"], q - 0.1 if v.get("play") else 0) + GAP
@@ -160,7 +166,7 @@ def board_layer(sp: dict, tl: dict, src: dict, work: Path, workers: int) -> Path
     b = replay(src, tl, sp["from"])
     b.update(width=BOARD[0], height=BOARD[1], fps=FPS, shots=[{"t0": 0, "t1": tl["seconds"], "shot": "bt_board", "params": {}}], calmStride=3,
              canCanh={"w": BOARD[0], "h": BOARD[1], "cua": tl["cua"], **{k: v for k, v in (src.get("canCanh") or {}).items() if k == "vua"}})
-    b["canCanh"]["vua"] = 1
+    b["canCanh"]["vua"] = 1; b["boardView"] = {**b["boardView"], "elev": ELEV}
     b["calm"] = [[a, z] for a, z in board_calm(b) if not any(x < z and y > a for x, y, *_ in tl["cua"])]
     plan = work / "board.json"; plan.write_text(json.dumps(b))
     a = round(tl["sections"]["lead"][0] * FPS)
