@@ -61,3 +61,5 @@ Lời giao cho người chấm:
 - Không sửa mã chung, `AGENTS.md`, `CHECKPOINT.md`, `games.json`. Không sửa điểm QA, không nới mức kiểm, không in khóa API.
 - Tiêu đề mọi Short phải mở đầu bằng "Lê Quang Liêm" (chủ repo dặn).
 - Không merge hay đổi mã trong lúc máy đang dựng hình.
+
+**Sổ chi phí** `evidence/api_cost_ledger.jsonl`: nhóm được commit. Mỗi lần chấm thêm một dòng 0 USD; `.gitattributes` đặt `merge=union` nên khi gộp nhánh git tự giữ dòng của cả hai bên.
