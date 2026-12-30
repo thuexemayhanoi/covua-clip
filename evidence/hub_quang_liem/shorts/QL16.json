@@ -1,0 +1,376 @@
+{
+ "ep": "QL16",
+ "kind": "short_trailer",
+ "video": "QL16.mp4",
+ "sha256": "43eccd67f62d5ce80892ac9b891b017321279b65946558f94be0f729dbec3316",
+ "minimum": 7.0,
+ "verdict": "PASS",
+ "failed": [],
+ "mean": 7.6,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 1143,
+   "seconds": 38.1,
+   "bytes": 6574411
+  },
+  "moves": {
+   "pass": true,
+   "wrong": []
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 48,
+   "outside": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    14.5,
+    11.0,
+    15.9,
+    12.3,
+    14.1,
+    15.7,
+    14.7,
+    19.5,
+    15.9,
+    15.2,
+    13.6,
+    14.4,
+    17.4,
+    14.8,
+    17.5,
+    14.3,
+    18.4,
+    17.8
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.3,
+   "true_peak_db": -4.9,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": true,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Xe đổi Xe, và thành trắng sụp đổ!",
+     "heard": "Xe đổi xe hoạt thành trắng sụp đổ",
+     "match": 0.88,
+     "facts_lost": []
+    },
+    {
+     "id": "S2",
+     "text": "Bán kết, năm 2026. Lê Quang Liêm cầm quân trắng, buộc phải thắng.",
+     "heard": "Bán kết năm 2026, Lê Quang Liêm cầm quân trắng, buộc phải thắng.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Xe đen chiếm cột e. Xe trắng vội sang giữ Vua.",
+     "heard": "Xe đen chiếm cột E, xe trắng vội sang giữ vua.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Tới lượt Đen. Đâu là điểm yếu nhất quanh Vua trắng?",
+     "heard": "Tới lượt đen, đâu là điểm yếu nhất quanh vua trắng?",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Xe đen lao xuống chiếu! Xe trắng ra chắn.",
+     "heard": "Xe đen lao xuống chiếu, xe trắng ra chắn.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S6",
+     "text": "Xe ăn Xe, chiếu tiếp! Vua trắng tự tay ăn lại.",
+     "heard": "Xe ăn xe chiếu tiếp, vua trắng tự tay ăn lại.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S7",
+     "text": "Hậu đen ăn thêm Tốt, lại chiếu Vua!",
+     "heard": "Hậu đen ăn thềm tốt, lại chiếu vua",
+     "match": 0.88,
+     "facts_lost": []
+    },
+    {
+     "id": "S8",
+     "text": "Carlsen thắng sau 50 nước, và vào chung kết!",
+     "heard": "Caosin thắng sau 50 nước và vào chung kết.",
+     "match": 0.89,
+     "facts_lost": []
+    },
+    {
+     "id": "S9",
+     "text": "Xem trọn ván trong phim dài trên kênh nhé!",
+     "heard": "Xem trọn ván trong phim dài trên kênh nhé.",
+     "match": 1.0,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "ăn quân, nửa nước 90",
+     "t": 23.518,
+     "found": true,
+     "rise_db": 31.5,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "ăn quân, nửa nước 91",
+     "t": 27.475,
+     "found": true,
+     "rise_db": 21.1,
+     "offset_ms": -5.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": false
+    },
+    {
+     "what": "ăn quân, nửa nước 92",
+     "t": 29.897,
+     "found": true,
+     "rise_db": 19.7,
+     "offset_ms": -7.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 3.133,
+     "found": true,
+     "rise_db": 17.9,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    }
+   ]
+  }
+ },
+ "scores": {
+  "hook": {
+   "score": 7.5,
+   "raw": 8,
+   "issues": [
+    "Khung 1,30s: cú Xe hạ Xe cận cảnh có va chạm, tia lửa, chữ 'VUA TRẮNG LÂM NGUY!' rõ; nhưng câu móc 'Xe đổi Xe, và thành trắng sụp đổ!' tiết lộ luôn đáp án, chưa tạo câu hỏi",
+    "Tên Carlsen, điểm hút mạnh nhất, chỉ nằm ở dòng chữ nhỏ màu trắng, không có trong lời đọc hay chữ lớn mở đầu",
+    "Hai lớp chữ lớn và phụ đề nói hai ý khác nhau trong 2,6 giây, người xem phải đọc nhiều"
+   ]
+  },
+  "board": {
+   "score": 8.04,
+   "raw": 8.3,
+   "issues": [
+    "Tọa độ, ô nguồn/đích và mũi tên xanh rõ, thế cờ nhất quán giữa các khung",
+    "Vua trắng g2 cao, đè lên Tốt g3 (khung 2, 3, 8) nên cụm f3-g3-g2 dính nhau, Tốt g3 bị che nửa dưới",
+    "Xe nhìn từ trên thành vòng tròn (e8 khung 7, e2/f2 khung 9), khó đọc hơn các quân khác",
+    "Mũi tên c1-f1 của Trắng vẫn nằm trên bàn suốt lúc hỏi nước của Đen, dễ gây nhầm"
+   ]
+  },
+  "characters_3d": {
+   "score": 7.66,
+   "raw": 8,
+   "issues": [
+    "Xe có tháp răng cưa, khe mắt, đai và đinh tán, nhận ra vai trò ngay; phe đen viền cam, phe trắng viền vàng phân biệt tốt",
+    "Tay tròn như bong bóng, khuỷu và bàn tay thô, giống đồ chơi nhựa hơn giáp thép",
+    "Thân Xe trắng khi ngã (khung 0, 16) trơn, ít chi tiết, đáy tròn hở trông thiếu hoàn thiện",
+    "Vua trong intro (khung 1, 6) có râu và mũi dạng khối cầu dính, chi tiết thấp hơn cảnh chính"
+   ]
+  },
+  "climax": {
+   "score": 7.54,
+   "raw": 7.8,
+   "issues": [
+    "Chuỗi khung 15-17 có đủ lấy đà, va chạm, quân ngã và mảnh giáp văng, đọc được cú ăn Xe",
+    "Phụ đề 'Vua trắng tự tay ăn lại' hiện đúng lúc Xe đen đang hạ Xe trắng (23,16-23,66s), lời và hình lệch nhau ở khoảnh khắc quan trọng nhất",
+    "Cú va chạm chỉ có một chùm sáng nhỏ và vài mảnh tia, lực đánh còn nhẹ",
+    "Nước chiếu Re2+ (khung 12-14) chỉ là hai Xe khoanh tay đứng cạnh nhau, không thấy Vua trắng bị chiếu"
+   ]
+  },
+  "camera": {
+   "score": 7.48,
+   "raw": 7.8,
+   "issues": [
+    "Góc chéo từ trên ở pha ăn quân thấy rõ cả hai Xe và ô đích",
+    "Khung 13-14: Xe trắng tiền cảnh bị cắt mép phải và mép dưới, che một phần Xe đen",
+    "Khung 4 và 19: sau pha đánh máy giữ trên một Xe đơn độc quay nghiêng, nửa khung là ô trống",
+    "Khung 1 và 6: hai Vua intro bị cắt mất nửa người ở hai mép"
+   ]
+  },
+  "lighting": {
+   "score": 7.86,
+   "raw": 8,
+   "issues": [
+    "Phản xạ kim loại và viền sáng tách Xe đen khỏi nền tối tốt",
+    "Khung 12-14: nửa trên nền đen đặc, không có chiều sâu",
+    "Khung 6: intro cháy sáng, bạc màu, Vua trắng lẫn vào nền; tông màu lệch hẳn phần còn lại",
+    "Xe trắng khi ngã ngả hồng xám, mất cảm giác thép"
+   ]
+  },
+  "composition": {
+   "score": 7.38,
+   "raw": 7.6,
+   "issues": [
+    "Bàn cờ chiếm trọn bề ngang, phân cấp chữ rõ và tránh được vùng giao diện dưới",
+    "Dải mờ dưới cùng khoảng 1/6 khung trống hoàn toàn, mép cắt ngang cứng ở cảnh 3D làm hình như bị nhốt trong hộp",
+    "Bốn tầng chữ chồng sát nhau ở đầu khung (nhãn kênh, tên, chữ lớn, phụ đề) trong khi dưới trống",
+    "Khung kết: nửa dưới gần như bỏ trống, mọi thứ dồn lên trên"
+   ]
+  },
+  "mobile": {
+   "score": 7.4,
+   "raw": 8.3,
+   "issues": [
+    "Ở 360x640 chữ lớn, phụ đề và mũi tên đọc tốt",
+    "Quân trên bàn chỉ khoảng 35 điểm ảnh, nhiều chi tiết giáp làm Tốt khó phân biệt nhanh, cụm quân quanh Vua trắng dính nhau",
+    "Dòng tên kỳ thủ và chữ trong ảnh bìa khung kết ('HUYỀN THOẠI KỲ ĐÀI THẾ GIỚI', '2026') nhỏ"
+   ]
+  },
+  "commentary": {
+   "score": 7.6,
+   "raw": 7.8,
+   "issues": [
+    "Đúng cờ, câu ngắn, dễ nghe",
+    "'Đâu là điểm yếu nhất quanh Vua trắng?' mơ hồ, không hỏi thẳng nước đi, và lời giải không trả lời điểm yếu đó là ô nào",
+    "Không giải thích vì sao đổi Xe lại thắng: Vua bị kéo ra f2 để Hậu ăn Tốt c5 kèm chiếu, đây mới là ý hay của đòn",
+    "'Buộc phải thắng' không nêu lý do (đang thua ván trước?), người xem mới không hiểu",
+    "Khoảng lặng dài từ sau 'ăn lại' đến 28,8s"
+   ]
+  },
+  "subtitles": {
+   "score": 7.3,
+   "raw": 7.8,
+   "issues": [
+    "Chữ trắng trên hộp đen viền vàng tương phản cao, không đè quân cờ",
+    "Chữ lớn lệch hình: 'XE SANG GIỮ VUA' khi Xe đen đang đi (9,53s); 'XE ĂN XE!' vẫn giữ khi Vua ăn lại (28,58s)",
+    "Phụ đề ngắt mảnh thiếu nghĩa: 'buộc phải thắng.', 'quanh Vua trắng?'",
+    "Chữ lớn và phụ đề lặp nhau ('XE LAO XUỐNG!' / 'Xe đen lao xuống chiếu!')"
+   ]
+  },
+  "editing": {
+   "score": 7.8,
+   "raw": 7.8,
+   "issues": [
+    "Cấu trúc mồi, intro 0,9 giây, dẫn, đố, giải, mời xem đúng thứ tự; có thanh đếm giờ khi hỏi",
+    "Mồi đã chiếu chính cú Xe ăn Xe nên câu đố mất bớt bất ngờ",
+    "Đoạn lời giải 17,8 giây dài, có quãng máy đứng trên Xe đen sau pha đánh (24,8-25,9s) và lặng lời",
+    "Intro ngoài trời sáng, rừng thông, cắt đột ngột khỏi tông tối của phim",
+    "Ảnh mời xem dùng một thế cờ khác, không nối với đòn vừa xem"
+   ]
+  }
+ },
+ "judge": {
+  "summary": "Short có cấu trúc rõ, bàn cờ dễ đọc, pha Xe ăn Xe cận cảnh có lực và chữ rõ trên điện thoại. Chưa tới mức kênh hàng đầu vì chữ lớn và phụ đề lệch với hình ở vài thời điểm then chốt, mồi lộ đáp án, lời giải không nói rõ ý chiến thuật (kéo Vua ra để Hậu ăn Tốt c5 kèm chiếu), cảnh Re2+ cắt mất Xe trắng và phần dưới khung còn trống.",
+  "model": "claude-code-session",
+  "cost_usd": 0.0,
+  "frames": [
+   {
+    "kind": "section",
+    "t": 1.3
+   },
+   {
+    "kind": "section",
+    "t": 3.05
+   },
+   {
+    "kind": "section",
+    "t": 7.6
+   },
+   {
+    "kind": "section",
+    "t": 14.37
+   },
+   {
+    "kind": "section",
+    "t": 25.9
+   },
+   {
+    "kind": "section",
+    "t": 36.43
+   },
+   {
+    "kind": "even",
+    "t": 3.18
+   },
+   {
+    "kind": "even",
+    "t": 9.53
+   },
+   {
+    "kind": "even",
+    "t": 15.88
+   },
+   {
+    "kind": "even",
+    "t": 22.22
+   },
+   {
+    "kind": "even",
+    "t": 28.58
+   },
+   {
+    "kind": "even",
+    "t": 34.93
+   },
+   {
+    "kind": "impact",
+    "t": 17.97
+   },
+   {
+    "kind": "impact",
+    "t": 18.47
+   },
+   {
+    "kind": "impact",
+    "t": 19.07
+   },
+   {
+    "kind": "impact",
+    "t": 23.16
+   },
+   {
+    "kind": "impact",
+    "t": 23.66
+   },
+   {
+    "kind": "impact",
+    "t": 24.26
+   },
+   {
+    "kind": "phone",
+    "t": 7.62
+   },
+   {
+    "kind": "phone",
+    "t": 24.77
+   }
+  ]
+ }
+}
