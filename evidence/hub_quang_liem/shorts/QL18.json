@@ -1,0 +1,362 @@
+{
+ "ep": "QL18",
+ "kind": "short_trailer",
+ "video": "QL18.mp4",
+ "sha256": "afaca020075519f9806284eb7754c074d9fb6cc685e836ca2673777627a5de9d",
+ "minimum": 7.0,
+ "verdict": "FAIL",
+ "failed": [
+  "camera"
+ ],
+ "mean": 7.66,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 1042,
+   "seconds": 34.733333,
+   "bytes": 6597101
+  },
+  "moves": {
+   "pass": true,
+   "wrong": []
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 57,
+   "outside": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    16.7,
+    16.9,
+    12.2,
+    15.3,
+    12.8,
+    17.4,
+    15.9,
+    15.3,
+    16.9,
+    19.5,
+    15.2,
+    17.4,
+    18.0,
+    18.8,
+    18.9,
+    16.4,
+    12.3,
+    19.1,
+    18.5
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.4,
+   "true_peak_db": -5.0,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": true,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Carlsen mất Tượng, mà vẫn không chịu thua!",
+     "heard": "Carson mất tượng mà vẫn không chịu thua.",
+     "match": 0.88,
+     "facts_lost": []
+    },
+    {
+     "id": "S2",
+     "text": "Giải Chung kết, năm 2022. Lê Quang Liêm cầm quân trắng, gặp Carlsen.",
+     "heard": "Giải chung kết năm 2022, Lê Quảng Liêm cầm quân trắng gặp Corson.",
+     "match": 0.85,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Vua trắng áp vào con Tượng trong góc.",
+     "heard": "Vua Trắng áp vào con tượng trong góc",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Tượng đen sắp bị bắt. Đen cứu ván cờ bằng cách nào?",
+     "heard": "Tượng đen sắp bị bắt, đen cứu ván cờ bằng cách nào?",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Tượng đen ăn luôn con Tốt cuối cùng của Trắng!",
+     "heard": "Tượng đen ăn luôn con tốt cuối cùng của trắng.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S6",
+     "text": "Tượng trắng bắt lại Tượng đen.",
+     "heard": "tượng trắng bắt lại tượng đen.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S7",
+     "text": "Trắng hơn một Tượng, nhưng không còn con Tốt nào.",
+     "heard": "Trắng hơn một tượng nhưng không còn con tốt nào.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S8",
+     "text": "Chỉ một Tượng thì không đủ để thắng. Ván cờ hòa!",
+     "heard": "Chỉ một tượng thì không đủ để thắng, khoán cờ hòa.",
+     "match": 0.91,
+     "facts_lost": []
+    },
+    {
+     "id": "S9",
+     "text": "Xem trọn ván trong phim dài trên kênh nhé!",
+     "heard": "Xem chọn ván trong phim dài trên kênh nhé",
+     "match": 0.89,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "ăn quân, nửa nước 162",
+     "t": 19.192,
+     "found": true,
+     "rise_db": 23.3,
+     "offset_ms": -7.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "ăn quân, nửa nước 163",
+     "t": 23.564,
+     "found": true,
+     "rise_db": 21.3,
+     "offset_ms": -9.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 3.133,
+     "found": true,
+     "rise_db": 18.3,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    }
+   ]
+  }
+ },
+ "scores": {
+  "hook": {
+   "score": 7.5,
+   "raw": 8,
+   "issues": [
+    "Khung 0 bắt đúng lúc chùy giáng, có tia lửa và mảnh giáp, nhưng Tượng đen che mất điểm va chạm nên cú đánh hơi rối.",
+    "Tiêu đề 'TƯỢNG ĐEN BỊ HẠ!' ghép với 'mà vẫn không chịu thua!' hay, nhưng ngay sau đó intro rừng thông (khung 1, 6) làm đứt mạch tò mò."
+   ]
+  },
+  "board": {
+   "score": 7.74,
+   "raw": 8,
+   "issues": [
+    "Bàn nhìn từ trên, tọa độ đủ, mũi tên và ô xanh rõ; nhưng vương miện Vua trắng f2 che nửa thân Tốt f3 (khung 2, 7), đúng con Tốt then chốt.",
+    "Mũi tên khung 12 mới nhú, đè kín Tượng đen ở h1.",
+    "Hàng 1 và chữ a-h nằm sát hoặc trong vùng giao diện YouTube dưới; quân ở h1 còn nằm dưới cột nút bên phải."
+   ]
+  },
+  "characters_3d": {
+   "score": 7.96,
+   "raw": 8.3,
+   "issues": [
+    "Tượng có mũ giám mục, thánh giá, áo choàng xanh, đinh tán: nhận ra ngay; nhưng khối tròn trơn, tay cụt như đồ chơi, giáp ít chi tiết nhỏ.",
+    "Khung 4 và 17: Tượng trắng mất chùy, tay cầm khoảng không.",
+    "Tốt trắng nhìn từ sau lưng (khung 13, 14) khó nhận ra là Tốt."
+   ]
+  },
+  "climax": {
+   "score": 7.54,
+   "raw": 7.8,
+   "issues": [
+    "Cú Tượng trắng hạ Tượng đen (khung 16) mạnh: tia lửa, vòng sóng, mảnh vỡ.",
+    "Nước quyết định thật là Tượng đen ăn Tốt f3 lại yếu hơn: khung 13, 14 chỉ thấy lấy đà, khung 9 Tốt đã ngã và bị cắt ở mép trái.",
+    "Mảnh vỡ là các tấm phẳng đen đơn giản, che bớt điểm chạm."
+   ]
+  },
+  "camera": {
+   "score": 6.98,
+   "raw": 7.3,
+   "issues": [
+    "Khung 13: Tượng đen, quân chủ động, bị cắt nửa người ở mép phải.",
+    "Khung 19: Tượng trắng bị Tượng đen che và mép khung cắt, trong khi nửa trái chỉ có bàn trống.",
+    "Khung 9: đỉnh mũ và đầu chùy bị dải tiêu đề cắt, Tốt ngã lọt gần hết ra ngoài khung.",
+    "Khung 15, 16 góc cao chéo tốt, thấy cả hai quân."
+   ]
+  },
+  "lighting": {
+   "score": 8.06,
+   "raw": 8.2,
+   "issues": [
+    "Thép bóng, viền sáng tách quân đen khỏi nền tốt; nhưng hậu cảnh cận cảnh gần đen tuyền, thiếu không gian.",
+    "Bóng đổ trên bàn nhìn từ trên to và đậm, lan sang ô bên (g3, h2) gây nhiễu.",
+    "Intro sáng nhạt, tông tím xanh lệch hẳn với phần còn lại."
+   ]
+  },
+  "composition": {
+   "score": 7.38,
+   "raw": 7.6,
+   "issues": [
+    "Khối tiêu đề, phụ đề, bàn cờ xếp rõ thứ bậc; nhưng phần trên có tới bốn tầng chữ sát nhau.",
+    "Dòng 'Chung kết Champions Chess Tour' nằm trong vùng giao diện dưới nên sẽ bị che, logo trên cùng cũng bị che.",
+    "Màn mời xem trống khoảng một phần ba dưới; khung 13 và 19 lệch phải, để trống mảng lớn."
+   ]
+  },
+  "mobile": {
+   "score": 7.1,
+   "raw": 8,
+   "issues": [
+    "Tiêu đề, phụ đề và mũi tên đọc tốt ở 360x640.",
+    "Quân nhỏ trên bàn 8x8 phần lớn trống; Vua f2 dính vào Tốt f3 thành một khối ở khung 18.",
+    "Quân quan trọng ở h1 nằm vùng nút bấm bên phải của YouTube.",
+    "Khung 19 khó hiểu trên màn nhỏ vì hai Tượng chồng lên nhau."
+   ]
+  },
+  "commentary": {
+   "score": 8.1,
+   "raw": 8.3,
+   "issues": [
+    "Đúng cờ, câu ngắn, giải thích được vì sao hòa.",
+    "'Vua trắng áp vào con Tượng trong góc' hơi gượng; 'tấn công' hay 'đuổi bắt' tự nhiên hơn.",
+    "Câu mở nói luôn Tượng đen mất, câu 'không chịu thua' phần nào lộ lời giải trước câu đố.",
+    "Lời mời cuối chung chung, không nêu lý do cụ thể để xem ván dài."
+   ]
+  },
+  "subtitles": {
+   "score": 7.8,
+   "raw": 8.3,
+   "issues": [
+    "Chữ to, tương phản cao, không đè quân cờ, nằm trên vùng an toàn.",
+    "Khung 3, 8 và 4: tiêu đề và phụ đề lặp gần nguyên ý, thừa chữ.",
+    "Ngắt cụm chưa đẹp: 'cuối cùng của Trắng!' hoặc 'cầm quân trắng, gặp Carlsen.' đứng một mình mất nghĩa.",
+    "Khung 2: tiêu đề 'TƯỢNG ĐEN MẮC KẸT' không khớp câu đang đọc."
+   ]
+  },
+  "editing": {
+   "score": 8.1,
+   "raw": 8.1,
+   "issues": [
+    "Thứ tự mồi, intro 0,9 giây, thế cờ, câu hỏi có thanh đếm, lời giải, mời xem đầy đủ và gọn.",
+    "Đoạn dẫn 3,5-11,2 giây gần như đứng hình trên cùng một thế cờ (khung 2 và 7 giống hệt).",
+    "Khoảng 26-31,5 giây sau cao trào chùng, chỉ còn giải thích trên bàn tĩnh.",
+    "Intro khác hẳn bối cảnh và tông màu nên chuyển cảnh gắt."
+   ]
+  }
+ },
+ "judge": {
+  "summary": "Short rõ ràng, đúng cờ, câu đố hợp lý, chữ lớn dễ đọc và cú Tượng trắng hạ Tượng đen có lực. Điểm yếu chính là máy quay cận cảnh nhiều lúc cắt hoặc che quân (khung 9, 13, 19), nước ăn Tốt quyết định chưa có khoảnh khắc va chạm rõ, quân ở góc h1 và chữ dưới rơi vào vùng giao diện YouTube, đoạn dẫn còn tĩnh. Chất lượng khá, sát nhưng chưa tới mức phát hành chuyên nghiệp.",
+  "model": "claude-code-session",
+  "cost_usd": 0.0,
+  "frames": [
+   {
+    "kind": "section",
+    "t": 1.3
+   },
+   {
+    "kind": "section",
+    "t": 3.05
+   },
+   {
+    "kind": "section",
+    "t": 7.37
+   },
+   {
+    "kind": "section",
+    "t": 13.98
+   },
+   {
+    "kind": "section",
+    "t": 24.12
+   },
+   {
+    "kind": "section",
+    "t": 33.12
+   },
+   {
+    "kind": "even",
+    "t": 2.89
+   },
+   {
+    "kind": "even",
+    "t": 8.68
+   },
+   {
+    "kind": "even",
+    "t": 14.47
+   },
+   {
+    "kind": "even",
+    "t": 20.26
+   },
+   {
+    "kind": "even",
+    "t": 26.05
+   },
+   {
+    "kind": "even",
+    "t": 31.84
+   },
+   {
+    "kind": "impact",
+    "t": 17.67
+   },
+   {
+    "kind": "impact",
+    "t": 18.17
+   },
+   {
+    "kind": "impact",
+    "t": 18.77
+   },
+   {
+    "kind": "impact",
+    "t": 23.2
+   },
+   {
+    "kind": "impact",
+    "t": 23.7
+   },
+   {
+    "kind": "impact",
+    "t": 24.3
+   },
+   {
+    "kind": "phone",
+    "t": 6.95
+   },
+   {
+    "kind": "phone",
+    "t": 22.58
+   }
+  ]
+ }
+}
