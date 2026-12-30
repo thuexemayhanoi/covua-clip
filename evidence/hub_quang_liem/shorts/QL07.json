@@ -1,0 +1,347 @@
+{
+ "ep": "QL07",
+ "kind": "short_trailer",
+ "video": "QL07.mp4",
+ "sha256": "7dfd24a0a564eab410defd8a8786c525bf4b6912c4e482e22f90b67f9a661590",
+ "minimum": 7.0,
+ "verdict": "PASS",
+ "failed": [],
+ "mean": 7.73,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 942,
+   "seconds": 31.4,
+   "bytes": 6567153
+  },
+  "moves": {
+   "pass": true,
+   "wrong": []
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 51,
+   "outside": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    14.0,
+    15.4,
+    16.3,
+    15.3,
+    15.2,
+    14.3,
+    17.4,
+    13.8,
+    18.0,
+    18.5,
+    17.1,
+    16.4,
+    14.5,
+    17.7,
+    15.2,
+    19.1,
+    18.4
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.3,
+   "true_peak_db": -5.0,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": true,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Xe ăn Tốt, và Vua cờ vừa đi sai!",
+     "heard": "Xe ăn tốt và vua cờ vừa đi sai.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S2",
+     "text": "Ván Armageddon, hòa là Đen thắng. Lê Quang Liêm cầm quân đen.",
+     "heard": "Ván Armageddon hoặc là đen thắng, Lê Quang Liêm cầm quân đen.",
+     "match": 0.92,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Carlsen lấy Xe ăn Tốt. Theo máy, ăn bằng Tốt mới đúng!",
+     "heard": "Carson lấy xe ăn tốt, theo máy, ăn bằng tốt mới đúng.",
+     "match": 0.92,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Tới lượt Đen. Đổi Xe, hay đẩy Tốt đánh Tượng? Bạn chọn gì?",
+     "heard": "Tới lượt đen, đổi xe hay đẩy tốt đánh tượng, bạn chọn gì?",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Quang Liêm đẩy Tốt. Tốt không ai đỡ, Tượng ăn mất!",
+     "heard": "Quang liêm bể tốt, tốt không ai đỡ tượng ăn mất",
+     "match": 0.91,
+     "facts_lost": []
+    },
+    {
+     "id": "S6",
+     "text": "Đổi Xe trước thì ván cờ vẫn gần cân bằng. Cơ hội đã trôi qua.",
+     "heard": "Đổi xe trước thì ván cờ vẫn gần cân bằng, cơ hội đã trôi qua.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S7",
+     "text": "Carlsen thắng ván này, và thắng cả trận!",
+     "heard": "Bác Sơn thắng ván này và thắng cả trận",
+     "match": 0.75,
+     "facts_lost": []
+    },
+    {
+     "id": "S8",
+     "text": "Xem trọn ván trong phim dài trên kênh nhé!",
+     "heard": "Xem trọn ván trong phim dài trên kênh nhé",
+     "match": 1.0,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "ăn quân, nửa nước 63",
+     "t": 8.808,
+     "found": true,
+     "rise_db": 22.4,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "ăn quân, nửa nước 65",
+     "t": 19.463,
+     "found": true,
+     "rise_db": 22.9,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 3.133,
+     "found": true,
+     "rise_db": 18.4,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    }
+   ]
+  }
+ },
+ "scores": {
+  "hook": {
+   "score": 7.5,
+   "raw": 8,
+   "issues": [
+    "Khung 0 có cú húc của Xe rất rõ và câu móc 'Vua cờ vừa đi sai' tốt, nhưng 'CƠ HỘI VÀNG!' không nói cơ hội của ai, lệch với câu 'Xe ăn Tốt, và Vua cờ vừa đi sai!'.",
+    "Xe bị dồn sát mép trái, Tốt đổ thành khối tối khó đọc trong tích tắc đầu.",
+    "Bốn dòng chữ cùng lúc trong 2,6 giây đầu làm loãng cú đánh."
+   ]
+  },
+  "board": {
+   "score": 8.04,
+   "raw": 8.3,
+   "issues": [
+    "Nhìn từ trên xuống, Mã trắng c6 chỉ còn một khối bạc, khó nhận ra là Mã.",
+    "Vua g1 che nửa dưới của Tốt g2, hai quân trắng dính vào nhau.",
+    "Mũi tên một ô (a5-a4, f2-e3) ngắn, đầu mũi tên lấn vào quân.",
+    "Lúc hỏi 'đổi Xe hay đẩy Tốt' trên bàn chỉ có mũi tên nước cũ a1-a4, không có gợi ý hai lựa chọn."
+   ]
+  },
+  "characters_3d": {
+   "score": 7.66,
+   "raw": 8,
+   "issues": [
+    "Xe và Tượng nhận ra ngay, viền vàng và áo xanh đẹp; nhưng tay chân là các khối cầu trơn, giống đồ chơi hơn giáp thép.",
+    "Tốt đen có sừng, khiên, kiếm nên dễ lầm với quân khác; khi đổ thì hình khối rối (khung 13, 16).",
+    "Bề mặt thép quá nhẵn, thiếu vết xước và chi tiết giáp."
+   ]
+  },
+  "climax": {
+   "score": 7.74,
+   "raw": 8,
+   "issues": [
+    "Khung 16 Tượng nện Tốt có tia lửa, mảnh vỡ, vòng sóng rõ, nhưng mảnh vỡ là các tấm phẳng đen/nâu trông như lỗi hình.",
+    "Khung 13 ngôi sao va chạm nằm trên thân Xe chứ không ở mũi giáo, điểm chạm thiếu thuyết phục.",
+    "Cú Xe ăn Tốt lặp lại đúng cảnh mồi nên lần hai giảm bất ngờ."
+   ]
+  },
+  "camera": {
+   "score": 7.48,
+   "raw": 7.8,
+   "issues": [
+    "Khung 7 mở cảnh cận với Xe bị cắt nửa thân ở mép trái, giữa khung là ô trống.",
+    "Khung 15-16 Vua và Tốt đen ở hậu cảnh bị cắt ở mép trên.",
+    "Khung 19 Tượng quay lưng về máy, mất mặt và thánh giá ở nhịp kết của đòn."
+   ]
+  },
+  "lighting": {
+   "score": 7.86,
+   "raw": 8,
+   "issues": [
+    "Nền sau quân gần như đen trơn, thiếu chiều sâu và ánh viền cho quân đen.",
+    "Khung 17 và 19 quân đen hậu cảnh chìm hẳn vào tối.",
+    "Intro sáng màu phấn, sương nhạt, lệch hẳn không khí tối ấm của phần chính."
+   ]
+  },
+  "composition": {
+   "score": 7.58,
+   "raw": 7.8,
+   "issues": [
+    "Khoảng tối trống dưới bàn cờ và dưới dòng tên giải; ở cảnh kết gần một phần ba khung dưới trống.",
+    "Phần đầu xếp bốn tầng chữ (tên kênh, hai kỳ thủ, tiêu đề, phụ đề) khá chật, tiêu đề gần chạm khung phụ đề.",
+    "Khung 14 khoảng đen lớn phía trên quân, Xe đứng lẻ."
+   ]
+  },
+  "mobile": {
+   "score": 7.5,
+   "raw": 8.4,
+   "issues": [
+    "Ở 360x640 tiêu đề và phụ đề đọc tốt, nhưng các quân bạc nhỏ, Mã c6 và cụm Vua g1/Tốt g2 khó phân biệt.",
+    "Tên giải và tọa độ hơi nhỏ, tọa độ sát mép trái và mép dưới bàn."
+   ]
+  },
+  "commentary": {
+   "score": 7.8,
+   "raw": 8,
+   "issues": [
+    "'Theo máy, ăn bằng Tốt mới đúng!' không nói vì sao, người xem không hiểu Xe ăn sai ở đâu.",
+    "'Cơ hội đã trôi qua' hơi quá: đổi Xe chỉ 'gần cân bằng', trong khi mở đầu hứa 'cơ hội vàng'; không giải thích hòa là đủ cho Đen ở chỗ này.",
+    "'Tốt không ai đỡ' hơi gượng; 'Xem trọn ván trong phim dài trên kênh' lời mời chung chung."
+   ]
+  },
+  "subtitles": {
+   "score": 7.9,
+   "raw": 8.4,
+   "issues": [
+    "Cỡ chữ lớn, tương phản cao, không đè bàn cờ; nhưng câu bị cắt mẩu: 'thì ván cờ vẫn gần cân bằng.' đứng một mình mất nghĩa.",
+    "Phụ đề nhiều lúc lặp lại ý tiêu đề (khung 8: 'ĐỔI XE HAY ĐẨY TỐT?' và 'Đổi Xe, hay đẩy Tốt đánh Tượng?').",
+    "Khung phụ đề dính sát dưới tiêu đề và gần Vua h8."
+   ]
+  },
+  "editing": {
+   "score": 8.0,
+   "raw": 8,
+   "issues": [
+    "Thứ tự mồi, intro, dẫn, hỏi, giải, mời đúng và gọn; intro dưới một giây nhưng khác phong cách, có dải đen trên dưới, làm đứt mạch.",
+    "Sau cú ăn Tốt, khoảng 21-28 giây chủ yếu giữ bàn tĩnh, nhịp chùng; biến đổi Xe chỉ nói, không diễn trên bàn.",
+    "Cảnh mời xem chỉ khoảng 3 giây với ảnh thu nhỏ nhiều chữ nhỏ, thế cờ khác hẳn vừa xem."
+   ]
+  }
+ },
+ "judge": {
+  "summary": "Short rõ ràng, chữ lớn dễ đọc, bàn cờ đủ tọa độ và mũi tên, câu đố đúng trình tự, hai cú ăn quân cận cảnh có lực. Chưa tới mức phát hành cao nhất vì Mã trắng khó nhận từ trên xuống, mảnh vỡ phẳng, vài khung cận cắt hoặc quay lưng quân chính, intro lệch phong cách, phần giải chùng nhịp và lời đọc chưa giải thích vì sao nước Xe ăn Tốt là sai.",
+  "model": "claude-code-session",
+  "cost_usd": 0.0,
+  "frames": [
+   {
+    "kind": "section",
+    "t": 1.3
+   },
+   {
+    "kind": "section",
+    "t": 3.05
+   },
+   {
+    "kind": "section",
+    "t": 7.37
+   },
+   {
+    "kind": "section",
+    "t": 14.22
+   },
+   {
+    "kind": "section",
+    "t": 22.68
+   },
+   {
+    "kind": "section",
+    "t": 29.78
+   },
+   {
+    "kind": "even",
+    "t": 2.62
+   },
+   {
+    "kind": "even",
+    "t": 7.85
+   },
+   {
+    "kind": "even",
+    "t": 13.08
+   },
+   {
+    "kind": "even",
+    "t": 18.32
+   },
+   {
+    "kind": "even",
+    "t": 23.55
+   },
+   {
+    "kind": "even",
+    "t": 28.78
+   },
+   {
+    "kind": "impact",
+    "t": 8.45
+   },
+   {
+    "kind": "impact",
+    "t": 8.95
+   },
+   {
+    "kind": "impact",
+    "t": 9.55
+   },
+   {
+    "kind": "impact",
+    "t": 19.1
+   },
+   {
+    "kind": "impact",
+    "t": 19.6
+   },
+   {
+    "kind": "impact",
+    "t": 20.2
+   },
+   {
+    "kind": "phone",
+    "t": 6.28
+   },
+   {
+    "kind": "phone",
+    "t": 20.41
+   }
+  ]
+ }
+}
