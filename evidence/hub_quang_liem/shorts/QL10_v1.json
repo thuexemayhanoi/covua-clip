@@ -1,0 +1,322 @@
+{
+ "ep": "QL10",
+ "kind": "short_trailer",
+ "video": "QL10.mp4",
+ "sha256": "dd6e5cb35f7d2d36aa8e247b6380bfeab17ef881ba0409c00c27972afe057646",
+ "minimum": 7.0,
+ "verdict": "FAIL",
+ "failed": [
+  "hook",
+  "climax"
+ ],
+ "mean": 7.17,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 944,
+   "seconds": 31.466667,
+   "bytes": 6585337
+  },
+  "moves": {
+   "pass": true,
+   "wrong": []
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 46,
+   "outside": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    15.7,
+    18.0,
+    13.2,
+    16.1,
+    13.0,
+    16.5,
+    16.5,
+    17.8,
+    19.2,
+    17.8,
+    16.5,
+    18.6,
+    16.4,
+    17.6,
+    16.2,
+    15.6,
+    17.7,
+    15.5,
+    16.7
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.4,
+   "true_peak_db": -5.0,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": true,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Nước duy nhất, mà biên bản vẫn ghi thua!",
+     "heard": "nước duy nhất mà biên bản vẫn ghi thua.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S2",
+     "text": "Cờ chớp thế giới, năm 2014. Lê Quang Liêm cầm quân đen, gặp Carlsen.",
+     "heard": "Cở chấp thế giới năm 2014, Lê Quang Liêm cầm quân đen gặp Carlson.",
+     "match": 0.79,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Vua trắng đi sai. Tượng đen đi sai. Vua trắng lại đi sai!",
+     "heard": "Vua trắng đi sai, tượng đen đi sai, vua trắng lại đi sai.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Giờ chỉ đúng một nước giữ được ván cờ. Bạn đặt Tượng ở đâu?",
+     "heard": "Giờ chỉ đúng một nước giữ được ván cờ, bạn đặt tượng ở đâu?",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Tượng đen xuống tận hàng cuối! Đó là nước duy nhất.",
+     "heard": "Tượng đen xuống tận hàng cuối, đó là nước duy nhất.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S6",
+     "text": "Tượng trắng tới đánh Tốt, Tượng đen vẫn đỡ từ xa.",
+     "heard": "Tượng trắng tới đánh tốt, tượng đen vẫn đỡ từ xa.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S7",
+     "text": "Máy chấm cân bằng, vậy mà biên bản ghi Carlsen thắng!",
+     "heard": "Máy chấm cân bằng, vậy mà biên bản ghi Carson thắng.",
+     "match": 0.91,
+     "facts_lost": []
+    },
+    {
+     "id": "S8",
+     "text": "Ván cờ lạ lùng ấy, xem trọn trong phim dài nhé!",
+     "heard": "Ván cờ lạ lùng ấy, xem trọn trong phim dài nhé.",
+     "match": 1.0,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 3.133,
+     "found": true,
+     "rise_db": 18.2,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    }
+   ]
+  }
+ },
+ "scores": {
+  "hook": {
+   "score": 6.5,
+   "raw": 7,
+   "issues": [
+    "Khung 0: Tượng đen chỉ đứng yên giữa ô xanh, không có va chạm hay mối đe dọa nào nhìn thấy được, nên cú mở đầu thiếu lực",
+    "Chữ lớn 'VÁN CỜ KỲ LẠ!' chung chung; nghịch lý hay (nước duy nhất mà vẫn ghi thua) chỉ nằm trong lời đọc và ô phụ đề nhỏ",
+    "Intro cắt vào ngay giây 2,6, làm đứt sự tò mò vừa tạo ra"
+   ]
+  },
+  "board": {
+   "score": 7.74,
+   "raw": 8,
+   "issues": [
+    "Mũi tên và ô xanh rõ (khung 16 rất dễ hiểu), nhưng nhãn cột a-h và mép hàng 1 rơi vào vùng giao diện YouTube phía dưới; cột h và một phần cột g ở nửa dưới bị dải nút bên phải che",
+    "Quân nhìn từ trên xuống nghiêng, mũ nhô sang ô phía trên: Vua f4 chạm ô f5, Tượng e8 tràn ra ngoài khung bàn",
+    "Khung 4 và 10: Vua đen nằm ngang ở g6 rồi h6, khó nhận ra là Vua"
+   ]
+  },
+  "characters_3d": {
+   "score": 7.16,
+   "raw": 7.5,
+   "issues": [
+    "Tượng cận cảnh có mũ giám mục, thập giá, viền đồng và áo choàng rõ vai trò, nhưng thân và tay là các khối trơn bóng, giống đồ chơi nhựa hơn giáp thép",
+    "Bàn tay chỉ là khối tròn, không cầm vũ khí hay pháp trượng; giáp thiếu vết xước và khớp nối",
+    "Quân trong intro (khung 1, 6) khác màu và kiểu với quân trong phim, cây nền đa giác thô"
+   ]
+  },
+  "climax": {
+   "score": 6.24,
+   "raw": 6.5,
+   "issues": [
+    "Nước quyết định Bf1 là nước đi yên, không có cú ăn quân; ba khung impact chỉ thấy Tượng trượt tới rồi đứng nghiêng người",
+    "Không có tia lửa, bụi, rung hay phản ứng của quân khác khi Tượng đáp xuống f1",
+    "Cận cảnh không cho thấy lý do nước này cứu ván: không thấy Tốt b5 hoặc đường chéo f1-b5 được đỡ"
+   ]
+  },
+  "camera": {
+   "score": 7.18,
+   "raw": 7.5,
+   "issues": [
+    "Cận cảnh thấy trọn Tượng, không bị che, có đổi góc giữa khung 13 và 14, nhưng cỡ cảnh gần như giữ nguyên và quân luôn ở giữa",
+    "Phần bàn cờ dùng một góc từ trên xuống cố định suốt khoảng 20 giây, ít động lực",
+    "Khung 1 của intro cắt cụt hai Vua ở hai mép"
+   ]
+  },
+  "lighting": {
+   "score": 7.36,
+   "raw": 7.5,
+   "issues": [
+    "Cận cảnh có viền sáng và phản chiếu thép tốt, nhưng hậu cảnh gần như đen kịt, quân phía sau chìm mất ở khung 13 và 14",
+    "Bàn cờ từ trên xuống sáng phẳng, bóng đổ dài sang ô bên cạnh gây rối quanh nhóm quân e-f-g",
+    "Ánh sáng ngoài trời màu phấn của intro lệch hẳn không khí tối của phần chính"
+   ]
+  },
+  "composition": {
+   "score": 7.28,
+   "raw": 7.5,
+   "issues": [
+    "Bố cục ổn định, bàn cờ rộng hết khung, nhưng dải mờ phía dưới (khoảng một phần sáu khung) bỏ trống và hàng tọa độ sát ngay vùng bị che",
+    "Phần đầu khung chồng bốn tầng chữ: tên kênh, tên kỳ thủ, chữ lớn, phụ đề, khá chật",
+    "Cảnh mời xem trống gần một phần ba dưới, nhãn '103 nước cờ chớp nghẹt thở' lặp lại nội dung ảnh bìa"
+   ]
+  },
+  "mobile": {
+   "score": 7.1,
+   "raw": 8,
+   "issues": [
+    "Ở 360x640 chữ lớn, phụ đề và mũi tên đọc tốt, nhưng Tốt và Tượng cùng màu có dáng gần nhau nên phải nhìn kỹ",
+    "Tọa độ nhỏ, chữ cột nằm dưới lớp giao diện YouTube",
+    "Tên kênh ở trên cùng nằm trong vùng bị giao diện che"
+   ]
+  },
+  "commentary": {
+   "score": 7.3,
+   "raw": 7.5,
+   "issues": [
+    "Đúng cờ và gọn: Tượng f1 đỡ Tốt b5 khi Tượng trắng tới c6; nhưng câu 'Vua trắng đi sai. Tượng đen đi sai. Vua trắng lại đi sai!' chỉ khẳng định, không cho biết sai ở đâu",
+    "'Nước duy nhất, mà biên bản vẫn ghi thua!' thiếu chủ ngữ, người mới nghe lần đầu khó hiểu ai thua",
+    "'Máy chấm cân bằng, vậy mà biên bản ghi Carlsen thắng' để lửng lý do, dễ gây hiểu là biên bản sai",
+    "Không nói rõ Tốt nào bị đánh và được đỡ"
+   ]
+  },
+  "subtitles": {
+   "score": 7.5,
+   "raw": 8,
+   "issues": [
+    "Chữ to, tương phản cao, không đè lên quân; nhưng chữ lớn lệch nội dung: 'VUA TRẮNG ÁP SÁT' trong khi mũi tên chỉ nước Vua đen f5-g6 và phụ đề đang giới thiệu kỳ thủ (khung 2, 7)",
+    "'TƯỢNG ĐỠ TỪ XA' lặp gần nguyên văn phụ đề bên dưới (khung 4, 10)",
+    "Phụ đề ngắt cụm vụn: 'Giờ chỉ đúng', 'Lê Quang Liêm' đứng một mình"
+   ]
+  },
+  "editing": {
+   "score": 7.5,
+   "raw": 7.5,
+   "issues": [
+    "Thứ tự mồi, intro 0,9 giây, dẫn, câu đố, lời giải, mời xem hợp lý; nhưng mồi đã chiếu đúng Tượng đen trên ô đích ở mép bàn, làm lộ một phần đáp án câu đố",
+    "Đoạn dẫn 9 giây trên bàn tĩnh hơi chậm, khung 2 gần như không đổi so với khung 15",
+    "Intro ngoài trời lệch phong cách, cắt đột ngột giữa hai cảnh tối",
+    "Cảnh mời xem khoảng 4 giây là thẻ tĩnh, thiếu chuyển động"
+   ]
+  }
+ },
+ "judge": {
+  "summary": "Short rõ ràng, dễ đọc, cấu trúc câu đố đầy đủ và lời đọc đúng cờ. Điểm yếu là cao trào: nước Bf1 là nước yên nên cận cảnh chỉ có Tượng đứng tạo dáng, không có lực va chạm và không thể hiện ý đỡ Tốt b5. Chữ lớn đôi chỗ lệch với nước đang hiện, mồi làm lộ một phần đáp án, hàng tọa độ dưới bị giao diện YouTube che. Chưa đạt mức phát hành 8,5.",
+  "model": "claude-code-session",
+  "cost_usd": 0.0,
+  "frames": [
+   {
+    "kind": "section",
+    "t": 1.3
+   },
+   {
+    "kind": "section",
+    "t": 3.05
+   },
+   {
+    "kind": "section",
+    "t": 8.0
+   },
+   {
+    "kind": "section",
+    "t": 15.33
+   },
+   {
+    "kind": "section",
+    "t": 22.88
+   },
+   {
+    "kind": "section",
+    "t": 29.53
+   },
+   {
+    "kind": "even",
+    "t": 2.62
+   },
+   {
+    "kind": "even",
+    "t": 7.87
+   },
+   {
+    "kind": "even",
+    "t": 13.11
+   },
+   {
+    "kind": "even",
+    "t": 18.36
+   },
+   {
+    "kind": "even",
+    "t": 23.6
+   },
+   {
+    "kind": "even",
+    "t": 28.84
+   },
+   {
+    "kind": "impact",
+    "t": 19.07
+   },
+   {
+    "kind": "impact",
+    "t": 19.57
+   },
+   {
+    "kind": "impact",
+    "t": 20.17
+   },
+   {
+    "kind": "phone",
+    "t": 6.29
+   },
+   {
+    "kind": "phone",
+    "t": 20.45
+   }
+  ]
+ }
+}
