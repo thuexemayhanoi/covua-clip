@@ -60,6 +60,8 @@ def main() -> None:
         d = Path(a[1]); d.mkdir(parents=True, exist_ok=True)
         for p in sorted(OUT.glob("QL*/QL*.json")):
             j, c = load(p), p.stem; b = base(c, j["title"])
+            if a[2:] and c not in a[2:]:
+                continue
             for x, f in ((".mp4", BUILT / f"{c}.mp4"), *((q, p.with_suffix(q)) for q in (".srt", ".jpg", ".json"))):
                 shutil.copy2(f, d / (b + x))
         return
