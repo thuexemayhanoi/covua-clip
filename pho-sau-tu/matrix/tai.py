@@ -2,37 +2,37 @@
 
 Đây là trạng thái lúc lập bảng 31/12/2026, giữ nguyên để lịch các đợt không xáo trộn. Trạng thái hiện tại, điểm và tệp mã nằm ở qa.csv."""
 NV = """
-Tũn|Tốt Trắng|Nhân vật chính|Mũ chỏm đỏ đội lệch, khiên xanh ngôi sao, thấp nhất phố|Thật thà, chậm, chỉ biết tiến|Từng ô một thôi.|Bước một ô là phải nhảy lấy đà|co|Vừa|
-Móp|Tốt Đen|Bạn thân của Tũn|Mũ chỏm đồng, khiên móp một góc|Lanh chanh, đoán bừa mà hay trúng|Tớ biết rồi! À không.|Luôn đứng chặn ngay trước mặt Tũn|co|Vừa|
-Bà Hậu Sấm|Hậu Trắng|Chính|Vương miện gai, áo choàng đỏ|Nhiệt tình quá đà, việc gì cũng ôm|Để bà! Đi luôn!|Phi một phát hết phố, phanh không kịp|co|Vừa|
-Vua Khệ|Vua Trắng|Chính|Vương miện to quá đầu, kiếm gỗ|Hay lo, nhát, tốt bụng|Có ai chiếu tôi không đấy?|Đi đâu cũng mỗi lần một ô|co|Vừa|
-Xe Lù|Xe Trắng|Chính|Tháp răng cưa, trên đầu trồng cây|Hiền, cứng nhắc, mê làm vườn|Thẳng là thẳng.|Không biết rẽ, đi là thủng tường|co|Vừa|
-Cụ Chéo|Tượng Trắng|Chính|Mũ tượng, râu trắng, kính, gậy có đèn|Thủ thư, nói vòng vo|Đi chéo cho nhanh, con ạ.|Cả đời chưa đặt chân lên ô tối|co|Vừa|
-Mã Bạc|Mã Trắng|Chính|Ngựa trắng đeo kính, túi thư|Đưa thư, hay nhầm, sợ làm phiền|Thư đến! Chắc là đúng.|Giao thư theo chữ L nên luôn đi quá nhà|co|Vừa|
-Vua Ủ|Vua Đen|Chính|Áo tím, mắt lúc nào cũng díp|Chậm, mê trà, ngủ đâu cũng được|Uống chén trà đã.|Ngủ đứng mà vẫn đúng ô|co|Vừa|
-Cô Hậu Tím|Hậu Đen|Chính|Búi tóc, kính, thước dài|Hiệu trưởng nghiêm mà mềm, ghét lệch ô|Đúng luật thì cô cho qua.|Dừng lúc nào cũng đúng vạch|co|Vừa|
-Tượng Lép|Tượng Đen|Chính|Mũ tượng tím, vai xuôi|Tự ái, ghét bị gọi là Voi|Tượng! Không phải Voi!|Ai gọi Voi là rống lên|co|Vừa|
-Mã Lò Xo|Mã Đen|Chính|Thân uốn lò xo|Khoe khoang, tốt bụng|Chữ L, hiểu chưa?|Nhảy qua đầu mọi người, hay đáp nhầm|co|Vừa|
-Dì Gạch|Xe Đen|Chính|Tháp gạch nâu, tạp dề bột mì, khăn trùm|Chủ lò bánh, nóng tính, thương người|Bánh nóng, tránh đường!|Đẩy xe bánh thẳng băng, ai cũng phải né|mot|Vừa|
-Tích Tắc|Đồng hồ cờ|Người kể chuyện|Đồng hồ hai mặt, có tay, đứng cột quảng trường|Đứng ngoài hai phe, hay tự dính luật|Tôi chỉ đếm thôi nhé.|Kể vội là kim nhảy hai nấc|co|Vừa|
-Bác Nắp|Nắp hộp cờ|Phụ thường gặp|Nắp gỗ có mặt, khăn vắt vai, ria dày|Chủ Quán Trà Hộp, điềm đạm, tiếc của|Vào đây ngồi, ván sau lại ra.|Gập người lại là đóng quán|lam|Vừa|
-Bầy Tốt Trắng|Tốt Trắng|Quần chúng|Bảy Tốt mũ đỏ, khác nhau mắt miệng và mũ|Nói đồng thanh, lệch một nhịp|Dạ có!|Xếp hàng kín cả phố|co|Dễ|
-Bầy Tốt Đen|Tốt Đen|Quần chúng|Bảy Tốt mũ đồng|Hay chỉ tay cùng lúc|Bắt!|Quay đầu răm rắp|co|Dễ|
-Bé Tốt Lạc|Tốt Trắng|Phụ thường gặp|Bằng nửa Tũn, ngậm ti giả|Đi lạc giỏi nhất phố|Mẹ đâu?|Bước nửa ô một lần|lam|Dễ|
-Anh Họ Tũn|Tốt Trắng|Khách một tập|Cao hơn Tũn nửa cái đầu, mặt nhăn|Lúc nào cũng vội|Nhanh lên em ơi!|Nhấp nhổm một chỗ|lam|Dễ|
+Tũn|Tốt Trắng|Nhân vật chính|Lính quèn mặt vuông, sẹo má, mũ vành sắt có núm tròn cắm lông đỏ, áo chần giáp da, khiên gỗ bọc sắt|Thật thà, chậm, chỉ biết tiến|Từng ô một thôi.|Bước một ô là phải nhảy lấy đà|co|Vừa|
+Móp|Tốt Đen|Bạn thân của Tũn|Lính gầy, ria mỏng, râu dê, mũ vành móp một góc, giáp tím than, khiên mẻ|Lanh chanh, đoán bừa mà hay trúng|Tớ biết rồi! À không.|Luôn đứng chặn ngay trước mặt Tũn|co|Vừa|
+Bà Hậu Sấm|Hậu Trắng|Chính|Nữ tướng tóc bện, mày sắc, giáp ngực vàng cổ, váy chiến xẻ, áo choàng đỏ sẫm|Nhiệt tình quá đà, việc gì cũng ôm|Để bà! Đi luôn!|Phi một phát hết phố, phanh không kịp|co|Vừa|
+Vua Khệ|Vua Trắng|Chính|Bụng phệ, râu muối tiêu, áo gấm ngà nẹp đỏ, cổ lông thú, vương miện chữ thập, kiếm gỗ|Hay lo, nhát, tốt bụng|Có ai chiếu tôi không đấy?|Đi đâu cũng mỗi lần một ô|co|Vừa|
+Xe Lù|Xe Trắng|Chính|Hộ pháp to như tháp, giáp thép, vạt gạch, mũ răng thành mọc cỏ và một bông hoa|Hiền, cứng nhắc, mê làm vườn|Thẳng là thẳng.|Không biết rẽ, đi là thủng tường|co|Vừa|
+Cụ Chéo|Tượng Trắng|Chính|Cụ già râu dài, kính, mũ nhọn xẻ rãnh, áo thụng ô trám, gậy có đèn|Thủ thư, nói vòng vo|Đi chéo cho nhanh, con ạ.|Cả đời chưa đặt chân lên ô tối|co|Vừa|
+Mã Bạc|Mã Trắng|Chính|Kỵ sĩ đưa thư, ria vểnh, kính, mũ sắt đầu ngựa có bờm, túi thư|Đưa thư, hay nhầm, sợ làm phiền|Thư đến! Chắc là đúng.|Giao thư theo chữ L nên luôn đi quá nhà|co|Vừa|
+Vua Ủ|Vua Đen|Chính|Áo tím, ria rủ, bọng mắt, mắt lúc nào cũng díp, tay cầm chén trà|Chậm, mê trà, ngủ đâu cũng được|Uống chén trà đã.|Ngủ đứng mà vẫn đúng ô|co|Vừa|
+Cô Hậu Tím|Hậu Đen|Chính|Búi tóc, kính, cổ áo cao, giáp tím, thước dài|Giám thị nghiêm mà mềm, ghét lệch ô|Đúng luật thì cô cho qua.|Dừng lúc nào cũng đúng vạch|co|Vừa|
+Tượng Lép|Tượng Đen|Chính|Gầy, má hóp, ria mỏng, mũ nhọn tím, áo thụng than|Tự ái, ghét bị gọi là Voi|Tượng! Không phải Voi!|Ai gọi Voi là rống lên|co|Vừa|
+Mã Lò Xo|Mã Đen|Chính|Ria dày, mũ sắt đầu ngựa đen, giày gắn lò xo|Khoe khoang, tốt bụng|Chữ L, hiểu chưa?|Nhảy qua đầu mọi người, hay đáp nhầm|co|Vừa|
+Dì Gạch|Xe Đen|Chính|Chủ lò bánh vai rộng, khăn trùm có vành gạch răng thành, tạp dề vá|Chủ lò bánh, nóng tính, thương người|Bánh nóng, tránh đường!|Đẩy xe bánh thẳng băng, ai cũng phải né|mot|Vừa|
+Tích Tắc|Đồng hồ cờ|Người kể chuyện|Trọng tài mặc nguyên cái đồng hồ cờ hai mặt, mũ quả dưa có nút bấm, kính một mắt, ria như hai kim|Đứng ngoài hai phe, hay tự dính luật|Tôi chỉ đếm thôi nhé.|Kể vội là kim nhảy hai nấc|co|Vừa|
+Bác Nắp|Nắp hộp cờ|Phụ thường gặp|Chủ quán hói, ria vểnh, tạp dề xanh, đeo nắp hộp cờ sau lưng, khăn vắt vai|Chủ Quán Trà Hộp, điềm đạm, tiếc của|Vào đây ngồi, ván sau lại ra.|Gập người lại là đóng quán|lam|Vừa|
+Bầy Tốt Trắng|Tốt Trắng|Quần chúng|Bảy lính mũ sắt nẹp đỏ, mỗi người một mặt, một kiểu râu|Nói đồng thanh, lệch một nhịp|Dạ có!|Xếp hàng kín cả phố|co|Dễ|
+Bầy Tốt Đen|Tốt Đen|Quần chúng|Bảy lính giáp tím than, mỗi người một mặt|Hay chỉ tay cùng lúc|Bắt!|Quay đầu răm rắp|co|Dễ|
+Bé Tốt Lạc|Tốt Trắng|Phụ thường gặp|Lính mới nhỏ con, mũ rộng quá đầu, mặt ngơ ngác|Đi lạc giỏi nhất phố|Hàng tôi đâu rồi?|Bước nửa ô một lần|lam|Dễ|
+Anh Họ Tũn|Tốt Trắng|Khách một tập|Cao hơn Tũn nửa cái đầu, gầy, mặt nhăn, toát mồ hôi|Lúc nào cũng vội|Nhanh lên em ơi!|Nhấp nhổm một chỗ|lam|Dễ|
 Chuột Thóc|Con vật|Khách một tập|Chuột xám ôm hạt thóc|Ăn không biết no|Chít.|To dần theo từng ô|lam|Vừa|SV002
 Vịt Cao Su|Đồ vật|Khách hai tập|Vịt vàng bóng, mắt tỉnh bơ|Không nói, chỉ kêu|Quéc.|Đặt đâu tắc đó|lam|Dễ|DC516
 Robot Chấm|Máy|Khách một tập|Hộp bo góc, mặt màn hình, một bánh xe|Chấm điểm mọi thứ, tò mò|Trừ hai.|Con số nhảy trước khi nói|lam|Vừa|
 Khách Dẹt|Quân cờ đam|Khách một tập|Tròn dẹt, hai râu ăng ten bằng giấy bạc|Kiêu kỳ, thật ra nhớ nhà|Luật bên tôi khác.|Nhảy qua đầu người ta để chào|lam|Dễ|
 Ô e5 biết nói|Ô cờ|Khách một tập|Tấm ô vuông có mắt, đội mũ tắm|Mệt vì bị giẫm suốt|Cho em tắm cái đã.|Trượt đi bằng bọt xà phòng|lam|Dễ|
-Hậu Dự Phòng|Hậu Trắng|Khách một tập|Như Bà Hậu nhưng phủ bụi, giọng nhỏ|Ngại, chờ bốn mươi năm|Có ai gọi tôi không?|Bước ra là rơi bụi|lam|Dễ|
-Dân làng cổ|Quân cờ cổ|Khách một tập|Tốt gỗ thô, khố vải, nón lá|Hễ thấy lạ là lạy|Thần linh!|Bước một ô là tự vỗ tay|lam|Vừa|
+Hậu Dự Phòng|Hậu Trắng|Khách một tập|Như Bà Hậu nhưng giáp xỉn, phủ bụi và mạng nhện|Ngại, chờ bốn mươi năm|Có ai gọi tôi không?|Bước ra là rơi bụi|lam|Dễ|
+Dân làng cổ|Quân cờ cổ|Khách một tập|Nông dân áo nâu, nón lá, mỗi người một mặt|Hễ thấy lạ là lạy|Thần linh!|Bước một ô là tự vỗ tay|lam|Vừa|
 Đàn voi cổ|Con vật|Khách một tập|Bốn voi gỗ có bành|Hiền, hay hoảng|(rống)|Chạy chéo thành hàng|lam|Khó|
-Nữ hoàng 1770|Người gỗ|Khách một tập|Váy phồng, tóc cao, quạt tay|Thích thắng|Đi tiếp đi, máy.|Nghiêng đầu là tóc quệt nến|lam|Khó|
-Người trốn trong máy|Người gỗ|Khách một tập|Dáng gập đôi, cây nến nhỏ|Cáu vì mất chỗ|Chỗ này có người rồi!|Chỉ thấy đôi mắt trong tối|lam|Dễ|
-Xe Cổ Cắn Khiên|Quân cờ cổ|Khách một tập|Lính ngà cổ, mắt tròn xoe, cắn mép khiên|Lo âu|(rộp rộp)|Càng lo càng cắn nhanh|lam|Vừa|
-Vua Cổ|Quân cờ cổ|Khách một tập|Vua ngà ngồi ngai, kiếm ngang đùi|Không chịu đứng dậy|Hừm.|Đi đâu cũng mang theo ghế|lam|Vừa|
-Hậu Cổ|Quân cờ cổ|Khách một tập|Hậu ngà, tay chống má|Chán đời|Lại nữa à.|Thở dài là khói bay|lam|Vừa|
+Nữ hoàng 1770|Người gỗ|Khách một tập|Váy phồng xanh, tóc trắng cao ngất, nốt ruồi, quạt tay|Thích thắng|Đi tiếp đi, máy.|Nghiêng đầu là tóc quệt nến|lam|Khó|
+Người trốn trong máy|Người gỗ|Khách một tập|Người hói gập mình trong tủ máy, nghiến răng, cây nến nhỏ|Cáu vì mất chỗ|Chỗ này có người rồi!|Chỉ thấy đôi mắt trong tối|lam|Dễ|
+Xe Cổ Cắn Khiên|Quân cờ cổ|Khách một tập|Lính ngà cổ, mắt lo âu, cắn mép khiên|Lo âu|(rộp rộp)|Càng lo càng cắn nhanh|lam|Vừa|
+Vua Cổ|Quân cờ cổ|Khách một tập|Vua ngà ngồi ngai, râu xoắn, kiếm ngang đùi|Không chịu đứng dậy|Hừm.|Đi đâu cũng mang theo ghế|lam|Vừa|
+Hậu Cổ|Quân cờ cổ|Khách một tập|Hậu ngà trùm khăn, tay chống má|Chán đời|Lại nữa à.|Thở dài là khói bay|lam|Vừa|
 """
 BC = """
 Phố chính|Ngoài trời|Đường ô vuông, hai dãy nhà hai phe, cây, sạp, cổng chào|co|Vừa|
@@ -58,7 +58,7 @@ Phòng ngủ Vua|Trong nhà|Giường cao, rèm, cửa sổ nhìn chéo ra phố
 Nhà Tũn|Trong nhà|Nhà Tốt đã có mặt ngoài; cần bếp nhỏ và giường tầng|mot|Vừa|
 Tháp Xe bên trong|Trong nhà|Cầu thang cắt lớp tám tầng, mỗi tầng một cửa|lam|Khó|
 Thư viện Đường Chéo|Trong nhà|Giá sách xếp chéo, đèn chéo, bàn nửa sáng nửa tối|lam|Vừa|BC076
-Lớp học|Trường học|Bàn ghế xếp ô vuông, bảng xanh, cửa kính|lam|Vừa|BC015
+Lớp học|Trường học|Lớp buổi tối cho người đi làm: bàn ghế xếp ô vuông, bảng xanh, cửa kính|lam|Vừa|BC015
 Sân trường|Trường học|Sân ô vuông, cột cờ, trống, cổng; tòa trường đã có|mot|Vừa|BC034
 Bưu điện|Công sở|Quầy gỗ, tường 64 ngăn thư theo tọa độ|lam|Vừa|BC207
 Phòng xử kiện|Công sở|Bục cao, bàn hai bên trắng đen, tượng cân|lam|Vừa|BC248
@@ -69,9 +69,9 @@ Cung điện 1770|Thời gian, vũ trụ|Sảnh nến, gương, thảm đỏ, b�
 Trạm vũ trụ|Thời gian, vũ trụ|Khoang tròn, tường có rãnh cài quân, cửa sổ thấy Trái Đất|lam|Khó|BBC-270
 """
 TP = """
-Tũn hóa Mã|Tũn|Thân Mã nhỏ, vẫn đội mũ chỏm|Khó
-Móp hóa Hậu|Móp|Vương miện xiên, áo choàng dài quét đất|Vừa
-Xe Lù lộn ngược|Xe Lù|Úp ngược, chậu cây chúc xuống|Dễ
+Tũn hóa Mã|Tũn|Mũ sắt đầu ngựa, đuôi, ủng móng guốc|Khó
+Móp hóa Hậu|Móp|Mặt Móp ria mép trong bộ giáp váy của Hậu, vương miện xiên|Vừa
+Xe Lù lộn ngược|Xe Lù|Trồng cây chuối, cỏ trên mũ chúc xuống|Dễ
 Bà Hậu thời cổ|Bà Hậu Sấm|Áo vải thô, vương miện gỗ bé xíu|Vừa
 Tượng Lép hóa voi|Tượng Lép|Voi xám đội mũ tượng, vòi mềm|Khó
 Tũn khổng lồ|Tũn|Phóng to bằng nhà, mũ chạm mây|Dễ
@@ -79,25 +79,25 @@ Tũn tí hon|Tũn|Bằng hạt thóc|Dễ
 Tũn màu Đen|Tũn|Đổi bảng màu sang phe Đen|Dễ
 Móp màu Trắng|Móp|Đổi bảng màu sang phe Trắng|Dễ
 Bảy bản sao Tũn|Tũn|Bảy Tũn, mỗi bản lệch một chi tiết|Dễ
-Vua Khệ giả Tũn|Vua Khệ|Vua đội mũ chỏm, ôm khiên sao|Vừa
-Tũn áo thần|Tũn|Áo lụa vàng, vòng hoa, má tô đỏ|Vừa
+Vua Khệ giả Tũn|Vua Khệ|Vua đội mũ vành sắt, ôm khiên gỗ|Vừa
+Tũn áo thần|Tũn|Áo choàng vàng, vòng hoa, hào quang|Vừa
 Xe Lù có bánh xe|Xe Lù|Bốn bánh gỗ, càng xe|Vừa
 Móp đội khăn máy|Móp|Khăn xếp, áo choàng của cỗ máy|Vừa
-Tích Tắc sơ sinh|Tích Tắc|Hai mặt đồng hồ vênh, mắt to, kim ngắn|Vừa
+Tích Tắc sơ sinh|Tích Tắc|Đồng hồ nứt dán băng cá nhân, mũ ngủ|Vừa
 Hai Vua già đi|Vua Khệ, Vua Ủ|Râu dài, lưng còng, kính|Vừa
 Vua Khệ áo tím|Vua Khệ|Mặc áo của Vua Ủ|Dễ
 Vua Ủ áo đỏ|Vua Ủ|Mặc áo của Vua Khệ|Dễ
-Quân cờ mặc đồ phi hành|Cả đội|Đế từ tính, bình khí, viền phản quang|Vừa
+Quân cờ mặc đồ phi hành|Cả đội|Mũ kính, bình khí, bảng tên|Vừa
 Tám bà Hậu áo khác màu|Bà Hậu Sấm|Tám màu áo, tám kiểu lườm|Vừa
-Móp hóa ấm trà|Móp|Ấm sứ có mắt miệng của Móp|Vừa
-Tốt hóa quạt|Bầy Tốt Đen|Quạt bàn đội mũ chỏm|Vừa
-Tốt hóa xương rồng|Bầy Tốt Đen|Xương rồng trong chậu, mặt ngơ|Dễ
+Móp hóa ấm trà|Móp|Ấm tím có mắt, mày và ria của Móp|Vừa
+Tốt hóa quạt|Bầy Tốt Đen|Mặt lính kẹt giữa lồng quạt|Vừa
+Tốt hóa xương rồng|Bầy Tốt Đen|Xương rồng trong chậu, ria mép, mặt cáu|Dễ
 Vua Khệ tóc mới|Vua Khệ|Đầu cạo một nửa, vương miện tụt|Dễ
 Tích Tắc nửa đen nửa trắng|Tích Tắc|Mặt sơn chia đôi, còn ướt|Dễ
 Vua Ủ mộng du|Vua Ủ|Mũ ngủ, tay giơ trước mặt|Dễ
-Học sinh mọc râu|Bầy Tốt Trắng|Râu dài tới đế|Dễ
+Học sinh mọc râu|Bầy Tốt Trắng|Ba lính ngồi thi tới lúc râu dài tới bụng|Dễ
 Tũn hóa Xe|Tũn|Tháp nhỏ trên đầu Tũn|Vừa
-Vua Khệ mặc quần đùi|Vua Khệ|Quần đùi chấm bi quanh thân|Dễ
+Vua Khệ mặc quần đùi|Vua Khệ|Cởi trần, bụng phệ, quần đùi chấm bi|Dễ
 Mặt đỏ bừng vì cay|Bà Hậu Sấm, Vua Ủ|Mặt đỏ, khói hai bên tai|Dễ
 Quân cờ bịt khăn|Cả phố|Ba mẫu khăn: đen, đỏ, hoa|Dễ
 Bóng ma Tốt|Tũn|Tốt trong suốt viền sáng|Dễ

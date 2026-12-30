@@ -10,7 +10,7 @@ Loạt Shorts dọc 9:16, mỗi tập 2:30 tới 2:50. Mỗi tập lấy một l
 | `bang/` | Bảng ảnh của mọi món, dùng để tìm món và kiểm bằng mắt |
 | `anh/` | Bốn ảnh xem thử |
 
-![Toàn cảnh Phố Sáu Tư](anh/01-pho-sau-tu.jpg)
+![Dàn nhân vật chính](anh/03-dan-nhan-vat.jpg)
 
 ## Kho tài sản (31/12/2026)
 
@@ -19,7 +19,7 @@ Loạt Shorts dọc 9:16, mỗi tập 2:30 tới 2:50. Mỗi tập lấy một l
 | Loại | Số món | Mã | Bảng |
 |---|---|---|---|
 | Đạo cụ | 252 | `do.js`, `do2.js`, `do3.js` | `bang/dao-cu-*.jpg` |
-| Nhân vật | 31 | `nv.js`, `nv2.js` | `bang/nhan-vat-1.jpg` |
+| Nhân vật | 31 | `nguoi.js`, `nv2.js`, vật liệu và khối chung ở `nen.js` | `bang/nhan-vat-1.jpg` |
 | Biến hình, trang phục | 36 | `nv2.js` | `bang/bien-hinh-1.jpg` |
 | Bối cảnh; trời, ánh sáng | 32; 4 kiểu mới | `canh.js`, `canh2.js` | `bang/boi-canh-*.jpg` |
 | Hiệu ứng | 128 | `hieu.js` | `bang/hieu-ung-*.jpg` |
@@ -27,6 +27,12 @@ Loạt Shorts dọc 9:16, mỗi tập 2:30 tới 2:50. Mỗi tập lấy một l
 | Khung tập, câu hỏi, đăng ký, bìa | 5 | `khung.js` | `bang/khung-tap-1.jpg` |
 | Tiếng động | 149 | `am/tieng_dong.py` | `bang/tieng-dong-pho-am.jpg` |
 | Nhạc | 13 | `am/nhac.py` | `bang/nhac-pho-am.jpg` |
+
+### Nhân vật
+
+Người lớn hình dáng cứng cáp, mỗi vai mang dấu hiệu của quân cờ mình: Tốt đội mũ tròn có núm, Xe mặc giáp tấm đai gạch và mũ hình tháp, Mã đội mũ đầu ngựa, Tượng đội mũ nhọn có rãnh chéo, Hậu mặc giáp vàng và vương miện nhiều đỉnh, Vua áo choàng lông và vương miện có chữ thập. Phe Trắng màu ngà, đỏ, bạc; phe Đen màu tím, than, đồng. Thiết kế riêng, không lấy từ bộ nhân vật của kênh khác.
+
+Gọi `tot('w', {...})`, `vua`, `hau`, `xe`, `tuong`, `ma`, `dongHo`. Tùy chọn hay dùng: `mu:0` bỏ mũ, `hoi:1` không tóc mái (khi đội mũ khác), `thuong` mặc áo dân thường, `guong:'w'` giữ mặt khi đổi phe, `dan:số` đổi mặt cho lính trong đám đông, `toc`, `rau`, `ria`, `chanT`/`chanP` đặt chân.
 
 Mọi món gọi bằng đúng tên trong Excel, ví dụ `DO['Bánh mì']()`, `HU['Kính vỡ'](.5)`, `DT['Rơi từ trên xuống'](giây)`, `CANH2['Lớp học'](scene)`.
 
@@ -64,6 +70,7 @@ node quay.mjs 1080 1920 12 khung het        # các khung của đoạn thử, c�
 
 ## Quy ước
 
+- Kênh dành cho người lớn: khi đăng chọn "Không dành cho trẻ em", không bật giới hạn 18+. Chuyện, lời thoại và câu đùa hợp người lớn; không có cảnh lớp học trẻ em (lớp trong phố là lớp buổi tối cho lính mới).
 - Giọng kể là giọng kênh trong `config/default.json`. Đoạn thử 15 giây dùng giọng khác, khi làm thật phải thu lại. Tốc độ đọc khoảng 1,3 lần là yêu cầu của chủ kênh ngày 30/12/2026 cho riêng loạt này.
 - Giọng riêng cho nhân vật và mức tốc độ cụ thể: chờ chủ kênh duyệt.
 - Đồ mượn từ `bi-video` và `bong` có mã trong Excel; đổi vật liệu cho hợp phố cờ trước khi dùng.

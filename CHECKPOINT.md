@@ -257,7 +257,8 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 ## Phố Sáu Tư: loạt Shorts hoạt hình quân cờ (2026-12-31)
 - Matrix 100 tập và thống kê 740 tài sản: `PHO_SAU_TU_100_MATRIX.xlsx`, sinh bằng `python pho-sau-tu/matrix/lam_excel.py`, kiểm bằng `tests/test_pho_sau_tu.py`. Mã tập PST001 tới PST100.
 - **Kho tài sản (31/12/2026):** 731 trên 740 món đã có, 8 món là giọng riêng cho nhân vật chờ duyệt, 1 món (dựng song song trên GitHub) đã viết nhưng chưa chạy thật vì máy tạm chưa có nơi cấp số CVW1. Gồm 252 đạo cụ, 31 nhân vật, 36 biến hình, 32 bối cảnh, 128 hiệu ứng, 149 tiếng động, 13 bài nhạc, nét mặt, động tác và khung tập. Cách gọi: `pho-sau-tu/README.md`; ảnh từng món: `pho-sau-tu/bang/`.
-- Đã kiểm: máy đo mọi món (`pho-sau-tu/matrix/qa.csv`), 0 món hỏng. Điểm nhìn do Claude tự chấm, trung bình 4,0/5; 37 món chỉ 3 điểm. **Tiếng động và nhạc chưa có người nghe.**
+- Đã kiểm: máy đo mọi món (`pho-sau-tu/matrix/qa.csv`), 0 món hỏng. Điểm nhìn do Claude tự chấm, trung bình 4,0/5; 44 món chỉ 3 điểm. **Tiếng động và nhạc chưa có người nghe.**
+- **Thiết kế lại nhân vật (31/12/2026):** chủ kênh chê bộ đầu tròn trông trẻ con, kênh dành cho người lớn. 31 nhân vật và 36 biến hình đã đổi sang người lớn mặc giáp (`nguoi.js`, `nv2.js`), thiết kế riêng, không lấy từ bộ cờ tướng. Động tác, nét mặt, đồ vật, bối cảnh, hiệu ứng đã chỉnh cho khớp và chụp lại hết bảng. Chữ của các tập 60, 61, 63 tới 69 và 78 đổi từ chuyện trường lớp trẻ em sang lớp buổi tối của người lớn.
 - Mẫu giọng: lời kể hai tốc độ (4,7 và 5,6 âm tiết mỗi giây) và 8 giọng nhân vật, đã gửi chủ kênh nghe thử. Chưa duyệt thì chưa dùng.
-- Đã làm đoạn thử 15 giây (MP4 gửi chủ kênh, không để trong repo). Chưa viết kịch bản, chưa dựng tập đầy đủ nào.
+- Đã làm đoạn thử 15 giây, bản nhân vật mới giữ nguyên tiếng bản cũ (MP4 gửi chủ kênh, không để trong repo). Chưa viết kịch bản, chưa dựng tập đầy đủ nào.
 - Chờ chủ kênh: nghe tiếng động và nhạc, duyệt 8 giọng nhân vật, chọn tốc độ đọc, cho phép làm đợt 1 (12 tập).

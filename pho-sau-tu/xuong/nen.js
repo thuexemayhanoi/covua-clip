@@ -1,18 +1,41 @@
 // Nền chung của Phố Sáu Tư: vật liệu, khối hình, mặt biểu cảm, đồ cầm tay. Hình học tự viết, không dùng lưới ngoài. Người ở nguoi.js.
 import * as THREE from 'three';
+// add nhận cả mảng lồng nhau và bỏ qua chỗ trống, để viết món nhiều mảnh cho gọn
+{const f=THREE.Object3D.prototype.add;THREE.Object3D.prototype.add=function(...a){for(const o of a.flat(9))if(o)f.call(this,o);return this}}
 export const PI=Math.PI, V=(x,y,z=0)=>new THREE.Vector3(x,y,z), L=THREE.MathUtils.lerp, C=THREE.MathUtils.clamp;
 let sd=7; export const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647}; export const seed=s=>{sd=s};
+// ---- vật liệu có vân, tính theo toạ độ gốc của lưới nên không trôi khi nhân vật cử động
+const VAN={
+ vai:['float a=sin((p.x+p.z)*260.)*sin(p.y*260.);float n=nz(p*13.),k=nz(p*5.+3.);h=a*.16*fd+n*1.5;c=.76+.40*k+.05*a*fd;r=0.;',.0035],
+ da:['float n=nz(p*24.)*.6+nz(p*61.)*.4*fd,k=nz(p*8.+1.7);h=n*1.3;c=.76+.38*k-.1*smoothstep(.62,.72,nz(p*17.));r=-.1+.32*n;',.0045],
+ thep:['float n=nz(p*12.),k=nz(p*6.+9.),x=nz(vec3(p.x*24.,p.y*170.,p.z*24.));h=n*1.2+x*.12*fd;c=.74+.42*k-.2*smoothstep(.66,.8,nz(p*21.));r=-.06+.26*nz(p*15.)+.08*x*fd;',.0045],
+ nguoi:['float n=nz(p*95.),k=nz(p*9.+2.);h=n*.25*fd;c=.93+.12*k;r=.07*n;',.0016],
+ go:['float n=nz(p*vec3(11.,1.6,11.)),g=fract(n*7.);g=smoothstep(0.,.5,g)*(1.-smoothstep(.72,1.,g));h=g*.5;c=.74+.34*g*.6+.14*nz(p*4.);r=.05*g;',.003],
+ xich:['vec2 q=vec2(atan(p.x,p.z)*13.,p.y*78.);q.x+=.5*floor(mod(q.y,2.));vec2 f=fract(q)-.5;float d=1.-smoothstep(.05,.17,abs(length(f)-.34));h=d*1.2*fd;c=mix(.55,.28+.86*d,fd);r=.1;',.006],
+ kim:['float n=nz(p*10.),k=nz(p*5.+9.),x=nz(vec3(p.x*24.,p.y*170.,p.z*24.));h=n*.5+x*.06*fd;c=.88+.2*k+.04*n;r=-.04+.12*n;',.003],
+ son:['float n=nz(p*9.),k=nz(p*4.+7.);h=n*.9;c=.84+.2*k+.06*n;r=-.05+.14*n;',.004],
+ toc:['float x=nz(vec3(p.x*120.,p.y*14.,p.z*120.));h=x*1.1*fd;c=.72+.5*x;r=.05;',.004],
+};
+const GLSL=k=>`varying vec3 vG;float h1(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float nz(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z);}
+void van(vec3 p,float fd,out float h,out float c,out float r){${VAN[k][0]}}`;
+export const ct=(k,color,o={})=>{const m=new THREE.MeshPhysicalMaterial({color,roughness:.6,metalness:0,envMapIntensity:.8,...o});m.userData.goc=1;m.customProgramCacheKey=()=>'van-'+k;m.onBeforeCompile=s=>{
+ s.vertexShader='attribute vec3 goc;varying vec3 vG;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvG=goc;');
+ s.fragmentShader=GLSL(k)+'\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat kH,kC,kR;{float w=length(fwidth(vG));van(vG,1.-smoothstep(.0015,.007,w),kH,kC,kR);}diffuseColor.rgb*=kC;').replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+kR,.05,1.);').replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+ {vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1)*faceDirection;vec3 gd=sign(dt)*(dFdx(kH)*${VAN[k][1]}*r1+dFdy(kH)*${VAN[k][1]}*r2);normal=normalize(abs(dt)*normal-gd);}`)};return m};
 const std=(color,o={})=>new THREE.MeshPhysicalMaterial({color,roughness:.5,metalness:0,envMapIntensity:.75,...o});
-const son=(c,o={})=>std(c,{roughness:.42,clearcoat:.55,clearcoatRoughness:.22,...o});   // sơn mài bóng như đồ chơi gỗ
-const kl=(c,o={})=>std(c,{metalness:1,roughness:.27,envMapIntensity:1.15,...o});
-const vai=(c,o={})=>std(c,{roughness:.85,sheen:.8,sheenRoughness:.45,sheenColor:new THREE.Color(c).lerp(new THREE.Color(0xffffff),.45),side:THREE.DoubleSide,...o});
+// màu trầm: giảm rực và hạ sáng một chút để đồ vật không giống nhựa
+const tram=(c,s=.92,l=.8)=>{const q=new THREE.Color(c),h={},K=THREE.SRGBColorSpace;q.getHSL(h,K);return q.setHSL(h.h,h.s*s,h.l*(h.l>.86?.94:h.l>.7?.88:l),K)};
+const son=(c,o={})=>o.transparent||o.map?std(tram(c),{roughness:.5,...o}):ct('son',tram(c),{roughness:.5,clearcoat:.16,clearcoatRoughness:.4,...o});
+const kl=(c,o={})=>ct('kim',tram(c,.85,.9),{metalness:1,roughness:.33,envMapIntensity:1.1,...o});
+const vai=(c,o={})=>o.map||o.transparent?std(tram(c),{roughness:.85,side:THREE.DoubleSide,...o}):ct('vai',tram(c),{roughness:.88,sheen:.5,sheenRoughness:.5,sheenColor:tram(c).lerp(new THREE.Color(0xffffff),.35),side:THREE.DoubleSide,...o});
 export const M={
- w:{than:son(0xf4e4c1),dau:son(0xf8ebd0),vien:kl(0xe6ab3c),nhan:son(0xd8382c),ao:vai(0xc9302a),gang:son(0xfff8ea),toc:son(0x7a4a2a,{roughness:.6}),may:son(0x7a4a25,{roughness:.7})},
- b:{than:son(0x4a3a68),dau:son(0x5c4a82),vien:kl(0xd08747),nhan:son(0x9a5be0),ao:vai(0x7a3fc0),gang:son(0xd9c6f2),toc:son(0x241a38,{roughness:.55}),may:son(0x1d142e,{roughness:.7})},
+ w:{than:ct('da',0xd3c4a0,{roughness:.8}),dau:ct('da',0xddcfae,{roughness:.8}),vien:kl(0xe6ab3c),nhan:son(0xb03228),ao:vai(0xc9302a),gang:son(0xfff8ea),toc:son(0x7a4a2a,{roughness:.6}),may:son(0x7a4a25,{roughness:.7})},
+ b:{than:ct('da',0x40355a,{roughness:.72}),dau:ct('da',0x51446f,{roughness:.72}),vien:kl(0xd08747),nhan:son(0x7546b0),ao:vai(0x7a3fc0),gang:son(0xd9c6f2),toc:son(0x241a38,{roughness:.55}),may:son(0x1d142e,{roughness:.7})},
  trang:son(0xffffff,{roughness:.2,clearcoat:1}),den:son(0x17110f,{roughness:.12,clearcoat:1}),nau:son(0x7b4420,{roughness:.2,clearcoat:1}),tim:son(0x5a2aa0,{roughness:.2,clearcoat:1}),
  lap:new THREE.MeshBasicMaterial({color:0xffffff}),ma:std(0xff8d80,{transparent:true,opacity:.5,roughness:.8,depthWrite:false}),mab:std(0xff7fb0,{transparent:true,opacity:.42,roughness:.8,depthWrite:false}),
  mieng:std(0x6d1420,{roughness:.6}),luoi:son(0xff7d7d),rang:son(0xffffff,{roughness:.25}),net:son(0x3a1c14,{roughness:.5}),
- go:son(0xb4763c,{roughness:.55,clearcoat:.25}),goT:son(0x7d4a24,{roughness:.6,clearcoat:.2}),la:std(0x5fae45,{roughness:.7}),la2:std(0x7cc957,{roughness:.7}),hong:son(0xff7fa5),vang:son(0xffcf3f),do:son(0xe2402f),
+ go:ct('go',0x9a6a3c,{roughness:.66,clearcoat:.1}),goT:ct('go',0x5e3a20,{roughness:.7}),la:std(0x5fae45,{roughness:.7}),la2:std(0x7cc957,{roughness:.7}),hong:son(0xff7fa5),vang:son(0xffcf3f),do:son(0xe2402f),
  giay:std(0xfffbf0,{roughness:.8}),nuoc:son(0x5cc8ff,{roughness:.08,clearcoat:1}),bong:std(0xffffff,{roughness:1,envMapIntensity:.9,emissive:0xbcd8ff,emissiveIntensity:.2}),su:son(0xfdfdfb,{roughness:.15,clearcoat:1}),tra:son(0x9a5a1e,{roughness:.1}),xanh:son(0x2f8f86),lam:son(0x2f86dc),thep:kl(0xc9d2dc),kinh:std(0xcfe9ff,{transparent:true,opacity:.22,roughness:.05,clearcoat:1,depthWrite:false}),
  sang:new THREE.MeshStandardMaterial({color:0xffe3a0,emissive:0xffc45a,emissiveIntensity:2.2}),khoi:std(0xffffff,{transparent:true,opacity:.28,roughness:1,depthWrite:false}),
 };
@@ -42,8 +65,8 @@ export const PHANG=c=>(u,v,l=0)=>({p:V(c[0]+u,c[1]+v,c[2]+l),n:V(0,0,1)});
 const huong=(o,n)=>{o.quaternion.setFromUnitVectors(V(0,0,1),n);return o};
 function dai(S,w,tren,duoi,l,m,nx=26,ny=10){const g=new THREE.BufferGeometry(),p=[],n=[],id=[];for(let i=0;i<=nx;i++)for(let j=0;j<=ny;j++){const x=w*(2*i/nx-1),t=j/ny,q=S(x,L(tren(x),duoi(x),t),l);p.push(...q.p);n.push(...q.n)}
  for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const a=i*(ny+1)+j,b=a+ny+1;id.push(a,a+1,b,b,a+1,b+1)}g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));g.setIndex(id);const o=mk(g,m);o.castShadow=false;return o}
-export function mat(g,S,o){ // o: k(cỡ) dx dy w h nhin[x,y] mi[tren,nghieng] may[nghieng,cao,cong] mieng[kieu,rong,cao,y] da phe
- const k=o.k||1,phe=o.phe||'w',P=M[phe],dx=o.dx*k,dy=(o.dy||0)*k,w=o.w*k,h=o.h*k,[nx,ny]=o.nhin||[0,0];
+export function mat(g,S,o){if(!o.ng&&!o.mi)o={...o,mi:[.24,.06]}; // o: k(cỡ) dx dy w h nhin[x,y] mi[tren,nghieng] may[nghieng,cao,cong] mieng[kieu,rong,cao,y] da phe
+ const k=o.k||1,phe=o.phe||'w',P=M[phe],dx=o.dx*k,dy=(o.dy||0)*k,w=o.w*k*(o.ng?1:.84),h=o.h*k*(o.ng?1:.74),[nx,ny]=o.nhin||[0,0];
  for(const s of o.anMat?[]:[-1,1]){const kM=o.mat||((Array.isArray(o.mi?.[0])?o.mi[s<0?0:1]:o.mi)?.[0]>=.95?'nham':''),q=S(s*dx,dy,-.01*k),e=huong(new THREE.Group(),q.n);e.position.copy(q.p);const d=w*.42;
   if(kM!=='cuoi')e.add(cau(M.trang,[0,0,0],1,[w,h,d],34));if(kM==='nham'||kM==='cuoi'){if(kM==='nham')e.add(cau(o.da||P.dau,[0,0,-.004*k],1,[w*1.08,h*1.08,d*1.25],34));const u=kM==='nham'?-1:1,z=kM==='nham'?d*1.25:.03*k;e.add(ong([-1,-.5,0,.5,1].map(i=>[i*w*.82,u*h*.42*(1-i*i)-u*h*.12,z*Math.sqrt(Math.max(.05,1-(i*.72)**2))]),.017*k,o.net||(kM==='nham'?P.may:M.net),18,8))}
   const px=nx*w*.36-s*w*.08,py=ny*h*.36,pw=w*(o.dong||.62),z=d*Math.sqrt(Math.max(0,1-(px/w)**2-(py/h)**2)),nn=V(px/w/w,py/h/h,z/d/d).normalize();
@@ -53,8 +76,8 @@ export function mat(g,S,o){ // o: k(cỡ) dx dy w h nhin[x,y] mi[tren,nghieng] m
   if(o.ng&&!kM){const u=C(mi?.[0]??0,.0,.94),y=h*1.1*Math.cos(u*PI),r=Math.sqrt(Math.max(.02,1-(y/h/1.1)**2)),ng=(mi?.[1]||0)*s;e.add(vuot([-1,-.5,0,.5,1].map(i=>{const x=i*r*w*1.08,yy=y+(u<.1?-h*.9*i*i*.9:0)+i*r*w*ng*.9;return[x,yy-.002*k,d*1.36*Math.sqrt(Math.max(.03,1-(x/w/1.12)**2-(yy/h/1.12)**2))]}),[.006,.012,.013,.012,.006].map(q=>q*k*(o.ng.ke||1)),o.ng.vien||M.net,{n:14,k:6}))}
   if(o.ng?.bong)e.add(vuot([-1,0,1].map(i=>[i*w*.95,-h*(1.12-.35*i*i),d*.55*(1-.5*i*i)]),[.006,.017,.006].map(q=>q*k*o.ng.bong),o.da,{n:10,k:6}));
   g.add(e);
-  if(o.may){const [ng,cao,cg=.03]=Array.isArray(o.may[0])?o.may[s<0?0:1]:o.may,b=[-1,0,1].map(i=>{const x=s*dx+i*w*1.05,y=dy+h+(cao+(o.ng?.022:0))*k+(1-i*i)*cg*k+i*s*ng*k*(o.ng?.8:1);return S(x,y,.035*k).p});if(o.ng){const q=s<0?[b[2],b[1],b[0]]:b,e=o.ng.day||1;g.add(vuot(q,[.022,.046,.04,.008].map(r=>r*k*e),o.ng.may||P.may,{n:14,k:8,det:.55}))}else{g.add(ong(b,.026*k,P.may,14,8));for(const c of[b[0],b[2]])g.add(cau(P.may,c,.026*k,null,10))}}
-  if(o.ma!==0){const u=s*(dx+w*.72),v=dy-h*1.12,r=(o.ma||.075)*k;g.add(Object.assign(dai((a,b,l)=>S(u+a,v+b,l),r,x=>r*.68*Math.sqrt(Math.max(0,1-(x/r)**2)),x=>-r*.68*Math.sqrt(Math.max(0,1-(x/r)**2)),.006*k,phe==='w'?M.ma:M.mab,16,6),{receiveShadow:false}))}}
+  if(o.may){const [ng,cao,cg=.03]=Array.isArray(o.may[0])?o.may[s<0?0:1]:o.may,yy=[-1,0,1].map(i=>dy+h+(cao+(o.ng?.022:0))*k+(1-i*i)*cg*k+i*s*ng*k*(o.ng?.8:1)),ha=o.ng?.tran?Math.max(0,Math.max(...yy)-o.ng.tran):0,b=[-1,0,1].map((i,q)=>S(s*dx+i*w*1.05,yy[q]-ha,.035*k).p);{const q=s<0?[b[2],b[1],b[0]]:b,e=o.ng?.day||.72;g.add(vuot(q,[.022,.046,.04,.008].map(r=>r*k*e),o.ng?.may||P.may,{n:14,k:8,det:.55}))}}
+  if(o.hong){const u=s*(dx+w*.72),v=dy-h*1.12,r=(o.ma||.075)*k;g.add(Object.assign(dai((a,b,l)=>S(u+a,v+b,l),r,x=>r*.68*Math.sqrt(Math.max(0,1-(x/r)**2)),x=>-r*.68*Math.sqrt(Math.max(0,1-(x/r)**2)),.006*k,phe==='w'?M.ma:M.mab,16,6),{receiveShadow:false}))}}
  const [ki,mw,mh,my]=o.mieng||['cuoi',.1,.05,-.16],W=mw*k,H=mh*k,Y=my*k,T=(a,b,l)=>S(a,Y+b,l),tb=(f,r=.017)=>{const p=[];for(let i=0;i<=24;i++){const x=W*(i/12-1);p.push(T(x,f(x/W),.012*k).p)}if(o.ng){g.add(vuot([p[0],p[6],p[12],p[18],p[24]],[.004,.0095,.0105,.0095,.004].map(q=>q*k*(r/.017)),o.net||M.net,{n:20,k:7}));if(r>.012)g.add(vuot([6,12,18].map(i=>T(W*(i/12-1)*.9,f((i/12-1)*.9)-.021,.004*k).p),[.004,.012,.004].map(q=>q*k),o.moi||P.may,{n:10,k:7}));return}g.add(ong(p,r*k,o.net||M.net,20,8));for(const c of[p[0],p[24]])g.add(cau(o.net||M.net,c,r*k,null,8))};
  if(ki==='cuoi')tb(x=>H*(x*x-1));if(ki==='bum')tb(x=>-H*(x*x-1));if(ki==='meo')tb(x=>H*.4*Math.sin(x*6.2));if(ki==='lech')tb(x=>H*(x*.9+x*x-.8));
  if(ki==='ha'){const tr=x=>H*.12*(1-(x/W)**2)*-1,du=x=>-H*1.15*Math.sqrt(Math.max(0,1-(x/W)**2))-.001;g.add(dai(T,W*1.09,x=>tr(x)+H*.1,x=>-H*1.27*Math.sqrt(Math.max(0,1-(x/W/1.09)**2)),.004*k,o.moi||P.may));g.add(dai(T,W,tr,du,.011*k,M.mieng));
@@ -75,16 +98,6 @@ export function gayDen(){const g=new THREE.Group();g.add(ong([[0,0,0],[0,.8,0],[
 export function kiemGo(){const g=new THREE.Group();g.add(hop(.075,.62,.035,M.go,[0,.42,0],null,.014),hop(.26,.055,.06,M.goT,[0,.1,0],null,.014),hop(.045,.16,.045,M.goT,[0,0,0],null,.012));g.add(mk(new THREE.ConeGeometry(.053,.1,4),M.go,[0,.77,0],[0,PI/4,0],[1,1,.45]));return g}
 export function chenTra(k=1){const g=new THREE.Group();g.add(tron([[0,0],[.06,0],[.065,.012],[.05,.02],[.09,.05],[.115,.12],[.12,.16],[.108,.16],[.1,.11],[0,.1]],M.su,40,40,.3));g.add(mk(new THREE.CircleGeometry(.106,32),M.tra,[0,.135,0],[-PI/2,0,0]));g.add(vong(M.xanh,.152,.119,.006));g.add(mk(new THREE.TorusGeometry(.042,.012,8,20),M.su,[.135,.09,0]));g.add(tron([[0,-.01],[.12,-.005],[.17,.015],[.165,.02],[0,.005]],M.su,40,20,.2));for(let i=0;i<3;i++){const q=[];for(let j=0;j<=8;j++)q.push([(i-1)*.045+.03*Math.sin(j*.9+i*2),.17+j*.045,0]);g.add(Object.assign(ong(q,.012,M.khoi,20,6),{castShadow:false}))}g.scale.setScalar(k);return g}
 export function thuoc(){const g=new THREE.Group();g.add(hop(.085,.95,.03,M.vang,[0,.38,0],null,.01));for(let i=0;i<17;i++)g.add(mk(new THREE.BoxGeometry(i%4?.022:.04,.007,.004),M.den,[.03-(i%4?0:.008),.0+i*.052,.017]));return g}
-// ---- TÍCH TẮC (đồng hồ cờ)
-export function dongHo(o={}){const g=new THREE.Group();const G=M.go;g.add(hop(1.25,.8,.42,G,[0,.62,0],null,.06));if(o.hai)for(const s of[-1,1])g.add(hop(.626,.802,.436,s<0?M.trang:M.den,[s*.314,.62,0],null,.05));g.add(hop(1.36,.1,.52,M.goT,[0,.19,0],null,.035),hop(1.34,.075,.5,M.goT,[0,1.03,0],null,.03));for(const s of[-1,1]){g.add(tron([[0,0],[.1,0],[.115,.04],[.08,.1],[.06,.15],[0,.15]],M.w.vien,30,24,.2).translateX(s*.45));
-  const e=new THREE.Group();e.position.set(s*.3,.7,.21);e.add(mk(new THREE.CylinderGeometry(.262,.262,.05,48),M.w.vien,null,[PI/2,0,0]));e.add(mk(new THREE.CylinderGeometry(.232,.232,.055,48),M.su,[0,0,.004],[PI/2,0,0]));for(let i=0;i<12;i++){const a=i/12*2*PI;e.add(mk(new THREE.BoxGeometry(.012,i%3?.024:.042,.006),M.den,[Math.sin(a)*.198,Math.cos(a)*.198,.034],[0,0,-a]))}
-  if(o.nut)e.add(ong([[-.16,.14,.05],[-.04,.05,.05],[.02,.1,.05],[.13,-.02,.05]],.007,M.den,14,5));const[nx,ny]=o.nhin||[0,0],px=nx*.09-s*.02,py=ny*.09;e.add(cau(M.nau,[px,py,.03],.105,[1,1.06,.2],28),cau(M.den,[px,py,.042],.075,[1,1.06,.22],24),cau(M.lap,[px+.034,py+.045,.06],.026,[1,1,.3],12),cau(M.lap,[px-.03,py-.038,.058],.013,[1,1,.3],10));
-  // kim đồng hồ làm lông mi
-  const kim=(a,l,w)=>{const h=hop(w,l,.012,M.do,[Math.sin(a)*(l/2+.1),Math.cos(a)*(l/2+.1),.05],[0,0,-a],.004);e.add(h)};kim(s*.5+(o.kim||0),.1,.018);kim(s*1.05,.075,.02);g.add(e);
-  g.add(ong([[s*.3-.13,1.005+(o.may?o.may*s*-1:0),.24],[s*.3,1.03,.25],[s*.3+.13,1.005+(o.may?o.may*s:0),.24]].map(q=>[q[0],q[1]-.03,q[2]]),.022,M.goT));
-  g.add(mk(new THREE.CylinderGeometry(.03,.03,.14,16),M.thep,[s*.33,1.11+(s>0?.03:0),0]),mk(new THREE.CylinderGeometry(.12,.13,.05,32),s>0?M.do:M.b.nhan,[s*.33,1.15+(s>0?.06:0),0]))}
- g.add(mk(sao(.05,.022,.01),M.w.vien,[0,.93,.215]));mat(g,PHANG([0,.42,o.hai?.226:.212]),{phe:'w',anMat:1,dx:0,w:.1,h:.1,ma:0,mieng:o.mieng||['ha',.13,.095,.02],moi:M.goT});for(const s of[-1,1])g.add(cau(M.ma,[s*.42,.4,.21],.06,[1.2,.75,.1],16));
- tay(g,'w',[.62,.62,.05],o.trai||[.9,.82,.25],{r:.05,cong:o.congT||[.12,-.1,0],xoay:o.xT||[0,0,-.3]});tay(g,'w',[-.62,.62,.05],o.phai||[-.88,.36,.25],{r:.05,cong:o.congP||[-.12,.0,0],xoay:o.xP||[.3,0,.4]});return g}
 export function gio(){const g=new THREE.Group();g.add(tron([[0,0],[.15,0],[.17,.02],[.2,.2],[.21,.22],[.19,.23],[0,.2]],M.go,30,24,.2),vong(M.goT,.21,.2,.02,30),vong(M.goT,.11,.187,.012,30));g.add(ong([[-.19,.2,0],[-.12,.4,0],[.12,.4,0],[.19,.2,0]],.018,M.goT,18,8));for(const[x,z,m,k]of[[-.08,.03,M.la,.085],[.07,.06,M.do,.07],[.03,-.07,M.vang,.075],[-.1,-.07,M.la2,.07],[.11,-.03,M.la,.06]])g.add(cau(m,[x,.24,z],k,null,14));return g}
 export const giot=(k=1)=>{const o=tron([[0,0],[.05,.015],[.07,.06],[.045,.12],[.012,.19],[0,.2]],M.nuoc,20,18,.5);o.scale.setScalar(k);const g=new THREE.Group();g.add(o);return g};
 export {doi,std,son,kl,vai,choang,sao,cung};
