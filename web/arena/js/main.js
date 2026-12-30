@@ -199,7 +199,7 @@ function canCanh(t, chinh) {
   const chanMay = (id, ch) => {
     const q = ch.object.position.clone().sub(tam).setY(0), truoc = q.dot(D), lech = q.clone().addScaledVector(D, -truoc).length();
     const gan = S.view.giap && ch.object.position.distanceTo(cam.position) < Math.max(S.chars[f.a].object.position.distanceTo(cam.position), S.chars[f.v].object.position.distanceTo(cam.position)) + 0.25 && lech < 3.2;   // bản 2: quân ngoài cuộc không chắn hai quân đang đánh
-    return gan || (truoc > 0.25 && lech < 2.6);
+    return gan || (truoc > 0.25 && lech < 2.6) || (C.on && lech < 1.8 && truoc > -3.4);   // Short: cũng không vẽ quân đứng ngay sau lưng hai quân đang đánh, dính vào nhau thành một khối (QL04, Vua đen sau Hậu)
   };
   const ngoai = () => Object.entries(S.chars).filter(([id, ch]) => ch.object.visible && id !== f.a && id !== f.v);
   let co = null;   // C.on (chỉ Short): chốt một lần cho cả cửa sổ quân nào không vẽ, để không quân nào chớp hiện chớp mất giữa cảnh
