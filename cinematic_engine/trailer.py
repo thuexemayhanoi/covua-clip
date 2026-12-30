@@ -193,8 +193,9 @@ def speak(sp: dict, src: dict, work: Path) -> list[dict]:
         vo = voices(sp, work, bo); tl = timeline(sp, vo, src)
         if not TOTAL[0] <= tl["seconds"] <= TOTAL[1]:
             raise SystemExit(f"dài {tl['seconds']:.1f} giây, cần {TOTAL[0]:.0f}-{TOTAL[1]:.0f}")
-        wav = sound(sp, vo, tl, src, work)
-        nghe = A.run_asr(wav, [{"id": x["id"], "t0": max(0, x["t"] - 0.1), "t1": min(tl["seconds"], x["t"] + x["seconds"] + 0.15)} for x in vo], work / "asr")["lines"]
+        nen = work / "nghe.m4a"                    # nghe đúng thứ tiếng sẽ nằm trong tệp giao, không phải bản WAV
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(sound(sp, vo, tl, src, work)), *intro.AUDIO, "-t", f"{tl['seconds']:.4f}", str(nen)], check=True)
+        nghe = A.run_asr(nen, [{"id": x["id"], "t0": max(0, x["t"] - 0.1), "t1": min(tl["seconds"], x["t"] + x["seconds"] + 0.15)} for x in vo], work / "asr")["lines"]
         hong = [(x, h["text"]) for x, h in zip(vo, nghe) if A.accuracy(x["text"], h["text"]) < SH.MATCH_MIN or SH.lost_facts(x["text"], h["text"])]
         print(f"{sp['code']} {tl['seconds']:.1f} giây, nghe sai trên bản trộn:", [(x["id"], t) for x, t in hong], flush=True)
         if not hong:
@@ -224,9 +225,9 @@ def chunks(text: str, t0: float, dur: float) -> list[dict]:
     while j:
         cat.append((best[j][1], j)); j = best[j][1]
     nang = lambda q: len(q) + 5 * q.count(",") + 7 * sum(q.count(x) for x in ".!?")
-    tong, t, out = nang(text), t0, []
+    tong, t, out = sum(nang(" ".join(w[i:j])) + 4 for i, j in cat), t0, []      # mỗi dòng thêm một chút để dòng ngắn không vụt qua
     for i, j in reversed(cat):
-        q = " ".join(w[i:j]); e = t + dur * nang(q + " ") / tong
+        q = " ".join(w[i:j]); e = t + dur * (nang(q) + 4) / tong
         out.append({"t0": round(t, 3), "t1": round(min(e, t0 + dur), 3), "text": q}); t = min(e, t0 + dur)
     return out
 
