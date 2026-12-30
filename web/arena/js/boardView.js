@@ -44,10 +44,10 @@ function vetDam() {
   const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false }));
   m.visible = false; m.frustumCulled = false; m.renderOrder = 9; return m;
 }
-// bóng tiếp xúc: đĩa tối mờ dần ngay dưới đế, để quân đứng hẳn trên bàn
-function bongDe() {
+// bóng tiếp xúc: đĩa tối mờ dần ngay dưới đế, để quân đứng hẳn trên bàn. sang: quầng kem cho quân đen ở Short, tách khỏi nền gỗ
+function bongDe(sang = false) {
   const c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d'), gr = g.createRadialGradient(48, 48, 20, 48, 48, 48);
-  gr.addColorStop(0, 'rgba(0,0,0,0.85)'); gr.addColorStop(0.45, 'rgba(0,0,0,0.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 96, 96);
+  gr.addColorStop(0, sang ? 'rgba(255,236,196,0.95)' : 'rgba(0,0,0,0.85)'); gr.addColorStop(0.45, sang ? 'rgba(255,232,186,0.62)' : 'rgba(0,0,0,0.5)'); gr.addColorStop(1, sang ? 'rgba(255,232,186,0)' : 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 96, 96);
   return new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, toneMapped: false, fog: false });
 }
 
@@ -92,6 +92,7 @@ function thepMoi(ch) {
 }
 
 const VIEN_DANH = new THREE.Color(1.7, 1.25, 0.35), VIEN_TRUNG = new THREE.Color(1.6, 0.34, 0.12);
+const CO_RO = { p: 1.36, n: 1.24, b: 1.18, r: 1.1, q: 1.08, k: 1.08 };   // Short: Tốt, Mã, Tượng to thêm để nhận ra ở cỡ điện thoại
 const CO_BAN = { p: 1.2, n: 1.08, b: 1.08, r: 1.06, q: 1.06, k: 1.06 };
 export class BoardView {
   constructor(ep, chars, scene, fx, opts = {}) {
@@ -104,7 +105,7 @@ export class BoardView {
       // Đứng yên thì cả hai phe quay mặt về người xem, Mã đứng nghiêng quay vào giữa bàn, để nhìn nhỏ vẫn nhận ra quân;
       // tính theo cột xuất phát nên cả ván không đổi bên.
       // Quân trên bàn đấu to hơn trong mở màn một chút, Tốt nhiều nhất, để ở cỡ điện thoại vẫn nhận ra (QA WCL053).
-      if (this.thep) ch.holder.scale.setScalar(CO_BAN[p.type]);
+      if (this.thep) ch.holder.scale.setScalar((opts.ro ? CO_RO : CO_BAN)[p.type]);
       if (this.thep && opts.chien === 2) thepMoi(ch);
       ch.xoay = (p.color === 'w' ? Math.PI : 0) + (p.type === 'n' ? (cot > 3 ? -1 : 1) * 1.35 : 0.28);
     }
@@ -134,7 +135,8 @@ export class BoardView {
         this.vong.renderOrder = 5; scene.add(this.vong);
       }
       const de = new THREE.PlaneGeometry(1.24, 1.24).rotateX(-Math.PI / 2), mau = bongDe();
-      for (const ch of Object.values(chars)) { ch.bong = new THREE.Mesh(de, mau.clone()); ch.bong.renderOrder = 6; ch.bong.visible = false; scene.add(ch.bong); }
+      const mauSang = opts.ro ? bongDe(true) : null;
+      for (const ch of Object.values(chars)) { ch.bong = new THREE.Mesh(de, (opts.ro && ch.color === 'b' ? mauSang : mau).clone()); ch.bong.renderOrder = 6; ch.bong.visible = false; scene.add(ch.bong); }
       // đèn rọi cặp đang đánh, phần còn lại của bàn dịu xuống
       this.canhNen = scene; this.nenEnv = scene.environmentIntensity; this.dens = []; scene.traverse((o) => { if (o.isLight) this.dens.push([o, o.intensity]); });
       this.roi = new THREE.SpotLight(0xfff0d6, 0, 0, 0.17, 0.75, 0); scene.add(this.roi, this.roi.target);

@@ -32,10 +32,12 @@ NAMES = {"hook": "mồi: cận cảnh đòn quyết định", "clash": "intro ng
 
 
 def picks(tl: dict) -> list[tuple[str, float]]:
-    """Luật lấy khung: giữa mỗi đoạn; sáu mốc cách đều; mỗi cận cảnh ba khung (0,6, 1,1 và 1,7 giây); hai khung cỡ điện thoại."""
+    """Luật lấy khung: giữa mỗi đoạn; sáu mốc cách đều; mỗi cận cảnh ba khung quanh lúc trúng đòn (trước 0,36, sau 0,14 và 0,74 giây; nước đi dài thì đếm từ đầu nước đi là chưa tới cú đánh); hai khung cỡ điện thoại."""
     t = tl["seconds"]
     out = [("section", (a + b) / 2) for a, b in sorted(tl["sections"].values())] + [("even", t * (i + 0.5) / 6) for i in range(6)]
-    out += [("impact", c[2] + d) for c in tl["cua"][:2] for d in (0.6, 1.1, 1.7)]
+    for c in tl["cua"][:2]:
+        don = [x for x in tl.get("impact", {}).values() if c[0] < x < c[1]]
+        out += [("impact", don[0] + d) for d in (-0.36, 0.14, 0.74)] if don else [("impact", c[2] + d) for d in (0.6, 1.1, 1.7)]
     return [(k, min(x, t - 0.1)) for k, x in out + [("phone", t * 0.2), ("phone", t * 0.65)]]
 
 

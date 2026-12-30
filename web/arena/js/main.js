@@ -45,7 +45,7 @@ window.setup = async function (ep) {
   const thep = ep.boardView?.set === 'steel';
   const env = thep ? buildSteelStage(scene, renderer) : buildEnvironment(scene, renderer, ep.env || 'colosseum', { ...(ep.tune || {}), boardStage: !!ep.boardView });
   renderer.toneMappingExposure = ep.exposure || env.def.exposure;
-  const board = buildBoard(thep ? 'steel' : ep.boardView ? 'view' : 'marble', (thep && ep.boardView.vien) || 0.5);
+  const board = buildBoard(thep ? 'steel' : ep.boardView ? 'view' : 'marble', (thep && ep.boardView.vien) || 0.5, !!ep.boardView?.ro);
   scene.add(board.group);
   const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 6000);
   const director = new CameraDirector(camera, W / H);
@@ -107,7 +107,7 @@ function datMayVua(f, cam, C, t, k) {
     const tI = choreo.actions[f.a].find((a) => a.kind === 'attack' && a.t0 === f.t0).tImpact;
     const mau = (S.view.giap ? [0, 0.1, 0.2, 0.5] : [0, 0.1, 0.18, 0.28]).map((d) => { choreo.apply(tI + d); view.frame(camera, tI + d, choreo); return [diemThan(f.a), diemThan(f.v)]; });
     // C.on (chỉ Short): nhịp lấy đà trước cú đánh cũng phải nằm trọn trong khung
-    const da = C.on ? [-0.55, -0.4, -0.25, -0.12].flatMap((d) => { choreo.apply(tI + d); view.frame(camera, tI + d, choreo); return [[diemThan(f.a), diemThan(f.v)]]; }) : [];
+    const da = C.on ? [-0.85, -0.7, -0.55, -0.4, -0.25, -0.12].flatMap((d) => { choreo.apply(tI + d); view.frame(camera, tI + d, choreo); return [[diemThan(f.a), diemThan(f.v)]]; }) : [];
     choreo.apply(t); view.frame(camera, t, choreo);
     const moi = [...mau, ...da].flat(2), hop = new THREE.Box3().setFromPoints(moi), giua = hop.getCenter(new THREE.Vector3());
     const tg = Math.tan(cam.fov * Math.PI / 360), le = 0.95, q = new THREE.Vector3();
@@ -132,24 +132,37 @@ function datMayVua(f, cam, C, t, k) {
       const c = (S.view.giap ? 2.8 : 1.4) * che + 0.11 * xa + 0.001 * Math.abs(g);
       if (!tot || c < tot.c) tot = { c, che, xa, g, cao, h: h.clone(), nhin: nhin.clone() };
     }
-    // C.on: cùng hướng nhìn đó, thêm một khung chặt hơn chỉ ôm hai quân lúc trúng đòn; máy áp vào khung này đúng nhịp va chạm
+    // C.on: cùng hướng nhìn đó, năm khung nối nhau. rong: từ lúc quân lao tới; gan: vung đòn; cham: áp sát lúc trúng đòn; sat: nới ra theo quân thua ngã;
+    // sau: chỉ còn quân thắng. Mép trên chừa chỗ cho hộp phụ đề và dải tối (QL04: phụ đề cắt đầu Xe, máy áp sớm cắt quân đang ngã).
     if (C.on) {
-      const sat = mau.flat(2), nhin = tot.nhin.clone(), px = new THREE.Vector3(), py = new THREE.Vector3(); let xa = tot.xa;
-      for (let l = 0; l < 7; l++) {
-        cam.position.copy(nhin).addScaledVector(tot.h, xa); cam.lookAt(nhin); cam.updateMatrixWorld(true);
-        const b = [9, -9, 9, -9]; for (const p of sat) { q.copy(p).applyMatrix4(cam.matrixWorldInverse); const x = q.x / (-q.z * tg * cam.aspect), y = q.y / (-q.z * tg); b[0] = Math.min(b[0], x); b[1] = Math.max(b[1], x); b[2] = Math.min(b[2], y); b[3] = Math.max(b[3], y); }
-        px.setFromMatrixColumn(cam.matrixWorld, 0); py.setFromMatrixColumn(cam.matrixWorld, 1);
-        nhin.addScaledVector(px, (b[0] + b[1]) / 2 * xa * tg * cam.aspect).addScaledVector(py, (b[2] + b[3]) / 2 * xa * tg);
-        xa *= Math.max((b[1] - b[0]) / 2, (b[3] - b[2]) / 2) / 0.95;
+      const TREN = 0.84, DUOI = -0.95, NGANG = 0.95, vM = S.chars[f.v].materials.primary;
+      const om = (diem, nhin0, xa0) => {
+        const nhin = nhin0.clone(), px = new THREE.Vector3(), py = new THREE.Vector3(); let xa = xa0;
+        for (let l = 0; l < 9; l++) {
+          cam.position.copy(nhin).addScaledVector(tot.h, xa); cam.lookAt(nhin); cam.updateMatrixWorld(true);
+          const b = [9, -9, 9, -9]; for (const p of diem) { q.copy(p).applyMatrix4(cam.matrixWorldInverse); const x = q.x / (-q.z * tg * cam.aspect), y = q.y / (-q.z * tg); b[0] = Math.min(b[0], x); b[1] = Math.max(b[1], x); b[2] = Math.min(b[2], y); b[3] = Math.max(b[3], y); }
+          px.setFromMatrixColumn(cam.matrixWorld, 0); py.setFromMatrixColumn(cam.matrixWorld, 1);
+          const ti = Math.max((b[1] - b[0]) / 2 / NGANG, (b[3] - b[2]) / (TREN - DUOI));
+          nhin.addScaledVector(px, (b[0] + b[1]) / 2 * xa * tg * cam.aspect).addScaledVector(py, ((b[2] + b[3]) / 2 - (TREN + DUOI) / 2 * ti) * xa * tg); xa *= ti;
+        }
+        return { nhin, xa };
+      };
+      const nga = [], thang = []; let tan = 0;
+      for (let d = 0.3; d <= 1.9; d += 0.2) {
+        choreo.apply(tI + d); view.frame(camera, tI + d, choreo); const con = S.chars[f.v].object.visible && vM.opacity > 0.3;
+        if (con) { tan = d; if (d < 0.9) nga.push(...diemThan(f.a), ...diemThan(f.v)); }
+        if (d > 0.8) thang.push(...diemThan(f.a));
       }
-      tot.sat = { nhin, xa: Math.min(xa, tot.xa), tI };
+      choreo.apply(t); view.frame(camera, t, choreo);
+      const rong = om(moi, tot.nhin, tot.xa), sat = om([...mau.flat(2), ...nga], tot.nhin, tot.xa), sau = om(thang, sat.nhin, sat.xa);
+      const cham = om(mau.slice(0, 3).flat(2), tot.nhin, tot.xa), gan = om([...da.slice(3), mau[0]].flat(2), tot.nhin, tot.xa); Object.assign(tot, rong); tot.cham = cham; tot.gan = gan; tot.sat = { ...sat, tI }; tot.sau = { nhin: sau.nhin, xa: Math.max(sau.xa, sat.xa * 0.66), t0: tI + Math.max(0.5, tan) };
     }
     nho.set(f, tot);
   }
   const m = nho.get(f); S.mayVuaCuoi = { g: m.g, cao: m.cao, xa: +m.xa.toFixed(2), che: +m.che.toFixed(3) };
   if (m.sat) {
-    const x = clamp((t - m.sat.tI + 0.22) / 0.3), u = x * x * (3 - 2 * x), nhin = m.nhin.clone().lerp(m.sat.nhin, u);
-    cam.position.copy(nhin).addScaledVector(m.h, m.xa + (m.sat.xa - m.xa) * u); cam.lookAt(nhin); cam.updateMatrixWorld(true);
+    const em = (x) => x * x * (3 - 2 * x), u = em(clamp((t - m.sat.tI + 0.17) / 0.19)), w = em(clamp((t - m.sau.t0) / 0.9)), v = em(clamp((t - m.sat.tI - 0.14) / 0.3)), g = em(clamp((t - m.sat.tI + 0.7) / 0.32)), nhin = m.nhin.clone().lerp(m.gan.nhin, g).lerp(m.cham.nhin, u).lerp(m.sat.nhin, v).lerp(m.sau.nhin, w);
+    cam.position.copy(nhin).addScaledVector(m.h, (((m.xa + (m.gan.xa - m.xa) * g) * (1 - u) + m.cham.xa * u) * (1 - v) + m.sat.xa * v) * (1 - w) + m.sau.xa * w); cam.lookAt(nhin); cam.updateMatrixWorld(true);
     return nhin;
   }
   cam.position.copy(m.nhin).addScaledVector(m.h, m.xa * (1.06 - 0.06 * k)); cam.lookAt(m.nhin); cam.updateMatrixWorld(true);
@@ -166,12 +179,6 @@ function datMayChanDung(id, cam, k) {
   cam.position.set(p.x + Math.sin(g) * Math.cos(cao) * xa, p.y + h * 0.5 + Math.sin(cao) * xa, p.z + Math.cos(g) * Math.cos(cao) * xa); cam.lookAt(p.x, p.y + h * 0.5, p.z); cam.updateMatrixWorld(true);
   return tam;
 }
-// C.on (chỉ Short): sau cú đánh máy tiến êm về phía quân thắng, để nửa sau của cảnh không còn là bàn trống
-function tienGan(f, cam, tam, t) {
-  const tI = S.choreo.actions[f.a].find((a) => a.kind === 'attack' && a.t0 === f.t0).tImpact, x = clamp((t - tI - 0.45) / 1.1), u = x * x * (3 - 2 * x); if (!u) return;
-  const p = S.chars[f.a].object.position, dich = new THREE.Vector3(p.x, p.y + (S.chars[f.a].height ?? 1.1) * 0.5, p.z), h = cam.position.clone().sub(tam), xa = h.length();
-  tam.lerp(dich, 0.8 * u); cam.position.copy(tam).addScaledVector(h.normalize(), xa * (1 - 0.34 * u)); cam.lookAt(tam); cam.updateMatrixWorld(true);
-}
 function canCanh(t, chinh) {
   const { ep, W, H, renderer, scene, choreo, board } = S, C = ep.canCanh, c = (S.ghep ||= Object.assign(document.createElement('canvas'), { width: W, height: H + C.h })), g = c.getContext('2d');
   g.drawImage(chinh, 0, 0); g.fillStyle = '#000'; g.fillRect(0, H, W, C.h);
@@ -186,7 +193,6 @@ function canCanh(t, chinh) {
   const huong = ngang.clone().multiplyScalar(Math.cos(0.52)).addScaledVector(truc, -0.12).setY(Math.sin(0.52)).normalize();
   cam.position.copy(tam).setY(0.6).addScaledVector(huong, (S.chars[f.a].type === 'p' && S.chars[f.v].type === 'p' ? 5.7 : 6.5) - 0.45 * k); cam.lookAt(tam.x, 0.62, tam.z); cam.updateMatrixWorld(true);
   if (C.vua) Object.assign(tam, datMayVua(f, cam, C, t, k));
-  if (C.on) tienGan(f, cam, tam, t);
   }
   // quân khác đứng giữa máy và hai quân đang đánh thì không vẽ trong ô này
   const an = [], D = cam.position.clone().sub(tam).setY(0).normalize(), viTri = cam.position.clone(), quay = cam.quaternion.clone(), giua = tam.clone();
@@ -201,7 +207,7 @@ function canCanh(t, chinh) {
     const nho = (S.anCan ||= new Map()), khoa = cua[0];
     if (!nho.has(khoa)) {
       const ds = new Set();
-      for (let x = cua[0]; x <= cua[1]; x += 0.1) { choreo.apply(x); S.view.frame(S.camera, x, choreo); if (!chan && C.vua) { Object.assign(tam, datMayVua(f, cam, C, x, clamp((x - cua[0]) / (cua[1] - cua[0])))); tienGan(f, cam, tam, x); D.copy(cam.position).sub(tam).setY(0).normalize(); } for (const [id, ch] of ngoai()) if (chanMay(id, ch)) ds.add(id); }
+      for (let x = cua[0]; x <= cua[1]; x += 0.1) { choreo.apply(x); S.view.frame(S.camera, x, choreo); if (!chan && C.vua) { Object.assign(tam, datMayVua(f, cam, C, x, clamp((x - cua[0]) / (cua[1] - cua[0])))); D.copy(cam.position).sub(tam).setY(0).normalize(); } for (const [id, ch] of ngoai()) if (chanMay(id, ch)) ds.add(id); }
       choreo.apply(t); S.view.frame(S.camera, t, choreo); nho.set(khoa, ds); cam.position.copy(viTri); cam.quaternion.copy(quay); tam.copy(giua); D.copy(viTri).sub(giua).setY(0).normalize(); cam.updateMatrixWorld(true);
     }
     co = nho.get(khoa);
@@ -209,6 +215,7 @@ function canCanh(t, chinh) {
   for (const [id, ch] of ngoai()) {
     if (co ? co.has(id) : chanMay(id, ch)) { ch.object.visible = false; an.push(ch.object); if (ch.bong?.visible) { ch.bong.visible = false; an.push(ch.bong); } }
   }
+  if (ep.boardView?.ro) for (const ch of Object.values(S.chars)) if (ch.color === 'b' && ch.bong?.visible) { ch.bong.visible = false; an.push(ch.bong); }   // quầng kem chỉ dành cho bàn nhìn từ trên
   board.hideCoords(); if (S.view.sao) S.view.sao.quaternion.copy(cam.quaternion);
   // cỡ hạt tính theo máy này; mây bụi quay mặt về máy chính nên bỏ
   if (S.view.bui?.visible) { S.view.bui.visible = false; an.push(S.view.bui); }
