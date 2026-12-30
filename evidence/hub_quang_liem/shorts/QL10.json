@@ -1,0 +1,347 @@
+{
+ "ep": "QL10",
+ "kind": "short_trailer",
+ "video": "QL10.mp4",
+ "sha256": "a42e44c4e8c5438fcf87b691dfef73ea86a6c6a46e0ac5c178d2c27d9052165e",
+ "minimum": 7.0,
+ "verdict": "PASS",
+ "failed": [],
+ "mean": 7.88,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 1089,
+   "seconds": 36.3,
+   "bytes": 6593939
+  },
+  "moves": {
+   "pass": true,
+   "wrong": []
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 44,
+   "outside": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    15.8,
+    13.2,
+    16.1,
+    13.0,
+    17.4,
+    14.5,
+    14.3,
+    16.5,
+    14.6,
+    16.0,
+    17.5,
+    15.7,
+    16.9,
+    15.2,
+    15.1,
+    19.1,
+    18.4
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.3,
+   "true_peak_db": -5.0,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": true,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Xe đen gục ngã, vì một bước Tốt sai!",
+     "heard": "Xe đen gục ngã vì một bước tốt sai.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S2",
+     "text": "Cờ chớp thế giới, năm 2014. Lê Quang Liêm cầm quân đen, gặp Carlsen.",
+     "heard": "Cởi chấp thế giới năm 2014, Lê Quang Liêm cầm quân đen gặp Carlson.",
+     "match": 0.79,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Quang Liêm đẩy Tốt để tránh đòn. Đó là một sai lầm!",
+     "heard": "Quang Liêm đẩy tốt để tránh đòn. Đó là một sai lầm.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Tới lượt Trắng. Xe đen vừa mất chỗ đỡ. Bạn đi nước nào?",
+     "heard": "Tới lượt trắng, xe đen vừa mất chỗ đỡ, bạn đi nước nào?",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Carlsen đưa Xe về, xiên qua Xe đen tới tận Tượng!",
+     "heard": "Ocean đưa xe về, xin qua xe đen tới tận tượng.",
+     "match": 0.82,
+     "facts_lost": []
+    },
+    {
+     "id": "S6",
+     "text": "Quang Liêm đành đổi Xe. Hai chiếc Xe lần lượt gục ngã!",
+     "heard": "Quang Liêm đành đổi xe, hai chiếc xe lần lượt gục ngã.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S7",
+     "text": "Cán cân nghiêng về Trắng, và Carlsen thắng sau 103 nước!",
+     "heard": "Cán cân nghiêng về trắng và cao xuân thắng sau 103 nước.",
+     "match": 0.82,
+     "facts_lost": []
+    },
+    {
+     "id": "S8",
+     "text": "Xem trọn ván trong phim dài trên kênh nhé!",
+     "heard": "Xem trọn ván trong phim dài trên kênh nhé!",
+     "match": 1.0,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "ăn quân, nửa nước 76",
+     "t": 22.108,
+     "found": true,
+     "rise_db": 21.5,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "ăn quân, nửa nước 77",
+     "t": 26.092,
+     "found": true,
+     "rise_db": 30.6,
+     "offset_ms": -7.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 3.133,
+     "found": true,
+     "rise_db": 18.3,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    }
+   ]
+  }
+ },
+ "scores": {
+  "hook": {
+   "score": 7.5,
+   "raw": 8.0,
+   "issues": [
+    "Khung 0 có cú đâm cận cảnh, tia lửa và Xe đổ nghiêng, chữ 'TỐT HẠ GỤC XE!' đọc được ngay; nhưng thực chất đây là nước bắt lại trong một lần đổi Xe ngang giá, nên câu móc hứa nhiều hơn điều thế cờ mang lại.",
+    "Tốt trắng quay lưng về máy, Xe đen bị chính cánh tay che mặt, nên người lướt nhanh mất một nhịp mới hiểu ai đánh ai.",
+    "Khoảng 260 điểm ảnh dưới cùng chỉ là dải mờ, cú đánh không tràn khung nên giảm sức nặng của ba giây đầu."
+   ]
+  },
+  "board": {
+   "score": 8.34,
+   "raw": 8.6,
+   "issues": [
+    "Bàn nhìn từ trên thấy trọn 8x8, tọa độ to, ô đi và ô đến tô xanh kèm mũi tên; tuy vậy mũi tên b6-b5 đè lên sừng và đầu quân Tốt b5 (khung 3, 8).",
+    "Tượng c6 và Xe c5 đen chồng sát nhau, đỉnh Xe lấn vào chân Tượng ở đúng cột c quan trọng.",
+    "Bóng đổ dài sang phải rối ở cột f-h, bóng quân h5 tràn ra ngoài viền bàn."
+   ]
+  },
+  "characters_3d": {
+   "score": 7.86,
+   "raw": 8.2,
+   "issues": [
+    "Xe có lỗ châu mai, Tượng mũ nhọn áo xanh, Vua thập tự áo đỏ, Tốt mũ giáp có khe: nhận ra vai trò tốt; nhưng thân và tay là khối cầu, khối trụ trơn, giáp ít chi tiết khi lên cận cảnh.",
+    "Thanh kiếm của Tốt là khối hộp xám phẳng, không phản chiếu, kém hẳn vật liệu thép của thân (khung 4, 15).",
+    "Lưng Tốt trắng với bím tóc xoắn và các khối tròn trông như đồ chơi, làm giảm chất chiến binh thép."
+   ]
+  },
+  "climax": {
+   "score": 7.84,
+   "raw": 8.1,
+   "issues": [
+    "Hai pha ăn quân có đủ chuẩn bị, va chạm và ngã, có tia lửa, vòng sáng, mảnh vỡ; song nước quyết định Xe về c3 xiên Xe và Tượng không có khung nhấn mạnh nào, cao trào dồn vào cú đổi Xe.",
+    "Khung 14 sau khi Xe trắng gục chỉ còn Xe đen đứng một mình giữa bàn trống, lực tụt hẳn giữa hai đòn.",
+    "Kiếm và tay xuyên hoặc chìm sau thân Xe ở khung 16, điểm chạm không thật rõ."
+   ]
+  },
+  "camera": {
+   "score": 7.68,
+   "raw": 8.0,
+   "issues": [
+    "Khung 9: Xe đen, quân chủ động, nằm sát mép trái và các quân bên cạnh bị cắt, trong khi Xe trắng ở giữa khung.",
+    "Các cận cảnh Tốt đánh Xe đều nhìn từ sau lưng Tốt, không thấy mặt quân ra đòn.",
+    "Khung 15: lưỡi kiếm cắt chéo che thân dưới của Xe đen; quân hậu cảnh bị dải chữ cắt đầu."
+   ]
+  },
+  "lighting": {
+   "score": 8.06,
+   "raw": 8.2,
+   "issues": [
+    "Thép trắng và đen có phản chiếu, viền vàng và cam tách phe tốt, nhưng ánh sáng khá phẳng và đều, thiếu tương phản kịch tính lúc ra đòn.",
+    "Kiếm và mũi giáo gần như không bắt sáng, trông như nhựa xám.",
+    "Quân hậu cảnh chìm nhanh vào dải tối phía trên, chuyển sáng hơi gắt."
+   ]
+  },
+  "composition": {
+   "score": 7.68,
+   "raw": 7.9,
+   "issues": [
+    "Phân cấp chữ, phụ đề, bàn cờ rõ và tránh được vùng giao diện YouTube; đổi lại phần dưới là dải mờ có vệt xanh vô nghĩa, cạnh cắt giữa cảnh 3D và dải mờ lộ rõ.",
+    "Phía trên xếp bốn tầng chữ sát nhau (tên kênh, hai kỳ thủ, chữ lớn, phụ đề), khá chật.",
+    "Thẻ mời cuối (khung 5, 11) để trống gần một phần ba dưới khung."
+   ]
+  },
+  "mobile": {
+   "score": 7.7,
+   "raw": 8.6,
+   "issues": [
+    "Ở 360x640 chữ lớn, phụ đề và quân cờ đều đọc được; riêng ký hiệu tọa độ và dòng tên kỳ thủ khá nhỏ.",
+    "Bàn trải sát hai mép, cột h và các quân h4, h5 dễ bị nút bấm bên phải che ở nửa dưới.",
+    "Chữ nhỏ trong thẻ cuối ('HUYỀN THOẠI KỲ ĐÀI THẾ GIỚI', '2014') khó đọc trên điện thoại."
+   ]
+  },
+  "commentary": {
+   "score": 7.8,
+   "raw": 8.0,
+   "issues": [
+    "Đúng diễn biến: Tốt b6 rời đi làm Xe c5 mất chỗ đỡ, Xe về c3 xiên tới Tượng c6; nhưng 'Cán cân nghiêng về Trắng' không giải thích vì sao đổi Xe ngang quân lại có lợi, lời giải hụt.",
+    "'gục ngã' lặp ở câu đầu và câu đổi Xe; 'Xe đen gục ngã, vì một bước Tốt sai' hơi gượng và kịch tính quá mức so với một lần đổi quân.",
+    "'đẩy Tốt để tránh đòn' không nói tránh đòn gì (Xe b3 nhắm Tốt b6), người mới khó theo."
+   ]
+  },
+  "subtitles": {
+   "score": 8.1,
+   "raw": 8.6,
+   "issues": [
+    "Chữ trắng trên hộp đen viền vàng, tương phản cao, không đè quân chính; nhưng hộp phụ đề nằm sát ngay dưới chữ lớn nên hai lớp chữ tranh nhau.",
+    "Khung 2: phụ đề 'cầm quân đen, gặp Carlsen.' bị ngắt cụt và lệch nội dung với chữ lớn 'XE TRẮNG NHẮM TỐT'.",
+    "Chữ 'ĐỔI XE!' đứng nguyên suốt cả hai pha ăn, từ khoảng 21 đến 27 giây, không đổi theo diễn biến."
+   ]
+  },
+  "editing": {
+   "score": 8.1,
+   "raw": 8.1,
+   "issues": [
+    "Thứ tự mồi, intro dưới một giây, dẫn, câu đố có thanh đếm giờ, lời giải, mời xem là hợp lý; nhưng lời giải kéo hơn 15 giây, có khoảng lặng lời từ khoảng 24 đến 29 giây.",
+    "Intro cảnh rừng thông, trời tím, viền đen trên dưới lệch hẳn tông với phần còn lại và ngắt mạch mồi.",
+    "Mồi đã lộ cú Tốt ăn Xe, sau đó lặp lại gần như nguyên góc ở phần lời giải nên giảm bất ngờ."
+   ]
+  }
+ },
+ "judge": {
+  "summary": "Short có cấu trúc câu đố rõ, bàn cờ và chữ đọc tốt trên điện thoại, hai pha ăn quân có lực. Điểm yếu: nước quyết định Xe về c3 không được nhấn bằng hình, lời không giải thích vì sao đổi Xe có lợi cho Trắng, câu móc nói quá một lần đổi quân ngang giá, dải mờ phía dưới và vũ khí thiếu chi tiết. Nhìn chung khá, còn dưới mức phát hành chuẩn ở nhiều hạng mục.",
+  "model": "claude-code-session",
+  "cost_usd": 0.0,
+  "frames": [
+   {
+    "kind": "section",
+    "t": 1.3
+   },
+   {
+    "kind": "section",
+    "t": 3.05
+   },
+   {
+    "kind": "section",
+    "t": 7.68
+   },
+   {
+    "kind": "section",
+    "t": 14.82
+   },
+   {
+    "kind": "section",
+    "t": 25.42
+   },
+   {
+    "kind": "section",
+    "t": 34.68
+   },
+   {
+    "kind": "even",
+    "t": 3.02
+   },
+   {
+    "kind": "even",
+    "t": 9.07
+   },
+   {
+    "kind": "even",
+    "t": 15.12
+   },
+   {
+    "kind": "even",
+    "t": 21.17
+   },
+   {
+    "kind": "even",
+    "t": 27.22
+   },
+   {
+    "kind": "even",
+    "t": 33.27
+   },
+   {
+    "kind": "impact",
+    "t": 21.75
+   },
+   {
+    "kind": "impact",
+    "t": 22.25
+   },
+   {
+    "kind": "impact",
+    "t": 22.85
+   },
+   {
+    "kind": "impact",
+    "t": 25.73
+   },
+   {
+    "kind": "impact",
+    "t": 26.23
+   },
+   {
+    "kind": "impact",
+    "t": 26.83
+   },
+   {
+    "kind": "phone",
+    "t": 7.26
+   },
+   {
+    "kind": "phone",
+    "t": 23.59
+   }
+  ]
+ }
+}
