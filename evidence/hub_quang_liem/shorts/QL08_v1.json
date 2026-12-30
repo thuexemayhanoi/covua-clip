@@ -1,0 +1,177 @@
+{
+ "ep": "QL08",
+ "kind": "short_trailer",
+ "video": "QL08.mp4",
+ "sha256": "09e1a7c5a5c3ef2f4d3f876a2fdad00ba00280b1ca8cc2623bc4eab73d240811",
+ "minimum": 7.0,
+ "verdict": "FAIL",
+ "failed": [
+  "speech"
+ ],
+ "mean": null,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 1072,
+   "seconds": 35.733333,
+   "bytes": 6593944
+  },
+  "moves": {
+   "pass": true,
+   "wrong": []
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 58,
+   "outside": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    13.7,
+    15.9,
+    10.9,
+    14.5,
+    13.4,
+    17.2,
+    16.2,
+    14.8,
+    18.7,
+    15.3,
+    13.5,
+    17.2,
+    17.8,
+    15.4,
+    15.9,
+    17.4,
+    10.3,
+    15.0,
+    19.1,
+    18.5
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.4,
+   "true_peak_db": -4.9,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": false,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Ăn con Tốt này, Carlsen mất luôn chiến thắng!",
+     "heard": "Ăn con cốt này, Carson mất luôn chiến thắng.",
+     "match": 0.78,
+     "facts_lost": [
+      "tốt"
+     ]
+    },
+    {
+     "id": "S2",
+     "text": "Charity Cup, năm 2022. Lê Quang Liêm cầm quân trắng và sắp thua.",
+     "heard": "Charity Cup năm 2022, Lê Quang Liêm cầm quân trắng và sắp thua.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Tượng trắng bỏ Tốt nhà, quay sang nhắm Tốt đen.",
+     "heard": "Tượng trắng bò tốt nhà, quay sang nhắm tốt đen.",
+     "match": 0.9,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Tới lượt Đen. Tốt trắng đứng một mình. Ăn được không?",
+     "heard": "Tới lượt đen, tốt trắng đứng một mình, ăn được không?",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Carlsen ăn ngay! Đó là sai lầm lớn nhất của ván cờ.",
+     "heard": "Carson ăn ngay, đó là sai lầm lớn nhất của ván cờ.",
+     "match": 0.92,
+     "facts_lost": []
+    },
+    {
+     "id": "S6",
+     "text": "Vì Tượng trắng ăn lại Tốt, và đánh luôn vào Xe!",
+     "heard": "Thị tượng trắng ăn lại tốt và đánh luôn vào xe.",
+     "match": 0.91,
+     "facts_lost": []
+    },
+    {
+     "id": "S7",
+     "text": "Xe đen phải chạy, Vua trắng kịp lên giữ thành.",
+     "heard": "Xe đen phải chạy, vua trắng kịp lên giữ thành.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S8",
+     "text": "Ván cờ hòa. Có báo kể Carlsen đã đập bàn!",
+     "heard": "Quán cờ hòa có báo kể Khao Sơn đã đập bàn.",
+     "match": 0.7,
+     "facts_lost": []
+    },
+    {
+     "id": "S9",
+     "text": "Xem trọn ván trong phim dài trên kênh nhé!",
+     "heard": "Xem trọn ván trong phim dài trên kênh nhé",
+     "match": 1.0,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "ăn quân, nửa nước 166",
+     "t": 20.018,
+     "found": true,
+     "rise_db": 35.4,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "ăn quân, nửa nước 167",
+     "t": 24.396,
+     "found": true,
+     "rise_db": 19.2,
+     "offset_ms": -6.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 3.6,
+     "found": true,
+     "rise_db": 18.1,
+     "offset_ms": -10.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    }
+   ]
+  }
+ },
+ "scores": null,
+ "judge": {
+  "skipped": "chưa chấm: cổng đo chưa đạt đủ hoặc tắt phần nhìn"
+ }
+}
