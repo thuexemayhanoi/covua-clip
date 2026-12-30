@@ -1,0 +1,368 @@
+{
+ "ep": "QL13",
+ "kind": "short_trailer",
+ "video": "QL13.mp4",
+ "sha256": "504437af99bf4a3bc8e9fdefe9d8c45408cdb2d967ba21ba46ec005d5409676c",
+ "minimum": 7.0,
+ "verdict": "PASS",
+ "failed": [],
+ "mean": 7.58,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 1086,
+   "seconds": 36.2,
+   "bytes": 6585001
+  },
+  "moves": {
+   "pass": true,
+   "wrong": []
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 51,
+   "outside": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    17.8,
+    12.3,
+    11.8,
+    14.2,
+    11.5,
+    17.8,
+    14.9,
+    16.4,
+    15.7,
+    14.0,
+    16.4,
+    12.8,
+    15.8,
+    16.6,
+    15.4,
+    18.4,
+    17.8
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.3,
+   "true_peak_db": -4.9,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": true,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Carlsen cho không một con Xe. Vì sao vậy?",
+     "heard": "Carlson cho không một con xe vì sao vậy?",
+     "match": 0.89,
+     "facts_lost": []
+    },
+    {
+     "id": "S2",
+     "text": "Airthings Masters, năm 2022. Lê Quang Liêm cầm quân đen, gặp Carlsen.",
+     "heard": "AirThings Masters năm 2022, Lê Quang Liêm cầm quân đen gặp Carlson.",
+     "match": 0.92,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Xe trắng tới ngay trước mũi Xe đen. Quang Liêm ăn luôn!",
+     "heard": "Xe trắng tới ngay trước mũi xe đen Quang Liêm ăn luôn",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Trắng đang kém cả một Xe. Nước nào lấy lại được?",
+     "heard": "Trắng đang kém cả một xe, nước nào lấy lại được?",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Mã ăn Tốt, chiếu Vua, và nhắm luôn chiếc Xe đen!",
+     "heard": "Mã ăn tốt chiếu vua và nhắm luôn chiếc xe đen.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S6",
+     "text": "Vua đen chạy, rồi Carlsen dùng Mã ăn lại Xe!",
+     "heard": "Vua đen chạy rồi Cao Sơn dùng mã ăn lại xe",
+     "match": 0.8,
+     "facts_lost": []
+    },
+    {
+     "id": "S7",
+     "text": "Nhưng Quang Liêm vẫn giữ vững, và hai bên hòa sau 89 nước!",
+     "heard": "Nhưng Quang Liêm vẫn giữ vững và hai bên hỏa sau 89 nước.",
+     "match": 0.92,
+     "facts_lost": []
+    },
+    {
+     "id": "S8",
+     "text": "Xem trọn ván trong phim dài trên kênh nhé!",
+     "heard": "Xem trọn ván trong phim dài trên kênh nhé.",
+     "match": 1.0,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "ăn quân, nửa nước 54",
+     "t": 12.042,
+     "found": true,
+     "rise_db": 19.2,
+     "offset_ms": -7.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "ăn quân, nửa nước 55",
+     "t": 21.823,
+     "found": true,
+     "rise_db": 15.3,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "ăn quân, nửa nước 57",
+     "t": 27.16,
+     "found": true,
+     "rise_db": 17.0,
+     "offset_ms": -5.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 3.2,
+     "found": true,
+     "rise_db": 18.2,
+     "offset_ms": -10.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    }
+   ]
+  }
+ },
+ "scores": {
+  "hook": {
+   "score": 7.5,
+   "raw": 8.0,
+   "issues": [
+    "Khung 0: Xe trắng ngã ngửa trước Xe đen cùng câu 'Carlsen cho không một con Xe. Vì sao vậy?' tạo tò mò nhanh, nhưng khung chứa tới bốn dòng chữ phía trên cộng một dòng dưới, làm loãng cú đánh.",
+    "Hai quân cùng là Xe, không có ký hiệu ô hay nước đi, nên người mới khó hiểu ngay ai vừa mất gì.",
+    "Ngay sau câu móc là cảnh intro rừng thông tông màu khác hẳn (khung 1, 6), làm đứt mạch căng thẳng."
+   ]
+  },
+  "board": {
+   "score": 7.74,
+   "raw": 8.0,
+   "issues": [
+    "Khung 2, 3: Vua trắng h5 đè lên Tốt đen h6, thập tự che gần hết thân Tốt.",
+    "Khung 2, 7: đầu mũi tên d7-c5 phủ lên Tốt c6 và chạm Mã c5; Mã nhìn từ trên xuống khó nhận ra.",
+    "Hàng 1 và dãy chữ a-h nằm trong vùng giao diện YouTube phía dưới; cột h nửa dưới bị nút bên phải che.",
+    "Điểm tốt: bàn 8x8 đủ, tọa độ to, ô đi và ô đến tô xanh rõ."
+   ]
+  },
+  "characters_3d": {
+   "score": 7.66,
+   "raw": 8.0,
+   "issues": [
+    "Xe có tháp răng cưa, Mã có bờm vàng tết, nhận ra ngay ở cận cảnh; nhưng thân bạc của Mã khá trơn, ít chi tiết giáp.",
+    "Khung 9, 17: cổ Mã nối với đế bằng mép răng cưa thô, kiếm như mọc sau đầu, không thấy tay cầm.",
+    "Khung 10: hai tay Xe đen vắt thành khúc trụ chéo trước ngực, trông rời rạc.",
+    "Nhìn từ trên xuống, Mã trắng d4 và Mã đen c5 chỉ còn là khối tròn, mất dáng ngựa."
+   ]
+  },
+  "climax": {
+   "score": 7.74,
+   "raw": 8.0,
+   "issues": [
+    "Khung 16: Mã chém Tốt có tia sáng, mảnh vỡ, Tốt đổ rõ ràng, nhưng Vua đen bị chiếu không xuất hiện trong cận cảnh nên đòn đôi chỉ thấy một nửa.",
+    "Khung 16: Tốt ngã chồng lên Xe đen phía sau, hai khối đen dính vào nhau.",
+    "Khung 15: trước cú đánh, các quân còn đứng nhỏ và tĩnh, lực dồn chưa mạnh.",
+    "Mảnh vỡ là những tấm phẳng đen, trông rẻ hơn quân cờ."
+   ]
+  },
+  "camera": {
+   "score": 7.48,
+   "raw": 7.8,
+   "issues": [
+    "Khung 16: tháp Xe đen chạm sát mép khung phụ đề và bị Tốt che thân.",
+    "Khung 9, 15, 17: Mã trắng quay lưng về máy, mất mặt và mất động tác chém.",
+    "Khung 12: mũi pháo và tay hai Xe chồng vào nhau, khó tách điểm va chạm.",
+    "Khung 0, 13: góc chéo từ trên xuống tốt, quân bị ăn đổ về phía người xem."
+   ]
+  },
+  "lighting": {
+   "score": 7.86,
+   "raw": 8.0,
+   "issues": [
+    "Kim loại bạc và vàng có phản chiếu, viền sáng tách quân đen khỏi nền; nhưng nền cận cảnh gần như đen trống, thiếu chiều sâu.",
+    "Khung 13, 0: thân Xe trắng ngả hồng tím mờ, giống nhựa hơn thép.",
+    "Khung 1, 6: intro sáng ban ngày kiểu hoạt hình, không ăn nhập với tông tối của phần chính."
+   ]
+  },
+  "composition": {
+   "score": 7.38,
+   "raw": 7.6,
+   "issues": [
+    "Khoảng một phần sáu dưới cùng chỉ là nền mờ và dòng 'Airthings Masters · 2022', dòng này lại nằm trong vùng bị giao diện che.",
+    "Phần trên dồn bốn tầng chữ sát nhau, tiêu đề gần chạm khung phụ đề.",
+    "Khung 9, 15: khoảng tối trống lớn giữa phụ đề và quân, quân chỉ chiếm phần giữa.",
+    "Khung 5, 11: gần một phần ba dưới của cảnh mời xem bỏ trống."
+   ]
+  },
+  "mobile": {
+   "score": 7.1,
+   "raw": 8.0,
+   "issues": [
+    "Khung 18: tiêu đề và phụ đề đọc tốt, nhưng quân trên bàn nhỏ, Mã c5 và d4 khó phân biệt với Tốt.",
+    "Khung 18: hàng 1, chữ a-h và quân cột h phía dưới sẽ bị giao diện YouTube che.",
+    "Khung 19: cận cảnh rất rõ, hai quân tách nhau tốt; riêng dòng giải đấu dưới cùng sẽ bị che."
+   ]
+  },
+  "commentary": {
+   "score": 7.6,
+   "raw": 7.8,
+   "issues": [
+    "'Cho không một con Xe' phóng đại: đây là thí tạm, Trắng lấy lại Xe sau hai nước.",
+    "Không nói vì sao Xe a4 phải đi (Mã đen vừa tới c5 đánh nó), nên nước Xe tới a7 thiếu lý do.",
+    "'Xe trắng tới ngay trước mũi Xe đen' hơi gượng.",
+    "'Nước nào lấy lại được?' cụt, thiếu tân ngữ; nên nói 'Trắng lấy lại Xe bằng nước nào?'.",
+    "Cờ đúng: Mã ăn Tốt c6 chiếu Vua e7 và nhắm Xe a7; câu ngắn, dễ theo."
+   ]
+  },
+  "subtitles": {
+   "score": 7.3,
+   "raw": 7.8,
+   "issues": [
+    "Khung 2, 7, 18: tiêu đề 'VUA TRẮNG ÁP SÁT' trong khi mũi tên chỉ nước Mã đen tới c5 và lời đọc giới thiệu kỳ thủ: ba thông tin lệch nhau.",
+    "Khung 4: chữ 'MÃ ĂN LẠI XE!' hiện khi trên bàn mới là nước Vua chạy sang f8.",
+    "Tiêu đề và phụ đề nhiều lúc lặp ý (khung 3, 4, 10).",
+    "Dòng tên kênh sát vùng giao diện trên, dòng giải đấu nằm trong vùng bị che dưới.",
+    "Tương phản tốt, chữ to, không đè lên quân chính."
+   ]
+  },
+  "editing": {
+   "score": 8.0,
+   "raw": 8.0,
+   "issues": [
+    "Đủ thứ tự mồi, intro 0,9 giây, dẫn, đố, giải, mời xem; dài 36 giây hợp lý.",
+    "Đoạn dẫn 10,4 giây: nước Vua h5 và Mã c5 đi qua gần như không được giải thích, nhịp chùng trước câu đố.",
+    "Dừng hỏi 5,3 giây nhưng lời đọc chiếm phần lớn, thời gian im để nghĩ rất ngắn.",
+    "Intro khác hẳn phong cách phần chính nên cắt vào và ra gắt.",
+    "Thanh đếm giờ nằm ở mép dưới bàn, trong vùng giao diện YouTube che."
+   ]
+  }
+ },
+ "judge": {
+  "summary": "Short có câu đố rõ, đúng cờ, cận cảnh quân thép 3D bắt mắt và chữ dễ đọc. Chưa đạt mức kênh hàng đầu vì tiêu đề lệch với nước đang diễn ra (khung 2, 4), phần dưới bàn cờ và thanh đếm giờ nằm trong vùng giao diện YouTube, Vua đen vắng mặt trong cận cảnh đòn đôi, intro lạc tông và đoạn dẫn hơi chùng.",
+  "model": "claude-code-session",
+  "cost_usd": 0.0,
+  "frames": [
+   {
+    "kind": "section",
+    "t": 1.33
+   },
+   {
+    "kind": "section",
+    "t": 3.12
+   },
+   {
+    "kind": "section",
+    "t": 8.78
+   },
+   {
+    "kind": "section",
+    "t": 16.67
+   },
+   {
+    "kind": "section",
+    "t": 26.1
+   },
+   {
+    "kind": "section",
+    "t": 34.53
+   },
+   {
+    "kind": "even",
+    "t": 3.02
+   },
+   {
+    "kind": "even",
+    "t": 9.05
+   },
+   {
+    "kind": "even",
+    "t": 15.08
+   },
+   {
+    "kind": "even",
+    "t": 21.12
+   },
+   {
+    "kind": "even",
+    "t": 27.15
+   },
+   {
+    "kind": "even",
+    "t": 33.18
+   },
+   {
+    "kind": "impact",
+    "t": 11.68
+   },
+   {
+    "kind": "impact",
+    "t": 12.18
+   },
+   {
+    "kind": "impact",
+    "t": 12.78
+   },
+   {
+    "kind": "impact",
+    "t": 21.46
+   },
+   {
+    "kind": "impact",
+    "t": 21.96
+   },
+   {
+    "kind": "impact",
+    "t": 22.56
+   },
+   {
+    "kind": "phone",
+    "t": 7.24
+   },
+   {
+    "kind": "phone",
+    "t": 23.53
+   }
+  ]
+ }
+}
