@@ -362,3 +362,4 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - **Góc máy:** từ QL03 dùng 71 độ; ở 66 độ QL04 chấm thử máy quay 6,98 vì quân cùng cột che nhau.
 - **Lời và giọng đọc:** xong cả 30 tập (QL01–QL30).
 - **Chạy song song (29/12, chủ repo: "Mở thêm 5 phiên riêng vậy"):** nhóm A `session_011a4ufspMWH7vRgK7CPRXkd` (QL15, 20, 25), B `session_011a4ufvofA6LrvgwbDgEa85` (QL16, 21, 26), C `session_011a4ufuJK3Yykpk96qxHTh2` (QL17, 22, 27), D `session_011a4ufsdzuhjZGKUyZKCUah` (QL18, 23, 28), E `session_011a4ufwwCrrhPMvJy8WCxzM` (QL19, 24, 29, 30); phiên gốc làm QL01–QL14. Cách làm: `hub_quang_liem/PARALLEL.md`.
+- **Giọng cho loạt 60 Short (30/12/2026):** `Hải Đăng`, chọn từ kho `xalo2097`, bật bằng `"giong": "Hải Đăng"` trong kịch bản Short (`cinematic_engine/trailer.py`). QL01–QL30 và phim dài giữ `Thiện Minh`. Số đo: `tts/GIONG_TRE.md`. Chờ chủ repo nghe mẫu.
