@@ -36,6 +36,7 @@ VN = "Lê Quang Liêm"
 SECTIONS = ("hook", "lead", "ask", "answer", "end")
 CLASH = (SH.CLASH[1] + SH.CLASH[2]) / FPS
 GAP, THINK, TAIL, TOTAL = 0.22, 2.2, 0.9, (30.0, 55.0)
+DOC_NHANH = 19.5                                   # ký tự mỗi giây, trần của một dòng phụ đề
 ELEV = 80                                          # nhìn gần thẳng xuống để quân cao không che quân đứng sau
 NAMES_Y, TITLE_Y, CAP_Y = 219, 313, 422       # chừa đủ chỗ cho chữ hai dấu như Ấ, Ắ và dấu nặng
 TAKES = 4
@@ -225,6 +226,15 @@ DINH = set("con cả một của vào và để lê quang năm quân hai ba vớ
            "đang lại trận đỡ đâu từ tới bằng các những mỗi chiếc nhà hàng bên ra xe đứng ăn đánh lấy".split())     # chữ không nên đứng cuối dòng phụ đề
 
 
+GHEP = {tuple(x.split()) for x in """liên tục|hàng cuối|Quang Liêm|Lê Quang|bàn cờ|đáp trả|chiến thắng|nửa điểm|áp sát|quân trắng|quân đen|Tốt đen|Tốt trắng|Xe đen|Xe trắng
+Mã đen|Mã trắng|Tượng đen|Tượng trắng|Hậu đen|Hậu trắng|Vua đen|Vua trắng|Vua cờ|lá chắn|phá nốt|xin thua|hai Tốt|thảm họa|sai lầm|lợi thế|chiếu hết|ăn lại|ăn luôn|ăn Tốt|ăn Mã|ăn Xe|ăn Tượng|ván cờ|nước cờ
+bất ngờ|cân bằng|biên bản|chung kết|thế giới|cờ chớp|cờ nhanh|đối phương|đe dọa|một bước|sát đích|tới đích|phim dài|trên kênh|trọn ván|hai bên|con Tốt|con Mã|con Xe|con Tượng|chiếc Xe|vào góc|giữa bàn|lao xuống|lao lên|nhảy vào|chạy thoát|bỏ ngỏ
+yếu nhất|Champions Chess|lao cả|lao vào|xông xuống|nhắm thẳng|dồn Tượng|một Tượng|hơn hẳn|hẳn một|trả hết|sụp đổ|vớt vát|táo bạo|trọn vẹn|chống trả|gay cấn|trừng phạt|rời thành|buộc phải|đứng sau|cản nổi|vì sao|báo chí|đập bàn|cơ hội|đứng yên|đánh trả|đứng ngay|tự tay|đường chạy|điểm yếu|thua cả|đang hơn|vừa đổi|không còn|không thoát|chỉ còn|chỉ có""".replace("\n", "|").split("|")}
+
+
+GHEP_THUONG = {tuple(q.lower() for q in x) for x in GHEP}
+
+
 def chunks(text: str, t0: float, dur: float) -> list[dict]:
     """Cắt câu thành các dòng vừa khung ở cỡ chữ lớn, ngắt ở dấu câu hoặc giữa hai cụm, không bỏ lửng "con | Xe"."""
     w = text.split(); d = ImageDraw.Draw(Image.new("RGB", (8, 8))); f = SH.font(54, "Bold")
@@ -234,7 +244,7 @@ def chunks(text: str, t0: float, dur: float) -> list[dict]:
         for i in range(max(0, j - 10), j):
             if rong(i, j) > W - 110:
                 continue
-            c = best[i][0] + 2.0 + (0 if w[j - 1][-1] in ".,!?:" else 6.0 if w[j - 1].lower() in DINH else 2.0) + (9.0 / (j - i) if j - i < 3 else 0)
+            c = best[i][0] + 2.0 + (0 if w[j - 1][-1] in ".,!?:" else 12.0 if j < len(w) and (w[j - 1].lower(), w[j].strip(".,!?:").lower()) in GHEP_THUONG else 6.0 if w[j - 1].lower() in DINH else 2.0) + (9.0 / (j - i) if j - i < 3 else 0)
             if any(q[-1] in ".!?" for q in w[i:j - 1]):
                 c += 4.0
             best[j] = min(best[j], (c, i))
@@ -242,17 +252,23 @@ def chunks(text: str, t0: float, dur: float) -> list[dict]:
     while j:
         cat.append((best[j][1], j)); j = best[j][1]
     nang = lambda q: len(q) + 5 * q.count(",") + 7 * sum(q.count(x) for x in ".!?")
-    tong, t, out = sum(nang(" ".join(w[i:j])) + 4 for i, j in cat), t0, []      # mỗi dòng thêm một chút để dòng ngắn không vụt qua
-    for i, j in reversed(cat):
-        q = " ".join(w[i:j]); e = t + dur * (nang(q) + 4) / tong
-        out.append({"t0": round(t, 3), "t1": round(min(e, t0 + dur), 3), "text": q}); t = min(e, t0 + dur)
+    dong = [" ".join(w[i:j]) for i, j in reversed(cat)]; tong = sum(nang(q) + 4 for q in dong)      # mỗi dòng thêm một chút để dòng ngắn không vụt qua
+    dai = [dur * (nang(q) + 4) / tong for q in dong]; can = [len(q) / DOC_NHANH for q in dong]
+    if sum(can) <= dur:                             # dòng nào phải đọc quá nhanh thì mượn thời gian của dòng còn dư
+        thieu = sum(max(0.0, c - x) for c, x in zip(can, dai)); du = sum(max(0.0, x - c) for c, x in zip(can, dai))
+        dai = [c if x < c else x - (x - c) * (thieu / du if du else 0.0) for c, x in zip(can, dai)]
+    else:                                           # cả câu đọc nhanh: chia đều tốc độ
+        dai = [dur * c / sum(can) for c in can]
+    t, out = t0, []
+    for q, x in zip(dong, dai):
+        e = min(t + x, t0 + dur); out.append({"t0": round(t, 3), "t1": round(e, 3), "text": q}); t = e
     return out
 
 
 def captions(vo: list[dict], tl: dict) -> list[dict]:
-    cs = [{**c, "in": v["s"]} for v in vo for c in chunks(v["text"], v["t"], v["seconds"])]
+    cs = [{**c, "in": v["s"]} for v in vo for c in chunks(v["text"], v["t"], v["seconds"] + 0.2)]       # dòng cuối nán lại tới sát câu sau
     for c, sau in zip(cs, [*cs[1:], None]):
-        c["t1"] = round(min(c["t1"] + 0.15, sau["t0"] if sau else 1e9, tl["sections"][c["in"]][1]), 3)
+        c["t1"] = round(min(c["t1"], sau["t0"] if sau else 1e9, tl["sections"][c["in"]][1]), 3)
     return cs
 
 
