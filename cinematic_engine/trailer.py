@@ -260,8 +260,11 @@ def speak(sp: dict, src: dict, work: Path) -> list[dict]:
     """Giọng đã chọn, sau khi nghe lại từng câu trên bản trộn hoàn chỉnh. Kết quả giữ trong voice.json để khâu dựng hình dùng lại."""
     from quality_control import audio_v3 as A
     p, bo = work / "voice.json", set()
+    dau = lambda: hashlib.sha256((work / "short.wav").read_bytes()).hexdigest()
     if p.exists() and (cu := json.loads(p.read_text()))["lines"] == sp["lines"]:
-        return cu["voice"]
+        sound(sp, cu["voice"], timeline(sp, cu["voice"], src), src, work)
+        if cu.get("mix") == dau():                 # mã dựng đổi thì bản trộn đổi: phải nghe lại trước khi dựng hình (QL08 từng lọt lỗi ở đây)
+            return cu["voice"]
     while True:
         vo = voices(sp, work, bo); tl = timeline(sp, vo, src)
         if not TOTAL[0] <= tl["seconds"] <= TOTAL[1]:
@@ -274,7 +277,7 @@ def speak(sp: dict, src: dict, work: Path) -> list[dict]:
         if not hong:
             for x in vo:
                 keep(x)
-            p.write_text(json.dumps({"lines": sp["lines"], "voice": vo}, ensure_ascii=False, indent=1))
+            p.write_text(json.dumps({"lines": sp["lines"], "mix": dau(), "voice": vo}, ensure_ascii=False, indent=1))
             return vo
         bo |= {x["wav"] for x, _ in hong}
 
@@ -492,7 +495,7 @@ def build(sp: dict, out: Path, workers: int, voice_only: bool = False) -> None:
     vo = speak(sp, src, work)
     if voice_only:
         return
-    tl = timeline(sp, vo, src); caps = captions(vo, tl); wav = sound(sp, vo, tl, src, work)
+    tl = timeline(sp, vo, src); caps = captions(vo, tl); wav = work / "short.wav"          # đúng bản trộn mà speak() vừa nghe duyệt
     (work / "timeline.json").write_text(json.dumps(tl | {"voice": vo}, ensure_ascii=False, indent=1))
     print(json.dumps({"seconds": tl["seconds"], "sections": tl["sections"], "cua": tl["cua"]}), flush=True)
     clash = clash_layer(workers); layer = board_layer(sp, tl, src, work, workers)
