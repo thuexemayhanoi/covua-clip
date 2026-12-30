@@ -36,7 +36,7 @@ SECTIONS = ("hook", "lead", "ask", "answer", "end")
 CLASH = (SH.CLASH[1] + SH.CLASH[2]) / FPS
 GAP, THINK, TAIL, TOTAL = 0.22, 1.5, 0.9, (30.0, 55.0)
 NAMES_Y, TITLE_Y, CAP_Y = 219, 306, 412
-TAKES = 6
+TAKES = 4
 MAX_BYTES = 6_700_000                              # đường tải lên Google Drive nhận tối đa khoảng 7 MB một tệp
 
 
@@ -169,7 +169,7 @@ def clash_layer(workers: int) -> Path:
 def voices(sp: dict, work: Path, bo: set[str]) -> list[dict]:
     """bo: các bản thu đã nghe sai khi trộn cùng nhạc và tiếng thép, không chọn lại."""
     from season03 import sua_loi as L
-    L.BAN_THU = TAKES
+    L.BAN_THU = TAKES + 4 * (len(bo) > 0) + 4 * (len(bo) > 6)      # có câu nghe sai thì thu thêm bản mới
     ds = [{"id": f"S{i + 1}", "new": x["text"]} for i, x in enumerate(sp["lines"])]
     thu, chu = L.takes(ds, work / "thu", "Thiện Minh"), {}
     khop = L.hear(ds, thu, work / "thu", chu); cau = {d["id"]: d["new"] for d in ds}
