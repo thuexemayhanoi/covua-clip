@@ -172,7 +172,7 @@ def run_pipeline(job: dict) -> dict:
     if not (ep_dir / "episode.json").exists():
         from cinematic_engine.produce import produce
         info = produce(game, ep_id=ep, aspect=job.get("aspect", "16:9"), plies=tuple(job["plies"]) if job.get("plies") else None,
-                       target_words=job.get("words", 2600), voice=job.get("voice", "Thiện Minh"), env=job.get("env", "colosseum"),
+                       target_words=job.get("words", 2600), voice=job.get("voice"), env=job.get("env", "colosseum"),
                        event=job.get("event", ""), title=job.get("title", ""), subtitle=job.get("subtitle", ""),
                        style_note=job.get("style", ""), hook=job.get("hook"), k_moments=job.get("moments", 8),
                        max_duration={"short": 58.0, "trailer": 59.0}.get(kind))

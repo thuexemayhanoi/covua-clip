@@ -29,7 +29,7 @@ Mỗi mục ghi lựa chọn, lý do và nguồn. Đây không phải lời qu�
 | Chủ đề | Lựa chọn | Lý do |
 |---|---|---|
 | TTS | VieNeu-TTS v3 Turbo (Apache-2.0), ONNX int8, CPU | Giọng tiếng Việt offline, giấy phép thương mại. Chỉ dùng giọng có sẵn, không nhân bản giọng |
-| Giọng | "Thiện Minh", F0 trung vị 108 Hz | Đo F0 mọi giọng nam có sẵn, chọn giọng trầm nhất mà tên không trùng người thật (`evidence/voice_selection.json`) |
+| Giọng cũ (tới 30/12/2026; nay là "Hải Đăng", xem `tts/GIONG_TRE.md`) | "Thiện Minh", F0 trung vị 108 Hz | Đo F0 mọi giọng nam có sẵn, chọn giọng trầm nhất mà tên không trùng người thật (`evidence/voice_selection.json`) |
 | Loudness | −14 LUFS tích hợp, true peak ≤ −1 dBTP (ITU-R BS.1770 / EBU R128) | Mức chuẩn hóa phổ biến của nền tảng video; đo bằng bộ lọc `ebur128` của ffmpeg |
 | Nhạc, SFX | Tổng hợp bằng numpy/scipy | Không có mẫu ghi âm nên không có rủi ro bản quyền |
 

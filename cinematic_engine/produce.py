@@ -22,6 +22,7 @@ from cinematic_engine import pacing as PACE
 from chess_analysis import selection
 from commentary import writer
 from chess_analysis.analyze import mate_after
+from tts.giong import giong_cho
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "work" / "episodes"
@@ -419,7 +420,7 @@ def fit_duration(lines: list[dict], durations: dict, max_s: float, duration_of) 
     return kept, dropped
 
 
-def produce(game_id: str, *, ep_id: str, aspect: str = "16:9", plies=None, target_words: int = 2600, voice: str = "Thiện Minh",
+def produce(game_id: str, *, ep_id: str, aspect: str = "16:9", plies=None, target_words: int = 2600, voice: str | None = None,
             env: str = "colosseum", event: str = "", title: str = "", subtitle: str = "", style_note: str = "", hook: str | None = None,
             k_moments: int = 8, effort: str = "medium", max_duration: float | None = None,
             pacing: str | None = None, think: list[int] | None = None, writer_opts: dict | None = None,
@@ -429,6 +430,7 @@ def produce(game_id: str, *, ep_id: str, aspect: str = "16:9", plies=None, targe
     from the planned length (target_words is then only used if the entry asks for a fixed count)."""
     out = WORK / ep_id
     out.mkdir(parents=True, exist_ok=True)
+    voice = voice or giong_cho(ep_id, out / "tts" / "manifest.json")
     an = json.loads((ROOT / "evidence" / "analysis" / f"{game_id}.json").read_text())
     gfile = ROOT / "evidence" / "games" / f"{game_id}.json"
     if gfile.exists():
@@ -535,7 +537,7 @@ def main() -> None:
     ap.add_argument("--aspect", default="16:9")
     ap.add_argument("--plies")
     ap.add_argument("--words", type=int, default=2600)
-    ap.add_argument("--voice", default="Thiện Minh")
+    ap.add_argument("--voice", help="bỏ trống: giọng của kênh (tts/giong.py)")
     ap.add_argument("--env", default="colosseum")
     ap.add_argument("--title", default="")
     ap.add_argument("--subtitle", default="")

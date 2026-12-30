@@ -16,6 +16,7 @@ import chess
 
 from chess_analysis.analyze import mate_after
 from commentary import claude_client as cc
+from tts.giong import co_ten
 
 ROOT = Path(__file__).resolve().parents[1]
 PIECE_VI = {"p": "Tốt", "n": "Mã", "b": "Tượng", "r": "Xe", "q": "Hậu", "k": "Vua"}
@@ -202,6 +203,8 @@ def validate(lines: list[dict], an: dict) -> list[dict]:
                 issues.append({"i": i, "kind": "unsupported_square", "square": s, "text": text})
         if re.search(r"[A-Z][a-h]?x?[a-h][1-8][+#]?|!!|\?!|\bElo\b", text):
             issues.append({"i": i, "kind": "notation_or_elo", "text": text})
+        if co_ten(text):
+            issues.append({"i": i, "kind": "voice_name", "text": text})
         if re.search(r"\d[.,]\d|%", text):
             issues.append({"i": i, "kind": "number_format", "text": text})
         if an.get("meta", {}).get("source", "").startswith("PGN lịch sử") and re.search(r"(engine|Stockfish)[^.]*(điều khiển|chơi|cầm quân)", text, re.I):

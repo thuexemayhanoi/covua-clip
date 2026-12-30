@@ -19,6 +19,13 @@ English equivalent: "Copyright notice: Nguyễn Tuấn Tú claims rights in the 
 **Tình hình (26/12/2026).** Mùa 1 và 2 đã đủ 50 tập và chủ repo đã đăng: không dựng lại, không ghi đè. Mùa 3 (`season03/`, tập 51–100) mới có
 danh sách ván, còn thiếu hồ sơ dữ kiện có nguồn; chưa dựng tập nào, chờ chủ repo cho phép. Không sửa điểm QA, không viết lại kịch bản của tập đã có `script.json`.
 
+## Giọng đọc của kênh: Hải Đăng (chủ repo chốt 30/12/2026)
+
+- **Mọi phim dài và Short mới đều dùng giọng `Hải Đăng`** của VieNeu-TTS v3 Turbo, nhiệt 0,65, tốc độ gốc. Không tự đổi giọng, pha giọng, đổi cao độ hay tốc độ khi chủ repo chưa duyệt.
+- Giọng đặt ở một chỗ duy nhất: `config/default.json`, khóa `voice`. Mã lấy qua `tts/giong.py`; không ghi cứng tên giọng ở nơi khác, kịch bản mới không cần khóa `giong`.
+- Phim và Short đã giao (Mùa 1–3, QL01–QL30) giữ `Thiện Minh`: không thu lại, sửa lời cũng dùng đúng giọng cũ của tập.
+- **QA chặn tên giọng:** cụm "Hải Đăng" không được có trong bất kỳ kịch bản nào: lời đọc, chữ trên hình, phụ đề, tiêu đề, mô tả, thẻ. Người kể không xưng tên. Bộ kiểm kịch bản, máy thu giọng và cổng QA đều từ chối; `pytest` quét kịch bản và SEO trong repo. Kiểm tay: `python tts/giong.py <tệp hoặc thư mục>`. Không gỡ chốt này.
+
 ## Chuẩn hình và tiếng chủ repo đã duyệt (dùng cho mùa mới)
 
 - **Giao diện 3.2** (25/12/2026): bàn xanh 2D giữa cột trái với tên hai đối thủ trên và dưới, bàn 3D quân thép ở giữa, thông tin trận bên phải, phụ đề dưới cùng. Mùa 1 và 2 giữ 3.1. Chi tiết: `CAMERA_BIBLE.md`.

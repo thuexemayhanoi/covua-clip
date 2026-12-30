@@ -87,7 +87,7 @@ def build() -> Path:
         if man:
             secs = sum(x["seconds"] for x in man.values())
             synth = sum(x.get("synth_s", 0) for x in man.values())
-            rows["07_VOICE_TTS"].append([ep, "VieNeu-TTS v3 Turbo", "Thiện Minh", len(man), round(secs, 1), round(synth, 1),
+            rows["07_VOICE_TTS"].append([ep, "VieNeu-TTS v3 Turbo", next(iter(man.values())).get("voice"), len(man), round(secs, 1), round(synth, 1),
                                          round(synth / secs, 2) if secs else None, "tts/pronunciation_vi.json"])
         rows["08_RENDER_QUEUE"].append([ep, st["status"], rd.get("battle_wall_s"), rd.get("ui_wall_s"), rd.get("composite_wall_s"),
                                         rd.get("bytes"), rd.get("out"), "calm_stride=2 (3D giản lược ở cảnh tĩnh)"])

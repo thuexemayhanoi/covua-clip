@@ -248,3 +248,8 @@ quốc tịch kỳ thủ (không có nguồn trong hồ sơ, không dùng); tabl
 - Mẫu 20 giây gồm mở màn và 10 giây vào trận: bản nháp chưa đóng dấu, chủ kênh đã duyệt mở màn làm intro chính thức (chỉ âm thanh, không giọng đọc). Bước gắn intro vào đầu tập: `cinematic_engine/intro.py --attach`, đã thử trên clip mẫu, chưa dùng cho tập đầy đủ.
 - Điểm giám khảo hình ảnh cho riêng mở màn (chấm ngoài `qa_v3`, 8 mục, 3 bản): trung bình 5,9 → 6,3 → 6,1; **chưa đạt mức 7 chủ kênh yêu cầu**. Bản cuối: nhân vật 6, chiến đấu 5, góc máy 6, ánh sáng 6,5, bối cảnh 5,5, tên kênh 7, xem điện thoại 6,5, nhịp dựng 6,5. Bản cuối được chấm trên 11 khung, hai bản trước trên 9 khung. Lỗi còn lại chủ yếu do kịch bản cảnh: nửa đầu dàn quân dài, ba cú đấu cùng một kiểu khoá kiếm, rừng thông đơn giản, tên kênh hiện đủ chỉ 0,6 giây.
 - Sửa lỗi: khoá bộ nhớ đệm khi dựng mở màn nay tính cả mã `web/intro` và `web/arena`; trước đó sửa mã xong vẫn ra hình cũ.
+
+## Giọng của kênh
+
+- **Giọng của kênh (30/12/2026):** chủ repo chốt `Hải Đăng` cho mọi phim và Short mới, đặt ở `config/default.json`; phim đã giao (Mùa 1–3, QL01–QL30) giữ `Thiện Minh`. Tên giọng bị chặn trong mọi kịch bản và SEO (`tts/giong.py`, `tests/test_giong.py`). Số đo: `tts/GIONG_TRE.md`.
+- Phần làm Short (`cinematic_engine/trailer.py`, `short.py`) nằm ở nhánh `giong-tre-hai-dang`, đã dùng cùng giọng và cùng chốt chặn.
