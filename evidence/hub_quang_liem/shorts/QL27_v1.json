@@ -1,0 +1,377 @@
+{
+ "ep": "QL27",
+ "kind": "short_trailer",
+ "video": "QL27.mp4",
+ "sha256": "7bcc62fdf570f64e3d766ca047936c972ab7f1ea1ad9d06dbdf7119847604e45",
+ "minimum": 7.0,
+ "verdict": "FAIL",
+ "failed": [
+  "hook"
+ ],
+ "mean": 7.47,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 1154,
+   "seconds": 38.466667,
+   "bytes": 6588286
+  },
+  "moves": {
+   "pass": true,
+   "wrong": []
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 55,
+   "outside": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    16.0,
+    16.3,
+    11.8,
+    11.7,
+    18.0,
+    16.4,
+    15.9,
+    15.7,
+    18.6,
+    16.1,
+    14.2,
+    15.4,
+    15.3,
+    17.6,
+    12.3,
+    18.4,
+    17.8
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.3,
+   "true_peak_db": -4.9,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": true,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Quang Liêm phản đòn, ăn luôn Tượng của Carlsen!",
+     "heard": "Quang Liêm phản đòn ăn luôn tượng của Cazan.",
+     "match": 0.89,
+     "facts_lost": []
+    },
+    {
+     "id": "S2",
+     "text": "Năm 2021. Lê Quang Liêm cầm quân đen, gặp Magnus Carlsen.",
+     "heard": "Năm 2021, Lê Quang Liêm cẩm quân đen gặp Magnus Carlsen.",
+     "match": 0.91,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Tốt trắng đang đánh Tượng. Mã đen không né, mà ăn Tượng trắng!",
+     "heard": "Tốt trắng đang đánh tượng, mã đen không né mà ăn tượng trắng.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Tới lượt Trắng. Nhiều quân cùng bị đánh. Bạn ăn quân nào?",
+     "heard": "Tới lượt trắng, nhiều quân cũng bị đánh. Bạn ăn quân nào?",
+     "match": 0.92,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Xe trắng ăn Xe đen, và Xe đen ăn lại!",
+     "heard": "Xe trắng ăn xe đen và xe đen ăn lại",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S6",
+     "text": "Hậu trắng chiếu, nhắm cả Vua lẫn Mã!",
+     "heard": "Hậu trắng chiếu nhắm cả vua lẫn mã.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S7",
+     "text": "Vua chạy, Tốt trắng ăn nốt Tượng.",
+     "heard": "Vua chảy tốt trắng ăn nốt tượng.",
+     "match": 0.86,
+     "facts_lost": []
+    },
+    {
+     "id": "S8",
+     "text": "Carlsen thắng sau 43 nước cờ.",
+     "heard": "Carson thắng sau 43 nước cờ.",
+     "match": 0.83,
+     "facts_lost": []
+    },
+    {
+     "id": "S9",
+     "text": "Xem trọn ván trong phim dài trên kênh nhé!",
+     "heard": "Xem trọn ván trong phim dài trên kênh nhé.",
+     "match": 1.0,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "ăn quân, nửa nước 80",
+     "t": 10.126,
+     "found": true,
+     "rise_db": 16.6,
+     "offset_ms": -6.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "ăn quân, nửa nước 81",
+     "t": 20.718,
+     "found": true,
+     "rise_db": 36.8,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "ăn quân, nửa nước 82",
+     "t": 24.675,
+     "found": true,
+     "rise_db": 20.7,
+     "offset_ms": -5.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": false
+    },
+    {
+     "what": "ăn quân, nửa nước 85",
+     "t": 30.596,
+     "found": true,
+     "rise_db": 32.9,
+     "offset_ms": -6.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 3.5,
+     "found": true,
+     "rise_db": 18.2,
+     "offset_ms": -10.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    }
+   ]
+  }
+ },
+ "scores": {
+  "hook": {
+   "score": 6.8,
+   "raw": 7.3,
+   "issues": [
+    "Khung 1,48s chỉ thấy Mã đen đứng yên trên ô xanh: Tượng trắng đã biến mất, không còn va chạm, nên hình không minh họa được câu 'ăn luôn Tượng'.",
+    "Chữ 'PHẢN ĐÒN!' chung chung, chưa tạo câu hỏi hay mức cược; Mã đen trên nền tối kém nổi.",
+    "Mồi khen đòn của Quang Liêm nhưng ván kết thúc Carlsen thắng, lời hứa của mồi và kết quả lệch nhau."
+   ]
+  },
+  "board": {
+   "score": 7.94,
+   "raw": 8.2,
+   "issues": [
+    "Hai Xe đen b7 và b6 chồng lên nhau khi nhìn từ trên, Xe b6 che chân Xe b7.",
+    "Mã nhìn từ trên (b5, c3) khó nhận ra, đầu ngựa lẫn vào thân.",
+    "Hàng 1 và dãy chữ a-h nằm sát hoặc trong vùng giao diện YouTube che ở đáy; cột h và một phần cột g ở nửa dưới bị nút bên phải đè."
+   ]
+  },
+  "characters_3d": {
+   "score": 7.66,
+   "raw": 8.0,
+   "issues": [
+    "Hình khối tròn, tay như bóng bay, giáp chủ yếu là viền và đinh tán nên giống đồ chơi hơn thép chiến trận.",
+    "Vương miện Hậu khung 26,7s là các mảnh nhọn phẳng to, rối và che mặt.",
+    "Mặt lưng Tượng trắng và áo choàng đơn giản, ít chi tiết."
+   ]
+  },
+  "climax": {
+   "score": 7.54,
+   "raw": 7.8,
+   "issues": [
+    "Mã ăn Tượng (10,24s) có va chạm, tia lửa và Tượng ngã rõ, nhưng Xe ăn Xe ở 20,27s không thấy tia lửa hay phản lực, mũi giáo của hai Xe chỉ lồng vào nhau.",
+    "Nước quyết định Hậu chiếu đôi chỉ thấy lưng Hậu, không thấy Vua và Mã bị nhắm trong cùng khung.",
+    "Tốt ăn Tượng, phần thu lợi của đòn, không có khung cận cảnh nào thể hiện."
+   ]
+  },
+  "camera": {
+   "score": 7.18,
+   "raw": 7.5,
+   "issues": [
+    "Khung 19,67s Xe trắng bị cắt nửa người ở mép trái.",
+    "Khung 26,7s máy đặt sau lưng Hậu, đỉnh vương miện bị hộp phụ đề cắt; khung 20,27s đỉnh Xe trắng cũng chạm hộp phụ đề.",
+    "Tượng đen bị cắt ở mép phải trong các cảnh Mã ăn Tượng; thanh kiếm che mặt Mã ở 9,6-9,7s."
+   ]
+  },
+  "lighting": {
+   "score": 7.86,
+   "raw": 8.0,
+   "issues": [
+    "Quân đen trên nền gần đen, Xe và Tượng phía sau chìm vào bóng tối.",
+    "Nền cận cảnh trống và tối, thiếu chiều sâu; ánh sáng intro tươi kiểu hoạt hình lệch hẳn với phần chính."
+   ]
+  },
+  "composition": {
+   "score": 7.48,
+   "raw": 7.7,
+   "issues": [
+    "Khối chữ trên cùng xếp bốn tầng (nhãn kênh, tên, tiêu đề, phụ đề) khá chật, sát mép trên bàn cờ.",
+    "Dải mờ khoảng 200 điểm ảnh ở đáy (khung 720x1280) để trống; cảnh cận bị cắt ngang cứng ở mép dưới.",
+    "Màn mời xem trống gần một phần ba phía dưới và có hai hộp chữ giống nhau quanh ảnh bìa."
+   ]
+  },
+  "mobile": {
+   "score": 7.1,
+   "raw": 8.0,
+   "issues": [
+    "Quân trên bàn nhìn từ trên còn nhỏ ở 360x640, Mã và Tốt đen khó phân biệt nhanh.",
+    "Dòng tên đấu thủ và tên giải nhỏ; nhãn 'CỜ VUA 3D' nằm trong vùng giao diện YouTube che.",
+    "Khung 25,0s hai Xe nghiêng, lệch ô và bụi khói làm khó biết quân nào ở ô nào."
+   ]
+  },
+  "commentary": {
+   "score": 7.4,
+   "raw": 7.6,
+   "issues": [
+    "'Tốt trắng đang đánh Tượng. Mã đen không né' gây rối: quân bị Tốt đánh là Tượng, không phải Mã, và không nói rõ Tượng đen.",
+    "Câu đố hỏi 'ăn quân nào' nhưng lời giải không giải thích vì sao đổi Xe trước rồi mới chiếu Hậu, chỉ thuật lại nước đi.",
+    "Nhảy từ 'ăn nốt Tượng' sang 'thắng sau 43 nước' mà không nói Trắng được lợi gì; câu mời xem chung chung."
+   ]
+  },
+  "subtitles": {
+   "score": 7.4,
+   "raw": 7.9,
+   "issues": [
+    "Phụ đề lệch với tiêu đề và hình: 8,2s tiêu đề 'TỐT TRẮNG TIẾN LÊN' đi với 'cầm quân đen, gặp Magnus Carlsen.'; 10,24s Mã đánh Tượng mà phụ đề còn 'Tốt trắng đang đánh Tượng.'.",
+    "Tiêu đề 'TRẮNG ĂN QUÂN NÀO?' và phụ đề 'Bạn ăn quân nào?' lặp ý.",
+    "Hộp phụ đề chạm vương miện Hậu và đỉnh Xe trắng ở cảnh cận.",
+    "Tiêu đề 'TỐT ĂN TƯỢNG!' hiện ở 28,85s khi Vua còn đang chạy."
+   ]
+  },
+  "editing": {
+   "score": 7.8,
+   "raw": 7.8,
+   "issues": [
+    "Khoảng 20-26s không có lời đọc, cảnh đổi Xe kéo dài làm nhịp chùng ngay sau câu đố.",
+    "Cảnh Mã ăn Tượng dùng làm mồi rồi lặp lại sau vài giây, trong khi đòn quyết định thật là Hậu chiếu đôi.",
+    "Intro 0,9s ngoài trời, tông sáng, khác hẳn phong cách phần chính nên chuyển cảnh gắt và cắt mạch mồi.",
+    "Khoảng dừng hỏi 5,7s nhưng gồm cả lời đọc, thời gian nghĩ thực còn ít."
+   ]
+  }
+ },
+ "judge": {
+  "summary": "Short có cấu trúc rõ: mồi, câu đố, lời giải, mời xem; bàn cờ dễ đọc, chữ lớn tương phản tốt, cú Mã ăn Tượng có lực. Chưa tới chuẩn phát hành 8.5 vì khung mồi thiếu va chạm, cận cảnh Hậu và Xe bị che hoặc cắt, phụ đề lệch với hành động, lời giải chỉ thuật nước đi mà chưa nói vì sao, và nhịp chùng ở đoạn đổi Xe.",
+  "model": "claude-code-session",
+  "cost_usd": 0.0,
+  "frames": [
+   {
+    "kind": "section",
+    "t": 1.48
+   },
+   {
+    "kind": "section",
+    "t": 3.42
+   },
+   {
+    "kind": "section",
+    "t": 8.23
+   },
+   {
+    "kind": "section",
+    "t": 15.43
+   },
+   {
+    "kind": "section",
+    "t": 26.7
+   },
+   {
+    "kind": "section",
+    "t": 36.8
+   },
+   {
+    "kind": "even",
+    "t": 3.21
+   },
+   {
+    "kind": "even",
+    "t": 9.62
+   },
+   {
+    "kind": "even",
+    "t": 16.03
+   },
+   {
+    "kind": "even",
+    "t": 22.44
+   },
+   {
+    "kind": "even",
+    "t": 28.85
+   },
+   {
+    "kind": "even",
+    "t": 35.26
+   },
+   {
+    "kind": "impact",
+    "t": 9.74
+   },
+   {
+    "kind": "impact",
+    "t": 10.24
+   },
+   {
+    "kind": "impact",
+    "t": 10.84
+   },
+   {
+    "kind": "impact",
+    "t": 19.17
+   },
+   {
+    "kind": "impact",
+    "t": 19.67
+   },
+   {
+    "kind": "impact",
+    "t": 20.27
+   },
+   {
+    "kind": "phone",
+    "t": 7.69
+   },
+   {
+    "kind": "phone",
+    "t": 25.0
+   }
+  ]
+ }
+}
