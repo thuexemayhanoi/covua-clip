@@ -38,9 +38,10 @@ VN = "Lê Quang Liêm"
 SECTIONS = ("hook", "lead", "ask", "answer", "end")
 CLASH = (SH.CLASH[1] + SH.CLASH[2]) / FPS
 GAP, THINK, TAIL, TOTAL = 0.22, 2.2, 0.9, (30.0, 55.0)
+CHAM = 75                                          # khung mỗi giây của cảnh quay chậm ở đoạn mồi: phát ở 30 thì chậm còn 0,4 lần
 DOC_NHANH = 19.5                                   # ký tự mỗi giây, trần của một dòng phụ đề
 ELEV = 80                                          # nhìn gần thẳng xuống để quân cao không che quân đứng sau
-NAMES_Y, TITLE_Y, CAP_Y = 219, 321, 432       # chừa đủ chỗ cho chữ hai dấu như Ấ, Ắ và dấu nặng
+NAMES_Y, TITLE_Y, CAP_Y = 223, 327, 435       # chừa đủ chỗ cho chữ hai dấu như Ấ, Ắ và dấu nặng
 TAKES = 4
 MAX_BYTES = 6_700_000                              # đường tải lên Google Drive nhận tối đa khoảng 7 MB một tệp
 
@@ -60,7 +61,7 @@ def frame(t: float) -> float:
 def names(im: Image.Image, g: dict) -> tuple[str, list[int]]:
     """Dòng tên hai kỳ thủ, tên danh thủ Việt Nam màu vàng."""
     last = lambda n: VN if "Quang" in n else n.split()[-1]
-    phan = [("Trắng: ", 0), (last(g["white"]), 1), ("  ·  Đen: ", 0), (last(g["black"]), 1)]; d, f = ImageDraw.Draw(im), SH.font(42, "ExtraBold")
+    phan = [("Trắng: ", 0), (last(g["white"]), 1), ("  ·  Đen: ", 0), (last(g["black"]), 1)]; d, f = ImageDraw.Draw(im), SH.font(50, "ExtraBold")
     x0 = x = (W - sum(d.textlength(q, font=f) for q, _ in phan)) / 2
     for q, _ in phan:
         d.text((x, NAMES_Y), q, font=f, fill=SH.VANG if q == VN else "white", anchor="lm", stroke_width=4, stroke_fill=(10, 5, 2)); x += d.textlength(q, font=f)
@@ -193,11 +194,22 @@ def board_layer(sp: dict, tl: dict, src: dict, work: Path, workers: int) -> Path
     b = replay(src, tl, sp["from"])
     b.update(width=BOARD[0], height=BOARD[1], fps=FPS, shots=[{"t0": 0, "t1": tl["seconds"], "shot": "bt_board", "params": {}}], calmStride=3,
              canCanh={"w": BOARD[0], "h": BOARD[1], "cua": tl["cua"], **{k: v for k, v in (src.get("canCanh") or {}).items() if k == "vua"}})
-    b["canCanh"]["vua"] = 1; b["canCanh"]["on"] = 1; b["boardView"] = {**b["boardView"], "elev": ELEV}
+    b["canCanh"]["vua"] = 1; b["canCanh"]["on"] = 1; b["boardView"] = {**b["boardView"], "elev": ELEV, "ten": 1}
     b["calm"] = [[a, z] for a, z in board_calm(b) if not any(x < z and y > a for x, y, *_ in tl["cua"])]
     plan = work / "board.json"; plan.write_text(json.dumps(b))
     a = round(tl["sections"]["lead"][0] * FPS)
     return layer_slices(plan, "arena", work / "board", a, round(tl["seconds"] * FPS), workers)
+
+
+def slow_layer(sp: dict, tl: dict, work: Path, workers: int) -> Path | None:
+    """Mồi quay chậm: từ lúc trúng đòn tới hết đoạn mồi, dựng dày CHAM khung mỗi giây rồi phát ở FPS, để người lướt kịp thấy cú đánh."""
+    n = sp.get("hook_ply", sp["key"])
+    if n not in tl["impact"]:
+        return None
+    b = json.loads((work / "board.json").read_text()) | {"fps": CHAM, "calm": []}; plan = work / "mo.json"; plan.write_text(json.dumps(b))
+    a, w = round(tl["impact"][n] * CHAM), hook_window(sp, tl)
+    dai = round(tl["sections"]["hook"][1] * FPS) - round((tl["impact"][n] - w[0]) * FPS)
+    return layer_slices(plan, "arena", work / "mo", a, min(a + max(dai, 4 * workers), int(w[1] * CHAM)), workers)
 
 
 def clash_layer(workers: int) -> Path:
@@ -361,7 +373,7 @@ def backdrop(ban: Image.Image) -> Image.Image:
     return im.convert("RGB")
 
 
-def compose(sp: dict, tl: dict, caps: list[dict], layer: Path, clash: Path, wav: Path, work: Path, out: Path) -> None:
+def compose(sp: dict, tl: dict, caps: list[dict], layer: Path, clash: Path, cham: Path | None, wav: Path, work: Path, out: Path) -> None:
     g, sec = game(sp["code"]), tl["sections"]
     f0, N = round(sec["lead"][0] * FPS), round(tl["seconds"] * FPS)
     w = hook_window(sp, tl); ha, hz = round(w[0] * FPS) - f0, round(w[1] * FPS) - f0 - 1
@@ -383,8 +395,8 @@ def compose(sp: dict, tl: dict, caps: list[dict], layer: Path, clash: Path, wav:
                 note(k, s, SH.text(a, s, y, 118))
         else:
             note(k, *names(a, g))
-            note(k, cau, SH.text(a, cau, TITLE_Y, 86))
-            note(k, "giải đấu", SH.text(a, f"{g['event_vi'].split(',')[0]} · {g['date'][:4]}", 1672, 44, (226, 205, 150), "Bold", 3), decor=True)
+            note(k, cau, SH.text(a, cau, TITLE_Y, 82))
+            note(k, "giải đấu", SH.text(a, f"{g['event_vi'].split(',')[0]} · {g['date'][:4]}", 1672, 54, (226, 205, 150), "Bold", 3), decor=True)
         chu[k] = a
     ten = Image.new("RGBA", (W, H)); note("clash", "CỜ VUA 3D", SH.text(ten, "CỜ VUA 3D", 1380, 116, stroke=9))
     bia = Image.open(ROOT / "seo/hub_quang_liem" / sp["code"] / f"{sp['code']}.jpg").convert("RGB"); bia = bia.resize((1000, round(bia.height * 1000 / bia.width)), Image.LANCZOS)
@@ -411,6 +423,8 @@ def compose(sp: dict, tl: dict, caps: list[dict], layer: Path, clash: Path, wav:
         return im
     # mở đầu: cận cảnh đòn quyết định, lấy lại từ lớp bàn; hết cửa sổ thì giữ khung cuối và tiến gần dần
     clip = [can(f) for i, f in enumerate(SH.frames(layer, LAYER)) if ha <= i <= hz]
+    if cham:
+        clip = clip[:round((tl["impact"][sp.get("hook_ply", sp["key"])] - w[0]) * FPS)] + [can(f) for f in SH.frames(cham, LAYER)]
     for i in range(nb):
         f = clip[min(i, len(clip) - 1)]; z = 1 + 0.05 * i / nb; m = (BOARD[0] * (1 - 1 / z) / 2, BOARD[1] * (1 - 1 / z) / 2)
         put(stage(f.transform(BOARD, Image.AFFINE, (1 / z, 0, m[0], 0, 1 / z, m[1]), Image.BICUBIC), "hook"))
@@ -483,7 +497,7 @@ def build(sp: dict, out: Path, workers: int, voice_only: bool = False) -> None:
     print(json.dumps({"seconds": tl["seconds"], "sections": tl["sections"], "cua": tl["cua"]}), flush=True)
     clash = clash_layer(workers); layer = board_layer(sp, tl, src, work, workers)
     goc = work / "goc.mp4"
-    compose(sp, tl, caps, layer, clash, wav, work, goc); shrink(goc, tl["seconds"], out)
+    compose(sp, tl, caps, layer, clash, slow_layer(sp, tl, work, workers), wav, work, goc); shrink(goc, tl["seconds"], out)
     thumbnail(sp, layer, tl, out.with_suffix(".jpg"))
     out.with_suffix(".srt").write_text(srt(caps))
     (work / "film.json").write_text(json.dumps({"sha256": hashlib.sha256(out.read_bytes()).hexdigest()}))

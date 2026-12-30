@@ -98,7 +98,7 @@ export class BoardView {
     this.ep = ep; this.chars = chars; this.thep = opts.set === 'steel';
     scene.fog = null;                                             // máy đứng xa: sương của bối cảnh làm bạc màu bàn cờ
     this.elev = opts.elev ?? 52; this.fov = opts.fov ?? 11; this.day = opts.day ?? 0.86; this.mep = opts.vien ? 4 + opts.vien : 4.42;
-    this.gian = opts.gian ?? 1 / Math.sin(this.elev * Math.PI / 180);
+    this.ten = !!opts.ten; this.gian = opts.gian ?? 1 / Math.sin(this.elev * Math.PI / 180);
     for (const p of ep.pieces) {
       const ch = chars[p.id], cot = 'abcdefgh'.indexOf((p.square || ep.plies.find(q => q.promotion?.toId === p.id)?.promotion.square || 'a1')[0]);
       // Đứng yên thì cả hai phe quay mặt về người xem, Mã đứng nghiêng quay vào giữa bàn, để nhìn nhỏ vẫn nhận ra quân;
@@ -118,6 +118,12 @@ export class BoardView {
       const nen = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 1).rotateX(-Math.PI / 2).translate(0, 0, 0.5), phang(0x0c2348, 0.55));
       const lop = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 1).rotateX(-Math.PI / 2).translate(0, 0.004, 0.5), phang(LAM, 0.95));
       nen.renderOrder = 4; lop.renderOrder = 5; hop.add(nen, lop);
+      if (this.ten) {                                            // mũi tên to vẽ đè lên quân, đủ thấy trên điện thoại (chỉ Short bật)
+        const tam = (w, l, mau, op, y) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-w, y, 0, 0, y, l, w, y, 0], 3)); return new THREE.Mesh(g, phang(mau, op)); };
+        const dauNen = tam(0.4, 0.56, 0x061a3a, 0.8, 0.001), dau = tam(0.29, 0.42, 0x2f9bff, 1, 0.005); dauNen.position.z = -0.06; hop.userData.dau = new THREE.Group(); hop.userData.dau.add(dauNen, dau); hop.add(hop.userData.dau);
+        nen.scale.x = 1.25; lop.scale.x = 1.5; lop.material.color.set(0x2f9bff); hop.userData.than = [nen, lop];
+        [nen, dauNen, lop, dau].forEach((m, j) => { m.material.depthTest = false; m.material.side = THREE.DoubleSide; m.renderOrder = 20 + j; });
+      }
       return { hop, goc: oVuong(LAM, 0.62, 2), dich: oVuong(LAM, 0.85, 3) };
     });
     this.chieu = oVuong(DO, 0.85, 3);
@@ -332,8 +338,15 @@ export class BoardView {
         const L = q[0].distanceTo(q[1]), giao = this.thep && P.capture && t < P.t1 - 0.12 * (P.t1 - P.t0), l = Math.max(0, L - (giao ? 0.62 : 0)) * smooth(seg(t, P.t0, den));   // đang giao đấu: vệt lam dừng trước nạn nhân, không đè lên
         v.hop.position.copy(q[0]).setY(0.03); v.hop.rotation.y = Math.atan2(q[1].x - q[0].x, q[1].z - q[0].z);
         const an = giao ? smooth(seg(t, den - 0.35, den - 0.12)) : 0;   // vào đòn thì vệt lam tắt, chỉ còn ô xuất phát: QA WCL060, vệt xuyên chân quân
+        if (this.ten) {
+          const dai = Math.max(0, l - (giao ? 0.05 : 0.44 + 0.24 * (1 - smooth(seg(t, P.t0, den))))) + 0.3, huong = q[1].clone().sub(q[0]).setY(0).normalize(), u = 0.92 * (1 - an);   // từ giữa ô đi tới sát chân quân ở ô đến
+          v.hop.position.addScaledVector(huong, -0.3); v.hop.scale.z = 1; for (const m of v.hop.userData.than) { m.scale.z = Math.max(0.01, dai - 0.4); m.material.opacity = u; }
+          v.hop.userData.dau.position.z = dai - 0.42; for (const m of v.hop.userData.dau.children) m.material.opacity = u;
+          v.hop.visible = dai > 0.55 && an < 0.99;
+        } else {
         v.hop.children.forEach((m, j) => { m.material.opacity = [0.55, 0.95][j] * (1 - an); });
         v.hop.scale.z = Math.max(l, 0.01); v.hop.visible = l > 0.01 && an < 0.99;
+        }
         v.goc.position.set(q[0].x, 0.02, q[0].z); v.dich.position.set(q[1].x, 0.022, q[1].z); v.dich.visible = giao ? t > den - 0.45 : t >= den; v.dich.material.opacity = giao ? 0.85 * smooth(seg(t, den - 0.45, den - 0.2)) : 0.85;   // ô đang bị đánh chiếm sáng lên ngay từ lúc vung đòn: QA WCL060 không nhận ra ô nào bị ăn
       });
       const vua = P.check && P.kingSq ? sqToVec(P.kingSq) : null;
