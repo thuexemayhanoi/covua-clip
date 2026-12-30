@@ -167,23 +167,40 @@ def clash_layer(workers: int) -> Path:
 
 
 def voices(sp: dict, work: Path, bo: set[str]) -> list[dict]:
-    """bo: các bản thu đã nghe sai khi trộn cùng nhạc và tiếng thép, không chọn lại."""
+    """Chọn cho mỗi câu bản thu nghe rõ nhất. bo: các bản đã nghe sai khi trộn cùng nhạc và tiếng thép, không chọn lại.
+    Câu nào hết bản dùng được thì thu thêm, tối đa 16 bản."""
     from season03 import sua_loi as L
-    L.BAN_THU = TAKES + 4 * (len(bo) > 0) + 4 * (len(bo) > 6)      # có câu nghe sai thì thu thêm bản mới
-    ds = [{"id": f"S{i + 1}", "new": x["text"]} for i, x in enumerate(sp["lines"])]
-    thu, chu = L.takes(ds, work / "thu", "Thiện Minh"), {}
-    khop = L.hear(ds, thu, work / "thu", chu); cau = {d["id"]: d["new"] for d in ds}
-    out = []
-    for d, x in zip(ds, sp["lines"]):
-        diem = lambda c: khop[c[2]] - (1.0 if SH.lost_facts(cau[d["id"]], chu[c[2]]) else 0.0)
-        con = [c for c in thu[d["id"]] if c[1] < 0.985 and str(c[2]) not in bo]
+    ds = [{"id": f"S{i + 1}", "new": x["text"]} for i, x in enumerate(sp["lines"])]; con, chon, o = list(ds), {}, work / "thu"
+    for n in range(TAKES, 17, 4):
+        L.BAN_THU = n; chu: dict = {}
+        thu = L.takes(con, o, "Thiện Minh"); khop = L.hear(con, thu, o, chu)
+        for d in list(con):
+            tot = [c for c in thu[d["id"]] if c[1] < 0.985 and str(c[2]) not in bo and khop[c[2]] >= SH.MATCH_MIN and not SH.lost_facts(d["new"], chu[c[2]])]
+            if tot:
+                c = max(tot, key=lambda c: (round(khop[c[2]], 2), -c[0])); chon[d["id"]] = (c, round(khop[c[2]], 2)); con.remove(d)
         if not con:
-            raise SystemExit(f"hết bản thu dùng được cho câu {d['id']}: {x['text']}")
-        c = max(con, key=lambda c: (round(diem(c), 2), -c[0]))
-        if diem(c) < SH.MATCH_MIN:
-            raise SystemExit(f"không bản thu nào nghe rõ và đúng: {d['id']} {x['text']} | {[(chu[q[2]], SH.lost_facts(x['text'], chu[q[2]])) for q in thu[d['id']]]}")
-        out.append({**x, "id": d["id"], "seconds": c[0], "wav": str(c[2]), "heard": round(khop[c[2]], 2)})
-    return out
+            return [{**x, "id": d["id"], "seconds": chon[d["id"]][0][0], "wav": str(chon[d["id"]][0][2]), "heard": chon[d["id"]][1]} for d, x in zip(ds, sp["lines"])]
+    raise SystemExit("không bản thu nào nghe rõ và đúng: " + " | ".join(f"{d['id']} {d['new']} => {sorted({chu[c[2]] for c in thu[d['id']]})[:3]}" for d in con))
+
+
+def speak(sp: dict, src: dict, work: Path) -> list[dict]:
+    """Giọng đã chọn, sau khi nghe lại từng câu trên bản trộn hoàn chỉnh. Kết quả giữ trong voice.json để khâu dựng hình dùng lại."""
+    from quality_control import audio_v3 as A
+    p, bo = work / "voice.json", set()
+    if p.exists() and (cu := json.loads(p.read_text()))["lines"] == sp["lines"]:
+        return cu["voice"]
+    while True:
+        vo = voices(sp, work, bo); tl = timeline(sp, vo, src)
+        if not TOTAL[0] <= tl["seconds"] <= TOTAL[1]:
+            raise SystemExit(f"dài {tl['seconds']:.1f} giây, cần {TOTAL[0]:.0f}-{TOTAL[1]:.0f}")
+        wav = sound(sp, vo, tl, src, work)
+        nghe = A.run_asr(wav, [{"id": x["id"], "t0": max(0, x["t"] - 0.1), "t1": min(tl["seconds"], x["t"] + x["seconds"] + 0.15)} for x in vo], work / "asr")["lines"]
+        hong = [(x, h["text"]) for x, h in zip(vo, nghe) if A.accuracy(x["text"], h["text"]) < SH.MATCH_MIN or SH.lost_facts(x["text"], h["text"])]
+        print(f"{sp['code']} {tl['seconds']:.1f} giây, nghe sai trên bản trộn:", [(x["id"], t) for x, t in hong], flush=True)
+        if not hong:
+            p.write_text(json.dumps({"lines": sp["lines"], "voice": vo}, ensure_ascii=False, indent=1))
+            return vo
+        bo |= {x["wav"] for x, _ in hong}
 
 
 DINH = set("con cả một của vào và để lê quang năm quân hai ba với là cùng không đã sau ở trong cho vẫn chỉ nước mà rồi nhưng thì cũng cờ bị luôn có ngay thêm "
@@ -367,7 +384,7 @@ def thumbnail(sp: dict, layer: Path, tl: dict, out: Path) -> None:
     im.convert("RGB").save(out, quality=90)
 
 
-def build(sp: dict, out: Path, workers: int) -> None:
+def build(sp: dict, out: Path, workers: int, voice_only: bool = False) -> None:
     if out.exists():
         raise FileExistsError(out)
     if bad := errors(sp):
@@ -375,19 +392,10 @@ def build(sp: dict, out: Path, workers: int) -> None:
     work = out.with_suffix(""); work.mkdir(parents=True, exist_ok=True)
     (work / "spec.json").write_text(json.dumps(sp, ensure_ascii=False, indent=1))
     src = load(f"work/episodes/{sp['code']}/v3/battle.json")
-    from quality_control import audio_v3 as A
-    bo: set[str] = set()
-    while True:                                    # nghe lại từng câu trên bản trộn hoàn chỉnh trước khi tốn công dựng hình
-        vo = voices(sp, work, bo); tl = timeline(sp, vo, src); caps = captions(vo, tl)
-        if not TOTAL[0] <= tl["seconds"] <= TOTAL[1]:
-            raise SystemExit(f"dài {tl['seconds']:.1f} giây, cần {TOTAL[0]:.0f}-{TOTAL[1]:.0f}")
-        wav = sound(sp, vo, tl, src, work)
-        nghe = A.run_asr(wav, [{"id": x["id"], "t0": max(0, x["t"] - 0.1), "t1": min(tl["seconds"], x["t"] + x["seconds"] + 0.15)} for x in vo], work / "asr")["lines"]
-        hong = [x for x, h in zip(vo, nghe) if A.accuracy(x["text"], h["text"]) < SH.MATCH_MIN or SH.lost_facts(x["text"], h["text"])]
-        print("nghe sai trên bản trộn:", [(x["id"], h["text"]) for x, h in zip(vo, nghe) if x in hong], flush=True)
-        if not hong:
-            break
-        bo |= {x["wav"] for x in hong}
+    vo = speak(sp, src, work)
+    if voice_only:
+        return
+    tl = timeline(sp, vo, src); caps = captions(vo, tl); wav = sound(sp, vo, tl, src, work)
     (work / "timeline.json").write_text(json.dumps(tl | {"voice": vo}, ensure_ascii=False, indent=1))
     print(json.dumps({"seconds": tl["seconds"], "sections": tl["sections"], "cua": tl["cua"]}), flush=True)
     clash = clash_layer(workers); layer = board_layer(sp, tl, src, work, workers)
@@ -402,11 +410,11 @@ def build(sp: dict, out: Path, workers: int) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--spec", required=True); ap.add_argument("--out", required=True); ap.add_argument("--workers", type=int, default=4); ap.add_argument("--check", action="store_true")
+    ap.add_argument("--spec", required=True); ap.add_argument("--out", required=True); ap.add_argument("--workers", type=int, default=4); ap.add_argument("--check", action="store_true"); ap.add_argument("--voice", action="store_true")
     a = ap.parse_args(); sp = json.loads(Path(a.spec).read_text())
     if a.check:
         bad = errors(sp); print("\n".join(bad) or "ổn"); raise SystemExit(bool(bad))
-    build(sp, Path(a.out).resolve(), a.workers)
+    build(sp, Path(a.out).resolve(), a.workers, a.voice)
 
 
 if __name__ == "__main__":
