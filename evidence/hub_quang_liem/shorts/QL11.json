@@ -1,0 +1,373 @@
+{
+ "ep": "QL11",
+ "kind": "short_trailer",
+ "video": "QL11.mp4",
+ "sha256": "357e3cb5f65584b9e16cc9a441165b6f25a22be124dc9bba3265e8461ba221f3",
+ "minimum": 7.0,
+ "verdict": "PASS",
+ "failed": [],
+ "mean": 7.63,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 1169,
+   "seconds": 38.966667,
+   "bytes": 6632752
+  },
+  "moves": {
+   "pass": true,
+   "wrong": []
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 44,
+   "outside": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    17.0,
+    16.9,
+    8.5,
+    13.4,
+    11.1,
+    17.1,
+    17.1,
+    15.2,
+    18.1,
+    17.0,
+    16.2,
+    16.2,
+    15.1,
+    13.3,
+    17.7,
+    19.1,
+    18.5
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.3,
+   "true_peak_db": -4.4,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": true,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Quang Liêm ăn Tượng, Carlsen đáp sai là thua!",
+     "heard": "Quang Liêm ăn tượng, Carlson đáp sai là thua.",
+     "match": 0.89,
+     "facts_lost": []
+    },
+    {
+     "id": "S2",
+     "text": "Oslo, năm 2022. Lê Quang Liêm cầm quân trắng, gặp Magnus Carlsen.",
+     "heard": "Oslo năm 2022, Lê Quang Liêm cầm quân trắng gặp Magnus Carlsen.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Quang Liêm lấy Tượng đen. Carlsen phải ăn lại ngay!",
+     "heard": "Quang Liêm lấy tượng đen, Carlson phải ăn lại ngay.",
+     "match": 0.9,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Ăn bằng Tốt, hay bằng Mã? Chỉ một cách giữ được ván cờ!",
+     "heard": "Ăn bằng tốt hay bằng mã chỉ một cách giữ được ván cờ.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Carlsen dùng Mã ăn lại, và chiếu luôn Vua trắng!",
+     "heard": "Carson dùng mã ăn lại và chiếu luôn vua trắng",
+     "match": 0.9,
+     "facts_lost": []
+    },
+    {
+     "id": "S6",
+     "text": "Hai bên đổi nốt cặp Mã. Chỉ còn Vua và Tốt!",
+     "heard": "Hai bên đổi nốt cặp mã, chỉ còn vua và tốt.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S7",
+     "text": "Ván cờ hòa, và Quang Liêm dẫn điểm Vua cờ!",
+     "heard": "Ván Cờ Hoa và Quang Liêm dẫn điểm vua cờ.",
+     "match": 0.9,
+     "facts_lost": []
+    },
+    {
+     "id": "S8",
+     "text": "Xem trọn ván trong phim dài trên kênh nhé!",
+     "heard": "Xem chọn ván trong phim dài trên kênh nhé",
+     "match": 0.89,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "ăn quân, nửa nước 83",
+     "t": 10.763,
+     "found": true,
+     "rise_db": 21.4,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "ăn quân, nửa nước 84",
+     "t": 20.89,
+     "found": true,
+     "rise_db": 16.4,
+     "offset_ms": -5.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "ăn quân, nửa nước 85",
+     "t": 26.423,
+     "found": true,
+     "rise_db": 13.2,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": false
+    },
+    {
+     "what": "ăn quân, nửa nước 86",
+     "t": 30.692,
+     "found": true,
+     "rise_db": 31.3,
+     "offset_ms": -7.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": false
+    },
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 3.267,
+     "found": true,
+     "rise_db": 18.7,
+     "offset_ms": -12.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    }
+   ]
+  }
+ },
+ "scores": {
+  "hook": {
+   "score": 7.5,
+   "raw": 8,
+   "issues": [
+    "Khung 0 có cú đập chùy, tia lửa và câu 'Carlsen đáp sai là thua!' tạo tò mò tốt, nhưng Tượng trắng quay lưng và bị mép phải cắt một phần nên cú ra đòn kém uy lực",
+    "Bốn tầng chữ dồn lên phần trên ngay giây đầu, mắt phải chia giữa chữ và cú đánh",
+    "'TƯỢNG TRẮNG RA ĐÒN!' chung chung, chưa nói rõ điều gì đang bị đe dọa"
+   ]
+  },
+  "board": {
+   "score": 7.94,
+   "raw": 8.2,
+   "issues": [
+    "Bàn nhìn từ trên rõ, tọa độ và mũi tên xanh dễ theo, nhưng quân cao đổ lên ô phía trên (Vua c6 lấn c7, Tượng c4 lấn c5)",
+    "Tốt và Tượng, Vua nhìn từ trên có khối thân gần giống nhau, phải nhìn mũ mới phân biệt được",
+    "Số hàng 1-8 nằm sát mép trái, đè lên viền bàn",
+    "Khung 19: Mã trắng đang nhảy che Tốt e5, mũi tên chỉ còn một mẩu nằm trong ô e3"
+   ]
+  },
+  "characters_3d": {
+   "score": 7.86,
+   "raw": 8.2,
+   "issues": [
+    "Giáp thép, viền đồng, áo choàng xanh và mũ giám mục rõ vai, nhưng thân tròn bóng giống đồ chơi, ít chi tiết rèn và vết xước",
+    "Tay ngắn, bàn tay là khối cầu; vũ khí và tay cầm không khớp thuyết phục (khung 13, 16)",
+    "Mã đen ở khung 9 đứng yên, mặt vô cảm, thiếu khí thế sau cú chiếu"
+   ]
+  },
+  "climax": {
+   "score": 7.54,
+   "raw": 7.8,
+   "issues": [
+    "Cú Mã đen hạ Tượng có tia lửa, vòng xung kích và mảnh giáp văng, đọc được; tuy nhiên kiếm, ngực Tượng và chớp sáng chồng vào nhau ở khung 16",
+    "Chữ 'CHIẾU VUA!' nhưng không khung cận nào cho thấy Vua trắng; khung 17 chỉ có một ô đỏ trống, nên cú chiếu mất sức nặng",
+    "Khung 9 sau đòn chỉ còn Mã đứng một mình trên bàn trống, cao trào hụt hơi"
+   ]
+  },
+  "camera": {
+   "score": 7.48,
+   "raw": 7.8,
+   "issues": [
+    "Khung 0: Tượng trắng bị mép phải cắt một phần thân",
+    "Khung 12, 13, 14 đặt máy sau lưng Tượng trắng nên không thấy mặt quân chủ công",
+    "Khung 12 và 15 có quân phụ bị cắt dở ở mép phải",
+    "Khung 9 và 14 quân chính nhỏ, lệch trong khoảng bàn trống"
+   ]
+  },
+  "lighting": {
+   "score": 7.86,
+   "raw": 8,
+   "issues": [
+    "Phản chiếu kim loại và bóng đổ tốt, nhưng nền cận cảnh đen đặc ở khung 9, 15, 16, 17, thiếu chiều sâu",
+    "Quân đen có mảng tối lớn, chi tiết giáp chìm vào thân",
+    "Khung 6 chớp trắng làm intro bạc màu, mất tương phản",
+    "Khung 4 bàn tối hẳn so với các khung bàn trước và sau"
+   ]
+  },
+  "composition": {
+   "score": 7.38,
+   "raw": 7.6,
+   "issues": [
+    "Bàn cờ chiếm trọn chiều ngang và chữ gom phía trên, thứ bậc rõ; nhưng dải mờ bên dưới để trống khoảng một phần sáu khung",
+    "Khung 11: thẻ phim còn nằm thấp, giữa màn hình trống lớn, nhãn dưới bị cắt ở mép",
+    "Khung 5: nửa dưới sau nhãn 'Hòa để dẫn điểm Carlsen' trống",
+    "Khung 9: khoảng đen rộng giữa tiêu đề và quân Mã"
+   ]
+  },
+  "mobile": {
+   "score": 7.3,
+   "raw": 8.2,
+   "issues": [
+    "Ở 360x640, tiêu đề và phụ đề đọc ngay được, nhưng dòng tên đấu thủ nhỏ",
+    "Tốt đen và Tốt trắng nhỏ, nhiều chi tiết vụn nên khó nhận dạng nhanh",
+    "Chữ tọa độ nhỏ và sát mép màn hình"
+   ]
+  },
+  "commentary": {
+   "score": 7.4,
+   "raw": 7.6,
+   "issues": [
+    "Câu ngắn, dễ nghe, đúng diễn biến trên bàn; nhưng khẳng định 'đáp sai là thua' và 'chỉ một cách giữ được' mà không hề giải thích vì sao ăn bằng Tốt lại thua",
+    "Câu 'Hai bên đổi nốt cặp Mã' lướt qua, không nói vì sao tàn cuộc Tốt hòa",
+    "'Quang Liêm dẫn điểm Vua cờ' thiếu ngữ cảnh: hòa ván này mà dẫn điểm thì người xem mới không hiểu là điểm của cả trận",
+    "'chiếu luôn Vua trắng' và 'phim dài trên kênh nhé' hơi khô, lời mời chưa nêu lý do để xem"
+   ]
+  },
+  "subtitles": {
+   "score": 7.9,
+   "raw": 8.4,
+   "issues": [
+    "Chữ vàng viền đen và hộp phụ đề tương phản cao, không đè quân; nhưng tiêu đề và phụ đề hay lặp ý ('TƯỢNG ĂN TƯỢNG!' với 'Quang Liêm lấy Tượng đen.')",
+    "Khung 19 và 10: 'CHỈ CÒN VUA, TỐT' hiện khi Mã vẫn còn trên bàn, chữ đi trước hình",
+    "Khung 5: tiêu đề 'XEM TRỌN VÁN TRÊN KÊNH' và phụ đề 'trong phim dài trên kênh nhé!' trùng nhau"
+   ]
+  },
+  "editing": {
+   "score": 7.8,
+   "raw": 7.8,
+   "issues": [
+    "Thứ tự mồi, intro 0,9 giây, thế cờ, hỏi, giải, mời xem hợp lý; nhưng đoạn 24,1-33,2 giây chỉ có một câu lời đọc cho pha đổi Mã nên nhịp chùng",
+    "Pha Tượng ăn Tượng dùng cả làm mồi lẫn ở giây 10-11, gần như cùng góc, gây cảm giác lặp",
+    "Lời giải không cho thấy phương án sai nên câu đố thiếu phần trả lời thỏa đáng",
+    "Thẻ mời xem trượt lên để lộ khung trống ở khoảng 35,7 giây"
+   ]
+  }
+ },
+ "judge": {
+  "summary": "Short rõ ràng, bàn cờ và chữ dễ đọc, cận cảnh va chạm có lực và cấu trúc câu đố đúng. Điểm yếu: không giải thích vì sao ăn bằng Tốt là thua, cú chiếu không cho thấy Vua trắng, vài khung cận trống hoặc cắt quân, nhịp chùng ở pha đổi Mã và thẻ kết còn nhiều khoảng trống. Gần mức phát hành nhưng chưa đạt đều.",
+  "model": "claude-code-session",
+  "cost_usd": 0.0,
+  "frames": [
+   {
+    "kind": "section",
+    "t": 1.37
+   },
+   {
+    "kind": "section",
+    "t": 3.18
+   },
+   {
+    "kind": "section",
+    "t": 8.18
+   },
+   {
+    "kind": "section",
+    "t": 15.57
+   },
+   {
+    "kind": "section",
+    "t": 27.07
+   },
+   {
+    "kind": "section",
+    "t": 37.35
+   },
+   {
+    "kind": "even",
+    "t": 3.25
+   },
+   {
+    "kind": "even",
+    "t": 9.74
+   },
+   {
+    "kind": "even",
+    "t": 16.24
+   },
+   {
+    "kind": "even",
+    "t": 22.73
+   },
+   {
+    "kind": "even",
+    "t": 29.23
+   },
+   {
+    "kind": "even",
+    "t": 35.72
+   },
+   {
+    "kind": "impact",
+    "t": 10.4
+   },
+   {
+    "kind": "impact",
+    "t": 10.9
+   },
+   {
+    "kind": "impact",
+    "t": 11.5
+   },
+   {
+    "kind": "impact",
+    "t": 20.53
+   },
+   {
+    "kind": "impact",
+    "t": 21.03
+   },
+   {
+    "kind": "impact",
+    "t": 21.63
+   },
+   {
+    "kind": "phone",
+    "t": 7.79
+   },
+   {
+    "kind": "phone",
+    "t": 25.33
+   }
+  ]
+ }
+}

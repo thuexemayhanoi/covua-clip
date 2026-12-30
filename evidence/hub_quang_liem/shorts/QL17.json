@@ -1,0 +1,349 @@
+{
+ "ep": "QL17",
+ "kind": "short_trailer",
+ "video": "QL17.mp4",
+ "sha256": "8b9b592568b73b6dd0a020d3b61e2bce0a5ac22b8aea073a31e59e6acafe7350",
+ "minimum": 7.0,
+ "verdict": "PASS",
+ "failed": [],
+ "mean": 7.72,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 950,
+   "seconds": 31.666667,
+   "bytes": 6601498
+  },
+  "moves": {
+   "pass": true,
+   "wrong": []
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 51,
+   "outside": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    16.1,
+    13.5,
+    16.6,
+    9.3,
+    13.7,
+    15.4,
+    16.9,
+    15.6,
+    18.8,
+    13.6,
+    16.6,
+    15.6,
+    14.6,
+    16.4,
+    14.0,
+    19.1,
+    18.5
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.4,
+   "true_peak_db": -4.9,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": true,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Quang Liêm lao cả Xe vào Vua của Carlsen!",
+     "heard": "Hoàng Liêm lao cả xe vào vua của Carlson",
+     "match": 0.78,
+     "facts_lost": []
+    },
+    {
+     "id": "S2",
+     "text": "Chung kết Champions Chess Tour, năm 2022. Lê Quang Liêm cầm quân đen.",
+     "heard": "Chủng kết Champions Test Tour năm 2022 Lê Quang liêm cẩm quân đen",
+     "match": 0.77,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Hậu trắng ăn Tốt, dọn đường cho con Tốt thông.",
+     "heard": "Hậu trắng ăn tốt, dọn đường cho con tốt thông",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Tới lượt Đen. Phòng thủ, hay đánh thẳng vào Vua trắng?",
+     "heard": "Tới lượt đen, phòng thủ hay đánh thẳng vào vua trắng",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Xe đen ăn Tốt, chiếu! Vua không ăn lại được, vì có Mã giữ.",
+     "heard": "Xe đen ăn tốt chiếu, vua không ăn lại được vì có mã giữ.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S6",
+     "text": "Vua trắng nép vào góc, và Xe đen đành rút về.",
+     "heard": "Vua trắng nếp vào góc và xe đen đành rút về.",
+     "match": 0.91,
+     "facts_lost": []
+    },
+    {
+     "id": "S7",
+     "text": "Carlsen đẩy con Tốt thông lên, và thắng sau 54 nước.",
+     "heard": "Carson đẩy con tốt không lên và thắng sau 54 nước.",
+     "match": 0.82,
+     "facts_lost": []
+    },
+    {
+     "id": "S8",
+     "text": "Xem trọn ván trong phim dài trên kênh nhé!",
+     "heard": "Xem trọn ván trong phim dài trên kênh nhé",
+     "match": 1.0,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "ăn quân, nửa nước 77",
+     "t": 10.363,
+     "found": true,
+     "rise_db": 29.0,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "ăn quân, nửa nước 78",
+     "t": 19.108,
+     "found": true,
+     "rise_db": 21.2,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 3.433,
+     "found": true,
+     "rise_db": 18.6,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    }
+   ]
+  }
+ },
+ "scores": {
+  "hook": {
+   "score": 7.1,
+   "raw": 7.6,
+   "issues": [
+    "Khung 1,45 s và 2,64 s chỉ thấy Xe đen đã đứng yên cạnh Vua trắng; hai khung này không có tia lửa, vũ khí hay Tốt bị húc, nên cú ra đòn yếu hơn hẳn khung 19,24 s.",
+    "Phụ đề bị ngắt thành 'Xe vào Vua của Carlsen!', mất chủ ngữ và động từ 'lao' khi xem tắt tiếng.",
+    "Vua trắng, mục tiêu của đòn, bị cắt mép phải và ở 2,64 s mất cả đầu."
+   ]
+  },
+  "board": {
+   "score": 8.04,
+   "raw": 8.3,
+   "issues": [
+    "Mã đen f4 nhìn từ trên xuống thành khối tròn có mõm ngang, khó nhận ra, trong khi nó là quân giữ ô g2 của lời giải.",
+    "Vệt nước đi là đoạn xanh ngắn, không có đầu mũi tên, bị quân che một phần; hướng đi phải suy ra.",
+    "Tọa độ hàng ép sát mép trái và bóng đổ dài của quân lấn sang ô bên, làm rối cột g-h."
+   ]
+  },
+  "characters_3d": {
+   "score": 7.96,
+   "raw": 8.3,
+   "issues": [
+    "Tay và khớp là các khối cầu trơn, trông như đồ chơi nhựa bóng hơn là giáp thép rèn.",
+    "Hậu trắng có mặt và râu tóc gần giống Vua, chủ yếu phân biệt nhờ vương miện và áo tím.",
+    "Vũ khí của Tốt cắm xuyên sát mũ và thân ở khung 10,00 s và 18,74 s."
+   ]
+  },
+  "climax": {
+   "score": 7.94,
+   "raw": 8.2,
+   "issues": [
+    "Khung 19,24 s có tia lửa, vòng sóng và Tốt ngã rõ, nhưng thân Tốt che mũi thương và điểm chạm nên lực húc khó đọc.",
+    "Ô g2 và Mã giữ ô này không được chỉ ra trong cận cảnh, nên lý do Vua không ăn lại chỉ có trên lời.",
+    "Cao trào tắt nhanh: sau cú chiếu Xe phải rút về, không có thành quả nào trên hình."
+   ]
+  },
+  "camera": {
+   "score": 7.38,
+   "raw": 7.7,
+   "issues": [
+    "Cận cảnh ăn g2 và khung mồi cắt Vua trắng ở mép phải; khung 2,64 s và 20,58 s mất hẳn đầu Vua.",
+    "Khi máy đẩy vào, đỉnh tháp Xe chạm sát hộp phụ đề.",
+    "Lúc đọc 'có Mã giữ' thì Mã đen đã nằm ngoài khung."
+   ]
+  },
+  "lighting": {
+   "score": 8.06,
+   "raw": 8.2,
+   "issues": [
+    "Nền sau bàn gần như đen kịt, quân đen phía xa ở khung 11,10 s chìm vào nền.",
+    "Phản xạ trên thép trắng loang và mềm, ngả sang nhựa bóng.",
+    "Intro có tông màu hoàng hôn phẳng, lệch hẳn với phần còn lại."
+   ]
+  },
+  "composition": {
+   "score": 7.78,
+   "raw": 8.0,
+   "issues": [
+    "Dải dưới từ khoảng y=1150/1280 và phần dưới thẻ kết là nền mờ trống; ở thẻ kết gần một phần ba khung không có nội dung.",
+    "Bốn tầng chữ xếp chồng ở đầu khung (tên kênh, hai kỳ thủ, chữ lớn, phụ đề) khá chật, chạm sát hình 3D.",
+    "Hình 3D bị cắt cứng ở mép dưới thay vì phủ hết chiều dọc."
+   ]
+  },
+  "mobile": {
+   "score": 7.5,
+   "raw": 8.4,
+   "issues": [
+    "Ở 360x640, Mã đen f4 và các Tốt đen nhỏ, khó phân biệt nhanh.",
+    "Dòng tên kỳ thủ và tọa độ bàn cờ nhỏ, đọc được nhưng phải chú ý.",
+    "Chữ lớn và phụ đề đọc rõ, nhưng hai lớp cùng nội dung làm người xem phải đọc lặp."
+   ]
+  },
+  "commentary": {
+   "score": 7.6,
+   "raw": 7.8,
+   "issues": [
+    "Câu đố hứa hẹn đòn liều nhưng lời giải kết thúc bằng Xe rút về và Đen thua; lời đọc không nói nước chiếu có tốt hay không, nên phần thưởng hụt.",
+    "'Dọn đường cho con Tốt thông' chưa nói là Tốt d5, người mới khó theo.",
+    "Câu 4,0 s chỉ là thông tin giải đấu, làm chùng nhịp ngay sau mồi.",
+    "Lời mời xem chung chung, không để lại điều gì gây tò mò về ván đấu."
+   ]
+  },
+  "subtitles": {
+   "score": 7.6,
+   "raw": 8.1,
+   "issues": [
+    "Chữ lớn 'HẬU TRẮNG ĂN TỐT' đã hiện ở 6,3-8,1 s khi phụ đề còn nói về giải đấu và Hậu chưa đi, lệch nội dung.",
+    "Phụ đề ngắt cụm vụng: 'Tour, năm 2022.', 'Tới lượt Đen. Phòng thủ,', 'Xe vào Vua của Carlsen!'.",
+    "Chữ lớn và phụ đề lặp gần nguyên văn ở 'XE ĂN TỐT, CHIẾU!' và 'XE ĐÀNH RÚT VỀ'."
+   ]
+  },
+  "editing": {
+   "score": 8.0,
+   "raw": 8.0,
+   "issues": [
+    "Từ 3,8 đến khoảng 9,3 s bàn cờ gần như đứng yên để đọc thông tin giải, dài so với video 32 giây.",
+    "Mồi đã cho thấy Xe cạnh Vua trắng, làm lộ đáp án câu đố 'Đen liều không?'.",
+    "Intro cảnh rừng hoàng hôn chen giữa mồi và thế cờ, khác phong cách và làm đứt mạch.",
+    "Sau cú chiếu, ba nước cuối đi nhanh trên bàn từ trên xuống, kết hụt năng lượng trước lời mời xem."
+   ]
+  }
+ },
+ "judge": {
+  "summary": "Short có trình tự rõ: mồi, intro ngắn, thế cờ, câu hỏi có thanh đếm, lời giải, mời xem. Bàn cờ sạch, chữ lớn dễ đọc và cú Xe húc Tốt ở 19,24 s có lực. Điểm yếu chính: mồi mở đầu tĩnh và lộ đáp án, Vua trắng hay bị cắt khỏi khung, Mã giữ g2 không được cho thấy, chữ lớn đi trước hình ở đoạn dẫn, và lời giải kết bằng Xe rút lui nên phần thưởng của câu đố hụt.",
+  "model": "claude-code-session",
+  "cost_usd": 0.0,
+  "frames": [
+   {
+    "kind": "section",
+    "t": 1.45
+   },
+   {
+    "kind": "section",
+    "t": 3.35
+   },
+   {
+    "kind": "section",
+    "t": 8.07
+   },
+   {
+    "kind": "section",
+    "t": 15.08
+   },
+   {
+    "kind": "section",
+    "t": 23.13
+   },
+   {
+    "kind": "section",
+    "t": 30.05
+   },
+   {
+    "kind": "even",
+    "t": 2.64
+   },
+   {
+    "kind": "even",
+    "t": 7.92
+   },
+   {
+    "kind": "even",
+    "t": 13.19
+   },
+   {
+    "kind": "even",
+    "t": 18.47
+   },
+   {
+    "kind": "even",
+    "t": 23.75
+   },
+   {
+    "kind": "even",
+    "t": 29.03
+   },
+   {
+    "kind": "impact",
+    "t": 10.0
+   },
+   {
+    "kind": "impact",
+    "t": 10.5
+   },
+   {
+    "kind": "impact",
+    "t": 11.1
+   },
+   {
+    "kind": "impact",
+    "t": 18.74
+   },
+   {
+    "kind": "impact",
+    "t": 19.24
+   },
+   {
+    "kind": "impact",
+    "t": 19.84
+   },
+   {
+    "kind": "phone",
+    "t": 6.33
+   },
+   {
+    "kind": "phone",
+    "t": 20.58
+   }
+  ]
+ }
+}

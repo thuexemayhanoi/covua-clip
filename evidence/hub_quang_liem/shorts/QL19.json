@@ -1,0 +1,327 @@
+{
+ "ep": "QL19",
+ "kind": "short_trailer",
+ "video": "QL19.mp4",
+ "sha256": "38cd32552e25e8e74c81345ac5a815e8e752617064ad1828fb35f774e1079167",
+ "minimum": 7.0,
+ "verdict": "PASS",
+ "failed": [],
+ "mean": 7.93,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 1022,
+   "seconds": 34.066667,
+   "bytes": 6598424
+  },
+  "moves": {
+   "pass": true,
+   "wrong": []
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 53,
+   "outside": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    16.2,
+    14.6,
+    10.6,
+    14.2,
+    11.5,
+    15.3,
+    17.5,
+    14.3,
+    15.3,
+    18.2,
+    16.4,
+    17.5,
+    12.4,
+    19.1,
+    17.1,
+    19.5,
+    12.3,
+    19.1,
+    18.5
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.3,
+   "true_peak_db": -4.9,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": true,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Ăn cả Xe của Carlsen, mà lại không thắng!",
+     "heard": "Ăn cả xe của Carlson mà lại không thắng.",
+     "match": 0.89,
+     "facts_lost": []
+    },
+    {
+     "id": "S2",
+     "text": "Crypto Cup, năm 2022. Lê Quang Liêm cầm quân đen, gặp Carlsen.",
+     "heard": "Crypto Cup năm 2022, Lê Quang liêm cầm quân đen gặp Carlson.",
+     "match": 0.92,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Tốt trắng lên che. Xe đen sang cột trống, ngắm hàng cuối!",
+     "heard": "Tốt trắng lên tre, xe đen sang cột trống ngắm hàng cuối.",
+     "match": 0.92,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Tới lượt Trắng. Có một nước rất khó tin. Bạn nhìn ra không?",
+     "heard": "Tới lượt trắng, có một nước rất khó tin, bạn nhìn ra không?",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Xe trắng tự đứng trước mũi Xe đen, và bị ăn luôn!",
+     "heard": "Xe trắng tự đứng trước mũi xe đen và bị ăn luôn.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S6",
+     "text": "Rồi Hậu trắng chiếu liên tục, từ bên này sang bên kia.",
+     "heard": "từ hậu trắng chiếu liên tục từ bên này sang bên kia.",
+     "match": 0.92,
+     "facts_lost": []
+    },
+    {
+     "id": "S7",
+     "text": "Đen hơn hẳn một Xe mà không thoát được. Ván cờ hòa!",
+     "heard": "Đen hơn hẳn một xe mà không thoát được, ván cửa hòa.",
+     "match": 0.92,
+     "facts_lost": []
+    },
+    {
+     "id": "S8",
+     "text": "Xem trọn ván trong phim dài trên kênh nhé!",
+     "heard": "Xem chọn ván trong phim dài trên kênh nhé",
+     "match": 0.89,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "ăn quân, nửa nước 64",
+     "t": 21.208,
+     "found": true,
+     "rise_db": 23.0,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 3.267,
+     "found": true,
+     "rise_db": 18.8,
+     "offset_ms": -12.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    }
+   ]
+  }
+ },
+ "scores": {
+  "hook": {
+   "score": 7.8,
+   "raw": 8.3,
+   "issues": [
+    "Khung 0: cú húc đổ Xe bạc và chữ 'QUANG LIÊM ĂN XE!' vào thẳng việc, câu móc có nghịch lý, nhưng Xe đen bị mép phải cắt mất một phần ngay ở hình mồi",
+    "Mồi cho thấy luôn cảnh Xe trắng bị ăn và nói 'không thắng', làm lộ một phần đáp án của câu đố phía sau",
+    "Ngay sau mồi là intro cảnh rừng thông khác hẳn tông, dễ làm người xem lướt đi"
+   ]
+  },
+  "board": {
+   "score": 8.04,
+   "raw": 8.3,
+   "issues": [
+    "Ô, tọa độ và mũi tên xanh rõ, ô Vua bị chiếu tô đỏ; nhưng Tượng đen d5 che một phần Hậu trắng d6, Vua g1 che Tốt g2, Hậu g7 che Xe g8",
+    "Mã b3 nhìn từ trên chỉ thấy một khối bạc tròn, khó nhận ra",
+    "Hàng chữ a-h (khoảng y=1565/1920) nằm trong vùng giao diện YouTube che phía dưới"
+   ]
+  },
+  "characters_3d": {
+   "score": 7.86,
+   "raw": 8.2,
+   "issues": [
+    "Hai Xe thép có khe mắt, tay giáp, đinh tán, viền vàng/cam, nhận ra ngay; nhưng bề mặt nhẵn bóng như nhựa đồ chơi, ít vết xước và chi tiết giáp",
+    "Tay Xe là các khối cầu và ống đơn giản, cánh tay Xe bạc khi ngã trông rời rạc",
+    "Từ trên cao, Tốt và Mã trắng thiếu chi tiết phân biệt"
+   ]
+  },
+  "climax": {
+   "score": 8.14,
+   "raw": 8.4,
+   "issues": [
+    "Khung 13: tia lóe, mảnh giáp vỡ, vòng sáng và Xe bạc đổ cho thấy lực va chạm rõ, nhưng mảnh giáp và tia lửa còn phẳng, giống miếng giấy",
+    "Khung 14: Xe đen đứng lại một mình trên bàn trống, dư âm nhạt",
+    "Đòn chiếu vĩnh viễn, ý chính của lời giải, chỉ có ở bàn nhìn từ trên, không có cận cảnh"
+   ]
+  },
+  "camera": {
+   "score": 7.68,
+   "raw": 8.0,
+   "issues": [
+    "Khung 0: Xe đen bị cắt ở mép phải",
+    "Khung 12: Xe trắng quay lưng, che đầu mũi húc của Xe đen nên điểm chạm khó đọc",
+    "Phần lớn thời lượng là một góc thẳng từ trên xuống đứng yên"
+   ]
+  },
+  "lighting": {
+   "score": 7.96,
+   "raw": 8.1,
+   "issues": [
+    "Cận cảnh có phản chiếu kim loại và bóng đổ tốt; bàn nhìn từ trên sáng đều, hơi phẳng",
+    "Nửa trên cảnh cận (khung 12) tối sầm, Vua đen góc phải gần như chìm và bị mờ nửa chừng",
+    "Quân đen tối trên ô nâu, tách nền chủ yếu nhờ viền cam và quầng sáng"
+   ]
+  },
+  "composition": {
+   "score": 7.78,
+   "raw": 8.0,
+   "issues": [
+    "Bàn cờ chiếm trọn bề ngang, tiêu đề phân cấp rõ; nhưng bốn tầng chữ dồn sát nhau ở phần trên",
+    "Khung mời xem (5, 11): khoảng 30% dưới chỉ là nền mờ trống",
+    "Dải dưới chỉ có 'FTX Crypto Cup · 2022' và nằm trong vùng YouTube che"
+   ]
+  },
+  "mobile": {
+   "score": 7.4,
+   "raw": 8.3,
+   "issues": [
+    "Khung 15: tiêu đề, phụ đề và mũi tên đọc tốt ở 360x640, nhưng cụm Xe g8, Hậu g7, Vua h8 dính nhau, Mã b3 khó nhận",
+    "Dòng tên kỳ thủ và chữ tọa độ nhỏ",
+    "Hàng 1, chữ cột và cột h ở nửa dưới dễ bị nút và mô tả YouTube che"
+   ]
+  },
+  "commentary": {
+   "score": 8.2,
+   "raw": 8.4,
+   "issues": [
+    "Đúng cờ: Xe e2 bị ăn, Hậu chiếu d8-f6 và ván hòa; nhưng chưa giải thích vì sao Đen không thoát chiếu",
+    "'Ngắm hàng cuối' hơi tắt với người mới, không nói rõ đe dọa gì",
+    "'Từ bên này sang bên kia' mơ hồ, có thể nói rõ ô d8 và f6; câu mời xem cuối còn khuôn mẫu"
+   ]
+  },
+  "subtitles": {
+   "score": 8.1,
+   "raw": 8.6,
+   "issues": [
+    "Chữ trắng trên hộp đen viền vàng, tương phản cao, không đè quân chính; phụ đề và tiêu đề đặt sát nhau nên tranh chú ý",
+    "Tiêu đề 'BA QUÂN VÂY VUA' không khớp câu đang đọc 'cầm quân đen, gặp Carlsen'",
+    "Khung mời xem lặp ý: 'Xem trọn ván' có ở cả tiêu đề lẫn phụ đề"
+   ]
+  },
+  "editing": {
+   "score": 8.3,
+   "raw": 8.3,
+   "issues": [
+    "Thứ tự mồi, intro 0,9 giây, dẫn, hỏi, giải, mời xem hợp lý, có thanh đếm giờ; nhưng intro rừng thông trời tím lệch tông với phần còn lại",
+    "Đoạn dẫn 9 giây chủ yếu là bàn tĩnh, chậm so với Short",
+    "Chuỗi chiếu 23-30 giây không có đổi cỡ cảnh sau cao trào nên nhịp chùng"
+   ]
+  }
+ },
+ "judge": {
+  "summary": "Short có câu móc nghịch lý, cú húc Xe rõ lực, chữ đọc tốt và lời đọc đúng cờ. Còn dưới mức phát hành ở nhiều mục: Xe đen bị cắt mép ở hình mồi, vài quân che nhau trên bàn nhìn từ trên, intro lệch tông, phần chiếu vĩnh viễn thiếu cận cảnh và khung mời xem trống ở nửa dưới.",
+  "model": "claude-code-session",
+  "cost_usd": 0.0,
+  "frames": [
+   {
+    "kind": "section",
+    "t": 1.37
+   },
+   {
+    "kind": "section",
+    "t": 3.18
+   },
+   {
+    "kind": "section",
+    "t": 8.17
+   },
+   {
+    "kind": "section",
+    "t": 15.62
+   },
+   {
+    "kind": "section",
+    "t": 24.68
+   },
+   {
+    "kind": "section",
+    "t": 32.45
+   },
+   {
+    "kind": "even",
+    "t": 2.84
+   },
+   {
+    "kind": "even",
+    "t": 8.52
+   },
+   {
+    "kind": "even",
+    "t": 14.19
+   },
+   {
+    "kind": "even",
+    "t": 19.87
+   },
+   {
+    "kind": "even",
+    "t": 25.55
+   },
+   {
+    "kind": "even",
+    "t": 31.23
+   },
+   {
+    "kind": "impact",
+    "t": 20.85
+   },
+   {
+    "kind": "impact",
+    "t": 21.35
+   },
+   {
+    "kind": "impact",
+    "t": 21.95
+   },
+   {
+    "kind": "phone",
+    "t": 6.81
+   },
+   {
+    "kind": "phone",
+    "t": 22.14
+   }
+  ]
+ }
+}

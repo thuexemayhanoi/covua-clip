@@ -1,0 +1,354 @@
+{
+ "ep": "QL21",
+ "kind": "short_trailer",
+ "video": "QL21.mp4",
+ "sha256": "9f88e591f1127706b18fd5cc4add7e73bbea2aaaaae6efc4533e69bb94d35256",
+ "minimum": 7.0,
+ "verdict": "PASS",
+ "failed": [],
+ "mean": 7.7,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 1032,
+   "seconds": 34.4,
+   "bytes": 6588015
+  },
+  "moves": {
+   "pass": true,
+   "wrong": []
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 44,
+   "outside": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    14.0,
+    11.5,
+    13.8,
+    11.5,
+    18.2,
+    15.5,
+    16.7,
+    15.3,
+    14.1,
+    15.5,
+    14.4,
+    13.3,
+    15.4,
+    15.3,
+    15.5,
+    19.1,
+    18.4
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.3,
+   "true_peak_db": -5.0,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": true,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Vua của Carlsen tự tay đi ăn Tốt!",
+     "heard": "Vua của Carlsen tự tay đi ăn tốt",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S2",
+     "text": "Airthings Masters, năm 2022. Lê Quang Liêm cầm quân trắng, gặp Carlsen.",
+     "heard": "AirThings Masters năm 2022, Lê Quang Liêm cầm quân trắng, gặp Cao Sơn.",
+     "match": 0.83,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Mã trắng nhảy vào chiếu, nhắm cả Vua, Tốt và Tượng!",
+     "heard": "Mã trắng nhảy vào chiếu nhắm cả vua tốt và tượng.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Vua đen có ba lối chạy, và chỉ một lối thắng. Bạn chọn lối nào?",
+     "heard": "Vua đen có 3 lối chạy và chỉ một lối thắng. Bạn chọn lối nào?",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Vua đen áp sát Tốt trắng! Hai lối kia chỉ hòa.",
+     "heard": "Vua đen áp sát tốt trắng, hai lối kia chỉ hòa.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S6",
+     "text": "Mã trắng ăn mất Tốt. Vua của Carlsen cũng ăn lại ngay!",
+     "heard": "Mã trắng ăn mất tốt, vua của Carlson cũng ăn lại ngay",
+     "match": 0.92,
+     "facts_lost": []
+    },
+    {
+     "id": "S7",
+     "text": "Tốt đen đã có đường chạy. Carlsen thắng sau 62 nước.",
+     "heard": "Tốt đen đã có đường chạy, càng sần thắng sau 62 nước.",
+     "match": 0.82,
+     "facts_lost": []
+    },
+    {
+     "id": "S8",
+     "text": "Xem trọn ván trong phim dài trên kênh nhé!",
+     "heard": "Xem trọn ván trong phim dài trên kênh nhé",
+     "match": 1.0,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "ăn quân, nửa nước 89",
+     "t": 23.66,
+     "found": true,
+     "rise_db": 16.5,
+     "offset_ms": -5.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": false
+    },
+    {
+     "what": "ăn quân, nửa nước 90",
+     "t": 25.675,
+     "found": true,
+     "rise_db": 18.1,
+     "offset_ms": -5.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 3.133,
+     "found": true,
+     "rise_db": 18.4,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    }
+   ]
+  }
+ },
+ "scores": {
+  "hook": {
+   "score": 7.5,
+   "raw": 8.0,
+   "issues": [
+    "Khung 0 (1,30s): Tốt trắng che gần hết mặt và thân Vua đen, chỉ thấy vương miện; người lướt khó nhận ra ngay ai chém ai",
+    "Câu móc 'Vua của Carlsen tự tay đi ăn Tốt!' lạ và rõ nhưng chưa nêu cái giá hay nguy hiểm, nên độ tò mò chưa cao nhất",
+    "Ba lớp chữ cộng tên kênh cùng hiện trong giây đầu, tranh chú ý với cú chém"
+   ]
+  },
+  "board": {
+   "score": 8.04,
+   "raw": 8.3,
+   "issues": [
+    "Các khung 2, 3, 18, 19 rõ quân, ô và tọa độ, nhưng bóng đổ lệch sang ô bên cạnh làm vài ô (c5, g6, h6) hơi bẩn",
+    "Mũi tên xanh đè lên vương miện Vua đen ở e4 và f3",
+    "Lúc hỏi 'ba lối chạy' không đánh dấu ba ô d5, e3, f3; người xem phải tự tìm",
+    "Các cảnh cận 3D không có tọa độ, khó nối ô g3 với bàn nhìn từ trên"
+   ]
+  },
+  "characters_3d": {
+   "score": 7.56,
+   "raw": 7.9,
+   "issues": [
+    "Vua đen có râu, áo choàng đỏ, viền vàng dễ nhận, nhưng bàn tay chỉ là khối cầu trơn, không có ngón",
+    "Giáp nhẵn bóng như nhựa hoặc sứ, thiếu vết khắc, xước và chi tiết thép thật",
+    "Chữ thập trên vương miện là khối hộp thô, không cùng độ tinh với thân quân",
+    "Khung 4, 15: thanh kiếm to bản, phẳng, trông như gắn vào tay chứ không được nắm"
+   ]
+  },
+  "climax": {
+   "score": 7.74,
+   "raw": 8.0,
+   "issues": [
+    "Khung 10, 16: có tia lửa, vòng sáng, Tốt bật nghiêng, nhưng Tốt che thân và mặt Vua nên không thấy rõ động tác chém",
+    "Kiếm, khiên, mảnh vỡ và đầu Tốt chồng lên nhau quanh điểm va chạm, hơi rối",
+    "Nước quyết định Kf3 (khung 12-14) chỉ là Vua đứng xoay người, ít kịch tính so với vai trò là lời giải"
+   ]
+  },
+  "camera": {
+   "score": 7.28,
+   "raw": 7.6,
+   "issues": [
+    "Khung 0, 10, 16: góc từ trên cao sau lưng Tốt làm nhân vật chính là Vua bị che mặt",
+    "Khung 4, 15: lưỡi kiếm che ngang mặt Vua đen",
+    "Khung 12-14: cỡ cận Vua đẹp nhưng không có Tốt trắng trong khung, trong khi lời nói 'áp sát Tốt trắng'",
+    "Quân ở mép phải và mép trái bị cắt nửa ở khung 0, 4, 14, 17"
+   ]
+  },
+  "lighting": {
+   "score": 7.86,
+   "raw": 8.0,
+   "issues": [
+    "Phản chiếu trên thép đen và viền sáng tách khối tốt, nhưng nền phía sau đen đặc ở khung 9, 12-14, thiếu chiều sâu",
+    "Khung 10, 16: Tốt trắng cháy hồng nhạt quanh vùng nổ, mất chất thép",
+    "Intro ánh hoàng hôn nhạt, khác hẳn tông tối ấm của phần còn lại"
+   ]
+  },
+  "composition": {
+   "score": 7.38,
+   "raw": 7.6,
+   "issues": [
+    "Dải mờ phía dưới chiếm khoảng một phần sáu khung, để trống ở mọi cảnh; tránh giao diện YouTube nhưng trông như phần thừa",
+    "Đường cắt ngang cứng giữa cảnh 3D và dải mờ ở khoảng y=1068 lộ rõ",
+    "Bốn tầng chữ dồn ở phần trên, sát nhau và nặng đầu",
+    "Khung 5, 11: nửa dưới màn mời xem trống, thẻ phim nhỏ so với khung dọc"
+   ]
+  },
+  "mobile": {
+   "score": 7.5,
+   "raw": 8.4,
+   "issues": [
+    "Khung 18, 19: tiêu đề, phụ đề và quân đọc tốt ở 360x640, nhưng Tốt và Tượng đen cùng tông tối, phải nhìn kỹ mới phân biệt",
+    "Khung 19: Vua đen ở f3 đè sát Tốt f4 và mũi tên phủ lên, cụm này hơi dính",
+    "Chữ nhỏ trên thẻ phim dài ('HUYỀN THOẠI KỲ ĐÀI THẾ GIỚI', '2022') quá bé trên điện thoại"
+   ]
+  },
+  "commentary": {
+   "score": 7.9,
+   "raw": 8.1,
+   "issues": [
+    "Đúng cờ: Mã d6 nhắm Vua, Tốt b5 và Tượng f5; Vua có đúng ba ô chạy. Nhưng không giải thích vì sao hai lối kia chỉ hòa",
+    "'Vua của Carlsen cũng ăn lại ngay' dễ hiểu nhầm là ăn lại Mã; thực ra Vua ăn một Tốt khác ở g3",
+    "'Tốt đen đã có đường chạy' không nói Tốt nào, kết luận tới hơi vội",
+    "Câu 'Airthings Masters, năm 2022...' khô, làm chùng nhịp ngay sau mồi"
+   ]
+  },
+  "subtitles": {
+   "score": 7.8,
+   "raw": 8.3,
+   "issues": [
+    "Chữ to, tương phản cao, không đè lên bàn cờ, nhưng cắt câu vụn: 'cầm quân trắng, gặp Carlsen.' hay 'Lê Quang Liêm' đứng một mình",
+    "Tiêu đề 'VUA ĐEN TIẾN LÊN' không khớp phụ đề đang giới thiệu giải và kỳ thủ",
+    "'VUA ĂN TỐT!' và phụ đề gần như lặp ý nhau",
+    "Khoảng cách từ ở tiêu đề quá khít: 'ĐI ĐÂU', 'ĐEN RA' gần dính nhau"
+   ]
+  },
+  "editing": {
+   "score": 8.1,
+   "raw": 8.1,
+   "issues": [
+    "Thứ tự mồi, intro, thế cờ, câu hỏi, lời giải, mời xem mạch lạc; intro 0,9 giây gọn nhưng khác hẳn bối cảnh và màu nên cắt hơi gắt",
+    "Phần dẫn 3,5-12,8s dừng lâu trên bàn nhìn từ trên gần như tĩnh (khung 2 và 7 y hệt nhau)",
+    "Đoạn hỏi 6,3 giây có thanh đếm nhưng hình đứng yên, không gợi ý ba lối",
+    "Sau cú ăn Tốt, thế thắng của Đen chỉ được kể, chưa thấy hình chứng minh trong các khung"
+   ]
+  }
+ },
+ "judge": {
+  "summary": "Short có cấu trúc câu đố rõ, bàn cờ và chữ đọc tốt trên điện thoại, lời đọc đúng cờ. Điểm yếu chính: Vua đen bị Tốt và kiếm che ở đúng các cảnh va chạm, dải mờ dưới trống, đoạn hỏi không đánh dấu ba ô chạy, và lời giải chưa nói vì sao hai lối kia chỉ hòa. Gần mức phát hành, chưa ngang nhóm kênh hàng đầu.",
+  "model": "claude-code-session",
+  "cost_usd": 0.0,
+  "frames": [
+   {
+    "kind": "section",
+    "t": 1.3
+   },
+   {
+    "kind": "section",
+    "t": 3.05
+   },
+   {
+    "kind": "section",
+    "t": 8.13
+   },
+   {
+    "kind": "section",
+    "t": 15.95
+   },
+   {
+    "kind": "section",
+    "t": 25.15
+   },
+   {
+    "kind": "section",
+    "t": 32.78
+   },
+   {
+    "kind": "even",
+    "t": 2.87
+   },
+   {
+    "kind": "even",
+    "t": 8.6
+   },
+   {
+    "kind": "even",
+    "t": 14.33
+   },
+   {
+    "kind": "even",
+    "t": 20.07
+   },
+   {
+    "kind": "even",
+    "t": 25.8
+   },
+   {
+    "kind": "even",
+    "t": 31.53
+   },
+   {
+    "kind": "impact",
+    "t": 20.04
+   },
+   {
+    "kind": "impact",
+    "t": 20.54
+   },
+   {
+    "kind": "impact",
+    "t": 21.14
+   },
+   {
+    "kind": "impact",
+    "t": 25.32
+   },
+   {
+    "kind": "impact",
+    "t": 25.82
+   },
+   {
+    "kind": "impact",
+    "t": 26.41
+   },
+   {
+    "kind": "phone",
+    "t": 6.88
+   },
+   {
+    "kind": "phone",
+    "t": 22.36
+   }
+  ]
+ }
+}
