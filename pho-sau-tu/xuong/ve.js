@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {CANH} from './canh.js';
+import {CANH} from './canh.js';import './canh2.js';
 const Q=new URLSearchParams(location.search),W=+Q.get('w')||540,H=+Q.get('h')||675,N=+Q.get('n')||24,ten=Q.get('canh')||'dan';
 const R=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(W,H);document.body.appendChild(R.domElement);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.toneMapping=THREE.NoToneMapping;
-await document.fonts.load('800 60px "Baloo 2"','Phố Sáu Tư ẮỘỮ');await document.fonts.load('700 60px "Baloo 2"','ẮỘ');
+await document.fonts.load('800 60px "Baloo 2"','Phố Sáu Tư ẮỘỮ');await document.fonts.load('700 60px "Baloo 2"','Phố ẮỘ 0123');
 const S=new THREE.Scene(),K=await CANH[ten](S,W/H);
 // gộp lưới theo vật liệu
 S.updateMatrixWorld(true);{const m=new Map(),bo=[];S.traverse(o=>{if(o.isMesh&&!o.userData.giu){const kh=o.material.uuid+o.castShadow+o.receiveShadow;if(!m.has(kh))m.set(kh,[o.material,o.castShadow,o.receiveShadow,[]]);let g=o.geometry.clone();for(const k of Object.keys(g.attributes))if(!['position','normal'].includes(k)&&!(k==='uv'&&o.material.map))g.deleteAttribute(k);if(g.index)g=g.toNonIndexed();g.morphAttributes={};g.applyMatrix4(o.matrixWorld);if(o.matrixWorld.determinant()<0){const p=g.attributes.position.array,n=g.attributes.normal.array;for(let i=0;i<p.length;i+=9)for(let j=0;j<3;j++){let t=p[i+j];p[i+j]=p[i+3+j];p[i+3+j]=t;t=n[i+j];n[i+j]=n[i+3+j];n[i+3+j]=t}}m.get(kh)[3].push(g);bo.push(o)}});for(const o of bo)o.removeFromParent();

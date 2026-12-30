@@ -5,17 +5,17 @@ export const em=u=>{u=C(u,0,1);return u*u*(3-2*u)},ra=u=>1-(1-C(u,0,1))**3,vao=u
 const d2=(a,b,t)=>a.map((v,i)=>L(v,b[i],t));
 // nhảy cóc một ô: lấy đà, bay, đáp có nảy
 export function coc(t,t0,d,h=.55){const u=(t-t0)/d;let y=0,k=0,s=0;if(u<0){s=-.16*em((u+.32)/.32)*(u>-.32)}else if(u<1){k=em(u);y=h*4*u*(1-u);s=.17*Math.sin(u*PI)*(1-.3*u)-.16*(1-Math.min(1,u*6))}else{k=1;const q=t-t0-d;s=-.2*Math.exp(-q*11)*Math.cos(q*26)}return{y,k,s}}
-const bd=s=>[1-s*.55,1+s,1-s*.55];
-const chop=(t,ds)=>{let m=0;for(const a of ds){const q=Math.abs(t-a);if(q<.09)m=Math.max(m,.8*(1-(q/.09)**2))}return m};
-const bui=(x,z,t,k=1)=>{const g=new THREE.Group();if(t<0||t>.55)return g;const u=ra(t/.55);for(let i=0;i<9;i++){const a=i/9*2*PI+.3;g.add(cau(M.bong,[x+Math.sin(a)*(.45+.62*u)*k,.08+.2*u,z+Math.cos(a)*(.4+.45*u)*k],.15*k*(1-u)**.7*(.7+.3*Math.sin(i*5)),null,10))}return g};
-const pho=(S,{gan=0}={})=>{for(let c=-5;c<=5;c++)for(let r=-3;r<16;r++)oVuong(S,c*1.5,2.6-r*1.5,1.5,(c+r)&1?O.t:O.s,0,.3);
+export const bd=s=>[1-s*.55,1+s,1-s*.55];
+export const chop=(t,ds)=>{let m=0;for(const a of ds){const q=Math.abs(t-a);if(q<.09)m=Math.max(m,.8*(1-(q/.09)**2))}return m};
+export const bui=(x,z,t,k=1)=>{const g=new THREE.Group();if(t<0||t>.55)return g;const u=ra(t/.55);for(let i=0;i<9;i++){const a=i/9*2*PI+.3;g.add(cau(M.bong,[x+Math.sin(a)*(.45+.62*u)*k,.08+.2*u,z+Math.cos(a)*(.4+.45*u)*k],.15*k*(1-u)**.7*(.7+.3*Math.sin(i*5)),null,10))}return g};
+export const pho=(S,{gan=0}={})=>{for(let c=-5;c<=5;c++)for(let r=-3;r<16;r++)oVuong(S,c*1.5,2.6-r*1.5,1.5,(c+r)&1?O.t:O.s,0,.3);
  for(const[x,z,p,q,k,r]of[[-3.6,-3.6,'w','t',1.15,.5],[-3.7,-7,'w','x',1.05,.4],[-3.4,-10.6,'w','v',1.05,.3],[3.8,-4.6,'b','t',1.15,-.5],[3.7,-8.4,'b','v',1,-.4],[3.5,-12.6,'b','h',1.05,-.2],[-3.3,-14.5,'w','k',1.05,.2],[.4,-20,'w','h',1.4,0]]){const h=nha(p,q);doi(h,x,0,z,0,r,0,k);S.add(h)}
  for(const[x,z,k]of[[2.9,-2.2,.95],[-2.3,-5.4,.8],[2.3,-6.6,.8],[-2.1,-9,.8]]){const c=cay(k,x>0);doi(c,x,0,z);S.add(c)}{const g=sap(M.do,[M.vang,M.do,M.la2]);doi(g,-2.9,0,-1.4,0,.75,0,1.1);S.add(g)}
  for(const[x,y,z,k]of[[-6,11,-30,1.9],[7,14.5,-34,2.2],[-1,18,-36,1.8],[8,7,-32,1.7]])may(S,x,y,z,k)};
-const troiNgay=S=>nenTroi(S,[[0,'#3f9df0'],[.55,'#a5dbfc'],[1,'#fff0d8']],1.5);
-const DAY={mt:NGAY,nang:{huong:V(-.8,1.0,.95),mau:0xffe0b0,do:3.0,mem:.05},troi:{mau:0xd8e6ff,do:.92},phoi:.99,vg:.28,nb:.025,xa:60,khau:.012};
-const oSang=(x,z,m)=>mk(new THREE.BoxGeometry(1.36,.02,1.36),m,[x,.012,z]);
-const mVang=new THREE.MeshStandardMaterial({color:0xffc928,emissive:0xffa400,emissiveIntensity:.55,roughness:.5});
+export const troiNgay=S=>nenTroi(S,[[0,'#3f9df0'],[.55,'#a5dbfc'],[1,'#fff0d8']],1.5);
+export const DAY={mt:NGAY,nang:{huong:V(-.8,1.0,.95),mau:0xffe0b0,do:3.0,mem:.05},troi:{mau:0xd8e6ff,do:.92},phoi:.99,vg:.28,nb:.025,xa:60,khau:.012};
+export const oSang=(x,z,m)=>mk(new THREE.BoxGeometry(1.36,.02,1.36),m,[x,.012,z]);
+export const mVang=new THREE.MeshStandardMaterial({color:0xffc928,emissive:0xffa400,emissiveIntensity:.55,roughness:.5});
 // trả về {san(S), dv:[{dung(t),dat(t)}], cam(t), ...ánh sáng}; t là giờ phim
 export function DIEN(m,S0,env,DAI){const E=t=>{const i=C(t*24-.5,0,env.length-1.001),a=Math.floor(i);return L(env[a],env[a+1]??0,i-a)};
 return[
