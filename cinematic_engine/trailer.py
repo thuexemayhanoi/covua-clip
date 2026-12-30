@@ -166,7 +166,7 @@ def board_layer(sp: dict, tl: dict, src: dict, work: Path, workers: int) -> Path
     b = replay(src, tl, sp["from"])
     b.update(width=BOARD[0], height=BOARD[1], fps=FPS, shots=[{"t0": 0, "t1": tl["seconds"], "shot": "bt_board", "params": {}}], calmStride=3,
              canCanh={"w": BOARD[0], "h": BOARD[1], "cua": tl["cua"], **{k: v for k, v in (src.get("canCanh") or {}).items() if k == "vua"}})
-    b["canCanh"]["vua"] = 1; b["boardView"] = {**b["boardView"], "elev": ELEV}
+    b["canCanh"]["vua"] = 1; b["canCanh"]["on"] = 1; b["boardView"] = {**b["boardView"], "elev": ELEV}
     b["calm"] = [[a, z] for a, z in board_calm(b) if not any(x < z and y > a for x, y, *_ in tl["cua"])]
     plan = work / "board.json"; plan.write_text(json.dumps(b))
     a = round(tl["sections"]["lead"][0] * FPS)

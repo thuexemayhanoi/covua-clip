@@ -106,8 +106,10 @@ function datMayVua(f, cam, C, t, k) {
   if (!nho.has(f)) {
     const tI = choreo.actions[f.a].find((a) => a.kind === 'attack' && a.t0 === f.t0).tImpact;
     const mau = (S.view.giap ? [0, 0.1, 0.2, 0.5] : [0, 0.1, 0.18, 0.28]).map((d) => { choreo.apply(tI + d); view.frame(camera, tI + d, choreo); return [diemThan(f.a), diemThan(f.v)]; });
+    // C.on (chỉ Short): nhịp lấy đà trước cú đánh cũng phải nằm trọn trong khung
+    const da = C.on ? [-0.55, -0.4, -0.25, -0.12].flatMap((d) => { choreo.apply(tI + d); view.frame(camera, tI + d, choreo); return [[diemThan(f.a), diemThan(f.v)]]; }) : [];
     choreo.apply(t); view.frame(camera, t, choreo);
-    const moi = mau.flat(2), hop = new THREE.Box3().setFromPoints(moi), giua = hop.getCenter(new THREE.Vector3());
+    const moi = [...mau, ...da].flat(2), hop = new THREE.Box3().setFromPoints(moi), giua = hop.getCenter(new THREE.Vector3());
     const tg = Math.tan(cam.fov * Math.PI / 360), le = 0.95, q = new THREE.Vector3();
     let tot = null;
     for (let g = -100; g <= 100; g += 8) for (const cao of [0.36, 0.5, 0.64]) {
@@ -122,7 +124,7 @@ function datMayVua(f, cam, C, t, k) {
         xa *= Math.max((bien[1] - bien[0]) / 2, (bien[3] - bien[2]) / 2) / le;
       }
       let che = 0;   // phần hai quân đè lên nhau trong khung, dù quân nào đứng trước
-      for (const [A, V] of mau.slice(1)) {
+      for (const [A, V] of [...mau.slice(1), ...da.slice(1)]) {
         const [oA, oV] = [A, V].map((ds) => new Set(ds.map((p) => { const [x, y] = chieu(p); return `${Math.round(x * 22)},${Math.round(y * 14)}`; })));
         let chung = 0; for (const m of oV) if (oA.has(m)) chung++;
         che += chung / Math.min(oA.size, oV.size) / 3;
@@ -164,11 +166,24 @@ function canCanh(t, chinh) {
   }
   // quân khác đứng giữa máy và hai quân đang đánh thì không vẽ trong ô này
   const an = [], D = cam.position.clone().sub(tam).setY(0).normalize();
-  for (const [id, ch] of Object.entries(S.chars)) {
-    if (!ch.object.visible || id === f.a || id === f.v) continue;
+  const chanMay = (id, ch) => {
     const q = ch.object.position.clone().sub(tam).setY(0), truoc = q.dot(D), lech = q.clone().addScaledVector(D, -truoc).length();
     const gan = S.view.giap && ch.object.position.distanceTo(cam.position) < Math.max(S.chars[f.a].object.position.distanceTo(cam.position), S.chars[f.v].object.position.distanceTo(cam.position)) + 0.25 && lech < 3.2;   // bản 2: quân ngoài cuộc không chắn hai quân đang đánh
-    if (gan || (truoc > 0.25 && lech < 2.6)) { ch.object.visible = false; an.push(ch.object); if (ch.bong?.visible) { ch.bong.visible = false; an.push(ch.bong); } }
+    return gan || (truoc > 0.25 && lech < 2.6);
+  };
+  const ngoai = () => Object.entries(S.chars).filter(([id, ch]) => ch.object.visible && id !== f.a && id !== f.v);
+  let co = null;   // C.on (chỉ Short): chốt một lần cho cả cửa sổ quân nào không vẽ, để không quân nào chớp hiện chớp mất giữa cảnh
+  if (C.on) {
+    const nho = (S.anCan ||= new Map()), khoa = cua[0];
+    if (!nho.has(khoa)) {
+      const ds = new Set();
+      for (let x = cua[0]; x <= cua[1]; x += 0.1) { choreo.apply(x); S.view.frame(S.camera, x, choreo); for (const [id, ch] of ngoai()) if (chanMay(id, ch)) ds.add(id); }
+      choreo.apply(t); S.view.frame(S.camera, t, choreo); nho.set(khoa, ds);
+    }
+    co = nho.get(khoa);
+  }
+  for (const [id, ch] of ngoai()) {
+    if (co ? co.has(id) : chanMay(id, ch)) { ch.object.visible = false; an.push(ch.object); if (ch.bong?.visible) { ch.bong.visible = false; an.push(ch.bong); } }
   }
   board.hideCoords(); if (S.view.sao) S.view.sao.quaternion.copy(cam.quaternion);
   // cỡ hạt tính theo máy này; mây bụi quay mặt về máy chính nên bỏ
