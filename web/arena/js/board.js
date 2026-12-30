@@ -9,6 +9,8 @@ const BOARD_VIEW = { light: ['#edca6c', '#e9c668', '#f1ce70'], dark: ['#bd8430',
 
 // Bàn của bộ quân thép: gỗ óc chó sẫm và kem, viền gỗ nâu đỏ có chỉ vàng, bốn sao vàng ở góc.
 const STEEL = { light: ['#cfad78', '#c9a671', '#d5b480'], dark: ['#5a3620', '#54321d', '#603a23'], grain: true, chi: true };
+// Short xem trên điện thoại: ô nâu sáng hơn hẳn quân đen, ô kem đủ ấm để quân trắng nổi lên (QL04, QL07 trượt mục điện thoại vì quân đen chìm vào ô nâu).
+const STEEL_RO = { light: ['#d2ae78', '#cda871', '#d8b480'], dark: ['#87542f', '#824f2b', '#8c5933'], grain: true, chi: true };
 const O_CO = { marble: MARBLE, view: BOARD_VIEW, steel: STEEL };
 
 function boardSquares(kind = MARBLE, size = 2048, seed = 7) {
@@ -125,7 +127,7 @@ function coordLabels(vien = 0.5) {
   return grp;
 }
 
-export function buildBoard(kind = 'marble', vien = 0.5) {
+export function buildBoard(kind = 'marble', vien = 0.5, ro = false) {
   const group = new THREE.Group();
   group.name = 'board';
   const frame = new THREE.Mesh(new THREE.BoxGeometry(8 + 2 * vien, 0.16, 8 + 2 * vien),
@@ -139,7 +141,7 @@ export function buildBoard(kind = 'marble', vien = 0.5) {
   frame.receiveShadow = true;
   group.add(frame);
   const squares = new THREE.Mesh(new THREE.PlaneGeometry(8, 8),
-    new THREE.MeshStandardMaterial({ map: boardSquares(O_CO[kind]), roughness: 0.5, metalness: 0.0, envMapIntensity: 0.18 }));
+    new THREE.MeshStandardMaterial({ map: boardSquares(ro ? STEEL_RO : O_CO[kind]), roughness: 0.5, metalness: 0.0, envMapIntensity: 0.18 }));
   squares.rotation.x = -Math.PI / 2;
   squares.position.y = 0.002;
   squares.receiveShadow = true;
