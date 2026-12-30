@@ -80,10 +80,12 @@ def gates(sp: dict, tl: dict, video: Path, work: Path) -> dict:
     ev = {e["ply"]: e for e in T.load(f"work/episodes/{sp['code']}/v3/timeline.json")["events"]}
     hits = [{"what": f"ăn quân, nửa nước {k}", "t": round(x[0] + ev[int(k)]["impact_time"] - ev[int(k)]["start_time"], 3)} for k, x in tl["plies"].items() if ev[int(k)].get("captured_piece_id")]
     hits += [{"what": "hai Vua chạm kiếm", "t": round(tl["sections"]["clash"][0] + SH.CLASH[1] / T.FPS, 3)}]
-    rows = A.sfx_sync(A.decode(video), hits); gan = {round(c[2], 3) for c in tl["cua"]}
-    for q, h in zip(rows, hits):                       # tiếng ở cận cảnh phải nghe rõ; tiếng trên bàn lúc đang đọc có thể chìm dưới giọng, chỉ xét nhịp
+    # nhịp đo trên phần nhạc và tiếng động của chính bản trộn, vì phụ âm của giọng cũng là một cú vọt âm cao; nghe được hay không thì đo trên tệp giao
+    rows = A.sfx_sync(A.decode(work / "nen.wav"), hits); ro = A.sfx_sync(A.decode(video), hits); gan = {round(c[2], 3) for c in tl["cua"]}
+    for q, h, m in zip(rows, hits, ro):
+        q["heard_in_mix"] = m["found"]                      # tiếng ở cận cảnh phải nghe rõ; tiếng trên bàn lúc đang đọc có thể chìm dưới giọng, chỉ xét nhịp
         q["close"] = "kiếm" in h["what"] or any(round(tl["plies"][k][0], 3) in gan for k in tl["plies"] if h["what"].endswith(f" {k}"))
-    out["sync"] = {"pass": all(q["found"] and -60 <= q["offset_ms"] <= 60 for q in rows if q["close"]), "hits": rows}
+    out["sync"] = {"pass": all(q["found"] and q["heard_in_mix"] and -60 <= q["offset_ms"] <= 60 for q in rows if q["close"]), "hits": rows}
     return out
 
 

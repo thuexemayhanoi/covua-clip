@@ -36,7 +36,7 @@ VN = "Lê Quang Liêm"
 SECTIONS = ("hook", "lead", "ask", "answer", "end")
 CLASH = (SH.CLASH[1] + SH.CLASH[2]) / FPS
 GAP, THINK, TAIL, TOTAL = 0.22, 1.5, 0.9, (30.0, 55.0)
-NAMES_Y, TITLE_Y, CAP_Y = 222, 304, 424
+NAMES_Y, TITLE_Y, CAP_Y = 219, 313, 422       # chừa đủ chỗ cho chữ hai dấu như Ấ, Ắ và dấu nặng
 TAKES = 4
 MAX_BYTES = 6_700_000                              # đường tải lên Google Drive nhận tối đa khoảng 7 MB một tệp
 
@@ -56,7 +56,7 @@ def frame(t: float) -> float:
 def names(im: Image.Image, g: dict) -> tuple[str, list[int]]:
     """Dòng tên hai kỳ thủ, tên danh thủ Việt Nam màu vàng."""
     last = lambda n: VN if "Quang" in n else n.split()[-1]
-    phan = [("Trắng: ", 0), (last(g["white"]), 1), ("  ·  Đen: ", 0), (last(g["black"]), 1)]; d, f = ImageDraw.Draw(im), SH.font(46, "ExtraBold")
+    phan = [("Trắng: ", 0), (last(g["white"]), 1), ("  ·  Đen: ", 0), (last(g["black"]), 1)]; d, f = ImageDraw.Draw(im), SH.font(42, "ExtraBold")
     x0 = x = (W - sum(d.textlength(q, font=f) for q, _ in phan)) / 2
     for q, _ in phan:
         d.text((x, NAMES_Y), q, font=f, fill=SH.VANG if q == VN else "white", anchor="lm", stroke_width=4, stroke_fill=(10, 5, 2)); x += d.textlength(q, font=f)
@@ -276,7 +276,8 @@ def sound(sp: dict, vo: list[dict], tl: dict, src: dict, work: Path) -> Path:
             y = np.interp(np.arange(int(len(y) * S.SR / sr)) * sr / S.SR, np.arange(len(y)), y)
         intro._put(voice, y / (np.sqrt((y[np.abs(y) > 0.02] ** 2).mean()) + 1e-9) * 0.13, v["t"], 1.0)
     f32 = lambda x: x.astype(np.float32)
-    mix = voice + mixer.duck(0.6 * f32(bed), f32(voice), depth_db=9.0) + mixer.duck(0.75 * f32(fx), f32(voice), depth_db=10.0)
+    nen = mixer.duck(0.6 * f32(bed), f32(voice), depth_db=9.0) + mixer.duck(0.75 * f32(fx), f32(voice), depth_db=10.0); mix = voice + nen
+    sf.write(work / "nen.wav", nen / max(1.0, np.abs(nen).max() / 0.98), S.SR, subtype="FLOAT")      # phần không có giọng, để đo nhịp tiếng thép
     m = int(0.4 * S.SR); mix[-m:] *= np.linspace(1, 0, m)
     sf.write(work / "raw.wav", mix / max(1.0, np.abs(mix).max() / 0.98), S.SR, subtype="FLOAT")
     print(json.dumps(mixer.master_for_aac(work / "raw.wav", work / "short.wav")))
@@ -315,7 +316,7 @@ def compose(sp: dict, tl: dict, caps: list[dict], layer: Path, clash: Path, wav:
                 note(k, s, SH.text(a, s, y, 118))
         else:
             note(k, *names(a, g))
-            note(k, sp["titles"][k], SH.text(a, sp["titles"][k], TITLE_Y, 96))
+            note(k, sp["titles"][k], SH.text(a, sp["titles"][k], TITLE_Y, 90))
             note(k, "giải đấu", SH.text(a, f"{g['event_vi'].split(',')[0]} · {g['date'][:4]}", 1672, 44, (226, 205, 150), "Bold", 3), decor=True)
         chu[k] = a
     ten = Image.new("RGBA", (W, H)); note("clash", "CỜ VUA 3D", SH.text(ten, "CỜ VUA 3D", 1380, 116, stroke=9))
