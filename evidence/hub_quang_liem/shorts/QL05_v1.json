@@ -1,0 +1,366 @@
+{
+ "ep": "QL05",
+ "kind": "short_trailer",
+ "video": "QL05.mp4",
+ "sha256": "c65b61450653a26c8c7de46b33b31a8bd7b4fb31bd95efc435ad358514e796d6",
+ "minimum": 7.0,
+ "verdict": "FAIL",
+ "failed": [
+  "climax",
+  "camera"
+ ],
+ "mean": 7.23,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 1126,
+   "seconds": 37.533333,
+   "bytes": 6594586
+  },
+  "moves": {
+   "pass": true,
+   "wrong": []
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 51,
+   "outside": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    13.1,
+    15.7,
+    17.2,
+    9.7,
+    14.5,
+    19.5,
+    17.3,
+    16.7,
+    13.8,
+    19.2,
+    19.5,
+    19.1,
+    16.4,
+    14.8,
+    17.9,
+    17.4,
+    16.2,
+    15.4,
+    16.6,
+    19.1,
+    18.5
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.3,
+   "true_peak_db": -4.5,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": true,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Ăn Tốt xong, Hậu này lao vào săn Vua!",
+     "heard": "Ăn tốt xong, hậu này lao vào sân vua",
+     "match": 0.89,
+     "facts_lost": []
+    },
+    {
+     "id": "S2",
+     "text": "Chung kết Champions Chess Tour, năm 2022. Lê Quang Liêm cầm quân trắng.",
+     "heard": "Trung kết Champions Jet Tour năm 2022, Lê Quang Liêm cầm quân trắng.",
+     "match": 0.85,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Hậu trắng chiếu liền hai nước, bám theo Vua đen.",
+     "heard": "Hậu trắng chiếu liền hai nước bám theo vua đen.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Hai bên lần lượt đưa Xe ra, và Carlsen đi sai!",
+     "heard": "Hai bên lần lượt đưa xe ra và caution design.",
+     "match": 0.73,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Tới lượt Trắng. Chỉ một nước trừng phạt được. Bạn thấy chưa?",
+     "heard": "Tới lượt trắng, chỉ một nước trừng phạt được, bạn thấy chưa?",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S6",
+     "text": "Xe trắng sang cột h, đứng ngay sau Hậu!",
+     "heard": "Xe trắng sang cột hát đứng ngay sau hậu",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S7",
+     "text": "Giờ Hậu lao xuống chiếu. Vua không ăn được, vì có Xe đứng sau!",
+     "heard": "Người hậu lao xuống chiếu, vua không ăn được vì có xe đứng sau.",
+     "match": 0.93,
+     "facts_lost": []
+    },
+    {
+     "id": "S8",
+     "text": "Vua đen phải rời thành. Quang Liêm thắng sau 51 nước!",
+     "heard": "Vua Đen phải rời thành, Hoàng Liêm thắng sau 51 nước.",
+     "match": 0.91,
+     "facts_lost": []
+    },
+    {
+     "id": "S9",
+     "text": "Xem trọn ván trong phim dài trên kênh nhé!",
+     "heard": "Xem chọn ván trong phim dài trên kênh nhé",
+     "match": 0.89,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "ăn quân, nửa nước 65",
+     "t": 4.797,
+     "found": true,
+     "rise_db": 18.4,
+     "offset_ms": -7.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "ăn quân, nửa nước 66",
+     "t": 7.642,
+     "found": true,
+     "rise_db": 21.3,
+     "offset_ms": -7.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": false
+    },
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 3.133,
+     "found": true,
+     "rise_db": 18.3,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    }
+   ]
+  }
+ },
+ "scores": {
+  "hook": {
+   "score": 7.0,
+   "raw": 7.5,
+   "issues": [
+    "Mồi (khung 0) là Hậu ăn Tốt a5, không phải đòn quyết định Rh3/Qh7+ của câu đố, nên mức kịch tính thật thấp hơn lời hứa 'Hậu trắng ra đòn'.",
+    "Hậu quay lưng về máy, áo choàng tím che gần hết hình; điểm va chạm giữa kiếm và quân Tốt không rõ ở khung này.",
+    "Câu 'Ăn Tốt xong, Hậu này lao vào săn Vua' chưa tạo câu hỏi mạnh, chưa nói ngay rằng Carlsen là người bị hạ (tên chỉ nằm ở dòng chữ nhỏ)."
+   ]
+  },
+  "board": {
+   "score": 7.74,
+   "raw": 8.0,
+   "issues": [
+    "Khi xoay để đi, quân bị nhìn từ đỉnh hoặc lộn ngược: Hậu ở a5 và d8 (khung 2, 7) chỉ còn thấy vương miện, Xe ở g2 (khung 8) chúc đầu xuống, khó nhận ra ngay.",
+    "Quân cao tràn lên ô phía trên: Vua f2 đè Tốt f3, Tượng c4 đè Xe c5, Tốt g7 sát Vua g8.",
+    "Hàng tọa độ a-h ở mép dưới bàn rơi vào vùng giao diện YouTube che; góc phải dưới (cột h, hàng 1-2) cũng có nguy cơ bị nút che.",
+    "Khung 2 và 7 chỉ tô một ô, không có mũi tên, nên nước đi vừa xảy ra khó theo dõi hơn khung 3."
+   ]
+  },
+  "characters_3d": {
+   "score": 7.36,
+   "raw": 7.7,
+   "issues": [
+    "Bàn tay là khối cầu có núm tròn, cánh tay ống trơn, trông như đồ chơi và thô khi lên cận cảnh (khung 4, 15, 17).",
+    "Mặt Hậu quá sơ sài: các khối cầu ghép lại, vương miện che mắt, tay xuyên sát vào vương miện ở khung 4 và 10.",
+    "Giáp Xe ở mặt sau (khung 16) gần như trụ xám trơn, thiếu chi tiết; vai trò quân thì vẫn nhận ra tốt."
+   ]
+  },
+  "climax": {
+   "score": 6.54,
+   "raw": 6.8,
+   "issues": [
+    "Nước quyết định Rh3 (khung 15-17) chỉ là Xe trượt sang ô bên, không có va chạm hay hiệu ứng, nên cao trào phẳng hơn cả cú ăn Tốt ở đầu phim.",
+    "Hình cận Rh3 không cho thấy Hậu ở h4 hay Vua đen, nên ý 'đứng ngay sau Hậu' chỉ có trong lời đọc.",
+    "Qh7+ (khung 4, 10) là Hậu đứng một mình trên nền đen, Vua đen bị cắt ở mép trái, không thấy Xe chống lưng ở h3.",
+    "Cú va chạm đẹp nhất (khung 13, có tia lửa và mảnh vỡ) lại dành cho nước ăn Tốt phụ, dưới tiêu đề 'Chung kết 2022'."
+   ]
+  },
+  "camera": {
+   "score": 6.68,
+   "raw": 7.0,
+   "issues": [
+    "Khung 4: Vua đen bị cắt chỉ còn mảng tay và thân ở mép trái, trong khi đây là khung cần thấy cả Hậu và Vua.",
+    "Hậu nhiều lần quay lưng về máy (khung 0, 12, 14, 10), mất nét mặt và động tác.",
+    "Ở khung 16-17 hướng nhìn đổi hẳn trong nửa giây (Tốt đen từ phải sang trái), dễ mất phương hướng trên bàn cờ.",
+    "Cận cảnh lời giải quá hẹp, không cho thấy quan hệ Xe - Hậu - Vua trên cột h."
+   ]
+  },
+  "lighting": {
+   "score": 7.46,
+   "raw": 7.6,
+   "issues": [
+    "Nền cận cảnh gần như đen tuyền, quân Đen phía sau chìm mất (khung 15, 16), không gian thiếu chiều sâu.",
+    "Thép Trắng có chỗ xám phẳng, phản xạ loang như nhựa bóng (khung 16, 17), chưa ra chất kim loại nặng.",
+    "Intro sáng, phủ trắng và nhạt màu (khung 6), lệch hẳn tông tối ấm của phần còn lại."
+   ]
+  },
+  "composition": {
+   "score": 7.08,
+   "raw": 7.3,
+   "issues": [
+    "Dải mờ phía dưới chiếm khoảng một phần sáu khung, tránh giao diện YouTube nhưng trông như phần thừa, cạnh cắt với hình 3D rất gắt.",
+    "Đầu khung dồn bốn tầng chữ (tên kênh, tên hai kỳ thủ, tiêu đề, phụ đề) sát nhau, trong khi cận cảnh ngay dưới lại là mảng đen trống (khung 4, 10).",
+    "Khung kết (5, 11) để trống gần một phần ba phía dưới; ảnh bìa và chữ dồn lên trên."
+   ]
+  },
+  "mobile": {
+   "score": 7.3,
+   "raw": 8.2,
+   "issues": [
+    "Ở 360x640, quân trên bàn nhỏ và nhiều chi tiết; các quân Đen c4, b5, b6/c5 dính cụm khi đang ăn quân (khung 18).",
+    "Tọa độ nhỏ, hàng a-h dễ bị giao diện che; dòng tên kỳ thủ khá nhỏ so với tiêu đề."
+   ]
+  },
+  "commentary": {
+   "score": 7.3,
+   "raw": 7.5,
+   "issues": [
+    "Không nói Trắng vừa mất Mã ở c5 (Rxc5 có trên hình), nên người xem không hiểu cái giá và cán cân quân của thế cờ.",
+    "'Carlsen đi sai' nhưng không nói sai ở nước nào và vì sao; người xem phải tự đoán từ mũi tên.",
+    "'Hai bên lần lượt đưa Xe ra' chung chung; 'Hậu lao xuống chiếu' hơi lạ khi trên hình Hậu đi lên từ h4 tới h7.",
+    "Kết lời giải vội: không nhắc nước Rg3 cuối cùng, nhảy ngay sang 'thắng sau 51 nước', chưa cho thấy vì sao thế này thắng.",
+    "Câu mời xem cuối chung chung, không nêu lý do để xem phim dài."
+   ]
+  },
+  "subtitles": {
+   "score": 7.7,
+   "raw": 8.2,
+   "issues": [
+    "Phụ đề ngắt giữa tên riêng: 'Chung kết Champions Chess' rồi 'Tour, năm 2022.' (khung 13, 14).",
+    "Tiêu đề không khớp hình ở một số lúc: 'CARLSEN ĐI SAI!' hiện khi Trắng đang đi Xe (khung 8), 'CHUNG KẾT 2022' đè lên cú ăn quân (khung 13).",
+    "Tiêu đề và phụ đề nói trùng ý và nằm sát nhau (khung 7: 'Chiếu liền hai nước' lặp hai lần)."
+   ]
+  },
+  "editing": {
+   "score": 7.4,
+   "raw": 7.4,
+   "issues": [
+    "Cú Hậu ăn Tốt ở mồi được chiếu lại gần như y nguyên ngay sau intro (khung 0 và 13), tạo cảm giác lặp trong sáu giây đầu.",
+    "Đoạn dẫn 3,5-18 giây dài và qua nhiều nước, gần 40% thời lượng trước khi tới câu đố.",
+    "Ảnh mời xem ghi 'GỠ HÒA NGAY!' với một thế cờ khác, dễ hiểu nhầm là ván hòa ngay sau khi vừa nói Quang Liêm thắng.",
+    "Phần mời xem khoảng 3 giây, khung tĩnh, chưa có mũi tên hay chỉ dẫn bấm vào đâu. Điểm tốt là intro dưới một giây và có thanh đếm giờ lúc hỏi."
+   ]
+  }
+ },
+ "judge": {
+  "summary": "Short có cấu trúc câu đố rõ, chữ lớn dễ đọc, bàn cờ nhìn thẳng sạch và quân dễ nhận ra. Điểm yếu chính là cao trào: nước Rh3 và Qh7+ được quay quá hẹp, không cho thấy Xe - Hậu - Vua cùng lúc, và kém kịch tính hơn cú ăn Tốt đầu phim, vốn không phải đòn quyết định và còn bị chiếu lại hai lần. Lời đọc đúng cờ nhưng bỏ qua việc Trắng mất Mã và lý do Carlsen sai; ảnh mời xem 'Gỡ hòa ngay!' dễ gây hiểu nhầm. Gần mức phát hành, cần sửa cận cảnh lời giải và đoạn mở đầu.",
+  "model": "claude-code-session",
+  "cost_usd": 0.0,
+  "frames": [
+   {
+    "kind": "section",
+    "t": 1.3
+   },
+   {
+    "kind": "section",
+    "t": 3.05
+   },
+   {
+    "kind": "section",
+    "t": 10.75
+   },
+   {
+    "kind": "section",
+    "t": 20.72
+   },
+   {
+    "kind": "section",
+    "t": 28.87
+   },
+   {
+    "kind": "section",
+    "t": 35.92
+   },
+   {
+    "kind": "even",
+    "t": 3.13
+   },
+   {
+    "kind": "even",
+    "t": 9.38
+   },
+   {
+    "kind": "even",
+    "t": 15.64
+   },
+   {
+    "kind": "even",
+    "t": 21.89
+   },
+   {
+    "kind": "even",
+    "t": 28.15
+   },
+   {
+    "kind": "even",
+    "t": 34.41
+   },
+   {
+    "kind": "impact",
+    "t": 4.44
+   },
+   {
+    "kind": "impact",
+    "t": 4.94
+   },
+   {
+    "kind": "impact",
+    "t": 5.54
+   },
+   {
+    "kind": "impact",
+    "t": 24.34
+   },
+   {
+    "kind": "impact",
+    "t": 24.84
+   },
+   {
+    "kind": "impact",
+    "t": 25.44
+   },
+   {
+    "kind": "phone",
+    "t": 7.51
+   },
+   {
+    "kind": "phone",
+    "t": 24.4
+   }
+  ]
+ }
+}
