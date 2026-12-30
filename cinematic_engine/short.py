@@ -22,6 +22,7 @@ from audio import mixer, steel
 from audio import synth as S
 from cinematic_engine import intro
 from cinematic_engine.v3_render import impact_times, layer_slices
+from tts.giong import GIONG_KENH, lo_ten
 
 ROOT = Path(__file__).resolve().parents[1]
 W, H, FPS = 1080, 1920, 30
@@ -186,7 +187,7 @@ def source_errors(sp: dict) -> list[str]:
     bad += [f"dòng tên ván có chữ lạ: {w}" for w in re.findall(r"\w+", sp["foot"].lower()) if w not in ho_so]
     b = chess.Board(sp["fen"]); ply = 2 * b.fullmove_number - (1 if b.turn else 0)
     loi = writer.validate([{"anchor": "ply", "ply": ply, "text": v["text"]} for v in sp["voice"]], an)
-    return bad + [f"{x['kind']}: {x['text']}" for x in loi]
+    return bad + [f"có tên giọng: {q}" for q in lo_ten(sp)] + [f"{x['kind']}: {x['text']}" for x in loi]
 
 
 def square_centre(name: str) -> tuple[float, float]:
@@ -332,7 +333,7 @@ def compose(sp: dict, pic: dict[str, Path], caps: list[dict], wav: Path, work: P
 def voices(sp: dict, work: Path) -> list[dict]:
     from season03 import sua_loi as L
     ds = [{"id": v["id"], "new": v["text"]} for v in sp["voice"]]
-    thu, chu = L.takes(ds, work / "thu", "Thiện Minh"), {}
+    thu, chu = L.takes(ds, work / "thu", sp.get("giong") or GIONG_KENH), {}
     khop = L.hear(ds, thu, work / "thu", chu); cau = {d["id"]: d["new"] for d in ds}
     mat = {p: lost_facts(cau[i], chu[p]) for i, q in thu.items() for *_, p in q}
     khop = {p: k - (1.0 if mat[p] else 0.0) for p, k in khop.items()}       # nghe sai ô, quân, phe hay số thì chỉ dùng khi không còn bản nào

@@ -164,11 +164,13 @@ def gate_subtitles(ep_id: str, ui: dict) -> dict:
 
 def gate_commentary(ep_id: str, tl: dict, an: dict) -> dict:
     from commentary import writer
+    from tts.giong import lo_ten
     ep_dir = WORK / "episodes" / ep_id
     script = json.loads((ep_dir / "script.json").read_text())
     narr = {n["id"]: n["t"] for n in json.loads((ep_dir / "narration.json").read_text())}
     lines = [l for l in script["lines"] if l["id"] in narr]
     issues = writer.validate(lines, an)
+    ten = lo_ten(script)          # tên giọng không được có ở bất cứ đâu trong kịch bản, kể cả tiêu đề
     spoken_bad = [l["id"] for l in lines if re.search(r"\d[.,]\d|%", l["text"])]
     by = {e["ply"]: e for e in tl["events"]}
     plies = [e["ply"] for e in tl["events"]]
@@ -182,9 +184,9 @@ def gate_commentary(ep_id: str, tl: dict, an: dict) -> dict:
         if not (lo <= narr[l["id"]] <= hi):
             off.append({"id": l["id"], "ply": l["ply"], "t": narr[l["id"]], "window": [round(lo, 2), round(hi, 2)]})
     words = sum(len(l["text"].split()) for l in lines)
-    return {"lines": len(lines), "words": words, "validation_issues": issues, "decimals_or_percent": spoken_bad,
+    return {"lines": len(lines), "words": words, "validation_issues": issues, "decimals_or_percent": spoken_bad, "voice_name": ten,
             "line_outside_its_move": off, "source": script.get("source"), "edits": script.get("edits", []),
-            "pass": not issues and not spoken_bad and not off}
+            "pass": not issues and not spoken_bad and not off and not ten}
 
 
 def gate_layout(ui: dict) -> dict:

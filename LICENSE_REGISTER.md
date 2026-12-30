@@ -45,7 +45,8 @@ Tác giả là repo này, không lấy từ nguồn ngoài.
 
 ## Giọng đọc
 
-- Giọng mặc định là preset **"Thiện Minh"** của VieNeu-TTS (Apache-2.0). Giọng được chọn theo phép đo F0 ghi ở `evidence/voice_selection.json`.
+- Giọng của kênh từ 30/12/2026 là preset **"Hải Đăng"** của VieNeu-TTS (Apache-2.0), chủ repo chọn; số đo ở `tts/GIONG_TRE.md`.
+- Phim đã giao trước đó dùng preset "Thiện Minh", chọn theo phép đo F0 ghi ở `evidence/voice_selection.json`.
 - Preset "Phạm Tuyên" bị loại vì trùng tên một nhân vật công chúng có thật. Không nhân bản giọng người thật nào.
 
 ## Dịch vụ trả phí

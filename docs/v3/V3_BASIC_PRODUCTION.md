@@ -40,7 +40,7 @@ Không nới: luật cờ, biên bản so với nguồn, đồng bộ 3D/2D (1 k
 | Engine | Stockfish 19 (`sf_19`, SHA-256 trong `evidence/engine_manifest.json`), phân tích 1,5 triệu nút/nước, 8 triệu+ ở nước then chốt, MultiPV 3 |
 | Tàn cuộc | Syzygy 3–5 offline (`chess_analysis/endgame.py`) |
 | Lời bình | Claude Opus 5.5 qua `commentary/writer.py`, mọi câu qua `writer.validate()`; ngân sách `API_BUDGET_USD` $5 |
-| Giọng đọc | VieNeu-TTS v3 Turbo (Apache-2.0, ONNX int8, CPU), giọng "Thiện Minh"; checksum `tts/model.sha256` |
+| Giọng đọc | VieNeu-TTS v3 Turbo (Apache-2.0, ONNX int8, CPU), giọng "Hải Đăng" (phim giao trước 30/12/2026: "Thiện Minh"); checksum `tts/model.sha256` |
 | Âm thanh | `audio/mixer.py` (tổng hợp bằng mã, không mẫu), tiếng va chạm theo Master Timeline, master −14 LUFS |
 | Dựng hình | three.js r187 + Chromium headless (SwiftShader); lớp 3D 528×902 và lớp giao diện 1920×1080, ghép ffmpeg |
 | Giao diện | `web/broadcast/js/broadcast.js`, giao diện `emerald` |

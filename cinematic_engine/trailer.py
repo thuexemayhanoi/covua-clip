@@ -3,7 +3,7 @@ chỉ nhịp đi là mới, theo độ dài thật của từng câu đọc.
 
     COVUA_SEASON=QL python -m cinematic_engine.trailer --spec hub_quang_liem/shorts/QL01.json --out work/shorts_ql/QL01.mp4
 
-Kịch bản: {"code", "giong" (bỏ trống là "Thiện Minh"), "from", "key", "cover", "titles": {hook, lead, ask, answer, end}, "lines": [{"s", "text", "play", "close"}]}
+Kịch bản: {"code", "giong" (bỏ trống: giọng của kênh; QL là giọng cũ, xem tts/giong.py), "from", "key", "cover", "titles": {hook, lead, ask, answer, end}, "lines": [{"s", "text", "play", "close"}]}
   s: hook (cận cảnh đòn "key"), lead (dẫn vào), ask (dừng hỏi), answer (lời giải), end (mời xem phim dài)
   play: các nửa nước đi trong câu đó, liền nhau từ "from"; close: nửa nước xem cận cảnh
 """
@@ -30,6 +30,7 @@ from cinematic_engine import intro
 from cinematic_engine import short as SH
 from cinematic_engine.produce import srt
 from cinematic_engine.v3_render import layer_slices
+from tts.giong import GIONG_CU, GIONG_KENH, giong_cho, lo_ten
 
 ROOT = Path(__file__).resolve().parents[1]
 W, H, FPS, BOARD = SH.W, SH.H, SH.FPS, SH.BOARD
@@ -111,7 +112,8 @@ def errors(sp: dict) -> list[str]:
     bad += [f"biến chứng minh sai: {x['text']}" for x in sp["lines"] if x.get("proof") and x["text"] not in chung]
     bad += [f"{x['kind']}: {x['text']}" for x in writer.validate(lines, an) if not (x["kind"] == "unsupported_tactic" and x["text"] in chung)]
     bad += [f"câu thiếu chữ lớn riêng: {x['text']}" for i, x in enumerate(sp["lines"]) if x["s"] in ("lead", "answer") and thu[i - 1] == x["s"] and not x.get("title") and heading(sp, i) == sp["titles"][x["s"]]]
-    bad += [f"giọng chưa được duyệt: {sp['giong']}"] if sp.get("giong", GIONG) not in GIONG_DUOC_DUNG else []
+    bad += [f"giọng chưa được duyệt: {sp['giong']}"] if giong_cua(sp) not in GIONG_DUOC_DUNG else []
+    bad += [f"có tên giọng: {q}" for q in lo_ten(sp)]
     bad += [f"thiếu tiêu đề {k}" for k in (*SECTIONS, "final") if not sp["titles"].get(k)]
     if sp.get("hook_ply", sp["key"]) not in [p for x in sp["lines"] for p in x.get("close", [])]:
         bad.append("mồi phải là một nước có cận cảnh")
@@ -223,16 +225,19 @@ def clash_layer(workers: int) -> Path:
     return d / "layer.mp4"
 
 
-GIONG = "Thiện Minh"                       # giọng mặc định, của 30 Short Lê Quang Liêm
-GIONG_DUOC_DUNG = (GIONG, "Hải Đăng")      # "Hải Đăng": giọng nam trẻ cho loạt 60 Short, xem tts/GIONG_TRE.md
+GIONG_DUOC_DUNG = (GIONG_KENH, GIONG_CU)
 
 
-def kho(text: str, giong: str = GIONG) -> Path:
-    khoa = text if giong == GIONG else f"{giong}|{text}"      # giọng mặc định giữ khóa cũ để dùng lại được bản đã thu
+def giong_cua(sp: dict) -> str:
+    return sp.get("giong") or giong_cho(sp["code"])
+
+
+def kho(text: str, giong: str = GIONG_KENH) -> Path:
+    khoa = text if giong == GIONG_CU else f"{giong}|{text}"      # giọng cũ giữ khóa cũ để dùng lại được bản đã thu
     return ROOT / "work/shorts_ql/giong" / f"{hashlib.sha256(khoa.encode()).hexdigest()[:16]}.wav"
 
 
-def keep(x: dict, giong: str = GIONG) -> None:
+def keep(x: dict, giong: str = GIONG_KENH) -> None:
     """Cất bản thu đã nghe đúng trên bản trộn, theo nội dung câu."""
     k = kho(x["text"], giong); k.parent.mkdir(parents=True, exist_ok=True)
     if Path(x["wav"]) != k:
@@ -244,7 +249,7 @@ def voices(sp: dict, work: Path, bo: set[str]) -> list[dict]:
     Câu nào hết bản dùng được thì thu thêm, tối đa 16 bản."""
     from season03 import sua_loi as L
     ds = [{"id": f"S{i + 1}", "new": x["text"]} for i, x in enumerate(sp["lines"])]; con, chon = list(ds), {}
-    giong = sp.get("giong", GIONG); o = work / ("thu" if giong == GIONG else f"thu_{giong.replace(' ', '_')}")   # đổi giọng thì thu mới, không lẫn bản cũ
+    giong = giong_cua(sp); o = work / ("thu" if giong == GIONG_CU else f"thu_{giong.replace(' ', '_')}")   # đổi giọng thì thu mới, không lẫn bản cũ
     for d in ds:                                    # câu y hệt đã thu tốt ở một Short khác hay lần dựng trước thì dùng lại
         cu = kho(d["new"], giong)
         if cu.exists() and str(cu) not in bo:
@@ -268,7 +273,7 @@ def speak(sp: dict, src: dict, work: Path) -> list[dict]:
     from quality_control import audio_v3 as A
     p, bo = work / "voice.json", set()
     dau = lambda: hashlib.sha256((work / "short.wav").read_bytes()).hexdigest()
-    if p.exists() and (cu := json.loads(p.read_text()))["lines"] == sp["lines"] and cu.get("giong", GIONG) == sp.get("giong", GIONG):
+    if p.exists() and (cu := json.loads(p.read_text()))["lines"] == sp["lines"] and cu.get("giong", GIONG_CU) == giong_cua(sp):
         sound(sp, cu["voice"], timeline(sp, cu["voice"], src), src, work)
         if cu.get("mix") == dau():                 # mã dựng đổi thì bản trộn đổi: phải nghe lại trước khi dựng hình (QL08 từng lọt lỗi ở đây)
             return cu["voice"]
@@ -283,8 +288,8 @@ def speak(sp: dict, src: dict, work: Path) -> list[dict]:
         print(f"{sp['code']} {tl['seconds']:.1f} giây, nghe sai trên bản trộn:", [(x["id"], t) for x, t in hong], flush=True)
         if not hong:
             for x in vo:
-                keep(x, sp.get("giong", GIONG))
-            p.write_text(json.dumps({"lines": sp["lines"], "giong": sp.get("giong", GIONG), "mix": dau(), "voice": vo}, ensure_ascii=False, indent=1))
+                keep(x, giong_cua(sp))
+            p.write_text(json.dumps({"lines": sp["lines"], "giong": giong_cua(sp), "mix": dau(), "voice": vo}, ensure_ascii=False, indent=1))
             return vo
         bo |= {x["wav"] for x, _ in hong}
 

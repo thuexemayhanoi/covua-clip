@@ -3,7 +3,7 @@
 Runs inside .cache/tts/venv (see tts/setup_voice.sh). Network is never needed at synthesis
 time: model files are verified against tts/model.sha256 before loading.
 
-    .cache/tts/venv/bin/python tts/vieneu_tts.py --lines lines.json --out work/tts/EP001 [--voice "Hải Đăng"]
+    .cache/tts/venv/bin/python tts/vieneu_tts.py --lines lines.json --out work/tts/EP001 [--voice TEN]
 lines.json = [{"id": "L001", "text": "..."}, ...]  ->  out/L001.wav (48 kHz mono) + out/manifest.json
 Lines already synthesised (same text+voice hash) are reused, so reruns are free.
 """
@@ -16,6 +16,9 @@ import os
 import sys
 import time
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from giong import GIONG_KENH, lo_ten  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / ".cache" / "tts"
@@ -43,11 +46,13 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--lines", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--voice", default="Hải Đăng")
+    ap.add_argument("--voice", default=GIONG_KENH)
     ap.add_argument("--temperature", type=float, default=0.65)
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--list-voices", action="store_true")
     a = ap.parse_args()
+    if not a.list_voices and (bad := lo_ten(json.loads(Path(a.lines).read_text()))):
+        raise SystemExit("lời đọc có tên giọng, không thu: " + "; ".join(bad))
     import numpy as np
     import soundfile as sf
     verify_models()
