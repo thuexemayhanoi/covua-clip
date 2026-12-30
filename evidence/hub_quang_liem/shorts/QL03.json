@@ -1,0 +1,357 @@
+{
+ "ep": "QL03",
+ "kind": "short_trailer",
+ "video": "QL03.mp4",
+ "sha256": "140e392b50aad4c68680c5caeba515167df582dd452f013605cb75f927b6ec65",
+ "minimum": 7.0,
+ "verdict": "FAIL",
+ "failed": [
+  "hook",
+  "composition",
+  "mobile",
+  "commentary"
+ ],
+ "mean": 7.13,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 1085,
+   "seconds": 36.166667,
+   "bytes": 6614044
+  },
+  "moves": {
+   "pass": true,
+   "wrong": []
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 44,
+   "outside": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    15.9,
+    10.6,
+    13.2,
+    19.5,
+    16.7,
+    18.2,
+    17.1,
+    15.5,
+    16.9,
+    17.5,
+    19.5,
+    18.3,
+    18.2,
+    12.0,
+    19.5,
+    16.1,
+    19.1,
+    18.5
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.3,
+   "true_peak_db": -5.0,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": true,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Hậu ăn Tốt, và Vua cờ bị chặn đứng!",
+     "heard": "Hậu ăn tốt và vua cờ bị chặn đứng.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S2",
+     "text": "Skilling Open, năm 2020. Quang Liêm và Carlsen vừa đổi Mã.",
+     "heard": "Skilling Open năm 2020, Quang Liêm và Carson vừa đổi mã.",
+     "match": 0.91,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Hậu trắng xông xuống hàng cuối, chiếu Vua!",
+     "heard": "Hậu trắng xông xuống hàng cuối chiếu vua.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Vua đen chỉ có hai nước, và một nước là thảm họa. Bạn chọn nước nào?",
+     "heard": "Vua đen chỉ có hai nước và một nước là thảm họa. Bạn chọn nước nào?",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Vua đen bước lên là đúng. Nhưng Hậu trắng ăn luôn Tốt!",
+     "heard": "Vua đen bước lên là đúng, nhưng hậu trắng ăn luôn tốt.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S6",
+     "text": "Carlsen đáp trả: Hậu đen chiếu liên tục, Vua trắng không thoát được.",
+     "heard": "Carson đáp trả, hậu đen chiếu liên tục, vua trắng không thoát được.",
+     "match": 0.92,
+     "facts_lost": []
+    },
+    {
+     "id": "S7",
+     "text": "Ván cờ hòa. Quang Liêm có nửa điểm đầu tiên trước Carlsen!",
+     "heard": "Ván cờ hòa, Quang Liêm có nửa điệp đầu tiên trước Carson.",
+     "match": 0.83,
+     "facts_lost": []
+    },
+    {
+     "id": "S8",
+     "text": "Xem trọn ván trong phim dài trên kênh nhé!",
+     "heard": "Xem chọn ván trong phim dài trên kênh nhé",
+     "match": 0.89,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "ăn quân, nửa nước 57",
+     "t": 4.826,
+     "found": true,
+     "rise_db": 18.6,
+     "offset_ms": -6.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": false
+    },
+    {
+     "what": "ăn quân, nửa nước 58",
+     "t": 6.83,
+     "found": true,
+     "rise_db": 19.7,
+     "offset_ms": -5.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": false
+    },
+    {
+     "what": "ăn quân, nửa nước 61",
+     "t": 19.53,
+     "found": true,
+     "rise_db": 24.6,
+     "offset_ms": -5.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 3.133,
+     "found": true,
+     "rise_db": 18.1,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    }
+   ]
+  }
+ },
+ "scores": {
+  "hook": {
+   "score": 6.9,
+   "raw": 7.4,
+   "issues": [
+    "Khung 0: Tốt đen đổ, mảnh vỡ và tia lửa rõ, chữ lớn đọc ngay, nhưng Hậu trắng chỉ đứng thẳng nhìn, không còn tư thế ra đòn nên lực của cú chém yếu.",
+    "Câu móc 'Hậu ăn Tốt, và Vua cờ bị chặn đứng!' thổi phồng: ăn một Tốt không phải đòn chấn động, và sau đó chính Đen là bên chiếu liên tục để hòa.",
+    "Dòng tiêu đề lớn và phụ đề lặp cùng một ý 'chặn đứng Vua cờ', phí chỗ của ba giây đầu."
+   ]
+  },
+  "board": {
+   "score": 7.64,
+   "raw": 7.9,
+   "issues": [
+    "Bàn thẳng đứng, đủ 8x8, màu quân tách rõ, vệt c2-c8 xanh và ô Vua bị chiếu đỏ dễ hiểu; nhưng quân cao đè sang ô trên: Vua g1 che chân Tốt g2, Hậu đen f6 che chân Tốt f7, Vua h2 che Tốt h3.",
+    "Hàng chữ a-h nằm ở khoảng y=1565 trên khung 1920, tức trong vùng giao diện YouTube che phía dưới; người xem thật khó thấy tọa độ cột.",
+    "Khung 4 và 10: khi quân đang đi, vệt nước đi chỉ là một mẩu xanh ngắn, chưa chỉ rõ quân đến từ đâu; nước chiếu của Hậu đen không có đường chiếu tới Vua trắng."
+   ]
+  },
+  "characters_3d": {
+   "score": 7.26,
+   "raw": 7.6,
+   "issues": [
+    "Hậu và Tốt có giáp, vương miện, khăn tím, đinh tán khá riêng, nhận ra vai trò được; song thân quân dạng khối tròn ghép, tay hình ống, mặt Hậu giống mặt nạ mũi hề nên thiếu uy lực.",
+    "Nhìn từ trên xuống, Tốt trắng và Tốt đen gần như chỉ còn mũ và khiên, chi tiết giáp dồn cục.",
+    "Khung 9 và 14: thanh kiếm lớn của Hậu biến mất sau cú chém, tay để trống, mất liền mạch nhân vật."
+   ]
+  },
+  "climax": {
+   "score": 7.14,
+   "raw": 7.4,
+   "issues": [
+    "Khung 13 có vệt chém, tia lửa, vòng xung kích và Tốt vỡ, đọc được cú ăn quân; nhưng Hậu cúi gập, vệt kiếm chìm vào thân Tốt nên khoảnh khắc chạm chưa sắc.",
+    "Phụ đề lúc chém (19,17-19,67s) vẫn là 'Vua đen bước lên là đúng', trong khi hình là Hậu ăn Tốt; câu 'Nhưng Hậu trắng ăn luôn Tốt!' chỉ hiện sau khi đòn đã xong.",
+    "Cao trào thật của ván (chiếu liên tục cầm hòa) chỉ diễn ra trên bàn nhìn từ trên, không có cận cảnh hay điểm nhấn."
+   ]
+  },
+  "camera": {
+   "score": 7.18,
+   "raw": 7.5,
+   "issues": [
+    "Cận cảnh góc chéo giữ trọn Hậu và Tốt, không bị cắt; nhưng máy gần như cùng một góc ở mồi và lời giải, không đẩy vào lúc va chạm.",
+    "Khung 9 và 14: sau cú đánh Hậu nhỏ và lệch trái dưới, hai phần ba khung là bàn trống và nền đen.",
+    "Phần còn lại là một góc nhìn từ trên đứng yên hơn 20 giây, ít biến đổi cỡ cảnh.",
+    "Intro (khung 1, 6): hai Vua ở tiền cảnh bị cắt nửa người."
+   ]
+  },
+  "lighting": {
+   "score": 7.46,
+   "raw": 7.6,
+   "issues": [
+    "Thép trắng và viền vàng bắt sáng ổn, bóng đổ rõ hướng; nhưng thép đen ở cận cảnh gần chìm vào nền tối, viền tách còn mỏng.",
+    "Nền cận cảnh là khoảng nâu đen phẳng, không có chiều sâu hay ánh sáng không khí.",
+    "Khung 2 bàn tối hẳn đi so với khung 3, 7, làm ô tối và quân đen khó tách; ánh sáng ấm của intro lệch hẳn tông phần chính."
+   ]
+  },
+  "composition": {
+   "score": 6.98,
+   "raw": 7.2,
+   "issues": [
+    "Bàn cờ chiếm giữa khung, tầng chữ trên rõ; nhưng vùng chữ dồn chật: dấu của 'ĐỔI MÃ' và 'ĂN TỐT!' chạm dòng tên kỳ thủ phía trên.",
+    "Dòng 'CỜ VUA 3D' nằm trong vùng giao diện che phía trên, còn 'Skilling Open · 2020', thanh đếm giờ và chữ a-h nằm trong vùng che phía dưới; cột h (nơi Vua trắng chạy) bị nút bên phải đè.",
+    "Khung 5 và 11: khoảng 30% dưới khung chỉ là nền mờ trống, trọng tâm dồn lên trên.",
+    "Khung 9 và 14: mảng đen lớn giữa phụ đề và quân."
+   ]
+  },
+  "mobile": {
+   "score": 6.9,
+   "raw": 7.8,
+   "issues": [
+    "Khung 360x640: tiêu đề vàng và phụ đề trắng đọc tốt, nhận ra Vua, Hậu, Tốt; nhưng quân nhỏ khoảng 40 điểm ảnh, Tốt đen trên ô nâu dễ hòa vào nhau.",
+    "Khung 15: Mã trắng nằm ngang và Tốt đen đang lao trên nền tối khó đoán là quân gì.",
+    "Dòng tên kỳ thủ và 'Skilling Open · 2020' nhỏ; chữ a-h và thanh đếm giờ bị giao diện điện thoại che."
+   ]
+  },
+  "commentary": {
+   "score": 6.4,
+   "raw": 6.6,
+   "issues": [
+    "Sai cờ ở câu đố: 'Vua đen chỉ có hai nước' không đúng. Sau Qc8+ Vua đen chỉ có một ô là g7 (f8, h8 đều bị Hậu khống chế); nước hợp lệ thứ hai là Hậu đen lùi về d8 chắn. Phải nói 'Đen chỉ có hai nước'.",
+    "Lời giải chỉ nói 'bước lên là đúng', không cho biết nước thảm họa là gì (Hậu chắn ở d8 thì mất Hậu), nên câu đố bị bỏ lửng.",
+    "'Vua cờ bị chặn đứng' mâu thuẫn với đoạn sau, nơi Carlsen chủ động chiếu liên tục để giữ hòa.",
+    "'Hậu trắng xông xuống hàng cuối' trong khi trên hình Hậu đi lên, dễ gây lệch.",
+    "Câu ngắn, tiếng Việt nhìn chung tự nhiên, kết quả hòa nói rõ."
+   ]
+  },
+  "subtitles": {
+   "score": 7.1,
+   "raw": 7.6,
+   "issues": [
+    "Chữ trắng trên hộp đen viền vàng tương phản cao, một dòng, không che quân; nhưng tiêu đề lớn không theo kịp nội dung: 'ĐỔI MÃ' vẫn treo khi Hậu trắng xông xuống (9,04s), 'ĂN TỐT!' treo tới tận đoạn chiếu liên tục (25-27s).",
+    "Phụ đề cắt câu vụn: 'Hậu trắng xông xuống', 'Hậu đen chiếu liên tục,' còn dấu phẩy cuối, 'trong phim dài trên kênh nhé!'.",
+    "Dấu mũ, dấu hỏi của tiêu đề chạm dòng tên phía trên; tiêu đề sát mép hộp phụ đề."
+   ]
+  },
+  "editing": {
+   "score": 7.5,
+   "raw": 7.5,
+   "issues": [
+    "Thứ tự mồi, intro 0,9 giây, thế cờ, dừng hỏi, lời giải, mời xem rõ ràng, tổng 36 giây hợp lý; nhưng intro cảnh rừng sáng chen vào giữa hai cảnh tối làm đứt mạch.",
+    "Mồi đã phát nguyên cú Hậu ăn Tốt và lời giải phát lại gần như cùng góc, nên cao trào mất bất ngờ.",
+    "Đoạn lời giải dài 15,6 giây, sau cú ăn Tốt chỉ còn Hậu và Vua đi qua lại trên bàn tĩnh, nhịp chùng.",
+    "Hình đi trước lời khoảng một giây ở cú ăn Tốt.",
+    "Thẻ mời xem lặp 'trên kênh' và 'lần đầu cầm hòa' nhiều lần, không chỉ rõ bấm vào đâu."
+   ]
+  }
+ },
+ "judge": {
+  "summary": "Short có cấu trúc rõ, chữ to dễ đọc, bàn cờ nhìn từ trên sạch và cú ăn Tốt có cận cảnh đủ hiệu ứng. Chưa đạt mức phát hành vì câu đố nói sai cờ (Vua đen chỉ có một ô chạy, không phải hai nước) và không giải thích nước thảm họa; phụ đề lệch với cú chém; tiêu đề lớn treo quá lâu; tọa độ cột, thanh đếm giờ và cột h rơi vào vùng giao diện YouTube che. Đoạn cuối lời giải và thẻ mời xem còn trống và chùng nhịp.",
+  "model": "claude-code-session",
+  "cost_usd": 0.0,
+  "frames": [
+   {
+    "kind": "section",
+    "t": 1.3
+   },
+   {
+    "kind": "section",
+    "t": 3.05
+   },
+   {
+    "kind": "section",
+    "t": 7.23
+   },
+   {
+    "kind": "section",
+    "t": 14.12
+   },
+   {
+    "kind": "section",
+    "t": 25.1
+   },
+   {
+    "kind": "section",
+    "t": 34.55
+   },
+   {
+    "kind": "even",
+    "t": 3.01
+   },
+   {
+    "kind": "even",
+    "t": 9.04
+   },
+   {
+    "kind": "even",
+    "t": 15.07
+   },
+   {
+    "kind": "even",
+    "t": 21.1
+   },
+   {
+    "kind": "even",
+    "t": 27.12
+   },
+   {
+    "kind": "even",
+    "t": 33.15
+   },
+   {
+    "kind": "impact",
+    "t": 19.17
+   },
+   {
+    "kind": "impact",
+    "t": 19.67
+   },
+   {
+    "kind": "impact",
+    "t": 20.27
+   },
+   {
+    "kind": "phone",
+    "t": 7.23
+   },
+   {
+    "kind": "phone",
+    "t": 23.51
+   }
+  ]
+ }
+}

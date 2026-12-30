@@ -14,6 +14,8 @@ import copy
 import hashlib
 import json
 import math
+import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -38,7 +40,7 @@ CLASH = (SH.CLASH[1] + SH.CLASH[2]) / FPS
 GAP, THINK, TAIL, TOTAL = 0.22, 2.2, 0.9, (30.0, 55.0)
 DOC_NHANH = 19.5                                   # ký tự mỗi giây, trần của một dòng phụ đề
 ELEV = 80                                          # nhìn gần thẳng xuống để quân cao không che quân đứng sau
-NAMES_Y, TITLE_Y, CAP_Y = 219, 313, 422       # chừa đủ chỗ cho chữ hai dấu như Ấ, Ắ và dấu nặng
+NAMES_Y, TITLE_Y, CAP_Y = 219, 321, 432       # chừa đủ chỗ cho chữ hai dấu như Ấ, Ắ và dấu nặng
 TAKES = 4
 MAX_BYTES = 6_700_000                              # đường tải lên Google Drive nhận tối đa khoảng 7 MB một tệp
 
@@ -107,12 +109,24 @@ def errors(sp: dict) -> list[str]:
     chung = {x["text"] for x in sp["lines"] if x.get("proof") and proven(x["proof"], an)}
     bad += [f"biến chứng minh sai: {x['text']}" for x in sp["lines"] if x.get("proof") and x["text"] not in chung]
     bad += [f"{x['kind']}: {x['text']}" for x in writer.validate(lines, an) if not (x["kind"] == "unsupported_tactic" and x["text"] in chung)]
+    bad += [f"câu thiếu chữ lớn riêng: {x['text']}" for i, x in enumerate(sp["lines"]) if x["s"] in ("lead", "answer") and thu[i - 1] == x["s"] and not x.get("title") and heading(sp, i) == sp["titles"][x["s"]]]
     bad += [f"thiếu tiêu đề {k}" for k in (*SECTIONS, "final") if not sp["titles"].get(k)]
     if sp.get("hook_ply", sp["key"]) not in [p for x in sp["lines"] for p in x.get("close", [])]:
         bad.append("mồi phải là một nước có cận cảnh")
     bad += [f"câu móc dài quá 9 chữ: {x['text']}" for x in sp["lines"] if x["s"] == "hook" and len(x["text"].split()) > 9]
     bad += [f"mỗi câu chỉ kể tối đa hai cận cảnh và năm nửa nước: {x['text']}" for x in sp["lines"] if len(x.get("play", [])) > 5 or len(x.get("close", [])) > 2]
     return bad
+
+
+def nang(q: str) -> int:
+    """Độ dài đọc ước lượng của một đoạn chữ: thêm phần nghỉ ở dấu câu."""
+    return len(q) + 5 * q.count(",") + 7 * sum(q.count(x) for x in ".!?")
+
+
+def heading(sp: dict, i: int) -> str:
+    """Chữ lớn đi theo từng câu: câu nào có title thì dùng, không thì giữ chữ của đoạn; câu giải cuối là kết quả."""
+    x = sp["lines"][i]; cuoi = max(j for j, y in enumerate(sp["lines"]) if y["s"] == "answer")
+    return sp["titles"]["final"] if i == cuoi else x.get("title") or sp["titles"][x["s"]]
 
 
 def timeline(sp: dict, vo: list[dict], src: dict) -> dict:
@@ -127,14 +141,17 @@ def timeline(sp: dict, vo: list[dict], src: dict) -> dict:
             sec[k] = [frame(t), None]
         v["t"] = frame(t) + (0.12 if k in ("hook", "end") else 0.2)
         q, close = v["t"] + 0.1, v.get("close", [])
+        ve = v["t"] + v["seconds"] * nang(re.split(r"(?<=[.,!?])", v["text"])[0]) / nang(v["text"]) - 0.35 if v.get("lead_in") else 0.0
         for n in v.get("play", []):
             p = P[n]; nhanh = close and n < close[0]                                  # nước dẫn tới cận cảnh thì đi nhanh, giọng chờ tới đúng cú đánh
             d = min(p["t1"] - p["t0"], 9 if p.get("capture") else 1.5 if p.get("check") else 0.85 if nhanh else 1.05)
+            if n in close[:1]:
+                q = max(q, ve)                          # lead_in: vế đầu kể nước dẫn, vế sau mới tới cú đánh
             a = math.ceil(q * FPS) / FPS + 0.004
             plies[n] = [round(a, 3), round(a + d, 3)]
             q = a + d + 0.12
             if n in close:
-                if n == close[0]:
+                if n == close[0] and not v.get("lead_in"):
                     v["t"] = max(v["t"], frame(a) - 0.1)
                 z = a + d + 0.85; quan = [] if p.get("capture") else [p["moves"][0]["id"]]
                 cua.append([round(math.floor(a * FPS) / FPS, 4), round(math.floor(z * FPS) / FPS, 4), round(a, 3), *quan]); q = z + 0.05
@@ -184,20 +201,37 @@ def clash_layer(workers: int) -> Path:
     return d / "layer.mp4"
 
 
+def kho(text: str) -> Path:
+    return ROOT / "work/shorts_ql/giong" / f"{hashlib.sha256(text.encode()).hexdigest()[:16]}.wav"
+
+
+def keep(x: dict) -> None:
+    """Cất bản thu đã nghe đúng trên bản trộn, theo nội dung câu."""
+    k = kho(x["text"]); k.parent.mkdir(parents=True, exist_ok=True)
+    if Path(x["wav"]) != k:
+        shutil.copy2(x["wav"], k); k.with_suffix(".json").write_text(json.dumps({"text": x["text"], "heard": x["heard"]}, ensure_ascii=False))
+
+
 def voices(sp: dict, work: Path, bo: set[str]) -> list[dict]:
     """Chọn cho mỗi câu bản thu nghe rõ nhất. bo: các bản đã nghe sai khi trộn cùng nhạc và tiếng thép, không chọn lại.
     Câu nào hết bản dùng được thì thu thêm, tối đa 16 bản."""
     from season03 import sua_loi as L
     ds = [{"id": f"S{i + 1}", "new": x["text"]} for i, x in enumerate(sp["lines"])]; con, chon, o = list(ds), {}, work / "thu"
+    for d in ds:                                    # câu y hệt đã thu tốt ở một Short khác hay lần dựng trước thì dùng lại
+        cu = kho(d["new"])
+        if cu.exists() and str(cu) not in bo:
+            chon[d["id"]] = ((sf.info(cu).duration, 0.0, cu), json.loads(cu.with_suffix(".json").read_text())["heard"]); con.remove(d)
     for n in range(TAKES, 17, 4):
+        if not con:
+            break
         L.BAN_THU = n; chu: dict = {}
         thu = L.takes(con, o, "Thiện Minh"); khop = L.hear(con, thu, o, chu)
         for d in list(con):
             tot = [c for c in thu[d["id"]] if c[1] < 0.985 and str(c[2]) not in bo and khop[c[2]] >= SH.MATCH_MIN and not SH.lost_facts(d["new"], chu[c[2]])]
             if tot:
                 c = max(tot, key=lambda c: (round(khop[c[2]], 2), -c[0])); chon[d["id"]] = (c, round(khop[c[2]], 2)); con.remove(d)
-        if not con:
-            return [{**x, "id": d["id"], "seconds": chon[d["id"]][0][0], "wav": str(chon[d["id"]][0][2]), "heard": chon[d["id"]][1]} for d, x in zip(ds, sp["lines"])]
+    if not con:
+        return [{**x, "id": d["id"], "seconds": chon[d["id"]][0][0], "wav": str(chon[d["id"]][0][2]), "heard": chon[d["id"]][1]} for d, x in zip(ds, sp["lines"])]
     raise SystemExit("không bản thu nào nghe rõ và đúng: " + " | ".join(f"{d['id']} {d['new']} => {sorted({chu[c[2]] for c in thu[d['id']]})[:3]}" for d in con))
 
 
@@ -217,6 +251,8 @@ def speak(sp: dict, src: dict, work: Path) -> list[dict]:
         hong = [(x, h["text"]) for x, h in zip(vo, nghe) if A.accuracy(x["text"], h["text"]) < SH.MATCH_MIN or SH.lost_facts(x["text"], h["text"])]
         print(f"{sp['code']} {tl['seconds']:.1f} giây, nghe sai trên bản trộn:", [(x["id"], t) for x, t in hong], flush=True)
         if not hong:
+            for x in vo:
+                keep(x)
             p.write_text(json.dumps({"lines": sp["lines"], "voice": vo}, ensure_ascii=False, indent=1))
             return vo
         bo |= {x["wav"] for x, _ in hong}
@@ -251,7 +287,6 @@ def chunks(text: str, t0: float, dur: float) -> list[dict]:
     cat, j = [], len(w)
     while j:
         cat.append((best[j][1], j)); j = best[j][1]
-    nang = lambda q: len(q) + 5 * q.count(",") + 7 * sum(q.count(x) for x in ".!?")
     dong = [" ".join(w[i:j]) for i, j in reversed(cat)]; tong = sum(nang(q) + 4 for q in dong)      # mỗi dòng thêm một chút để dòng ngắn không vụt qua
     dai = [dur * (nang(q) + 4) / tong for q in dong]; can = [len(q) / DOC_NHANH for q in dong]
     if sum(can) <= dur:                             # dòng nào phải đọc quá nhanh thì mượn thời gian của dòng còn dư
@@ -329,8 +364,9 @@ def compose(sp: dict, tl: dict, caps: list[dict], layer: Path, clash: Path, wav:
     mask[:SH.FADE] = k.astype(np.uint8)[:, None]; mask = Image.fromarray(mask)
     vi_tri, chu = [], {}
     note = lambda where, s, box, **kw: vi_tri.append({"where": where, "text": s, "box": box, **kw})
-    ket = max(v["t"] for v in json.loads((work / "timeline.json").read_text())["voice"] if v["s"] == "answer")
-    for k in (*SECTIONS, "final"):
+    giong = json.loads((work / "timeline.json").read_text())["voice"]; doan = [i for i, v in enumerate(giong) if v["s"] in ("lead", "ask", "answer")]
+    for k in ("hook", *doan, "end"):
+        cau = heading(sp, k if isinstance(k, int) else 0)
         a = Image.new("RGBA", (W, H))
         note(k, "CỜ VUA 3D", SH.text(a, "—  CỜ VUA 3D  —", 118, 54, (226, 205, 150), "ExtraBold", 3), decor=True)
         if k == "end":
@@ -338,7 +374,7 @@ def compose(sp: dict, tl: dict, caps: list[dict], layer: Path, clash: Path, wav:
                 note(k, s, SH.text(a, s, y, 118))
         else:
             note(k, *names(a, g))
-            note(k, sp["titles"][k], SH.text(a, sp["titles"][k], TITLE_Y, 90))
+            note(k, cau, SH.text(a, cau, TITLE_Y, 86))
             note(k, "giải đấu", SH.text(a, f"{g['event_vi'].split(',')[0]} · {g['date'][:4]}", 1672, 44, (226, 205, 150), "Bold", 3), decor=True)
         chu[k] = a
     ten = Image.new("RGBA", (W, H)); note("clash", "CỜ VUA 3D", SH.text(ten, "CỜ VUA 3D", 1380, 116, stroke=9))
@@ -361,7 +397,7 @@ def compose(sp: dict, tl: dict, caps: list[dict], layer: Path, clash: Path, wav:
                 im.alpha_composite(c["im"])
         wr.stdin.write(im.convert("RGB").tobytes()); n += 1
 
-    def stage(pic: Image.Image, k: str) -> Image.Image:
+    def stage(pic: Image.Image, k: str | int) -> Image.Image:
         im = nen.copy(); im.paste(pic, (0, SH.BOARD_Y), mask); im = im.convert("RGBA"); im.alpha_composite(chu[k])
         return im
     # mở đầu: cận cảnh đòn quyết định, lấy lại từ lớp bàn; hết cửa sổ thì giữ khung cuối và tiến gần dần
@@ -384,7 +420,8 @@ def compose(sp: dict, tl: dict, caps: list[dict], layer: Path, clash: Path, wav:
             cuoi = cuoi or backdrop(ban(f)); im = cuoi.convert("RGBA"); im.alpha_composite(chu[k])
             u = min(1, (t - sec["end"][0] + 1 / FPS) / 0.3); im.alpha_composite(the, (0, round(900 * (1 - u) ** 3)))
         else:
-            im = stage(can(f) if gan else ban(f), "final" if k == "answer" and t >= ket - 1e-6 else k)
+            i = next((i for i in reversed(doan) if giong[i]["s"] == k and t >= giong[i]["t"] - 0.1), next(i for i in doan if giong[i]["s"] == k))
+            im = stage(can(f) if gan else ban(f), i)
         if k == "ask":
             ImageDraw.Draw(im).rectangle((0, SH.BOARD_Y + BOARD[1], W * (1 - (t - a) / (z - a)), SH.BOARD_Y + BOARD[1] + 14), fill=SH.VANG)
         put(im)

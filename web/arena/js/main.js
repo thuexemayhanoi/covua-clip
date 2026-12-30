@@ -149,6 +149,12 @@ function datMayChanDung(id, cam, k) {
   cam.position.set(p.x + Math.sin(g) * Math.cos(cao) * xa, p.y + h * 0.5 + Math.sin(cao) * xa, p.z + Math.cos(g) * Math.cos(cao) * xa); cam.lookAt(p.x, p.y + h * 0.5, p.z); cam.updateMatrixWorld(true);
   return tam;
 }
+// C.on (chỉ Short): sau cú đánh máy tiến êm về phía quân thắng, để nửa sau của cảnh không còn là bàn trống
+function tienGan(f, cam, tam, t) {
+  const tI = S.choreo.actions[f.a].find((a) => a.kind === 'attack' && a.t0 === f.t0).tImpact, x = clamp((t - tI - 0.45) / 1.1), u = x * x * (3 - 2 * x); if (!u) return;
+  const p = S.chars[f.a].object.position, dich = new THREE.Vector3(p.x, p.y + (S.chars[f.a].height ?? 1.1) * 0.5, p.z), h = cam.position.clone().sub(tam), xa = h.length();
+  tam.lerp(dich, 0.8 * u); cam.position.copy(tam).addScaledVector(h.normalize(), xa * (1 - 0.34 * u)); cam.lookAt(tam); cam.updateMatrixWorld(true);
+}
 function canCanh(t, chinh) {
   const { ep, W, H, renderer, scene, choreo, board } = S, C = ep.canCanh, c = (S.ghep ||= Object.assign(document.createElement('canvas'), { width: W, height: H + C.h })), g = c.getContext('2d');
   g.drawImage(chinh, 0, 0); g.fillStyle = '#000'; g.fillRect(0, H, W, C.h);
@@ -163,9 +169,10 @@ function canCanh(t, chinh) {
   const huong = ngang.clone().multiplyScalar(Math.cos(0.52)).addScaledVector(truc, -0.12).setY(Math.sin(0.52)).normalize();
   cam.position.copy(tam).setY(0.6).addScaledVector(huong, (S.chars[f.a].type === 'p' && S.chars[f.v].type === 'p' ? 5.7 : 6.5) - 0.45 * k); cam.lookAt(tam.x, 0.62, tam.z); cam.updateMatrixWorld(true);
   if (C.vua) Object.assign(tam, datMayVua(f, cam, C, t, k));
+  if (C.on) tienGan(f, cam, tam, t);
   }
   // quân khác đứng giữa máy và hai quân đang đánh thì không vẽ trong ô này
-  const an = [], D = cam.position.clone().sub(tam).setY(0).normalize();
+  const an = [], D = cam.position.clone().sub(tam).setY(0).normalize(), viTri = cam.position.clone(), quay = cam.quaternion.clone(), giua = tam.clone();
   const chanMay = (id, ch) => {
     const q = ch.object.position.clone().sub(tam).setY(0), truoc = q.dot(D), lech = q.clone().addScaledVector(D, -truoc).length();
     const gan = S.view.giap && ch.object.position.distanceTo(cam.position) < Math.max(S.chars[f.a].object.position.distanceTo(cam.position), S.chars[f.v].object.position.distanceTo(cam.position)) + 0.25 && lech < 3.2;   // bản 2: quân ngoài cuộc không chắn hai quân đang đánh
@@ -177,8 +184,8 @@ function canCanh(t, chinh) {
     const nho = (S.anCan ||= new Map()), khoa = cua[0];
     if (!nho.has(khoa)) {
       const ds = new Set();
-      for (let x = cua[0]; x <= cua[1]; x += 0.1) { choreo.apply(x); S.view.frame(S.camera, x, choreo); for (const [id, ch] of ngoai()) if (chanMay(id, ch)) ds.add(id); }
-      choreo.apply(t); S.view.frame(S.camera, t, choreo); nho.set(khoa, ds);
+      for (let x = cua[0]; x <= cua[1]; x += 0.1) { choreo.apply(x); S.view.frame(S.camera, x, choreo); if (!chan && C.vua) { Object.assign(tam, datMayVua(f, cam, C, x, clamp((x - cua[0]) / (cua[1] - cua[0])))); tienGan(f, cam, tam, x); D.copy(cam.position).sub(tam).setY(0).normalize(); } for (const [id, ch] of ngoai()) if (chanMay(id, ch)) ds.add(id); }
+      choreo.apply(t); S.view.frame(S.camera, t, choreo); nho.set(khoa, ds); cam.position.copy(viTri); cam.quaternion.copy(quay); tam.copy(giua); D.copy(viTri).sub(giua).setY(0).normalize(); cam.updateMatrixWorld(true);
     }
     co = nho.get(khoa);
   }
