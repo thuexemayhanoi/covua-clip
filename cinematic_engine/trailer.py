@@ -1,0 +1,413 @@
+"""Short trailer dọc 9:16, 30-55 giây, cho một phim dài đã có kế hoạch battle.json. Nước đi, quân và thế cờ lấy từ ván của phim dài;
+chỉ nhịp đi là mới, theo độ dài thật của từng câu đọc.
+
+    COVUA_SEASON=QL python -m cinematic_engine.trailer --spec hub_quang_liem/shorts/QL01.json --out work/shorts_ql/QL01.mp4
+
+Kịch bản: {"code", "from", "key", "cover", "titles": {hook, lead, ask, answer, end}, "lines": [{"s", "text", "play", "close"}]}
+  s: hook (cận cảnh đòn "key"), lead (dẫn vào), ask (dừng hỏi), answer (lời giải), end (mời xem phim dài)
+  play: các nửa nước đi trong câu đó, liền nhau từ "from"; close: nửa nước xem cận cảnh
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import hashlib
+import json
+import math
+import subprocess
+from pathlib import Path
+
+import chess
+import numpy as np
+import soundfile as sf
+from PIL import Image, ImageDraw, ImageFilter
+
+from audio import mixer
+from audio import synth as S
+from cinematic_engine import intro
+from cinematic_engine import short as SH
+from cinematic_engine.produce import srt
+from cinematic_engine.v3_render import layer_slices
+
+ROOT = Path(__file__).resolve().parents[1]
+W, H, FPS, BOARD = SH.W, SH.H, SH.FPS, SH.BOARD
+LAYER = (BOARD[0], BOARD[1] * 2)               # nửa trên: cả bàn; nửa dưới: cận cảnh, chỉ có hình trong các cửa sổ "close"
+SECTIONS = ("hook", "lead", "ask", "answer", "end")
+CLASH = (SH.CLASH[1] + SH.CLASH[2]) / FPS
+GAP, THINK, TAIL, TOTAL = 0.22, 1.5, 0.9, (30.0, 55.0)
+NAMES_Y, TITLE_Y, CAP_Y = 219, 306, 412
+TAKES = 6
+MAX_BYTES = 6_700_000                              # đường tải lên Google Drive nhận tối đa khoảng 7 MB một tệp
+
+
+def load(p) -> dict:
+    return json.loads((ROOT / p).read_text())
+
+
+def game(code: str) -> dict:
+    return next(e for e in load("hub_quang_liem/games.json")["episodes"] if e["code"] == code)
+
+
+def frame(t: float) -> float:
+    return round(t * FPS) / FPS
+
+
+def names(g: dict) -> str:
+    last = lambda n: "Lê Quang Liêm" if "Quang" in n else n.split()[-1]
+    return f"Trắng: {last(g['white'])}  ·  Đen: {last(g['black'])}"
+
+
+def proven(q: dict, an: dict) -> bool:
+    """Lời nói về một nước chiếu hết không có trong ván phải kèm biến: đi thử từ thế sau nửa nước "after" và thấy chiếu hết thật."""
+    b = chess.Board()
+    for x in an["plies"][:q["after"]]:
+        b.push_san(x["san"])
+    try:
+        for m in q["moves"]:
+            b.push_san(m)
+    except ValueError:
+        return False
+    return b.is_checkmate()
+
+
+def errors(sp: dict) -> list[str]:
+    """Kiểm kịch bản trước khi thu giọng: thứ tự đoạn, nước liền nhau, lời đúng dữ kiện của ván, số có trong kịch bản phim dài."""
+    from commentary import writer
+    g, bad = game(sp["code"]), []
+    an, kb = load(f"evidence/analysis/{g['id']}.json"), load(f"work/episodes/{sp['code']}/script.json")["lines"]
+    thu = [x["s"] for x in sp["lines"]]
+    if [k for i, k in enumerate(thu) if i == 0 or thu[i - 1] != k] != list(SECTIONS):
+        bad.append(f"thứ tự đoạn sai: {thu}")
+    di = [p for x in sp["lines"] for p in x.get("play", [])]
+    if di != list(range(sp["from"], sp["from"] + len(di))) or sp["key"] not in di or di[-1] > g["plies"]:
+        bad.append(f"các nước không liền nhau hoặc thiếu nước chính: {di}")
+    if any(x.get("play") for x in sp["lines"] if x["s"] in ("hook", "ask", "end")):
+        bad.append("hook, ask, end không được đi quân")
+    if sp["key"] not in [p for x in sp["lines"] if x["s"] == "answer" for p in x.get("close", [])]:
+        bad.append("nước chính phải có cận cảnh trong phần lời giải")
+    co, nam = SH.quantities(" . ".join(x["text"] for x in kb)), {g["moves"], int(g["date"][:4])}
+    so = {n for n, _ in co} | nam
+    now, lines = sp["from"] - 1, []
+    for x in sp["lines"]:
+        now = x["play"][-1] if x.get("play") else now
+        ply = sp["key"] if x["s"] == "hook" else now
+        lines.append({"anchor": "ply", "ply": max(1, ply), "text": x["text"]})
+        bad += [f"số không có trong kịch bản phim dài: {n} {dv}: {x['text']}" for n, dv in sorted(SH.quantities(x["text"])) if n != 1 and n not in so]
+    chung = {x["text"] for x in sp["lines"] if x.get("proof") and proven(x["proof"], an)}
+    bad += [f"biến chứng minh sai: {x['text']}" for x in sp["lines"] if x.get("proof") and x["text"] not in chung]
+    bad += [f"{x['kind']}: {x['text']}" for x in writer.validate(lines, an) if not (x["kind"] == "unsupported_tactic" and x["text"] in chung)]
+    bad += [f"thiếu tiêu đề {k}" for k in SECTIONS if not sp["titles"].get(k)]
+    return bad
+
+
+def timeline(sp: dict, vo: list[dict], src: dict) -> dict:
+    """Mốc giây của cả Short, theo độ dài thật của giọng và của từng nước."""
+    P = {p["ply"]: p for p in src["plies"]}
+    t, plies, cua, sec = 0.0, {}, [], {}
+    for i, v in enumerate(vo):
+        k = v["s"]
+        if k not in sec:
+            if k == "lead":
+                sec["clash"] = [frame(t), frame(t) + CLASH]; t = frame(t) + CLASH
+            sec[k] = [frame(t), None]
+        v["t"] = frame(t) + (0.12 if k in ("hook", "end") else 0.2)
+        q = v["t"] + 0.1
+        for n in v.get("play", []):
+            p = P[n]; d = min(p["t1"] - p["t0"], 9 if p.get("capture") else 1.5 if p.get("check") else 1.05)
+            a = math.ceil(q * FPS) / FPS + 0.004
+            plies[n] = [round(a, 3), round(a + d, 3)]
+            q = a + d + 0.12
+            if n in v.get("close", []):
+                z = a + d + 0.85; quan = [] if p.get("capture") else [p["moves"][0]["id"]]
+                cua.append([round(math.floor(a * FPS) / FPS, 4), round(math.floor(z * FPS) / FPS, 4), round(a, 3), *quan]); q = z + 0.05
+        t = max(v["t"] + v["seconds"], q - 0.1 if v.get("play") else 0) + GAP
+        if k == "ask" and (i + 1 == len(vo) or vo[i + 1]["s"] != "ask"):
+            t += THINK
+        if k == "hook" and vo[i + 1]["s"] != "hook":
+            t = max(t, 2.6)
+        if k == "end" and i + 1 == len(vo):
+            t += TAIL
+        if i + 1 == len(vo) or vo[i + 1]["s"] != k:
+            t = frame(t); sec[k][1] = t
+    return {"seconds": t, "sections": sec, "plies": plies, "cua": cua}
+
+
+def replay(src: dict, tl: dict, first: int) -> dict:
+    """Kế hoạch của phim dài với nhịp mới: nước trước đoạn trích coi như đã đi xong, nước sau đoạn trích bỏ đi."""
+    b = copy.deepcopy(src); last = max(tl["plies"]); out = []
+    for p in b["plies"]:
+        if p["ply"] > last:
+            break
+        p["t0"], p["t1"] = tl["plies"].get(p["ply"], (-200.0 + p["ply"], -199.5 + p["ply"]))
+        out.append(p)
+    b.update(plies=out, duration=tl["seconds"], overlays=[], crowd=[[0, 0.15]], final_fen=out[-1]["fen_after"])
+    return b
+
+
+def board_layer(sp: dict, tl: dict, src: dict, work: Path, workers: int) -> Path:
+    from cinematic_engine.broadcast import board_calm
+    b = replay(src, tl, sp["from"])
+    b.update(width=BOARD[0], height=BOARD[1], fps=FPS, shots=[{"t0": 0, "t1": tl["seconds"], "shot": "bt_board", "params": {}}], calmStride=3,
+             canCanh={"w": BOARD[0], "h": BOARD[1], "cua": tl["cua"], **{k: v for k, v in (src.get("canCanh") or {}).items() if k == "vua"}})
+    b["canCanh"]["vua"] = 1
+    b["calm"] = [[a, z] for a, z in board_calm(b) if not any(x < z and y > a for x, y, *_ in tl["cua"])]
+    plan = work / "board.json"; plan.write_text(json.dumps(b))
+    a = round(tl["sections"]["lead"][0] * FPS)
+    return layer_slices(plan, "arena", work / "board", a, round(tl["seconds"] * FPS), workers)
+
+
+def clash_layer(workers: int) -> Path:
+    """Hai Vua chạm kiếm, giống nhau ở mọi Short nên chỉ dựng một lần."""
+    d = ROOT / "work" / "shorts_ql" / "clash"; d.mkdir(parents=True, exist_ok=True)
+    plan = d / "clash.json"; f = round(SH.CLASH[0] * 60)
+    if not (d / "layer.mp4").exists():
+        plan.write_text(json.dumps({"width": W, "height": H, "fps": 60, "duration": intro.SECONDS}))
+        layer_slices(plan, "intro", d, f, f + 2 * SH.CLASH[1] + SH.CLASH[2], workers)
+    return d / "layer.mp4"
+
+
+def voices(sp: dict, work: Path, bo: set[str]) -> list[dict]:
+    """bo: các bản thu đã nghe sai khi trộn cùng nhạc và tiếng thép, không chọn lại."""
+    from season03 import sua_loi as L
+    L.BAN_THU = TAKES
+    ds = [{"id": f"S{i + 1}", "new": x["text"]} for i, x in enumerate(sp["lines"])]
+    thu, chu = L.takes(ds, work / "thu", "Thiện Minh"), {}
+    khop = L.hear(ds, thu, work / "thu", chu); cau = {d["id"]: d["new"] for d in ds}
+    out = []
+    for d, x in zip(ds, sp["lines"]):
+        diem = lambda c: khop[c[2]] - (1.0 if SH.lost_facts(cau[d["id"]], chu[c[2]]) else 0.0)
+        con = [c for c in thu[d["id"]] if c[1] < 0.985 and str(c[2]) not in bo]
+        if not con:
+            raise SystemExit(f"hết bản thu dùng được cho câu {d['id']}: {x['text']}")
+        c = max(con, key=lambda c: (round(diem(c), 2), -c[0]))
+        if diem(c) < SH.MATCH_MIN:
+            raise SystemExit(f"không bản thu nào nghe rõ và đúng: {d['id']} {x['text']} | {[(chu[q[2]], SH.lost_facts(x['text'], chu[q[2]])) for q in thu[d['id']]]}")
+        out.append({**x, "id": d["id"], "seconds": c[0], "wav": str(c[2]), "heard": round(khop[c[2]], 2)})
+    return out
+
+
+DINH = set("con cả một của vào và để lê quang năm quân hai ba với là cùng không đã sau ở trong cho vẫn chỉ nước mà rồi nhưng thì cũng cờ bị luôn có ngay thêm "
+           "đang lại trận đỡ đâu từ tới bằng các những mỗi chiếc nhà hàng bên ra xe đứng ăn đánh lấy".split())     # chữ không nên đứng cuối dòng phụ đề
+
+
+def chunks(text: str, t0: float, dur: float) -> list[dict]:
+    """Cắt câu thành các dòng vừa khung ở cỡ chữ lớn, ngắt ở dấu câu hoặc giữa hai cụm, không bỏ lửng "con | Xe"."""
+    w = text.split(); d = ImageDraw.Draw(Image.new("RGB", (8, 8))); f = SH.font(54, "Bold")
+    rong = lambda i, j: d.textlength(" ".join(w[i:j]), font=f)
+    best: list[tuple[float, int]] = [(0.0, 0)] + [(1e9, 0)] * len(w)
+    for j in range(1, len(w) + 1):
+        for i in range(max(0, j - 10), j):
+            if rong(i, j) > W - 110:
+                continue
+            c = best[i][0] + 2.0 + (0 if w[j - 1][-1] in ".,!?:" else 6.0 if w[j - 1].lower() in DINH else 2.0) + (9.0 / (j - i) if j - i < 3 else 0)
+            if any(q[-1] in ".!?" for q in w[i:j - 1]):
+                c += 4.0
+            best[j] = min(best[j], (c, i))
+    cat, j = [], len(w)
+    while j:
+        cat.append((best[j][1], j)); j = best[j][1]
+    nang = lambda q: len(q) + 5 * q.count(",") + 7 * sum(q.count(x) for x in ".!?")
+    tong, t, out = nang(text), t0, []
+    for i, j in reversed(cat):
+        q = " ".join(w[i:j]); e = t + dur * nang(q + " ") / tong
+        out.append({"t0": round(t, 3), "t1": round(min(e, t0 + dur), 3), "text": q}); t = min(e, t0 + dur)
+    return out
+
+
+def captions(vo: list[dict], tl: dict) -> list[dict]:
+    cs = [{**c, "in": v["s"]} for v in vo for c in chunks(v["text"], v["t"], v["seconds"])]
+    for c, sau in zip(cs, [*cs[1:], None]):
+        c["t1"] = round(min(c["t1"] + 0.15, sau["t0"] if sau else 1e9, tl["sections"][c["in"]][1]), 3)
+    return cs
+
+
+def hook_window(sp: dict, tl: dict) -> list[float]:
+    p = tl["plies"][sp["key"]][0]
+    return next(c for c in tl["cua"] if abs(c[2] - p) < 2e-3)
+
+
+def sound(sp: dict, vo: list[dict], tl: dict, src: dict, work: Path) -> Path:
+    ep = replay(load(f"work/episodes/{sp['code']}/episode.json"), tl, sp["from"]) | {"piece_set": "steel", "intro_s": 1}
+    T, n = tl["seconds"], int(tl["seconds"] * S.SR)
+    ev = {e["ply"]: e for e in load(f"work/episodes/{sp['code']}/v3/timeline.json")["events"]}
+    va = {k: a + ev[k]["impact_time"] - ev[k]["start_time"] for k, (a, _) in tl["plies"].items() if ev[k].get("captured_piece_id")}
+    st = mixer.stems(ep, [], impact_at=va)
+    voice, bed, fx = np.zeros(n), np.asarray(st["bed_dry"][:n], float), np.asarray(st["sfx"][:n], float)
+    a, z = tl["sections"]["hook"]; w = hook_window(sp, tl)
+    dau = np.asarray(st["sfx"][int(w[0] * S.SR):int((w[0] + z - a) * S.SR)], float); dau[-4800:] *= np.linspace(1, 0, 4800); intro._put(fx, dau, 0.0, 1.0)
+    t1 = tl["sections"]["clash"][0]; k = 1.7
+    cut = lambda x, t, s: np.asarray(x[int(t * S.SR):int((t + s) * S.SR)], float)
+    e = cut(intro.effects(), SH.CLASH[0], k); e *= np.minimum(1, np.linspace(k, 0, len(e)) / 1.1)
+    c = cut(intro.score(), SH.CLASH[0], 0.78); c[-2400:] *= np.linspace(1, 0, 2400)
+    intro._put(fx, e, t1, 0.55); intro._put(fx, c, t1, 0.4)
+    for v in vo:
+        y, sr = sf.read(v["wav"])
+        if sr != S.SR:
+            y = np.interp(np.arange(int(len(y) * S.SR / sr)) * sr / S.SR, np.arange(len(y)), y)
+        intro._put(voice, y / (np.sqrt((y[np.abs(y) > 0.02] ** 2).mean()) + 1e-9) * 0.13, v["t"], 1.0)
+    f32 = lambda x: x.astype(np.float32)
+    mix = voice + mixer.duck(0.6 * f32(bed), f32(voice), depth_db=9.0) + mixer.duck(0.75 * f32(fx), f32(voice), depth_db=10.0)
+    m = int(0.4 * S.SR); mix[-m:] *= np.linspace(1, 0, m)
+    sf.write(work / "raw.wav", mix / max(1.0, np.abs(mix).max() / 0.98), S.SR, subtype="FLOAT")
+    print(json.dumps(mixer.master_for_aac(work / "raw.wav", work / "short.wav")))
+    return work / "short.wav"
+
+
+def grab(video: Path, i: int, size=LAYER) -> Image.Image:
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(0, i / FPS - 1e-3):.4f}", "-i", str(video), "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    return Image.frombuffer("RGB", size, raw)
+
+
+def backdrop(ban: Image.Image) -> Image.Image:
+    im = ban.resize((1774, 1920)).crop((347, 0, 1427, 1920)).filter(ImageFilter.GaussianBlur(30)).point(lambda v: int(v * 0.45)).convert("RGBA")
+    SH.shade(im, 0, 520, 0.8, 0.15); SH.shade(im, 1500, H, 0.0, 0.55)
+    return im.convert("RGB")
+
+
+def compose(sp: dict, tl: dict, caps: list[dict], layer: Path, clash: Path, wav: Path, work: Path, out: Path) -> None:
+    g, sec = game(sp["code"]), tl["sections"]
+    f0, N = round(sec["lead"][0] * FPS), round(tl["seconds"] * FPS)
+    w = hook_window(sp, tl); ha, hz = round(w[0] * FPS) - f0, round(w[1] * FPS) - f0 - 1
+    nb = round(sec["hook"][1] * FPS)
+    ban = lambda f: f.crop((0, 0, *BOARD))
+    can = lambda f: f.crop((0, BOARD[1], BOARD[0], 2 * BOARD[1]))
+    nen = backdrop(ban(grab(layer, 0)))
+    mask = np.full((BOARD[1], BOARD[0]), 255, np.uint8); k = np.clip((np.arange(SH.FADE) - 14) / (SH.FADE - 14), 0, 1) * 255
+    mask[:SH.FADE] = k.astype(np.uint8)[:, None]; mask = Image.fromarray(mask)
+    vi_tri, chu = [], {}
+    note = lambda where, s, box, **kw: vi_tri.append({"where": where, "text": s, "box": box, **kw})
+    for k in SECTIONS:
+        a = Image.new("RGBA", (W, H))
+        note(k, "CỜ VUA 3D", SH.text(a, "—  CỜ VUA 3D  —", 118, 54, (226, 205, 150), "ExtraBold", 3), decor=True)
+        if k == "end":
+            for s, y in zip(sp["titles"]["end"], (290, 420), strict=True):
+                note(k, s, SH.text(a, s, y, 118))
+        else:
+            note(k, names(g), SH.text(a, names(g), NAMES_Y, 42, (255, 255, 255), "Bold", 4))
+            note(k, sp["titles"][k], SH.text(a, sp["titles"][k], TITLE_Y, 96))
+            note(k, "giải đấu", SH.text(a, f"{g['event_vi'].split(',')[0]} · {g['date'][:4]}", 1672, 44, (226, 205, 150), "Bold", 3), decor=True)
+        chu[k] = a
+    ten = Image.new("RGBA", (W, H)); note("clash", "CỜ VUA 3D", SH.text(ten, "CỜ VUA 3D", 1380, 116, stroke=9))
+    bia = Image.open(ROOT / "seo/hub_quang_liem" / sp["code"] / f"{sp['code']}.jpg").convert("RGB"); bia = bia.resize((1000, round(bia.height * 1000 / bia.width)), Image.LANCZOS)
+    the = Image.new("RGBA", (W, H)); y = 640; ImageDraw.Draw(the).rounded_rectangle((32, y - 8, 1048, y + bia.height + 8), 18, fill=SH.VANG); the.paste(bia, (40, y))
+    note("end", "ảnh bìa phim dài", [32, y - 8, 1048, y + bia.height + 8], decor=True)
+    note("end", sp["titles"]["end_pill"], SH.pill(the, sp["titles"]["end_pill"], y + bia.height + 90))
+    for c in caps:
+        c["im"] = Image.new("RGBA", (W, H)); note("caption", c["text"], SH.pill(c["im"], c["text"], 540 if c["in"] == "end" else CAP_Y))
+    (work / "layout.json").write_text(json.dumps(vi_tri, ensure_ascii=False, indent=1))
+    tam = out.with_suffix(".part.mp4")
+    wr = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(wav),
+                           "-map", "0:v", "-map", "1:a", "-vf", "setsar=1,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", *intro.VIDEO, *intro.AUDIO, "-t", f"{tl['seconds']:.4f}", "-movflags", "+faststart", str(tam)], stdin=subprocess.PIPE)
+    n = 0
+
+    def put(im: Image.Image) -> None:
+        nonlocal n
+        for c in caps:
+            if c["t0"] <= n / FPS < c["t1"]:
+                im.alpha_composite(c["im"])
+        wr.stdin.write(im.convert("RGB").tobytes()); n += 1
+
+    def stage(pic: Image.Image, k: str) -> Image.Image:
+        im = nen.copy(); im.paste(pic, (0, SH.BOARD_Y), mask); im = im.convert("RGBA"); im.alpha_composite(chu[k])
+        return im
+    # mở đầu: cận cảnh đòn quyết định, lấy lại từ lớp bàn; hết cửa sổ thì giữ khung cuối và tiến gần dần
+    clip = [can(f) for i, f in enumerate(SH.frames(layer, LAYER)) if ha <= i <= hz]
+    for i in range(nb):
+        f = clip[min(i, len(clip) - 1)]; z = 1 + 0.05 * i / nb; m = (BOARD[0] * (1 - 1 / z) / 2, BOARD[1] * (1 - 1 / z) / 2)
+        put(stage(f.transform(BOARD, Image.AFFINE, (1 / z, 0, m[0], 0, 1 / z, m[1]), Image.BICUBIC), "hook"))
+    for i, f in enumerate(x for j, x in enumerate(SH.frames(clash, (W, H))) if j >= 2 * SH.CLASH[1] or j % 2 == 0):
+        im = f.convert("RGBA")
+        if i >= SH.CLASH[1]:
+            im.alpha_composite(ten)
+        put(im)
+    if n != f0:
+        raise RuntimeError(f"mở đầu và intro: {n} khung, cần {f0}")
+    a, z = sec["ask"]; cuoi = None
+    for f in SH.frames(layer, LAYER):
+        t = n / FPS; k = next(k for k in SECTIONS[1:] if t < sec[k][1] - 1e-6)
+        gan = any(x - 1e-6 <= t < y - 1e-6 for x, y, *_ in tl["cua"])
+        if k == "end":
+            cuoi = cuoi or backdrop(ban(f)); im = cuoi.convert("RGBA"); im.alpha_composite(chu[k])
+            u = min(1, (t - sec["end"][0] + 1 / FPS) / 0.3); im.alpha_composite(the, (0, round(900 * (1 - u) ** 3)))
+        else:
+            im = stage(can(f) if gan else ban(f), k)
+        if k == "ask":
+            ImageDraw.Draw(im).rectangle((0, SH.BOARD_Y + BOARD[1], W * (1 - (t - a) / (z - a)), SH.BOARD_Y + BOARD[1] + 14), fill=SH.VANG)
+        put(im)
+    if n != N:
+        raise RuntimeError(f"{n} khung, cần {N}")
+    wr.stdin.close()
+    if wr.wait():
+        raise RuntimeError("ffmpeg")
+    tam.replace(out)
+
+
+def shrink(goc: Path, seconds: float, out: Path) -> None:
+    """Bản giao: nén hai lượt cho vừa mức tải lên Drive. Âm thanh giữ nguyên."""
+    v = int((MAX_BYTES * 8 / seconds - 200_000) * 0.985); log = str(goc.with_suffix(".pass"))
+    x = ["-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-b:v", str(v), "-maxrate", str(v * 4), "-bufsize", str(v * 6), *intro.VIDEO[6:]]
+    dau = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(goc), *x, "-passlogfile", log]
+    subprocess.run([*dau, "-pass", "1", "-an", "-f", "null", "-"], check=True)
+    tam = out.with_suffix(".part.mp4")
+    subprocess.run([*dau, "-pass", "2", "-c:a", "copy", "-movflags", "+faststart", str(tam)], check=True)
+    if tam.stat().st_size > MAX_BYTES * 1.03:
+        raise RuntimeError(f"bản giao nặng {tam.stat().st_size} byte")
+    tam.replace(out)
+
+
+def thumbnail(sp: dict, layer: Path, tl: dict, out: Path) -> None:
+    """Ảnh bìa dọc: khung cận cảnh lúc ra đòn, tên danh thủ Việt Nam trên cùng, rồi câu móc."""
+    w = hook_window(sp, tl); f = grab(layer, round((w[0] + sp.get("cover", 1.15)) * FPS) - round(tl["sections"]["lead"][0] * FPS))
+    im = backdrop(f.crop((0, 0, *BOARD))); can = f.crop((0, BOARD[1], BOARD[0], 2 * BOARD[1])).resize((1300, 1406), Image.LANCZOS).crop((110, 0, 1190, 1406))
+    mask = np.full((1406, W), 255, np.uint8); k = np.clip(np.arange(160) / 160, 0, 1) * 255
+    mask[:160] = k.astype(np.uint8)[:, None]; mask[-160:] = k[::-1].astype(np.uint8)[:, None]
+    im.paste(can, (0, 400), Image.fromarray(mask)); im = im.convert("RGBA"); SH.shade(im, 0, 620, 0.85, 0.0)
+    SH.text(im, "LÊ QUANG LIÊM", 270, 132)
+    SH.text(im, sp["titles"]["hook"], 420, 104, (255, 255, 255))
+    im.convert("RGB").save(out, quality=90)
+
+
+def build(sp: dict, out: Path, workers: int) -> None:
+    if out.exists():
+        raise FileExistsError(out)
+    if bad := errors(sp):
+        raise SystemExit("kịch bản chưa dùng được:\n- " + "\n- ".join(bad))
+    work = out.with_suffix(""); work.mkdir(parents=True, exist_ok=True)
+    (work / "spec.json").write_text(json.dumps(sp, ensure_ascii=False, indent=1))
+    src = load(f"work/episodes/{sp['code']}/v3/battle.json")
+    from quality_control import audio_v3 as A
+    bo: set[str] = set()
+    while True:                                    # nghe lại từng câu trên bản trộn hoàn chỉnh trước khi tốn công dựng hình
+        vo = voices(sp, work, bo); tl = timeline(sp, vo, src); caps = captions(vo, tl)
+        if not TOTAL[0] <= tl["seconds"] <= TOTAL[1]:
+            raise SystemExit(f"dài {tl['seconds']:.1f} giây, cần {TOTAL[0]:.0f}-{TOTAL[1]:.0f}")
+        wav = sound(sp, vo, tl, src, work)
+        nghe = A.run_asr(wav, [{"id": x["id"], "t0": max(0, x["t"] - 0.1), "t1": min(tl["seconds"], x["t"] + x["seconds"] + 0.15)} for x in vo], work / "asr")["lines"]
+        hong = [x for x, h in zip(vo, nghe) if A.accuracy(x["text"], h["text"]) < SH.MATCH_MIN or SH.lost_facts(x["text"], h["text"])]
+        print("nghe sai trên bản trộn:", [(x["id"], h["text"]) for x, h in zip(vo, nghe) if x in hong], flush=True)
+        if not hong:
+            break
+        bo |= {x["wav"] for x in hong}
+    (work / "timeline.json").write_text(json.dumps(tl | {"voice": vo}, ensure_ascii=False, indent=1))
+    print(json.dumps({"seconds": tl["seconds"], "sections": tl["sections"], "cua": tl["cua"]}), flush=True)
+    clash = clash_layer(workers); layer = board_layer(sp, tl, src, work, workers)
+    goc = work / "goc.mp4"
+    compose(sp, tl, caps, layer, clash, wav, work, goc); shrink(goc, tl["seconds"], out)
+    thumbnail(sp, layer, tl, out.with_suffix(".jpg"))
+    out.with_suffix(".srt").write_text(srt(caps))
+    (work / "film.json").write_text(json.dumps({"sha256": hashlib.sha256(out.read_bytes()).hexdigest()}))
+    (work / "captions.json").write_text(json.dumps([{k: c[k] for k in ("t0", "t1", "text")} for c in caps], ensure_ascii=False, indent=1))
+    print(json.dumps({"out": str(out), "seconds": tl["seconds"]}))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--spec", required=True); ap.add_argument("--out", required=True); ap.add_argument("--workers", type=int, default=4); ap.add_argument("--check", action="store_true")
+    a = ap.parse_args(); sp = json.loads(Path(a.spec).read_text())
+    if a.check:
+        bad = errors(sp); print("\n".join(bad) or "ổn"); raise SystemExit(bool(bad))
+    build(sp, Path(a.out).resolve(), a.workers)
+
+
+if __name__ == "__main__":
+    main()

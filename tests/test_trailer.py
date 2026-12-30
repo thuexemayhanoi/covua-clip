@@ -1,0 +1,42 @@
+"""Short trailer: tiêu đề mở đầu bằng tên danh thủ Việt Nam, kịch bản đúng ván, phụ đề không cắt lửng, chiếu hết phải chứng minh được."""
+import json
+
+import pytest
+
+from cinematic_engine import trailer as T
+from hub_quang_liem import shorts_seo as X
+from quality_control import qa_short as QS
+from quality_control import qa_trailer as Q
+
+SPECS = sorted(X.SPECS.glob("QL*.json"))
+load = lambda p: json.loads(p.read_text())
+
+
+def test_thirty_titles_start_with_the_vietnamese_player():
+    assert len(SPECS) == 30 and X.title_errors({p.stem: load(p)["seo"]["title"] for p in SPECS}) == []
+    assert X.title_errors({"a": "Carlsen gặp Lê Quang Liêm"}) and X.title_errors({"a": "Lê Quang Liêm x", "b": "Lê Quang Liêm x"})
+
+
+@pytest.mark.parametrize("p", SPECS, ids=lambda p: p.stem)
+def test_script_matches_the_game(p):
+    sp = load(p)
+    if not (T.ROOT / "work/episodes" / sp["code"] / "script.json").exists():
+        pytest.skip("cần thư mục dựng của phim dài")
+    assert T.errors(sp) == []
+
+
+@pytest.mark.parametrize("p", SPECS, ids=lambda p: p.stem)
+def test_captions_never_hang_on_a_loose_word(p):
+    for x in load(p)["lines"]:
+        cs = T.chunks(x["text"], 1.0, 4.0)
+        assert " ".join(c["text"] for c in cs) == x["text"] and cs[0]["t0"] == 1.0 and abs(cs[-1]["t1"] - 5.0) < 0.01
+        assert all(len(c["text"].split()) > 1 for c in cs)
+
+
+def test_mate_claims_need_a_real_mate():
+    an = {"plies": [{"san": s} for s in ("f3", "e5", "g4")]}
+    assert T.proven({"after": 3, "moves": ["Qh4#"]}, an) and not T.proven({"after": 3, "moves": ["Qg5"]}, an) and not T.proven({"after": 3, "moves": ["Qh1"]}, an)
+
+
+def test_judge_covers_the_same_categories_as_other_shorts():
+    assert set(Q.CATEGORIES) == set(QS.CATEGORIES) and Q.SYSTEM != QS.SYSTEM
