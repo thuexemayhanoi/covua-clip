@@ -6,6 +6,7 @@ Sửa nội dung ở các tệp chữ rồi chạy lại; cột tiến độ và
 from __future__ import annotations
 
 import collections
+import csv
 import json
 import random
 import sys
@@ -51,7 +52,9 @@ def nhac(e):
 
 
 def tai_san():
-    """Danh sách tài sản: loại, nhóm, tên, mô tả, trạng thái, độ khó, mã mượn, tệp hoặc ghi chú."""
+    """Danh sách tài sản: loại, nhóm, tên, mô tả, trạng thái, độ khó, mã mượn, tệp hoặc ghi chú, trạng thái lúc lập bảng, điểm nhìn, số đo máy.
+
+    tai.py giữ trạng thái lúc lập bảng (dùng xếp đợt, để lịch không xáo trộn); qa.csv quyết định trạng thái hiện tại."""
     T = [["Nhân vật", x[2], x[0], f"{x[1]}. {x[3]}", x[7], x[8], x[9], "nv.js" if x[7] == "co" else "khuôn Xe trong nv.js đã có, thiếu tạp dề và khăn" if x[7] == "mot" else ""] for x in dong(tai.NV)]
     T += [["Biến hình, trang phục", x[1], x[0], x[2], "lam", x[3], "", ""] for x in dong(tai.TP)]
     T += [["Bối cảnh", x[1], x[0], x[2], x[3], x[4], x[5], "canh.js" if x[3] == "co" else ""] for x in dong(tai.BC)]
@@ -65,10 +68,12 @@ def tai_san():
     T += [["Dùng chung", x[1], x[0], x[2], x[3], "Vừa" if x[1] in ("Động tác", "Nhà cửa", "Hệ thống dựng") else "Dễ", "", x[4]] for x in dong(tai.CH)]
     ma = dict(zip(["Nhân vật", "Biến hình, trang phục", "Bối cảnh", "Đạo cụ", "Hiệu ứng hình", "Tiếng động", "Nhạc", "Giọng", "Dùng chung"], ["NV", "BH", "BC", "DC", "HU", "TD", "NH", "GI", "CH"])); n = collections.Counter()
     for x in T:
-        n[x[0]] += 1; x.insert(0, f"PST-{ma[x[0]]}{n[x[0]]:03d}")
+        n[x[0]] += 1; x.insert(0, f"PST-{ma[x[0]]}{n[x[0]]:03d}"); q = QA.get((x[1], x[3])); x += [x[5], "", ""]
+        if q: x[5], x[8], x[10], x[11] = {"đạt": "co", "một phần": "mot", "chờ duyệt": "duyet"}.get(q["ket"], "lam"), "; ".join(filter(None, (q["tep"], q["ghi_chu"]))), int(q["diem_nhin"]) if q["diem_nhin"] else "", q["so_do"]
     return T
 
 
+QA = {(q["loai"], q["ten"]): q for q in csv.DictReader(open(D / "qa.csv", encoding="utf-8"))}
 LOAI = dict(nv="Nhân vật", tp="Biến hình, trang phục", bc="Bối cảnh", dc="Đạo cụ", hu="Hiệu ứng hình", at="Tiếng động", nh="Nhạc")
 
 
@@ -79,7 +84,7 @@ def can(e, ma):
 
 def xep_dot(tap, T, ma):
     """Đợt 1 theo báo cáo; các đợt sau ưu tiên tập dùng lại nhiều đồ đã dựng. Trong đợt, hai tập liền nhau không trùng kiểu."""
-    nang = {x[0]: {"Khó": 3, "Vừa": 2, "Dễ": 1}[x[6]] * {"co": 0, "mot": .5}.get(x[5], 1) * (4 if x[1] == "Bối cảnh" else 1) for x in T}
+    nang = {x[0]: {"Khó": 3, "Vừa": 2, "Dễ": 1}[x[6]] * {"co": 0, "mot": .5}.get(x[9], 1) * (4 if x[1] == "Bối cảnh" else 1) for x in T}
     E = {e["so"]: e for e in tap}; co, dot, con = set(), [list(DOT1)], set(E) - set(DOT1) - {100}
     for s in DOT1: co |= set(can(E[s], ma))
     while con:
@@ -163,9 +168,9 @@ def ghi(ra):
     w1.conditional_formatting.add(f"{K['Số ký tự tiêu đề']}2:{K['Số ký tự tiêu đề']}101", CellIsRule(operator="greaterThan", formula=["70"], fill=TO("FBD9D3")))
 
     # Tài sản
-    cot = [("Mã", 13), ("Loại", 17), ("Nhóm", 20), ("Tên", 28), ("Mô tả", 42), ("Trạng thái", 13), ("Độ khó", 9), ("Số tập dùng", 9), ("Đợt cần sớm nhất", 10), ("Mượn được từ kho", 12), ("Mã bên kho", 11), ("Tên bên kho", 30), ("Tệp mã, ghi chú", 34)]
-    hang = [[x[0], x[1], x[2], x[3], x[4], TT[x[5]], x[6], "cả loạt" if x[1] == "Dùng chung" else f"=COUNTIF('Tập x tài sản'!$C$2:$C${nL},A{i})", 1 if x[1] == "Dùng chung" else f"=IF(H{i}=0,\"chờ duyệt\",_xlfn.MINIFS('Tập x tài sản'!$B$2:$B${nL},'Tập x tài sản'!$C$2:$C${nL},A{i}))", M[x[7]][0] if x[7] else "", x[7], M[x[7]][1] if x[7] else "", x[8]] for i, x in enumerate(T, 2)]
-    bang(wt, cot, hang, giua={"Mã", "Trạng thái", "Độ khó", "Số tập dùng", "Đợt cần sớm nhất", "Mượn được từ kho", "Mã bên kho"}, nhap={"Trạng thái"}); wt.freeze_panes = "E2"; wt.auto_filter.ref = f"A1:M{nT}"; to_mau(wt, f"F2:F{nT}", "F2")
+    cot = [("Mã", 13), ("Loại", 17), ("Nhóm", 20), ("Tên", 28), ("Mô tả", 42), ("Trạng thái", 13), ("Độ khó", 9), ("Số tập dùng", 9), ("Đợt cần sớm nhất", 10), ("Mượn được từ kho", 12), ("Mã bên kho", 11), ("Tên bên kho", 30), ("Tệp mã, ghi chú", 34), ("Điểm nhìn /5", 8), ("Máy đo", 40)]
+    hang = [[x[0], x[1], x[2], x[3], x[4], TT[x[5]], x[6], "cả loạt" if x[1] == "Dùng chung" else f"=COUNTIF('Tập x tài sản'!$C$2:$C${nL},A{i})", 1 if x[1] == "Dùng chung" else f"=IF(H{i}=0,\"chờ duyệt\",_xlfn.MINIFS('Tập x tài sản'!$B$2:$B${nL},'Tập x tài sản'!$C$2:$C${nL},A{i}))", M[x[7]][0] if x[7] else "", x[7], M[x[7]][1] if x[7] else "", x[8], x[10], x[11]] for i, x in enumerate(T, 2)]
+    bang(wt, cot, hang, giua={"Mã", "Trạng thái", "Độ khó", "Số tập dùng", "Đợt cần sớm nhất", "Mượn được từ kho", "Mã bên kho", "Điểm nhìn /5"}, nhap={"Trạng thái"}); wt.freeze_panes = "E2"; wt.auto_filter.ref = f"A1:O{nT}"; to_mau(wt, f"F2:F{nT}", "F2")
     dv = DataValidation(type="list", formula1='"' + ",".join(TT.values()) + '"', allow_blank=False); wt.add_data_validation(dv); dv.add(f"F2:F{nT}")
 
     # Tập x tài sản
@@ -208,11 +213,11 @@ def ghi(ra):
     for c, w in zip("ABCDEFGHI", (3, 30, 13, 14, 13, 13, 13, 14, 14)): wq.column_dimensions[c].width = w
     wq.sheet_view.showGridLines = False; o = lambda a, v, **k: (setattr(wq[a], "value", v), setattr(wq[a], "font", F(**k)))
     o("B1", "PHỐ SÁU TƯ: matrix 100 video và tài sản", size=16, bold=True, color=XANH); o("B2", "Hoạt hình quân cờ vua, dọc 9:16, mỗi tập 2:30 tới 2:50. Chữ xanh là ô được sửa tay, chữ đen là công thức.", color="5A6B66")
-    dong_tk = [("Số tập", "=COUNTA('100 tập'!A2:A101)", ""), ("Số tài sản", f"=COUNTA('Tài sản'!A2:A{nT})", ""), ("Tập đã đăng", f"=COUNTIF('100 tập'!{K['Tiến độ']}2:{K['Tiến độ']}101,\"Đã đăng\")", ""), ("Điểm trung bình /25", f"=AVERAGE('100 tập'!{K['Tổng điểm /25']}2:{K['Tổng điểm /25']}101)", "Điểm do Claude tự chấm, chưa phải số đo thật"), ("Số tập làm mỗi tuần", 3, "Sửa số này, cột Tuần ở Lịch làm tự đổi"), ("Số tuần cần", "=ROUNDUP(C4/C8,0)", ""), ("Dòng lặp quá mức", f"=COUNTIF('Kiểm lặp'!D1:D{r},\"Quá\")", "0 là đạt")]
+    dong_tk = [("Số tập", "=COUNTA('100 tập'!A2:A101)", ""), ("Số tài sản", f"=COUNTA('Tài sản'!A2:A{nT})", ""), ("Tập đã đăng", f"=COUNTIF('100 tập'!{K['Tiến độ']}2:{K['Tiến độ']}101,\"Đã đăng\")", ""), ("Điểm trung bình /25", f"=AVERAGE('100 tập'!{K['Tổng điểm /25']}2:{K['Tổng điểm /25']}101)", "Điểm do Claude tự chấm, chưa phải số đo thật"), ("Số tập làm mỗi tuần", 3, "Sửa số này, cột Tuần ở Lịch làm tự đổi"), ("Số tuần cần", "=ROUNDUP(C4/C8,0)", ""), ("Dòng lặp quá mức", f"=COUNTIF('Kiểm lặp'!D1:D{r},\"Quá\")", "0 là đạt"), ("Điểm nhìn TB /5", f"=AVERAGE('Tài sản'!N2:N{nT})", "Claude tự chấm bằng mắt; tiếng và nhạc chưa có người nghe nên để trống")]
     for i, (a, v, g) in enumerate(dong_tk, 4):
         o(f"B{i}", a); o(f"C{i}", v, bold=True, color=NHAP if a == "Số tập làm mỗi tuần" else "000000"); o(f"D{i}", g, color="5A6B66", italic=True); wq[f"C{i}"].alignment = Alignment(horizontal="center")
-    wq["C7"].number_format = "0.0"
-    r = 12; o(f"B{r}", "Tài sản theo loại", bold=True, size=12, color=XANH); r += 1; dau = r
+    wq["C7"].number_format = wq["C11"].number_format = "0.0"
+    r = 13; o(f"B{r}", "Tài sản theo loại", bold=True, size=12, color=XANH); r += 1; dau = r
     for j, t in enumerate(["Loại", *TT.values(), "Tổng", "Đã xong", "Mượn được"], 2):
         c = wq.cell(r, j, t); c.font = F(bold=True, color="FFFFFF"); c.fill = TO(XANH); c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
     ds = list(dict.fromkeys(x[1] for x in T))

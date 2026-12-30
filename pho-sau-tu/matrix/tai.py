@@ -1,4 +1,6 @@
-"""Danh mục tài sản loạt "Phố Sáu Tư". Mỗi dòng: các trường ngăn bằng |. Trạng thái: co = Đã có, mot = Có một phần, lam = Cần làm, duyet = Chờ duyệt."""
+"""Danh mục tài sản loạt "Phố Sáu Tư". Mỗi dòng: các trường ngăn bằng |. Trạng thái: co = Đã có, mot = Có một phần, lam = Cần làm, duyet = Chờ duyệt.
+
+Đây là trạng thái lúc lập bảng 31/12/2026, giữ nguyên để lịch các đợt không xáo trộn. Trạng thái hiện tại, điểm và tệp mã nằm ở qa.csv."""
 NV = """
 Tũn|Tốt Trắng|Nhân vật chính|Mũ chỏm đỏ đội lệch, khiên xanh ngôi sao, thấp nhất phố|Thật thà, chậm, chỉ biết tiến|Từng ô một thôi.|Bước một ô là phải nhảy lấy đà|co|Vừa|
 Móp|Tốt Đen|Bạn thân của Tũn|Mũ chỏm đồng, khiên móp một góc|Lanh chanh, đoán bừa mà hay trúng|Tớ biết rồi! À không.|Luôn đứng chặn ngay trước mặt Tũn|co|Vừa|

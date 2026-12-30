@@ -5,11 +5,44 @@ Loạt Shorts dọc 9:16, mỗi tập 2:30 tới 2:50. Mỗi tập lấy một l
 | Ở đâu | Có gì |
 |---|---|
 | [`PHO_SAU_TU_100_MATRIX.xlsx`](../PHO_SAU_TU_100_MATRIX.xlsx) | 100 tập, lịch làm 9 đợt, 740 tài sản, luật cờ thật, trang kiểm lặp |
-| `matrix/` | Nguồn chữ của bảng Excel và mã sinh bảng |
-| `xuong/` | Mã dựng thành phố, 12 nhân vật và đoạn thử 15 giây (three.js, chạy bằng CPU) |
+| `matrix/` | Nguồn chữ của bảng Excel, kết quả kiểm từng món (`qa.csv`) và mã sinh bảng |
+| `xuong/` | Kho tài sản hình và tiếng, đoạn thử 15 giây (three.js, chạy bằng CPU) |
+| `bang/` | Bảng ảnh của mọi món, dùng để tìm món và kiểm bằng mắt |
 | `anh/` | Bốn ảnh xem thử |
 
 ![Toàn cảnh Phố Sáu Tư](anh/01-pho-sau-tu.jpg)
+
+## Kho tài sản (31/12/2026)
+
+731 trên 740 món đã có. 8 món là giọng riêng cho nhân vật, chờ chủ kênh duyệt; 1 món (dựng song song nhiều máy) đã viết nhưng chưa chạy thật trên GitHub.
+
+| Loại | Số món | Mã | Bảng |
+|---|---|---|---|
+| Đạo cụ | 252 | `do.js`, `do2.js`, `do3.js` | `bang/dao-cu-*.jpg` |
+| Nhân vật | 31 | `nv.js`, `nv2.js` | `bang/nhan-vat-1.jpg` |
+| Biến hình, trang phục | 36 | `nv2.js` | `bang/bien-hinh-1.jpg` |
+| Bối cảnh; trời, ánh sáng | 32; 4 kiểu mới | `canh.js`, `canh2.js` | `bang/boi-canh-*.jpg` |
+| Hiệu ứng | 128 | `hieu.js` | `bang/hieu-ung-*.jpg` |
+| Nét mặt, động tác | 14, 28 | `dien2.js` | `bang/net-mat-1.jpg`, `bang/dong-tac-1.jpg` |
+| Khung tập, câu hỏi, đăng ký, bìa | 5 | `khung.js` | `bang/khung-tap-1.jpg` |
+| Tiếng động | 149 | `am/tieng_dong.py` | `bang/tieng-dong-pho-am.jpg` |
+| Nhạc | 13 | `am/nhac.py` | `bang/nhac-pho-am.jpg` |
+
+Mọi món gọi bằng đúng tên trong Excel, ví dụ `DO['Bánh mì']()`, `HU['Kính vỡ'](.5)`, `DT['Rơi từ trên xuống'](giây)`, `CANH2['Lớp học'](scene)`.
+
+**Đã kiểm gì.** Máy đo từng món hình: có dựng được không, số tam giác, có hiện rõ trên nền không, hiệu ứng có chuyển động không. Máy đo từng tiếng: độ dài, độ lớn, đỉnh, cắt đỉnh, tiếng trùng nhau. Điểm nhìn từ 1 tới 5 trong Excel do Claude tự chấm trên bảng ảnh. **Tiếng động và nhạc chưa có người nghe.**
+
+```sh
+cd pho-sau-tu/xuong && npm ci
+node bang.mjs "Đạo cụ" /tmp/bang                       # bảng ảnh một loại, thêm --ten="Bánh mì;Đèn dầu" để chụp vài món
+node canh.mjs /tmp/bang --ten="Lớp học"                # ảnh bối cảnh
+python am/tieng_dong.py ../../work/pho-sau-tu/tieng-dong   # 149 tiếng, tệp WAV không để trong repo
+python am/nhac.py ../../work/pho-sau-tu/nhac               # 13 bài
+python am/giong_mau.py ../../work/pho-sau-tu/giong         # mẫu giọng, cần tts/setup_voice.sh
+python kiem_tap.py tap.mp4 --ra kiem.json              # kiểm lỗi cả tập
+```
+
+**Dựng nhiều máy:** `.github/workflows/pho-sau-tu.yml` chia khung cho nhiều máy của GitHub, ghép lại rồi kiểm. Chỉ chạy tay, và **chưa chạy thật lần nào**: máy GitHub là máy tạm, chưa có nơi cấp số CVW1 bền vững nên chờ chủ repo cho phép. Bản ra chưa có tiếng, chưa đóng dấu.
 
 ## Sinh lại bảng Excel
 
@@ -17,7 +50,7 @@ Loạt Shorts dọc 9:16, mỗi tập 2:30 tới 2:50. Mỗi tập lấy một l
 python pho-sau-tu/matrix/lam_excel.py
 ```
 
-Nội dung tập nằm ở `matrix/tap.txt` (mỗi dòng một tập), câu luật thật ở `matrix/that.txt`, tài sản ở `matrix/tai.py`. Sinh lại sẽ ghi đè tiến độ và trạng thái đã sửa tay trong Excel. Bảng vừa sinh chưa có số tính sẵn: mở bằng Excel hay LibreOffice rồi lưu lại một lần.
+Nội dung tập nằm ở `matrix/tap.txt` (mỗi dòng một tập), câu luật thật ở `matrix/that.txt`, tài sản ở `matrix/tai.py`, trạng thái hiện tại và số đo ở `matrix/qa.csv` (sinh bằng `gom_qa.py`). Sinh lại sẽ ghi đè tiến độ và trạng thái đã sửa tay trong Excel. Bảng vừa sinh chưa có số tính sẵn: mở bằng Excel hay LibreOffice rồi lưu lại một lần.
 
 ## Chụp ảnh, quay thử
 

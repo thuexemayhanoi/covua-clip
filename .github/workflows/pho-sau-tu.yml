@@ -1,5 +1,6 @@
 # Dựng song song phần hình của Phố Sáu Tư: chia khung cho nhiều máy, ghép lại, kiểm lỗi. Không đăng YouTube, không cần khóa nào.
-# Chạy tay trong tab Actions, hoặc sửa pho-sau-tu/xuong/yeu-cau.json rồi đẩy lên.
+# Chỉ chạy tay trong tab Actions. Chưa chạy thật lần nào: máy của GitHub là máy tạm, chưa có nơi cấp số CVW1 bền vững (COPYRIGHT-GUARD.md),
+# nên chờ chủ repo cho phép. Bản ra là phần hình chưa có tiếng, chưa đóng dấu; đóng dấu CVW1 trên máy có registry rồi mới QA, phát hành.
 name: pho-sau-tu
 on:
   workflow_dispatch:
@@ -7,8 +8,6 @@ on:
       rong: { description: "Bề rộng khung (cao tự tính 16:9 dọc)", default: "1080" }
       luot: { description: "Số lượt vẽ mỗi khung", default: "8" }
       may: { description: "Số máy chạy song song", default: "8" }
-  push:
-    paths: ["pho-sau-tu/xuong/yeu-cau.json"]
 permissions:
   contents: read
 concurrency:

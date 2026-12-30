@@ -26,6 +26,8 @@ Tác giả là repo này, không lấy từ nguồn ngoài.
 | Tài sản | Cách tạo | Ghi chú |
 |---|---|---|
 | 12 nhân vật, rig, clip hoạt ảnh | thủ tục, `web/arena/js/{rig,characters,clips}.js` | không dựa trên nhân vật hay game có bản quyền |
+| Loạt Phố Sáu Tư: nhân vật, đạo cụ, bối cảnh, hiệu ứng | thủ tục, `pho-sau-tu/xuong/*.js` | không dựa trên nhân vật có bản quyền |
+| Loạt Phố Sáu Tư: 149 tiếng động, 13 bài nhạc | tổng hợp bằng numpy, `pho-sau-tu/xuong/am/` | không dùng mẫu thu hay giai điệu có sẵn |
 | 5 môi trường (Đấu Trường La Mã…) | thủ tục, `web/arena/js/environment.js` | kiến trúc La Mã là phong cách lịch sử, không phải tài sản của bên nào |
 | Texture đá, cẩm thạch, cát, khán giả | sinh bằng noise trong canvas (`util.noiseCanvas`) | không dùng ảnh ngoài |
 | Nhạc nền | tổng hợp toán học, `audio/synth.py::music_bed` (Rê thứ, 84 BPM) | 100% nguyên bản, không có mẫu |
