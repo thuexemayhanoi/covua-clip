@@ -1,0 +1,355 @@
+{
+ "ep": "QL14",
+ "kind": "short_trailer",
+ "video": "QL14.mp4",
+ "sha256": "806d704a8b820123e2d21a6b7eb511c452a511ccb5c07aaeedef75deab4224fc",
+ "minimum": 7.0,
+ "verdict": "PASS",
+ "failed": [],
+ "mean": 7.58,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 1002,
+   "seconds": 33.4,
+   "bytes": 6611294
+  },
+  "moves": {
+   "pass": true,
+   "wrong": []
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 50,
+   "outside": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    15.4,
+    11.7,
+    14.0,
+    11.7,
+    14.7,
+    16.1,
+    15.1,
+    17.7,
+    15.5,
+    16.2,
+    17.1,
+    15.4,
+    16.9,
+    15.4,
+    18.4,
+    17.8
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.4,
+   "true_peak_db": -5.0,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": true,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Mã ăn Mã, và Trắng đáp sai là thua!",
+     "heard": "Mã ăn mã và trắng đáp sai là thua.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S2",
+     "text": "Airthings Masters, năm 2022. Lê Quang Liêm cầm quân trắng, gặp Carlsen.",
+     "heard": "Ethics Masters năm 2022, Lê Quang Liêm cầm quân trắng gặp Carlson.",
+     "match": 0.83,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Mã đen ăn Mã trắng. Carlsen tạm hơn một quân.",
+     "heard": "Hóa đen ăn mã trắng, ca sừng tạm hơn một quân.",
+     "match": 0.7,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Tới lượt Trắng. Có vài con Tốt ăn được. Bạn ăn gì trước?",
+     "heard": "Tới lượt trắng, có vài con tốt ăn được, bạn ăn gì trước?",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Phải lấy lại quân ngay! Tượng trắng ăn luôn con Mã.",
+     "heard": "phải lấy lại quân ngay, tượng trắng ăn luôn con mã.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S6",
+     "text": "Tham ăn Tốt lúc này là thua cả ván.",
+     "heard": "Thàm ăn tốt lúc này là thua cả ván.",
+     "match": 0.89,
+     "facts_lost": []
+    },
+    {
+     "id": "S7",
+     "text": "Quang Liêm cầm hòa Carlsen, và không ai mắc lỗi lớn!",
+     "heard": "Quang Liêm cầm hòa can sừng và không ai mắc lỗi lớn.",
+     "match": 0.82,
+     "facts_lost": []
+    },
+    {
+     "id": "S8",
+     "text": "Xem trọn ván trong phim dài trên kênh nhé!",
+     "heard": "Xem trọn ván trong phim dài trên kênh nhé.",
+     "match": 1.0,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "ăn quân, nửa nước 46",
+     "t": 10.726,
+     "found": true,
+     "rise_db": 17.1,
+     "offset_ms": -6.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "ăn quân, nửa nước 47",
+     "t": 20.825,
+     "found": true,
+     "rise_db": 22.0,
+     "offset_ms": -5.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 3.133,
+     "found": true,
+     "rise_db": 18.3,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    }
+   ]
+  }
+ },
+ "scores": {
+  "hook": {
+   "score": 7.5,
+   "raw": 8,
+   "issues": [
+    "Khung 0 có cú va chạm rõ, tia lửa và chữ 'MẤT MỘT CON MÃ!' đọc ngay được, nhưng khoảnh khắc này là sau cú đánh nên lực còn vừa phải",
+    "Câu móc 'Trắng đáp sai là thua' hứa hẹn kịch tính lớn hơn nội dung thật: đây chỉ là một pha đổi Mã và ăn lại",
+    "Khung mồi có tới năm dòng chữ xếp chồng, làm loãng cú đánh trong ba giây đầu"
+   ]
+  },
+  "board": {
+   "score": 7.94,
+   "raw": 8.2,
+   "issues": [
+    "Tọa độ, ô tô xanh và mũi tên rõ, thấy trọn 8x8",
+    "Góc gần thẳng đứng làm quân cột d chồng nhau: Tượng d3 che chân Tốt d4, Vua g1 che Tốt g2",
+    "Mã nhìn từ trên là một khối nằm ngang, khó nhận ra hơn các quân khác (b6, f6, c8)",
+    "Mũi tên c8-b6 đè lên mép Tốt b7 và đầu mũi tên chạm Mã b6"
+   ]
+  },
+  "characters_3d": {
+   "score": 7.46,
+   "raw": 7.8,
+   "issues": [
+    "Mã và Tượng cận cảnh có giáp, đinh tán, dây cương vàng đồng và bờm rõ vai trò, nhưng hình khối vẫn tròn trơn kiểu đồ chơi, ít vết khắc và chi tiết thép",
+    "Cánh tay ngắn, bàn tay là khối cầu; thanh kiếm ở khung 12 và 15 dính sát thân, không thấy nắm chắc",
+    "Tượng nhìn từ sau (khung 16, 17) chỉ còn mũ trơn và áo xanh như quả dưa, mất khuôn mặt và nét nhận diện"
+   ]
+  },
+  "climax": {
+   "score": 7.54,
+   "raw": 7.8,
+   "issues": [
+    "Khung 16 bắt đúng lúc chùy đánh trúng, Mã đen bật ngửa, có tia lửa và vòng sáng, đọc được ngay ai ăn ai",
+    "Khung 17: Mã đen đổ ra mép trái, đầu bị quân trắng che và phần đáy phẳng đỏ hướng vào máy, kết đòn kém đẹp",
+    "Mảnh vỡ là các miếng đen phẳng rời rạc, trông như lỗi hình hơn là giáp vỡ",
+    "Tia lửa mỏng, thưa nên lực va chạm chưa thật nặng"
+   ]
+  },
+  "camera": {
+   "score": 7.28,
+   "raw": 7.6,
+   "issues": [
+    "Khung 15: Tượng trắng quay lưng và cúi, nhìn từ trên xuống chỉ thấy chỏm mũ, khó nhận ra là Tượng",
+    "Khung 17 và 19: một quân trắng bị cắt ở mép trái và che đầu Mã đen vừa ngã",
+    "Khung 12: Vua và Tốt đen bị cắt dở ở mép phải, gây nhiễu",
+    "Cỡ cảnh hai pha ăn quân gần như nhau; cảnh bàn cờ đứng yên một góc suốt nhiều giây"
+   ]
+  },
+  "lighting": {
+   "score": 7.86,
+   "raw": 8,
+   "issues": [
+    "Thép có phản chiếu tốt, tách được quân sáng và quân tối, viền sáng giúp quân đen nổi trên nền tối",
+    "Nền sau cận cảnh là mảng nâu đen trống, không có chiều sâu hay ánh sáng không gian",
+    "Quân trắng bị ám hồng ở khung 0 và 13, quân đen ám đỏ ở khung 17, làm vật liệu thép kém thật",
+    "Ánh sáng intro hoàng hôn nhạt, bệt, lệch hẳn tông với phần còn lại"
+   ]
+  },
+  "composition": {
+   "score": 7.48,
+   "raw": 7.7,
+   "issues": [
+    "Bàn cờ chiếm trọn bề ngang và phân cấp chữ rõ, nhưng phần trên dồn bốn dòng chữ sát nhau",
+    "Dòng 'Airthings Masters · 2022' nằm trong vùng giao diện YouTube che phía dưới; chữ 'CỜ VUA 3D' trên cùng cũng bị đè",
+    "Khung mời xem trống gần một phần ba dưới, chỉ còn nền mờ",
+    "Bàn cờ sát mép phải nên phần cột g, h ở nửa dưới dễ bị cột nút YouTube che"
+   ]
+  },
+  "mobile": {
+   "score": 7.2,
+   "raw": 8.1,
+   "issues": [
+    "Ở 360x640 tiêu đề vàng, phụ đề và mũi tên vẫn đọc tốt",
+    "Quân trên bàn khá nhỏ, Mã nhìn từ trên và Tốt có nhiều chi tiết vụn nên khó phân biệt nhanh",
+    "Chữ nhỏ 'HUYỀN THOẠI KỲ ĐÀI THẾ GIỚI' và tọa độ trong tấm bìa ở khung mời xem quá nhỏ trên điện thoại"
+   ]
+  },
+  "commentary": {
+   "score": 7.6,
+   "raw": 7.8,
+   "issues": [
+    "Câu ngắn, tự nhiên, đúng diễn biến Mã ăn Mã rồi Tượng ăn lại",
+    "Câu đố quá dễ: ăn lại quân vừa mất là phản xạ, và câu 'có vài con Tốt ăn được' chỉ là đánh lạc hướng",
+    "'Tham ăn Tốt lúc này là thua cả ván' chỉ khẳng định, không nêu lý do hay ví dụ con Tốt nào",
+    "'Không ai mắc lỗi lớn' làm nguội kịch tính đã dựng ở câu móc; hai nước cuối Rc8, Kf2 không được nhắc tới"
+   ]
+  },
+  "subtitles": {
+   "score": 7.7,
+   "raw": 8.2,
+   "issues": [
+    "Chữ trắng trên hộp đen viền vàng tương phản tốt, đặt trên bàn cờ, không đè quân",
+    "Tiêu đề và phụ đề lặp ý ở nhiều đoạn: 'MÃ ĂN MÃ!' với 'Mã đen ăn Mã trắng.', 'THAM ĂN LÀ THUA' với 'Tham ăn Tốt lúc này là thua cả ván.'",
+    "Ngắt cụm vụn khi đứng riêng: 'cầm quân trắng, gặp Carlsen.', 'trong phim dài trên kênh nhé!'",
+    "Đỉnh mũ Vua đen g8 gần chạm hộp phụ đề, vùng này chật"
+   ]
+  },
+  "editing": {
+   "score": 7.8,
+   "raw": 7.8,
+   "issues": [
+    "Thứ tự mồi, intro 0,9 giây, dẫn, hỏi, giải, mời xem hợp lý và gọn, có thanh đếm giờ khi hỏi",
+    "Đoạn dẫn đứng ở thế f3 từ khoảng 3,5 đến 9,6 giây, hình gần như không đổi (khung 2 và 7 giống nhau)",
+    "Sau cú ăn ở giây 21, lời giải kéo tới 30,1 giây bằng cảnh bàn tĩnh, nhịp chùng; câu 'Tham ăn Tốt' lại đi với nước Xe Rc8 không liên quan",
+    "Intro rừng thông hoàng hôn khác hẳn phong cách phần chính nên chuyển cảnh bị gắt",
+    "Cú mồi lặp lại gần như nguyên vẹn ở giây 10, giảm bất ngờ"
+   ]
+  }
+ },
+ "judge": {
+  "summary": "Short gọn, rõ cấu trúc, chữ đọc tốt trên điện thoại và hai pha ăn quân cận cảnh có va chạm dễ hiểu. Điểm trừ chính: câu đố quá dễ so với lời móc, góc máy cận cảnh Tượng quay lưng và Mã ngã bị che, các đoạn bàn tĩnh kéo dài trước và sau cao trào, một số chữ nằm trong vùng giao diện YouTube che.",
+  "model": "claude-code-session",
+  "cost_usd": 0.0,
+  "frames": [
+   {
+    "kind": "section",
+    "t": 1.3
+   },
+   {
+    "kind": "section",
+    "t": 3.05
+   },
+   {
+    "kind": "section",
+    "t": 8.08
+   },
+   {
+    "kind": "section",
+    "t": 15.53
+   },
+   {
+    "kind": "section",
+    "t": 24.23
+   },
+   {
+    "kind": "section",
+    "t": 31.73
+   },
+   {
+    "kind": "even",
+    "t": 2.78
+   },
+   {
+    "kind": "even",
+    "t": 8.35
+   },
+   {
+    "kind": "even",
+    "t": 13.92
+   },
+   {
+    "kind": "even",
+    "t": 19.48
+   },
+   {
+    "kind": "even",
+    "t": 25.05
+   },
+   {
+    "kind": "even",
+    "t": 30.62
+   },
+   {
+    "kind": "impact",
+    "t": 10.37
+   },
+   {
+    "kind": "impact",
+    "t": 10.87
+   },
+   {
+    "kind": "impact",
+    "t": 11.47
+   },
+   {
+    "kind": "impact",
+    "t": 20.46
+   },
+   {
+    "kind": "impact",
+    "t": 20.96
+   },
+   {
+    "kind": "impact",
+    "t": 21.56
+   },
+   {
+    "kind": "phone",
+    "t": 6.68
+   },
+   {
+    "kind": "phone",
+    "t": 21.71
+   }
+  ]
+ }
+}
