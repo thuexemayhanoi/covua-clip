@@ -1,0 +1,361 @@
+{
+ "ep": "QL23",
+ "kind": "short_trailer",
+ "video": "QL23.mp4",
+ "sha256": "0e872bc09d2d710fd8dcf2d83f312b95dedbaaabfaec17d55c62602530d7f444",
+ "minimum": 7.0,
+ "verdict": "PASS",
+ "failed": [],
+ "mean": 7.59,
+ "gates": {
+  "container": {
+   "pass": true,
+   "size": [
+    1080,
+    1920
+   ],
+   "frames": 1025,
+   "seconds": 34.166667,
+   "bytes": 6578453
+  },
+  "moves": {
+   "pass": true,
+   "wrong": []
+  },
+  "chess_text": {
+   "pass": true,
+   "wrong": []
+  },
+  "safe_area": {
+   "pass": true,
+   "texts": 56,
+   "outside": []
+  },
+  "captions": {
+   "pass": true,
+   "chars_per_second": [
+    14.0,
+    15.3,
+    12.7,
+    15.4,
+    12.8,
+    16.6,
+    15.3,
+    20.0,
+    20.0,
+    20.0,
+    16.6,
+    14.5,
+    17.1,
+    12.8,
+    15.6,
+    11.2,
+    18.4,
+    17.8
+   ]
+  },
+  "loudness": {
+   "pass": true,
+   "lufs": -14.3,
+   "true_peak_db": -5.0,
+   "clipped": 0
+  },
+  "speech": {
+   "pass": true,
+   "lines": [
+    {
+     "id": "S1",
+     "text": "Xe đen ra đòn, và Hậu trắng biến mất!",
+     "heard": "Xe đen ra đòn và hậu trắng biến mất.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S2",
+     "text": "Cờ chớp thế giới, năm 2012. Lê Quang Liêm cầm quân trắng, gặp Carlsen.",
+     "heard": "Cở chấp thế giới năm 2012, Lê Quang Liêm cầm quân trắng gặp Kasson.",
+     "match": 0.79,
+     "facts_lost": []
+    },
+    {
+     "id": "S3",
+     "text": "Mã trắng nhảy lên giữa bàn. Và đó là một sai lầm!",
+     "heard": "Mã trắng nhảy lên giữa bàn và đó là một sai lầm.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S4",
+     "text": "Tới lượt Đen. Chỉ duy nhất một nước thắng thế. Bạn thấy không?",
+     "heard": "Tới lượt đen, chỉ duy nhất một nước thắng thế, bạn thấy không?",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S5",
+     "text": "Xe đen lao xuống tận hàng cuối! Hậu trắng vội về đỡ.",
+     "heard": "Xe đen lao xuống tận hàng cuối, hậu trắng vội về đỡ.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S6",
+     "text": "Xe thứ hai đánh thẳng vào Hậu, Xe trắng ăn Xe.",
+     "heard": "Xe thứ hai đánh thẳng vào hậu, xe trắng ăn xe.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S7",
+     "text": "Và Xe đen ăn luôn Hậu trắng!",
+     "heard": "và xe đen ăn luôn hậu trắng.",
+     "match": 1.0,
+     "facts_lost": []
+    },
+    {
+     "id": "S8",
+     "text": "Carlsen thắng sau 56 nước cờ.",
+     "heard": "Carson thắng sau 56 nước cờ.",
+     "match": 0.83,
+     "facts_lost": []
+    },
+    {
+     "id": "S9",
+     "text": "Xem trọn ván trong phim dài trên kênh nhé!",
+     "heard": "Xem trọn ván trong phim dài trên kênh nhé.",
+     "match": 1.0,
+     "facts_lost": []
+    }
+   ]
+  },
+  "sync": {
+   "pass": true,
+   "hits": [
+    {
+     "what": "ăn quân, nửa nước 71",
+     "t": 23.608,
+     "found": true,
+     "rise_db": 22.8,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": false
+    },
+    {
+     "what": "ăn quân, nửa nước 72",
+     "t": 26.042,
+     "found": true,
+     "rise_db": 20.0,
+     "offset_ms": -7.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    },
+    {
+     "what": "hai Vua chạm kiếm",
+     "t": 3.133,
+     "found": true,
+     "rise_db": 18.7,
+     "offset_ms": -8.0,
+     "in_sync": true,
+     "heard_in_mix": true,
+     "close": true
+    }
+   ]
+  }
+ },
+ "scores": {
+  "hook": {
+   "score": 7.5,
+   "raw": 8,
+   "issues": [
+    "Cú đánh Hậu trắng lật nhào giữa vòng lửa rất rõ và mạnh, nhưng chữ lớn 'MẤT CẢ HẬU!' cùng câu đọc lộ luôn đáp án của câu đố phía sau",
+    "Bốn tầng chữ dồn ở phần trên ngay giây đầu, mắt phải chia giữa chữ và cú va chạm",
+    "Câu móc chỉ kể sự việc, chưa tạo câu hỏi hay nêu tên Carlsen bằng lời để tăng sức kéo"
+   ]
+  },
+  "board": {
+   "score": 7.74,
+   "raw": 8,
+   "issues": [
+    "Mã (e2, d4, e4) nhìn từ trên xuống chỉ là khối tròn có mõm nằm ngang, khó nhận ra là Mã",
+    "Quân cao lấn sang ô trên: Tượng e5 đè tốt e6, Vua h1 đè tốt h2, Hậu d3 đè Mã d4",
+    "Bóng đổ dài tạo vệt tối trên nhiều ô, làm bàn hơi rối; tọa độ và mũi tên xanh thì rõ"
+   ]
+  },
+  "characters_3d": {
+   "score": 7.46,
+   "raw": 7.8,
+   "issues": [
+    "Xe và Hậu cận cảnh nhận ra ngay, có đinh tán, viền đồng, vương miện; nhưng thân và tay là các khối cầu, ống trơn, ít chi tiết giáp thật",
+    "Bàn tay Hậu và Xe là cục tròn có núm, trông như đồ chơi",
+    "Mã thiếu đặc trưng ở góc trên; tốt đen có sừng dễ nhầm với quân khác",
+    "Quân trong intro thuộc kiểu tạo hình khác, thô hơn quân trong ván"
+   ]
+  },
+  "climax": {
+   "score": 7.74,
+   "raw": 8,
+   "issues": [
+    "Cú ăn Hậu có chớp sáng, tia lửa, mảnh giáp và Hậu lật ngược, đọc được ngay; nhưng mảnh vỡ là các tấm phẳng, trông thô",
+    "Nước quyết định Xe xuống a1 chỉ có Xe khoanh tay đứng yên gần như một tư thế suốt hơn một giây, không có cảm giác 'lao xuống'",
+    "Khung sau cú ăn (26.78s) trống, Xe đứng nhỏ giữa bàn, hụt năng lượng"
+   ]
+  },
+  "camera": {
+   "score": 7.48,
+   "raw": 7.8,
+   "issues": [
+    "Ở 19.57s đỉnh tháp của Xe bị khung phụ đề cắt mất",
+    "Trước cú đánh, Hậu quay lưng về máy nên không thấy mặt",
+    "Tốt đen bên phải bị mép khung cắt, tốt sau bị khung phụ đề che ở các cảnh cận",
+    "Cận cảnh Xe ở a1 không cho thấy Xe trắng d1 đang bị đánh nên thiếu ngữ cảnh"
+   ]
+  },
+  "lighting": {
+   "score": 7.86,
+   "raw": 8,
+   "issues": [
+    "Kim loại đen có viền sáng và phản chiếu tốt, nhưng nền phía sau cảnh cận Xe gần như đen đặc, thiếu chiều sâu",
+    "Phản chiếu trên thân Xe loang lổ, giống nhựa bóng hơn thép",
+    "Intro ánh sáng nhạt, tông tím xanh lệch hẳn với tông nâu tối của phần còn lại"
+   ]
+  },
+  "composition": {
+   "score": 7.28,
+   "raw": 7.5,
+   "issues": [
+    "Dải dưới từ khoảng y=1070 đến 1280 (khung 720) chỉ là nền mờ, cảnh 3D bị cắt cứng bằng đường ngang nên giống khung vuông đặt trong khung dọc",
+    "Bốn tầng chữ sát nhau trên bàn cờ, phần trên chật còn phần dưới trống",
+    "Cảnh mời xem bỏ trống khoảng một phần ba dưới; 'Ván cờ năm 2012' lặp lại thông tin đã có trên thẻ",
+    "Intro có hai vạch đen trên dưới, tên kênh nhỏ xíu sát đáy, nằm trong vùng giao diện YouTube che"
+   ]
+  },
+  "mobile": {
+   "score": 7.3,
+   "raw": 8.2,
+   "issues": [
+    "Tiêu đề và phụ đề đọc tốt ở 360x640, mũi tên rõ",
+    "Quân trên bàn nhỏ, Mã và quân đen chồng nhau ở cụm d6-e6-e5-f6 khó phân biệt",
+    "Tọa độ và dòng tên giải nhỏ, màu trầm"
+   ]
+  },
+  "commentary": {
+   "score": 7.3,
+   "raw": 7.5,
+   "issues": [
+    "Không giải thích vì sao Xe xuống a1 thắng hay vì sao Mã d4 là sai lầm, người xem chỉ được nghe kể nước",
+    "'Ăn luôn Hậu trắng' gây hiểu lầm: Đen đã mất một Xe và Tượng f1 còn ăn lại được Xe ở d3, lời đọc bỏ qua điều này",
+    "'Chỉ duy nhất một nước thắng thế' nghe gượng; 'thắng sau 56 nước cờ' làm nhẹ đòn vừa khoe là quyết định",
+    "Câu mời cuối chung chung, không gợi điều gì đáng xem trong phim dài"
+   ]
+  },
+  "subtitles": {
+   "score": 7.8,
+   "raw": 8.3,
+   "issues": [
+    "Chữ trắng trên hộp đen viền vàng tương phản tốt, đặt trên bàn cờ nên tránh được vùng giao diện dưới",
+    "Hộp phụ đề che đỉnh Xe ở cận cảnh và che tốt phía sau",
+    "Chữ lớn và phụ đề nhiều lúc lặp cùng một ý ('XE ĂN HẬU!' với 'Và Xe đen ăn luôn Hậu trắng!', 'XE LAO XUỐNG!' với 'Xe đen lao xuống...')",
+    "'cầm quân trắng, gặp Carlsen.' bị tách khỏi chủ ngữ, đọc riêng thấy cụt"
+   ]
+  },
+  "editing": {
+   "score": 8.0,
+   "raw": 8,
+   "issues": [
+    "Thứ tự mồi, intro, dẫn, hỏi, giải, mời xem hợp lý và intro chỉ 0.9s; nhưng intro khác hẳn phong cách, cắt ngang mạch sau cú đòn",
+    "Đoạn dẫn 8.6s gần như bàn tĩnh, hình tại 6.8s, 7.8s và 8.5s không đổi, dễ mất người xem",
+    "Lời giải từ 19.6s đến 25s quay lại bàn nhìn từ trên, nhiều nước dồn nhanh mà không có nhấn",
+    "Mồi đã lộ kết quả nên đoạn dừng hỏi giảm kịch tính"
+   ]
+  }
+ },
+ "judge": {
+  "summary": "Short có cấu trúc rõ, chữ to dễ đọc, cú Xe ăn Hậu cận cảnh ấn tượng và bàn cờ đủ tọa độ, mũi tên. Điểm yếu: lời đọc không giải thích đòn và bỏ qua việc Trắng còn ăn lại Xe; nước Xe xuống a1 thiếu chuyển động; phần dưới khung trống; đoạn dẫn tĩnh; intro lệch phong cách; Mã khó nhận ra từ góc trên.",
+  "model": "claude-code-session",
+  "cost_usd": 0.0,
+  "frames": [
+   {
+    "kind": "section",
+    "t": 1.3
+   },
+   {
+    "kind": "section",
+    "t": 3.05
+   },
+   {
+    "kind": "section",
+    "t": 7.8
+   },
+   {
+    "kind": "section",
+    "t": 14.82
+   },
+   {
+    "kind": "section",
+    "t": 24.18
+   },
+   {
+    "kind": "section",
+    "t": 32.5
+   },
+   {
+    "kind": "even",
+    "t": 2.85
+   },
+   {
+    "kind": "even",
+    "t": 8.54
+   },
+   {
+    "kind": "even",
+    "t": 14.24
+   },
+   {
+    "kind": "even",
+    "t": 19.93
+   },
+   {
+    "kind": "even",
+    "t": 25.62
+   },
+   {
+    "kind": "even",
+    "t": 31.32
+   },
+   {
+    "kind": "impact",
+    "t": 18.47
+   },
+   {
+    "kind": "impact",
+    "t": 18.97
+   },
+   {
+    "kind": "impact",
+    "t": 19.57
+   },
+   {
+    "kind": "impact",
+    "t": 25.68
+   },
+   {
+    "kind": "impact",
+    "t": 26.18
+   },
+   {
+    "kind": "impact",
+    "t": 26.78
+   },
+   {
+    "kind": "phone",
+    "t": 6.83
+   },
+   {
+    "kind": "phone",
+    "t": 22.21
+   }
+  ]
+ }
+}
