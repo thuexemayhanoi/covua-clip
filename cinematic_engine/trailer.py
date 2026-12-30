@@ -32,10 +32,11 @@ from cinematic_engine.v3_render import layer_slices
 ROOT = Path(__file__).resolve().parents[1]
 W, H, FPS, BOARD = SH.W, SH.H, SH.FPS, SH.BOARD
 LAYER = (BOARD[0], BOARD[1] * 2)               # nửa trên: cả bàn; nửa dưới: cận cảnh, chỉ có hình trong các cửa sổ "close"
+VN = "Lê Quang Liêm"
 SECTIONS = ("hook", "lead", "ask", "answer", "end")
 CLASH = (SH.CLASH[1] + SH.CLASH[2]) / FPS
 GAP, THINK, TAIL, TOTAL = 0.22, 1.5, 0.9, (30.0, 55.0)
-NAMES_Y, TITLE_Y, CAP_Y = 219, 306, 412
+NAMES_Y, TITLE_Y, CAP_Y = 222, 304, 424
 TAKES = 4
 MAX_BYTES = 6_700_000                              # đường tải lên Google Drive nhận tối đa khoảng 7 MB một tệp
 
@@ -52,9 +53,15 @@ def frame(t: float) -> float:
     return round(t * FPS) / FPS
 
 
-def names(g: dict) -> str:
-    last = lambda n: "Lê Quang Liêm" if "Quang" in n else n.split()[-1]
-    return f"Trắng: {last(g['white'])}  ·  Đen: {last(g['black'])}"
+def names(im: Image.Image, g: dict) -> tuple[str, list[int]]:
+    """Dòng tên hai kỳ thủ, tên danh thủ Việt Nam màu vàng."""
+    last = lambda n: VN if "Quang" in n else n.split()[-1]
+    phan = [("Trắng: ", 0), (last(g["white"]), 1), ("  ·  Đen: ", 0), (last(g["black"]), 1)]; d, f = ImageDraw.Draw(im), SH.font(46, "ExtraBold")
+    x0 = x = (W - sum(d.textlength(q, font=f) for q, _ in phan)) / 2
+    for q, _ in phan:
+        d.text((x, NAMES_Y), q, font=f, fill=SH.VANG if q == VN else "white", anchor="lm", stroke_width=4, stroke_fill=(10, 5, 2)); x += d.textlength(q, font=f)
+    y = d.textbbox((x0, NAMES_Y), VN, font=f, anchor="lm", stroke_width=4)
+    return "".join(q for q, _ in phan), [round(x0) - 4, round(y[1]), round(x) + 4, round(y[3])]
 
 
 def proven(q: dict, an: dict) -> bool:
@@ -81,6 +88,8 @@ def errors(sp: dict) -> list[str]:
     di = [p for x in sp["lines"] for p in x.get("play", [])]
     if di != list(range(sp["from"], sp["from"] + len(di))) or sp["key"] not in di or di[-1] > g["plies"]:
         bad.append(f"các nước không liền nhau hoặc thiếu nước chính: {di}")
+    if [x["s"] for x in sp["lines"]].count("answer") < 2:
+        bad.append("lời giải cần ít nhất hai câu: giải và kết")
     if any(x.get("play") for x in sp["lines"] if x["s"] in ("hook", "ask", "end")):
         bad.append("hook, ask, end không được đi quân")
     if sp["key"] not in [p for x in sp["lines"] if x["s"] == "answer" for p in x.get("close", [])]:
@@ -90,13 +99,15 @@ def errors(sp: dict) -> list[str]:
     now, lines = sp["from"] - 1, []
     for x in sp["lines"]:
         now = x["play"][-1] if x.get("play") else now
-        ply = sp["key"] if x["s"] == "hook" else now
+        ply = sp.get("hook_ply", sp["key"]) if x["s"] == "hook" else now
         lines.append({"anchor": "ply", "ply": max(1, ply), "text": x["text"]})
         bad += [f"số không có trong kịch bản phim dài: {n} {dv}: {x['text']}" for n, dv in sorted(SH.quantities(x["text"])) if n != 1 and n not in so]
     chung = {x["text"] for x in sp["lines"] if x.get("proof") and proven(x["proof"], an)}
     bad += [f"biến chứng minh sai: {x['text']}" for x in sp["lines"] if x.get("proof") and x["text"] not in chung]
     bad += [f"{x['kind']}: {x['text']}" for x in writer.validate(lines, an) if not (x["kind"] == "unsupported_tactic" and x["text"] in chung)]
-    bad += [f"thiếu tiêu đề {k}" for k in SECTIONS if not sp["titles"].get(k)]
+    bad += [f"thiếu tiêu đề {k}" for k in (*SECTIONS, "final") if not sp["titles"].get(k)]
+    if sp.get("hook_ply", sp["key"]) not in [p for x in sp["lines"] for p in x.get("close", [])]:
+        bad.append("mồi phải là một nước có cận cảnh")
     return bad
 
 
@@ -240,7 +251,8 @@ def captions(vo: list[dict], tl: dict) -> list[dict]:
 
 
 def hook_window(sp: dict, tl: dict) -> list[float]:
-    p = tl["plies"][sp["key"]][0]
+    """Cận cảnh dùng làm mồi: mặc định là nước chính, hook_ply để chọn cú ăn quân khác khi mồi không nên lộ đáp án."""
+    p = tl["plies"][sp.get("hook_ply", sp["key"])][0]
     return next(c for c in tl["cua"] if abs(c[2] - p) < 2e-3)
 
 
@@ -294,14 +306,15 @@ def compose(sp: dict, tl: dict, caps: list[dict], layer: Path, clash: Path, wav:
     mask[:SH.FADE] = k.astype(np.uint8)[:, None]; mask = Image.fromarray(mask)
     vi_tri, chu = [], {}
     note = lambda where, s, box, **kw: vi_tri.append({"where": where, "text": s, "box": box, **kw})
-    for k in SECTIONS:
+    ket = max(v["t"] for v in json.loads((work / "timeline.json").read_text())["voice"] if v["s"] == "answer")
+    for k in (*SECTIONS, "final"):
         a = Image.new("RGBA", (W, H))
         note(k, "CỜ VUA 3D", SH.text(a, "—  CỜ VUA 3D  —", 118, 54, (226, 205, 150), "ExtraBold", 3), decor=True)
         if k == "end":
             for s, y in zip(sp["titles"]["end"], (290, 420), strict=True):
                 note(k, s, SH.text(a, s, y, 118))
         else:
-            note(k, names(g), SH.text(a, names(g), NAMES_Y, 42, (255, 255, 255), "Bold", 4))
+            note(k, *names(a, g))
             note(k, sp["titles"][k], SH.text(a, sp["titles"][k], TITLE_Y, 96))
             note(k, "giải đấu", SH.text(a, f"{g['event_vi'].split(',')[0]} · {g['date'][:4]}", 1672, 44, (226, 205, 150), "Bold", 3), decor=True)
         chu[k] = a
@@ -348,7 +361,7 @@ def compose(sp: dict, tl: dict, caps: list[dict], layer: Path, clash: Path, wav:
             cuoi = cuoi or backdrop(ban(f)); im = cuoi.convert("RGBA"); im.alpha_composite(chu[k])
             u = min(1, (t - sec["end"][0] + 1 / FPS) / 0.3); im.alpha_composite(the, (0, round(900 * (1 - u) ** 3)))
         else:
-            im = stage(can(f) if gan else ban(f), k)
+            im = stage(can(f) if gan else ban(f), "final" if k == "answer" and t >= ket - 1e-6 else k)
         if k == "ask":
             ImageDraw.Draw(im).rectangle((0, SH.BOARD_Y + BOARD[1], W * (1 - (t - a) / (z - a)), SH.BOARD_Y + BOARD[1] + 14), fill=SH.VANG)
         put(im)
