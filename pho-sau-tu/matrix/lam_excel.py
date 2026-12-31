@@ -2,7 +2,7 @@
 
     python pho-sau-tu/matrix/lam_excel.py [ra.xlsx]
 
-Sửa nội dung ở các tệp chữ rồi chạy lại; cột tiến độ và trạng thái sửa thẳng trong Excel sẽ mất khi sinh lại."""
+Sửa nội dung ở các tệp chữ rồi chạy lại. Tiến độ từng phim ghi ở tien-do.csv; sửa thẳng trong Excel sẽ mất khi sinh lại."""
 from __future__ import annotations
 
 import collections
@@ -78,6 +78,16 @@ def tai_san():
 
 QA = {(q["loai"], q["ten"]): q for q in csv.DictReader(open(D / "qa.csv", encoding="utf-8"))}
 LOAI = dict(nv="Nhân vật", tp="Biến hình, trang phục", bc="Bối cảnh", dc="Đạo cụ", hu="Hiệu ứng hình", at="Tiếng động", nh="Nhạc")
+
+
+BUOC = ["Chưa viết", "Có kịch bản", "Đã thu giọng", "Đã dựng", "Đạt QA", "Đã đăng"]
+
+
+def tien_do():
+    """Tiến độ từng phim trong tien-do.csv (ma,tien_do,ghi_chu); phim không có dòng là Chưa viết."""
+    with open(D / "tien-do.csv", encoding="utf-8", newline="") as f: R = {x["ma"]: x["tien_do"] for x in csv.DictReader(f)}
+    if sai := [k for k, v in R.items() if v not in BUOC or k not in {f"PST{i:03d}" for i in range(1, 101)}]: raise SystemExit(f"tien-do.csv sai: {sai}")
+    return R
 
 
 def can(e, ma):
@@ -161,7 +171,7 @@ def ghi(ra):
     tap, T = doc(), tai_san(); ma = {(x[1], x[3]): x[0] for x in T}; loi = kiem(tap, T, ma)
     if loi: raise SystemExit("\n".join(loi))
     dot = xep_dot(tap, T, ma); thu = {s: (i, d) for i, (s, d) in enumerate(((s, d) for d, lo in enumerate(dot, 1) for s in lo), 1)}
-    M = json.loads((D / "muon.json").read_text(encoding="utf-8")); E = {e["so"]: e for e in tap}; PS = lambda s: f"PST{s:03d}"
+    M = json.loads((D / "muon.json").read_text(encoding="utf-8")); E = {e["so"]: e for e in tap}; PS = lambda s: f"PST{s:03d}"; TD = tien_do()
     ts = [(e["so"], m) for e in tap for m in can(e, ma)]; nT, nL = len(T) + 1, len(ts) + 1
     wb = Workbook(); wq = wb.active; wq.title = "Tổng quan"; w1, wl, wt, wn, wx, wk, wh = (wb.create_sheet(t) for t in ("100 tập", "Lịch đăng", "Tài sản", "Nhân vật", "Tập x tài sản", "Luật cờ thật", "Kiểm lặp"))
 
@@ -171,11 +181,11 @@ def ghi(ra):
     for i, e in enumerate(tap, 2):
         s = e["so"]; j = lambda k: "\n".join(e[k]) or "không"
         hang.append([PS(s), e["ten"], thu[s][1], thu[s][0], NHOM[e["nhom"]], e["luat"], e["goc"], MO[e["mo"]], e["moc"], e["leo"], e["nguy"], e["nguoi"], e["go"], e["cach"], e["lat"], e["ket"], e["hoi"], j("bc"), j("nv"), j("tp"), j("dc"), j("hu"), j("at"), j("nh"),
-                     f"=COUNTIF('Tập x tài sản'!$A$2:$A${nL},A{i})", f"=COUNTIFS('Tập x tài sản'!$A$2:$A${nL},A{i},'Tập x tài sản'!$F$2:$F${nL},\"<>Đã có\")", *map(int, e["diem"]), f"=SUM({K[CHI_TIEU[0]]}{i}:{K[CHI_TIEU[-1]]}{i})", f"=LEN(B{i})", f'=B{i}&" | Hoạt hình cờ vua"', e["tk"], "Chưa viết", tai.GAN.get(s, "")])
+                     f"=COUNTIF('Tập x tài sản'!$A$2:$A${nL},A{i})", f"=COUNTIFS('Tập x tài sản'!$A$2:$A${nL},A{i},'Tập x tài sản'!$F$2:$F${nL},\"<>Đã có\")", *map(int, e["diem"]), f"=SUM({K[CHI_TIEU[0]]}{i}:{K[CHI_TIEU[-1]]}{i})", f"=LEN(B{i})", f'=B{i}&" | Hoạt hình cờ vua"', e["tk"], TD.get(PS(s), "Chưa viết"), tai.GAN.get(s, "")])
     so = {"Mã", "Đợt", "Thứ tự làm", "Tổng tài sản", "Còn phải làm", *CHI_TIEU, "Tổng điểm /25", "Số ký tự tiêu đề", "Tiến độ"}
     bang(w1, cot, hang, giua=so, nhap={"Đợt", "Thứ tự làm", "Tiến độ", *CHI_TIEU}); w1.freeze_panes = "C2"; w1.auto_filter.ref = f"A1:{CL(len(cot))}101"
     for i in range(2, 102): w1.cell(i, 2).font = F(bold=True)
-    dv = DataValidation(type="list", formula1='"Chưa viết,Có kịch bản,Đã thu giọng,Đã dựng,Đạt QA,Đã đăng"', allow_blank=False); w1.add_data_validation(dv); dv.add(f"{K['Tiến độ']}2:{K['Tiến độ']}101")
+    dv = DataValidation(type="list", formula1='"' + ",".join(BUOC) + '"', allow_blank=False); w1.add_data_validation(dv); dv.add(f"{K['Tiến độ']}2:{K['Tiến độ']}101")
     w1.conditional_formatting.add(f"{K['Số ký tự tiêu đề']}2:{K['Số ký tự tiêu đề']}101", CellIsRule(operator="greaterThan", formula=["70"], fill=TO("FBD9D3")))
 
     # Tài sản

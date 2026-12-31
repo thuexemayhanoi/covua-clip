@@ -36,6 +36,19 @@ def test_lich_dang(tmp_path):
     L.ghi(str(tmp_path / "a.xlsx")); w = load_workbook(tmp_path / "a.xlsx")["Lịch đăng"]
     assert [w.cell(i, 7).value for i in range(2, 102)] == [f"PST{s:03d}" for s in lich] and w.max_row == 101
 
+
+def test_tien_do(tmp_path, monkeypatch):
+    """Tiến độ ghi ở tien-do.csv phải hiện trong Excel; bước lạ hay mã lạ thì báo lỗi."""
+    import pytest
+    from openpyxl import load_workbook
+    assert set(L.tien_do().values()) <= set(L.BUOC)
+    monkeypatch.setattr(L, "tien_do", lambda: {"PST012": "Đã dựng"}); L.ghi(str(tmp_path / "a.xlsx"))
+    R = list(load_workbook(tmp_path / "a.xlsx")["100 tập"].values); k = R[0].index("Tiến độ")
+    assert {r[0]: r[k] for r in R[1:] if r[k] != "Chưa viết"} == {"PST012": "Đã dựng"}
+    monkeypatch.undo(); monkeypatch.setattr(L, "BUOC", ["x"]); (tmp_path / "tien-do.csv").write_text("ma,tien_do,ghi_chu\nPST001,Đã dựng,\n", encoding="utf-8")
+    monkeypatch.setattr(L, "D", tmp_path)
+    with pytest.raises(SystemExit): L.tien_do()
+
 XUONG = ROOT / "pho-sau-tu" / "xuong"
 
 

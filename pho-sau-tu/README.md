@@ -4,8 +4,9 @@ Loạt Shorts dọc 9:16, mỗi tập 2:30 tới 2:50. Mỗi tập lấy một l
 
 | Ở đâu | Có gì |
 |---|---|
-| [`PHO_SAU_TU_100_MATRIX.xlsx`](../PHO_SAU_TU_100_MATRIX.xlsx) | 100 tập, lịch làm 9 đợt, 740 tài sản, luật cờ thật, trang kiểm lặp |
-| `matrix/` | Nguồn chữ của bảng Excel, kết quả kiểm từng món (`qa.csv`) và mã sinh bảng |
+| [`PHO_SAU_TU_100_MATRIX.xlsx`](../PHO_SAU_TU_100_MATRIX.xlsx) | 100 tập, lịch đăng 50 ngày, 740 tài sản, luật cờ thật, trang kiểm lặp |
+| [`LENH-LAM-PHIM.md`](LENH-LAM-PHIM.md) | Lệnh đầy đủ cho AI/agent nhận việc làm 100 phim |
+| `matrix/` | Nguồn chữ của bảng Excel, tiến độ từng phim (`tien-do.csv`), kết quả kiểm từng món (`qa.csv`) và mã sinh bảng |
 | `xuong/` | Kho tài sản hình và tiếng, đoạn thử 15 giây (three.js, chạy bằng CPU) |
 | `bang/` | Bảng ảnh của mọi món, dùng để tìm món và kiểm bằng mắt |
 | `anh/` | Bốn ảnh xem thử |
@@ -56,7 +57,7 @@ python kiem_tap.py tap.mp4 --ra kiem.json              # kiểm lỗi cả tập
 python pho-sau-tu/matrix/lam_excel.py
 ```
 
-Nội dung tập nằm ở `matrix/tap.txt` (mỗi dòng một tập), câu luật thật ở `matrix/that.txt`, tài sản ở `matrix/tai.py`, trạng thái hiện tại và số đo ở `matrix/qa.csv` (sinh bằng `gom_qa.py`). Sinh lại sẽ ghi đè tiến độ và trạng thái đã sửa tay trong Excel. Bảng vừa sinh chưa có số tính sẵn: mở bằng Excel hay LibreOffice rồi lưu lại một lần.
+Nội dung tập nằm ở `matrix/tap.txt` (mỗi dòng một tập), câu luật thật ở `matrix/that.txt`, tài sản ở `matrix/tai.py`, trạng thái hiện tại và số đo ở `matrix/qa.csv` (sinh bằng `gom_qa.py`). Tiến độ từng phim ghi ở `matrix/tien-do.csv`. Sinh lại sẽ ghi đè những gì sửa tay trong Excel. Bảng vừa sinh chưa có số tính sẵn: mở bằng Excel hay LibreOffice rồi lưu lại một lần.
 
 ## Chụp ảnh, quay thử
 
