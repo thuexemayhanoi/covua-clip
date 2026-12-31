@@ -71,7 +71,7 @@ node quay.mjs 1080 1920 12 khung het        # các khung của đoạn thử, c�
 ## Quy ước
 
 - Kênh dành cho người lớn: khi đăng chọn "Không dành cho trẻ em", không bật giới hạn 18+. Chuyện, lời thoại và câu đùa hợp người lớn; không có cảnh lớp học trẻ em (lớp trong phố là lớp buổi tối cho lính mới).
-- Giọng kể là giọng kênh trong `config/default.json`. Đoạn thử 15 giây dùng giọng khác, khi làm thật phải thu lại. Tốc độ đọc khoảng 1,3 lần là yêu cầu của chủ kênh ngày 30/12/2026 cho riêng loạt này.
+- Giọng kể là giọng kênh trong `config/default.json`. Đoạn thử 15 giây đã thu lại bằng giọng này (31/12/2026), kể cả câu của Móp. Tốc độ đọc khoảng 1,3 lần là yêu cầu của chủ kênh ngày 30/12/2026 cho riêng loạt này.
 - Giọng riêng cho nhân vật và mức tốc độ cụ thể: chờ chủ kênh duyệt.
 - Đồ mượn từ `bi-video` và `bong` có mã trong Excel; đổi vật liệu cho hợp phố cờ trước khi dùng.
 - Điểm từng tập do Claude tự chấm, chưa có số đo từ người xem.

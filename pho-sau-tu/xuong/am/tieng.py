@@ -1,4 +1,5 @@
-# Dựng trục thời gian giọng, nhạc nền và tiếng động (tự tổng hợp bằng mã), trộn ra phim.wav, ghi tl.json cho phần hình
+# Dựng trục thời gian giọng, nhạc nền và tiếng động (tự tổng hợp bằng mã), trộn ra tho.wav, ghi tl.json cho phần hình
+# g/1..7.wav: giọng kênh (tts/giong.py), nhiệt 0,65, đọc nhanh 1,3 lần; words.json: mốc chữ đo trên bản chưa nhanh nên chia 1,3
 import numpy as np,soundfile as sf,json,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)));SR=48000;rng=np.random.default_rng(3)
 def gon(f,toi=.2,b=.26):           # rút khoảng lặng dài trong câu, trả về hàm đổi giờ
@@ -9,7 +10,7 @@ def gon(f,toi=.2,b=.26):           # rút khoảng lặng dài trong câu, trả
     for p,q in giu:
         s=x[p*n:q*n].copy();f_=min(200,len(s)//4);s[:f_]*=np.linspace(0,1,f_);s[-f_:]*=np.linspace(1,0,f_);y.append(s)
     return np.concatenate(y),(lambda t:max(0,t-a0*.01-sum(min(d,max(0,t-m)) for m,d in cat)))
-W={k:[(a[1]/1.2,a[2]/1.2) for a in v] for k,v in json.load(open('giong/words.json')).items()}
+W={k:[(a[1]/1.3,a[2]/1.3) for a in v] for k,v in json.load(open('giong/words.json')).items()}
 t=.06;G=[];TL={}
 for i,sau in [('1',.13),('2',.13),('3',.05),('4',.12),('5',.14),('6',.14),('7',1.35)]:
     y,m=gon(f'g/{i}.wav');TL[i]=dict(a=round(t,3),b=round(t+len(y)/SR,3),w=[[round(t+m(p),3),round(t+m(q),3)] for p,q in W[i]] if i in W else []);G.append((t,y));t+=len(y)/SR+sau
