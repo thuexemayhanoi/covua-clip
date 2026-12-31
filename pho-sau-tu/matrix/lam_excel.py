@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import collections
 import csv
+import datetime as dt
 import json
 import random
 import sys
@@ -27,6 +28,8 @@ NHOM = ["Luật lạ viễn tưởng", "Biến hình viễn tưởng", "Thời g
 MO = dict(A="Tin thời sự", B="Con số lạ", C="Giữa sự cố", D="Thoại nhân vật", E="Tiếng động", F="Lời thú nhận", G="So với đời thật", H="Biển báo đọc to", I="Câu hỏi")
 TT = dict(co="Đã có", mot="Có một phần", lam="Cần làm", duyet="Chờ duyệt")
 CHI_TIEU = ["Hiểu trong 3 giây", "Hài bằng hình", "Gốc cờ vua", "Dễ dựng", "Dễ bình luận"]
+# Lịch chủ kênh chốt 31/12/2026: 2 phim mỗi ngày, 50 ngày, đăng trong khung 17-21h. Ngày bắt đầu là tạm, sửa được trong Excel.
+MOI_NGAY, NGAY_DAU, GIO_DAU, GIO_CUOI, XONG_TRUOC = 2, dt.date(2027, 1, 11), dt.time(17, 0), dt.time(20, 0), 2
 DOT1 = [1, 2, 3, 5, 11, 12, 16, 17, 38, 43, 69, 71]
 KHOA = "so luat goc mo moc leo nguy nguoi go cach lat ket hoi bc nv tp dc hu at diem".split()
 dong = lambda s: [x.split("|") for x in s.strip().split("\n")]
@@ -95,12 +98,20 @@ def xep_dot(tap, T, ma):
         dot.append(lo)
     dot[-1].append(100)
     R, ra, truoc = random.Random(64), [], None
-    phat = lambda a, b: 0 if a is None else 3 * (a["nguoi"] == b["nguoi"]) + 3 * (a["mo"] == b["mo"]) + 2 * (a["ket"] == b["ket"]) + 2 * (a["go"] == b["go"]) + (a["nhom"] == b["nhom"])
+    phat = lambda a, b: 0 if a is None or b is None else 9 * (a["nguoi"] == b["nguoi"]) + 9 * (a["mo"] == b["mo"]) + 9 * (a["nhom"] == b["nhom"]) + 2 * (a["ket"] == b["ket"]) + 2 * (a["go"] == b["go"])
     for i, lo in enumerate(dot):
         dau, cuoi = ([1] if i == 0 else []), ([100] if 100 in lo else []); giua = [s for s in lo if s not in dau + cuoi]; tot = None
-        for _ in range(6000):
-            R.shuffle(giua); q = dau + giua + cuoi; d = sum(phat(a and E[a], E[b]) for a, b in zip([truoc] + q, q))
-            if tot is None or d < tot[0]: tot = (d, q[:])
+        tinh = lambda g: sum(phat(a and E[a], E[b]) for a, b in zip([truoc] + dau + g + cuoi, dau + g + cuoi))
+        for _ in range(60):                                                          # xáo rồi đổi chỗ từng cặp tới khi hết đỡ
+            R.shuffle(giua); g = giua[:]; d, cu = tinh(g), None
+            while d != cu:
+                cu = d
+                for x in range(len(g)):
+                    for y in range(x + 1, len(g)):
+                        g[x], g[y] = g[y], g[x]; m = tinh(g)
+                        if m < d: d = m
+                        else: g[x], g[y] = g[y], g[x]
+            if tot is None or d < tot[0]: tot = (d, dau + g + cuoi)
             if tot[0] == 0: break
         ra.append(tot[1]); truoc = tot[1][-1]
     return ra
@@ -152,7 +163,7 @@ def ghi(ra):
     dot = xep_dot(tap, T, ma); thu = {s: (i, d) for i, (s, d) in enumerate(((s, d) for d, lo in enumerate(dot, 1) for s in lo), 1)}
     M = json.loads((D / "muon.json").read_text(encoding="utf-8")); E = {e["so"]: e for e in tap}; PS = lambda s: f"PST{s:03d}"
     ts = [(e["so"], m) for e in tap for m in can(e, ma)]; nT, nL = len(T) + 1, len(ts) + 1
-    wb = Workbook(); wq = wb.active; wq.title = "Tổng quan"; w1, wl, wt, wn, wx, wk, wh = (wb.create_sheet(t) for t in ("100 tập", "Lịch làm", "Tài sản", "Nhân vật", "Tập x tài sản", "Luật cờ thật", "Kiểm lặp"))
+    wb = Workbook(); wq = wb.active; wq.title = "Tổng quan"; w1, wl, wt, wn, wx, wk, wh = (wb.create_sheet(t) for t in ("100 tập", "Lịch đăng", "Tài sản", "Nhân vật", "Tập x tài sản", "Luật cờ thật", "Kiểm lặp"))
 
     # 100 tập
     cot = [("Mã", 9), ("Tiêu đề", 34), ("Đợt", 6), ("Thứ tự làm", 8), ("Nhóm", 16), ("Luật lạ của phố", 32), ("Gốc cờ vua thật", 24), ("Kiểu mở", 15), ("Câu móc 3 giây", 38), ("Leo thang", 36), ("Lúc nguy", 34), ("Người cứu phố", 14), ("Kiểu gỡ", 15), ("Cách gỡ", 38), ("Cú lật", 38), ("Kiểu kết", 16), ("Câu hỏi bình luận", 30), ("Bối cảnh", 24), ("Nhân vật", 24), ("Biến hình", 20), ("Đạo cụ", 28), ("Hiệu ứng", 24), ("Tiếng động", 22), ("Nhạc", 22), ("Tổng tài sản", 9), ("Còn phải làm", 9)] + [(c, 9) for c in CHI_TIEU] + [("Tổng điểm /25", 9), ("Số ký tự tiêu đề", 9), ("Tiêu đề khi đăng", 66), ("Từ khóa gợi ý", 24), ("Tiến độ", 14), ("Gần ý cũ, cần tránh", 32)]
@@ -190,14 +201,19 @@ def ghi(ra):
     for t in ["Nguồn đã mở để đối chiếu ngày 31/12/2026:", "Luật cờ FIDE bản 2023: https://rcc.fide.com/wp-content/uploads/2022/11/Laws_of_Chess-2023.pdf", "Ván cờ ngoài vũ trụ 1970: https://museum.fide.com/exhibits/the-first-ever-chess-set-to-have-traveled-to-outer-space", "Bộ cờ Lewis: https://en.wikipedia.org/wiki/Lewis_chessmen", "Cờ nguyên tử: https://lichess.org/variant/atomic", "Các dòng ghi lịch sử cờ, chiến thuật, tàn cuộc, toán bàn cờ là kiến thức phổ biến, chưa dẫn nguồn riêng: kiểm lại từng câu khi viết kịch bản tập đó."]:
         wk.cell(r, 2, t).font = F(bold=r == 104, italic=r == 109); r += 1
 
-    # Lịch làm
-    cl = [("Thứ tự", 8), ("Tuần", 7), ("Đợt", 7), ("Mã", 9), ("Tiêu đề", 52), ("Nhóm", 20), ("Kiểu mở", 15), ("Người cứu phố", 15), ("Kiểu gỡ", 17), ("Kiểu kết", 20), ("Còn phải làm", 10), ("Trùng tập liền trước", 18), ("Tiến độ", 14)]
-    q = lambda t, i: f"=INDEX('100 tập'!${K[t]}$2:${K[t]}$101,MATCH(D{i},'100 tập'!$A$2:$A$101,0))"; hang = []
+    # Lịch đăng. Các ô nhập nằm ở trang Tổng quan, hàng của từng ô lấy từ TQ
+    TQ = {t: f"'Tổng quan'!$C${i}" for i, t in enumerate(("Số phim", "Số tài sản", "Phim đã đăng", "Điểm trung bình /25", "Số phim đăng mỗi ngày", "Ngày đăng đầu tiên", "Giờ đăng phim đầu", "Giờ đăng phim cuối", "Dựng xong trước mấy ngày", "Số ngày đăng", "Ngày đăng cuối cùng", "Giờ đăng trong khung 17-21h", "Phim đạt QA chờ đăng", "Dòng lặp quá mức", "Điểm nhìn TB /5"), 4)}
+    n_, d_, g1, g2, x_ = (TQ[t] for t in ("Số phim đăng mỗi ngày", "Ngày đăng đầu tiên", "Giờ đăng phim đầu", "Giờ đăng phim cuối", "Dựng xong trước mấy ngày"))
+    cl = [("Thứ tự", 8), ("Ngày số", 8), ("Ngày đăng", 12), ("Thứ", 6), ("Giờ đăng", 9), ("Hạn dựng xong", 12), ("Mã", 9), ("Tiêu đề", 52), ("Tiến độ", 14), ("Nhóm", 20), ("Đợt", 7), ("Kiểu mở", 15), ("Người cứu phố", 15), ("Kiểu gỡ", 17), ("Kiểu kết", 20), ("Còn phải làm", 10), ("Trùng tập liền trước", 18)]
+    q = lambda t, i: f"=INDEX('100 tập'!${K[t]}$2:${K[t]}$101,MATCH(G{i},'100 tập'!$A$2:$A$101,0))"; hang = []
     for i, (s, (n, d)) in enumerate(sorted(thu.items(), key=lambda z: z[1]), 2):
-        tr = '="đầu loạt"' if i == 2 else f'=IF(G{i}=G{i-1},"kiểu mở ","")&IF(H{i}=H{i-1},"người cứu ","")&IF(I{i}=I{i-1},"kiểu gỡ ","")&IF(J{i}=J{i-1},"kiểu kết","")'
-        hang.append([n, f"=ROUNDUP(A{i}/'Tổng quan'!$C$8,0)", q("Đợt", i), PS(s), q("Tiêu đề", i), q("Nhóm", i), q("Kiểu mở", i), q("Người cứu phố", i), q("Kiểu gỡ", i), q("Kiểu kết", i), q("Còn phải làm", i), tr, q("Tiến độ", i)])
-    bang(wl, cl, hang, giua={"Thứ tự", "Tuần", "Đợt", "Mã", "Còn phải làm", "Tiến độ"}); wl.freeze_panes = "E2"; wl.auto_filter.ref = "A1:M101"
-    wl.conditional_formatting.add("A2:M101", FormulaRule(formula=["ISODD($C2)"], fill=TO("F1F6F4")))
+        tr = '="đầu loạt"' if i == 2 else f'=IF(L{i}=L{i-1},"kiểu mở ","")&IF(M{i}=M{i-1},"người cứu ","")&IF(N{i}=N{i-1},"kiểu gỡ ","")&IF(O{i}=O{i-1},"kiểu kết","")'
+        hang.append([n, f"=ROUNDUP(A{i}/{n_},0)", f"={d_}+B{i}-1", f'=CHOOSE(WEEKDAY(C{i}),"CN","T2","T3","T4","T5","T6","T7")', f"=IF({n_}=1,{g1},{g1}+MOD(A{i}-1,{n_})*({g2}-{g1})/({n_}-1))", f"=C{i}-{x_}", PS(s), *(q(t, i) for t in ("Tiêu đề", "Tiến độ", "Nhóm", "Đợt", "Kiểu mở", "Người cứu phố", "Kiểu gỡ", "Kiểu kết", "Còn phải làm")), tr])
+    bang(wl, cl, hang, giua={"Thứ tự", "Ngày số", "Ngày đăng", "Thứ", "Giờ đăng", "Hạn dựng xong", "Mã", "Tiến độ", "Đợt", "Còn phải làm"}); wl.freeze_panes = "A2"; wl.auto_filter.ref = "A1:Q101"
+    for i in range(2, 102): wl[f"C{i}"].number_format = wl[f"F{i}"].number_format = "dd/mm/yyyy"; wl[f"E{i}"].number_format = "hh:mm"
+    wl.conditional_formatting.add("A2:Q101", FormulaRule(formula=['$I2="Đã đăng"'], fill=TO("CFEBD6"), stopIfTrue=True))
+    wl.conditional_formatting.add("F2:F101", FormulaRule(formula=['AND($F2<TODAY(),$I2<>"Đạt QA")'], fill=TO("FBD9D3"), stopIfTrue=True))
+    wl.conditional_formatting.add("A2:Q101", FormulaRule(formula=["ISODD($B2)"], fill=TO("F1F6F4")))
 
     # Kiểm lặp
     r = 1; vung = []
@@ -213,11 +229,15 @@ def ghi(ra):
     for c, w in zip("ABCDEFGHI", (3, 30, 13, 14, 13, 13, 13, 14, 14)): wq.column_dimensions[c].width = w
     wq.sheet_view.showGridLines = False; o = lambda a, v, **k: (setattr(wq[a], "value", v), setattr(wq[a], "font", F(**k)))
     o("B1", "PHỐ SÁU TƯ: matrix 100 video và tài sản", size=16, bold=True, color=XANH); o("B2", "Hoạt hình quân cờ vua cho người lớn, dọc 9:16, mỗi tập 2:30 tới 2:50. Chữ xanh là ô được sửa tay, chữ đen là công thức.", color="5A6B66")
-    dong_tk = [("Số tập", "=COUNTA('100 tập'!A2:A101)", ""), ("Số tài sản", f"=COUNTA('Tài sản'!A2:A{nT})", ""), ("Tập đã đăng", f"=COUNTIF('100 tập'!{K['Tiến độ']}2:{K['Tiến độ']}101,\"Đã đăng\")", ""), ("Điểm trung bình /25", f"=AVERAGE('100 tập'!{K['Tổng điểm /25']}2:{K['Tổng điểm /25']}101)", "Điểm do Claude tự chấm, chưa phải số đo thật"), ("Số tập làm mỗi tuần", 3, "Sửa số này, cột Tuần ở Lịch làm tự đổi"), ("Số tuần cần", "=ROUNDUP(C4/C8,0)", ""), ("Dòng lặp quá mức", f"=COUNTIF('Kiểm lặp'!D1:D{r},\"Quá\")", "0 là đạt"), ("Điểm nhìn TB /5", f"=AVERAGE('Tài sản'!N2:N{nT})", "Claude tự chấm bằng mắt; tiếng và nhạc chưa có người nghe nên để trống")]
-    for i, (a, v, g) in enumerate(dong_tk, 4):
-        o(f"B{i}", a); o(f"C{i}", v, bold=True, color=NHAP if a == "Số tập làm mỗi tuần" else "000000"); o(f"D{i}", g, color="5A6B66", italic=True); wq[f"C{i}"].alignment = Alignment(horizontal="center")
-    wq["C7"].number_format = wq["C11"].number_format = "0.0"
-    r = 13; o(f"B{r}", "Tài sản theo loại", bold=True, size=12, color=XANH); r += 1; dau = r
+    o_ = {t: a.split("!")[1].replace("$", "") for t, a in TQ.items()}; td = f"'100 tập'!{K['Tiến độ']}2:{K['Tiến độ']}101"
+    dong_tk = {"Số phim": ("=COUNTA('100 tập'!A2:A101)", ""), "Số tài sản": (f"=COUNTA('Tài sản'!A2:A{nT})", ""), "Phim đã đăng": (f'=COUNTIF({td},"Đã đăng")', ""), "Điểm trung bình /25": (f"=AVERAGE('100 tập'!{K['Tổng điểm /25']}2:{K['Tổng điểm /25']}101)", "Điểm do Claude tự chấm, chưa phải số đo thật"),
+               "Số phim đăng mỗi ngày": (MOI_NGAY, "Chủ kênh chốt 31/12/2026. Sửa số này, trang Lịch đăng tự đổi"), "Ngày đăng đầu tiên": (NGAY_DAU, "Ngày tạm, sửa ô này là cả lịch dời theo"), "Giờ đăng phim đầu": (GIO_DAU, "Giờ Việt Nam"), "Giờ đăng phim cuối": (GIO_CUOI, "Các phim cùng ngày chia đều giữa hai giờ này"), "Dựng xong trước mấy ngày": (XONG_TRUOC, "Để kịp xem lại và hẹn giờ trong YouTube Studio"),
+               "Số ngày đăng": (f"=ROUNDUP({o_['Số phim']}/{o_['Số phim đăng mỗi ngày']},0)", ""), "Ngày đăng cuối cùng": (f"={o_['Ngày đăng đầu tiên']}+{o_['Số ngày đăng']}-1", ""), "Giờ đăng trong khung 17-21h": (f'=IF(AND({o_["Giờ đăng phim đầu"]}>=TIME(17,0,0),{o_["Giờ đăng phim cuối"]}<=TIME(21,0,0),{o_["Giờ đăng phim đầu"]}<={o_["Giờ đăng phim cuối"]}),"Đạt","Sửa lại")', ""), "Phim đạt QA chờ đăng": (f'=COUNTIF({td},"Đạt QA")', "Nên có sẵn ít nhất 14 phim (7 ngày) trước khi bắt đầu đăng"),
+               "Dòng lặp quá mức": (f"=COUNTIF('Kiểm lặp'!D1:D{r},\"Quá\")", "0 là đạt"), "Điểm nhìn TB /5": (f"=AVERAGE('Tài sản'!N2:N{nT})", "Claude tự chấm bằng mắt; tiếng và nhạc chưa có người nghe nên để trống")}
+    for a, (v, g) in dong_tk.items():
+        c = o_[a]; i = c[1:]; o(f"B{i}", a); o(c, v, bold=True, color="000000" if str(v).startswith("=") else NHAP); o(f"D{i}", g, color="5A6B66", italic=True); wq[c].alignment = Alignment(horizontal="center")
+        wq[c].number_format = "dd/mm/yyyy" if a.startswith("Ngày") else "hh:mm" if a.startswith("Giờ đăng phim") else "0.0" if a.startswith("Điểm") else "0"
+    r = 4 + len(TQ) + 1; o(f"B{r}", "Tài sản theo loại", bold=True, size=12, color=XANH); r += 1; dau = r
     for j, t in enumerate(["Loại", *TT.values(), "Tổng", "Đã xong", "Mượn được"], 2):
         c = wq.cell(r, j, t); c.font = F(bold=True, color="FFFFFF"); c.fill = TO(XANH); c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
     ds = list(dict.fromkeys(x[1] for x in T))
@@ -245,10 +265,10 @@ def ghi(ra):
             c = wq.cell(k, j, v); c.font = F(); c.border = VIEN; c.alignment = Alignment(horizontal="center")
         wq.cell(k, 6).number_format = "0.0"
     r += len(dot) + 2; o(f"B{r}", "Máy dựng mất bao lâu (đo thật ở đoạn thử)", bold=True, size=12, color=XANH); m0 = r + 1
-    for i, (a, v, g) in enumerate([("Giây máy chạy", 2053, "đo ngày 30/12/2026, máy 2 nhân không có card hình"), ("Số khung đã dựng", 378, "15,75 giây phim, 1080x1920"), ("Khung mỗi giây phim", 24, ""), ("Độ dài một tập (giây)", 160, "2 phút 40"), ("Giờ máy cho một tập", f"=C{m0}/C{m0+1}*C{m0+2}*C{m0+3}/3600", "chạy một máy; chia cho nhiều máy thì ngắn lại tương ứng")], m0):
+    for i, (a, v, g) in enumerate([("Giây máy chạy", 2053, "đo ngày 30/12/2026, máy 2 nhân không có card hình"), ("Số khung đã dựng", 378, "15,75 giây phim, 1080x1920"), ("Khung mỗi giây phim", 24, ""), ("Độ dài một tập (giây)", 160, "2 phút 40"), ("Giờ máy cho một tập", f"=C{m0}/C{m0+1}*C{m0+2}*C{m0+3}/3600", "chạy một máy; chia cho nhiều máy thì ngắn lại tương ứng"), ("Giờ máy cần mỗi ngày", f"=C{m0+4}*{o_['Số phim đăng mỗi ngày']}", "để kịp nhịp đăng, chưa kể viết kịch bản, thu giọng và sửa lỗi")], m0):
         o(f"B{i}", a); o(f"C{i}", v, bold=True, color="000000" if str(v).startswith("=") else NHAP); o(f"D{i}", g, color="5A6B66", italic=True); wq[f"C{i}"].alignment = Alignment(horizontal="center"); wq[f"C{i}"].number_format = "0.0" if str(v).startswith("=") else "#,##0"
-    r = m0 + 6; o(f"B{r}", "Quy ước của loạt", bold=True, size=12, color=XANH)
-    for i, t in enumerate(["Làm đợt 1 gồm 12 tập, đăng rồi đo tỷ lệ ở lại xem và phần trăm xem hết, sau đó mới làm tiếp.", "Mỗi tập có một luật cờ thật làm gốc, cuối tập nói đúng luật thật một câu (trang Luật cờ thật).", "Người cứu phố thay phiên, không để Tũn thắng mãi. Hai tập liền nhau không trùng kiểu mở và người cứu.", "Khoảng 740 tới 770 chữ mỗi tập, đọc 4,6 tới 4,8 âm tiết mỗi giây tính cả nghỉ.", "Giọng kể là giọng kênh đặt trong config/default.json. Giọng riêng cho nhân vật đang chờ chủ kênh duyệt.", "Kênh cho người lớn: đăng với lựa chọn Không dành cho trẻ em, chuyện đời người đi làm, không gọi khán giả là các bé. Không bật giới hạn 18 tuổi.", "Nhân vật là người trưởng thành mặc giáp trung cổ, không má hồng, không mắt tròn kiểu búp bê.", "Không đánh nhau bạo lực, không dùng nhân vật hay nhạc của người khác, không dùng tên và mặt kỳ thủ thật.", "Đồ mượn từ kho Bi và Bông phải đổi vật liệu cho hợp phố cờ; tiếng mượn phải có người nghe lại.", "Bản quyền: thuộc dự án covua-clip, xem COPYRIGHT.md."], r + 1):
+    r = m0 + 7; o(f"B{r}", "Quy ước của loạt", bold=True, size=12, color=XANH)
+    for i, t in enumerate(["Đăng 2 phim mỗi ngày trong 50 ngày, khung 17 tới 21 giờ. Đăng hết đợt 1 (12 phim, 6 ngày) thì đo tỷ lệ ở lại xem và phần trăm xem hết để chỉnh các phim sau, lịch vẫn chạy.", "Mỗi tập có một luật cờ thật làm gốc, cuối tập nói đúng luật thật một câu (trang Luật cờ thật).", "Người cứu phố thay phiên, không để Tũn thắng mãi. Hai tập liền nhau không trùng kiểu mở và người cứu.", "Khoảng 740 tới 770 chữ mỗi tập, đọc 4,6 tới 4,8 âm tiết mỗi giây tính cả nghỉ.", "Giọng kể là giọng kênh đặt trong config/default.json. Giọng riêng cho nhân vật đang chờ chủ kênh duyệt.", "Kênh cho người lớn: đăng với lựa chọn Không dành cho trẻ em, chuyện đời người đi làm, không gọi khán giả là các bé. Không bật giới hạn 18 tuổi.", "Nhân vật là người trưởng thành mặc giáp trung cổ, không má hồng, không mắt tròn kiểu búp bê.", "Không đánh nhau bạo lực, không dùng nhân vật hay nhạc của người khác, không dùng tên và mặt kỳ thủ thật.", "Đồ mượn từ kho Bi và Bông phải đổi vật liệu cho hợp phố cờ; tiếng mượn phải có người nghe lại.", "Bản quyền: thuộc dự án covua-clip, xem COPYRIGHT.md."], r + 1):
         o(f"B{i}", "• " + t)
     for ws in wb: ws.sheet_properties.tabColor = {"Tổng quan": "E2725B", "100 tập": XANH, "Tài sản": "3E9B62"}.get(ws.title, "A9B8B3"); ws.page_setup.orientation = "landscape"; ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0; ws.sheet_properties.pageSetUpPr.fitToPage = True
     wb.save(ra); return len(tap), len(T), len(ts), dot

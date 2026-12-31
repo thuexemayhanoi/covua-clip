@@ -25,6 +25,17 @@ def test_lich():
     assert not [b for a, b in zip(lich, lich[1:]) if E[a]["mo"] == E[b]["mo"] or E[a]["nguoi"] == E[b]["nguoi"]]
 
 
+
+def test_lich_dang(tmp_path):
+    """Chủ kênh chốt 31/12/2026: 2 phim mỗi ngày, 50 ngày, đăng trong khung 17-21h; hai phim cùng ngày khác nhóm chủ đề."""
+    from openpyxl import load_workbook
+    tap, ts = L.doc(), L.tai_san(); ma = {(x[1], x[3]): x[0] for x in ts}; E = {e["so"]: e for e in tap}
+    assert L.MOI_NGAY * 50 == len(tap) and 17 <= L.GIO_DAU.hour <= L.GIO_CUOI.hour < 21
+    lich = [s for d in L.xep_dot(tap, ts, ma) for s in d]
+    assert not [x for x in zip(lich[::2], lich[1::2]) if E[x[0]]["nhom"] == E[x[1]]["nhom"]]
+    L.ghi(str(tmp_path / "a.xlsx")); w = load_workbook(tmp_path / "a.xlsx")["Lịch đăng"]
+    assert [w.cell(i, 7).value for i in range(2, 102)] == [f"PST{s:03d}" for s in lich] and w.max_row == 101
+
 XUONG = ROOT / "pho-sau-tu" / "xuong"
 
 
