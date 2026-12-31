@@ -19,14 +19,14 @@ Làm đủ 100 phim Shorts hoạt hình quân cờ vua cho người lớn: dọc
 | Luật cờ thật | Câu nói đúng luật cờ thật ở cuối phim, kèm nguồn |
 | Kiểm lặp | Giới hạn số phim trùng kiểu mở, người cứu, kiểu gỡ, kiểu kết |
 
-Không sửa tay file Excel. Ghi tiến độ vào `matrix/tien-do.csv` (`PST001,Đã dựng,ghi chú`), rồi chạy `python pho-sau-tu/matrix/lam_excel.py`, mở bằng LibreOffice hay Excel và lưu lại một lần để công thức có số. Các bước: Chưa viết, Có kịch bản, Đã thu giọng, Đã dựng, Đạt QA, Đã đăng. Chỉ ghi "Đã đăng" khi chủ kênh báo đã đăng.
+Không sửa tay file Excel. Ghi tiến độ vào `matrix/tien-do.csv` (`PST001,Đã dựng,ghi chú`), rồi chạy `python pho-sau-tu/matrix/lam_excel.py`, mở bằng LibreOffice hay Excel và lưu lại một lần để công thức có số. Các bước: Chưa viết, Có kịch bản, Đã thu giọng, Đã dựng, Đạt QA, Đã đăng. Chỉ ghi "Đã đăng" khi phim đã công khai trên kênh; phim mới hẹn giờ thì để "Đạt QA" và ghi giờ hẹn ở cột ghi_chu.
 
 ## 3. Chủ kênh đã chốt, không tự đổi
 
 - **Nhân vật:** thiết kế trong `nguoi.js` và `nv2.js`. Muốn đổi mặt, áo, màu của ai phải hỏi. Ảnh: `anh/03-dan-nhan-vat.jpg`, `bang/nhan-vat-1.jpg`.
 - **Kênh cho người lớn:** chuyện và câu đùa của người đi làm, không gọi khán giả là các bé, không cảnh lớp học trẻ em. Không bạo lực máu me, không tục.
 - **Giọng:** một giọng kể duy nhất, lấy từ `config/default.json` qua `tts/giong.py`, đọc nhanh khoảng 1,3 lần (yêu cầu riêng của loạt này). Giọng riêng cho nhân vật chưa được duyệt nên chưa dùng: người kể nói luôn lời nhân vật. Tên giọng không được có trong kịch bản, chữ trên hình hay SEO.
-- **Lịch:** 2 phim mỗi ngày trong 50 ngày, đăng trong khung 17–21h. Chủ kênh tự đăng.
+- **Lịch:** 2 phim mỗi ngày trong 50 ngày là hết 100 phim, đăng trong khung 17–21h. Agent hẹn giờ trên YouTube Studio theo mục 11.
 - **Tự làm hết:** hình, nhạc, tiếng đều sinh bằng mã trong repo. Không dùng AI tạo video, không dùng dịch vụ trả phí, không lấy nhân vật, nhạc, hình hay lời của người khác.
 
 ## 4. Chuẩn bị máy
@@ -106,21 +106,33 @@ python pho-sau-tu/xuong/kiem_tap.py PST001.mp4 --chu chu.json --dai 150 170 --ra
 4. Dấu bản quyền CVW1 (`COPYRIGHT-GUARD.md`) cần tệp riêng và sổ cấp số của chủ kênh. Không có thì ghi "CHƯA ĐÓNG DẤU" và báo chủ kênh. Không tự tạo tệp hay sổ số mới.
 5. Mỗi phim một commit nhỏ trên nhánh `pho-sau-tu/PST001`, chạy `pytest -q`, chờ CI đạt rồi mới gộp vào `main`. Cập nhật `matrix/tien-do.csv` và `CHECKPOINT.md`.
 
-## 11. Không được làm
+## 11. Hẹn giờ đăng YouTube
 
-- Không tự đăng YouTube, không đổi cài đặt kênh.
+Chủ kênh cho phép ngày 31/12/2026, **chỉ cho loạt Phố Sáu Tư**. Đây là ngoại lệ của luật "không tự đăng YouTube" trong `AGENTS.md`; các loạt khác vẫn theo luật cũ.
+
+1. Chỉ hẹn giờ sau khi chủ kênh duyệt phim 1. Từ phim 2, phim nào đạt mục 9 mới được hẹn.
+2. Mỗi ngày đúng 2 phim, 17:00 và 20:00 giờ Việt Nam (GMT+7). Ngày, giờ, phim nào: lấy đúng dòng trong trang Lịch đăng. Kiểm múi giờ của YouTube Studio trước khi đặt.
+3. Hẹn trước giờ đăng ít nhất 2 ngày rồi báo chủ kênh link xem trước, để chủ kênh kịp xem và chặn nếu chưa ưng.
+4. Ngày bắt đầu 11/01/2027 là ngày tạm. Tới 09/01 chưa có đủ 14 phim đạt thì không đăng, báo chủ kênh để dời ngày (sửa `NGAY_DAU` trong `matrix/lam_excel.py`). Đang đăng mà thiếu phim thì báo, không đăng phim chưa đạt để lấp chỗ.
+5. Mỗi phim: tiêu đề ở cột "Tiêu đề khi đăng", mô tả và thẻ trong `dang.json`, chọn "Không, nội dung này không dành cho trẻ em", không bật giới hạn 18+, chế độ Lên lịch. Tải xong mở lại để kiểm hình, tiếng, giờ hẹn.
+6. Trước khi tải, tìm tiêu đề trên kênh để không đăng trùng. Không xóa, không sửa video cũ, không đổi tên, ảnh hay cài đặt kênh. YouTube báo lỗi, giới hạn tải hay cảnh báo thì dừng và báo chủ kênh.
+
+## 12. Không được làm
+
+- Không đăng ngay, không đăng phim chưa đạt, không đổi cài đặt kênh.
 - Không hỏi xin hay ghi mật khẩu, khóa, token vào chat, log, repo.
 - Không commit MP4, WAV, `.cache/`, `work/`, `out/`, `node_modules/`.
 - Không sửa, dựng lại hay ghi đè các mùa phim cờ vua dài (`season01`, `season02`, `season03`, `hub_*`).
 - Không sửa điểm QA, không gỡ bài kiểm cho qua, không báo xong khi chưa có file.
 - Không xóa nhánh, không ép đẩy (`--force`).
 
-## 12. Mẫu báo cáo mỗi phim
+## 13. Mẫu báo cáo mỗi phim
 
 ```
 PST001 · Đi Vội Qua Mặt Tốt Là Bị Mời Uống Trà · 2:41
 File: PST001.mp4 (kèm ảnh bìa, chữ để đăng)
 Máy đo: đạt hết · Tự chấm: móc 8, hài 7, hình 8, tiếng 7
 Còn lỗi / chưa kiểm: …
+Hẹn đăng: T2 11/01/2027 17:00 · link xem trước: …
 Tiếp theo: PST012
 ```
