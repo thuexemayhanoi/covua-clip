@@ -24,7 +24,9 @@ def doan(ma):
         if not j: break
         ds.append({a["workflow_run"]["id"]: (n, a["id"]) for a in sorted(j, key=lambda a: a["created_at"])}); n += 1
     if not ds: return []
+    bo = {int(x.split(':')[1]) for x in os.environ.get('PST_BO', '').split() if x.startswith(ma + ':')}  # lượt chạy bỏ qua, dạng PST098:53180388044
     for luot in sorted(ds[0], reverse=True):
+        if luot in bo: continue
         d = [x[luot] for x in ds if luot in x]
         if [k for k, _ in d] == list(range(1, len(d) + 1)): return [(k, i, luot) for k, i in d]
     return []

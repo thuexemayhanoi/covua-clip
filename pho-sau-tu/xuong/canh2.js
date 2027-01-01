@@ -180,7 +180,7 @@ export const CANH2={
   return{...goc(a,{p:[0,2.6,9.6],n:[0,2.45,-1.5]}),...TRONG,...TROI['Trời vũ trụ'].den,nang:{huong:V(-.35,.8,1.4),mau:0xfff6ea,do:2.6,mem:.08},troi:{mau:0xa8c4ff,do:1.0},mt:{tren:[.55,.65,.85],giua:[.45,.52,.7],duoi:[.25,.3,.42],den:[[[-6,7,6],[5,5],4,0xffffff],[[7,3,5],[3,6],2,0x80c8ff]]},phoi:1.0,vg:.4,vt:[[-.45,.6,1.35],[.85,-.6,.9]]}},
 // bảy cảnh có từ đoạn thử, gọi cùng một cách
 'Phố chính':(S,a)=>{troiNgay(S);pho(S);nguoi(S,X.tot('w',{mieng:['ha',.1,.09,-.16],phai:[-.46,.95,.12]}),-.6,.4,.2);nguoi(S,X.tot('b',{lech:.2,nhin:[-.4,.1]}),.75,.5,-.25);return{...goc(a),...NG,vt:[[-.6,.4],[.75,.5]]}},
-'Phố đêm hội':(S,a)=>CANH.hoi(S,a).then(k=>({...k,chu:undefined})),
+'Phố đêm hội':(S,a)=>{globalThis.boTun=CANH2.vang?1:0;return CANH.hoi(S,a).then(k=>({...k,chu:undefined}))},
 'Toàn cảnh phố':(S,a)=>CANH.pho(S,a),
 'Quán Trà Hộp':async(S,a)=>{const k=await DIEN({},Array(9).fill(0),[0,0],1)[5].san(S);nguoi(S,X.xe('w',{mi:[.4,0],trai:[.4,.58,.42],may:[-.045,.045,.03],mieng:['bum',.075,.035,-.15]}),-.4,.35,.1,1.12,.05);return{...k,...goc(a,{f:38,p:[0,2.0,8.4],n:[0,1.65,-.8]}),vt:[[-.4,.35,.05],[.62,-.4,.05]]}},
 'Cổng dịch chuyển':(S,a)=>{troiNgay(S);pho(S);S.add(at(cong(0x35d6e8),-1.05,0,-.9,0,.45,0,1.35),at(cong(0xff5fb0),1.1,0,-3.6,0,-.35,0,1.35));nguoi(S,X.hau('w',{may:[-.06,.06,.02],mieng:['o',.06,.07,-.15],nhin:[-.5,.1],trai:[.55,1.1,.1],phai:[-.5,.8,.3]}),.35,.5,-.5);nguoi(S,X.tot('b',{lech:.2,nhin:[.4,.1]}),-.9,1.4,.4,1.0);return{...goc(a),...NG,vt:[[.35,.5],[-.9,1.4]]}},
