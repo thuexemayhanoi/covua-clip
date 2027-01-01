@@ -52,7 +52,7 @@ jobs:
       - name: Nén và mã hóa
         env: { A: "${{ matrix.m.a }}" }
         run: |
-          ffmpeg -v error -y -framerate 24 -start_number $A -i khung/%04d.jpg -framerate 24 -start_number $A -i chu/%04d.png -filter_complex "[0]scale=1080:1920:flags=lanczos,unsharp=5:5:0.35,format=gbrp[a];[a][1]overlay=format=gbrp,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -preset medium -crf 19 -g 48 -profile:v high -level 4.2 -video_track_timescale 24000 -an doan.mp4
+          ffmpeg -v error -y -framerate 24 -start_number $A -i khung/%04d.jpg -framerate 24 -start_number $A -i chu/%04d.png -filter_complex "[0]scale=1080:1920:flags=lanczos,unsharp=5:5:0.35,format=gbrp[a];[a][1]overlay=format=gbrp,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -preset slow -crf 21 -g 48 -profile:v high -level 4.2 -video_track_timescale 24000 -an doan.mp4
           openssl rand -hex 32 > k.txt && openssl enc -aes-256-cbc -pbkdf2 -pass file:k.txt -in doan.mp4 -out doan.enc && openssl pkeyutl -encrypt -pubin -inkey khoa-cong.pem -in k.txt -out doan.key && rm k.txt
       - uses: actions/upload-artifact@v4
         with: { name: "${{ matrix.m.tap }}-${{ matrix.m.so }}", path: "pho-sau-tu/xuong/doan.*\n!pho-sau-tu/xuong/doan.mp4", retention-days: 5, compression-level: 0 }

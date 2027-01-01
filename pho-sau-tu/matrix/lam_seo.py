@@ -40,7 +40,7 @@ def main():
         ht = list(dict.fromkeys(["#CoVua", "#HoatHinhCoVua", nhan(tk), "#CoVua3D", "#PhoSauTu", "#Shorts"]))
         mo = f"{tom}\n\nLuật cờ vua thật ở cuối phim ({tk}): {that}\n\n{hoi} Bình luận cho cả phố biết nhé!\n\nPhố Sáu Tư là loạt phim hoạt hình 3D về những quân cờ vua biết nói: mỗi tập một luật lạ, cuối tập là một điều có thật trên bàn cờ. Đăng ký Cờ Vua 3D để xem tập tiếp theo.\n\n{' '.join(ht)}"
         j = dict(ma=ma, so=i, tieu_de=td, mo_ta=mo, the=the(ma, tk, en, nguon), hashtag=ht, tu_khoa_chinh=tk, tu_khoa_phu=[e.strip() for e in en.split(",")], binh_luan_ghim=f"{hoi} Ai chọn giống Tũn giơ tay nào!" if "Tũn" in tom else f"{hoi} Kể cho cả phố nghe với!", luat_that=that, nguon_luat=nguon,
-                 doi_tuong="Không dành cho trẻ em", noi_dung_chinh_sua="Không (hoạt hình, không giống người thật)", ngon_ngu="vi", danh_muc="Phim và hoạt hình", kenh="@chessgunner12 (Cờ Vua 3D)", lich_dang=f"{g} Asia/Ho_Chi_Minh", tep=dict(phim=f"{ma}.mp4", bia=f"{ma}.jpg", phu_de=f"{ma}.srt"))
+                 doi_tuong="Không dành cho trẻ em", noi_dung_chinh_sua="Có khai (giọng đọc AI), như các tập đã hẹn trước", ngon_ngu="vi", danh_muc="Giáo dục (mặc định của kênh)", kenh="@chessgunner12 (Cờ Vua 3D)", lich_dang=f"{g} Asia/Ho_Chi_Minh", tep=dict(phim=f"{ma}.mp4", bia=f"{ma}.jpg", phu_de=f"{ma}.srt"))
         (D.parent / f"tap/{ma}/dang.json").write_text(json.dumps(j, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"); dong.append([i, ma, d["Tiêu đề"], g])
     with open(D / "lich-92.csv", "w", newline="", encoding="utf-8") as f: w = csv.writer(f); w.writerow(["so", "ma", "tieu_de", "gio_dang_viet_nam"]); w.writerows(dong)
     print(dong[0], dong[1], dong[4], dong[-1], sep="\n")
