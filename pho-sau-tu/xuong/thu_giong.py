@@ -42,9 +42,10 @@ def lam(ma):
     (W / ma).mkdir(parents=True, exist_ok=True); lo = W / ma / "loi.json"
     moi = json.dumps([dict(id=c["id"], text=c["doc"]) for c in k["cau"]], ensure_ascii=False); cu = {c["id"]: c["text"] for c in json.loads(lo.read_text(encoding="utf-8"))} if lo.exists() else {}
     can = [c for c in json.loads(moi) if cu.get(c["id"]) != c["text"] or not (W / ma / "tho" / f"{c['id']}.wav").exists()]
-    if can:  # chỉ thu câu mới hoặc câu đã sửa lời
-        lt = W / ma / "loi-thu.json"; lt.write_text(json.dumps(can, ensure_ascii=False), encoding="utf-8")
-        subprocess.run([str(GOC / ".cache/tts/venv/bin/python"), str(GOC / "tts/vieneu_tts.py"), "--lines", str(lt), "--out", str(W / ma / "tho")], check=True, cwd=GOC, stdout=subprocess.DEVNULL)
+    for nhom, them in (([c for c in can if len(c["text"].split()) > 2], []), ([c for c in can if len(c["text"].split()) <= 2], ["--min-rate", "0.8"])):  # chỉ thu câu mới hoặc câu đã sửa lời
+        if not nhom: continue
+        lt = W / ma / "loi-thu.json"; lt.write_text(json.dumps(nhom, ensure_ascii=False), encoding="utf-8")
+        subprocess.run([str(GOC / ".cache/tts/venv/bin/python"), str(GOC / "tts/vieneu_tts.py"), "--lines", str(lt), "--out", str(W / ma / "tho"), *them], check=True, cwd=GOC, stdout=subprocess.DEVNULL)
     lo.write_text(moi, encoding="utf-8")
     G = [gon(W / ma / "tho" / f"{c['id']}.wav") for c in k["cau"]]; tl = dich.xep(k, [len(g) / SR for g in G], dan=True)
     N = int(round(tl["dai"] * SR)); v = np.zeros(N)

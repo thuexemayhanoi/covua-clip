@@ -50,6 +50,7 @@ def main() -> None:
     ap.add_argument("--temperature", type=float, default=0.65)
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--list-voices", action="store_true")
+    ap.add_argument("--min-rate", type=float, default=2.0, help="ngưỡng chậm nhất (chữ/giây); câu một hai chữ tự nhiên chậm hơn, cho phép hạ riêng")
     a = ap.parse_args()
     if not a.list_voices and (bad := lo_ten(json.loads(Path(a.lines).read_text()))):
         raise SystemExit("lời đọc có tên giọng, không thu: " + "; ".join(bad))
@@ -82,7 +83,7 @@ def main() -> None:
             dur = len(x) / SR
             rate = words / max(dur, 1e-3)
             # reject garbled takes: speaking-rate window + finite, non-silent signal
-            if 2.0 < rate < 6.6 and np.isfinite(x).all() and float(np.max(np.abs(x))) > 0.03:
+            if a.min_rate < rate < 6.6 and np.isfinite(x).all() and float(np.max(np.abs(x))) > 0.03:
                 break
         else:
             raise SystemExit(f"TTS failed QA for line {ln['id']}: rate={rate:.2f}")
