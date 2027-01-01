@@ -68,6 +68,10 @@ def ghep(ma, lai=False, nen=False, day=False):
         hinh = ["-vf", "scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-g", "48", "-profile:v", "high"] if nen else ["-c:v", "copy"]
         chay("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", tam / "ds.txt", "-i", t / "tieng.wav", "-map", "0:v", "-map", "1:a", *hinh, "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-t", f"{can / FPS:.4f}", "-movflags", "+faststart", "-metadata", "title=", phim)
     finally: shutil.rmtree(tam, ignore_errors=True)
+    return kiem_phim(ma, tl)
+
+def kiem_phim(ma, tl):
+    t = W / ma; phim = t / f"{ma}.mp4"; can = round(tl["dai"] * FPS)
     (t / "chu.json").write_text(json.dumps(tep_chu(tl), ensure_ascii=False))
     kiem = lambda: subprocess.run([sys.executable, D / "kiem_tap.py", phim, "--chu", t / "chu.json", "--dai", "150", "170", "--ra", D.parent / f"tap/{ma}/qa.json"], capture_output=True, text=True)
     r = kiem()
