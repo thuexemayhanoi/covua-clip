@@ -142,11 +142,13 @@ def doc(ma):
     return dict(ma=ma, cau=cau, nhac=nhac, bia=bia, chu=n), loi
 
 
-def xep(k, dai, env=None, gian=None):
+def xep(k, dai, env=None, gian=None, dan=False):
     """Đặt giờ cho từng câu. dai[i] = độ dài giọng (giây, đã tăng tốc). Trả về tl.json của tập."""
+    n, sn = len(dai), sum(c.get("san") != k["cau"][i - 1].get("san") for i, c in enumerate(k["cau"]) if i)
+    nen = min(.44, max(.24, (152.5 - sum(dai) - .85 - sn * .12) / max(1, n - 1))) if dan else .28  # phim hơi ngắn thì nghỉ giữa câu dài thêm một chút
     t, C, S = .1, [], []
     for i, c in enumerate(k["cau"]):
-        g = .17 if not gian else gian[i]
+        g = nen if not gian else gian[i]
         if c.get("san") != (k["cau"][i - 1].get("san") if i else None) and i: g += .12
         if i: t += g
         q = dict(c); q.pop("doc", None); q.pop("am", None); q["a"] = round(t, 3); t += dai[i]; q["b"] = round(t, 3); C.append(q)
@@ -175,7 +177,7 @@ if __name__ == "__main__":
         hong += len(loi); d = TAP / ma
         (d / "loi.json").write_text(json.dumps([dict(id=c["id"], text=c["doc"]) for c in k["cau"]], ensure_ascii=False, indent=0), encoding="utf-8")
         (d / "canh.json").write_text(json.dumps(k, ensure_ascii=False), encoding="utf-8")
-        dai = [max(.7, len(c["doc"].split()) / 5.35) for c in k["cau"]]; tl = xep(json.loads(json.dumps(k)), dai)
+        dai = [max(.7, len(c["doc"].split()) / 5.45) for c in k["cau"]]; tl = xep(json.loads(json.dumps(k)), dai)
         if thu: (d / "tl.json").write_text(json.dumps(tl, ensure_ascii=False), encoding="utf-8")
         print(ma, len(k["cau"]), "câu", k["chu"], "chữ, ước", round(tl["dai"]), "giây", [(c["id"], c["ban"]["cuoi"]) for c in k["cau"] if "ban" in c and "cuoi" in c["ban"]])
     sys.exit(bool(hong))

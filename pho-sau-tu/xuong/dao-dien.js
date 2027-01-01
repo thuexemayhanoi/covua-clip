@@ -23,6 +23,8 @@ const NVC={
 'Dì Gạch':[o=>NV2['Dì Gạch'](o),'h'],'Bác Nắp':[o=>NV2['Bác Nắp'](o),'v'],'Bé Tốt Lạc':[o=>NV2['Bé Tốt Lạc']({...o,k:.8}),'t'],'Anh Họ Tũn':[o=>NV2['Anh Họ Tũn'](o),'t'],'Hậu Dự Phòng':[o=>NV2['Hậu Dự Phòng'](o),'h'],
 };
 const CAO={'Chuột Thóc':.96,'Vịt Cao Su':.9,'Khách Dẹt':.92,'Robot Chấm':1.9,'Ô e5 biết nói':1.35,'Nữ hoàng 1770':1.95};
+// biến hình cỡ lạ: [cao khuôn mặt, hệ số lùi máy quay] đo từ hộp bao của mô hình
+const CO_LA={'Tượng Lép hóa voi':[1.15,1.34],'Tũn khổng lồ':[3.6,2.7],'Tũn tí hon':[.5,1],'Bảy bản sao Tũn':[.95,1.75],'Hai Vua già đi':[1.2,1.3],'Quân cờ mặc đồ phi hành':[1.1,1.18],'Tám bà Hậu áo khác màu':[1.15,1.8],'Học sinh mọc râu':[1,1.22],'Mặt đỏ bừng vì cay':[1.2,1.18],'Quân cờ bịt khăn':[1.1,1.45],'Vua Khệ tóc mới':[1.25,1.1],'Vua Ủ mộng du':[1.25,1.1],'Vua Khệ siêu nhân':[1.35,1.15],'Xe Lù có bánh xe':[1.35,1.12],'Đàn voi cổ':[1.2,2.1],'Dân làng cổ':[.95,1.15],'Xe Lù lộn ngược':[.6,1]};for(const k in CO_LA)CAO[k]=CO_LA[k][0]+.35;
 const loaiCua=n=>NVC[n]?VAI[NVC[n][1]]:{x:.19,y:.7,k:1,m:-.165,h:(CAO[n]||1.45)-.35,z:1};
 // ---- nét mặt ngắn gọn
 const MT={vui:['Mặt vui'],ngac:['Mặt ngạc nhiên'],meu:['Mặt mếu'],bam:['Mặt bặm môi'],buonngu:['Mặt díp mắt'],ranh:['Mặt cười ranh'],khoc:['Mặt khóc'],gian:['Mặt giận'],hoang:['Mặt hoảng'],nghi:['Mặt nghi ngờ'],xauho:['Mặt xấu hổ'],chong:['Mặt chóng mặt'],me:['Mặt mê tít'],guong:['Mặt cười gượng']};
@@ -160,7 +162,8 @@ export function DIEN_TAP(tl){
    if(r.vet)dv.push({khoa:t=>Math.floor((t-c.a)*24),dung:t=>{const g=new THREE.Group(),u=(t-c.a)/.55;if(u>0&&u<1)for(let j=0;j<8;j++){const l=1.7*Math.sin(u*PI);g.add(X.mk(new THREE.CapsuleGeometry(.018,l,4,6),M.lap,[L(-2.4,-.2,u)-l/2,.25+.17*j,.3*Math.sin(j*2)],[0,0,PI/2]))}return g},dat:()=>({p:[tam.x+nguoi[i].x,tam.y,tam.z+nguoi[i].z]})})}});
   // ---- máy quay
   const so=nguoi.length,chinh=nguoi[c.caim??Math.max(0,nguoi.findIndex(a=>a.noi))]||nguoi[0],ac=chinh&&A[nguoi.indexOf(chinh)];let kieu=c.cam;if(!kieu){if(!so)kieu='rong';else if(so===1)kieu=['vua','can','vua','thap','vua','can'][(ci+h0)%6];else if(nguoi.some(a=>a.noi))kieu=(ci%2)?'can':'trung';else kieu=['trung','trung','thap','trung','nghieng','trung'][(ci+h0)%6]}
-  const cao=nguoi.some(a=>a.lam.some(k=>['nhayL','nhaycao','roi','nguoc','bay','be'].includes(k))),cam1=chinh?.cam?.length&&!chinh.lam.includes('be')?1:0;if(c.hoi||c.dk)kieu='hoi';const dai=c.lac??A.map(a=>a.lac).find(Boolean),chieu=(h0>>3)%2?1:-1,kd=['day','lui','ngang','day','vong'][(h0>>5)%5],rongD=nhom.length&&so<2?6.6:so<=1?4.7:so===2?6.1:so===3?6.9:7.6;
+  const cao=nguoi.some(a=>a.lam.some(k=>['nhayL','nhaycao','roi','nguoc','bay','be'].includes(k))),cam1=chinh?.cam?.length&&!chinh.lam.includes('be')?1:0;if(c.hoi||c.dk)kieu='hoi';const dai=c.lac??A.map(a=>a.lac).find(Boolean),chieu=(h0>>3)%2?1:-1,kd=['day','lui','ngang','day','vong'][(h0>>5)%5],rongD=(nhom.length&&so<2?6.6:so<=1?4.7:so===2?6.1:so===3?6.9:7.6)*Math.max(1,1+(Math.max(0,...nguoi.map(a=>Math.abs(a.x)))-.72)*.62);
+  const TO=Math.max(1,...nguoi.map(a=>(CO_LA[a.ten]?.[1]||1)*Math.max(1,a.k||1)));
   const cam=t=>{const u=C((t-c.a)/dur,0,1),e=em(u),q=t-c.a,k=K.k||KHO_SAN[c.san]?.k||{p:[0,2,9],n:[0,1.6,0],f:37};
    if(SAN[c.san]?.trong||kieu==='toan'){const p=k.p,n=k.n;return{p:[p[0]*L(1.02,.93,e),p[1]*L(1.02,.95,e),p[2]*L(1.02,.93,e)],n,f:k.f||37}}
    let D0,ny,px=0,py,f=35,nx=0,ng=0,nz=0;const ch=chinh||{x:0,z:0},hy=ac?ac.sp.h*(chinh.k||1)*1.14:1.1;
@@ -175,7 +178,7 @@ export function DIEN_TAP(tl){
    else if(kieu==='nghieng'){D0=rongD*.95;ny=.92;py=1.35;px=chieu*1.1;ng=chieu*.1}
    else if(kieu==='lao'){D0=L(rongD*1.35,rongD*.86,ra(q/.5));ny=.95;py=L(1.9,1.25,ra(q/.5))}
    else{D0=rongD;ny=.92;py=1.35;px=chieu*.35}
-   if(cao&&!['hoi','mat'].includes(kieu)){D0*=1.2;ny+=.22}const m=1-e;if(kd==='day')D0*=1+.1*m;else if(kd==='lui')D0*=1.0+.09*e;else if(kd==='ngang')px+=chieu*L(-.3,.3,e);else px+=chieu*L(-.55,.55,e);
+   if(TO>1){if(kieu==='vua'){D0*=TO;ny+=(TO-1)*.9}else if(kieu==='can'||kieu==='mat')D0*=TO;else if(!['do','rong'].includes(kieu)){D0*=1+(TO-1)*.75;ny+=(TO-1)*.6}}if(cao&&!['hoi','mat'].includes(kieu)){D0*=1.2;ny+=.22}const m=1-e;if(kd==='day')D0*=1+.1*m;else if(kd==='lui')D0*=1.0+.09*e;else if(kd==='ngang')px+=chieu*L(-.3,.3,e);else px+=chieu*L(-.55,.55,e);
    let sh=0;if(dai){const z=q-dai;if(z>0)sh=.07*Math.exp(-z*8)*Math.sin(z*62)}const ht=.012;
    const P=[tam.x+px+ht*sn(q,.31),tam.y+py+sh+ht*sn(q,.43),tam.z+nz+D0],N=[tam.x+nx,tam.y+ny+sh*.8+ht*sn(q,.37),tam.z+nz];return{p:P,n:N,f,ng}};
   const loc=t=>H.map(h=>h.loc(t)).filter(Boolean).join(' ');

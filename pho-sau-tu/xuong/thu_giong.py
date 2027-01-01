@@ -1,6 +1,6 @@
 """Thu giọng và đặt giờ cho một hay nhiều tập: python thu_giong.py PST069 ...   (cần tts/setup_voice.sh)
 
-loi.json -> work/tts/<mã>/*.wav -> cắt lặng, nhanh 1,3 lần, cân độ lớn từng câu -> loi.wav (48 kHz) + tl.json (giờ đo từ giọng thật)."""
+loi.json -> work/tts/<mã>/*.wav -> cắt lặng, nhanh 1,25 lần, cân độ lớn từng câu -> loi.wav (48 kHz) + tl.json (giờ đo từ giọng thật)."""
 from __future__ import annotations
 
 import json
@@ -17,7 +17,7 @@ import dich  # noqa: E402
 GOC = Path(__file__).resolve().parents[2]
 W = GOC / "work" / "pst"
 SR = 48000
-NHANH = 1.3
+NHANH = 1.25  # khoảng 1,3 lần, nhường chỗ cho nhịp nghỉ buồn cười
 
 
 def gon(f: Path) -> np.ndarray:
@@ -28,8 +28,8 @@ def gon(f: Path) -> np.ndarray:
     if not len(k): raise SystemExit(f"{f} không có tiếng")
     giu, o = [], max(0, k[0] - 2)
     for a, c in zip(k[:-1], k[1:]):
-        if c - a > 24: giu.append((o, a + 9)); o = c - 8
-    giu.append((o, min(len(e), k[-1] + 6))); y = []
+        if c - a > 32: giu.append((o, a + 13)); o = c - 12
+    giu.append((o, min(len(e), k[-1] + 8))); y = []
     for a, c in giu:
         s = x[a * n:c * n].copy(); q = min(240, len(s) // 4); s[:q] *= np.linspace(0, 1, q); s[-q:] *= np.linspace(1, 0, q); y.append(s)
     y = np.concatenate(y); r = np.sqrt((y[np.abs(y) > .01] ** 2).mean()) if (np.abs(y) > .01).any() else .1
@@ -40,9 +40,13 @@ def lam(ma):
     d = dich.TAP / ma; k, loi = dich.doc(ma)
     if loi: raise SystemExit("\n".join(loi))
     (W / ma).mkdir(parents=True, exist_ok=True); lo = W / ma / "loi.json"
-    lo.write_text(json.dumps([dict(id=c["id"], text=c["doc"]) for c in k["cau"]], ensure_ascii=False), encoding="utf-8")
-    subprocess.run([str(GOC / ".cache/tts/venv/bin/python"), str(GOC / "tts/vieneu_tts.py"), "--lines", str(lo), "--out", str(W / ma / "tho")], check=True, cwd=GOC, stdout=subprocess.DEVNULL)
-    G = [gon(W / ma / "tho" / f"{c['id']}.wav") for c in k["cau"]]; tl = dich.xep(k, [len(g) / SR for g in G])
+    moi = json.dumps([dict(id=c["id"], text=c["doc"]) for c in k["cau"]], ensure_ascii=False); cu = {c["id"]: c["text"] for c in json.loads(lo.read_text(encoding="utf-8"))} if lo.exists() else {}
+    can = [c for c in json.loads(moi) if cu.get(c["id"]) != c["text"] or not (W / ma / "tho" / f"{c['id']}.wav").exists()]
+    if can:  # chỉ thu câu mới hoặc câu đã sửa lời
+        lt = W / ma / "loi-thu.json"; lt.write_text(json.dumps(can, ensure_ascii=False), encoding="utf-8")
+        subprocess.run([str(GOC / ".cache/tts/venv/bin/python"), str(GOC / "tts/vieneu_tts.py"), "--lines", str(lt), "--out", str(W / ma / "tho")], check=True, cwd=GOC, stdout=subprocess.DEVNULL)
+    lo.write_text(moi, encoding="utf-8")
+    G = [gon(W / ma / "tho" / f"{c['id']}.wav") for c in k["cau"]]; tl = dich.xep(k, [len(g) / SR for g in G], dan=True)
     N = int(round(tl["dai"] * SR)); v = np.zeros(N)
     for c, g in zip(tl["cau"], G): i = int(c["a"] * SR); v[i:i + len(g)] += g[:N - i]
     b = SR // 24; env = np.array([np.sqrt((v[i * b:(i + 1) * b] ** 2).mean()) for i in range(int(tl["dai"] * 24))]); tl["env"] = [round(float(min(1, q)), 3) for q in env / np.percentile(env, 96)]
