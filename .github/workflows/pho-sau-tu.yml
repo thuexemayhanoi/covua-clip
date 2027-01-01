@@ -1,82 +1,56 @@
-# Dựng song song phần hình của Phố Sáu Tư: chia khung cho nhiều máy, ghép lại, kiểm lỗi. Không đăng YouTube, không cần khóa nào.
-# Chỉ chạy tay trong tab Actions. Chưa chạy thật lần nào: máy của GitHub là máy tạm, chưa có nơi cấp số CVW1 bền vững (COPYRIGHT-GUARD.md),
-# nên chờ chủ repo cho phép. Bản ra là phần hình chưa có tiếng, chưa đóng dấu; đóng dấu CVW1 trên máy có registry rồi mới QA, phát hành.
+# Dựng song song phần hình của Phố Sáu Tư. Chủ kênh cho phép chạy ngày 01/01/2027.
+# Mỗi máy dựng một đoạn khung của một tập, dán chữ, nén thành mp4 KHÔNG TIẾNG rồi mã hóa bằng khóa công khai (khoa-cong.pem):
+# repo mở nên phim chưa đăng không được nằm ở chỗ ai cũng tải xem được. Tiếng, ghép, kiểm và đăng làm ở máy giữ khóa riêng.
+# Không cấp số CVW1 ở đây, không đăng YouTube, không cần khóa bí mật nào.
 name: pho-sau-tu
 on:
   workflow_dispatch:
     inputs:
-      rong: { description: "Bề rộng khung (cao tự tính 16:9 dọc)", default: "1080" }
-      luot: { description: "Số lượt vẽ mỗi khung", default: "8" }
-      may: { description: "Số máy chạy song song", default: "8" }
+      tap: { description: "Các tập, cách nhau bằng dấu cách: PST069 PST017", required: true }
+      doan: { description: "Số máy cho mỗi tập", default: "4" }
+      chi: { description: "Chỉ dựng lại các đoạn này (số, cách nhau dấu cách); để trống là dựng hết", default: "" }
+      rong: { description: "Bề rộng khung", default: "720" }
+      luot: { description: "Số lượt vẽ mỗi khung", default: "6" }
 permissions:
   contents: read
-concurrency:
-  group: pho-sau-tu-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
   chia:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    outputs:
-      ds: ${{ steps.c.outputs.ds }}
-      rong: ${{ steps.c.outputs.rong }}
-      cao: ${{ steps.c.outputs.cao }}
-      luot: ${{ steps.c.outputs.luot }}
+    outputs: { ds: "${{ steps.c.outputs.ds }}" }
     steps:
       - uses: actions/checkout@v4
       - id: c
-        env:
-          RONG: ${{ inputs.rong }}
-          LUOT: ${{ inputs.luot }}
-          MAY: ${{ inputs.may }}
-        run: python3 pho-sau-tu/xuong/chia.py >> "$GITHUB_OUTPUT"
+        env: { TAP: "${{ inputs.tap }}", DOAN: "${{ inputs.doan }}", CHI: "${{ inputs.chi }}" }
+        run: python3 pho-sau-tu/xuong/chia_tap.py >> "$GITHUB_OUTPUT"
   dung:
     needs: chia
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 200
     strategy:
       fail-fast: false
-      matrix:
-        doan: ${{ fromJson(needs.chia.outputs.ds) }}
-    defaults:
-      run: { working-directory: pho-sau-tu/xuong }
+      matrix: { m: "${{ fromJson(needs.chia.outputs.ds) }}" }
+    name: ${{ matrix.m.tap }}-${{ matrix.m.so }}
+    defaults: { run: { working-directory: pho-sau-tu/xuong } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
-      - run: npm ci && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i -g playwright
-      - name: Dựng khung
-        env:
-          D: ${{ matrix.doan }}
-          W: ${{ needs.chia.outputs.rong }}
-          H: ${{ needs.chia.outputs.cao }}
-          N: ${{ needs.chia.outputs.luot }}
+      - run: npm ci --no-audit --no-fund && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i -g playwright --no-audit --no-fund
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Dựng khung và chữ
+        env: { T: "${{ matrix.m.tap }}", A: "${{ matrix.m.a }}", B: "${{ matrix.m.b }}", W: "${{ inputs.rong }}", N: "${{ inputs.luot }}" }
         run: |
-          node quay.mjs "$W" "$H" "$N" khung "$D"
-          node quay.mjs 64 64 1 chu "$D" --chu
-      - uses: actions/upload-artifact@v4
-        with: { name: "khung-${{ matrix.doan }}", path: "pho-sau-tu/xuong/khung", retention-days: 3 }
-      - uses: actions/upload-artifact@v4
-        with: { name: "chu-${{ matrix.doan }}", path: "pho-sau-tu/xuong/chu", retention-days: 3 }
-  ghep:
-    needs: [chia, dung]
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    defaults:
-      run: { working-directory: pho-sau-tu/xuong }
-    steps:
-      - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install pillow && npm ci
-      - uses: actions/download-artifact@v4
-        with: { pattern: "khung-*", path: "pho-sau-tu/xuong/khung", merge-multiple: true }
-      - uses: actions/download-artifact@v4
-        with: { pattern: "chu-*", path: "pho-sau-tu/xuong/chu", merge-multiple: true }
-      - name: Ghép và kiểm (chưa có tiếng, tiếng ghép ở bước sau)
+          H=$(( (W * 16 + 8) / 9 )); M=$(( (A + B) / 2 ))
+          node quay.mjs $W $H $N khung $A-$M --tap=$T & P1=$!
+          node quay.mjs $W $H $N khung $((M+1))-$B --tap=$T & P2=$!
+          wait $P1 && wait $P2
+          node quay.mjs 64 64 1 chu $A-$B --chu --tap=$T
+          n=$(ls khung/*.jpg | wc -l); test $n -eq $((B-A+1)); test $(ls chu/*.png | wc -l) -eq $n
+      - name: Nén và mã hóa
+        env: { A: "${{ matrix.m.a }}" }
         run: |
-          python3 chia.py --du khung chu
-          ffmpeg -v error -y -framerate 24 -i khung/%04d.jpg -framerate 24 -i chu/%04d.png -filter_complex "[0]scale=1080:1920:flags=lanczos[a];[a][1]overlay=format=auto,format=yuv420p" -c:v libx264 -crf 17 -preset medium phim-cam.mp4
-          python3 kiem_tap.py phim-cam.mp4 --dai 0 175 --ra kiem.json || python3 chia.py --chi-tieng kiem.json
+          ffmpeg -v error -y -framerate 24 -start_number $A -i khung/%04d.jpg -framerate 24 -start_number $A -i chu/%04d.png -filter_complex "[0]scale=1080:1920:flags=lanczos,unsharp=5:5:0.35[a];[a][1]overlay=format=auto,format=yuv420p" -c:v libx264 -preset medium -crf 18 -g 48 -profile:v high -level 4.2 -video_track_timescale 24000 -an doan.mp4
+          openssl rand -hex 32 > k.txt && openssl enc -aes-256-cbc -pbkdf2 -pass file:k.txt -in doan.mp4 -out doan.enc && openssl pkeyutl -encrypt -pubin -inkey khoa-cong.pem -in k.txt -out doan.key && rm k.txt
       - uses: actions/upload-artifact@v4
-        with: { name: phim-cam, path: "pho-sau-tu/xuong/phim-cam.mp4", retention-days: 7 }
-      - uses: actions/upload-artifact@v4
-        with: { name: kiem, path: "pho-sau-tu/xuong/kiem.json", retention-days: 7 }
+        with: { name: "${{ matrix.m.tap }}-${{ matrix.m.so }}", path: "pho-sau-tu/xuong/doan.*\n!pho-sau-tu/xuong/doan.mp4", retention-days: 5, compression-level: 0 }
