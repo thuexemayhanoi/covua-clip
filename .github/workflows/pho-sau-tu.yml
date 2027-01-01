@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tap: { description: "Các tập, cách nhau bằng dấu cách: PST069 PST017", required: true }
-      doan: { description: "Số máy cho mỗi tập", default: "4" }
+      doan: { description: "Số máy cho mỗi tập", default: "2" }
       chi: { description: "Chỉ dựng lại các đoạn này (số, cách nhau dấu cách); để trống là dựng hết", default: "" }
       rong: { description: "Bề rộng khung", default: "720" }
       luot: { description: "Số lượt vẽ mỗi khung", default: "4" }
@@ -15,7 +15,6 @@ permissions:
   contents: read
 jobs:
   chia:
-    if: ${{ inputs.tap != 'DO' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs: { ds: "${{ steps.c.outputs.ds }}" }
@@ -38,10 +37,12 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: npm ci --no-audit --no-fund && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i -g playwright --no-audit --no-fund
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1-mesa-dri libegl1 libegl-mesa0 libgles2 > /dev/null
       - name: Dựng khung và chữ
         env: { T: "${{ matrix.m.tap }}", A: "${{ matrix.m.a }}", B: "${{ matrix.m.b }}", W: "${{ inputs.rong }}", N: "${{ inputs.luot }}" }
         run: |
+          # Mesa llvmpipe ra cùng một hình mà nhanh hơn SwiftShader khoảng sáu lần (đo 02/01/2027: 0,9 so với 6 giây mỗi khung)
+          export CHROME_ARGS="--use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist --no-sandbox --in-process-gpu" LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe EGL_PLATFORM=surfaceless
           H=$(( (W * 16 + 8) / 9 )); M=$(( (A + B) / 2 ))
           node quay.mjs $W $H $N khung $A-$M --tap=$T & P1=$!
           node quay.mjs $W $H $N khung $((M+1))-$B --tap=$T & P2=$!
@@ -55,24 +56,3 @@ jobs:
           openssl rand -hex 32 > k.txt && openssl enc -aes-256-cbc -pbkdf2 -pass file:k.txt -in doan.mp4 -out doan.enc && openssl pkeyutl -encrypt -pubin -inkey khoa-cong.pem -in k.txt -out doan.key && rm k.txt
       - uses: actions/upload-artifact@v4
         with: { name: "${{ matrix.m.tap }}-${{ matrix.m.so }}", path: "pho-sau-tu/xuong/doan.*\n!pho-sau-tu/xuong/doan.mp4", retention-days: 5, compression-level: 0 }
-  # Đo tốc độ dựng của máy GitHub: gọi với tap=DO.
-  do:
-    if: ${{ inputs.tap == 'DO' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy: { fail-fast: false, matrix: { k: [swift1, swift2, swift4, mesa1, mesa2, mesa4] } }
-    name: do-${{ matrix.k }}
-    defaults: { run: { working-directory: pho-sau-tu/xuong } }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: "22" }
-      - run: npm ci --no-audit --no-fund && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i -g playwright --no-audit --no-fund
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libgl1-mesa-dri libegl1 libegl-mesa0 libgles2 > /dev/null
-      - env: { K: "${{ matrix.k }}" }
-        run: |
-          nproc; lscpu | grep "Model name"; free -g | sed -n 2p
-          case $K in mesa*) export CHROME_ARGS="--use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist --no-sandbox --in-process-gpu" LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe EGL_PLATFORM=surfaceless;; esac
-          P=${K: -1}; t=$(date +%s); for i in $(seq 1 $P); do a=$((1600+(i-1)*40)); node quay.mjs 720 1280 4 khung $a-$((a+39)) --tap=PST017 > log$i.txt 2>&1 & done; wait; e=$(( $(date +%s)-t )); tail -n 3 log*.txt; echo "KETQUA $K $e giay cho $(ls khung/*.jpg | wc -l) khung"
-      - uses: actions/upload-artifact@v4
-        with: { name: "do-${{ matrix.k }}", path: "pho-sau-tu/xuong/khung/1610.jpg", retention-days: 1 }
