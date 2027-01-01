@@ -69,7 +69,10 @@ def ghep(ma, lai=False, nen=False, day=False):
         chay("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", tam / "ds.txt", "-i", t / "tieng.wav", "-map", "0:v", "-map", "1:a", *hinh, "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-t", f"{can / FPS:.4f}", "-movflags", "+faststart", "-metadata", "title=", phim)
     finally: shutil.rmtree(tam, ignore_errors=True)
     (t / "chu.json").write_text(json.dumps(tep_chu(tl), ensure_ascii=False))
-    r = subprocess.run([sys.executable, D / "kiem_tap.py", phim, "--chu", t / "chu.json", "--dai", "150", "170", "--ra", D.parent / f"tap/{ma}/qa.json"], capture_output=True, text=True)
+    kiem = lambda: subprocess.run([sys.executable, D / "kiem_tap.py", phim, "--chu", t / "chu.json", "--dai", "150", "170", "--ra", D.parent / f"tap/{ma}/qa.json"], capture_output=True, text=True)
+    r = kiem()
+    if re.search(r"hỏng\s+Đỉnh không quá", r.stdout):  # AAC đôi khi đội đỉnh cao hơn bản WAV: hạ trần rồi nén lại tiếng, đo lại
+        moi = t / "tam-dinh.mp4"; chay("ffmpeg", "-v", "error", "-y", "-i", phim, "-i", t / "tieng.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "alimiter=limit=0.72:attack=3:release=60:level=disabled", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-t", f"{can / FPS:.4f}", "-movflags", "+faststart", "-metadata", "title=", moi); moi.replace(phim); r = kiem()
     hong = [x for x in r.stdout.splitlines() if x.startswith(("hỏng", "chưa đo", "HỎNG"))]; xem(ma, tl, phim, t / "xem.jpg"); bia(ma)
     print(f"{ma}: {can/FPS:.1f} s, {phim.stat().st_size/1e6:.0f} MB, {r.stdout.splitlines()[-1] if r.stdout else r.stderr[-300:]}", *hong, sep="\n  " if hong else " "); return True
 
