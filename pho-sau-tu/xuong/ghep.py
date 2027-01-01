@@ -1,6 +1,6 @@
 """Tải các đoạn hình đã dựng trên GitHub, giải mã, ghép, lồng tiếng, kiểm và vẽ ảnh bìa.
 
-python3 ghep.py PST050 [PST073 ...] [--lai] [--nen]
+python3 ghep.py PST050 [PST073 ...] [--lai] [--nen] [--day]
 Cần: PST_KHOA = đường dẫn khóa riêng (không để trong repo), gh đã đăng nhập, work/pst/<MA>/tieng.wav từ tron_tieng.py.
 Ra: work/pst/<MA>/<MA>.mp4, <MA>.jpg (bìa), xem.jpg (mỗi câu một khung); tap/<MA>/qa.json. Phim không vào repo."""
 import argparse, json, os, re, shutil, subprocess, sys, tempfile, zipfile
@@ -48,14 +48,15 @@ def tep_chu(tl):
             ra += [dict(s=x, co=co, rong=960) for x in d[:3]]
     return ra
 
-def ghep(ma, lai=False, nen=False):
+def ghep(ma, lai=False, nen=False, day=False):
     t = W / ma; tl = json.loads((D.parent / f"tap/{ma}/tl.json").read_text(encoding="utf-8")); can = round(tl["dai"] * FPS); phim = t / f"{ma}.mp4"
     if phim.exists() and not lai: print(ma, "đã có"); return True
-    ds = doan(ma)
-    if not ds: print(ma, "chưa dựng xong"); return False
+    P = sorted((t / "day").glob("*.mp4"), key=lambda p: int(p.stem)) if day else []  # đoạn dựng ở máy này
+    ds = [] if day else doan(ma)
+    if not ds and not P: print(ma, "chưa dựng xong"); return False
     tam = Path(tempfile.mkdtemp(prefix=ma, dir=t))
     try:
-        khoa = os.environ["PST_KHOA"]; P = []
+        khoa = os.environ.get("PST_KHOA", "")
         for k, i, _ in ds:
             z = tam / f"{k}.zip"
             with open(z, "wb") as f: subprocess.run(["gh", "api", f"repos/{KHO}/actions/artifacts/{i}/zip"], stdout=f, check=True)
@@ -82,5 +83,5 @@ def bia(ma):
     chay("node", "quay.mjs", "1080", "1920", "8", t / "bia", "0", "--bia", f"--tap={ma}", cwd=D, env=e); shutil.move(t / "bia/bia.jpg", t / f"{ma}.jpg")
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(); p.add_argument("ma", nargs="+"); p.add_argument("--lai", action="store_true"); p.add_argument("--nen", action="store_true", help="nén lại hình (đoạn dựng trước 02/01/2027 còn dải màu đầy đủ)"); p.add_argument("--bia", action="store_true"); o = p.parse_args()
-    for m in o.ma: bia(m) if o.bia else ghep(m, o.lai, o.nen)
+    p = argparse.ArgumentParser(); p.add_argument("ma", nargs="+"); p.add_argument("--lai", action="store_true"); p.add_argument("--nen", action="store_true", help="nén lại hình (đoạn dựng trước 02/01/2027 còn dải màu đầy đủ)"); p.add_argument("--bia", action="store_true"); p.add_argument("--day", action="store_true", help="ghép các đoạn work/pst/<MA>/day/1.mp4, 2.mp4… dựng ở máy này"); o = p.parse_args()
+    for m in o.ma: bia(m) if o.bia else ghep(m, o.lai, o.nen, o.day)
