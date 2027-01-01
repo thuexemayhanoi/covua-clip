@@ -1,0 +1,79 @@
+# PST080 Con Vịt Cao Su Chắn Giữa Phố
+nhac: Hội thao rộn ràng
+bia: 2;CẢ PHỐ;THUA CON VỊT!
+[Phố chính]
+Tắc đường. *Ba tiếng*. Xe buýt đỗ thành hàng dài. | TTrắng:run | d:Xe buýt phố@0,-2.2!rung | t:TẮC 3 TIẾNG | c:lao | a:Còi xe dồn
+Nguyên nhân là một con *vịt cao su*. | Vịt:dung | c:vua | t:CON VỊT! | a:Vịt kêu quéc
+Nó không làm gì cả. Nó chỉ *ngồi đó*, giữa ngã tư. | Vịt:nhin | c:can
+Ba người đã thử năn nỉ. Một người đã thử *cho nó tiền*. | Móp:cam+guong~Hóa đơn, Vịt:nhin | c:trung
+Từ sáng nay, phố có luật mới, dán ở cột đèn. | Tắc*:noi | c:vua | d:Bảng luật mới@1.0,-.8
+Ai đi xong một bước, phải bê con vịt đặt sang *chỗ khác*. | Tắc*:chi | c:can | t:ĐI XONG: BÊ VỊT
+Vịt đứng ở đâu thì chỗ đó *tắc*. Không ai được đi qua. | Vịt:dung, Lù:soc | c:trung | t:VỊT Ở ĐÂU, TẮC Ở ĐÓ
+Không được đạp, không được đẩy, không được *nói xấu* vịt. | Lù:run+bam, Vịt:nhin | c:trung
+Nghe thì hiền. Nhưng người phố này thì *không hiền*. | Móp:nghi+ranh | c:can
+Móp đi xong một bước, đặt con vịt ngay trước *cửa nhà vệ sinh*. | Móp:dira+ranh, Vịt:dung@.55,-.3 | d:Biển NHÀ VỆ SINH@1.0,-1.0 | c:trung | a:Vịt kêu quéc
+Lúc đó, Xe Lù đang đi *rất nhanh* về hướng ấy. | Lù:chay+hoang | c:thap | a:Chạy lạch bạch
+Hai bên nhìn nhau. Vịt *không nhúc nhích*. | Lù:run+hoang, Vịt:dung | c:trung | a:Im phăng phắc
+Xe Lù bước sang nhà Dì Gạch, rồi trả thù bằng cách *đặt vịt ở đó*. | Lù:chi+gian, Vịt:dung | c:trung | t:TRẢ THÙ
+Ông còn chỉnh con vịt cho nó *quay mặt vào trong*, nhìn thẳng chủ nhà. | Lù:cuichao+ranh, Vịt:dung | c:trung | a:Ghế kéo
+Dì Gạch mở cửa hàng, thấy vịt ngồi ngay trên *ngưỡng cửa*. | Gạch:soc, Vịt:nhin@.6,.2 | c:trung | a:Mở cửa hàng
+Khách đứng ngoài, bánh ở trong, *vịt ở giữa*. | TTrắng:guc | d:Giỏ bánh mì@.9,.4 | c:trung | t:KHÁCH – VỊT – BÁNH
+Dì thử lách qua khe cửa. Dì *kẹt* ở khúc giữa. | Gạch:run+bam | d:Cửa bị kẹt@.9,-.4!rung | c:trung | a:Kẹt cọt kẹt
+Dì nấu xong nồi canh, bước một bước, bê con vịt *sang lâu đài*. | Gạch:di+bam | c:vua | a:Vịt kêu quéc
+[Lâu đài Trắng]
+Vua Khệ đi tắm về, mặc áo choàng, hát rất to. | Khệ:di+vui | c:vua | a:Huýt sáo đi dạo
+Trên ngai vàng của ông, có một *vị vua khác*. | Vịt:dung | c:thap | h:Hào quang | t:VUA VỊT
+Vịt đội cái vương miện của ông, *hợp hơn* cả ông. | Vịt:dung | d:Vương miện@0,.1,1.0 | c:can | a:Vịt kêu quéc
+Lính gác đứng nghiêm chào vịt, vì lệnh là chào *ai ngồi trên ngai*. | TTrắng:dung, Vịt:dung@0,.4 | c:trung | a:Trống làng
+Theo luật, ông *không được đuổi*. Ông ngồi xuống sàn. | Khệ:ngoi+meu@-.6,.1, Vịt:nhin@.6,0 | c:trung
+Ông phải xin phép con vịt trước khi *ăn sáng*. | Khệ:cuichao+guong, Vịt:dung | c:trung | t:XIN PHÉP VỊT
+Vịt không trả lời. Ông coi như thế là *đồng ý*. | Khệ:an+guong~Bánh mì, Vịt:nhin | c:trung | a:Cắn rộp
+[Phố chính]
+Có hai người yêu nhau đang định nắm tay ở ghế đá. | Nắp:om+me@-.7,0, Gạch:om+me@.7,0 | h:Trái tim bay | c:trung | a:Chuông cưới
+Móp đi ngang. Móp *đi một bước*. Móp nhìn con vịt. | Móp:nghi+ranh | c:can | a:Ting nhận lệnh
+Thôi xong. | Nắp:soc@-.9,0, Gạch:soc@.9,0, Vịt:dung@0,.2 | c:trung | t:XONG! | a:Vịt kêu quéc
+Ngồi cạnh nhau cả buổi chiều, mà chỉ được nhìn nhau *qua đầu vịt*. | Nắp:meu@-.9,0, Gạch:meu@.9,0, Vịt:nhin@0,.2 | c:thap | h:Ánh hoàng hôn
+Tới tối, không ai đi đâu được nữa, vì ai cũng *bị chặn*. | TTrắng:guc, Khệ:guc | c:trung | t:CẢ PHỐ KẸT
+Cả phố họp khẩn, bàn cách *đối phó*. Con vịt cũng tới dự. | TTrắng:nhin, Vịt:dung@0,.4 | c:trung | a:Cả phố ồ
+nhac: Nguy cấp đếm ngược
+Đang họp thì có tiếng *kẽo kẹt*, ở trên đỉnh dốc. | TTrắng:soc | d:Dốc phố@0,-1.8 | c:trung | a:Cối xay kẽo kẹt
+Cái *xe kem* vừa tuột phanh. | d:Xe kem@0,-.6!chaytoi | c:do | t:TUỘT PHANH! | a:Phanh rít
+Anh bán kem chạy theo sau, một tay giữ quần, một tay giữ *bảng giá*. | Nắp:chay+hoang~Thực đơn hội | c:thap | a:Chạy lạch bạch
+Nó lao xuống dốc, kem ốc quế *bay tứ tung*. | d:Xe kem@0,-.6!rung | c:do | h:Bụi tung | a:Bay vèo
+Mà cuối dốc thì là *sân trường*, đúng giờ tan học. | TĐen:dung, Tím:soc | c:trung | t:SÂN TRƯỜNG! | a:Trống trường
+Cô Hậu Tím dang hai tay, che cho cả bốn chục người. | Tím:giolen+bam, TĐen:run | c:thap | a:Còi báo động
+Xe Lù định chạy ra chặn. Nhưng *đường đó đang tắc*. | Lù:chay+hoang, Vịt:dung@.7,.3 | c:trung | a:Phanh rít
+Mã Bạc nhảy qua được, nhưng nhảy qua rồi thì *đuổi theo không kịp*. | Bạc:nhaycao+hoang | c:vua | a:Lò xo boing
+Còn *ba mươi mét*. Hai mươi mét. | d:Xe kem@0,-.6!chaytoi | c:do | t:20 MÉT | a:Đếm ngược
+Bốn chục người ôm chặt cặp sách, *nhắm tịt mắt* lại. | TĐen:run, Tím:hoang | c:trung | a:Răng đánh cầm cập
+Móp đứng giữa dốc. Cậu *vừa đi xong* một bước. | Móp:soc | c:can | a:Im phăng phắc
+Trong tay cậu là *con vịt*. | Móp:nhin+bam, Vịt:dung@.55,.3#.7 | c:trung | h:Đèn rọi
+Cậu nhớ lại cái luật dán ở cột đèn. | Móp:nghi | c:mat | d:Bảng luật mới@.9,-.5
+Cả ngày nay, cậu toàn dùng vịt để *phá* người ta thôi. | Móp:guc+xauho | c:can | h:Mất màu
+Vịt đứng ở đâu, chỗ đó *không ai* đi qua được. | Vịt:dung | c:can | h:Ô đỏ nhấp nháy | t:KHÔNG AI ĐI QUA
+Không ai, tức là *kể cả xe kem*. | Móp*:noi+bam | c:can | t:KỂ CẢ XE KEM!
+Cậu đặt con vịt xuống, *ngay giữa dốc*, rồi nhắm mắt lại. | Móp:cuichao+bam@-.6,.1, Vịt:dung@.5,.2 | c:trung | a:Trống giục
+Năm mét. Hai mét. | Vịt:nhin | d:Xe kem@0,-1.6!chaytoi | c:thap | t:2 MÉT
+*Kíttttt*. | Vịt:dung@0,.3 | d:Xe kem@0,-1.0!rung | c:trung | t:KÍTTTT! | h:Bụi tung | a:Phanh rít
+Xe kem dừng lại, cách cái mỏ vịt đúng *một đốt tay*. | Vịt:dung@-.35,.3 | d:Xe kem@.75,-.5 | c:can | a:Im phăng phắc
+Con vịt không hề chớp mắt. Nó *vốn không có mí*. | Vịt:nhin | c:mat | a:Tích tắc dồn
+Một cây kem rơi xuống, đậu đúng *trên đầu vịt*. | Vịt:dung | c:can | h:Hào quang | a:Dính bẹp
+Cả phố im lặng, rồi *gào lên*. | TTrắng:gio, Móp:gio+me | c:trung | h:Pháo giấy | t:VỊT MUÔN NĂM! | a:Khán giả reo
+Người ta công kênh Móp, và công kênh *cả vịt*. | Móp:bay+me@-.5,0, Vịt:bay@.6,.1 | c:trung | a:Nhạc hội
+Vua Khệ nhường luôn cho vịt *nửa cái ngai*. | Khệ:ngoi+vui@-.6,.1, Vịt:dung@.5,.1 | c:trung
+Dì Gạch đan cho vịt cái khăn len, mùa hè, *màu cam*. | Gạch:chi+me, Vịt:dung | c:trung | h:Trái tim bay
+Cả phố đồng ý: từ nay, ai đặt vịt cũng phải *có lý do tử tế*. | Tím*:noi+vui | c:vua | t:ĐẶT TỬ TẾ THÔI
+nhac: Cú lật cuối tập
+Tối ấy ai cũng ngủ ngon. Phố *thông thoáng*. | TTrắng:dung | h:Ánh trăng | c:rong | a:Dế đêm
+Sáng hôm sau, Dì Gạch mở cửa, và… *quéc*. | Gạch:ngac | c:can | a:Vịt kêu quéc
+Quéc. Quéc. *Quéc*. | d:Bảy vịt con@0,.2!nay | c:do | t:QUÉC x7 | a:Vịt kêu quéc
+Trước cửa là con vịt, và sau lưng nó là *bảy con vịt con*. | Vịt:dung@-.5,0 | d:Bảy vịt con@.6,.6!nay | c:trung | t:+7 VỊT CON
+Dì đóng cửa lại. Dì lên giường. Dì *nghỉ bán*. | Gạch:dira+meu | c:vua | a:Cửa sập
+Bảy con vịt nhìn cánh cửa, rồi xếp hàng *ngồi đợi*. | d:Bảy vịt con@0,.2!lac | c:do | a:Im phăng phắc
+Móp nhìn bảy con vịt, mắt *sáng rực lên*. | Móp:me+votay | c:mat | a:Ting dấu tốt
+Cờ vịt là *có thật* đấy, tôi không bịa đâu. | Tắc*:noi | c:vua | t:CỜ VỊT CÓ THẬT
+Đi xong một nước, bạn phải đặt con vịt vào *một ô trống*. | b:rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -;e2e4;e5 | t:VỊT VÀO Ô E5
+Ô có vịt thì không quân nào đứng vào, hay *đi xuyên qua*. | b:!rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -;;e5;
+Chỉ có Mã là nhảy được *qua đầu* con vịt. | Bạc:nhayL+vui, Vịt:nhin@.7,.1 | c:trung | a:Ngựa hí
+Nếu được đặt một con vịt, bạn đặt *vào đâu*? | Móp:nghi+ranh, Vịt:dung | q:Bạn sẽ đặt con vịt vào đâu?;Ghế của sếp;Cửa nhà vệ sinh
+Đăng ký kênh đi, kẻo mai vịt ngồi *trước cửa nhà bạn*. | Vịt:dung | dk:Kẻo vịt ngồi trước cửa! | a:Vịt kêu quéc

@@ -50,7 +50,7 @@ gio:(t,u)=>{const h=Math.abs(sn(t,1.6));return{T:[.36,1.08+.05*sn(t,3),.1],P:[-.
 om:(t,u)=>({T:[.16,.6,.46],P:[-.16,.6,.46],r:[.05,0,.05*sn(t,.8)],m:'me'}),
 khoanh:(t,u)=>({T:[-.02,.56,.34],P:[.02,.6,.32],xT:[0,0,1.1],xP:[0,0,-1.1],r:[-.04,.04*sn(t,.3),0],cui:-.05,m:'bam'}),
 hong:(t,u)=>({T:[.3,.46,.02],P:[-.3,.46,.02],cT:[.22,0,0],cP:[-.22,0,0],r:[-.05,0,.02*sn(t,.6)],cui:-.06,m:'bam'}),
-run:(t,u)=>({T:[.15,.58,.34],P:[-.15,.58,.34],p:[.022*sn(t,12),0,0],r:[0,0,.025*sn(t,10)],mieng:['gong',.085,.04],m:'hoang'}),
+run:(t,u)=>({T:[.15,.58,.34],P:[-.15,.58,.34],p:[.011*sn(t,11),0,0],r:[0,0,.018*sn(t,7)],mieng:['gong',.085,.04],m:'hoang'}),
 nguoc:(t,u)=>{const k=em(t/.5);return{T:[.42,.95,.1],P:[-.42,.95,.1],p:[0,1.5*k+.3*Math.sin(k*PI),0],r:[0,0,PI*k+.05*sn(t,.8)*k],m:'hoang'}},
 ngu:(t,u)=>({cui:.32+.05*sn(t,.35),T:[.26,.36,.16],r:[.05,0,.05*sn(t,.3)],mi:[.99,0],mieng:['o',.03,.03],m:'buonngu',zz:1}),
 ngap:(t,u)=>{const k=Math.sin(C((t%2.4)/2,0,1)*PI)**.7;return{P:[-L(.36,.06,k),L(.45,.8,k),L(.2,.3,k)],kP:'mo',mieng:['o',.03+.05*k,.03+.085*k],mi:[k>.35?.99:.5,0],cui:-.14*k,s:[1-.02*k,1+.05*k,1],m:'buonngu'}},
@@ -71,7 +71,7 @@ dira:(t,u)=>{const k=C((t-.15)/1.5,0,1);return{p:[2.3*k,.035*Math.abs(sn(t,2)),0
 dideu:(t,u)=>({p:[0,.035*Math.abs(sn(t,1.9)),0],r:[0,.5,.035*sn(t,1.9)],chan:buoc(t*1.9,.14,.09),T:[.3,.48,.24*sn(t,1.9)],P:[-.3,.48,-.24*sn(t,1.9)],theo:.9,m:'vui'}),
 chay:(t,u)=>({p:[L(-.5,.5,u),.07*Math.abs(sn(t,3)),0],r:[.16,.75,.04*sn(t,3)],chan:buoc(t*3,.24,.16),T:[.32,.58,.32*sn(t,3)],P:[-.32,.58,-.32*sn(t,3)],bl:1,theo:2.6,m:'hoang'}),
 vut:(t,u)=>{const k=C((t-.12)/.3,0,1),q=t-.42;return{p:[L(-2.6,0,ra(k)),0,0],r:[0,.9*(1-em(q/.3)),q<0?-.3*Math.sin(k*PI):.2*Math.exp(-q*7)*Math.cos(q*20)],T:[.5,.75,-.1],P:[-.5,.55,.2],vet:1,bui:[.42,0],m:'vui'}},
-vutra:(t,u)=>{const k=vao(C((t-.35)/.4,0,1));return{p:[3.2*k,0,0],r:[0,1.0*em(t/.2),t<.35?.1:-.3*k],T:[.4,.7,.3],P:[-.4,.6,-.2],bui:[.4,0],m:'bam'}},
+vutra:(t,u)=>{const k=vao(C((u-.5)/.36,0,1));return{p:[3.2*k,0,0],r:[0,1.0*em(t/.25),u<.5?.1+.03*Math.sin(t*16):-.3*k],T:[.4,.7,.3],P:[-.4,.6,-.2],bui:[.4,0],m:'bam'}},
 roi:(t,u)=>{const k=vao(C(t/.42,0,1)),q=t-.42;return{T:[.42,1.05,.1],P:[-.42,1.05,.1],p:[0,4.2*(1-k),0],s:bd(q>0?-.34*Math.exp(-q*7)*Math.cos(q*22):.12),r:[0,0,.15*(1-k)],lac:.42,bui:[.42,0],mk:q>0&&q<.9?'xoan':undefined,m:'hoang'}},
 bay:(t,u)=>({T:[.46,.9,.1],P:[-.46,.85,.15],p:[.1*sn(t,.23),.55+.12*sn(t,.35),0],r:[.12*sn(t,.21),.4*sn(t,.16),.22*sn(t,.19)],chan:{chanT:[.14,.02,.1+.05*sn(t,.7),.4],chanP:[-.13,.05,-.08,.6]},m:'ngac'}),
 xoay:(t,u)=>({r:[0,t*7,0],T:[.55,.72,0],P:[-.55,.72,0],m:'chong'}),
@@ -173,7 +173,7 @@ export function DIEN_TAP(tl){
    else if(kieu==='do'){const d=(c.do||[])[0],b=d&&cua(d.ten),kk=d&&(d.k||(b.l<.42?1.5:b.l<.75?1.2:b.l>3.2?3/b.l:1)),x=d?(d.x??(b.l>1.25?0:.95)):0,z=d?(d.z??(b.l>1.25?-1.35-b.s[2]*kk*.3:.25)):0;D0=d?Math.max(2.2,Math.max(b.s[0]*1.9,b.s[1]*1.15)*kk*1.9):4;nx=x;ny=(d?.y||0)+(b?b.s[1]*kk*.42:.7)+(d?.lam==='bay'?1.1:0);py=ny+.45;px=nx+chieu*.4;nz=z}
    else if(kieu==='hoi'){D0=so>1?7.2:6.3;ny=1.72;py=1.7;px=chieu*.3}
    else if(kieu==='rong'){const p=k.p||[0,2,9],n=k.n||[0,1.6,0];return{p:[p[0]+chieu*L(.45,-.15,e),p[1]+L(.1,0,e),p[2]*L(1,.94,e)],n:[n[0],n[1]-.1,n[2]],f:k.f||37}}
-   else if(kieu==='cao'){D0=rongD*.8;ny=.55;py=rongD*.62;px=chieu*.9}
+   else if(kieu==='cao'){D0=rongD*.9;ny=.66;py=rongD*.66;px=chieu*.9}
    else if(kieu==='thap'){D0=rongD*.92;ny=1.02;py=.42;px=chieu*.7}
    else if(kieu==='nghieng'){D0=rongD*.95;ny=.92;py=1.35;px=chieu*1.1;ng=chieu*.1}
    else if(kieu==='lao'){D0=L(rongD*1.35,rongD*.86,ra(q/.5));ny=.95;py=L(1.9,1.25,ra(q/.5))}

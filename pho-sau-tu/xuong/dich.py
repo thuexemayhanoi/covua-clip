@@ -4,7 +4,7 @@
     python dich.py --thu PST069                 ghi luôn tl.json với giờ ước lượng, để chụp thử hình trước khi có giọng
 
 Mỗi dòng là một câu lời và một cú máy, các phần cách nhau bằng " | ":
-  Lời đọc, *từ khóa* màu vàng, [[chữ hiện|cách đọc]] | diễn viên, diễn viên | t:CHỮ TO | c:can | d:Đạo cụ@x,z!roi | h:Hiệu ứng | a:Tiếng@0.3 | b:FEN;e2e4;tô ô;mũi tên | q:câu hỏi;đáp 1;đáp 2 | dk:lời mời
+  Lời đọc, *từ khóa* màu vàng, [[chữ hiện|cách đọc]] | diễn viên, diễn viên | t:CHỮ TO | c:can | d:Đạo cụ@x,z!roi | h:Hiệu ứng=chữ 1/chữ 2 | a:Tiếng@0.3 | b:FEN;e2e4;tô ô;mũi tên | q:câu hỏi;đáp 1;đáp 2 | dk:lời mời
 Diễn viên: Tên*:động tác+nét mặt~đồ cầm^đồ đội@x,z#cỡ>   (* là đang nói, > quay phải, < quay trái)
 [Bối cảnh] đổi sân. nhac: Tên bài đổi nhạc từ câu sau. bia: số câu;DÒNG 1;DÒNG 2"""
 from __future__ import annotations
@@ -127,10 +127,12 @@ def doc(ma):
                         c["do"].append(e)
                 elif k == "h":
                     for y in re.split(r",\s+(?=[^\d-])", v):
-                        m = re.match(r"(!)?([^@#!]+)(?:@([-\d.,]+))?(?:#([\d.]+))?(?:!(\d))?$", y)
+                        y, _, chu = y.partition("=")
+                        m = re.match(r"(!)?([^@#!]+)(?:@([-\d.,]+))?(?:#([\d.]+))?(?:!(\d))?$", y.strip())
                         if not m or m[2] not in HU: loi.append(f"không có hiệu ứng {y}"); continue
                         e = dict(ten=m[2]); q2 = so(m[3]) if m[3] else []; e.update(zip(("x", "z", "y"), q2))
                         if m[1]: e["ca"] = 1
+                        if chu: e["o"] = dict(chu=[z.strip() for z in chu.split("/")])
                         if m[4]: e["k"] = float(m[4])
                         if m[5]: e["ai"] = int(m[5])
                         c["hu"].append(e)
